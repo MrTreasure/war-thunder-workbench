@@ -19,6 +19,7 @@ const {
   homeWatchPresentation,
   homeResearchStatus,
   homeResearchProgress,
+  homeResearchTotalPoints,
   homeResearchPrerequisites,
   homeVehiclePresentation,
 } = await import("data:text/javascript;base64," + Buffer.from(code).toString("base64"));
@@ -189,3 +190,18 @@ assert.equal(
   Math.floor(((chain.length - 1) * 100) / chain.length),
 );
 assert.equal(homeResearchProgress(chain.at(-1), []).percent, 100);
+
+const targetRP = homeVehiclePresentation("cn_ztz_99a").card.rp;
+const chainRP = chain.reduce((sum, id) => sum + homeVehiclePresentation(id).card.rp, 0);
+assert.equal(homeResearchTotalPoints("cn_ztz_99a", null), null);
+assert.equal(homeResearchTotalPoints("unknown", []), null);
+assert.equal(homeResearchTotalPoints("cn_ztz_99a", []), targetRP + chainRP);
+assert.equal(homeResearchTotalPoints("cn_ztz_99a", chain), targetRP);
+assert.equal(homeResearchTotalPoints("cn_ztz_99a", [...chain, "cn_ztz_99a"]), 0);
+assert.equal(
+  homeResearchTotalPoints("cn_ztz_99a", chain.slice(1)),
+  targetRP + homeVehiclePresentation(chain[0]).card.rp,
+);
+console.log(
+  "Research RP totals passed: full chain, partial ownership, target only, owned target and unknown states.",
+);

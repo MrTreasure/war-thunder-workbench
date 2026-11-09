@@ -188,3 +188,23 @@ export function homeResearchProgress(targetId: string, ownedIds: Iterable<string
     percent: path.length ? Math.floor((completed * 100) / path.length) : 100,
   };
 }
+
+/** Full RP for the unowned target and its unowned prerequisite chain; no guessed partial RP. */
+export function homeResearchTotalPoints(targetId: string, ownedIds: Iterable<string> | null) {
+  if (ownedIds === null) return null;
+  const target = homeVehicleEntries[targetId];
+  if (!target) return null;
+  const owned = homeCanonicalOwned(ownedIds);
+  if (owned.has(target.canonicalId)) return 0;
+  const path = homeResearchPrerequisites(targetId);
+  if (path === null) return null;
+  let total = 0;
+  for (const id of new Set([...path, target.canonicalId])) {
+    if (owned.has(id)) continue;
+    const rp = homeVehicleEntries[id]?.card?.rp;
+    if (rp == null || !Number.isSafeInteger(rp) || rp < 0) return null;
+    total += rp;
+    if (!Number.isSafeInteger(total)) return null;
+  }
+  return total;
+}
