@@ -186,3 +186,5 @@
 .wt-home-research-links > a { display: inline-flex; align-items: center; min-height: 44px; }
 .wt-home-text-action:hover { text-decoration: underline; }
 .wt-home-text-action:focus-visible { outline: 2px solid var(--wt-gold); outline-offset: 3px; }
+
+.wt-home-research-cost { display: inline-flex; align-items: center; gap: 4px; }

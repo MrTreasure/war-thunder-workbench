@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ResearchPoints } from "./ResearchPoints";
+import { compactResearchPoints } from "./research-number-format";
 import { Modal } from "./Modal";
 import { VehicleTile } from "./VehicleTile";
 import {
@@ -45,6 +47,21 @@ export function HomeResearchPlans({
                 <strong>{plan.targetName || "名称待核验"}</strong>
               )}
               <div className="wt-home-research-actions">
+                <span
+                  className="wt-home-research-cost"
+                  title={
+                    entry?.card?.rp == null
+                      ? undefined
+                      : `目标研发点数：${entry.card.rp.toLocaleString("zh-CN")} RP`
+                  }
+                >
+                  目标研发点数：
+                  {entry?.card?.rp == null ? (
+                    "待核验"
+                  ) : (
+                    <ResearchPoints>{compactResearchPoints(entry.card.rp)}</ResearchPoints>
+                  )}
+                </span>
                 {progress ? (
                   <div className="wt-home-research-progress">
                     <div>
