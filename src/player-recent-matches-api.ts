@@ -8,7 +8,7 @@ export type RecentMatch = {
   mission: string;
   mode: string;
   category: string;
-  startAt: string;
+  startAt: string | null;
   endAt: string | null;
   isCompleted: boolean;
   selfTeam: number | null;
