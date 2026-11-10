@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Modal } from "./Modal";
+import { PlayerAvatar } from "./PlayerAvatar";
 import { GameTabs } from "./components/GameTabs";
 import { RelativeTime } from "./RelativeTime";
 import { StatsError, statsModeNames, statsNumber, type PlayerProfile } from "./player-stats-api";
@@ -27,11 +28,45 @@ const matchTime = (value: string | null) =>
 function errorText(error: unknown) {
   if (error instanceof StatsError && error.code === "REPLAY_AUTH_REQUIRED")
     return "官方录像服务暂不可用，请稍后重试。现有生涯战绩仍可查看。";
-  if (error instanceof TypeError)
-    return "对局服务连接失败，请稍后重试。";
+  if (error instanceof TypeError) return "对局服务连接失败，请稍后重试。";
   if (error instanceof DOMException && error.name === "TimeoutError")
     return "读取对局超时，请稍后重试。";
   return error instanceof Error ? error.message : "最近战绩读取失败，请重试。";
+}
+function RecentMatchesLoading({ details = false }: { details?: boolean }) {
+  return (
+    <output
+      className={`wt-recent-loading${details ? " wt-recent-loading-detail" : ""}`}
+      aria-live="polite"
+    >
+      <div className="wt-recent-loading-label">
+        <span className="wt-recent-loading-spinner" aria-hidden="true" />
+        <span>{details ? "正在读取对局统计" : "正在读取最近对局"}</span>
+      </div>
+      <div className="wt-recent-loading-placeholder" aria-hidden="true">
+        {details ? (
+          <div className="wt-recent-loading-scoreboard">
+            {Array.from({ length: 7 }, (_, index) => (
+              <div key={index}>
+                <span className="wt-recent-skeleton" />
+                <span className="wt-recent-skeleton" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          Array.from({ length: 5 }, (_, index) => (
+            <div className="wt-recent-loading-row" key={index}>
+              <div>
+                <span className="wt-recent-skeleton wt-recent-skeleton-title" />
+                <span className="wt-recent-skeleton wt-recent-skeleton-meta" />
+              </div>
+              <span className="wt-recent-skeleton wt-recent-skeleton-action" />
+            </div>
+          ))
+        )}
+      </div>
+    </output>
+  );
 }
 export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
   const [query, setQuery] = useState<{ mode: RecentMatchMode; page: number; retry: number }>({
@@ -114,9 +149,7 @@ export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
         aria-busy={loading}
       >
         {loading ? (
-          <output className="wt-record-empty" aria-live="polite">
-            正在读取最近对局…
-          </output>
+          <RecentMatchesLoading />
         ) : current?.error ? (
           <div className="wt-recent-error" role="alert">
             <p>{current.error}</p>
@@ -133,7 +166,9 @@ export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
             {data.items.map((item) => (
               <li key={item.roomId}>
                 <div className="wt-recent-identity">
-                  <strong>{item.title || "地图名称待核验"}</strong>
+                  <strong className="wt-recent-mission-title">
+                    {item.title || "地图名称待核验"}
+                  </strong>
                   <span>
                     {matchTime(item.startAt)} · {statsModeNames[item.mode] || "模式待核验"} ·{" "}
                     {item.isCompleted ? "已结束" : "尚未结束"}
@@ -214,65 +249,106 @@ function RecentMatchDetailsDialog({
   const current = state.retry === retry ? state : null;
   const stats = current?.data?.stats;
   const url = recentReplayUrl(match.replayUrl);
-  const metrics = stats
-    ? ([
-        ["空中击毁", stats.kills],
-        ["地面击毁", stats.groundKills],
-        ["舰艇击毁", stats.navalKills],
-        ["助攻", stats.assists],
-        ["死亡", stats.deaths],
-        ["占点", stats.captureZone],
-        ["得分", stats.score],
-        ["伤害", stats.awardDamage],
-        ["规避导弹", stats.missileEvades],
-        ["拦截弹药", stats.shellInterceptions],
-      ] as const)
-    : [];
+  const metrics = [
+    ["得分", stats?.score],
+    ["空中击毁", stats?.kills],
+    ["地面击毁", stats?.groundKills],
+    ["舰艇击毁", stats?.navalKills],
+    ["助攻", stats?.assists],
+    ["死亡", stats?.deaths],
+    ["占点", stats?.captureZone],
+  ] as const;
+  const extraMetrics = [
+    ["伤害", stats?.awardDamage],
+    ["规避导弹", stats?.missileEvades],
+    ["拦截弹药", stats?.shellInterceptions],
+  ] as const;
   return (
     <Modal title={match.title || "对局详情"} close={close} className="wt-recent-details-modal">
       <div className="wt-recent-details-body">
-        <p>
-          {profile.nickname} · {statsModeNames[match.mode] || "模式待核验"}
-        </p>
-        <p>
-          {matchTime(match.startAt)}—{matchTime(match.endAt)}（北京时间）
-        </p>
-        <p className="wt-recent-note">对局 ID {match.roomId}</p>
+        <div className="wt-recent-battle-meta">
+          <span>{statsModeNames[match.mode] || "模式待核验"}</span>
+          <time>
+            {matchTime(match.startAt)}—{matchTime(match.endAt)}（北京时间）
+          </time>
+        </div>
+        <div className="wt-recent-player-heading">
+          <PlayerAvatar
+            url={profile.avatar}
+            name={profile.nickname}
+            frameKey={profile.avatarFrameKey}
+          />
+          <div>
+            <span className="wt-recent-note">个人战斗统计</span>
+            <strong>{profile.nickname}</strong>
+          </div>
+          {stats?.team != null && <span className="wt-recent-team">队伍 {stats.team}</span>}
+        </div>
         {!match.isCompleted ? (
           <p className="wt-record-empty">此对局尚未结束，最终统计暂不可用。</p>
         ) : !current ? (
-          <output aria-live="polite">正在读取该场最终统计…</output>
+          <RecentMatchesLoading details />
         ) : current.error ? (
-          <div role="alert">
+          <div className="wt-recent-error" role="alert">
             <p>{current.error}</p>
             <button type="button" className="quiet-button" onClick={() => setRetry((v) => v + 1)}>
               重试
             </button>
           </div>
         ) : (
-          <dl className="wt-recent-metrics">
-            {metrics.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{statsNumber(value)}</dd>
-              </div>
-            ))}
-          </dl>
+          <>
+            <section
+              className="wt-recent-scoreboard-scroll"
+              aria-label="个人战斗统计表，可横向滚动"
+              // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Allows keyboard users to scroll the statistics table.
+              tabIndex={0}
+            >
+              <table className="wt-recent-scoreboard">
+                <thead>
+                  <tr>
+                    {metrics.map(([label]) => (
+                      <th scope="col" key={label}>
+                        {label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    {metrics.map(([label, value]) => (
+                      <td key={label}>{statsNumber(value)}</td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+            <dl className="wt-recent-extra-metrics">
+              {extraMetrics.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{statsNumber(value)}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
         )}
-        <p className="wt-recent-note">
-          仅展示这位玩家的最终战斗统计。“—”表示未提供；胜负、银狮和研发收益保持未知。
-        </p>
-        {current?.data && (
-          <p className="wt-recent-note">
-            统计核对于 <RelativeTime value={current.data.fetchedAt} />
-          </p>
-        )}
+        <p className="wt-recent-earnings">官方录像未提供胜负、银狮及研发收益。</p>
+      </div>
+      <footer className="wt-recent-details-footer">
+        <div>
+          <span>战局 ID {match.roomId}</span>
+          {current?.data && (
+            <span>
+              更新于 <RelativeTime value={current.data.fetchedAt} />
+            </span>
+          )}
+        </div>
         {url && (
           <a href={url} target="_blank" rel="noreferrer">
             查看官方录像 ↗
           </a>
         )}
-      </div>
+      </footer>
     </Modal>
   );
 }
