@@ -27,6 +27,10 @@ const matchTime = (value: string | null) =>
 function errorText(error: unknown) {
   if (error instanceof StatsError && error.code === "REPLAY_AUTH_REQUIRED")
     return "官方录像服务暂不可用，请稍后重试。现有生涯战绩仍可查看。";
+  if (error instanceof TypeError)
+    return "对局服务连接失败，请稍后重试。";
+  if (error instanceof DOMException && error.name === "TimeoutError")
+    return "读取对局超时，请稍后重试。";
   return error instanceof Error ? error.message : "最近战绩读取失败，请重试。";
 }
 export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
