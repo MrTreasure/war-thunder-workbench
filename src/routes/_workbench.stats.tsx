@@ -11,7 +11,10 @@ export const Route = createFileRoute("/_workbench/stats")({
     uid:
       typeof search.uid === "string" && /^[0-9]{1,20}$/.test(search.uid) ? search.uid : undefined,
     player: typeof search.player === "string" ? search.player : undefined,
-    view: search.view === "report" || search.view === "rankings" ? search.view : undefined,
+    view:
+      search.view === "report" || search.view === "rankings" || search.view === "recent"
+        ? search.view
+        : undefined,
   }),
   component: lazyRouteComponent(() => import("../PlayerStats"), "PlayerStats"),
 });

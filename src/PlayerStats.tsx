@@ -1,3 +1,4 @@
+import { PlayerRecentMatches } from "./PlayerRecentMatches";
 import { PlayerAvatar as Avatar } from "./PlayerAvatar";
 import { GameTip } from "./components/GameTip";
 import { buildReportRequest } from "./player-report-request";
@@ -557,7 +558,8 @@ export function PlayerStats() {
     const c = new AbortController(),
       active = requests.current;
     active.add(c);
-    const openingPlayer = !!(route.player || (route.snapshot && route.uid)) && !resumedQuery.current;
+    const openingPlayer =
+      !!(route.player || (route.snapshot && route.uid)) && !resumedQuery.current;
     if (openingPlayer) setBusyAction("query");
     void Promise.all([readPublicResource<StatsConfig>("config", c.signal), refreshSession()])
       .then(async ([cfg]) => {
@@ -1086,31 +1088,34 @@ export function PlayerStats() {
                     </>
                   ),
                 },
+                { value: "recent", label: "最近战绩" },
               ]}
               onValueChange={changeTab}
             />
-            <GameTabs
-              id="stats-mode"
-              panelId="stats-results"
-              className="wt-record-modes"
-              label="战斗模式"
-              value={mode}
-              items={profile.modes.map((m) => ({
-                value: m.id,
-                label: statsModeNames[m.id],
-                disabled:
-                  tab === "report" &&
-                  (busy ||
-                    exportBusy ||
-                    (!!report && ["queued", "running"].includes(report.status))),
-              }))}
-              onValueChange={(value) => {
-                setMode(value);
-                setViewingHistory(false);
-                setVehiclePage(1);
-                setReport(null);
-              }}
-            />
+            {tab !== "recent" && (
+              <GameTabs
+                id="stats-mode"
+                panelId="stats-results"
+                className="wt-record-modes"
+                label="战斗模式"
+                value={mode}
+                items={profile.modes.map((m) => ({
+                  value: m.id,
+                  label: statsModeNames[m.id],
+                  disabled:
+                    tab === "report" &&
+                    (busy ||
+                      exportBusy ||
+                      (!!report && ["queued", "running"].includes(report.status))),
+                }))}
+                onValueChange={(value) => {
+                  setMode(value);
+                  setViewingHistory(false);
+                  setVehiclePage(1);
+                  setReport(null);
+                }}
+              />
+            )}
           </div>
           <div
             className="wt-record-results"
@@ -1132,7 +1137,12 @@ export function PlayerStats() {
               mode={mode}
               active={tab === "rankings"}
             />
-            {tab === "rankings" ? null : !active ? (
+            {tab === "recent" ? (
+              <PlayerRecentMatches
+                key={`${identityVersion}:${profile.snapshotId}:${profile.uid}`}
+                profile={profile}
+              />
+            ) : tab === "rankings" ? null : !active ? (
               <p className="wt-record-empty">这位玩家还没有可展示的出击记录。</p>
             ) : tab === "overview" ? (
               <>

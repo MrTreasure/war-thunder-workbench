@@ -1,0 +1,274 @@
+import { useEffect, useState } from "react";
+import { Modal } from "./Modal";
+import { GameTabs } from "./components/GameTabs";
+import { RelativeTime } from "./RelativeTime";
+import { StatsError, statsModeNames, statsNumber, type PlayerProfile } from "./player-stats-api";
+import {
+  readRecentMatches,
+  readRecentMatchDetails,
+  recentReplayUrl,
+  type RecentMatch,
+  type RecentMatches,
+  type RecentMatchDetails,
+  type RecentMatchMode,
+} from "./player-recent-matches-api";
+import "./player-recent-matches.css";
+
+const matchTime = (value: string | null) =>
+  value && Number.isFinite(Date.parse(value))
+    ? new Date(value).toLocaleString("zh-CN", {
+        timeZone: "Asia/Shanghai",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    : "未知";
+function errorText(error: unknown) {
+  if (error instanceof StatsError && error.code === "REPLAY_AUTH_REQUIRED")
+    return "官方录像服务暂不可用，请稍后重试。现有生涯战绩仍可查看。";
+  return error instanceof Error ? error.message : "最近战绩读取失败，请重试。";
+}
+export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
+  const [query, setQuery] = useState<{ mode: RecentMatchMode; page: number; retry: number }>({
+    mode: "all",
+    page: 1,
+    retry: 0,
+  });
+  const key = `${profile.snapshotId}:${query.mode}:${query.page}:${query.retry}`;
+  const [state, setState] = useState<{ key: string; data: RecentMatches | null; error: string }>({
+    key: "",
+    data: null,
+    error: "",
+  });
+  const [selected, setSelected] = useState<RecentMatch | null>(null);
+  useEffect(() => {
+    if (profile.localOnly) return;
+    const controller = new AbortController();
+    void readRecentMatches(
+      profile.snapshotId,
+      profile.uid,
+      query.page,
+      query.mode,
+      controller.signal,
+    )
+      .then((data) => {
+        if (!controller.signal.aborted) setState({ key, data, error: "" });
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) setState({ key, data: null, error: errorText(error) });
+      });
+    return () => controller.abort();
+  }, [key, profile.snapshotId, profile.uid, profile.localOnly, query.page, query.mode]);
+  const current = state.key === key ? state : null;
+  const loading = !current && !profile.localOnly;
+  const data = current?.data;
+  if (profile.localOnly)
+    return <p className="wt-record-empty">此记录来自本机缓存，请先刷新玩家资料后查看最近战绩。</p>;
+  return (
+    <section className="wt-record-panel wt-recent-matches" aria-label="最近战绩">
+      <div className="wt-recent-toolbar">
+        <GameTabs
+          id="recent-match-mode"
+          panelId="recent-match-data"
+          label="最近对局模式"
+          value={query.mode}
+          items={[
+            { value: "all", label: "全部模式" },
+            { value: "ab", label: "街机" },
+            { value: "rb", label: "历史" },
+            { value: "sb", label: "全真" },
+          ]}
+          onValueChange={(value) => {
+            setQuery((q) => ({ ...q, mode: value as RecentMatchMode, page: 1 }));
+            setSelected(null);
+          }}
+        />
+        <button
+          type="button"
+          className="quiet-button"
+          disabled={loading}
+          onClick={() => setQuery((q) => ({ ...q, retry: q.retry + 1 }))}
+        >
+          刷新列表
+        </button>
+      </div>
+      <p className="wt-recent-note">
+        来自官方普通对局录像目录，按页读取可用记录；不代表完整生涯历史。时间为北京时间，胜负及研发收益暂未提供。
+      </p>
+      {data && (
+        <p className="wt-recent-note">
+          核对于 <RelativeTime value={data.fetchedAt} />
+          {data.status === "stale" ? " · 正在展示此前记录" : ""}
+          {data.total === null ? "" : ` · 共 ${data.total} 场`}
+        </p>
+      )}
+      <div
+        id="recent-match-data"
+        role="tabpanel"
+        aria-labelledby={`recent-match-mode-${query.mode}-tab`}
+        aria-busy={loading}
+      >
+        {loading ? (
+          <output className="wt-record-empty" aria-live="polite">
+            正在读取最近对局…
+          </output>
+        ) : current?.error ? (
+          <div className="wt-recent-error" role="alert">
+            <p>{current.error}</p>
+            <button
+              type="button"
+              className="quiet-button"
+              onClick={() => setQuery((q) => ({ ...q, retry: q.retry + 1 }))}
+            >
+              重试
+            </button>
+          </div>
+        ) : data?.items.length ? (
+          <ul className="wt-recent-list">
+            {data.items.map((item) => (
+              <li key={item.roomId}>
+                <div className="wt-recent-identity">
+                  <strong>{item.title || "地图名称待核验"}</strong>
+                  <span>
+                    {matchTime(item.startAt)} · {statsModeNames[item.mode] || "模式待核验"} ·{" "}
+                    {item.isCompleted ? "已结束" : "尚未结束"}
+                  </span>
+                  <span>对局 ID {item.roomId}</span>
+                </div>
+                <button
+                  type="button"
+                  className="wt-recent-text-button"
+                  onClick={() => setSelected(item)}
+                >
+                  查看详情
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="wt-record-empty">官方录像目录暂未返回该玩家在此模式下的对局。</p>
+        )}
+        <nav className="wt-recent-pages" aria-label="最近战绩分页">
+          <button
+            type="button"
+            className="quiet-button"
+            disabled={loading || query.page <= 1}
+            onClick={() => setQuery((q) => ({ ...q, page: q.page - 1 }))}
+          >
+            上一页
+          </button>
+          <span>第 {query.page} 页</span>
+          <button
+            type="button"
+            className="quiet-button"
+            disabled={loading || !data?.hasMore}
+            onClick={() => setQuery((q) => ({ ...q, page: q.page + 1 }))}
+          >
+            下一页
+          </button>
+        </nav>
+      </div>
+      {selected && (
+        <RecentMatchDetailsDialog
+          key={selected.roomId}
+          profile={profile}
+          match={selected}
+          close={() => setSelected(null)}
+        />
+      )}
+    </section>
+  );
+}
+function RecentMatchDetailsDialog({
+  profile,
+  match,
+  close,
+}: {
+  profile: PlayerProfile;
+  match: RecentMatch;
+  close: () => void;
+}) {
+  const [retry, setRetry] = useState(0);
+  const [state, setState] = useState<{
+    retry: number;
+    data: RecentMatchDetails | null;
+    error: string;
+  }>({ retry: -1, data: null, error: "" });
+  useEffect(() => {
+    if (!match.isCompleted) return;
+    const controller = new AbortController();
+    void readRecentMatchDetails(profile.snapshotId, profile.uid, match.roomId, controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) setState({ retry, data, error: "" });
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) setState({ retry, data: null, error: errorText(error) });
+      });
+    return () => controller.abort();
+  }, [profile.snapshotId, profile.uid, match.roomId, match.isCompleted, retry]);
+  const current = state.retry === retry ? state : null;
+  const stats = current?.data?.stats;
+  const url = recentReplayUrl(match.replayUrl);
+  const metrics = stats
+    ? ([
+        ["空中击毁", stats.kills],
+        ["地面击毁", stats.groundKills],
+        ["舰艇击毁", stats.navalKills],
+        ["助攻", stats.assists],
+        ["死亡", stats.deaths],
+        ["占点", stats.captureZone],
+        ["得分", stats.score],
+        ["伤害", stats.awardDamage],
+        ["规避导弹", stats.missileEvades],
+        ["拦截弹药", stats.shellInterceptions],
+      ] as const)
+    : [];
+  return (
+    <Modal title={match.title || "对局详情"} close={close} className="wt-recent-details-modal">
+      <div className="wt-recent-details-body">
+        <p>
+          {profile.nickname} · {statsModeNames[match.mode] || "模式待核验"}
+        </p>
+        <p>
+          {matchTime(match.startAt)}—{matchTime(match.endAt)}（北京时间）
+        </p>
+        <p className="wt-recent-note">对局 ID {match.roomId}</p>
+        {!match.isCompleted ? (
+          <p className="wt-record-empty">此对局尚未结束，最终统计暂不可用。</p>
+        ) : !current ? (
+          <output aria-live="polite">正在读取该场最终统计…</output>
+        ) : current.error ? (
+          <div role="alert">
+            <p>{current.error}</p>
+            <button type="button" className="quiet-button" onClick={() => setRetry((v) => v + 1)}>
+              重试
+            </button>
+          </div>
+        ) : (
+          <dl className="wt-recent-metrics">
+            {metrics.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{statsNumber(value)}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <p className="wt-recent-note">
+          仅展示这位玩家的最终战斗统计。“—”表示未提供；胜负、银狮和研发收益保持未知。
+        </p>
+        {current?.data && (
+          <p className="wt-recent-note">
+            统计核对于 <RelativeTime value={current.data.fetchedAt} />
+          </p>
+        )}
+        {url && (
+          <a href={url} target="_blank" rel="noreferrer">
+            查看官方录像 ↗
+          </a>
+        )}
+      </div>
+    </Modal>
+  );
+}
