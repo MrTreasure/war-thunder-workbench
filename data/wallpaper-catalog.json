@@ -18,6 +18,17 @@
   },
   "updates": [
     {
+      "id": "update-10323",
+      "title": "Eagle’s Shadow",
+      "version": null,
+      "announcedAt": "2026-11-11",
+      "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+      "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+      "checkedAt": "2026-11-11T10:55:42.403Z",
+      "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222",
+      "wallpaperCount": 1
+    },
+    {
       "id": "update-10229",
       "title": "Sky Odyssey",
       "version": null,
@@ -576,6 +587,46 @@
     }
   ],
   "backgrounds": [
+    {
+      "id": "bg-6033dca7e7",
+      "title": "Eagle’s Shadow",
+      "category": "mixed",
+      "era": "modern",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/3840x2160_eagles_shadow_logo_eng_a89087a139766677f2231f0380bd08d6.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_eagles_shadow_logo_eng_61449190f5ec1ef8821c8fc105b21834.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+      "checkedAt": "2026-11-11T10:55:42.403Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_eagles_shadow_logo_eng_61449190f5ec1ef8821c8fc105b21834.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/2560x1440_eagles_shadow_logo_eng_411a83f1f3d700978ffb5ee4b0719735.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/3840x2160_eagles_shadow_logo_eng_a89087a139766677f2231f0380bd08d6.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit wallpaper download links on the official update announcement"
+    },
     {
       "id": "bg-f43b8ea30f",
       "title": "装甲前线 · 帕特里亚",
