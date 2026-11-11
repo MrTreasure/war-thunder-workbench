@@ -5,7 +5,6 @@ import {
   memo,
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -294,17 +293,20 @@ const AccountWorkspace = memo(function AccountWorkspace({
       document.removeEventListener("visibilitychange", refresh);
     };
   }, [userId, load, refreshOwnedGarage]);
-  function save(key: string, value: unknown) {
-    const s = current.current.snapshot;
-    if (!outboxReady.current) throw Error("正在准备本机同步队列，请稍后重试。");
-    if (!userId || !s || !s.consented)
-      throw Error("请先在用户名菜单的云端数据中同意协议并完成同步。");
-    if (!workspaceKey(key)) throw Error("此数据不支持云端保存。");
-    const prior = current.current.pending[key];
-    const revision = prior?.revision ?? s.documents.find((d) => d.key === key)?.revision ?? 0;
-    storePending({ ...current.current.pending, [key]: { value, revision } });
-    setError("");
-  }
+  const save = useCallback(
+    (key: string, value: unknown) => {
+      const s = current.current.snapshot;
+      if (!outboxReady.current) throw Error("正在准备本机同步队列，请稍后重试。");
+      if (!userId || !s || !s.consented)
+        throw Error("请先在用户名菜单的云端数据中同意协议并完成同步。");
+      if (!workspaceKey(key)) throw Error("此数据不支持云端保存。");
+      const prior = current.current.pending[key];
+      const revision = prior?.revision ?? s.documents.find((d) => d.key === key)?.revision ?? 0;
+      storePending({ ...current.current.pending, [key]: { value, revision } });
+      setError("");
+    },
+    [userId, storePending],
+  );
   const drain = useCallback(async () => {
     if (
       !outboxReady.current ||
@@ -429,8 +431,13 @@ const AccountWorkspace = memo(function AccountWorkspace({
     () => new Set((boundVehicles || []).map((v) => v.id)),
     [boundVehicles],
   );
-  const documents = Object.fromEntries((snapshot?.documents || []).map((d) => [d.key, d]));
-  for (const [key, v] of Object.entries(pending)) documents[key] = { key, ...v };
+  const documents = useMemo(() => {
+    const merged: Record<string, WorkspaceDocument> = Object.fromEntries(
+      (snapshot?.documents || []).map((d) => [d.key, d]),
+    );
+    for (const [key, v] of Object.entries(pending)) merged[key] = { key, ...v };
+    return merged;
+  }, [snapshot?.documents, pending]);
   const status = !userId
     ? "仅本地保存"
     : error
@@ -476,7 +483,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  useLayoutEffect(() => {
+  useEffect(() => {
     publish({
       userId,
       ready: !!snapshot,
@@ -492,7 +499,19 @@ const AccountWorkspace = memo(function AccountWorkspace({
       syncOwnedGarage,
       open: () => setOpen(true),
     });
-  });
+  }, [
+    userId,
+    snapshot,
+    documents,
+    ownedVehicleIds,
+    status,
+    error,
+    save,
+    load,
+    publish,
+    refreshOwnedGarage,
+    syncOwnedGarage,
+  ]);
   return (
     <>
       {open && userId && (
