@@ -5,6 +5,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import type { DataFile } from "./data-loader";
 import type { DataManifest } from "./models";
+import { isCatalogManifestSize } from "./catalog-transport-limits";
 
 const encoder = new TextEncoder();
 type Pointer = {
@@ -91,9 +92,7 @@ export async function readRemoteCatalog(signal?: AbortSignal): Promise<DataManif
         /^war-thunder\/catalog\/manifest\.[a-f0-9]{16}\.js$/.test(pointer.manifest?.path || "")
       )) ||
     !/^[a-f0-9]{64}$/.test(pointer.manifest.sha256) ||
-    !Number.isSafeInteger(pointer.manifest.bytes) ||
-    pointer.manifest.bytes < 1 ||
-    pointer.manifest.bytes > 65536
+    !isCatalogManifestSize(pointer.manifest.bytes)
   )
     throw new Error("资料版本索引无效。");
   if (remembered?.commit === pointer.commit) return remembered.manifest;

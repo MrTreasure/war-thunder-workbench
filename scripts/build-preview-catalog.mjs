@@ -2,6 +2,7 @@
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
+import { isCatalogManifestSize } from "../src/catalog-transport-limits.ts";
 const root = resolve(import.meta.dirname, ".."),
   directory = resolve(root, "dist/preview-catalog");
 const manifest = JSON.parse(await readFile(resolve(root, "src/generated/manifest.json"), "utf8"));
@@ -21,6 +22,8 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
 }
 const index = `export default ${JSON.stringify(manifest)};\n`,
   indexFile = `manifest.${sha(index).slice(0, 16)}.js`;
+if (!isCatalogManifestSize(Buffer.byteLength(index)))
+  throw Error("Preview manifest exceeds the frontend manifest size limit");
 await writeFile(resolve(directory, indexFile), index);
 await writeFile(resolve(directory, "manifest.js"), index);
 await writeFile(
