@@ -4,11 +4,11 @@
     "usa": {
       "key": "country-usa",
       "format": "csv-js-v1",
-      "file": "country-usa.12eaa449654ce3d0.js",
-      "sha256": "c08573353d1e4f68637b1c1bfb325748bded36e1b18919ea28a7184ebe9e4491",
-      "bytes": 3180736,
-      "transportSha256": "12eaa449654ce3d0cf92160d1c8bf0367dd571cdb7e54010f784ad16be4238dc",
-      "transportBytes": 3239255,
+      "file": "country-usa.b4d778fed6a01261.js",
+      "sha256": "9f440a22e8b388beface8562ebf86c0153de5dca6fedf5ca154c945371d8acf6",
+      "bytes": 3198304,
+      "transportSha256": "b4d778fed6a012619e1d80aa39e4fc55f90391346a1fa80351711a719c180e2f",
+      "transportBytes": 3256986,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -42,7 +42,30 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "ussr_btr_90_2004",
+                "it_lancia_flak38",
+                "it_v_4_straussler",
+                "us_stingray_2",
+                "germ_leopard_2a8",
+                "sw_pv_m39",
+                "sw_leopard_2a8no",
+                "uk_olifant_optimering",
+                "fr_prtl",
+                "jp_bmp_3f",
+                "cn_zbd_04"
+              ]
+            }
+          ]
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
@@ -74,7 +97,28 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "f_15ex",
+                "f_15ia",
+                "fa_18d_late",
+                "saab_jas39_pre_serie",
+                "b_33_indonesia",
+                "firefly_mk1_thailand",
+                "fulmar_mk2",
+                "su_15tm",
+                "q_5d"
+              ]
+            }
+          ]
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
@@ -92,7 +136,28 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "uk_battleship_duke_of_york",
+                "ussr_destroyer_vifor_class_lyogkiy",
+                "germ_battleship_pr_h39",
+                "ussr_battleship_imperator_nikolai_pervyi",
+                "it_destroyer_audace",
+                "fr_destroyer_le_hardi_class_le_hardi",
+                "us_erie_class",
+                "jp_cruiser_takao",
+                "uk_cruiser_danae_class"
+              ]
+            }
+          ]
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
@@ -110,7 +175,21 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "fr_vc1",
+                "fr_l990_monitor"
+              ]
+            }
+          ]
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
@@ -129,18 +208,31 @@
                 "checkedAt": "2026-10-29T12:47:54.929Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "aw_249_pre_serie"
+              ]
+            }
+          ]
         }
       }
     },
     "germany": {
       "key": "country-germany",
       "format": "csv-js-v1",
-      "file": "country-germany.7f4be048d1c61320.js",
-      "sha256": "ecbc412008ca51bd6181636098e16e1e589ee7a742ffdc768be3c7e30b6a4623",
-      "bytes": 3015452,
-      "transportSha256": "7f4be048d1c613209452cbc133426e19b6570bbc120d486f88c04528af838094",
-      "transportBytes": 3071696,
+      "file": "country-germany.c41924a021df88ea.js",
+      "sha256": "3cbd622a3d8c6e81d4d8656ca4b500defbe58689899139b1a8be1888db50922e",
+      "bytes": 3031641,
+      "transportSha256": "c41924a021df88ea799fc6528337765a8b41576af9771a34934b8f273b240d22",
+      "transportBytes": 3088051,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -174,7 +266,30 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "ussr_btr_90_2004",
+                "it_lancia_flak38",
+                "it_v_4_straussler",
+                "us_stingray_2",
+                "germ_leopard_2a8",
+                "sw_pv_m39",
+                "sw_leopard_2a8no",
+                "uk_olifant_optimering",
+                "fr_prtl",
+                "jp_bmp_3f",
+                "cn_zbd_04"
+              ]
+            }
+          ]
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
@@ -206,7 +321,28 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "f_15ex",
+                "f_15ia",
+                "fa_18d_late",
+                "saab_jas39_pre_serie",
+                "b_33_indonesia",
+                "firefly_mk1_thailand",
+                "fulmar_mk2",
+                "su_15tm",
+                "q_5d"
+              ]
+            }
+          ]
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
@@ -224,7 +360,28 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "uk_battleship_duke_of_york",
+                "ussr_destroyer_vifor_class_lyogkiy",
+                "germ_battleship_pr_h39",
+                "ussr_battleship_imperator_nikolai_pervyi",
+                "it_destroyer_audace",
+                "fr_destroyer_le_hardi_class_le_hardi",
+                "us_erie_class",
+                "jp_cruiser_takao",
+                "uk_cruiser_danae_class"
+              ]
+            }
+          ]
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
@@ -242,7 +399,21 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "fr_vc1",
+                "fr_l990_monitor"
+              ]
+            }
+          ]
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
@@ -261,18 +432,31 @@
                 "checkedAt": "2026-10-29T12:47:54.929Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "aw_249_pre_serie"
+              ]
+            }
+          ]
         }
       }
     },
     "ussr": {
       "key": "country-ussr",
       "format": "csv-js-v1",
-      "file": "country-ussr.44d78b53b2652e0e.js",
-      "sha256": "849330973c0b85db6c96d79ebf3182eacbd047e19eebf71578b764c5ae76ed6b",
-      "bytes": 3258384,
-      "transportSha256": "44d78b53b2652e0e51ac682469a7d8c9e9023e7de96362524d08e2fd426250ef",
-      "transportBytes": 3319205,
+      "file": "country-ussr.0d7d50b79db7a794.js",
+      "sha256": "59548896b3bba328c1cc88c1381d45fbb625157c7d1f622ba9cc9243c7736506",
+      "bytes": 3281122,
+      "transportSha256": "0d7d50b79db7a794d47fbd1551903ea72dded64bf2e64907666ed05a7abfc639",
+      "transportBytes": 3342151,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -306,7 +490,30 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "ussr_btr_90_2004",
+                "it_lancia_flak38",
+                "it_v_4_straussler",
+                "us_stingray_2",
+                "germ_leopard_2a8",
+                "sw_pv_m39",
+                "sw_leopard_2a8no",
+                "uk_olifant_optimering",
+                "fr_prtl",
+                "jp_bmp_3f",
+                "cn_zbd_04"
+              ]
+            }
+          ]
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
@@ -338,7 +545,28 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "f_15ex",
+                "f_15ia",
+                "fa_18d_late",
+                "saab_jas39_pre_serie",
+                "b_33_indonesia",
+                "firefly_mk1_thailand",
+                "fulmar_mk2",
+                "su_15tm",
+                "q_5d"
+              ]
+            }
+          ]
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
@@ -356,7 +584,28 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "uk_battleship_duke_of_york",
+                "ussr_destroyer_vifor_class_lyogkiy",
+                "germ_battleship_pr_h39",
+                "ussr_battleship_imperator_nikolai_pervyi",
+                "it_destroyer_audace",
+                "fr_destroyer_le_hardi_class_le_hardi",
+                "us_erie_class",
+                "jp_cruiser_takao",
+                "uk_cruiser_danae_class"
+              ]
+            }
+          ]
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
@@ -374,7 +623,21 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "fr_vc1",
+                "fr_l990_monitor"
+              ]
+            }
+          ]
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
@@ -393,18 +656,31 @@
                 "checkedAt": "2026-10-29T12:47:54.929Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "aw_249_pre_serie"
+              ]
+            }
+          ]
         }
       }
     },
     "britain": {
       "key": "country-britain",
       "format": "csv-js-v1",
-      "file": "country-britain.50c3e2fa3024377b.js",
-      "sha256": "795a004d23cae9efcab95d55e987bf24eee39dd435d2633a4894d888ffad48e5",
-      "bytes": 2839719,
-      "transportSha256": "50c3e2fa3024377b9706e239da31e49214013e26462980cbd854bddcffe46c18",
-      "transportBytes": 2892273,
+      "file": "country-britain.a77e3e919c72340d.js",
+      "sha256": "d5459285a0e68d4497c269586c4e3bfb2a0092246a0a8de1fcd1e2c25a79baea",
+      "bytes": 2856174,
+      "transportSha256": "a77e3e919c72340d2b62171fd15dede13b3e8b0e7bfa213d5f51b4785e9e2b7e",
+      "transportBytes": 2908886,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -438,7 +714,30 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "ussr_btr_90_2004",
+                "it_lancia_flak38",
+                "it_v_4_straussler",
+                "us_stingray_2",
+                "germ_leopard_2a8",
+                "sw_pv_m39",
+                "sw_leopard_2a8no",
+                "uk_olifant_optimering",
+                "fr_prtl",
+                "jp_bmp_3f",
+                "cn_zbd_04"
+              ]
+            }
+          ]
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
@@ -470,7 +769,28 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "f_15ex",
+                "f_15ia",
+                "fa_18d_late",
+                "saab_jas39_pre_serie",
+                "b_33_indonesia",
+                "firefly_mk1_thailand",
+                "fulmar_mk2",
+                "su_15tm",
+                "q_5d"
+              ]
+            }
+          ]
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
@@ -488,7 +808,28 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "uk_battleship_duke_of_york",
+                "ussr_destroyer_vifor_class_lyogkiy",
+                "germ_battleship_pr_h39",
+                "ussr_battleship_imperator_nikolai_pervyi",
+                "it_destroyer_audace",
+                "fr_destroyer_le_hardi_class_le_hardi",
+                "us_erie_class",
+                "jp_cruiser_takao",
+                "uk_cruiser_danae_class"
+              ]
+            }
+          ]
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
@@ -506,7 +847,21 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "fr_vc1",
+                "fr_l990_monitor"
+              ]
+            }
+          ]
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
@@ -525,18 +880,31 @@
                 "checkedAt": "2026-10-29T12:47:54.929Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "aw_249_pre_serie"
+              ]
+            }
+          ]
         }
       }
     },
     "japan": {
       "key": "country-japan",
       "format": "csv-js-v1",
-      "file": "country-japan.cc6b6881ed93baa6.js",
-      "sha256": "5ab1c7581b69871ccbfd97101d82c845b026dfa507c7c40217dd7924ab9ca01f",
-      "bytes": 2190945,
-      "transportSha256": "cc6b6881ed93baa6f4abe7bf6fc5d92b72808810125c9507976c6212798a25f7",
-      "transportBytes": 2232195,
+      "file": "country-japan.fe4a861247a23eee.js",
+      "sha256": "3f4760c9a5ef8e7a757224eb19c2eff234768f195207b5b3de4514e4d9cd1c7c",
+      "bytes": 2216565,
+      "transportSha256": "fe4a861247a23eee59e65d7d28eeda4379dccf029077679a7fc97652e1c0f41b",
+      "transportBytes": 2258049,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -570,7 +938,30 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "ussr_btr_90_2004",
+                "it_lancia_flak38",
+                "it_v_4_straussler",
+                "us_stingray_2",
+                "germ_leopard_2a8",
+                "sw_pv_m39",
+                "sw_leopard_2a8no",
+                "uk_olifant_optimering",
+                "fr_prtl",
+                "jp_bmp_3f",
+                "cn_zbd_04"
+              ]
+            }
+          ]
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
@@ -602,7 +993,28 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "f_15ex",
+                "f_15ia",
+                "fa_18d_late",
+                "saab_jas39_pre_serie",
+                "b_33_indonesia",
+                "firefly_mk1_thailand",
+                "fulmar_mk2",
+                "su_15tm",
+                "q_5d"
+              ]
+            }
+          ]
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
@@ -620,7 +1032,28 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "uk_battleship_duke_of_york",
+                "ussr_destroyer_vifor_class_lyogkiy",
+                "germ_battleship_pr_h39",
+                "ussr_battleship_imperator_nikolai_pervyi",
+                "it_destroyer_audace",
+                "fr_destroyer_le_hardi_class_le_hardi",
+                "us_erie_class",
+                "jp_cruiser_takao",
+                "uk_cruiser_danae_class"
+              ]
+            }
+          ]
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
@@ -638,7 +1071,21 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "fr_vc1",
+                "fr_l990_monitor"
+              ]
+            }
+          ]
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
@@ -657,18 +1104,31 @@
                 "checkedAt": "2026-10-29T12:47:54.929Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "aw_249_pre_serie"
+              ]
+            }
+          ]
         }
       }
     },
     "china": {
       "key": "country-china",
       "format": "csv-js-v1",
-      "file": "country-china.97b3dcde5eb2465d.js",
-      "sha256": "5ad60440d86b7e95a46c513d50d972ce03db53a82d2d757f3f599c1f9deaa2be",
-      "bytes": 1626773,
-      "transportSha256": "97b3dcde5eb2465d1fac52c2bed018b9e6497d0eb2bd176b44a6dd5a3daa937b",
-      "transportBytes": 1661727,
+      "file": "country-china.ea29f866233d836d.js",
+      "sha256": "6b3660f45bdf3703500ff1dfb850ff9bd46427bf8c5582bab2bf81829a2719b3",
+      "bytes": 1635982,
+      "transportSha256": "ea29f866233d836de245eed15540177ef068752df872506962aeb3506e9580fa",
+      "transportBytes": 1671020,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -702,7 +1162,30 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "ussr_btr_90_2004",
+                "it_lancia_flak38",
+                "it_v_4_straussler",
+                "us_stingray_2",
+                "germ_leopard_2a8",
+                "sw_pv_m39",
+                "sw_leopard_2a8no",
+                "uk_olifant_optimering",
+                "fr_prtl",
+                "jp_bmp_3f",
+                "cn_zbd_04"
+              ]
+            }
+          ]
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
@@ -734,7 +1217,28 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "f_15ex",
+                "f_15ia",
+                "fa_18d_late",
+                "saab_jas39_pre_serie",
+                "b_33_indonesia",
+                "firefly_mk1_thailand",
+                "fulmar_mk2",
+                "su_15tm",
+                "q_5d"
+              ]
+            }
+          ]
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
@@ -752,7 +1256,28 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "uk_battleship_duke_of_york",
+                "ussr_destroyer_vifor_class_lyogkiy",
+                "germ_battleship_pr_h39",
+                "ussr_battleship_imperator_nikolai_pervyi",
+                "it_destroyer_audace",
+                "fr_destroyer_le_hardi_class_le_hardi",
+                "us_erie_class",
+                "jp_cruiser_takao",
+                "uk_cruiser_danae_class"
+              ]
+            }
+          ]
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
@@ -770,7 +1295,21 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "fr_vc1",
+                "fr_l990_monitor"
+              ]
+            }
+          ]
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
@@ -789,18 +1328,31 @@
                 "checkedAt": "2026-10-29T12:47:54.929Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "aw_249_pre_serie"
+              ]
+            }
+          ]
         }
       }
     },
     "italy": {
       "key": "country-italy",
       "format": "csv-js-v1",
-      "file": "country-italy.2017907c44a65efa.js",
-      "sha256": "3b687863c7848fcc6cb4ed8d4376df99ce467aae3a86176a867ba795b9b78d45",
-      "bytes": 2160094,
-      "transportSha256": "2017907c44a65efa948a8cb44004108ba76305e26da7883ef1d47a0f8c73e616",
-      "transportBytes": 2201320,
+      "file": "country-italy.1dc611864c3d7c07.js",
+      "sha256": "0728794e54b47c70280f6a18a3df8f6dc1cd0206ef2ab0ddd20adc5db59bcef1",
+      "bytes": 2183978,
+      "transportSha256": "1dc611864c3d7c07a8266122727b559583394c38b730a92331455fd6dd92953d",
+      "transportBytes": 2225440,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -834,7 +1386,30 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "ussr_btr_90_2004",
+                "it_lancia_flak38",
+                "it_v_4_straussler",
+                "us_stingray_2",
+                "germ_leopard_2a8",
+                "sw_pv_m39",
+                "sw_leopard_2a8no",
+                "uk_olifant_optimering",
+                "fr_prtl",
+                "jp_bmp_3f",
+                "cn_zbd_04"
+              ]
+            }
+          ]
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
@@ -866,7 +1441,28 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "f_15ex",
+                "f_15ia",
+                "fa_18d_late",
+                "saab_jas39_pre_serie",
+                "b_33_indonesia",
+                "firefly_mk1_thailand",
+                "fulmar_mk2",
+                "su_15tm",
+                "q_5d"
+              ]
+            }
+          ]
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
@@ -884,7 +1480,28 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "uk_battleship_duke_of_york",
+                "ussr_destroyer_vifor_class_lyogkiy",
+                "germ_battleship_pr_h39",
+                "ussr_battleship_imperator_nikolai_pervyi",
+                "it_destroyer_audace",
+                "fr_destroyer_le_hardi_class_le_hardi",
+                "us_erie_class",
+                "jp_cruiser_takao",
+                "uk_cruiser_danae_class"
+              ]
+            }
+          ]
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
@@ -902,7 +1519,21 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "fr_vc1",
+                "fr_l990_monitor"
+              ]
+            }
+          ]
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
@@ -921,18 +1552,31 @@
                 "checkedAt": "2026-10-29T12:47:54.929Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "aw_249_pre_serie"
+              ]
+            }
+          ]
         }
       }
     },
     "france": {
       "key": "country-france",
       "format": "csv-js-v1",
-      "file": "country-france.73d6dcee863d8fa7.js",
-      "sha256": "bff83ccdc23bcdaa8afc25734915ddec76d6945e4b1ca77b50087102723fc448",
-      "bytes": 2133083,
-      "transportSha256": "73d6dcee863d8fa7dfbdb8e4a0e177effcfc62aca167de138f3d13f82e6a8119",
-      "transportBytes": 2173898,
+      "file": "country-france.176f85df2a614e7a.js",
+      "sha256": "a8a592c429db86b8f23e57bc548a5d2326415759242a2625357a40e0cea5c8f6",
+      "bytes": 2153343,
+      "transportSha256": "176f85df2a614e7a8c206def86a7aad8a91490bc45932a25f472de01db1643b3",
+      "transportBytes": 2194352,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -966,7 +1610,30 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "ussr_btr_90_2004",
+                "it_lancia_flak38",
+                "it_v_4_straussler",
+                "us_stingray_2",
+                "germ_leopard_2a8",
+                "sw_pv_m39",
+                "sw_leopard_2a8no",
+                "uk_olifant_optimering",
+                "fr_prtl",
+                "jp_bmp_3f",
+                "cn_zbd_04"
+              ]
+            }
+          ]
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
@@ -998,7 +1665,28 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "f_15ex",
+                "f_15ia",
+                "fa_18d_late",
+                "saab_jas39_pre_serie",
+                "b_33_indonesia",
+                "firefly_mk1_thailand",
+                "fulmar_mk2",
+                "su_15tm",
+                "q_5d"
+              ]
+            }
+          ]
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
@@ -1016,7 +1704,28 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "uk_battleship_duke_of_york",
+                "ussr_destroyer_vifor_class_lyogkiy",
+                "germ_battleship_pr_h39",
+                "ussr_battleship_imperator_nikolai_pervyi",
+                "it_destroyer_audace",
+                "fr_destroyer_le_hardi_class_le_hardi",
+                "us_erie_class",
+                "jp_cruiser_takao",
+                "uk_cruiser_danae_class"
+              ]
+            }
+          ]
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
@@ -1034,7 +1743,21 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "fr_vc1",
+                "fr_l990_monitor"
+              ]
+            }
+          ]
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
@@ -1053,18 +1776,31 @@
                 "checkedAt": "2026-10-29T12:47:54.929Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "aw_249_pre_serie"
+              ]
+            }
+          ]
         }
       }
     },
     "sweden": {
       "key": "country-sweden",
       "format": "csv-js-v1",
-      "file": "country-sweden.e4f50d6ef0933753.js",
-      "sha256": "c65ef36a673536cb0e88121d94cea4567006bde723352e226aa56b3b9c1951d5",
-      "bytes": 1346254,
-      "transportSha256": "e4f50d6ef093375304a1b5a03c60733644ac02de2eec54269a341e0d3e8fbf3e",
-      "transportBytes": 1375934,
+      "file": "country-sweden.88603dcc8c112f02.js",
+      "sha256": "7757e225cfb0a130a0cf6382659795a372120a669c348362b7f722695d748581",
+      "bytes": 1356539,
+      "transportSha256": "88603dcc8c112f02e286f14641d6927a693cbe4bdd1c41c1c78aa115d49e3eca",
+      "transportBytes": 1386318,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -1098,7 +1834,30 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "ussr_btr_90_2004",
+                "it_lancia_flak38",
+                "it_v_4_straussler",
+                "us_stingray_2",
+                "germ_leopard_2a8",
+                "sw_pv_m39",
+                "sw_leopard_2a8no",
+                "uk_olifant_optimering",
+                "fr_prtl",
+                "jp_bmp_3f",
+                "cn_zbd_04"
+              ]
+            }
+          ]
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
@@ -1130,7 +1889,28 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "f_15ex",
+                "f_15ia",
+                "fa_18d_late",
+                "saab_jas39_pre_serie",
+                "b_33_indonesia",
+                "firefly_mk1_thailand",
+                "fulmar_mk2",
+                "su_15tm",
+                "q_5d"
+              ]
+            }
+          ]
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
@@ -1148,7 +1928,28 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "uk_battleship_duke_of_york",
+                "ussr_destroyer_vifor_class_lyogkiy",
+                "germ_battleship_pr_h39",
+                "ussr_battleship_imperator_nikolai_pervyi",
+                "it_destroyer_audace",
+                "fr_destroyer_le_hardi_class_le_hardi",
+                "us_erie_class",
+                "jp_cruiser_takao",
+                "uk_cruiser_danae_class"
+              ]
+            }
+          ]
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
@@ -1166,7 +1967,21 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "fr_vc1",
+                "fr_l990_monitor"
+              ]
+            }
+          ]
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
@@ -1185,18 +2000,31 @@
                 "checkedAt": "2026-10-29T12:47:54.929Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "aw_249_pre_serie"
+              ]
+            }
+          ]
         }
       }
     },
     "israel": {
       "key": "country-israel",
       "format": "csv-js-v1",
-      "file": "country-israel.d13d5f0f9f7bb1ab.js",
-      "sha256": "c415e6edb1e894b0eb44d8cb7f234aada642985536ccdc386973a69f92673a7b",
-      "bytes": 1029880,
-      "transportSha256": "d13d5f0f9f7bb1aba51e59ae4a8b45e147572687c769aa96d2380e122cd70d5a",
-      "transportBytes": 1050392,
+      "file": "country-israel.635551939306b2ec.js",
+      "sha256": "5b0f6854e51fda0db42e54355e57dfc5b5a0ae704208f11ff8ae3607c0e5c02a",
+      "bytes": 1039007,
+      "transportSha256": "635551939306b2ecbf43da03e70f28f8b1d35d13f41fedc77fb07cea37e995bd",
+      "transportBytes": 1059614,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -1230,7 +2058,30 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "ussr_btr_90_2004",
+                "it_lancia_flak38",
+                "it_v_4_straussler",
+                "us_stingray_2",
+                "germ_leopard_2a8",
+                "sw_pv_m39",
+                "sw_leopard_2a8no",
+                "uk_olifant_optimering",
+                "fr_prtl",
+                "jp_bmp_3f",
+                "cn_zbd_04"
+              ]
+            }
+          ]
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
@@ -1262,7 +2113,28 @@
               ],
               "fieldAudit": "data/battle-rating-reconciliation.json"
             }
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "f_15ex",
+                "f_15ia",
+                "fa_18d_late",
+                "saab_jas39_pre_serie",
+                "b_33_indonesia",
+                "firefly_mk1_thailand",
+                "fulmar_mk2",
+                "su_15tm",
+                "q_5d"
+              ]
+            }
+          ]
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
@@ -1280,7 +2152,28 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "uk_battleship_duke_of_york",
+                "ussr_destroyer_vifor_class_lyogkiy",
+                "germ_battleship_pr_h39",
+                "ussr_battleship_imperator_nikolai_pervyi",
+                "it_destroyer_audace",
+                "fr_destroyer_le_hardi_class_le_hardi",
+                "us_erie_class",
+                "jp_cruiser_takao",
+                "uk_cruiser_danae_class"
+              ]
+            }
+          ]
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
@@ -1298,7 +2191,21 @@
                 "checkedAt": "2026-10-29T12:48:13.496Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "fr_vc1",
+                "fr_l990_monitor"
+              ]
+            }
+          ]
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
@@ -1317,7 +2224,20 @@
                 "checkedAt": "2026-10-29T12:47:54.929Z"
               }
             ]
-          }
+          },
+          "implementedUpdates": [
+            {
+              "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+              "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+              "version": "2.61.0.9",
+              "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+              "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+              "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+              "vehicleIds": [
+                "aw_249_pre_serie"
+              ]
+            }
+          ]
         }
       }
     }

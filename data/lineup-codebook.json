@@ -464,7 +464,11 @@
       "7Q": "uh_1b",
       "7R": "uh_1c",
       "7S": "uh_1c_xm_30",
-      "7T": "yah_64"
+      "7T": "yah_64",
+      "7U": "f_15ex",
+      "7V": "fa_18d_late",
+      "7W": "us_erie_class",
+      "7X": "us_stingray_2"
     },
     "germany": {
       "10": "fa_18c_switzerland",
@@ -926,7 +930,9 @@
       "7N": "sa_313b",
       "7O": "tiger_had_spain",
       "7P": "tiger_uht",
-      "7Q": "uh_1d"
+      "7Q": "uh_1d",
+      "7R": "germ_battleship_pr_h39",
+      "7S": "germ_leopard_2a8"
     },
     "ussr": {
       "10": "la_174",
@@ -1001,6 +1007,10 @@
       "79": "ussr_zis_43",
       "80": "mi_8amtsh_vn",
       "81": "mi_8tv",
+      "82": "su_15tm",
+      "83": "ussr_battleship_imperator_nikolai_pervyi",
+      "84": "ussr_btr_90_2004",
+      "85": "ussr_destroyer_vifor_class_lyogkiy",
       "01": "a_20g_30_ussr",
       "02": "ar_2",
       "03": "b_25j_30_vvs_ussr",
@@ -1842,7 +1852,11 @@
       "6e": "scout_ah_mk1",
       "6f": "super_hind_mk3",
       "6g": "wasp_has_mk1",
-      "6h": "wessex_mk5"
+      "6h": "wessex_mk5",
+      "6i": "fulmar_mk2",
+      "6j": "uk_battleship_duke_of_york",
+      "6k": "uk_cruiser_danae_class",
+      "6l": "uk_olifant_optimering"
     },
     "japan": {
       "10": "g8n1",
@@ -2166,7 +2180,11 @@
       "4z": "r2y2_v2",
       "5A": "ah_64e_indonesia",
       "5B": "mi_35p_indonesia",
-      "5C": "uh_1b_japan"
+      "5C": "uh_1b_japan",
+      "5D": "b_33_indonesia",
+      "5E": "firefly_mk1_thailand",
+      "5F": "jp_bmp_3f",
+      "5G": "jp_cruiser_takao"
     },
     "china": {
       "10": "cn_t_26_no531",
@@ -2369,7 +2387,9 @@
       "3C": "z_19",
       "3D": "z_19e",
       "3E": "z_9w",
-      "3F": "z_9wa"
+      "3F": "z_9wa",
+      "3G": "cn_zbd_04",
+      "3H": "q_5d"
     },
     "italy": {
       "10": "it_alano_9851",
@@ -2663,7 +2683,11 @@
       "4f": "mi_24d_hungary",
       "4g": "mi_24p_hungary",
       "4h": "mi_24v_hungary",
-      "4i": "t_129_atak"
+      "4i": "t_129_atak",
+      "4j": "aw_249_pre_serie",
+      "4k": "it_destroyer_audace",
+      "4l": "it_lancia_flak38",
+      "4m": "it_v_4_straussler"
     },
     "france": {
       "10": "fr_amx_30_roland",
@@ -2959,7 +2983,11 @@
       "4h": "tiger_hac_france",
       "4i": "tiger_had_block2_france",
       "4j": "tiger_had_france",
-      "4k": "tiger_hap_france"
+      "4k": "tiger_hap_france",
+      "4l": "fr_destroyer_le_hardi_class_le_hardi",
+      "4m": "fr_l990_monitor",
+      "4n": "fr_prtl",
+      "4o": "fr_vc1"
     },
     "sweden": {
       "10": "saab_ja37",
@@ -3139,7 +3167,10 @@
       "2p": "hkp3c",
       "2q": "hkp9a_cb2",
       "2r": "hkp9a_cb3_fc",
-      "2s": "mi_28a_sweden"
+      "2s": "mi_28a_sweden",
+      "2t": "saab_jas39_pre_serie",
+      "2u": "sw_leopard_2a8no",
+      "2v": "sw_pv_m39"
     },
     "israel": {
       "10": "il_merkava_mk_3c",
@@ -3255,7 +3286,8 @@
       "1n": "ah_64a_iaf",
       "1o": "ah_64a_peten_iaf",
       "1p": "ah_64d_i_saraph",
-      "1q": "md_500_tow_late"
+      "1q": "md_500_tow_late",
+      "1r": "f_15ia"
     }
   }
 }

@@ -159,6 +159,10 @@ export function LoadoutPlanComparison({
               </thead>
               <tbody>
                 {row(
+                  "当前挂载 BR · 历史",
+                  entries.map((entry) => entry.effectiveRating || "待核对"),
+                )}
+                {row(
                   "整组挂载重量（千克）",
                   entries.map((entry) => number(entry.check.weightKg)),
                 )}

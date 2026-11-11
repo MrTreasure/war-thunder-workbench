@@ -1,3 +1,4 @@
+import { loadoutBattleRating } from "./loadout-br";
 import type { CSSProperties } from "react";
 import type { LoadoutPreview, LoadoutVehicle } from "./loadout-shares";
 import { VehicleTile } from "./VehicleTile";
@@ -13,12 +14,26 @@ export function LoadoutSummaryStrip({
   vehicle?: LoadoutVehicle;
   preview?: LoadoutPreview;
 }) {
+  const br =
+    vehicle &&
+    preview &&
+    !preview.sourceChanged &&
+    preview.items.every((item) => item.count !== null)
+      ? loadoutBattleRating(
+          vehicle.id,
+          preview.items.map((item) => ({ name: item.name, count: item.count! })),
+        )
+      : null;
   return (
     <>
       <div className="wt-mount-summary-strip" aria-label="机型与挂载列表">
         {vehicle && (
           <div className="wt-mount-summary-aircraft">
-            <VehicleTile unit={vehicle} showPackPrice={false} footerLabel={`${vehicle.rank} 级`} />
+            <VehicleTile
+              unit={br ? { ...vehicle, br: { ...vehicle.br, ...br.baseRanks } } : vehicle}
+              showPackPrice={false}
+              footerLabel={`${vehicle.rank} 级${br ? " · 基础 BR" : ""}`}
+            />
           </div>
         )}
         {!!preview?.items.length && (
@@ -62,6 +77,19 @@ export function LoadoutSummaryStrip({
           </ul>
         )}
       </div>
+      {br && (
+        <p className="wt-mount-note">
+          挂载 BR：
+          {(br.category === "helicopters" ? ["rb"] : ["rb", "trb"])
+            .map((key) =>
+              br.modes[key]
+                ? `${key === "rb" && br.category !== "helicopters" ? "空战历史" : "陆战历史"} ${br.modes[key].calculated?.toFixed(1) ?? "待核对"}`
+                : null,
+            )
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+      )}
       {preview?.sourceChanged && (
         <p className="wt-mount-warning">来源版本已更新，打开方案后重新核对挂载。</p>
       )}

@@ -1,3 +1,4 @@
+import { loadoutBattleRating } from "./loadout-br.ts";
 import type { WikiLoadouts } from "./models";
 import {
   checkLoadout,
@@ -70,7 +71,20 @@ export function compareLoadoutPlans(
         };
       });
       const payload = loadoutBombs(data, plan.mounts, plan.preset);
-      return { plan, check, weapons, payload, tiers: estimateBombingTiers(payload, airRbRating) };
+      const br = loadoutBattleRating(plan.vehicleId, check.weapons);
+      const effectiveRating = check.issues.length
+        ? undefined
+        : br
+          ? br.modes.rb?.calculated?.toFixed(1)
+          : airRbRating;
+      return {
+        plan,
+        check,
+        weapons,
+        payload,
+        effectiveRating,
+        tiers: estimateBombingTiers(payload, check.issues.length ? undefined : effectiveRating),
+      };
     }),
   };
 }

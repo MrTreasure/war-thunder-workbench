@@ -30,3 +30,9 @@
 - [Shark Attack](https://warthunder.com/en/news/6457-meet-update-1-93-shark-attack-en)
 - [Night Vision](https://warthunder.com/en/news/6373-meet-update-1-91-night-vision-en)
 - [Flaming Arrows](https://warthunder.com/en/news/3763-news-update-1-59-flaming-arrows-released-en)
+
+## Eagle’s Shadow 开发日志壁纸补充（2026-11-11）
+
+在版本主图之外，依据本版官方载具开发日志中明确列出的下载链接，补充10张独立壁纸：H-39、F-15EX、Fulmar Mk.II、Nikolay Perviy、Olifant Mk.1B Optimering、JAS39-5、Su-15TM、Leopard 2A8、F/A-18D、Q-5D。每张保留1080p、1440p、4K三个分辨率，目录主来源使用4K，缩略预览沿用明确公开的1080p版本，没有推测缩略图地址。全目录88张，本版11张。
+
+条目附实际开发日志链接及原文SHA256，版本归属另由本版新增载具公告核对。仅扩展目录，不改变已选背景与裁切位置。官网AW249站点背景虽已发现，但与下载壁纸不是相同来源，本轮不把它当成4K壁纸入库，也不扩大背景域名白名单。原图均保留官方HTTPS链接，未下载或转存图片。

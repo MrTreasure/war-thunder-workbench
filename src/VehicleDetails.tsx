@@ -125,6 +125,21 @@ export function VehicleDetails({
         </button>
         <div className="wt-detail-overview">
           <dl className="wt-detail-meta">
+            {unit.provenance && (
+              <div>
+                <dt>本版新增资料</dt>
+                <dd>
+                  <a href={unit.provenance.announcement} target="_blank" rel="noreferrer">
+                    官方更新公告
+                  </a>{" "}
+                  ·{" "}
+                  <a href={unit.provenance.source} target="_blank" rel="noreferrer">
+                    {unit.provenance.version} 游戏配置
+                  </a>
+                  <small>完整性能与挂点资料仍待核对</small>
+                </dd>
+              </div>
+            )}
             <div>
               <dt>国家 / 军种</dt>
               <dd>

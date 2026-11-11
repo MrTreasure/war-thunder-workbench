@@ -1,3 +1,4 @@
+import { loadoutBattleRating } from "./loadout-br";
 import { useAppUpdateGuard } from "./app-update-react";
 import { rating as vehicleRating } from "./vehicle-labels";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -254,6 +255,10 @@ function LoadoutPage({ owner }: { owner: string }) {
   const check = useMemo(
     () => (data && plan ? checkLoadout(data, plan.mounts, plan.preset) : null),
     [data, plan],
+  );
+  const loadoutBr = useMemo(
+    () => (unit && check ? loadoutBattleRating(unit.id, check.weapons) : null),
+    [unit, check],
   );
   const [loadState, setLoadState] = useState<{ error: string; loading: boolean }>({
     error: "",
@@ -790,6 +795,43 @@ function LoadoutPage({ owner }: { owner: string }) {
                 </section>
                 <aside className="wt-mount-summary" aria-label="配置汇总">
                   <h3>当前挂载</h3>
+                  {loadoutBr && (
+                    <section className="wt-loadout-br" aria-label="挂载分房权重">
+                      <h4>当前挂载 BR</h4>
+                      <dl>
+                        {(unit?.category === "helicopters"
+                          ? [["rb", "陆战历史"]]
+                          : [
+                              ["rb", "空战历史"],
+                              ["trb", "陆战历史"],
+                            ]
+                        ).map(([key, label]) => {
+                          const value = loadoutBr.modes[key];
+                          return value ? (
+                            <div key={key}>
+                              <dt>{label}</dt>
+                              <dd>
+                                {check?.issues.length || value.calculated === null
+                                  ? "待核对"
+                                  : value.calculated.toFixed(1)}
+                                <small>基础 {value.base.toFixed(1)}</small>
+                              </dd>
+                            </div>
+                          ) : null;
+                        })}
+                      </dl>
+                      <p>按当前挂载所需最低档位计算；游戏中手动选择更高档位时，以游戏显示为准。</p>
+                      {!!loadoutBr.triggers.length && (
+                        <p>影响 BR：{loadoutBr.triggers.map((t) => t.label).join("、")}</p>
+                      )}
+                      {!!loadoutBr.unresolved.length && (
+                        <p>
+                          以下挂载尚未匹配新版本规则：
+                          {loadoutBr.unresolved.map((name) => loadoutWeaponName(name)).join("、")}
+                        </p>
+                      )}
+                    </section>
+                  )}
                   <dl>
                     <div>
                       <dt>总挂载重量</dt>
@@ -843,7 +885,13 @@ function LoadoutPage({ owner }: { owner: string }) {
                     data={data}
                     mounts={plan.mounts}
                     preset={plan.preset}
-                    airRbRating={unit ? vehicleRating(unit, "rb") : undefined}
+                    airRbRating={
+                      loadoutBr
+                        ? loadoutBr.modes.rb?.calculated?.toFixed(1)
+                        : unit
+                          ? vehicleRating(unit, "rb")
+                          : undefined
+                    }
                     category={unit?.category ?? undefined}
                     premium={unit?.premium}
                     role={unit?.role}

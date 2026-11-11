@@ -1035,6 +1035,21 @@
       "checkedAt": "2026-10-20T11:16:47.544Z",
       "sha256": "ce424228e79758167da59c52b7a4266b382b3d6ffa6eac2bb73531a611871d4a"
     },
+    "15717": {
+      "productId": "15717",
+      "title": "HMS Duke of York Pack",
+      "currency": "CNY",
+      "amountCents": null,
+      "regularAmountCents": null,
+      "status": "unavailable",
+      "reason": "no_cny_price",
+      "cartItemId": "15831",
+      "source": "https://store.gaijin.net/story.php?id=15717&skin_lang=zh",
+      "finalUrl": "https://store.gaijin.net/story.php?title=HMS-Duke-York-Pack",
+      "checkedAt": "2026-11-11T11:36:39.459530+00:00",
+      "sha256": "fcbce753516afab44baca6d7b5b048f142520474c75e79b517ffba2b8155448d",
+      "identityBasis": "Official announcement link and exact product title; localized cart SKU recorded separately"
+    },
     "15800": {
       "title": "Arado 234 B-2 (WB 151) Pack",
       "currency": "CNY",
@@ -1106,6 +1121,81 @@
       "finalUrl": "https://store.gaijin.net/story.php?title=PLZ45-Pack&skin_lang=en",
       "checkedAt": "2026-11-06T15:36:05.586073+00:00",
       "sha256": "e2a3cb4f53cd5b3d4bb701b8cc337dcbd73b91535a535ab28bda403bec11a883"
+    },
+    "15837": {
+      "productId": "15837",
+      "title": "Stingray II Pack",
+      "currency": "CNY",
+      "amountCents": null,
+      "regularAmountCents": null,
+      "status": "unavailable",
+      "reason": "no_cny_price",
+      "cartItemId": "15836",
+      "source": "https://store.gaijin.net/story.php?id=15837&skin_lang=zh",
+      "finalUrl": "https://store.gaijin.net/story.php?title=Stingray-II-Pack",
+      "checkedAt": "2026-11-11T11:36:17.891929+00:00",
+      "sha256": "1afd193ca2440e704371b883f870339bfcd65b5947243445a36a80adf8dfa35c",
+      "identityBasis": "Official announcement link and exact product title; localized cart SKU recorded separately"
+    },
+    "15843": {
+      "productId": "15843",
+      "title": "Olifant Optimering Pack",
+      "currency": "CNY",
+      "amountCents": null,
+      "regularAmountCents": null,
+      "status": "unavailable",
+      "reason": "no_cny_price",
+      "cartItemId": "15842",
+      "source": "https://store.gaijin.net/story.php?id=15843&skin_lang=zh",
+      "finalUrl": "https://store.gaijin.net/story.php?title=Olifant-Optimering-Pack",
+      "checkedAt": "2026-11-11T11:36:29.672228+00:00",
+      "sha256": "96ac3002044629fd406256382ff1a5609845283d6e831d973a7018a2597ebaa0",
+      "identityBasis": "Official announcement link and exact product title; localized cart SKU recorded separately"
+    },
+    "15849": {
+      "productId": "15849",
+      "title": "JAS39-5 Pack",
+      "currency": "CNY",
+      "amountCents": null,
+      "regularAmountCents": null,
+      "status": "unavailable",
+      "reason": "no_cny_price",
+      "cartItemId": "15848",
+      "source": "https://store.gaijin.net/story.php?id=15849&skin_lang=zh",
+      "finalUrl": "https://store.gaijin.net/story.php?title=JAS39-5-Pack",
+      "checkedAt": "2026-11-11T11:36:07.067331+00:00",
+      "sha256": "c6766ee16a6fb053aed7b3edec79e789a42fc2738e7a8b36e9af8d7686f772d0",
+      "identityBasis": "Official announcement link and exact product title; localized cart SKU recorded separately"
+    },
+    "15859": {
+      "productId": "15859",
+      "title": "Q-5D Pack",
+      "currency": "CNY",
+      "amountCents": null,
+      "regularAmountCents": null,
+      "status": "unavailable",
+      "reason": "no_cny_price",
+      "cartItemId": "15854",
+      "source": "https://store.gaijin.net/story.php?id=15859&skin_lang=zh",
+      "finalUrl": "https://store.gaijin.net/story.php?title=Q-5D-Pack",
+      "checkedAt": "2026-11-11T11:35:54.647070+00:00",
+      "sha256": "a58a800627e6bca2622225df5b2c88439364620e248c4bc840fb5d2080dbf763",
+      "identityBasis": "Official announcement link and exact product title; localized cart SKU recorded separately"
+    },
+    "15940": {
+      "productId": "15940",
+      "title": "F/A-18D Pack",
+      "currency": "CNY",
+      "amountCents": null,
+      "regularAmountCents": null,
+      "status": "unavailable",
+      "reason": "no_cny_price",
+      "cartItemId": "15948",
+      "source": "https://store.gaijin.net/story.php?id=15940&skin_lang=zh",
+      "finalUrl": "https://store.gaijin.net/story.php?title=F%2F-18D-Pack",
+      "checkedAt": "2026-11-11T11:35:45.762681+00:00",
+      "sha256": "e3cb67f92bac483a3cbd484f29b6a008a96fb7f096a74dc84772b3954ec450dd",
+      "identityBasis": "Official announcement link and exact product title; localized cart SKU recorded separately"
     }
   }
 }

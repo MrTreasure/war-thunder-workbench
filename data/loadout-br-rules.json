@@ -1,0 +1,1999 @@
+{
+  "schemaVersion": 1,
+  "version": "2.61.0.9",
+  "source": "https://warthunder.com/en/game/changelog/current/1915",
+  "dataSource": "https://github.com/gszabi99/War-Thunder-Datamine/tree/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3",
+  "checkedAt": "2026-11-11",
+  "semantics": "Minimum selectable rank delta required by current loadout; game allows choosing a higher unlocked tier. Deltas are not summed.",
+  "vehicles": {
+    "a_10a_early": {
+      "baseRanks": {
+        "ab": 23,
+        "rb": 24,
+        "sb": 25,
+        "trb": 26,
+        "tsb": 26
+      },
+      "triggers": [
+        {
+          "modificationId": "us_agm_65b",
+          "label": "AGM-65B",
+          "delta": 4,
+          "weaponNames": [
+            "AGM-65B",
+            "3 × AGM-65B air-to-ground missile"
+          ]
+        },
+        {
+          "modificationId": "us_gbu_8",
+          "label": "GBU-8",
+          "delta": 4,
+          "weaponNames": [
+            "GBU-8",
+            "GBU-8 制导炸弹"
+          ]
+        },
+        {
+          "modificationId": "us_aim_9l",
+          "label": "AIM-9L",
+          "delta": 4,
+          "weaponNames": [
+            "AIM-9L",
+            "AIM-9L Sidewinder air-to-air missiles"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "2000 lb LDGP Mk 84 bomb",
+        "2,000 磅 LDGP Mk 84 炸弹",
+        "MK84 2000 lb",
+        "MK84 2,000 磅",
+        "GBU-8",
+        "GBU-8 制导炸弹",
+        "CBU-58/B Combined Effects Munition",
+        "CBU-58/B 综合效应弹药",
+        "CBU-58/B",
+        "2000 lb LDGP Mk 84 Air bomb",
+        "Mk 84 Air",
+        "Mk 84 AIR",
+        "500 lb Mk 82 Snakeye high-drag tail fin retarded bomb",
+        "500 磅 Mk 82 蛇眼 尾翼减速高阻炸弹",
+        "Mk 82 Snakeye",
+        "Mk 82 蛇眼",
+        "500 lb LDGP Mk 82 bomb",
+        "500 磅 LDGP Mk 82 炸弹",
+        "MK82 500 lb",
+        "MK82 500 磅",
+        "CBU-87/B Combined Effects Munition",
+        "CBU-87/B 综合效应弹药",
+        "CBU-87/B",
+        "AIM-9L Sidewinder air-to-air missiles",
+        "7 × 70 mm Hydra-70 M247 rocket",
+        "21 × 70 mm Hydra-70 M247 rocket",
+        "3 × 500 lb LDGP Mk 82 bomb",
+        "3 × 500 lb Mk 82 Snakeye high-drag tail fin retarded bomb",
+        "3 × AGM-65B air-to-ground missile"
+      ],
+      "category": "aviation"
+    },
+    "f-5e_switzerland": {
+      "baseRanks": {
+        "ab": 31,
+        "rb": 30,
+        "sb": 31,
+        "trb": 32,
+        "tsb": 31
+      },
+      "triggers": [
+        {
+          "modificationId": "us_agm_65d",
+          "label": "AGM-65D",
+          "delta": 2,
+          "weaponNames": [
+            "AGM-65D air-to-ground missile",
+            "AGM-65D 小牛 空对地导弹",
+            "AGM-65D",
+            "AGM-65D 小牛"
+          ]
+        },
+        {
+          "modificationId": "us_agm_65g",
+          "label": "AGM-65G",
+          "delta": 2,
+          "weaponNames": [
+            "AGM-65G air-to-ground missile",
+            "AGM-65G 小牛 空对地导弹",
+            "AGM-65G"
+          ]
+        },
+        {
+          "modificationId": "sws_flz_lwf_63_90",
+          "label": "Flz Lwf 63/90",
+          "delta": 1,
+          "weaponNames": [
+            "Flz Lwf 63/90 air-to-air missiles",
+            "Flz Lwf 63/90"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "750 lb M117 cone 45 bomb",
+        "750 磅 M117 炸弹 (45 尾翼)",
+        "M117 750 lb",
+        "M117 750 磅",
+        "500 lb Mk 82 Snakeye high-drag tail fin retarded bomb",
+        "500 磅 Mk 82 蛇眼 尾翼减速高阻炸弹",
+        "Mk 82 Snakeye",
+        "Mk 82 蛇眼",
+        "Flz Lwf 63/90 air-to-air missiles",
+        "Flz Lwf 63/90",
+        "2000 lb LDGP Mk 84 bomb",
+        "2,000 磅 LDGP Mk 84 炸弹",
+        "MK84 2000 lb",
+        "MK84 2,000 磅",
+        "Flz Lwf LL 63/75 SIWA air-to-air missiles",
+        "Flz Lwf LL 63/75 SIWA 空对空导弹",
+        "Flz Lwf LL 63/75",
+        "AGM-65D air-to-ground missile",
+        "AGM-65D 小牛 空对地导弹",
+        "AGM-65D",
+        "AGM-65D 小牛",
+        "BLU-1 incendiary bomb",
+        "BLU-1 燃烧弹",
+        "BLU-1",
+        "1000 lb LDGP Mk 83 bomb",
+        "1,000 磅 LDGP Mk 83 炸弹",
+        "MK83 1000 lb",
+        "MK83 1,000 磅",
+        "500 lb LDGP Mk 82 bomb",
+        "500 磅 LDGP Mk 82 炸弹",
+        "MK82 500 lb",
+        "MK82 500 磅",
+        "Flz Lwf 63/80 air-to-air missiles",
+        "Flz Lwf 63/80 空对空导弹",
+        "Flz Lwf 63/80",
+        "AGM-65B air-to-ground missile",
+        "AGM-65B 小牛 空对地导弹",
+        "AGM-65B",
+        "AGM-65B 小牛",
+        "AGM-65G air-to-ground missile",
+        "AGM-65G 小牛 空对地导弹",
+        "AGM-65G",
+        "19 × FFAR Mighty Mouse rockets",
+        "4 × Zuni Mk32 Mod 0 ATAP rockets"
+      ],
+      "category": "aviation"
+    },
+    "f_2a_adtw": {
+      "baseRanks": {
+        "ab": 36,
+        "rb": 36,
+        "sb": 36,
+        "trb": 33,
+        "tsb": 33
+      },
+      "triggers": [
+        {
+          "modificationId": "j_aaq_2_pod",
+          "label": "J/AAQ-2",
+          "delta": 2,
+          "weaponNames": [
+            "J/AAQ-2",
+            "J/AAQ-2 targeting pod"
+          ]
+        },
+        {
+          "modificationId": "us_jdam",
+          "label": "JDAM",
+          "delta": 2,
+          "weaponNames": [
+            "GBU-31 JDAM guided bomb",
+            "GBU-31 联合直接攻击弹药",
+            "GBU-31 JDAM",
+            "GBU-64 JDAM-ER guided bomb",
+            "GBU-64 JDAM-ER 制导炸弹",
+            "GBU-64 JDAM-ER",
+            "JDAM",
+            "2 × GBU-38 JDAM guided bomb",
+            "2 × GBU-62 JDAM-ER guided bomb"
+          ]
+        },
+        {
+          "modificationId": "jp_aam4",
+          "label": "AAM-4",
+          "delta": 3,
+          "weaponNames": [
+            "AAM-4 air-to-air missiles",
+            "AAM-4 空对空导弹",
+            "AAM-4"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "AIM-9L Sidewinder air-to-air missiles",
+        "AIM-9L 响尾蛇 空对空导弹",
+        "AIM-9L",
+        "AIM-9M Sidewinder air-to-air missiles",
+        "AIM-9M 响尾蛇 空对空导弹",
+        "AIM-9M",
+        "ASM-1 anti-ship missile",
+        "ASM-1 反舰导弹",
+        "ASM-1",
+        "AAM-3 air-to-air missiles",
+        "AAM-3 空对空导弹",
+        "AAM-3",
+        "AAM-4 air-to-air missiles",
+        "AAM-4 空对空导弹",
+        "AAM-4",
+        "GBU-31 JDAM guided bomb",
+        "GBU-31 联合直接攻击弹药",
+        "GBU-31 JDAM",
+        "2000 lb LDGP Mk 84 Air bomb",
+        "2,000 磅 LDGP Mk 84 炸弹",
+        "Mk 84 Air",
+        "Mk 84 AIR",
+        "AIM-7M Sparrow air-to-air missiles",
+        "AIM-7M 麻雀 空对空导弹",
+        "AIM-7M",
+        "CBU-87/B Combined Effects Munition",
+        "CBU-87/B 综合效应弹药",
+        "CBU-87/B",
+        "ASM-2 anti-ship missile",
+        "ASM-2 反舰导弹",
+        "ASM-2",
+        "ASM-3 anti-ship missile",
+        "ASM-3 反舰导弹",
+        "ASM-3",
+        "2000 lb LDGP Mk 84 bomb",
+        "MK84 2000 lb",
+        "MK84 2,000 磅",
+        "GBU-64 JDAM-ER guided bomb",
+        "GBU-64 JDAM-ER 制导炸弹",
+        "GBU-64 JDAM-ER",
+        "19 × FFAR Mighty Mouse rockets",
+        "4 × Zuni Mk32 Mod 0 ATAP rockets",
+        "3 × 500 lb LDGP Mk 82 bomb",
+        "3 × 500 lb Mk 82 Snakeye high-drag tail fin retarded bomb",
+        "2 × GBU-38 JDAM guided bomb",
+        "2 × GBU-62 JDAM-ER guided bomb",
+        "J/AAQ-2 targeting pod"
+      ],
+      "category": "aviation"
+    },
+    "f3h-2": {
+      "baseRanks": {
+        "ab": 24,
+        "rb": 24,
+        "sb": 24,
+        "trb": 22,
+        "tsb": 22
+      },
+      "triggers": [
+        {
+          "modificationId": "us_aim_7c",
+          "label": "AIM-7C",
+          "delta": 1,
+          "weaponNames": [
+            "AIM-7C Sparrow air-to-air missiles",
+            "AIM-7C 麻雀 空对空导弹",
+            "AIM-7C",
+            "AIM-7С"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "AIM-9B Sidewinder air-to-air missiles",
+        "AIM-9B 响尾蛇 空对空导弹",
+        "AIM-9B",
+        "500 lb AN-M64A1 bomb",
+        "500 磅 AN-M64A1 炸弹",
+        "AN-M64 500 lb",
+        "AN-M64 500 磅",
+        "2000 lb LDGP Mk 84 bomb",
+        "2,000 磅 LDGP Mk 84 炸弹",
+        "MK84 2000 lb",
+        "MK84 2,000 磅",
+        "250 lb LDGP Mk 81 bomb",
+        "250 磅 LDGP Mk 81 炸弹",
+        "MK81 250 lb",
+        "MK81 250 磅",
+        "1000 lb LDGP Mk 83 bomb",
+        "1,000 磅 LDGP Mk 83 炸弹",
+        "MK83 1000 lb",
+        "MK83 1,000 磅",
+        "AIM-7C Sparrow air-to-air missiles",
+        "AIM-7C 麻雀 空对空导弹",
+        "AIM-7C",
+        "250 lb AN-M57 bomb",
+        "250 磅 AN-M57 炸弹",
+        "AN-M57 250 lb",
+        "AN-M57 250 磅",
+        "3000 lb M118 Demolition bomb",
+        "3,000 磅 M118 爆破炸弹",
+        "M118 3000 lb",
+        "M118 3,000 磅",
+        "500 lb LDGP Mk 82 bomb",
+        "500 磅 LDGP Mk 82 炸弹",
+        "MK82 500 lb",
+        "MK82 500 磅",
+        "7 × FFAR Mighty Mouse rockets",
+        "19 × FFAR Mighty Mouse rockets"
+      ],
+      "category": "aviation"
+    },
+    "mig-21_bison": {
+      "baseRanks": {
+        "ab": 34,
+        "rb": 34,
+        "sb": 34,
+        "trb": 32,
+        "tsb": 32
+      },
+      "triggers": [
+        {
+          "modificationId": "mig_21_bison_r_77e",
+          "label": "RVV-AE",
+          "delta": 3,
+          "weaponNames": [
+            "RVV-AE air-to-air missiles",
+            "RVV-AE 空对空导弹",
+            "RVV-AE"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "R-73E air-to-air missiles",
+        "R-73E 空对空导弹",
+        "R-73E",
+        "R-27T1 air-to-air missiles",
+        "R-27T1 空对空导弹",
+        "R-27T1",
+        "ZB-500 incendiary bomb",
+        "ZB-500 燃烧弹",
+        "ZB-500",
+        "500 kg KAB-500Kr guided bomb",
+        "500 千克 KAB-500Kr 制导炸弹",
+        "KAB-500Kr",
+        "S-24 rockets",
+        "S-24 火箭弹",
+        "S-24",
+        "RVV-AE air-to-air missiles",
+        "RVV-AE 空对空导弹",
+        "RVV-AE",
+        "1000 lb LDGP Mk 83 bomb",
+        "1,000 磅 LDGP Mk 83 炸弹",
+        "MK83 1000 lb",
+        "MK83 1,000 磅",
+        "500 kg FAB-500M-62 bomb",
+        "500 千克 FAB-500 M-62 炸弹",
+        "FAB-500M-62",
+        "FAB-500 M-62",
+        "500 lb LDGP Mk 82 bomb",
+        "500 磅 LDGP Mk 82 炸弹",
+        "MK82 500 lb",
+        "MK82 500 磅",
+        "250 kg FAB-250M-62 bomb",
+        "250 千克 FAB-250 M-62 炸弹",
+        "FAB-250M-62",
+        "FAB-250 M-62",
+        "R-27R1 air-to-air missiles",
+        "R-27R1 空对空导弹",
+        "R-27R1",
+        "20 × S-8KO rockets"
+      ],
+      "category": "aviation"
+    },
+    "j_22m1a": {
+      "baseRanks": {
+        "ab": 24,
+        "rb": 24,
+        "sb": 24,
+        "trb": 25,
+        "tsb": 25
+      },
+      "triggers": [
+        {
+          "modificationId": "rs_fab_pgb",
+          "label": "PGB",
+          "delta": 4,
+          "weaponNames": [
+            "FAB-250 PGB guided bomb",
+            "FAB-250 PGB 滑翔炸弹",
+            "FAB-250 PGB",
+            "PGB"
+          ]
+        },
+        {
+          "modificationId": "kosava_3_tm",
+          "label": "寒风 3 TM",
+          "delta": 7,
+          "weaponNames": [
+            "KOSAVA 3 TM",
+            "寒风 3 TM",
+            "Kosava 3 TM air-to-ground missile"
+          ]
+        },
+        {
+          "modificationId": "rs_grom",
+          "label": "GROM",
+          "delta": 4,
+          "weaponNames": [
+            "GROM"
+          ]
+        },
+        {
+          "modificationId": "rs_e_24_a1",
+          "label": "E-24-A1",
+          "delta": 4,
+          "weaponNames": [
+            "E-24-A1",
+            "E-24-A1 air-to-ground missile"
+          ]
+        },
+        {
+          "modificationId": "rs_m16d",
+          "label": "M-16D",
+          "delta": 6,
+          "weaponNames": [
+            "M-16D"
+          ]
+        },
+        {
+          "modificationId": "rs_vrvz_240",
+          "label": "VRVZ-240",
+          "delta": 6,
+          "weaponNames": [
+            "VRVZ-240",
+            "VRVZ-240 air-to-ground missile"
+          ]
+        },
+        {
+          "modificationId": "us_agm_65b",
+          "label": "AGM-65B",
+          "delta": 6,
+          "weaponNames": [
+            "AGM-65B",
+            "AGM-65B air-to-ground missile"
+          ]
+        },
+        {
+          "modificationId": "rs_grom_b",
+          "label": "GROM-B",
+          "delta": 6,
+          "weaponNames": [
+            "GROM-B"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "250 kg FAB-250 M79 bomb",
+        "250 千克 FAB-250 M79 炸弹",
+        "FAB-250 M79",
+        "FAB-250 PGB guided bomb",
+        "FAB-250 PGB 滑翔炸弹",
+        "FAB-250 PGB",
+        "100 kg FAB-100 M80 bomb",
+        "100 千克 FAB-100 M80 炸弹",
+        "FAB-100 M80",
+        "PLAB-350 M73 incendiary bomb",
+        "PLAB-350 M73 燃烧弹",
+        "PLAB-350",
+        "S-24B rockets",
+        "AGM-65B air-to-ground missile",
+        "VRVZ-240 air-to-ground missile",
+        "E-24-A1 air-to-ground missile",
+        "Kosava 3 TM air-to-ground missile"
+      ],
+      "category": "aviation"
+    },
+    "buccaneer_s2b": {
+      "baseRanks": {
+        "ab": 26,
+        "rb": 26,
+        "sb": 26,
+        "trb": 30,
+        "tsb": 30
+      },
+      "triggers": [
+        {
+          "modificationId": "fr_aj_168",
+          "label": "AJ.168",
+          "delta": 2,
+          "weaponNames": [
+            "AJ.168 air-to-ground missiles",
+            "AJ.168 空对地导弹",
+            "AJ.168"
+          ]
+        },
+        {
+          "modificationId": "us_aim_9l",
+          "label": "AIM-9L",
+          "delta": 2,
+          "weaponNames": [
+            "AIM-9L Sidewinder air-to-air missiles",
+            "AIM-9L 响尾蛇 空对空导弹",
+            "AIM-9L"
+          ]
+        },
+        {
+          "modificationId": "us_arm",
+          "label": "反辐射导弹",
+          "delta": 2,
+          "weaponNames": [
+            "AS-37 S Martel anti-radiation missiles",
+            "AS-37 S MARTEL 反辐射导弹",
+            "AS-37 S",
+            "AS-37 C Martel anti-radiation missiles",
+            "AS-37 C MARTEL 反辐射导弹",
+            "AS-37 C",
+            "AS-37 L Martel anti-radiation missiles",
+            "AS-37 L MARTEL 反辐射导弹",
+            "AS-37 L",
+            "ARM",
+            "反辐射导弹"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "AS-37 S Martel anti-radiation missiles",
+        "AS-37 S MARTEL 反辐射导弹",
+        "AS-37 S",
+        "BL755 Combined Effects Munition",
+        "BL755",
+        "Paveway II guided bomb",
+        "宝石路 II 滑翔炸弹",
+        "PW2",
+        "宝石路 II",
+        "MBDA Sea Eagle missile",
+        "MBDA 海鹰 导弹",
+        "MBDA Sea Eagle",
+        "MBDA 海鹰",
+        "AJ.168 air-to-ground missiles",
+        "AJ.168 空对地导弹",
+        "AJ.168",
+        "AS-37 C Martel anti-radiation missiles",
+        "AS-37 C MARTEL 反辐射导弹",
+        "AS-37 C",
+        "AIM-9L Sidewinder air-to-air missiles",
+        "AIM-9L 响尾蛇 空对空导弹",
+        "AIM-9L",
+        "AS-37 L Martel anti-radiation missiles",
+        "AS-37 L MARTEL 反辐射导弹",
+        "AS-37 L",
+        "1000 lb H.E. M.C. Mk.13 No.117 high-drag tail fin retarded bomb",
+        "1,000 磅 HE MC Mk 13 117 型尾翼减速高阻炸弹",
+        "1000 lb Mk.13 No.117",
+        "1,000 磅 Mk 13 117 型",
+        "1000 lb H.E. M.C. Mk.13 bomb",
+        "1,000 磅 HE MC Mk 13 炸弹",
+        "1000 lb M.C. Mk.13",
+        "1,000 磅 MC Mk 13",
+        "Mk.M2 540 lb bomb",
+        "540 磅 Mk M2 炸弹",
+        "Mk.M2 540 lb",
+        "540 磅 Mk M2",
+        "500 lb H.E. M.C. Mk.II bomb",
+        "500 磅 HE MC Mk II 炸弹",
+        "M.C. 500 lb",
+        "M.C. 500 磅",
+        "AIM-9G Sidewinder air-to-air missiles",
+        "AIM-9G 响尾蛇 空对空导弹",
+        "AIM-9G",
+        "18 × Type 23 SNEB rockets",
+        "6 × 500 lb Mk 82 AIR ballute-type retarded bomb"
+      ],
+      "category": "aviation"
+    },
+    "saab_f35_wdns": {
+      "baseRanks": {
+        "ab": 26,
+        "rb": 26,
+        "sb": 26,
+        "trb": 25,
+        "tsb": 25
+      },
+      "triggers": [
+        {
+          "modificationId": "us_aim_9n",
+          "label": "AIM-9N",
+          "delta": 2,
+          "weaponNames": [
+            "AIM-9N Sidewinder air-to-air missiles",
+            "AIM-9N 响尾蛇 空对空导弹",
+            "AIM-9N"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "AIM-9B Sidewinder air-to-air missiles",
+        "AIM-9B 响尾蛇 空对空导弹",
+        "AIM-9B",
+        "Chaff countermeasures",
+        "干扰箔",
+        "Chaff",
+        "1000 lb LDGP Mk 83 bomb",
+        "1,000 磅 LDGP Mk 83 炸弹",
+        "MK83 1000 lb",
+        "MK83 1,000 磅",
+        "500 lb Mk 82 Snakeye high-drag tail fin retarded bomb",
+        "500 磅 Mk 82 蛇眼 尾翼减速高阻炸弹",
+        "Mk 82 Snakeye",
+        "Mk 82 蛇眼",
+        "500 lb LDGP Mk 82 bomb",
+        "500 磅 LDGP Mk 82 炸弹",
+        "MK82 500 lb",
+        "MK82 500 磅",
+        "AIM-9N Sidewinder air-to-air missiles",
+        "AIM-9N 响尾蛇 空对空导弹",
+        "AIM-9N",
+        "19 × FFAR Mighty Mouse rockets"
+      ],
+      "category": "aviation"
+    },
+    "saab_jas39a": {
+      "baseRanks": {
+        "ab": 36,
+        "rb": 36,
+        "sb": 36,
+        "trb": 34,
+        "tsb": 33
+      },
+      "triggers": [
+        {
+          "modificationId": "swd_rb99",
+          "label": "Rb 99",
+          "delta": 2,
+          "weaponNames": [
+            "RB 99 air-to-air missiles",
+            "Rb 99 空对空导弹",
+            "RB 99",
+            "Rb 99"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "RB 15F anti-ship missile",
+        "RB 15F 反舰导弹",
+        "RB 15F",
+        "RB71 (Dogfight) air-to-air missiles",
+        "Rb 71 (格斗型) 空对空导弹",
+        "RB71 (DF)",
+        "Rb 71 格斗型",
+        "Countermeasures (BOL)",
+        "干扰弹 (BOL 复合干扰系统)",
+        "Flares/Chaff (BOL)",
+        "热焰弹/干扰箔 (BOL)",
+        "RB 74(M) air-to-air missiles",
+        "Rb 74(M) 空对空导弹",
+        "RB 74(M)",
+        "Rb 74(M)",
+        "RB 99 air-to-air missiles",
+        "Rb 99 空对空导弹",
+        "RB 99",
+        "Rb 99",
+        "GBU-10 Paveway II guided bomb",
+        "GBU-10 宝石路 II 制导炸弹",
+        "GBU-10 Paveway II",
+        "GBU-10 宝石路 II",
+        "GBU-24 Paveway III guided bomb",
+        "GBU-24 宝石路 III 制导炸弹",
+        "GBU-24 Paveway III",
+        "GBU-24 宝石路 III",
+        "RB 74 air-to-air missiles",
+        "Rb 74 空对空导弹",
+        "RB 74",
+        "Rb 74",
+        "GBU-16 Paveway II guided bomb",
+        "GBU-16 宝石路 II 制导炸弹",
+        "GBU-16 Paveway II",
+        "GBU-16 宝石路 II",
+        "RB 75 air-to-ground missile",
+        "Rb 75 空对地导弹",
+        "RB 75",
+        "Rb 75",
+        "RB 75T air-to-ground missile",
+        "Rb 75T 空对地导弹",
+        "RB 75T",
+        "Rb 75T",
+        "GBU-12 Paveway II guided bomb",
+        "GBU-12 宝石路 II 制导炸弹",
+        "GBU-12 Paveway II",
+        "GBU-12 宝石路 II",
+        "2 × 500 lb LDGP Mk 82 bomb",
+        "2 × 500 lb Mk 82 Snakeye high-drag tail fin retarded bomb"
+      ],
+      "category": "aviation"
+    },
+    "saab_jas39_pre_serie": {
+      "baseRanks": {
+        "ab": 36,
+        "rb": 36,
+        "sb": 36,
+        "trb": 34,
+        "tsb": 33
+      },
+      "triggers": [
+        {
+          "modificationId": "swd_rb99",
+          "label": "Rb 99",
+          "delta": 2,
+          "weaponNames": [
+            "RB 99 air-to-air missiles",
+            "Rb 99 空对空导弹",
+            "RB 99",
+            "Rb 99"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "RB 15F anti-ship missile",
+        "RB 15F 反舰导弹",
+        "RB 15F",
+        "RB71 (Dogfight) air-to-air missiles",
+        "Rb 71 (格斗型) 空对空导弹",
+        "RB71 (DF)",
+        "Rb 71 格斗型",
+        "Countermeasures (BOL)",
+        "干扰弹 (BOL 复合干扰系统)",
+        "Flares/Chaff (BOL)",
+        "热焰弹/干扰箔 (BOL)",
+        "RB 74(M) air-to-air missiles",
+        "Rb 74(M) 空对空导弹",
+        "RB 74(M)",
+        "Rb 74(M)",
+        "RB 99 air-to-air missiles",
+        "Rb 99 空对空导弹",
+        "RB 99",
+        "Rb 99",
+        "GBU-10 Paveway II guided bomb",
+        "GBU-10 宝石路 II 制导炸弹",
+        "GBU-10 Paveway II",
+        "GBU-10 宝石路 II",
+        "GBU-24 Paveway III guided bomb",
+        "GBU-24 宝石路 III 制导炸弹",
+        "GBU-24 Paveway III",
+        "GBU-24 宝石路 III",
+        "RB 74 air-to-air missiles",
+        "Rb 74 空对空导弹",
+        "RB 74",
+        "Rb 74",
+        "GBU-16 Paveway II guided bomb",
+        "GBU-16 宝石路 II 制导炸弹",
+        "GBU-16 Paveway II",
+        "GBU-16 宝石路 II",
+        "RB 75 air-to-ground missile",
+        "Rb 75 空对地导弹",
+        "RB 75",
+        "Rb 75",
+        "RB 75T air-to-ground missile",
+        "Rb 75T 空对地导弹",
+        "RB 75T",
+        "Rb 75T",
+        "GBU-12 Paveway II guided bomb",
+        "GBU-12 宝石路 II 制导炸弹",
+        "GBU-12 Paveway II",
+        "GBU-12 宝石路 II"
+      ],
+      "category": "aviation"
+    },
+    "su_25tm": {
+      "baseRanks": {
+        "ab": 33,
+        "rb": 31,
+        "sb": 32,
+        "trb": 32,
+        "tsb": 32
+      },
+      "triggers": [
+        {
+          "modificationId": "su_arm",
+          "label": "反辐射导弹",
+          "delta": 1,
+          "weaponNames": [
+            "Kh-31P L-113 anti-radiation missile",
+            "Kh-31P L-113 反辐射导弹",
+            "Kh-31P L-113",
+            "Kh-58U C anti-radiation missile",
+            "Kh-58U C 反辐射导弹",
+            "Kh-58U C",
+            "Kh-25MPU anti-radiation missile",
+            "Kh-25MPU 反辐射导弹",
+            "Kh-25MPU",
+            "Kh-31P L-112 anti-radiation missile",
+            "Kh-31P L-112 反辐射导弹",
+            "Kh-31P L-112",
+            "Kh-31A anti-ship missile",
+            "Kh-31A 反舰导弹",
+            "Kh-31A",
+            "Kh-31P L-111 anti-radiation missile",
+            "Kh-31P L-111 反辐射导弹",
+            "Kh-31P L-111",
+            "Kh-58U A' anti-radiation missile",
+            "Kh-58U A' 反辐射导弹",
+            "Kh-58U A'",
+            "Kh-58U B anti-radiation missile",
+            "Kh-58U B 反辐射导弹",
+            "Kh-58U B",
+            "ARM",
+            "反辐射导弹"
+          ]
+        },
+        {
+          "modificationId": "mig_29_r_27r",
+          "label": "R-27R",
+          "delta": 1,
+          "weaponNames": [
+            "R-27R air-to-air missiles",
+            "R-27R 空对空导弹",
+            "R-27R"
+          ]
+        },
+        {
+          "modificationId": "mig_29_r_27t",
+          "label": "R-27T",
+          "delta": 1,
+          "weaponNames": [
+            "R-27T air-to-air missiles",
+            "R-27T 空对空导弹",
+            "R-27T"
+          ]
+        },
+        {
+          "modificationId": "yak_141_r_77",
+          "label": "R-77",
+          "delta": 4,
+          "weaponNames": [
+            "R-77 air-to-air missiles",
+            "R-77 空对空导弹",
+            "R-77"
+          ]
+        },
+        {
+          "modificationId": "su_27sm_r_27r_r_27er",
+          "label": "R-27R/R-27ER",
+          "delta": 1,
+          "weaponNames": [
+            "R-27ER air-to-air missiles",
+            "R-27ER 空对空导弹",
+            "R-27ER",
+            "R-27R/R-27ER"
+          ]
+        },
+        {
+          "modificationId": "su_27sm_r_27t_r_27et",
+          "label": "R-27T/R-27ET",
+          "delta": 1,
+          "weaponNames": [
+            "R-27ET air-to-air missiles",
+            "R-27ET 空对空导弹",
+            "R-27ET",
+            "R-27T/R-27ET"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "Kh-31P L-113 anti-radiation missile",
+        "Kh-31P L-113 反辐射导弹",
+        "Kh-31P L-113",
+        "500 kg RBK-500-PTAB Combined Effects Munition",
+        "RBK-500-PTAB",
+        "250 kg OFAB-250Sh parachute retarded bomb",
+        "250 千克 OFAB-250Sh 伞式减速高阻炸弹",
+        "OFAB-250Sh",
+        "R-73 air-to-air missiles",
+        "R-73 空对空导弹",
+        "R-73",
+        "500 kg RBK-500 Combined Effects Munition",
+        "500 千克 RBK-500 集束炸弹",
+        "RBK-500",
+        "Kh-58U C anti-radiation missile",
+        "Kh-58U C 反辐射导弹",
+        "Kh-58U C",
+        "S-25OF rockets",
+        "S-25OF 火箭弹",
+        "S-25OF",
+        "250 kg OFAB-250sv bomb",
+        "250 千克 OFAB-250sv 炸弹",
+        "OFAB-250",
+        "S-25O rockets",
+        "S-25O 火箭弹",
+        "S-25O",
+        "Kh-29L missiles",
+        "Kh-29L 导弹",
+        "Kh-29L",
+        "Kh-25 missiles",
+        "Kh-25 导弹",
+        "Kh-25",
+        "R-27R air-to-air missiles",
+        "R-27R 空对空导弹",
+        "R-27R",
+        "Kh-25ML missiles",
+        "Kh-25ML 导弹",
+        "Kh-25ML",
+        "500 kg FAB-500M-62 bomb",
+        "500 千克 FAB-500 M-62 炸弹",
+        "FAB-500M-62",
+        "FAB-500 M-62",
+        "Kh-25MPU anti-radiation missile",
+        "Kh-25MPU 反辐射导弹",
+        "Kh-25MPU",
+        "S-25OFM rockets",
+        "S-25OFM 火箭弹",
+        "S-25OFM",
+        "Kh-31P L-112 anti-radiation missile",
+        "Kh-31P L-112 反辐射导弹",
+        "Kh-31P L-112",
+        "500 kg FAB-500Sh parachute retarded bomb",
+        "500 千克 FAB-500Sh 伞式减速高阻炸弹",
+        "FAB-500Sh",
+        "ZB-500 incendiary bomb",
+        "ZB-500 燃烧弹",
+        "ZB-500",
+        "S-24B rockets",
+        "S-24B 火箭弹",
+        "S-24B",
+        "R-27T air-to-air missiles",
+        "R-27T 空对空导弹",
+        "R-27T",
+        "Kh-31A anti-ship missile",
+        "Kh-31A 反舰导弹",
+        "Kh-31A",
+        "S-25LD missiles",
+        "S-25LD 火箭弹",
+        "S-25LD",
+        "500 kg KAB-500Kr guided bomb",
+        "500 千克 KAB-500Kr 制导炸弹",
+        "KAB-500Kr",
+        "R-60M air-to-air missiles",
+        "R-60M 空对空导弹",
+        "R-60M",
+        "R-27ER air-to-air missiles",
+        "R-27ER 空对空导弹",
+        "R-27ER",
+        "Kh-29TE missiles",
+        "Kh-29TE 导弹",
+        "Kh-29TE",
+        "Kh-31P L-111 anti-radiation missile",
+        "Kh-31P L-111 反辐射导弹",
+        "Kh-31P L-111",
+        "Kh-58U A' anti-radiation missile",
+        "Kh-58U A' 反辐射导弹",
+        "Kh-58U A'",
+        "Kh-58U B anti-radiation missile",
+        "Kh-58U B 反辐射导弹",
+        "Kh-58U B",
+        "R-27ET air-to-air missiles",
+        "R-27ET 空对空导弹",
+        "R-27ET",
+        "R-77 air-to-air missiles",
+        "R-77 空对空导弹",
+        "R-77",
+        "20 × S-8KO rockets",
+        "5 × S-13OF rockets",
+        "S-25L missiles"
+      ],
+      "category": "aviation"
+    },
+    "su_25sm3": {
+      "baseRanks": {
+        "ab": 32,
+        "rb": 29,
+        "sb": 32,
+        "trb": 33,
+        "tsb": 32
+      },
+      "triggers": [
+        {
+          "modificationId": "su_25_x38mt",
+          "label": "Kh-38MT",
+          "delta": 3,
+          "weaponNames": [
+            "Kh-38MT missiles",
+            "Kh-38MT 空对地导弹",
+            "Kh-38MT"
+          ]
+        },
+        {
+          "modificationId": "su_25_x38ml",
+          "label": "Kh-38ML",
+          "delta": 3,
+          "weaponNames": [
+            "Kh-38ML missiles",
+            "Kh-38ML 空对地导弹",
+            "Kh-38ML"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "500 kg KAB-500Kr-E guided bomb",
+        "500 千克 KAB-500Kr-E 制导炸弹",
+        "KAB-500Kr-E",
+        "S-25OFM rockets",
+        "S-25OFM 火箭弹",
+        "S-25OFM",
+        "R-73 air-to-air missiles",
+        "R-73 空对空导弹",
+        "R-73",
+        "500 kg RBK-500 Combined Effects Munition",
+        "500 千克 RBK-500 集束炸弹",
+        "RBK-500",
+        "S-24B rockets",
+        "S-24B 火箭弹",
+        "S-24B",
+        "250 kg OFAB-250sv bomb",
+        "250 千克 OFAB-250sv 炸弹",
+        "OFAB-250",
+        "S-25OF rockets",
+        "S-25OF 火箭弹",
+        "S-25OF",
+        "500 kg FAB-500M-62 bomb",
+        "500 千克 FAB-500 M-62 炸弹",
+        "FAB-500M-62",
+        "FAB-500 M-62",
+        "S-25LD missiles",
+        "S-25LD 火箭弹",
+        "S-25LD",
+        "S-25O rockets",
+        "S-25O 火箭弹",
+        "S-25O",
+        "250 kg OFAB-250Sh parachute retarded bomb",
+        "250 千克 OFAB-250Sh 伞式减速高阻炸弹",
+        "OFAB-250Sh",
+        "Kh-29TE missiles",
+        "Kh-29TE 导弹",
+        "Kh-29TE",
+        "Kh-29L missiles",
+        "Kh-29L 导弹",
+        "Kh-29L",
+        "Kh-38MT missiles",
+        "Kh-38MT 空对地导弹",
+        "Kh-38MT",
+        "Kh-25ML missiles",
+        "Kh-25ML 导弹",
+        "Kh-25ML",
+        "500 kg RBK-500-PTAB Combined Effects Munition",
+        "RBK-500-PTAB",
+        "500 kg FAB-500Sh parachute retarded bomb",
+        "500 千克 FAB-500Sh 伞式减速高阻炸弹",
+        "FAB-500Sh",
+        "Kh-58USh anti-radiation missile",
+        "Kh-58USh 反辐射导弹",
+        "Kh-58USh",
+        "ZB-500 incendiary bomb",
+        "ZB-500 燃烧弹",
+        "ZB-500",
+        "500 kg KAB-500S guided bomb",
+        "500 千克 KAB-500S 制导炸弹",
+        "KAB-500S",
+        "Kh-25 missiles",
+        "Kh-25 导弹",
+        "Kh-25",
+        "Kh-38ML missiles",
+        "Kh-38ML 空对地导弹",
+        "Kh-38ML",
+        "20 × S-8KO rockets",
+        "5 × S-13OF rockets"
+      ],
+      "category": "aviation"
+    },
+    "yak_141": {
+      "baseRanks": {
+        "ab": 35,
+        "rb": 35,
+        "sb": 35,
+        "trb": 32,
+        "tsb": 32
+      },
+      "triggers": [
+        {
+          "modificationId": "yak_141_r_77",
+          "label": "R-77",
+          "delta": 2,
+          "weaponNames": [
+            "R-77 air-to-air missiles",
+            "R-77 空对空导弹",
+            "R-77"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "500 kg FAB-500M-62 bomb",
+        "500 千克 FAB-500 M-62 炸弹",
+        "FAB-500M-62",
+        "FAB-500 M-62",
+        "250 kg FAB-250M-62 bomb",
+        "250 千克 FAB-250 M-62 炸弹",
+        "FAB-250M-62",
+        "FAB-250 M-62",
+        "R-27ER air-to-air missiles",
+        "R-27ER 空对空导弹",
+        "R-27ER",
+        "R-73 air-to-air missiles",
+        "R-73 空对空导弹",
+        "R-73",
+        "R-27T air-to-air missiles",
+        "R-27T 空对空导弹",
+        "R-27T",
+        "R-27R air-to-air missiles",
+        "R-27R 空对空导弹",
+        "R-27R",
+        "S-24B rockets",
+        "S-24B 火箭弹",
+        "S-24B",
+        "R-27ET air-to-air missiles",
+        "R-27ET 空对空导弹",
+        "R-27ET",
+        "R-77 air-to-air missiles",
+        "R-77 空对空导弹",
+        "R-77",
+        "500 kg FAB-500Sh parachute retarded bomb",
+        "500 千克 FAB-500Sh 伞式减速高阻炸弹",
+        "FAB-500Sh",
+        "R-60M air-to-air missiles",
+        "R-60M 空对空导弹",
+        "R-60M",
+        "250 kg OFAB-250Sh parachute retarded bomb",
+        "250 千克 OFAB-250Sh 伞式减速高阻炸弹",
+        "OFAB-250Sh",
+        "500 kg RBK-500 Combined Effects Munition",
+        "500 千克 RBK-500 集束炸弹",
+        "RBK-500",
+        "ZB-500 incendiary bomb",
+        "ZB-500 燃烧弹",
+        "ZB-500",
+        "500 kg RBK-500-PTAB Combined Effects Munition",
+        "RBK-500-PTAB",
+        "20 × S-8KO rockets",
+        "5 × S-13OF rockets"
+      ],
+      "category": "aviation"
+    },
+    "g_lynx": {
+      "baseRanks": {
+        "ab": 28,
+        "rb": 28,
+        "sb": 28
+      },
+      "triggers": [
+        {
+          "modificationId": "ah_1_AGM_114_8",
+          "label": "AGM-114",
+          "delta": 3,
+          "weaponNames": [
+            "AGM-114"
+          ]
+        },
+        {
+          "modificationId": "stinger_aam",
+          "label": "AIM-92",
+          "delta": 1,
+          "weaponNames": [
+            "AIM-92 Stinger",
+            "AIM-92"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "19 × 70 mm Hydra-70 M247 rocket"
+      ],
+      "category": "helicopters"
+    },
+    "lynx_ah_mk1": {
+      "baseRanks": {
+        "ab": 28,
+        "rb": 28,
+        "sb": 28
+      },
+      "triggers": [
+        {
+          "modificationId": "ah_1_AGM_114_8",
+          "label": "AGM-114",
+          "delta": 3,
+          "weaponNames": [
+            "AGM-114"
+          ]
+        },
+        {
+          "modificationId": "ah_1_AGM_114_16",
+          "label": "AGM-114×2",
+          "delta": 3,
+          "weaponNames": [
+            "AGM-114 2",
+            "AGM-114×2"
+          ]
+        },
+        {
+          "modificationId": "stinger_aam",
+          "label": "AIM-92",
+          "delta": 1,
+          "weaponNames": [
+            "AIM-92 Stinger",
+            "AIM-92"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "19 × 70 mm Hydra-70 M247 rocket"
+      ],
+      "category": "helicopters"
+    },
+    "aw_159": {
+      "baseRanks": {
+        "ab": 33,
+        "rb": 33,
+        "sb": 33
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_nlos",
+          "label": "长钉 NLOS",
+          "delta": 2,
+          "weaponNames": [
+            "Spike NLOS",
+            "长钉 NLOS"
+          ]
+        },
+        {
+          "modificationId": "atgm_spike_nlos_mitl",
+          "label": "Spike NLOS (MITL)",
+          "delta": 5,
+          "weaponNames": [
+            "Spike NLOS (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [],
+      "category": "helicopters"
+    },
+    "tiger_uht": {
+      "baseRanks": {
+        "ab": 29,
+        "rb": 29,
+        "sb": 28
+      },
+      "triggers": [
+        {
+          "modificationId": "tiger_atgw3",
+          "label": "PARS 3 LR",
+          "delta": 7,
+          "weaponNames": [
+            "PARS 3 LR",
+            "2 × PARS 3 LR air-to-ground missiles",
+            "4 × PARS 3 LR air-to-ground missiles"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "FFAR Mighty Mouse rockets",
+        "FFAR 太空飞鼠 火箭弹",
+        "FFAR",
+        "2 × PARS 3 LR air-to-ground missiles",
+        "19 × FFAR Mighty Mouse rockets",
+        "4 × PARS 3 LR air-to-ground missiles"
+      ],
+      "category": "helicopters"
+    },
+    "tiger_had_france": {
+      "baseRanks": {
+        "ab": 29,
+        "rb": 29,
+        "sb": 29
+      },
+      "triggers": [
+        {
+          "modificationId": "ah_1_AGM_114_8",
+          "label": "AGM-114",
+          "delta": 2,
+          "weaponNames": [
+            "AGM-114"
+          ]
+        },
+        {
+          "modificationId": "ah_1_AGM_114_16",
+          "label": "AGM-114×2",
+          "delta": 2,
+          "weaponNames": [
+            "AGM-114 2",
+            "AGM-114×2"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "2 × Mistral air-to-air missiles"
+      ],
+      "category": "helicopters"
+    },
+    "tiger_had_block2_france": {
+      "baseRanks": {
+        "ab": 36,
+        "rb": 36,
+        "sb": 32
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_x4_mitl",
+          "label": "Spike ER /4 (MITL)",
+          "delta": 2,
+          "weaponNames": [
+            "Spike ER /4 (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "2 × Mistral air-to-air missiles"
+      ],
+      "category": "helicopters"
+    },
+    "tiger_hac_france": {
+      "baseRanks": {
+        "ab": 29,
+        "rb": 29,
+        "sb": 29
+      },
+      "triggers": [
+        {
+          "modificationId": "tiger_trigat_lr",
+          "label": "TRIGAT-LR",
+          "delta": 7,
+          "weaponNames": [
+            "TRIGAT-LR"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "2 × Mistral air-to-air missiles"
+      ],
+      "category": "helicopters"
+    },
+    "z_9w": {
+      "baseRanks": {
+        "ab": 26,
+        "rb": 26,
+        "sb": 26
+      },
+      "triggers": [
+        {
+          "modificationId": "cn_ty_90",
+          "label": "天燕-90",
+          "delta": 3,
+          "weaponNames": [
+            "TY-90",
+            "天燕-90",
+            "2 × TY-90 air-to-air missiles"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "2 × HJ-8A missiles",
+        "2 × HJ-8C missiles",
+        "2 × HJ-8E missiles",
+        "2 × TY-90 air-to-air missiles"
+      ],
+      "category": "helicopters"
+    },
+    "z_9wa": {
+      "baseRanks": {
+        "ab": 28,
+        "rb": 28,
+        "sb": 28
+      },
+      "triggers": [
+        {
+          "modificationId": "cn_akd_9",
+          "label": "AKD-9",
+          "delta": 3,
+          "weaponNames": [
+            "AKD-9",
+            "4 × AKD-9 air-to-ground missiles"
+          ]
+        },
+        {
+          "modificationId": "cn_ty_90",
+          "label": "天燕-90",
+          "delta": 2,
+          "weaponNames": [
+            "TY-90",
+            "天燕-90",
+            "4 × TY-90 air-to-air missiles"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "4 × HJ-8E missiles",
+        "4 × HJ-8H missiles",
+        "4 × AKD-9 air-to-ground missiles",
+        "4 × TY-90 air-to-air missiles"
+      ],
+      "category": "helicopters"
+    },
+    "z_19": {
+      "baseRanks": {
+        "ab": 30,
+        "rb": 30,
+        "sb": 30
+      },
+      "triggers": [
+        {
+          "modificationId": "cn_ty_90",
+          "label": "天燕-90",
+          "delta": 4,
+          "weaponNames": [
+            "TY-90",
+            "天燕-90",
+            "4 × TY-90 air-to-air missiles"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "4 × TY-90 air-to-air missiles"
+      ],
+      "category": "helicopters"
+    },
+    "z_19e": {
+      "baseRanks": {
+        "ab": 30,
+        "rb": 30,
+        "sb": 30
+      },
+      "triggers": [
+        {
+          "modificationId": "cn_ty_90",
+          "label": "天燕-90",
+          "delta": 4,
+          "weaponNames": [
+            "TY-90",
+            "天燕-90",
+            "4 × TY-90 air-to-air missiles"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "4 × TY-90 air-to-air missiles"
+      ],
+      "category": "helicopters"
+    },
+    "z_10me": {
+      "baseRanks": {
+        "ab": 37,
+        "rb": 37,
+        "sb": 30
+      },
+      "triggers": [
+        {
+          "modificationId": "cn_cm_502kg_mitl",
+          "label": "CM-502KG (MITL)",
+          "delta": 1,
+          "weaponNames": [
+            "CM-502KG (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "4 × AKD-9 air-to-ground missiles",
+        "4 × AKD-10 air-to-ground missiles"
+      ],
+      "category": "helicopters"
+    },
+    "a_129_a": {
+      "baseRanks": {
+        "ab": 28,
+        "rb": 28,
+        "sb": 26
+      },
+      "triggers": [
+        {
+          "modificationId": "ah_1_AGM_114_8",
+          "label": "AGM-114",
+          "delta": 2,
+          "weaponNames": [
+            "AGM-114"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "FFAR Mighty Mouse rockets",
+        "FFAR 太空飞鼠 火箭弹",
+        "FFAR",
+        "7 × 70 mm Hydra-70 M247 rocket",
+        "19 × 70 mm Hydra-70 M247 rocket"
+      ],
+      "category": "helicopters"
+    },
+    "a_129_d": {
+      "baseRanks": {
+        "ab": 31,
+        "rb": 31,
+        "sb": 31
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_x2",
+          "label": "长钉 ER",
+          "delta": 5,
+          "weaponNames": [
+            "Spike ER",
+            "长钉 ER"
+          ]
+        },
+        {
+          "modificationId": "atgm_spike_x4",
+          "label": "长钉 ER×4",
+          "delta": 5,
+          "weaponNames": [
+            "Spike ER /4",
+            "长钉 ER×4"
+          ]
+        },
+        {
+          "modificationId": "atgm_spike_x4_mitl",
+          "label": "Spike ER /4 (MITL)",
+          "delta": 7,
+          "weaponNames": [
+            "Spike ER /4 (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "FFAR Mighty Mouse rockets",
+        "FFAR 太空飞鼠 火箭弹",
+        "FFAR",
+        "7 × 70 mm Hydra-70 M247 rocket",
+        "19 × 70 mm Hydra-70 M247 rocket",
+        "2 × Mistral air-to-air missiles"
+      ],
+      "category": "helicopters"
+    },
+    "aw_249_pre_serie": {
+      "baseRanks": {
+        "ab": 37,
+        "rb": 37,
+        "sb": 32
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_x2",
+          "label": "长钉 ER",
+          "delta": 1,
+          "weaponNames": [
+            "Spike ER",
+            "长钉 ER"
+          ]
+        },
+        {
+          "modificationId": "atgm_spike_x4_mitl",
+          "label": "Spike ER /4 (MITL)",
+          "delta": 1,
+          "weaponNames": [
+            "Spike ER /4 (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [],
+      "category": "helicopters"
+    },
+    "a_129_cbt": {
+      "baseRanks": {
+        "ab": 28,
+        "rb": 28,
+        "sb": 26
+      },
+      "triggers": [
+        {
+          "modificationId": "ah_1_AGM_114_8",
+          "label": "AGM-114",
+          "delta": 3,
+          "weaponNames": [
+            "AGM-114"
+          ]
+        },
+        {
+          "modificationId": "ah_1_AGM_114_16",
+          "label": "AGM-114×2",
+          "delta": 3,
+          "weaponNames": [
+            "AGM-114 2",
+            "AGM-114×2"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "FFAR Mighty Mouse rockets",
+        "FFAR 太空飞鼠 火箭弹",
+        "FFAR",
+        "7 × 70 mm Hydra-70 M247 rocket",
+        "19 × 70 mm Hydra-70 M247 rocket",
+        "2 × Mistral air-to-air missiles"
+      ],
+      "category": "helicopters"
+    },
+    "mi_28nm": {
+      "baseRanks": {
+        "ab": 37,
+        "rb": 37,
+        "sb": 30
+      },
+      "triggers": [
+        {
+          "modificationId": "su_lmur_mitl",
+          "label": "LMUR (MITL)",
+          "delta": 1,
+          "weaponNames": [
+            "LMUR (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "9K127 Vikhr air-to-ground missiles",
+        "9M127 涡流 空对地导弹",
+        "9K127 Vikhr",
+        "9M127 涡流",
+        "250 kg FAB-250M-62 bomb",
+        "250 千克 FAB-250 M-62 炸弹",
+        "FAB-250M-62",
+        "FAB-250 M-62",
+        "500 kg FAB-500M-62 bomb",
+        "500 千克 FAB-500 M-62 炸弹",
+        "FAB-500M-62",
+        "FAB-500 M-62",
+        "4 × 9M39 Igla air-to-air missiles",
+        "5 × S-13OF rockets",
+        "4 × 9M120-1 Ataka missiles",
+        "8 × 9M120-1 Ataka missiles",
+        "6 × 9K127 Vikhr air-to-ground missiles"
+      ],
+      "category": "helicopters"
+    },
+    "mi_35p": {
+      "baseRanks": {
+        "ab": 31,
+        "rb": 31,
+        "sb": 31
+      },
+      "triggers": [
+        {
+          "modificationId": "ka_9K121",
+          "label": "9M127 涡流",
+          "delta": 2,
+          "weaponNames": [
+            "9K127 Vikhr air-to-ground missiles",
+            "9M127 涡流 空对地导弹",
+            "9K127 Vikhr",
+            "9M127 涡流",
+            "6 × 9K127 Vikhr air-to-ground missiles"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "250 kg FAB-250M-62 bomb",
+        "250 千克 FAB-250 M-62 炸弹",
+        "FAB-250M-62",
+        "FAB-250 M-62",
+        "9K127 Vikhr air-to-ground missiles",
+        "9M127 涡流 空对地导弹",
+        "9K127 Vikhr",
+        "9M127 涡流",
+        "500 kg FAB-500M-62 bomb",
+        "500 千克 FAB-500 M-62 炸弹",
+        "FAB-500M-62",
+        "FAB-500 M-62",
+        "4 × 9M39 Igla air-to-air missiles",
+        "4 × 9M120-1 Ataka missiles",
+        "8 × 9M120-1 Ataka missiles",
+        "6 × 9K127 Vikhr air-to-ground missiles",
+        "5 × S-13OF rockets"
+      ],
+      "category": "helicopters"
+    },
+    "ah_1w": {
+      "baseRanks": {
+        "ab": 28,
+        "rb": 28,
+        "sb": 28
+      },
+      "triggers": [
+        {
+          "modificationId": "ah_1_AGM_114_8",
+          "label": "AGM-114",
+          "delta": 2,
+          "weaponNames": [
+            "AGM-114"
+          ]
+        },
+        {
+          "modificationId": "ah_1_AGM_114_16",
+          "label": "AGM-114×2",
+          "delta": 2,
+          "weaponNames": [
+            "AGM-114 2",
+            "AGM-114×2"
+          ]
+        },
+        {
+          "modificationId": "us_apkws",
+          "label": "APKWS II",
+          "delta": 2,
+          "weaponNames": [
+            "APKWS II"
+          ]
+        },
+        {
+          "modificationId": "us_aim_9l",
+          "label": "AIM-9L",
+          "delta": 2,
+          "weaponNames": [
+            "AIM-9L Sidewinder air-to-air missiles",
+            "AIM-9L 响尾蛇 空对空导弹",
+            "AIM-9L"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "AIM-9L Sidewinder air-to-air missiles",
+        "AIM-9L 响尾蛇 空对空导弹",
+        "AIM-9L",
+        "AGM-122 Sidearm anti-radiation missiles",
+        "AGM-122 侧投 反辐射导弹",
+        "AGM-122",
+        "7 × FFAR Mighty Mouse rockets",
+        "19 × FFAR Mighty Mouse rockets",
+        "4 × Zuni Mk32 Mod 0 ATAP rockets"
+      ],
+      "category": "helicopters"
+    },
+    "ah_1w_china": {
+      "baseRanks": {
+        "ab": 28,
+        "rb": 28,
+        "sb": 28
+      },
+      "triggers": [
+        {
+          "modificationId": "ah_1_AGM_114_8",
+          "label": "AGM-114",
+          "delta": 2,
+          "weaponNames": [
+            "AGM-114"
+          ]
+        },
+        {
+          "modificationId": "ah_1_AGM_114_16",
+          "label": "AGM-114×2",
+          "delta": 2,
+          "weaponNames": [
+            "AGM-114 2",
+            "AGM-114×2"
+          ]
+        },
+        {
+          "modificationId": "us_apkws",
+          "label": "APKWS II",
+          "delta": 2,
+          "weaponNames": [
+            "APKWS II"
+          ]
+        },
+        {
+          "modificationId": "us_aim_9l",
+          "label": "AIM-9L",
+          "delta": 2,
+          "weaponNames": [
+            "AIM-9L Sidewinder air-to-air missiles",
+            "AIM-9L 响尾蛇 空对空导弹",
+            "AIM-9L"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "AIM-9L Sidewinder air-to-air missiles",
+        "AIM-9L 响尾蛇 空对空导弹",
+        "AIM-9L",
+        "AGM-122 Sidearm anti-radiation missiles",
+        "AGM-122 侧投 反辐射导弹",
+        "AGM-122",
+        "7 × FFAR Mighty Mouse rockets",
+        "19 × FFAR Mighty Mouse rockets",
+        "4 × Zuni Mk32 Mod 0 ATAP rockets"
+      ],
+      "category": "helicopters"
+    },
+    "ah_64e": {
+      "baseRanks": {
+        "ab": 37,
+        "rb": 37,
+        "sb": 30
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_nlos_mitl",
+          "label": "Spike NLOS (MITL)",
+          "delta": 1,
+          "weaponNames": [
+            "Spike NLOS (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "19 × 70 mm Hydra-70 M247 rocket",
+        "4 × AGM-179 JAGM-MR (SAL) air-to-ground missiles",
+        "4 × AGM-179 JAGM-MR (IR) air-to-ground missiles"
+      ],
+      "category": "helicopters"
+    },
+    "ah_64e_netherlands": {
+      "baseRanks": {
+        "ab": 37,
+        "rb": 37,
+        "sb": 30
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_nlos_mitl",
+          "label": "Spike NLOS (MITL)",
+          "delta": 1,
+          "weaponNames": [
+            "Spike NLOS (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "19 × 70 mm Hydra-70 M247 rocket",
+        "4 × AGM-179 JAGM-MR (SAL) air-to-ground missiles",
+        "4 × AGM-179 JAGM-MR (IR) air-to-ground missiles"
+      ],
+      "category": "helicopters"
+    },
+    "ah_64e_indonesia": {
+      "baseRanks": {
+        "ab": 37,
+        "rb": 37,
+        "sb": 30
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_nlos_mitl",
+          "label": "Spike NLOS (MITL)",
+          "delta": 1,
+          "weaponNames": [
+            "Spike NLOS (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "19 × 70 mm Hydra-70 M247 rocket",
+        "4 × AGM-179 JAGM-MR (SAL) air-to-ground missiles",
+        "4 × AGM-179 JAGM-MR (IR) air-to-ground missiles"
+      ],
+      "category": "helicopters"
+    },
+    "ah_64e_china": {
+      "baseRanks": {
+        "ab": 37,
+        "rb": 37,
+        "sb": 30
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_nlos_mitl",
+          "label": "Spike NLOS (MITL)",
+          "delta": 1,
+          "weaponNames": [
+            "Spike NLOS (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "19 × 70 mm Hydra-70 M247 rocket",
+        "4 × AGM-179 JAGM-MR (SAL) air-to-ground missiles",
+        "4 × AGM-179 JAGM-MR (IR) air-to-ground missiles"
+      ],
+      "category": "helicopters"
+    },
+    "ah_64e_britain": {
+      "baseRanks": {
+        "ab": 37,
+        "rb": 37,
+        "sb": 30
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_nlos_mitl",
+          "label": "Spike NLOS (MITL)",
+          "delta": 1,
+          "weaponNames": [
+            "Spike NLOS (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "19 × 70 mm Hydra-70 M247 rocket",
+        "4 × AGM-179 JAGM-MR (SAL) air-to-ground missiles",
+        "4 × AGM-179 JAGM-MR (IR) air-to-ground missiles"
+      ],
+      "category": "helicopters"
+    },
+    "ah_64d_i_saraph": {
+      "baseRanks": {
+        "ab": 36,
+        "rb": 36,
+        "sb": 29
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_nlos_mitl",
+          "label": "Spike NLOS (MITL)",
+          "delta": 2,
+          "weaponNames": [
+            "Spike NLOS (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "19 × 70 mm Hydra-70 M247 rocket"
+      ],
+      "category": "helicopters"
+    },
+    "ah_60_iaf": {
+      "baseRanks": {
+        "ab": 31,
+        "rb": 31,
+        "sb": 29
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_x2",
+          "label": "长钉 ER",
+          "delta": 5,
+          "weaponNames": [
+            "Spike ER",
+            "长钉 ER"
+          ]
+        },
+        {
+          "modificationId": "atgm_spike_x4",
+          "label": "长钉 ER×4",
+          "delta": 5,
+          "weaponNames": [
+            "Spike ER /4",
+            "长钉 ER×4"
+          ]
+        },
+        {
+          "modificationId": "atgm_spike_x4_mitl",
+          "label": "Spike ER /4 (MITL)",
+          "delta": 7,
+          "weaponNames": [
+            "Spike ER /4 (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "7 × 70 mm Hydra-70 M247 rocket",
+        "19 × 70 mm Hydra-70 M247 rocket"
+      ],
+      "category": "helicopters"
+    },
+    "h145m": {
+      "baseRanks": {
+        "ab": 36,
+        "rb": 36,
+        "sb": 35
+      },
+      "triggers": [
+        {
+          "modificationId": "atgm_spike_x4_mitl",
+          "label": "Spike ER /4 (MITL)",
+          "delta": 2,
+          "weaponNames": [
+            "Spike ER /4 (MITL)"
+          ]
+        }
+      ],
+      "knownWeaponNames": [
+        "FFAR Mighty Mouse rockets",
+        "FFAR 太空飞鼠 火箭弹",
+        "FFAR"
+      ],
+      "category": "helicopters"
+    }
+  }
+}

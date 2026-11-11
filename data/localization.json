@@ -26038,10 +26038,10 @@
       "japaneseRaw": "AIM-120B/C"
     },
     "units_modifications:modification/us_agm_84h": {
-      "english": "AGM-84H",
-      "chineseRaw": "AGM-84H",
-      "russianRaw": "AGM-84H",
-      "japaneseRaw": "AGM-84H"
+      "english": "SLAM-ER",
+      "chineseRaw": "SLAM-ER",
+      "russianRaw": "SLAM-ER",
+      "japaneseRaw": "SLAM-ER"
     },
     "units_modifications:modification/us_an_aas_38_pod": {
       "english": "AN/AAS-38",
@@ -31964,6 +31964,222 @@
       "chineseRaw": "GATR",
       "russianRaw": "GATR",
       "japaneseRaw": "GATR"
+    },
+    "units:f_15ex_shop": {
+      "english": "F-15EX",
+      "chineseRaw": "F-15EX",
+      "russianRaw": "F-15EX",
+      "japaneseRaw": "F-15EX"
+    },
+    "units:f_15ia_shop": {
+      "english": "F-15IA Ra’am II",
+      "chineseRaw": "F-15IA 雷​霆 II",
+      "russianRaw": "F-15IA Ra’am II",
+      "japaneseRaw": "F-15IA ラーム II"
+    },
+    "units:fa_18d_late_shop": {
+      "english": "F/A-18D",
+      "chineseRaw": "F/A-18D",
+      "russianRaw": "F/A-18D",
+      "japaneseRaw": "F/A-18D"
+    },
+    "units:aw_249_pre_serie_shop": {
+      "english": "AW249 Fenice",
+      "chineseRaw": "AW249 凤​凰",
+      "russianRaw": "AW249 Fenice",
+      "japaneseRaw": "AW249 フェニーチェ"
+    },
+    "units:saab_jas39_pre_serie_shop": {
+      "english": "JAS39-5",
+      "chineseRaw": "JAS 39-5",
+      "russianRaw": "JAS39-5",
+      "japaneseRaw": "JAS39-5"
+    },
+    "units:b_33_indonesia_shop": {
+      "english": "◥B-33",
+      "chineseRaw": "◥​B-33",
+      "russianRaw": "◥B-33",
+      "japaneseRaw": "◥B-33"
+    },
+    "units:firefly_mk1_thailand_shop": {
+      "english": "▄Firefly F Mk I",
+      "chineseRaw": "▄​萤​火​虫 F Mk I",
+      "russianRaw": "▄Firefly F.Mk.I",
+      "japaneseRaw": "▄ファイアフライ F Mk I"
+    },
+    "units:fulmar_mk2_shop": {
+      "english": "Fulmar Mk.II",
+      "chineseRaw": "管​鼻​燕 Mk.II",
+      "russianRaw": "Fulmar Mk.II",
+      "japaneseRaw": "フルマー Mk.II"
+    },
+    "units:su_15tm_shop": {
+      "english": "Su-15TM",
+      "chineseRaw": "苏​-15TM",
+      "russianRaw": "Су-15ТМ",
+      "japaneseRaw": "Su-15TM"
+    },
+    "units:ussr_btr_90_2004_shop": {
+      "english": "BTR-90",
+      "chineseRaw": "BTR-90",
+      "russianRaw": "БТР-90",
+      "japaneseRaw": "BTR-90"
+    },
+    "units:it_lancia_flak38_shop": {
+      "english": "Lancia 3Ro (Flak.)",
+      "chineseRaw": "蓝​旗​亚 3Ro 防​空​型",
+      "russianRaw": "Lancia 3Ro (Flak.)",
+      "japaneseRaw": "ランチア 3Ro (Flak.)"
+    },
+    "units:it_v_4_straussler_shop": {
+      "english": "V-4/40",
+      "chineseRaw": "V-4/40",
+      "russianRaw": "V-4/40",
+      "japaneseRaw": "V-4/40"
+    },
+    "units:us_stingray_2_shop": {
+      "english": "Stingray II",
+      "chineseRaw": "魟​鱼 II",
+      "russianRaw": "Stingray II",
+      "japaneseRaw": "スティングレイ II"
+    },
+    "units:germ_leopard_2a8_shop": {
+      "english": "Leopard 2A8",
+      "chineseRaw": "豹 2A8",
+      "russianRaw": "Leopard 2A8",
+      "japaneseRaw": "レオパルト 2A8"
+    },
+    "units:sw_pv_m39_shop": {
+      "english": "Pbil m/39",
+      "chineseRaw": "Pbil m/39",
+      "russianRaw": "Pbil m/39",
+      "japaneseRaw": "Pbil m/39"
+    },
+    "units:sw_leopard_2a8no_shop": {
+      "english": "Leopard 2A8NO",
+      "chineseRaw": "豹 2A8NO",
+      "russianRaw": "Leopard 2A8NO",
+      "japaneseRaw": "レオパルト 2A8NO"
+    },
+    "units:uk_olifant_optimering_shop": {
+      "english": "Optimering",
+      "chineseRaw": "号​角 Mk.1B 最​佳​构​型",
+      "russianRaw": "Optimering",
+      "japaneseRaw": "オプティメリング"
+    },
+    "units:fr_prtl_shop": {
+      "english": "Cheetah PRTL",
+      "chineseRaw": "猎​豹 PRTL",
+      "russianRaw": "Cheetah PRTL",
+      "japaneseRaw": "チーター PRTL"
+    },
+    "units:jp_bmp_3f_shop": {
+      "english": "BMP-3F",
+      "chineseRaw": "BMP-3F",
+      "russianRaw": "BMP-3F",
+      "japaneseRaw": "BMP-3F"
+    },
+    "units:q_5d_shop": {
+      "english": "Q-5D",
+      "chineseRaw": "强​-5D",
+      "russianRaw": "Q-5D",
+      "japaneseRaw": "Q-5D"
+    },
+    "units:cn_zbd_04_shop": {
+      "english": "ZBD04",
+      "chineseRaw": "ZBD04",
+      "russianRaw": "ZBD04",
+      "japaneseRaw": "ZBD04"
+    },
+    "units:uk_battleship_duke_of_york_shop": {
+      "english": "HMS Duke of York",
+      "chineseRaw": "约​克​公​爵",
+      "russianRaw": "HMS Duke of York",
+      "japaneseRaw": "HMS デューク・オブ・ヨーク"
+    },
+    "units:ussr_destroyer_vifor_class_lyogkiy_shop": {
+      "english": "Lyogkiy",
+      "chineseRaw": "轻​松",
+      "russianRaw": "Лёгкий",
+      "japaneseRaw": "リョーフキィ"
+    },
+    "units:germ_battleship_pr_h39_shop": {
+      "english": "H-39",
+      "chineseRaw": "H-39",
+      "russianRaw": "H-39",
+      "japaneseRaw": "H-39"
+    },
+    "units:ussr_battleship_imperator_nikolai_pervyi_shop": {
+      "english": "Nikolay Perviy",
+      "chineseRaw": "尼​古​拉​一​世",
+      "russianRaw": "Николай Первый",
+      "japaneseRaw": "ニコライ\\t1世"
+    },
+    "units:it_destroyer_audace_shop": {
+      "english": "Audace",
+      "chineseRaw": "勇​敢",
+      "russianRaw": "Audace",
+      "japaneseRaw": "アウダーチェ"
+    },
+    "units:fr_vc1_shop": {
+      "english": "VC-1",
+      "chineseRaw": "VC-1",
+      "russianRaw": "VC-1",
+      "japaneseRaw": "VC-1"
+    },
+    "units:fr_destroyer_le_hardi_class_le_hardi_shop": {
+      "english": "Le Hardi",
+      "chineseRaw": "大​胆",
+      "russianRaw": "Le Hardi",
+      "japaneseRaw": "ル・アルディ"
+    },
+    "units:fr_l990_monitor_shop": {
+      "english": "L-990",
+      "chineseRaw": "L-990",
+      "russianRaw": "L-990",
+      "japaneseRaw": "L-990"
+    },
+    "units:us_erie_class_shop": {
+      "english": "Erie",
+      "chineseRaw": "伊​利",
+      "russianRaw": "Erie",
+      "japaneseRaw": "エリー"
+    },
+    "units:jp_cruiser_takao_shop": {
+      "english": "IJN Takao",
+      "chineseRaw": "高​雄",
+      "russianRaw": "IJN Takao",
+      "japaneseRaw": "高雄"
+    },
+    "units:uk_cruiser_danae_class_shop": {
+      "english": "HMS Danae",
+      "chineseRaw": "HMS Danae",
+      "russianRaw": "HMS Danae",
+      "japaneseRaw": "HMS Danae"
+    },
+    "units_modifications:modification/il_spice": {
+      "english": "SPICE",
+      "chineseRaw": "SPICE",
+      "russianRaw": "SPICE",
+      "japaneseRaw": "SPICE"
+    },
+    "units_modifications:modification/MAW_system_heli_false_thermal_targets_large_dircm": {
+      "english": "MAWS/DIRCM",
+      "chineseRaw": "导​弹​告​警​/​定​向​红​外​对​抗",
+      "russianRaw": "БКО/КОЭП",
+      "japaneseRaw": "MAWS/DIRCM"
+    },
+    "units_modifications:modification/su_r_98mt": {
+      "english": "R-98MT",
+      "chineseRaw": "R-98MT",
+      "russianRaw": "Р-98МТ",
+      "japaneseRaw": "R-98MT"
+    },
+    "units_modifications:modification/su_r_98mr": {
+      "english": "R-98MR",
+      "chineseRaw": "R-98MR",
+      "russianRaw": "Р-98МР",
+      "japaneseRaw": "R-98MR"
     }
   },
   "categories": {
@@ -61137,6 +61353,486 @@
       "entry": "units:ah_60_iaf_shop",
       "method": "vehicle_id_case_insensitive",
       "parameters": []
+    },
+    "f_15ex": {
+      "nameEn": "F-15EX",
+      "nameZhCN": "F-15EX",
+      "nameRu": "F-15EX",
+      "nameJa": "F-15EX",
+      "entry": "units:f_15ex_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "f_15ia": {
+      "nameEn": "F-15IA Ra’am II",
+      "nameZhCN": "F-15IA 雷霆 II",
+      "nameRu": "F-15IA Ra’am II",
+      "nameJa": "F-15IA ラーム II",
+      "entry": "units:f_15ia_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "fa_18d_late": {
+      "nameEn": "F/A-18D",
+      "nameZhCN": "F/A-18D",
+      "nameRu": "F/A-18D",
+      "nameJa": "F/A-18D",
+      "entry": "units:fa_18d_late_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "aw_249_pre_serie": {
+      "nameEn": "AW249 Fenice",
+      "nameZhCN": "AW249 凤凰",
+      "nameRu": "AW249 Fenice",
+      "nameJa": "AW249 フェニーチェ",
+      "entry": "units:aw_249_pre_serie_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "saab_jas39_pre_serie": {
+      "nameEn": "JAS39-5",
+      "nameZhCN": "JAS 39-5",
+      "nameRu": "JAS39-5",
+      "nameJa": "JAS39-5",
+      "entry": "units:saab_jas39_pre_serie_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "b_33_indonesia": {
+      "nameEn": "◥B-33",
+      "nameZhCN": "◥B-33",
+      "nameRu": "◥B-33",
+      "nameJa": "◥B-33",
+      "entry": "units:b_33_indonesia_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "firefly_mk1_thailand": {
+      "nameEn": "▄Firefly F Mk I",
+      "nameZhCN": "▄萤火虫 F Mk I",
+      "nameRu": "▄Firefly F.Mk.I",
+      "nameJa": "▄ファイアフライ F Mk I",
+      "entry": "units:firefly_mk1_thailand_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "fulmar_mk2": {
+      "nameEn": "Fulmar Mk.II",
+      "nameZhCN": "管鼻燕 Mk.II",
+      "nameRu": "Fulmar Mk.II",
+      "nameJa": "フルマー Mk.II",
+      "entry": "units:fulmar_mk2_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "su_15tm": {
+      "nameEn": "Su-15TM",
+      "nameZhCN": "苏-15TM",
+      "nameRu": "Су-15ТМ",
+      "nameJa": "Su-15TM",
+      "entry": "units:su_15tm_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "ussr_btr_90_2004": {
+      "nameEn": "BTR-90",
+      "nameZhCN": "BTR-90",
+      "nameRu": "БТР-90",
+      "nameJa": "BTR-90",
+      "entry": "units:ussr_btr_90_2004_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "it_lancia_flak38": {
+      "nameEn": "Lancia 3Ro (Flak.)",
+      "nameZhCN": "蓝旗亚 3Ro 防空型",
+      "nameRu": "Lancia 3Ro (Flak.)",
+      "nameJa": "ランチア 3Ro (Flak.)",
+      "entry": "units:it_lancia_flak38_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "it_v_4_straussler": {
+      "nameEn": "V-4/40",
+      "nameZhCN": "V-4/40",
+      "nameRu": "V-4/40",
+      "nameJa": "V-4/40",
+      "entry": "units:it_v_4_straussler_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "us_stingray_2": {
+      "nameEn": "Stingray II",
+      "nameZhCN": "魟鱼 II",
+      "nameRu": "Stingray II",
+      "nameJa": "スティングレイ II",
+      "entry": "units:us_stingray_2_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "germ_leopard_2a8": {
+      "nameEn": "Leopard 2A8",
+      "nameZhCN": "豹 2A8",
+      "nameRu": "Leopard 2A8",
+      "nameJa": "レオパルト 2A8",
+      "entry": "units:germ_leopard_2a8_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "sw_pv_m39": {
+      "nameEn": "Pbil m/39",
+      "nameZhCN": "Pbil m/39",
+      "nameRu": "Pbil m/39",
+      "nameJa": "Pbil m/39",
+      "entry": "units:sw_pv_m39_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "sw_leopard_2a8no": {
+      "nameEn": "Leopard 2A8NO",
+      "nameZhCN": "豹 2A8NO",
+      "nameRu": "Leopard 2A8NO",
+      "nameJa": "レオパルト 2A8NO",
+      "entry": "units:sw_leopard_2a8no_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "uk_olifant_optimering": {
+      "nameEn": "Optimering",
+      "nameZhCN": "号角 Mk.1B 最佳构型",
+      "nameRu": "Optimering",
+      "nameJa": "オプティメリング",
+      "entry": "units:uk_olifant_optimering_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "fr_prtl": {
+      "nameEn": "Cheetah PRTL",
+      "nameZhCN": "猎豹 PRTL",
+      "nameRu": "Cheetah PRTL",
+      "nameJa": "チーター PRTL",
+      "entry": "units:fr_prtl_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "jp_bmp_3f": {
+      "nameEn": "BMP-3F",
+      "nameZhCN": "BMP-3F",
+      "nameRu": "BMP-3F",
+      "nameJa": "BMP-3F",
+      "entry": "units:jp_bmp_3f_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "q_5d": {
+      "nameEn": "Q-5D",
+      "nameZhCN": "强-5D",
+      "nameRu": "Q-5D",
+      "nameJa": "Q-5D",
+      "entry": "units:q_5d_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "cn_zbd_04": {
+      "nameEn": "ZBD04",
+      "nameZhCN": "ZBD04",
+      "nameRu": "ZBD04",
+      "nameJa": "ZBD04",
+      "entry": "units:cn_zbd_04_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "uk_battleship_duke_of_york": {
+      "nameEn": "HMS Duke of York",
+      "nameZhCN": "约克公爵",
+      "nameRu": "HMS Duke of York",
+      "nameJa": "HMS デューク・オブ・ヨーク",
+      "entry": "units:uk_battleship_duke_of_york_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "ussr_destroyer_vifor_class_lyogkiy": {
+      "nameEn": "Lyogkiy",
+      "nameZhCN": "轻松",
+      "nameRu": "Лёгкий",
+      "nameJa": "リョーフキィ",
+      "entry": "units:ussr_destroyer_vifor_class_lyogkiy_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "germ_battleship_pr_h39": {
+      "nameEn": "H-39",
+      "nameZhCN": "H-39",
+      "nameRu": "H-39",
+      "nameJa": "H-39",
+      "entry": "units:germ_battleship_pr_h39_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "ussr_battleship_imperator_nikolai_pervyi": {
+      "nameEn": "Nikolay Perviy",
+      "nameZhCN": "尼古拉一世",
+      "nameRu": "Николай Первый",
+      "nameJa": "ニコライ\\t1世",
+      "entry": "units:ussr_battleship_imperator_nikolai_pervyi_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "it_destroyer_audace": {
+      "nameEn": "Audace",
+      "nameZhCN": "勇敢",
+      "nameRu": "Audace",
+      "nameJa": "アウダーチェ",
+      "entry": "units:it_destroyer_audace_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "fr_vc1": {
+      "nameEn": "VC-1",
+      "nameZhCN": "VC-1",
+      "nameRu": "VC-1",
+      "nameJa": "VC-1",
+      "entry": "units:fr_vc1_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "fr_destroyer_le_hardi_class_le_hardi": {
+      "nameEn": "Le Hardi",
+      "nameZhCN": "大胆",
+      "nameRu": "Le Hardi",
+      "nameJa": "ル・アルディ",
+      "entry": "units:fr_destroyer_le_hardi_class_le_hardi_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "fr_l990_monitor": {
+      "nameEn": "L-990",
+      "nameZhCN": "L-990",
+      "nameRu": "L-990",
+      "nameJa": "L-990",
+      "entry": "units:fr_l990_monitor_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "us_erie_class": {
+      "nameEn": "Erie",
+      "nameZhCN": "伊利",
+      "nameRu": "Erie",
+      "nameJa": "エリー",
+      "entry": "units:us_erie_class_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "jp_cruiser_takao": {
+      "nameEn": "IJN Takao",
+      "nameZhCN": "高雄",
+      "nameRu": "IJN Takao",
+      "nameJa": "高雄",
+      "entry": "units:jp_cruiser_takao_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "uk_cruiser_danae_class": {
+      "nameEn": "HMS Danae",
+      "nameZhCN": "HMS Danae",
+      "nameRu": "HMS Danae",
+      "nameJa": "HMS Danae",
+      "entry": "units:uk_cruiser_danae_class_shop",
+      "method": "exact_vehicle_id_game_update",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     }
   },
   "groups": {
@@ -64730,8 +65426,14 @@
       "nameRu": "Гусеницы",
       "nameJa": "履帯",
       "entry": "units_modifications:modification/new_tank_tracks",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_tank_suspension\tSuspension": {
       "nameEn": "Suspension",
@@ -64739,8 +65441,14 @@
       "nameRu": "Подвеска",
       "nameJa": "サスペンション",
       "entry": "units_modifications:modification/new_tank_suspension",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_tank_brakes\tBrake System": {
       "nameEn": "Brake System",
@@ -64748,8 +65456,14 @@
       "nameRu": "Тормозная система",
       "nameJa": "ブレーキ システム",
       "entry": "units_modifications:modification/new_tank_brakes",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_tank_filter\tFilters": {
       "nameEn": "Filters",
@@ -64757,8 +65471,14 @@
       "nameRu": "Фильтры",
       "nameJa": "フィルター",
       "entry": "units_modifications:modification/new_tank_filter",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_tank_transmission\tTransmission": {
       "nameEn": "Transmission",
@@ -64766,8 +65486,14 @@
       "nameRu": "Трансмиссия",
       "nameJa": "変速機",
       "entry": "units_modifications:modification/new_tank_transmission",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_tank_engine\tEngine": {
       "nameEn": "Engine",
@@ -64775,8 +65501,14 @@
       "nameRu": "Двигатель",
       "nameJa": "エンジン",
       "entry": "units_modifications:modification/new_tank_engine",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "tank_tool_kit\tImproved Parts": {
       "nameEn": "Improved Parts",
@@ -64784,8 +65516,14 @@
       "nameRu": "Улучшенные запчасти",
       "nameJa": "改良された\\t部品",
       "entry": "units_modifications:modification/tank_tool_kit",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "manual_extinguisher\tImproved FPE": {
       "nameEn": "Improved FPE",
@@ -64793,8 +65531,14 @@
       "nameRu": "Улучшенное ППО",
       "nameJa": "改良された\\t消火器",
       "entry": "units_modifications:modification/manual_extinguisher",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "tank_medical_kit\tCrew Replenishment": {
       "nameEn": "Crew Replenishment",
@@ -64802,8 +65546,14 @@
       "nameRu": "Пополнение экипажа",
       "nameJa": "救急\\tセット",
       "entry": "units_modifications:modification/tank_medical_kit",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_tank_horizontal_aiming\tHorizontal Drive": {
       "nameEn": "Horizontal Drive",
@@ -64811,8 +65561,14 @@
       "nameRu": "Горизонтальный привод",
       "nameJa": "砲塔駆動機構",
       "entry": "units_modifications:modification/new_tank_horizontal_aiming",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "37mm_usa_m3_APC_ammo_pack\tM51B1 shot": {
       "nameEn": "M51B1 shot",
@@ -64829,8 +65585,14 @@
       "nameRu": "Пристрелка орудия",
       "nameJa": "砲火調整",
       "entry": "units_modifications:modification/tank_new_gun",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_tank_vertical_aiming\tElevation Mechanism": {
       "nameEn": "Elevation Mechanism",
@@ -64838,8 +65600,14 @@
       "nameRu": "Подъёмный механизм",
       "nameJa": "昇降機構",
       "entry": "units_modifications:modification/new_tank_vertical_aiming",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "art_support\tArtillery Support": {
       "nameEn": "Artillery Support",
@@ -64847,8 +65615,14 @@
       "nameRu": "Артиллерийская поддержка",
       "nameJa": "砲撃支援",
       "entry": "units_modifications:modification/art_support",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "12mm_usa_M2HB_API_ammo_pack\t.50 API": {
       "nameEn": ".50 API",
@@ -64925,8 +65699,14 @@
       "nameRu": "Покрышки",
       "nameJa": "タイヤ",
       "entry": "units_modifications:modification/new_wheels",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_car_suspension\tSuspension": {
       "nameEn": "Suspension",
@@ -64934,8 +65714,14 @@
       "nameRu": "Подвеска",
       "nameJa": "サスペンション",
       "entry": "units_modifications:modification/new_car_suspension",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "airstrike\tAirstrike": {
       "nameEn": "Airstrike",
@@ -64943,8 +65729,14 @@
       "nameRu": "Авиаудар",
       "nameJa": "航空攻撃",
       "entry": "units_modifications:modification/airstrike",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "improved_optics\tImproved optics": {
       "nameEn": "Improved optics",
@@ -64952,8 +65744,14 @@
       "nameRu": "Улучшенная оптика",
       "nameJa": "強化照準器",
       "entry": "units_modifications:modification/improved_optics",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "105mm_usa_HEAT_ammo_pack\tM67 shot": {
       "nameEn": "M67 shot",
@@ -64979,8 +65777,14 @@
       "nameRu": "Дымовая граната",
       "nameJa": "発煙弾発射機",
       "entry": "units_modifications:modification/tank_smoke_screen_system_mod",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "tank_additional_armor\tAdd-on Armor": {
       "nameEn": "Add-on Armor",
@@ -65024,8 +65828,14 @@
       "nameRu": "ТДА",
       "nameJa": "エンジン\\t発煙\\tシステム",
       "entry": "units_modifications:modification/tank_engine_smoke_screen_system",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "57mm_britain_6pdr_AP_HV_ammo_pack\tShot Mk.5 HV": {
       "nameEn": "Shot Mk.5 HV",
@@ -65519,8 +66329,14 @@
       "nameRu": "БПЛА",
       "nameJa": "偵察型\\tUAV",
       "entry": "units_modifications:modification/tank_support_ucav",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "20mm_rh202_APDS_ammo_pack\tDM63": {
       "nameEn": "DM63",
@@ -65573,8 +66389,14 @@
       "nameRu": "Лазерный дальномер",
       "nameJa": "レーザー・レンジファインダー",
       "entry": "units_modifications:modification/modern_tank_laser_rangefinder",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "105mm_NATO_APDS_FS_ammo_pack\tC76A1": {
       "nameEn": "C76A1",
@@ -65609,8 +66431,14 @@
       "nameRu": "ПНВ",
       "nameJa": "NVD（暗視装置）",
       "entry": "units_modifications:modification/night_vision_system",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "105mm_usa_M774_APDS_FS_ammo_pack\tM774": {
       "nameEn": "M774",
@@ -65735,8 +66563,14 @@
       "nameRu": "СПО/ЛД",
       "nameJa": "LWS/LR",
       "entry": "units_modifications:modification/laser_rangefinder_lws",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "105mm_DM33_APDS_FS_ammo_pack\tM413": {
       "nameEn": "M413",
@@ -65978,8 +66812,14 @@
       "nameRu": "ПМЗ",
       "nameJa": "地雷防御",
       "entry": "units_modifications:modification/mine_protection_improvement",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "120mm_NATO_APDS_FS_ammo_pack\tM322": {
       "nameEn": "M322",
@@ -69790,8 +70630,14 @@
       "nameRu": "Обработка фюзеляжа",
       "nameJa": "胴体修理",
       "entry": "units_modifications:modification/CdMin_Fuse",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_radiator\tRadiator": {
       "nameEn": "Radiator",
@@ -69799,8 +70645,14 @@
       "nameRu": "Радиатор",
       "nameJa": "ラジエーター",
       "entry": "units_modifications:modification/new_radiator",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_compressor\tCompressor": {
       "nameEn": "Compressor",
@@ -69808,8 +70660,14 @@
       "nameRu": "Компрессор",
       "nameJa": "コンプレッサー",
       "entry": "units_modifications:modification/new_compressor",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "cd_98\tWings repair": {
       "nameEn": "Wings repair",
@@ -69817,8 +70675,14 @@
       "nameRu": "Обработка крыльев",
       "nameJa": "主翼修理",
       "entry": "units_modifications:modification/cd_98",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "hp_105\tEngine": {
       "nameEn": "Engine",
@@ -69826,8 +70690,14 @@
       "nameRu": "Двигатель",
       "nameJa": "エンジン",
       "entry": "units_modifications:modification/hp_105",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_engine_injection\tEngine injection": {
       "nameEn": "Engine injection",
@@ -69835,8 +70705,14 @@
       "nameRu": "Впрыск",
       "nameJa": "インジェクター\\t交換",
       "entry": "units_modifications:modification/new_engine_injection",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "structure_str\tAirframe": {
       "nameEn": "Airframe",
@@ -69844,8 +70720,14 @@
       "nameRu": "Каркас",
       "nameJa": "機体",
       "entry": "units_modifications:modification/structure_str",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_cover\tCover": {
       "nameEn": "Cover",
@@ -69853,8 +70735,14 @@
       "nameRu": "Обшивка",
       "nameJa": "カバー\\t交換",
       "entry": "units_modifications:modification/new_cover",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "bmg30_belt_pack\tOffensive 7.62 mm belts": {
       "nameEn": "Offensive 7.62 mm belts",
@@ -69915,8 +70803,14 @@
       "nameRu": "СПД",
       "nameJa": "EFS",
       "entry": "units_modifications:modification/air_extinguisher",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "f2a3_2x100lb\tMk.41": {
       "nameEn": "Mk.41",
@@ -70399,8 +71293,14 @@
       "nameRu": "Мк.II обр. 1942.",
       "nameJa": "Mk.II (1942 年)",
       "entry": "units_modifications:modification/hispano_mk_2_narrow_chamber_new_gun",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "hispano_mk_2_1943_new_gun\tMk.II year 1943": {
       "nameEn": "Mk.II year 1943",
@@ -70408,8 +71308,14 @@
       "nameRu": "Мк.II обр. 1943.",
       "nameJa": "Mk.II (1943 年)",
       "entry": "units_modifications:modification/hispano_mk_2_1943_new_gun",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "g_suit\tG-suit": {
       "nameEn": "G-suit",
@@ -70504,8 +71410,14 @@
       "nameRu": "Новые усилители",
       "nameJa": "新しい\\tブースター",
       "entry": "units_modifications:modification/hydravlic_power",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "ctrc_mk3\tCTRC mk.3": {
       "nameEn": "CTRC mk.3",
@@ -70816,8 +71728,14 @@
       "nameRu": "Компрессор",
       "nameJa": "コンプレッサー",
       "entry": "units_modifications:modification/new_compressor_jet",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "hp_105_jet\tEngine": {
       "nameEn": "Engine",
@@ -70825,8 +71743,14 @@
       "nameRu": "Двигатель",
       "nameJa": "エンジン",
       "entry": "units_modifications:modification/hp_105_jet",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "mg131_belt_pack\tOffensive 13 mm belts": {
       "nameEn": "Offensive 13 mm belts",
@@ -70910,8 +71834,14 @@
       "nameRu": "ЛТЦ/ДО",
       "nameJa": "フレア/チャフ",
       "entry": "units_modifications:modification/countermeasures_belt_pack",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_2_75_in_ffar_aero_7d\tAERO-7": {
       "nameEn": "AERO-7",
@@ -71159,8 +72089,14 @@
       "nameRu": "Обработка фюзеляжа",
       "nameJa": "胴体修理",
       "entry": "units_modifications:modification/f_4c_CdMin_Fuse",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "f_4c_g_suit\tG-suit": {
       "nameEn": "G-suit",
@@ -71168,8 +72104,14 @@
       "nameRu": "ППК",
       "nameJa": "耐\\tG\\tスーツ",
       "entry": "units_modifications:modification/f_4c_g_suit",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_aim_4g\tAIM-4G": {
       "nameEn": "AIM-4G",
@@ -71568,8 +72510,14 @@
       "nameRu": "ПРР",
       "nameJa": "ARM",
       "entry": "units_modifications:modification/us_arm",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_aim_7d\tAIM-7D": {
       "nameEn": "AIM-7D",
@@ -71687,8 +72635,14 @@
       "nameRu": "GBU-15",
       "nameJa": "GBU-15",
       "entry": "units_modifications:modification/us_gbu_15v1",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_agm_130\tAGM-130": {
       "nameEn": "AGM-130",
@@ -71696,8 +72650,14 @@
       "nameRu": "AGM-130",
       "nameJa": "AGM-130",
       "entry": "units_modifications:modification/us_agm_130",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_agm_65g\tAGM-65G": {
       "nameEn": "AGM-65G",
@@ -71723,8 +72683,14 @@
       "nameRu": "SNIPER ATP",
       "nameJa": "SNIPER ATP",
       "entry": "units_modifications:modification/us_sniper_pod",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_gbu39\tGBU-39": {
       "nameEn": "GBU-39",
@@ -71741,8 +72707,14 @@
       "nameRu": "APKWS II",
       "nameJa": "APKWS II",
       "entry": "units_modifications:modification/us_apkws",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_500lb_mk82_gbu38_gbu62_jdam\tMk82/GBU-38/62": {
       "nameEn": "Mk82/GBU-38/62",
@@ -71768,8 +72740,14 @@
       "nameRu": "AIM-9M",
       "nameJa": "AIM-9M",
       "entry": "units_modifications:modification/us_aim_9m",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_2000lb_mk84_gbu31_gbu64_jdam\tMk84/GBU-31/64": {
       "nameEn": "Mk84/GBU-31/64",
@@ -71806,8 +72784,14 @@
       "nameRu": "JDAM",
       "nameJa": "JDAM",
       "entry": "units_modifications:modification/us_jdam",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "gau_12_new_gun\tNew 25 mm cannons": {
       "nameEn": "New 25 mm cannons",
@@ -71826,8 +72810,14 @@
       "nameRu": "LGBU",
       "nameJa": "LGBU",
       "entry": "units_modifications:modification/us_gbu_laser",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_ljdam\tLJDAM": {
       "nameEn": "LJDAM",
@@ -71835,8 +72825,14 @@
       "nameRu": "LJDAM",
       "nameJa": "LJDAM",
       "entry": "units_modifications:modification/us_ljdam",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "anti_radiation_missile_agm_122\tAGM-122": {
       "nameEn": "AGM-122",
@@ -71871,8 +72867,14 @@
       "nameRu": "AGM-154",
       "nameJa": "AGM-154",
       "entry": "units_modifications:modification/us_agm154_jsow",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_agm_123\tAGM-123 Skipper": {
       "nameEn": "AGM-123 Skipper",
@@ -71943,17 +72945,24 @@
       "nameRu": "AIM-120B/C",
       "nameJa": "AIM-120B/C",
       "entry": "units_modifications:modification/us_aim_120b_c",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_agm_84h\tAGM-84H": {
       "nameEn": "AGM-84H",
-      "nameZhCN": "AGM-84H",
+      "nameZhCN": "SLAM-ER",
       "nameRu": "AGM-84H",
       "nameJa": "AGM-84H",
       "entry": "units_modifications:modification/us_agm_84h",
       "method": "modification_id",
-      "parameters": []
+      "parameters": [],
+      "translationUpdateVersion": "2.61.0.9"
     },
     "us_an_aas_38_pod\tAN/AAS-38": {
       "nameEn": "AN/AAS-38",
@@ -71970,8 +72979,14 @@
       "nameRu": "AGM-65",
       "nameJa": "AGM-65",
       "entry": "units_modifications:modification/us_agm_65",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_gbu_53\tGBU-53": {
       "nameEn": "GBU-53",
@@ -71979,8 +72994,14 @@
       "nameRu": "GBU-53",
       "nameJa": "GBU-53",
       "entry": "units_modifications:modification/us_gbu_53",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_aim_54a\tAIM-54A": {
       "nameEn": "AIM-54A",
@@ -72087,8 +73108,14 @@
       "nameRu": "AIM-120D",
       "nameJa": "AIM-120D",
       "entry": "units_modifications:modification/us_aim_120d",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_aim_120c\tAIM-120C": {
       "nameEn": "AIM-120C",
@@ -73993,8 +75020,14 @@
       "nameRu": "ЗБ-500",
       "nameJa": "ZB-500",
       "entry": "units_modifications:modification/zb_500",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "mig_21_ub32\tUB-32": {
       "nameEn": "UB-32",
@@ -74002,8 +75035,14 @@
       "nameRu": "УБ-32",
       "nameJa": "UB-32",
       "entry": "units_modifications:modification/mig_21_ub32",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "su_17_ofab_100\tOFAB-100": {
       "nameEn": "OFAB-100",
@@ -74011,8 +75050,14 @@
       "nameRu": "ОФАБ-100",
       "nameJa": "OFAB-100-120",
       "entry": "units_modifications:modification/su_17_ofab_100",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "yak_38_b8m1\tB-8M1": {
       "nameEn": "B-8M1",
@@ -74038,8 +75083,14 @@
       "nameRu": "ФАБ-250",
       "nameJa": "FAB-250",
       "entry": "units_modifications:modification/mi_24_fab_250",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "il_28sh_s24\tS-24": {
       "nameEn": "S-24",
@@ -74047,8 +75098,14 @@
       "nameRu": "С-24",
       "nameJa": "S-24",
       "entry": "units_modifications:modification/il_28sh_s24",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "mi_24_fab_500\tFAB-500": {
       "nameEn": "FAB-500",
@@ -74056,8 +75113,14 @@
       "nameRu": "ФАБ-500",
       "nameJa": "FAB-500",
       "entry": "units_modifications:modification/mi_24_fab_500",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "yak_38_x23m\tKh-23M": {
       "nameEn": "Kh-23M",
@@ -74213,8 +75276,14 @@
       "nameRu": "УБ-16",
       "nameJa": "UB-16",
       "entry": "units_modifications:modification/mig_21_ub16",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "mig_23mf_r_60mk\tR-60MK": {
       "nameEn": "R-60MK",
@@ -74231,8 +75300,14 @@
       "nameRu": "ПКР",
       "nameJa": "ASM",
       "entry": "units_modifications:modification/asm",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "gr_assta_3_0_gbu54b\tASSTA 3.0 LJDAM": {
       "nameEn": "ASSTA 3.0 LJDAM",
@@ -74433,8 +75508,14 @@
       "nameRu": "LITENING III",
       "nameJa": "ライトニング\\tIII",
       "entry": "units_modifications:modification/gr_litening_iii_pod",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_500lb_mk82_gbu54b\tGBU-54B": {
       "nameEn": "GBU-54B",
@@ -74565,8 +75646,14 @@
       "nameRu": "РО-82",
       "nameJa": "RO-82",
       "entry": "units_modifications:modification/ro_82_mod",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "ros_132_mod\tROS-132": {
       "nameEn": "ROS-132",
@@ -74619,8 +75706,14 @@
       "nameRu": "РО-132",
       "nameJa": "RO-132",
       "entry": "units_modifications:modification/ro_132_mod",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "bb_su-2_der-19\tDer-19": {
       "nameEn": "Der-19",
@@ -76093,8 +77186,14 @@
       "nameRu": "HMBC mk.2",
       "nameJa": "HMBC mk.2",
       "entry": "units_modifications:modification/halker_mbc",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "uk_bomb_520lb\tHERL 520lb Mk.IN": {
       "nameEn": "HERL 520lb Mk.IN",
@@ -76185,8 +77284,14 @@
       "nameRu": "HRC mk.8",
       "nameJa": "HRC mk.8",
       "entry": "units_modifications:modification/halker_rc",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "halker_sbc\tHSBC mk.2": {
       "nameEn": "HSBC mk.2",
@@ -76194,8 +77299,14 @@
       "nameRu": "HSBC mk.2",
       "nameJa": "HSBC mk.2",
       "entry": "units_modifications:modification/halker_sbc",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "wirraway_sbc\tmk.21": {
       "nameEn": "mk.21",
@@ -76319,8 +77430,14 @@
       "nameRu": "HLBC mk.3",
       "nameJa": "HLBC mk.2",
       "entry": "units_modifications:modification/halker_lbc",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "uncle_tom\tUncle Tom": {
       "nameEn": "Uncle Tom",
@@ -78643,8 +79760,14 @@
       "nameRu": "Derby",
       "nameJa": "ダービー",
       "entry": "units_modifications:modification/il_derby",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "su_fab_250_us_mk82\tFAB-250/Mk82": {
       "nameEn": "FAB-250/Mk82",
@@ -79725,8 +80848,14 @@
       "nameRu": "Докование",
       "nameJa": "乾\\tドック",
       "entry": "units_modifications:modification/new_ship_hull",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_ship_rudder\tRudder Replacement": {
       "nameEn": "Rudder Replacement",
@@ -79734,8 +80863,14 @@
       "nameRu": "Замена рулей",
       "nameJa": "舵交換",
       "entry": "units_modifications:modification/new_ship_rudder",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_ship_screw\tPropeller Replacement": {
       "nameEn": "Propeller Replacement",
@@ -79743,8 +80878,14 @@
       "nameRu": "Замена винтов",
       "nameJa": "スクリュー\\t交換",
       "entry": "units_modifications:modification/new_ship_screw",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_ship_engine\tEngine Maintenance": {
       "nameEn": "Engine Maintenance",
@@ -79752,8 +80893,14 @@
       "nameRu": "Отладка машин",
       "nameJa": "エンジン\\t点検",
       "entry": "units_modifications:modification/new_ship_engine",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "ship_tool_kit\tDamage Control Division": {
       "nameEn": "Damage Control Division",
@@ -79761,8 +80908,14 @@
       "nameRu": "Дивизион живучести",
       "nameJa": "修理班",
       "entry": "units_modifications:modification/ship_tool_kit",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "manual_ship_extinguisher\tFire Division": {
       "nameEn": "Fire Division",
@@ -79770,8 +80923,14 @@
       "nameRu": "Пожарный дивизион",
       "nameJa": "消火班",
       "entry": "units_modifications:modification/manual_ship_extinguisher",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "ship_smoke_screen_system_mod\tSmokescreen": {
       "nameEn": "Smokescreen",
@@ -79779,8 +80938,14 @@
       "nameRu": "Дымовая завеса",
       "nameJa": "煙幕",
       "entry": "units_modifications:modification/ship_smoke_screen_system_mod",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "ship_venting\tVentilation": {
       "nameEn": "Ventilation",
@@ -79788,8 +80953,14 @@
       "nameRu": "Вентиляция",
       "nameJa": "換気装置",
       "entry": "units_modifications:modification/ship_venting",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "ship_anti_fragmentation_protection\tShrapnel Protection": {
       "nameEn": "Shrapnel Protection",
@@ -79797,8 +80968,14 @@
       "nameRu": "Защита от осколков",
       "nameJa": "破片防御",
       "entry": "units_modifications:modification/ship_anti_fragmentation_protection",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_ship_pumps\tNew Pumps": {
       "nameEn": "New Pumps",
@@ -79806,8 +80983,14 @@
       "nameRu": "Новые помпы",
       "nameJa": "新型\\tポンプ",
       "entry": "units_modifications:modification/new_ship_pumps",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "ship_ammo_wetting\tAmmo Wetting": {
       "nameEn": "Ammo Wetting",
@@ -79815,8 +80998,14 @@
       "nameRu": "Орошение БК",
       "nameJa": "弾庫散水管",
       "entry": "units_modifications:modification/ship_ammo_wetting",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "102mm_usa_navy_mk16_special_common_ammo_pack\t4 inch SP common": {
       "nameEn": "4 inch SP common",
@@ -79833,8 +81022,14 @@
       "nameRu": "Приводы ПМК",
       "nameJa": "副砲照準装備",
       "entry": "units_modifications:modification/new_aux_caliber_turrets",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "102mm_usa_navy_mk15_base_fuze_ammo_pack\t4 inch HC Mk.15 (base fuze)": {
       "nameEn": "4 inch HC Mk.15 (base fuze)",
@@ -79851,8 +81046,14 @@
       "nameRu": "Приводы ГК",
       "nameJa": "主砲照準装備",
       "entry": "units_modifications:modification/new_main_caliber_turrets",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "ship_rangefinder\tImproved Rangefinder": {
       "nameEn": "Improved Rangefinder",
@@ -79860,8 +81061,14 @@
       "nameRu": "Улучш. дальномер",
       "nameJa": "改良済みの\\t測距儀",
       "entry": "units_modifications:modification/ship_rangefinder",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_aa_caliber_turrets\tAnti-Air Armament Targeting": {
       "nameEn": "Anti-Air Armament Targeting",
@@ -79869,8 +81076,14 @@
       "nameRu": "Приводы ЗА",
       "nameJa": "対空砲照準装備",
       "entry": "units_modifications:modification/new_aa_caliber_turrets",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "torpedoes_movement_mode\tTorpedo Mode": {
       "nameEn": "Torpedo Mode",
@@ -79878,8 +81091,14 @@
       "nameRu": "Режим хода торпед",
       "nameJa": "魚雷方式",
       "entry": "units_modifications:modification/torpedoes_movement_mode",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "127mm_usa_mk32_common_sap_ammo_pack\t5 inch Common Mk.32": {
       "nameEn": "5 inch Common Mk.32",
@@ -79932,8 +81151,14 @@
       "nameRu": "Бомбомёт",
       "nameJa": "爆雷投射機",
       "entry": "units_modifications:modification/ship_bomb_mortar",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "12mm_usa_M2HB_AP_navy_ammo_pack\t.50 AP": {
       "nameEn": ".50 AP",
@@ -80032,8 +81257,14 @@
       "nameRu": "Самолёт-разведчик",
       "nameJa": "水上機",
       "entry": "units_modifications:modification/ship_supportPlane",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "152mm_us_mk35_navy_ap_ammo_pack\t6 inch Mk.35 AP": {
       "nameEn": "6 inch Mk.35 AP",
@@ -81981,8 +83212,14 @@
       "nameRu": "Артподдержка",
       "nameJa": "艦砲射撃",
       "entry": "units_modifications:modification/ship_main_caliber_support",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "ship_mortar\tMortar": {
       "nameEn": "Mortar",
@@ -82425,8 +83662,14 @@
       "nameRu": "Компрессор",
       "nameJa": "圧縮機",
       "entry": "units_modifications:modification/new_compressor_heli",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "cd_98_main_rotor\tReplacing helicopter blades": {
       "nameEn": "Replacing helicopter blades",
@@ -82434,8 +83677,14 @@
       "nameRu": "Замена лопастей",
       "nameJa": "代替\\tヘリコプターブレード",
       "entry": "units_modifications:modification/cd_98_main_rotor",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "heli_flak_jacket\tFlak jacket": {
       "nameEn": "Flak jacket",
@@ -82443,8 +83692,14 @@
       "nameRu": "Защита экипажа",
       "nameJa": "防弾\\tベスト",
       "entry": "units_modifications:modification/heli_flak_jacket",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "heli_structure\tHelicopter frame": {
       "nameEn": "Helicopter frame",
@@ -82452,8 +83707,14 @@
       "nameRu": "Каркас",
       "nameJa": "ヘリコプターフレーム",
       "entry": "units_modifications:modification/heli_structure",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "new_heli_cover\tCover": {
       "nameEn": "Cover",
@@ -82461,8 +83722,14 @@
       "nameRu": "Обшивка",
       "nameJa": "カバー",
       "entry": "units_modifications:modification/new_heli_cover",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "uh_1c_xm18\tM18A1 gun pod": {
       "nameEn": "M18A1 gun pod",
@@ -82584,8 +83851,14 @@
       "nameRu": "ПНВ",
       "nameJa": "NVD（暗視装置）",
       "entry": "units_modifications:modification/heli_night_vision_system",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "us_gau_19\tGP-19 gun pod": {
       "nameEn": "GP-19 gun pod",
@@ -82687,8 +83960,14 @@
       "nameRu": "AIM-92 Stinger",
       "nameJa": "AIM-92 スティンガー",
       "entry": "units_modifications:modification/stinger_aam",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "ah_1_AGM_114_8\tAGM-114": {
       "nameEn": "AGM-114",
@@ -82891,8 +84170,14 @@
       "nameRu": "Spike ER /4",
       "nameJa": "スパイク\\tER /4",
       "entry": "units_modifications:modification/atgm_spike_x4",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "tiger_atgw3\tPARS 3 LR": {
       "nameEn": "PARS 3 LR",
@@ -83369,8 +84654,14 @@
       "nameRu": "Spike ER",
       "nameJa": "スパイク\\tER",
       "entry": "units_modifications:modification/atgm_spike_x2",
-      "method": "modification_id",
-      "parameters": []
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
     },
     "fr_50kg_type_61c\tType 61C": {
       "nameEn": "Type 61C",
@@ -83434,6 +84725,783 @@
       "entry": "units_modifications:modification/il_gatr",
       "method": "modification_id",
       "parameters": []
+    },
+    "us_agm_84h\tSLAM-ER": {
+      "nameEn": "SLAM-ER",
+      "nameZhCN": "SLAM-ER",
+      "nameRu": "SLAM-ER",
+      "nameJa": "SLAM-ER",
+      "entry": "units_modifications:modification/us_agm_84h",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "M60_belt_pack\tM60_belt_pack": {
+      "nameEn": "M60_belt_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/M60_belt_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "M60_new_gun\tM60_new_gun": {
+      "nameEn": "M60_new_gun",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/M60_new_gun",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "il_spice\tSPICE": {
+      "nameEn": "SPICE",
+      "nameZhCN": "SPICE",
+      "nameRu": "SPICE",
+      "nameJa": "SPICE",
+      "entry": "units_modifications:modification/il_spice",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "MAW_system_heli_false_thermal_targets_large_dircm\tMAWS/DIRCM": {
+      "nameEn": "MAWS/DIRCM",
+      "nameZhCN": "导弹告警/定向红外对抗",
+      "nameRu": "БКО/КОЭП",
+      "nameJa": "MAWS/DIRCM",
+      "entry": "units_modifications:modification/MAW_system_heli_false_thermal_targets_large_dircm",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "t_160_belt_pack\tt_160_belt_pack": {
+      "nameEn": "t_160_belt_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/t_160_belt_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "t_160_new_gun\tt_160_new_gun": {
+      "nameEn": "t_160_new_gun",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/t_160_new_gun",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "ns23_belt_pack\tns23_belt_pack": {
+      "nameEn": "ns23_belt_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/ns23_belt_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "ns23_new_gun\tns23_new_gun": {
+      "nameEn": "ns23_new_gun",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/ns23_new_gun",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "shvak_turret_belt_pack\tshvak_turret_belt_pack": {
+      "nameEn": "shvak_turret_belt_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/shvak_turret_belt_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "b20_turret_new_gun\tb20_turret_new_gun": {
+      "nameEn": "b20_turret_new_gun",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/b20_turret_new_gun",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "hispano_belt_pack\thispano_belt_pack": {
+      "nameEn": "hispano_belt_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/hispano_belt_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "hispano_mk2_new_gun\thispano_mk2_new_gun": {
+      "nameEn": "hispano_mk2_new_gun",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/hispano_mk2_new_gun",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "bmg303_belt_pack\tbmg303_belt_pack": {
+      "nameEn": "bmg303_belt_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/bmg303_belt_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "bmg303_new_gun\tbmg303_new_gun": {
+      "nameEn": "bmg303_new_gun",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/bmg303_new_gun",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "su_r_98mt\tR-98MT": {
+      "nameEn": "R-98MT",
+      "nameZhCN": "R-98MT",
+      "nameRu": "Р-98МТ",
+      "nameJa": "R-98MT",
+      "entry": "units_modifications:modification/su_r_98mt",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "su_r_98mr\tR-98MR": {
+      "nameEn": "R-98MR",
+      "nameZhCN": "R-98MR",
+      "nameRu": "Р-98МР",
+      "nameJa": "R-98MR",
+      "entry": "units_modifications:modification/su_r_98mr",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "30mm_2a42_AP_ammo_pack\t30mm_2a42_AP_ammo_pack": {
+      "nameEn": "30mm_2a42_AP_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/30mm_2a42_AP_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "30mm_2a42_APDS_ammo_pack\t30mm_2a42_APDS_ammo_pack": {
+      "nameEn": "30mm_2a42_APDS_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/30mm_2a42_APDS_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "30mm_2a42_APDS_FS_ammo_pack\t30mm_2a42_APDS_FS_ammo_pack": {
+      "nameEn": "30mm_2a42_APDS_FS_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/30mm_2a42_APDS_FS_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "152mm_9M133FM_3_ATGM_ammo_pack\t152mm_9M133FM_3_ATGM_ammo_pack": {
+      "nameEn": "152mm_9M133FM_3_ATGM_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/152mm_9M133FM_3_ATGM_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "20mm_kwk_30_HE_ammo_pack\t20mm_kwk_30_HE_ammo_pack": {
+      "nameEn": "20mm_kwk_30_HE_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/20mm_kwk_30_HE_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "20mm_kwk_30_AP_ammo_pack\t20mm_kwk_30_AP_ammo_pack": {
+      "nameEn": "20mm_kwk_30_AP_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/20mm_kwk_30_AP_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "40mm_hung_APBC_ammo_pack\t40mm_hung_APBC_ammo_pack": {
+      "nameEn": "40mm_hung_APBC_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/40mm_hung_APBC_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "120mm_DM_HE_FS_ammo_pack\t120mm_DM_HE_FS_ammo_pack": {
+      "nameEn": "120mm_DM_HE_FS_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/120mm_DM_HE_FS_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "120mm_DM_APDS_FS_ammo_pack\t120mm_DM_APDS_FS_ammo_pack": {
+      "nameEn": "120mm_DM_APDS_FS_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/120mm_DM_APDS_FS_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "35mm_kda_HE_ammo_pack\t35mm_kda_HE_ammo_pack": {
+      "nameEn": "35mm_kda_HE_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/35mm_kda_HE_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "35mm_kda_APHEI_ammo_pack\t35mm_kda_APHEI_ammo_pack": {
+      "nameEn": "35mm_kda_APHEI_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/35mm_kda_APHEI_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "35mm_kda_APDS_ammo_pack\t35mm_kda_APDS_ammo_pack": {
+      "nameEn": "35mm_kda_APDS_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/35mm_kda_APDS_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "100mm_9m117m1_ammo_pack\t100mm_9m117m1_ammo_pack": {
+      "nameEn": "100mm_9m117m1_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/100mm_9m117m1_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "406mm_germ_navy_ap_ammo_pack\t406mm_germ_navy_ap_ammo_pack": {
+      "nameEn": "406mm_germ_navy_ap_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/406mm_germ_navy_ap_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "406mm_germ_navy_sap_ammo_pack\t406mm_germ_navy_sap_ammo_pack": {
+      "nameEn": "406mm_germ_navy_sap_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/406mm_germ_navy_sap_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "150mm_ger_c36_naval_apc_ammo_pack\t150mm_ger_c36_naval_apc_ammo_pack": {
+      "nameEn": "150mm_ger_c36_naval_apc_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/150mm_ger_c36_naval_apc_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "150mm_ger_c36_naval_he_base_fuse_ammo_pack\t150mm_ger_c36_naval_he_base_fuse_ammo_pack": {
+      "nameEn": "150mm_ger_c36_naval_he_base_fuse_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/150mm_ger_c36_naval_he_base_fuse_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "305mm_ussr_52_obr1907_navy_ap_ammo_pack\t305mm_ussr_52_obr1907_navy_ap_ammo_pack": {
+      "nameEn": "305mm_ussr_52_obr1907_navy_ap_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/305mm_ussr_52_obr1907_navy_ap_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "305mm_ussr_52_obr1907_navy_sap_ammo_pack\t305mm_ussr_52_obr1907_navy_sap_ammo_pack": {
+      "nameEn": "305mm_ussr_52_obr1907_navy_sap_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/305mm_ussr_52_obr1907_navy_sap_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "130mm_ussr_obr1911_sap_ammo_pack\t130mm_ussr_obr1911_sap_ammo_pack": {
+      "nameEn": "130mm_ussr_obr1911_sap_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/130mm_ussr_obr1911_sap_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "127mm_it_mk42_mod0_common_sap_ammo_pack\t127mm_it_mk42_mod0_common_sap_ammo_pack": {
+      "nameEn": "127mm_it_mk42_mod0_common_sap_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/127mm_it_mk42_mod0_common_sap_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "127mm_it_mk41_mod0_he_vt_ammo_pack\t127mm_it_mk41_mod0_he_vt_ammo_pack": {
+      "nameEn": "127mm_it_mk41_mod0_he_vt_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/127mm_it_mk41_mod0_he_vt_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "20mm_oerlikon_navy_he_ammo_pack\t20mm_oerlikon_navy_he_ammo_pack": {
+      "nameEn": "20mm_oerlikon_navy_he_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/20mm_oerlikon_navy_he_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "20mm_oerlikon_navy_ap_ammo_pack\t20mm_oerlikon_navy_ap_ammo_pack": {
+      "nameEn": "20mm_oerlikon_navy_ap_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/20mm_oerlikon_navy_ap_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "130mm_fr_45_1933_navy_sap_ammo_pack\t130 mm 1933 SAP": {
+      "nameEn": "130 mm 1933 SAP",
+      "nameZhCN": "1933 型半穿甲弹",
+      "nameRu": "130-мм 1933 ПБ",
+      "nameJa": "130mm 1933 SAP",
+      "entry": "units_modifications:modification/130mm_fr_45_1933_navy_sap_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "130mm_fr_45_1934_navy_he_df_ammo_pack\t130 mm 1934 HE-TF": {
+      "nameEn": "130 mm 1934 HE-TF",
+      "nameZhCN": "1934 型时间引信榴弹",
+      "nameRu": "130-мм 1934 ОФ-ДВ",
+      "nameJa": "130mm 1934 HE-TF",
+      "entry": "units_modifications:modification/130mm_fr_45_1934_navy_he_df_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915"
+    },
+    "200mm_jp_type88_navy_apc_ammo_pack\t200mm_jp_type88_navy_apc_ammo_pack": {
+      "nameEn": "200mm_jp_type88_navy_apc_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/200mm_jp_type88_navy_apc_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "200mm_jp_type0_aa_distant_fuse_navy_he_ammo_pack\t200mm_jp_type0_aa_distant_fuse_navy_he_ammo_pack": {
+      "nameEn": "200mm_jp_type0_aa_distant_fuse_navy_he_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/200mm_jp_type0_aa_distant_fuse_navy_he_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "127mm_jp_type1_naval_aa_distant_fuse_he_ammo_pack\t127mm_jp_type1_naval_aa_distant_fuse_he_ammo_pack": {
+      "nameEn": "127mm_jp_type1_naval_aa_distant_fuse_he_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/127mm_jp_type1_naval_aa_distant_fuse_he_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "152mm_uk_navy_cpbc_ammo_pack\t152mm_uk_navy_cpbc_ammo_pack": {
+      "nameEn": "152mm_uk_navy_cpbc_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/152mm_uk_navy_cpbc_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "102mm_uk_mkxvi_navy_SAP_ammo_pack\t102mm_uk_mkxvi_navy_SAP_ammo_pack": {
+      "nameEn": "102mm_uk_mkxvi_navy_SAP_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/102mm_uk_mkxvi_navy_SAP_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
+    },
+    "102mm_uk_mkxvi_navy_he_dist_fuse_ammo_pack\t102mm_uk_mkxvi_navy_he_dist_fuse_ammo_pack": {
+      "nameEn": "102mm_uk_mkxvi_navy_he_dist_fuse_ammo_pack",
+      "nameZhCN": null,
+      "nameRu": null,
+      "nameJa": null,
+      "entry": "units_modifications:modification/102mm_uk_mkxvi_navy_he_dist_fuse_ammo_pack",
+      "method": "exact_game_update_key",
+      "parameters": [],
+      "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+      "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+      "version": "2.61.0.9",
+      "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+      "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+      "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+      "missing": true
     }
   },
   "coverage": {
@@ -83487,7 +85555,49 @@
       "76mm_jp_type88_navy_he_tf_ammo_pack\t8 cm Type 0 HE",
       "20mm_jm61_rfs_naval_apds_ammo_pack\t20 mm APDS",
       "12mm_breda_safat_incendiary_ammo_pack\t12.7 mm I",
-      "12mm_breda_safat_ap_ammo_pack\t12.7 mm AP"
+      "12mm_breda_safat_ap_ammo_pack\t12.7 mm AP",
+      "M60_belt_pack\tM60_belt_pack",
+      "M60_new_gun\tM60_new_gun",
+      "t_160_belt_pack\tt_160_belt_pack",
+      "t_160_new_gun\tt_160_new_gun",
+      "ns23_belt_pack\tns23_belt_pack",
+      "ns23_new_gun\tns23_new_gun",
+      "shvak_turret_belt_pack\tshvak_turret_belt_pack",
+      "b20_turret_new_gun\tb20_turret_new_gun",
+      "hispano_belt_pack\thispano_belt_pack",
+      "hispano_mk2_new_gun\thispano_mk2_new_gun",
+      "bmg303_belt_pack\tbmg303_belt_pack",
+      "bmg303_new_gun\tbmg303_new_gun",
+      "30mm_2a42_AP_ammo_pack\t30mm_2a42_AP_ammo_pack",
+      "30mm_2a42_APDS_ammo_pack\t30mm_2a42_APDS_ammo_pack",
+      "30mm_2a42_APDS_FS_ammo_pack\t30mm_2a42_APDS_FS_ammo_pack",
+      "152mm_9M133FM_3_ATGM_ammo_pack\t152mm_9M133FM_3_ATGM_ammo_pack",
+      "20mm_kwk_30_HE_ammo_pack\t20mm_kwk_30_HE_ammo_pack",
+      "20mm_kwk_30_AP_ammo_pack\t20mm_kwk_30_AP_ammo_pack",
+      "40mm_hung_APBC_ammo_pack\t40mm_hung_APBC_ammo_pack",
+      "120mm_DM_HE_FS_ammo_pack\t120mm_DM_HE_FS_ammo_pack",
+      "120mm_DM_APDS_FS_ammo_pack\t120mm_DM_APDS_FS_ammo_pack",
+      "35mm_kda_HE_ammo_pack\t35mm_kda_HE_ammo_pack",
+      "35mm_kda_APHEI_ammo_pack\t35mm_kda_APHEI_ammo_pack",
+      "35mm_kda_APDS_ammo_pack\t35mm_kda_APDS_ammo_pack",
+      "100mm_9m117m1_ammo_pack\t100mm_9m117m1_ammo_pack",
+      "406mm_germ_navy_ap_ammo_pack\t406mm_germ_navy_ap_ammo_pack",
+      "406mm_germ_navy_sap_ammo_pack\t406mm_germ_navy_sap_ammo_pack",
+      "150mm_ger_c36_naval_apc_ammo_pack\t150mm_ger_c36_naval_apc_ammo_pack",
+      "150mm_ger_c36_naval_he_base_fuse_ammo_pack\t150mm_ger_c36_naval_he_base_fuse_ammo_pack",
+      "305mm_ussr_52_obr1907_navy_ap_ammo_pack\t305mm_ussr_52_obr1907_navy_ap_ammo_pack",
+      "305mm_ussr_52_obr1907_navy_sap_ammo_pack\t305mm_ussr_52_obr1907_navy_sap_ammo_pack",
+      "130mm_ussr_obr1911_sap_ammo_pack\t130mm_ussr_obr1911_sap_ammo_pack",
+      "127mm_it_mk42_mod0_common_sap_ammo_pack\t127mm_it_mk42_mod0_common_sap_ammo_pack",
+      "127mm_it_mk41_mod0_he_vt_ammo_pack\t127mm_it_mk41_mod0_he_vt_ammo_pack",
+      "20mm_oerlikon_navy_he_ammo_pack\t20mm_oerlikon_navy_he_ammo_pack",
+      "20mm_oerlikon_navy_ap_ammo_pack\t20mm_oerlikon_navy_ap_ammo_pack",
+      "200mm_jp_type88_navy_apc_ammo_pack\t200mm_jp_type88_navy_apc_ammo_pack",
+      "200mm_jp_type0_aa_distant_fuse_navy_he_ammo_pack\t200mm_jp_type0_aa_distant_fuse_navy_he_ammo_pack",
+      "127mm_jp_type1_naval_aa_distant_fuse_he_ammo_pack\t127mm_jp_type1_naval_aa_distant_fuse_he_ammo_pack",
+      "152mm_uk_navy_cpbc_ammo_pack\t152mm_uk_navy_cpbc_ammo_pack",
+      "102mm_uk_mkxvi_navy_SAP_ammo_pack\t102mm_uk_mkxvi_navy_SAP_ammo_pack",
+      "102mm_uk_mkxvi_navy_he_dist_fuse_ammo_pack\t102mm_uk_mkxvi_navy_he_dist_fuse_ammo_pack"
     ]
   }
 }

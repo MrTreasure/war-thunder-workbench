@@ -11,6 +11,7 @@ import { checkVehicleReference } from "./check-vehicle-reference.mjs";
 import { applyValuationPriceReferences } from "./valuation-price-references.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
+const gameUpdate = await read("data/game-update-eagles-shadow.json");
 const manifest = await read("src/generated/manifest.json");
 const catalog = await read("data/generated/catalog.json"),
   mods = await read("data/modifications.json");
@@ -409,7 +410,12 @@ for (const id of ids) {
   }
   assert.equal(row.unitId, id);
   assert.equal(typeof row.allUnlockedByDefault, "boolean");
-  assert.equal(row.source, "https://wiki.warthunder.com/unit/" + id);
+  if (row.sourceKind === "game-update-wpcost") {
+    assert(gameUpdate.newVehicleIds.includes(id));
+    assert.equal(row.source, gameUpdate.source.source);
+    assert.equal(row.sourceSha256, gameUpdate.source.sha256);
+    assert.equal(row.gameVersion, gameUpdate.version);
+  } else assert.equal(row.source, "https://wiki.warthunder.com/unit/" + id);
   if (row.totalRp !== null) {
     assert(Number.isSafeInteger(row.totalRp) && row.totalRp >= 0);
     withTotal++;

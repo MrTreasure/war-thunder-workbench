@@ -28,6 +28,7 @@ export interface WikiPerformanceMetric {
   sourceBasis: Partial<Record<VehiclePerformanceStage, string | null>>;
 }
 export interface WikiPerformance extends WikiReferenceSource {
+  implementedUpdates?: { version: string; source: string; checkedAt: string; text: string }[];
   metrics: WikiPerformanceMetric[];
   groundCombat?: WikiGroundCombat;
   equipment?: WikiVehicleEquipment;
@@ -157,6 +158,7 @@ export interface PackPrice {
   sha256: string;
 }
 export interface Vehicle {
+  provenance?: { source: string; sourceLabel: string; version: string; checkedAt: string; announcement: string };
   wikiDetails?: WikiVehicleDetails;
   id: string;
   name: string;
