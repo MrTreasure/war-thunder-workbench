@@ -1,15 +1,15 @@
-import type { MapRoute } from "./map-data-api";
+import type { MapGuideIndex, MapRoute } from "./map-data-api";
 
 export type LoadedMapRoute = MapRoute & { url: string };
 type Reads = {
-  index: (releaseId: string, signal: AbortSignal) => Promise<MapRoute[]>;
+  index: (releaseId: string, signal: AbortSignal) => Promise<MapRoute[] | MapGuideIndex>;
   svg: (route: MapRoute, releaseId: string, signal: AbortSignal) => Promise<Blob>;
 };
 
 // Restricted files stay in this identity's memory, never in persistent/public caches.
 export class MapRouteCache {
   private controller = new AbortController();
-  private indexes = new Map<string, Promise<MapRoute[]>>();
+  private indexes = new Map<string, Promise<MapGuideIndex>>();
   private pending = new Map<string, Promise<LoadedMapRoute | undefined>>();
   private saved = new Map<string, LoadedMapRoute | undefined>();
   private pins = new Map<string, number>();
@@ -27,15 +27,22 @@ export class MapRouteCache {
     return JSON.stringify([releaseId, routeId]);
   }
 
-  index(releaseId: string) {
+  async index(releaseId: string) {
+    return (await this.guideIndex(releaseId)).routes;
+  }
+
+  guideIndex(releaseId: string) {
     if (this.controller.signal.aborted) return Promise.reject(this.controller.signal.reason);
     let request = this.indexes.get(releaseId);
     if (!request) {
       const signal = AbortSignal.any([this.controller.signal, AbortSignal.timeout(20000)]);
-      request = this.reads.index(releaseId, signal).catch((error) => {
-        this.indexes.delete(releaseId);
-        throw error;
-      });
+      request = this.reads
+        .index(releaseId, signal)
+        .then((value) => (Array.isArray(value) ? { routes: value, featuredGuides: [] } : value))
+        .catch((error) => {
+          this.indexes.delete(releaseId);
+          throw error;
+        });
       this.indexes.set(releaseId, request);
     }
     return request;

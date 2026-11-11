@@ -1,14 +1,14 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   fetchMapSnapshot,
-  fetchMapRoutes,
+  fetchMapGuideIndex,
   fetchMapRouteSVG,
   validateMapSnapshot,
   mapAPIBase,
   getMapReviewRelease,
   isMapReviewMode,
 } from "./map-data-api";
-import type { MapSnapshot, MapRoute } from "./map-data-api";
+import type { FeaturedMapGuide, MapSnapshot, MapRoute } from "./map-data-api";
 import { statsHeaders } from "./player-stats-api";
 import { MapRouteCache } from "./map-route-cache";
 import type { LoadedMapRoute } from "./map-route-cache";
@@ -23,7 +23,7 @@ function routeCache(authorization: string) {
   }
   if (!authorization) return null;
   return (routesCache ??= new MapRouteCache({
-    index: (releaseId, signal) => fetchMapRoutes(releaseId, signal),
+    index: (releaseId, signal) => fetchMapGuideIndex(releaseId, signal),
     svg: fetchMapRouteSVG,
   }));
 }
@@ -94,7 +94,9 @@ function cache(mode: "read" | "write", value?: MapSnapshot): Promise<MapSnapshot
   });
 }
 export function refreshMapCatalog(force = false): Promise<void> {
-  const owner = getMapReviewRelease() ? `${getMapReviewRelease()}:${statsHeaders().Authorization || ""}` : "public";
+  const owner = getMapReviewRelease()
+    ? `${getMapReviewRelease()}:${statsHeaders().Authorization || ""}`
+    : "public";
   if (catalogOwner !== owner) {
     catalogOwner = owner;
     state = { snapshot: null, loading: true, error: "" };
@@ -152,9 +154,15 @@ export function useMapCatalog() {
 }
 export function useMapRouteCoverage(releaseId: string, enabled: boolean) {
   const [attempt, setAttempt] = useState(0);
-  const [saved, setSaved] = useState<{ key: string; routes: MapRoute[]; error: string }>({
+  const [saved, setSaved] = useState<{
+    key: string;
+    routes: MapRoute[];
+    featuredGuides: FeaturedMapGuide[];
+    error: string;
+  }>({
     key: "",
     routes: [],
+    featuredGuides: [],
     error: "",
   });
   const authorization = statsHeaders().Authorization || "";
@@ -164,15 +172,16 @@ export function useMapRouteCoverage(releaseId: string, enabled: boolean) {
     if (!cache || !releaseId) return;
     let active = true;
     void cache
-      .index(releaseId)
-      .then((routes) => {
-        if (active) setSaved({ key, routes, error: "" });
+      .guideIndex(releaseId)
+      .then((index) => {
+        if (active) setSaved({ key, ...index, error: "" });
       })
       .catch((error) => {
         if (active)
           setSaved({
             key,
             routes: [],
+            featuredGuides: [],
             error: error instanceof Error ? error.message : "走线索引读取失败",
           });
       });
@@ -183,6 +192,7 @@ export function useMapRouteCoverage(releaseId: string, enabled: boolean) {
   const current = enabled && authorization && saved.key === key;
   return {
     routes: current ? saved.routes : [],
+    featuredGuides: current ? saved.featuredGuides : [],
     status:
       !enabled || !authorization
         ? "empty"

@@ -1,7 +1,9 @@
 import { useLocale } from "./i18n/react";
-import { t, localize } from "./i18n/core";
+import { getLocale, t, localize } from "./i18n/core";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { ResearchPoints } from "./ResearchPoints";
+import { compactResearchPoints } from "./research-number-format";
 import { Modal } from "./Modal";
 import { VehicleTile } from "./VehicleTile";
 import {
@@ -10,6 +12,7 @@ import {
   homeResearchPrerequisites,
   homeResearchStatus,
   homeResearchProgress,
+  homeResearchTotalPoints,
   homeVehiclePresentation,
   type homeDashboardSummary,
 } from "./home-dashboard-model";
@@ -35,6 +38,7 @@ export function HomeResearchPlans({
             const entry = homeVehiclePresentation(plan.targetId);
             const status = homeResearchStatus(plan.targetId, ownedIds);
             const progress = homeResearchProgress(plan.targetId, ownedIds);
+            const totalPoints = homeResearchTotalPoints(plan.targetId, ownedIds);
             return (
               <article className="wt-home-research-item" key={plan.key}>
                 {localize(
@@ -58,11 +62,32 @@ export function HomeResearchPlans({
                           <span>{t("前置完成度")}</span>
                           <strong>{localize(progress.percent)}%</strong>
                         </div>
-                        <progress
-                          max={100}
-                          value={progress.percent}
-                          aria-label={localize(`${plan.targetName || "研发目标"}前置完成度`)}
-                        />
+                        <div className="wt-home-research-progress-row">
+                          <progress
+                            max={100}
+                            value={progress.percent}
+                            aria-label={localize(`${plan.targetName || "研发目标"}前置完成度`)}
+                          />
+                          <span
+                            className="wt-home-research-cost"
+                            title={
+                              totalPoints === null
+                                ? t("总研发点数待核验")
+                                : t("目标及尚未拥有的前置载具合计：{0} RP", [
+                                    totalPoints.toLocaleString(),
+                                  ])
+                            }
+                          >
+                            {t("总研发点数：")}
+                            {totalPoints === null ? (
+                              t("待核验")
+                            ) : (
+                              <ResearchPoints>
+                                {compactResearchPoints(totalPoints, getLocale())}
+                              </ResearchPoints>
+                            )}
+                          </span>
+                        </div>
                         <span>
                           {t("已拥有")}
                           {localize(progress.completed)} / {localize(progress.total)}
@@ -70,7 +95,7 @@ export function HomeResearchPlans({
                         </span>
                       </div>
                     ) : (
-                      <span>{t("前置完成度：未知")}</span>
+                      <span>{t("前置完成度：未知 · 总研发点数：待核验")}</span>
                     ),
                   )}
                   {localize(status.state === "researching" && <span>{t("正在研发")}</span>)}

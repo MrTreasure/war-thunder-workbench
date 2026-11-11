@@ -21,7 +21,12 @@ import { routeIdentity } from "./map-data-api";
 import type { GroundAtlas, GroundMap, MapSnapshot, MapRoute } from "./map-data-api";
 import { useMapCatalog, useMapRouteCoverage, useMapRoute } from "./map-data-store";
 import { availableRouteLayouts, routesForContext, selectedMapRoute } from "./map-route-selection";
-import { relatedMapGuides, mapGuideSourceLabel, mapRouteSourceTitle } from "./map-related-guides";
+import {
+  relatedMapGuides,
+  featuredMapGuides,
+  mapGuideSourceLabel,
+  mapRouteSourceTitle,
+} from "./map-related-guides";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { Route } from "./routes/_workbench.maps";
 import { Route as DetailRoute } from "./routes/_workbench.maps_.$mapId";
@@ -178,10 +183,11 @@ function MapAtlasContent({ snapshot }: { snapshot: MapSnapshot }) {
         map,
         thumb,
         guides: relatedMapGuides(atlas, map.id, coverage.routes),
+        featured: featuredMapGuides(atlas, map.id, coverage.featuredGuides),
       })),
     )
     .filter(
-      ({ map, thumb, guides }) =>
+      ({ map, thumb, guides, featured }) =>
         normalize(
           [
             map.name,
@@ -191,10 +197,12 @@ function MapAtlasContent({ snapshot }: { snapshot: MapSnapshot }) {
             thumb.name,
             vehicleName(thumb),
             ...guides.map((g) => g.title),
+            ...featured.map((g) => g.title),
           ].join(" "),
         ).includes(normalize(query)) &&
         (!onlyGuides ||
           guides.length ||
+          featured.length ||
           (hasTestAccess && hasRoute(atlas, coverage.routes, map.id, thumb.layoutId))),
     );
   if (selected)
@@ -253,7 +261,7 @@ function MapAtlasContent({ snapshot }: { snapshot: MapSnapshot }) {
         <MapDataStatus error={coverage.error} retry={coverage.retry} />
       )}
       <section className="ground-gallery" aria-label={t("地图列表")}>
-        {cards.map(({ map, thumb, guides }) => (
+        {cards.map(({ map, thumb, guides, featured }) => (
           <Link
             className="ground-card"
             key={thumb.layoutId}
@@ -270,7 +278,11 @@ function MapAtlasContent({ snapshot }: { snapshot: MapSnapshot }) {
                 loading="lazy"
                 decoding="async"
               />
-              {hasTestAccess && hasRoute(atlas, coverage.routes, map.id, thumb.layoutId) ? (
+              {featured.length > 0 ? (
+                <span className="ground-guide-badge">
+                  {t("精品攻略")} {featured.length}
+                </span>
+              ) : hasTestAccess && hasRoute(atlas, coverage.routes, map.id, thumb.layoutId) ? (
                 <span className="ground-guide-badge">{t("推荐走线")}</span>
               ) : guides.length > 0 ? (
                 <span className="ground-guide-badge">
@@ -429,7 +441,7 @@ function GroundDetail({
   const layout = map.layouts.find((l) => l.id === layoutId) || map.layouts[0];
   const marks = displayMapMarks(layout.marks);
   const routeContext = routeIdentity(atlas, map.id, layout.id);
-  const [contours, setContours] = useState(true),
+  const [contours, setContours] = useState(false),
     [points, setPoints] = useState(true),
     [grid, setGrid] = useState(false),
     [cropped, setCropped] = useState(true);
@@ -441,6 +453,7 @@ function GroundDetail({
   const coverage = useMapRouteCoverage(releaseId, hasTestAccess);
   const guideLayouts = availableRouteLayouts(atlas, map, coverage.routes, team);
   const guides = relatedMapGuides(atlas, map.id, coverage.routes);
+  const featured = featuredMapGuides(atlas, map.id, coverage.featuredGuides);
   const routeOptions = routesForContext(coverage.routes, map.id, layout.id, team, routeContext);
   const selectedRoute = selectedMapRoute(
     routeOptions,
@@ -1078,6 +1091,25 @@ function GroundDetail({
             ) : (
               <p>{t("这条走线暂未附带文字说明，请对照来源查看。")}</p>
             )}
+          </section>
+        )}
+        {hasTestAccess && featured.length > 0 && (
+          <section className="ground-related" aria-label={t("精品攻略")}>
+            <h3>
+              {t("精品攻略")} <span>{featured.length}</span>
+            </h3>
+            <p>{t("按地图收录的原作者视频；具体布局、出生侧及版本请对照视频。")}</p>
+            <div>
+              {featured.map((guide) => (
+                <a key={guide.id} href={guide.source} target="_blank" rel="noopener noreferrer">
+                  <span>{guide.title}</span>
+                  <small>
+                    {guide.author}
+                    {guide.edition ? ` · ${guide.edition}` : ""} · {t("B站")} ↗
+                  </small>
+                </a>
+              ))}
+            </div>
           </section>
         )}
         <section className="ground-related">

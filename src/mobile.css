@@ -4390,3 +4390,13 @@
     align-items: center;
   }
 }
+
+@media (max-width: 800px) {
+  .calculator.wt-recent-details-modal { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+  .wt-recent-details-modal > .calc-header { padding: 16px; gap: 12px; }
+  .wt-recent-details-modal > .calc-header h2 { font-size: 17px; }
+  .wt-recent-details-body { padding: 16px; }
+  .wt-recent-details-footer { padding: 8px 16px; flex-wrap: wrap; gap: 4px 12px; }
+  .wt-recent-details-footer a { margin-left: auto; }
+  .wt-recent-loading-scoreboard { gap: 8px; }
+}

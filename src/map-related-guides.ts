@@ -1,4 +1,4 @@
-import type { GroundAtlas, MapGuideSource, MapRoute } from "./map-data-api";
+import type { FeaturedMapGuide, GroundAtlas, MapGuideSource, MapRoute } from "./map-data-api";
 import { isMapGuideSourceURL } from "./map-route-sources.ts";
 import collectedTitles from "../data/map-guide-source-titles.json" with { type: "json" };
 
@@ -56,4 +56,20 @@ export function mapGuideSourceLabel(source: string) {
   if (host === "www.xiaoheihe.cn") return "小黑盒";
   if (host === "tieba.baidu.com") return "百度贴吧";
   return "YouTube";
+}
+
+export function featuredMapGuides(
+  atlas: GroundAtlas,
+  mapId: string,
+  items: readonly FeaturedMapGuide[],
+) {
+  const family = (id: string) =>
+    atlas.seasonalVariants.find((variant) => variant.mapId === id)?.sourceMapId || id;
+  return [
+    ...new Map(
+      items
+        .filter((item) => family(item.mapId) === family(mapId))
+        .map((item) => [item.source, item]),
+    ).values(),
+  ];
 }

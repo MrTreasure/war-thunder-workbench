@@ -10,7 +10,7 @@ import {
   routesForContext,
   selectedMapRoute,
 } from "../src/map-route-selection.ts";
-import { relatedMapGuides, mapRouteSourceTitle } from "../src/map-related-guides.ts";
+import { relatedMapGuides, featuredMapGuides, mapRouteSourceTitle } from "../src/map-related-guides.ts";
 import { isMapGuideSourceURL } from "../src/map-route-sources.ts";
 import { validMapRoute } from "../src/map-route-validation.ts";
 for (const source of [
@@ -85,6 +85,13 @@ assert.equal(
   "Public source metadata must work without requesting protected route files",
 );
 assert.equal(relatedMapGuides(publicAtlas, alaska.id, alaskaRoutes).length, 1);
+const featuredGuide = {
+  id: "featured-bilibili-test", mapId: alaska.id, title: "作者视频标题",
+  source: alaskaSource, edition: "", author: "作者",
+};
+assert.deepEqual(featuredMapGuides(atlas, alaska.id, [featuredGuide, featuredGuide]), [featuredGuide]);
+assert.deepEqual(featuredMapGuides(atlas, "avg_sweden", [featuredGuide]), []);
+assert.equal(relatedMapGuides(atlas, alaska.id).length, 0, "Restricted featured links never enter public metadata");
 const maginot = maps.find((map) => map.id === "avg_sector_montmedy");
 assert.deepEqual(
   availableRouteLayouts(atlas, maginot, routes, 1).map((layout) => layout.id),
@@ -273,6 +280,18 @@ const cache = new MapRouteCache({
     return new Blob(["<svg/>"]);
   },
 });
+const featuredCache = new MapRouteCache({
+  index: async () => ({ routes, featuredGuides: [featuredGuide] }),
+  svg: async () => new Blob(["<svg/>"]),
+});
+try {
+  assert.equal((await featuredCache.guideIndex("featured")).featuredGuides[0], featuredGuide);
+  assert.deepEqual(await featuredCache.index("featured"), routes);
+  featuredCache.dispose();
+  await assert.rejects(featuredCache.guideIndex("featured"), { name: "AbortError" });
+} finally {
+  featuredCache.dispose();
+}
 try {
   const route = routes[0];
   const args = ["release-one", route.mapId, route.layoutId, route.team];

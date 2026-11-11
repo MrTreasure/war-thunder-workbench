@@ -1,3 +1,4 @@
+import { PlayerRecentMatches } from "./PlayerRecentMatches";
 import { useLocale } from "./i18n/react";
 import { t, localize } from "./i18n/core";
 import { PlayerAvatar as Avatar } from "./PlayerAvatar";
@@ -1159,31 +1160,34 @@ export function PlayerStats() {
                       </>
                     ),
                   },
+                  { value: "recent", label: t("最近战绩") },
                 ]}
                 onValueChange={changeTab}
               />
-              <GameTabs
-                id="stats-mode"
-                panelId="stats-results"
-                className="wt-record-modes"
-                label={t("战斗模式")}
-                value={mode}
-                items={profile.modes.map((m) => ({
-                  value: m.id,
-                  label: statsModeNames[m.id],
-                  disabled:
-                    tab === "report" &&
-                    (busy ||
-                      exportBusy ||
-                      (!!report && ["queued", "running"].includes(report.status))),
-                }))}
-                onValueChange={(value) => {
-                  setMode(value);
-                  setViewingHistory(false);
-                  setVehiclePage(1);
-                  setReport(null);
-                }}
-              />
+              {tab !== "recent" && (
+                <GameTabs
+                  id="stats-mode"
+                  panelId="stats-results"
+                  className="wt-record-modes"
+                  label={t("战斗模式")}
+                  value={mode}
+                  items={profile.modes.map((m) => ({
+                    value: m.id,
+                    label: statsModeNames[m.id],
+                    disabled:
+                      tab === "report" &&
+                      (busy ||
+                        exportBusy ||
+                        (!!report && ["queued", "running"].includes(report.status))),
+                  }))}
+                  onValueChange={(value) => {
+                    setMode(value);
+                    setViewingHistory(false);
+                    setVehiclePage(1);
+                    setReport(null);
+                  }}
+                />
+              )}
             </div>
             <div
               className="wt-record-results"
@@ -1206,7 +1210,12 @@ export function PlayerStats() {
                 active={tab === "rankings"}
               />
               {localize(
-                tab === "rankings" ? null : !active ? (
+                tab === "recent" ? (
+                  <PlayerRecentMatches
+                    key={`${identityVersion}:${profile.snapshotId}:${profile.uid}`}
+                    profile={profile}
+                  />
+                ) : tab === "rankings" ? null : !active ? (
                   <p className="wt-record-empty">{t("这位玩家还没有可展示的出击记录。")}</p>
                 ) : tab === "overview" ? (
                   <>

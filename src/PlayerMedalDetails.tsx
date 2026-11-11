@@ -76,29 +76,13 @@ export default function PlayerMedalDetails({ medal }: { medal: PlayerMedal }) {
             </p>
           )}
         </section>
-        <section aria-label={t("其他说明")}>
-          <h3>{t("其他说明")}</h3>
-          <p>{t(item?.description || "游戏勋章语言资料未提供额外背景说明。")}</p>
-          {!!item?.notes.length && (
-            <ul>
-              {item.notes.map((note) => (
-                <li key={note}>{t(note)}</li>
-              ))}
-            </ul>
-          )}
-          <p className="wt-player-medal-detail-note">
-            {t("当前玩家已获得此勋章；公开资料未提供获得时间及个人解锁进度。")}
-          </p>
-        </section>
         <footer className="wt-player-medal-detail-source">
-          <p>{t("条件据游戏配置整理，实际适用规则以游戏内为准。")}</p>
           <a href={registry.sources[0].url} target="_blank" rel="noreferrer">
             {t("查看条件来源")}
           </a>
           <a href={registry.sources[1].url} target="_blank" rel="noreferrer">
             {t("查看说明来源")}
           </a>
-          <p>{t("图片来自社区游戏资源镜像，非官方直供。")}</p>
           {image && (
             <a href={image.fallbackUrl} target="_blank" rel="noreferrer">
               {t("查看图片来源")}

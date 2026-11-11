@@ -2689,8 +2689,8 @@ a.wt-record-vehicle:focus-visible { outline: 2px solid var(--wt-record-gold); ou
 .wt-player-medal-multipliers > div { flex: 1; min-width: 65px; padding: 6px 10px; background: var(--wt-gold-soft); }
 .wt-player-medal-multipliers dt { font-size: 12px; color: var(--wt-muted); }
 .wt-player-medal-multipliers dd { margin: 0; color: var(--wt-gold); font-size: 18px; font-variant-numeric: tabular-nums; }
-.wt-player-medal-detail-source { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--wt-line); }
-.wt-player-medal-detail-source a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 16px; color: var(--wt-gold); text-decoration: underline; text-underline-offset: 3px; }
+.wt-player-medal-detail-source { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--wt-line); }
+.wt-player-medal-detail-source a { display: inline-flex; flex: 1; justify-content: center; align-items: center; min-height: 44px; white-space: nowrap; color: var(--wt-gold); text-decoration: underline; text-underline-offset: 3px; }
 .wt-binding-read-status { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px; border-radius: 2px; background: color-mix(in srgb, var(--wt-record-success) 12%, transparent); color: var(--wt-record-success); font-size: 11px; line-height: 1.5; white-space: nowrap; }
 .wt-binding-icon { flex: 0 0 14px; }
 .wt-record-page .wt-record-player-avatar > .wt-binding-action { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 24px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--wt-record-success); font-size: 11px; line-height: 1.5; }
