@@ -8,6 +8,8 @@ import { isMapGuideSourceURL } from "./map-route-sources";
 import { relatedMapGuides } from "./map-related-guides";
 
 export type MapGuideSource = { title: string; source: string; edition: string };
+export type FeaturedMapGuide = MapGuideSource & { id: string; mapId: string; author: string };
+export type MapGuideIndex = { routes: MapRoute[]; featuredGuides: FeaturedMapGuide[] };
 type BundledGroundMap = (typeof bundledAtlas)["maps"][number];
 type MapLayout = Omit<BundledGroundMap["layouts"][number], "marks"> & {
   marks: (Omit<BundledGroundMap["layouts"][number]["marks"][number], "world"> & {
@@ -15,13 +17,22 @@ type MapLayout = Omit<BundledGroundMap["layouts"][number], "marks"> & {
     bakedIntoBase?: boolean;
   })[];
 };
-export type GroundMap = Omit<BundledGroundMap, "bounds" | "grid" | "contours" | "contourImage" | "layouts" | "coordinateSpace"> & {
+export type GroundMap = Omit<
+  BundledGroundMap,
+  "bounds" | "grid" | "contours" | "contourImage" | "layouts" | "coordinateSpace"
+> & {
   guideSources?: MapGuideSource[];
   layouts: MapLayout[];
 } & (
-  | { coordinateSpace?: "world"; bounds: number[][]; grid: NonNullable<BundledGroundMap["grid"]>; contours: NonNullable<BundledGroundMap["contours"]>; contourImage: NonNullable<BundledGroundMap["contourImage"]> }
-  | { coordinateSpace: "image"; bounds: null; grid: null; contours: null; contourImage: null }
-);
+    | {
+        coordinateSpace?: "world";
+        bounds: number[][];
+        grid: NonNullable<BundledGroundMap["grid"]>;
+        contours: NonNullable<BundledGroundMap["contours"]>;
+        contourImage: NonNullable<BundledGroundMap["contourImage"]>;
+      }
+    | { coordinateSpace: "image"; bounds: null; grid: null; contours: null; contourImage: null }
+  );
 export type GroundAtlas = Omit<typeof bundledAtlas, "maps"> & { maps: GroundMap[] };
 export type MapSnapshot = { releaseId: string; atlas: GroundAtlas };
 export type MapRoute = {
@@ -180,7 +191,8 @@ export function validateMapSnapshot(v: unknown): v is MapSnapshot {
             finite(p.team) &&
             typeof p.label === "string" &&
             (p.bakedIntoBase === undefined || typeof p.bakedIntoBase === "boolean") &&
-            (m.coordinateSpace !== "image" || (p.world === null && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1)),
+            (m.coordinateSpace !== "image" ||
+              (p.world === null && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1)),
         )
       )
         return false;
@@ -261,7 +273,8 @@ export async function fetchMapSnapshot(signal: AbortSignal): Promise<MapSnapshot
   do {
     const query = reviewQuery(new URLSearchParams({ limit: "100", ...(cursor ? { cursor } : {}) }));
     const page = await readJSON(`maps?${query}`, signal, authorization);
-    if (reviewRelease && statsHeaders().Authorization !== authorization) throw new Error("登录身份已变化");
+    if (reviewRelease && statsHeaders().Authorization !== authorization)
+      throw new Error("登录身份已变化");
     if (
       !record(page) ||
       page.schemaVersion !== 1 ||
@@ -270,7 +283,11 @@ export async function fetchMapSnapshot(signal: AbortSignal): Promise<MapSnapshot
       !(page.nextCursor === null || typeof page.nextCursor === "string")
     )
       throw new Error("地图清单格式无效");
-    if ((reviewRelease && page.releaseId !== reviewRelease) || (first && page.releaseId !== first.releaseId)) throw new Error("地图清单版本不一致");
+    if (
+      (reviewRelease && page.releaseId !== reviewRelease) ||
+      (first && page.releaseId !== first.releaseId)
+    )
+      throw new Error("地图清单版本不一致");
     first ||= page;
     maps.push(...(page.items as GroundMap[]));
     if (maps.length > 1000 || (page.nextCursor && page.nextCursor === cursor))
@@ -290,15 +307,16 @@ export async function fetchMapSnapshot(signal: AbortSignal): Promise<MapSnapshot
   if (!validateMapSnapshot(snapshot)) throw new Error("地图资料格式或资源地址无效");
   return snapshot;
 }
-export async function fetchMapRoutes(
+export async function fetchMapGuideIndex(
   releaseId: string,
   signal: AbortSignal,
   mapId?: string,
   layoutId?: string,
   team?: number,
-): Promise<MapRoute[]> {
+): Promise<MapGuideIndex> {
   const authorization = statsHeaders().Authorization;
-  if (!authorization) throw new Error(isMapReviewMode() ? "请登录测试账号" : "请登录后读取推荐走线");
+  if (!authorization)
+    throw new Error(isMapReviewMode() ? "请登录测试账号" : "请登录后读取推荐走线");
   const q = new URLSearchParams({
     releaseId,
     guideSchema: "2",
@@ -317,7 +335,27 @@ export async function fetchMapRoutes(
     new Set(value.items.map((route: MapRoute) => route.id)).size !== value.items.length
   )
     throw new Error("走线索引格式无效");
-  return value.items;
+  const featured = value.featuredGuides ?? [];
+  if (
+    !Array.isArray(featured) ||
+    featured.length > 5000 ||
+    !featured.every(
+      (g) =>
+        record(g) &&
+        id(g.id) &&
+        id(g.mapId) &&
+        typeof g.title === "string" &&
+        g.title.length > 0 &&
+        g.title.length <= 500 &&
+        typeof g.author === "string" &&
+        g.author.length <= 200 &&
+        typeof g.edition === "string" &&
+        g.edition.length <= 100 &&
+        isMapGuideSourceURL(g.source),
+    )
+  )
+    throw new Error("精品攻略清单格式无效");
+  return { routes: value.items, featuredGuides: featured as FeaturedMapGuide[] };
 }
 export async function fetchMapRouteSVG(
   route: MapRoute,
@@ -325,7 +363,8 @@ export async function fetchMapRouteSVG(
   signal: AbortSignal,
 ): Promise<Blob> {
   const authorization = statsHeaders().Authorization;
-  if (!authorization) throw new Error(isMapReviewMode() ? "请登录测试账号" : "请登录后读取推荐走线");
+  if (!authorization)
+    throw new Error(isMapReviewMode() ? "请登录测试账号" : "请登录后读取推荐走线");
   const response = await fetch(
     `${mapAPIBase}/${route.svg.path}?${reviewQuery(new URLSearchParams({ releaseId }))}`,
     {

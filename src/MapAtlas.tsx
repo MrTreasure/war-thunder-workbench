@@ -18,7 +18,12 @@ import { routeIdentity } from "./map-data-api";
 import type { GroundAtlas, GroundMap, MapSnapshot, MapRoute } from "./map-data-api";
 import { useMapCatalog, useMapRouteCoverage, useMapRoute } from "./map-data-store";
 import { availableRouteLayouts, routesForContext, selectedMapRoute } from "./map-route-selection";
-import { relatedMapGuides, mapGuideSourceLabel, mapRouteSourceTitle } from "./map-related-guides";
+import {
+  relatedMapGuides,
+  featuredMapGuides,
+  mapGuideSourceLabel,
+  mapRouteSourceTitle,
+} from "./map-related-guides";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { Route } from "./routes/_workbench.maps";
 import { Route as DetailRoute } from "./routes/_workbench.maps_.$mapId";
@@ -107,9 +112,10 @@ export function MapAtlas() {
 }
 function hasRoute(atlas: GroundAtlas, routes: MapRoute[], mapId: string, layoutId: string) {
   const identity = routeIdentity(atlas, mapId, layoutId);
-  return routes.some((r) =>
-    (r.mapId === mapId && r.layoutId === layoutId) ||
-    (r.mapId === identity.mapId && r.layoutId === identity.layoutId),
+  return routes.some(
+    (r) =>
+      (r.mapId === mapId && r.layoutId === layoutId) ||
+      (r.mapId === identity.mapId && r.layoutId === identity.layoutId),
   );
 }
 const normalize = (s: string) =>
@@ -163,15 +169,24 @@ function MapAtlasContent({ snapshot }: { snapshot: MapSnapshot }) {
         map,
         thumb,
         guides: relatedMapGuides(atlas, map.id, coverage.routes),
+        featured: featuredMapGuides(atlas, map.id, coverage.featuredGuides),
       })),
     )
     .filter(
-      ({ map, thumb, guides }) =>
+      ({ map, thumb, guides, featured }) =>
         normalize(
-          [map.name, map.english, map.id, thumb.name, ...guides.map((g) => g.title)].join(" "),
+          [
+            map.name,
+            map.english,
+            map.id,
+            thumb.name,
+            ...guides.map((g) => g.title),
+            ...featured.map((g) => g.title),
+          ].join(" "),
         ).includes(normalize(query)) &&
         (!onlyGuides ||
           guides.length ||
+          featured.length ||
           (hasTestAccess && hasRoute(atlas, coverage.routes, map.id, thumb.layoutId))),
     );
   if (selected)
@@ -219,7 +234,7 @@ function MapAtlasContent({ snapshot }: { snapshot: MapSnapshot }) {
         <MapDataStatus error={coverage.error} retry={coverage.retry} />
       )}
       <section className="ground-gallery" aria-label="地图列表">
-        {cards.map(({ map, thumb, guides }) => (
+        {cards.map(({ map, thumb, guides, featured }) => (
           <Link
             className="ground-card"
             key={thumb.layoutId}
@@ -236,7 +251,9 @@ function MapAtlasContent({ snapshot }: { snapshot: MapSnapshot }) {
                 loading="lazy"
                 decoding="async"
               />
-              {hasTestAccess && hasRoute(atlas, coverage.routes, map.id, thumb.layoutId) ? (
+              {featured.length > 0 ? (
+                <span className="ground-guide-badge">精品攻略 {featured.length}</span>
+              ) : hasTestAccess && hasRoute(atlas, coverage.routes, map.id, thumb.layoutId) ? (
                 <span className="ground-guide-badge">推荐走线</span>
               ) : guides.length > 0 ? (
                 <span className="ground-guide-badge">攻略 {guides.length}</span>
@@ -374,7 +391,7 @@ function GroundDetail({
   const layout = map.layouts.find((l) => l.id === layoutId) || map.layouts[0];
   const marks = displayMapMarks(layout.marks);
   const routeContext = routeIdentity(atlas, map.id, layout.id);
-  const [contours, setContours] = useState(true),
+  const [contours, setContours] = useState(false),
     [points, setPoints] = useState(true),
     [grid, setGrid] = useState(false),
     [cropped, setCropped] = useState(true);
@@ -386,13 +403,8 @@ function GroundDetail({
   const coverage = useMapRouteCoverage(releaseId, hasTestAccess);
   const guideLayouts = availableRouteLayouts(atlas, map, coverage.routes, team);
   const guides = relatedMapGuides(atlas, map.id, coverage.routes);
-  const routeOptions = routesForContext(
-    coverage.routes,
-    map.id,
-    layout.id,
-    team,
-    routeContext,
-  );
+  const featured = featuredMapGuides(atlas, map.id, coverage.featuredGuides);
+  const routeOptions = routesForContext(coverage.routes, map.id, layout.id, team, routeContext);
   const selectedRoute = selectedMapRoute(
     routeOptions,
     routeChoice.context === routeContextKey ? routeChoice.id : "",
@@ -640,7 +652,12 @@ function GroundDetail({
                 setCropped(!cropped);
               },
             },
-          ].filter(layer => (layer.label !== "等高线" || !!map.contourImage) && (layer.label !== "参考网格" || !!map.grid) && (layer.label !== "点位" || marks.length > 0))}
+          ].filter(
+            (layer) =>
+              (layer.label !== "等高线" || !!map.contourImage) &&
+              (layer.label !== "参考网格" || !!map.grid) &&
+              (layer.label !== "点位" || marks.length > 0),
+          )}
         />
       </div>
     </div>
@@ -894,7 +911,9 @@ function GroundDetail({
                           }
                         : undefined,
                     base: rotateAsset(map.base, sourceChoice),
-                    contourImage: map.contourImage ? rotateAsset(map.contourImage, sourceChoice) : null,
+                    contourImage: map.contourImage
+                      ? rotateAsset(map.contourImage, sourceChoice)
+                      : null,
                     view: { x, y, w, h },
                     mapFrame,
                     markerScale,
@@ -938,26 +957,34 @@ function GroundDetail({
         </div>
         <div className="ground-map-meta">
           <span>
-            <i className="ground-ally" /> {map.coordinateSpace === "image" ? "原图上方出生点" : "己方出生点"}
+            <i className="ground-ally" />{" "}
+            {map.coordinateSpace === "image" ? "原图上方出生点" : "己方出生点"}
           </span>
           <span>
-            <i className="ground-enemy" /> {map.coordinateSpace === "image" ? "原图下方出生点" : "敌方出生点"}
+            <i className="ground-enemy" />{" "}
+            {map.coordinateSpace === "image" ? "原图下方出生点" : "敌方出生点"}
           </span>
           <span>◇ 占领点</span>
           {map.contours && <span>等高距 5 m · 主等高距 25 m</span>}
         </div>
-        {map.contours ? <details className="ground-notes">
-          <summary>地形与坐标说明</summary>
-          <p>
-            地形高度 {map.contours.height_range_m.map((n) => n.toFixed(1)).join(" ~ ")}{" "}
-            m，为世界坐标
-            Y，并非已校准海拔。等高线仅表示地形，不包含建筑、桥梁或通行性判断。点位为任务简报参考位置，并非精确出生范围。
+        {map.contours ? (
+          <details className="ground-notes">
+            <summary>地形与坐标说明</summary>
+            <p>
+              地形高度 {map.contours.height_range_m.map((n) => n.toFixed(1)).join(" ~ ")}{" "}
+              m，为世界坐标
+              Y，并非已校准海拔。等高线仅表示地形，不包含建筑、桥梁或通行性判断。点位为任务简报参考位置，并非精确出生范围。
+            </p>
+            <p>
+              参考网格使用地图文件中的间距，字母自上向下、数字自左向右；未与实际对局校准，切换布局不会重置编号。原始地形采样间距{" "}
+              {map.contours.native_sample_m} m。
+            </p>
+          </details>
+        ) : (
+          <p className="ground-notes">
+            原图出生点颜色固定；所选走线仍以绿线表示己方。原图未提供比例尺与等高线。
           </p>
-          <p>
-            参考网格使用地图文件中的间距，字母自上向下、数字自左向右；未与实际对局校准，切换布局不会重置编号。原始地形采样间距{" "}
-            {map.contours.native_sample_m} m。
-          </p>
-        </details> : <p className="ground-notes">原图出生点颜色固定；所选走线仍以绿线表示己方。原图未提供比例尺与等高线。</p>}
+        )}
         {hasTestAccess && selectedRoute && (
           <section className="ground-route-guide" aria-label="所选推荐走线文字攻略">
             <h3>{selectedRoute.title}</h3>
@@ -976,6 +1003,25 @@ function GroundDetail({
             ) : (
               <p>这条走线暂未附带文字说明，请对照来源查看。</p>
             )}
+          </section>
+        )}
+        {hasTestAccess && featured.length > 0 && (
+          <section className="ground-related" aria-label="精品攻略">
+            <h3>
+              精品攻略 <span>{featured.length}</span>
+            </h3>
+            <p>按地图收录的原作者视频；具体布局、出生侧及版本请对照视频。</p>
+            <div>
+              {featured.map((guide) => (
+                <a key={guide.id} href={guide.source} target="_blank" rel="noopener noreferrer">
+                  <span>{guide.title}</span>
+                  <small>
+                    {guide.author}
+                    {guide.edition ? ` · ${guide.edition}` : ""} · B站 ↗
+                  </small>
+                </a>
+              ))}
+            </div>
           </section>
         )}
         <section className="ground-related">
