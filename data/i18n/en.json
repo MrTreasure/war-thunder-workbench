@@ -4437,5 +4437,6 @@
   "查看官方录像 ↗": "View official replay ↗",
   "最近战绩数据不完整，请重试。": "Recent match data is incomplete. Try again.",
   "对局标识无效。": "Invalid match ID.",
-  "对局详情身份不一致，请重新打开。": "The match details do not match the selected player or match. Open them again."
+  "对局详情身份不一致，请重新打开。": "The match details do not match the selected player or match. Open them again.",
+  "第 {0} 页": "Page {0}"
 }
