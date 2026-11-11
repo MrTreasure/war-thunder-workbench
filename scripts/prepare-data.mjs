@@ -261,7 +261,14 @@ async function emit(country, body) {
     transportSha256,
     transportBytes: Buffer.byteLength(transport),
     checkedAt: body.checkedAt,
-    sources: body.sources,
+    // Keep the index compatible with already shipped 64 KiB readers. Full
+    // field-level provenance remains in the hash-verified country payload.
+    sources: Object.fromEntries(
+      Object.entries(body.sources).map(([category, source]) => [
+        category,
+        { url: source.url, sha256: source.sha256 },
+      ]),
+    ),
   };
 }
 for (const country of Object.keys(catalog.countries)) {
