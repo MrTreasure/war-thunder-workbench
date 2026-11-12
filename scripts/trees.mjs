@@ -173,6 +173,7 @@ async function snapshot() {
             });
           });
         });
+        rank.rows = Math.max(rank.rows, ...[...rank.research, ...rank.special].map((node) => node.row + 1));
         tree.ranks.push(rank);
       }
       for (const rank of tree.ranks) {

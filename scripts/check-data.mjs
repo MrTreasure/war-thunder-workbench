@@ -1,4 +1,6 @@
 import { encodeCsv, countryBody } from "../src/country-csv.mjs";
+import "./check-tree-row-layout.mjs";
+import { validateTreeRows } from "./tree-row-layout.mjs";
 import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -359,6 +361,7 @@ for (const [category, countries] of Object.entries(catalog.trees))
     trees++;
     const aliases = new Map(),
       units = new Set();
+    validateTreeRows(tree, `${country}/${category}`);
     for (const rank of tree.ranks)
       for (const node of [...rank.research, ...rank.special]) {
         assert(node.members.length > 0);
