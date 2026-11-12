@@ -1,0 +1,22 @@
+import { Link } from "@tanstack/react-router";
+export function MoreFunctions() {
+  return (
+    <section className="wt-more-page">
+      <h2>更多功能</h2>
+      <div>
+        <Link to="/lineups/lobby">
+          出击队列<span>管理编队与浏览大厅 →</span>
+        </Link>
+        <Link to="/maps">
+          陆战地图<span>查看地图与规划路线 →</span>
+        </Link>
+        <Link to="/loadouts">
+          模拟挂载<span>选择武器与管理方案 →</span>
+        </Link>
+        <Link to="/weakpoints">
+          坦克弱点<span>查看已整理的载具弱点 →</span>
+        </Link>
+      </div>
+    </section>
+  );
+}

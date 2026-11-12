@@ -122,9 +122,17 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (
       garagePage ||
-      ["home", "maps", "stats", "sales", "decals", "disclaimer", "loadouts", "weakpoints"].includes(
-        page,
-      ) ||
+      [
+        "home",
+        "maps",
+        "stats",
+        "sales",
+        "decals",
+        "disclaimer",
+        "loadouts",
+        "weakpoints",
+        "more",
+      ].includes(page) ||
       !country ||
       !countryEntry
     )
