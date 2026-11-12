@@ -27,6 +27,17 @@
   --wt-shadow: 0 14px 48px rgba(6, 12, 19, 0.55);
   --wt-service-red: #b33f32;
   --wt-service-red-hover: #cb4b3b;
+  --wt-button-red-top: #a80000;
+  --wt-button-red-bottom: #600000;
+  --wt-button-red-highlight: #c32929;
+  --wt-button-red-border: #7d2424;
+  --wt-button-red-shadow: #460606;
+  --wt-button-red-text: #ffffff;
+  --wt-button-red-text-shadow: #240000;
+  --wt-button-red-hover-top: #bf0909;
+  --wt-button-red-hover-bottom: #770000;
+  --wt-button-red-pressed-top: #760000;
+  --wt-button-red-pressed-bottom: #4b0000;
   --wt-action-edge: #e68154;
   --wt-action-shade: #702b24;
   --wt-tab-active: #35454d;

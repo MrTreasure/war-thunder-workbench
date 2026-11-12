@@ -5,7 +5,6 @@ import { compactResearchPoints } from "./research-number-format";
 import { Modal } from "./Modal";
 import { VehicleTile } from "./VehicleTile";
 import {
-  HOME_SUMMARY_LIMIT,
   homeCanonicalOwned,
   homeResearchPrerequisites,
   homeResearchStatus,
@@ -14,8 +13,10 @@ import {
   homeVehiclePresentation,
   type homeDashboardSummary,
 } from "./home-dashboard-model";
+import "./home-watch-section.css";
 
 type Plan = ReturnType<typeof homeDashboardSummary>["plans"][number];
+const PAGE_SIZE = 3;
 export function HomeResearchPlans({
   plans,
   ownedIds,
@@ -24,13 +25,17 @@ export function HomeResearchPlans({
   ownedIds: ReadonlySet<string> | null;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
+  const [requestedPage, setRequestedPage] = useState(1);
+  const pages = Math.max(1, Math.ceil(plans.length / PAGE_SIZE));
+  const page = Math.min(requestedPage, pages);
+  const offset = (page - 1) * PAGE_SIZE;
   const owned = ownedIds === null ? null : homeCanonicalOwned(ownedIds);
   const selectedPlan = plans.find((p) => p.key === selected);
   const prerequisites = selectedPlan ? homeResearchPrerequisites(selectedPlan.targetId) : null;
   return (
     <>
       <div className="wt-home-research-list">
-        {plans.slice(0, HOME_SUMMARY_LIMIT).map((plan) => {
+        {plans.slice(offset, offset + PAGE_SIZE).map((plan) => {
           const entry = homeVehiclePresentation(plan.targetId);
           const status = homeResearchStatus(plan.targetId, ownedIds);
           const progress = homeResearchProgress(plan.targetId, ownedIds);
@@ -108,6 +113,29 @@ export function HomeResearchPlans({
           );
         })}
       </div>
+      {pages > 1 && (
+        <nav className="wt-home-watch-pagination" aria-label="研发计划分页">
+          <button
+            type="button"
+            className="quiet-button"
+            disabled={page <= 1}
+            onClick={() => setRequestedPage(page - 1)}
+          >
+            上一页
+          </button>
+          <span aria-live="polite">
+            第 {page} / {pages} 页 · 共 {plans.length} 个计划
+          </span>
+          <button
+            type="button"
+            className="quiet-button"
+            disabled={page >= pages}
+            onClick={() => setRequestedPage(page + 1)}
+          >
+            下一页
+          </button>
+        </nav>
+      )}
       {selectedPlan && (
         <Modal
           title={`${selectedPlan.targetName || "研发目标"} · 前置车辆`}
