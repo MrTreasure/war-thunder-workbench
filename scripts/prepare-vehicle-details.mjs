@@ -164,7 +164,7 @@ if (unitsDirectory)
       });
     }
   }
-await writeFile(path, JSON.stringify(data) + "\n");
+await writeFile(option("output") || path, JSON.stringify(data) + "\n");
 if (collectionPath)
   await writeFile(
     resolve(collectionPath, "../rewards-parse.json"),

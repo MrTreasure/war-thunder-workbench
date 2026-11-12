@@ -42,6 +42,10 @@ def main():
     categories = {unit['id']:category for category,countries in trees['trees'].items()
                   for tree in countries.values() if tree for rank in tree['ranks']
                   for node in rank['research']+rank['special'] for unit in node['members']}
+    if manifest.get('scopeVehicleIds'):
+        scope=manifest['scopeVehicleIds']
+        if any(uid not in categories for uid in scope):raise ValueError('Unknown scoped vehicle')
+        categories={uid:categories[uid] for uid in scope}
     patch, issues, statuses = {}, [], {'performance':{},'loadouts':{}}
     snapshot_count = 0
     parsed_dir = directory / 'parsed'

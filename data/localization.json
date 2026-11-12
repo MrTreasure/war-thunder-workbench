@@ -85502,13 +85502,38 @@
       "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
       "announcement": "https://warthunder.com/en/game/changelog/current/1915",
       "missing": true
+    },
+    "atgm_spike_x4_mitl\tSpike ER /4 (MITL)": {
+      "nameEn": "Spike ER /4 (MITL)",
+      "nameZhCN": null,
+      "missing": "No verified ID/template or unambiguous exact ammunition designation"
+    },
+    "406mm_germ_navy_ap_ammo_pack\t406 mm Psgr. L/4.4": {
+      "nameEn": "406 mm Psgr. L/4.4",
+      "nameZhCN": null,
+      "missing": "No verified ID/template or unambiguous exact ammunition designation"
+    },
+    "406mm_germ_navy_sap_ammo_pack\t406 mm Spgr. L/4.8 Bdz": {
+      "nameEn": "406 mm Spgr. L/4.8 Bdz",
+      "nameZhCN": null,
+      "missing": "No verified ID/template or unambiguous exact ammunition designation"
+    },
+    "127mm_it_mk42_mod0_common_sap_ammo_pack\t127 mm SP Mk.42 common": {
+      "nameEn": "127 mm SP Mk.42 common",
+      "nameZhCN": null,
+      "missing": "No verified ID/template or unambiguous exact ammunition designation"
+    },
+    "127mm_it_mk41_mod0_he_vt_ammo_pack\t127 mm HC-VT Mk.41": {
+      "nameEn": "127 mm HC-VT Mk.41",
+      "nameZhCN": null,
+      "missing": "No verified ID/template or unambiguous exact ammunition designation"
     }
   },
   "coverage": {
     "categories": 5,
     "vehicles": 3236,
     "vehicleMissing": [],
-    "modificationNames": 2041,
+    "modificationNames": 2095,
     "modificationMissing": [
       "12mm_usa_M2HB_API_ammo_pack\t.50 API",
       "12mm_usa_M2HB_AP_ammo_pack\t.50 AP",
@@ -85597,7 +85622,12 @@
       "127mm_jp_type1_naval_aa_distant_fuse_he_ammo_pack\t127mm_jp_type1_naval_aa_distant_fuse_he_ammo_pack",
       "152mm_uk_navy_cpbc_ammo_pack\t152mm_uk_navy_cpbc_ammo_pack",
       "102mm_uk_mkxvi_navy_SAP_ammo_pack\t102mm_uk_mkxvi_navy_SAP_ammo_pack",
-      "102mm_uk_mkxvi_navy_he_dist_fuse_ammo_pack\t102mm_uk_mkxvi_navy_he_dist_fuse_ammo_pack"
+      "102mm_uk_mkxvi_navy_he_dist_fuse_ammo_pack\t102mm_uk_mkxvi_navy_he_dist_fuse_ammo_pack",
+      "atgm_spike_x4_mitl\tSpike ER /4 (MITL)",
+      "406mm_germ_navy_ap_ammo_pack\t406 mm Psgr. L/4.4",
+      "406mm_germ_navy_sap_ammo_pack\t406 mm Spgr. L/4.8 Bdz",
+      "127mm_it_mk42_mod0_common_sap_ammo_pack\t127 mm SP Mk.42 common",
+      "127mm_it_mk41_mod0_he_vt_ammo_pack\t127 mm HC-VT Mk.41"
     ]
   }
 }
