@@ -38,19 +38,76 @@ function FeedbackForm({ path }: { path: string }) {
   const [content, setContent] = useState("");
   const [links, setLinks] = useState("");
   const [busy, setBusy] = useState(false);
+  const [images, setImages] = useState<{ name: string; contentType: string; base64: string }[]>([]);
+  const [reading, setReading] = useState(false);
+  const attachmentTurn = useRef(0);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const requestId = useRef(crypto.randomUUID());
   const flight = useRef<AbortController | null>(null);
-  useEffect(() => () => flight.current?.abort(), []);
+  useEffect(
+    () => () => {
+      flight.current?.abort();
+      attachmentTurn.current++;
+    },
+    [],
+  );
   function edit(action: () => void) {
     action();
     requestId.current = crypto.randomUUID();
     setError("");
   }
+  async function addImages(files: File[]) {
+    if (busy || reading || !files.length) return;
+    if (images.length + files.length > 3) {
+      setError("最多上传 3 张图片。");
+      return;
+    }
+    const turn = ++attachmentTurn.current;
+    setReading(true);
+    setError("");
+    try {
+      for (const file of files) {
+        if (!["image/png", "image/jpeg", "image/webp"].includes(file.type))
+          throw Error("请选择 PNG、JPG 或 WebP 图片。");
+        if (file.size === 0 || file.size > 2_000_000) throw Error("每张图片大小不能超过 2 MB。");
+      }
+      const additions = await Promise.all(
+        files.map(
+          (file) =>
+            new Promise<{ name: string; contentType: string; base64: string }>(
+              (resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(Error("图片读取失败，请重新选择。"));
+                reader.onload = () => {
+                  const text = reader.result;
+                  if (typeof text !== "string" || !text.includes(";base64,")) {
+                    reject(Error("图片读取失败。"));
+                    return;
+                  }
+                  resolve({
+                    name: file.name.slice(0, 120),
+                    contentType: file.type,
+                    base64: text.split(",")[1],
+                  });
+                };
+                reader.readAsDataURL(file);
+              },
+            ),
+        ),
+      );
+      if (turn === attachmentTurn.current)
+        edit(() => setImages((previous) => [...previous, ...additions]));
+    } catch (e) {
+      if (turn === attachmentTurn.current)
+        setError(e instanceof Error ? e.message : "图片读取失败。");
+    } finally {
+      if (turn === attachmentTurn.current) setReading(false);
+    }
+  }
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (busy) return;
+    if (busy || reading) return;
     const references = links
       .split(/\n/)
       .map((x) => x.trim())
@@ -84,6 +141,7 @@ function FeedbackForm({ path }: { path: string }) {
           content: content.trim(),
           links: references,
           pagePath: path,
+          images,
         },
         controller.signal,
       );
@@ -99,7 +157,6 @@ function FeedbackForm({ path }: { path: string }) {
     return (
       <div className="wt-feedback-form">
         <output>反馈已提交，感谢补充。</output>
-        <p>反馈内容仅站主可查看。</p>
       </div>
     );
   return (
@@ -140,9 +197,50 @@ function FeedbackForm({ path }: { path: string }) {
           onChange={(e) => edit(() => setLinks(e.target.value))}
         />
       </label>
-      <small>内容仅站主可查看。</small>
+      <label>
+        添加图片（选填）
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          multiple
+          disabled={busy || reading || images.length >= 3}
+          onChange={(event) => {
+            const files = Array.from(event.target.files || []);
+            event.target.value = "";
+            void addImages(files);
+          }}
+        />
+      </label>
+      <small>最多 3 张，每张不超过 2 MB，支持 PNG、JPG 和 WebP。</small>
+      {reading && <output>正在读取图片…</output>}
+      {!!images.length && (
+        <div className="wt-feedback-images">
+          {images.map((image, index) => (
+            <figure key={index}>
+              <img
+                src={`data:${image.contentType};base64,${image.base64}`}
+                alt={`反馈附件 ${index + 1}`}
+                width={120}
+                height={90}
+              />
+              <figcaption>
+                <span>{image.name}</span>
+                <button
+                  type="button"
+                  disabled={busy || reading}
+                  onClick={() =>
+                    edit(() => setImages((previous) => previous.filter((_, i) => i !== index)))
+                  }
+                >
+                  移除
+                </button>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
       {error && <p role="alert">{error}</p>}
-      <button type="submit" disabled={busy || content.trim().length < 5}>
+      <button type="submit" disabled={busy || reading || content.trim().length < 5}>
         {busy ? "正在提交…" : "提交反馈"}
       </button>
     </form>
