@@ -20,6 +20,7 @@
 @import "./modification-grid.css";
 @import "./vehicle-details.css";
 @import "./components/game-controls.css";
+@import "./components/game-red-button.css";
 @import "./vehicle-comparison.css";
 @import "./vehicle-compare-workbench.css";
 @import "./components/weapon-parameters.css";

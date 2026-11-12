@@ -23,13 +23,6 @@
     background-color 140ms ease,
     border-color 140ms ease;
 }
-.wt-game-button.is-primary {
-  border-color: var(--wt-action-edge);
-  background: linear-gradient(180deg, var(--wt-service-red-hover), var(--wt-service-red));
-  box-shadow:
-    inset 0 1px 0 var(--wt-action-edge),
-    inset 0 -2px 0 var(--wt-action-shade);
-}
 .wt-game-button.is-ghost {
   background: transparent;
   border-color: transparent;
@@ -37,21 +30,9 @@
   color: var(--wt-body);
 }
 .wt-game-button.is-battle {
-  border: 2px solid var(--wt-battle-edge);
-  background:
-    radial-gradient(ellipse at 50% -65%, var(--wt-battle-glow), transparent 75%),
-    linear-gradient(100deg, var(--wt-battle-low), var(--wt-battle-mid) 50%, var(--wt-battle-low));
-  box-shadow:
-    inset 0 1px 0 var(--wt-battle-light),
-    inset 0 -2px 3px var(--wt-battle-shade),
-    inset 2px 0 4px var(--wt-battle-mid),
-    inset -2px 0 4px var(--wt-battle-mid);
   min-height: 44px;
   padding: 7px 20px;
   font-size: 16px;
-}
-.wt-game-button.is-battle:active:not(:disabled) {
-  background: var(--wt-battle-low);
 }
 .wt-control-icon {
   display: inline-block;
@@ -72,9 +53,6 @@
 .wt-game-button:active:not(:disabled) {
   background: var(--wt-surface);
   box-shadow: inset 0 2px 0 var(--wt-line);
-}
-.wt-game-button.is-primary:active:not(:disabled) {
-  background: var(--wt-service-red);
 }
 .wt-game-button[aria-invalid="true"] {
   border-color: var(--wt-action-edge);
@@ -136,16 +114,6 @@
     background: var(--wt-raised);
     border-color: var(--wt-wire);
   }
-  .wt-game-button.is-primary:hover:not(:disabled) {
-    background: var(--wt-service-red-hover);
-    border-color: var(--wt-action-edge);
-  }
-  .wt-game-button.is-battle:hover:not(:disabled) {
-    border-color: var(--wt-battle-light);
-    background:
-      radial-gradient(ellipse at 50% -25%, var(--wt-battle-glow), transparent 80%),
-      linear-gradient(100deg, var(--wt-battle-low), var(--wt-battle-mid), var(--wt-battle-low));
-  }
   .wt-game-tabs > button:hover:not(:disabled) {
     background: var(--wt-panel);
     color: var(--wt-ink);
@@ -203,7 +171,7 @@
   background: var(--wt-stats-tab-pressed);
 }
 .wt-record-page .wt-game-tabs > button:disabled {
-  opacity: .45;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 @media (hover: hover) {

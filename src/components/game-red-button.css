@@ -1,0 +1,64 @@
+/* Shared red action surface, based on the supplied in-game Start Game reference.
+ * The root scope keeps page-specific generic button rules from replacing the skin.
+ * Existing aliases retain their layout, handlers and native loading/disabled states. */
+:root
+  :is(
+    .wt-game-red-button,
+    .wt-game-button.is-primary,
+    .wt-game-button.is-battle,
+    .quiet-button.calc-open,
+    .wt-mount-page button.primary-button,
+    .wt-heybox-content .wt-heybox-primary,
+    .wt-avatar-picker .wt-avatar-save,
+    .wt-vehicle-record-actions button,
+    .wt-vehicle-share-actions .wt-vehicle-share-primary,
+    .wt-loading-retry
+  ) {
+  --wt-button-top: var(--wt-button-red-top);
+  --wt-button-bottom: var(--wt-button-red-bottom);
+  min-height: 44px;
+  border: 2px solid var(--wt-button-red-border);
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--wt-button-top), var(--wt-button-bottom));
+  box-shadow:
+    inset 0 3px 0 var(--wt-button-red-highlight),
+    inset 0 -1px 0 var(--wt-button-red-shadow);
+  color: var(--wt-button-red-text);
+  text-shadow: 1px 1px 1px var(--wt-button-red-text-shadow);
+  text-decoration: none;
+  filter: none;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease;
+
+  @media (hover: hover) {
+    &:hover:not(:disabled):not([aria-disabled="true"]) {
+      --wt-button-top: var(--wt-button-red-hover-top);
+      --wt-button-bottom: var(--wt-button-red-hover-bottom);
+      border-color: var(--wt-button-red-highlight);
+    }
+  }
+
+  &:active:not(:disabled):not([aria-disabled="true"]) {
+    --wt-button-top: var(--wt-button-red-pressed-top);
+    --wt-button-bottom: var(--wt-button-red-pressed-bottom);
+    box-shadow:
+      inset 0 2px 3px var(--wt-button-red-shadow),
+      inset 0 -1px 0 var(--wt-button-red-highlight);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wt-gold);
+    outline-offset: 3px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
