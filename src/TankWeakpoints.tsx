@@ -3,7 +3,6 @@ import { useLocale } from "./i18n/react";
 import { useEffect, useRef, useState } from "react";
 import { useSearch } from "@tanstack/react-router";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
-import { canUseTestFeatures } from "./application-access";
 import { statsRequest } from "./player-stats-api";
 import "./tank-weakpoints.css";
 import { weakpointShellDocument, weakpointDisplayResources } from "./weakpoint-shell";
@@ -13,7 +12,10 @@ type Payload = { schema: number; models: { id: string }[] };
 export function TankWeakpoints() {
   const locale = useLocale();
   const account = useWorkbenchAccount();
-  const allowed = canUseTestFeatures(account.session);
+  const allowed = Boolean(account.session?.user?.id);
+  const manager =
+    account.session?.user?.isSuperAdmin === true ||
+    account.session?.user?.applicationRole === "admin";
   const { vehicle, video } = useSearch({ from: "/_workbench/weakpoints" });
   const [loaded, setLoaded] = useState<{
     key: string;
@@ -30,7 +32,13 @@ export function TankWeakpoints() {
   useEffect(() => {
     if (!allowed || account.initializing) return;
     const controller = new AbortController();
-    void statsRequest<Payload>("weakpoints/data", undefined, controller.signal)
+    void statsRequest<Payload>(
+      import.meta.env.VITE_WT_CATALOG_SOURCE === "preview"
+        ? "feedback-preview/weakpoints/data"
+        : "weakpoints/data",
+      undefined,
+      controller.signal,
+    )
       .then((value) => {
         if (controller.signal.aborted) return;
         if (!Array.isArray(value.models) || value.models.length > 500)
@@ -66,8 +74,8 @@ export function TankWeakpoints() {
   if (!allowed)
     return (
       <section className="weakpoints-access">
-        <h2>{t("坦克弱点 · 测试功能")}</h2>
-        <p>{t("此功能面向测试用户、应用管理员及超级管理员开放。")}</p>
+        <h2>{t("坦克弱点")}</h2>
+        <p>{t("登录账号后查看坦克弱点资料。")}</p>
         {!account.session?.user && (
           <button type="button" disabled={account.busy} onClick={() => void account.login()}>
             {t("登录账号")}
@@ -75,7 +83,7 @@ export function TankWeakpoints() {
         )}
       </section>
     );
-  const library = (
+  const library = manager && (
     <VideoAnalysisLibrary
       key={`${identity}:${account.identityVersion}:${video ?? ""}`}
       video={video}

@@ -2702,5 +2702,35 @@
     "source": "https://wiki.warthunder.com/unit/it_albatros_class_f544",
     "checkedAt": "2026-11-06T09:56:14.937529+00:00",
     "marketProofSha256": "4e613d27be676f2b595df60b175698400a873bcad401b73e9433910c569b0ae4"
+  },
+  "fa_18d_late": {
+    "store": "https://store.gaijin.net/story.php?id=15940",
+    "source": "https://warthunder.com/en/game/changelog/current/1915",
+    "checkedAt": "2026-11-11T11:21:05.241993+00:00"
+  },
+  "q_5d": {
+    "store": "https://store.gaijin.net/story.php?id=15859",
+    "source": "https://warthunder.com/en/game/changelog/current/1915",
+    "checkedAt": "2026-11-11T11:21:05.241993+00:00"
+  },
+  "saab_jas39_pre_serie": {
+    "store": "https://store.gaijin.net/story.php?id=15849",
+    "source": "https://warthunder.com/en/game/changelog/current/1915",
+    "checkedAt": "2026-11-11T11:21:05.241993+00:00"
+  },
+  "us_stingray_2": {
+    "store": "https://store.gaijin.net/story.php?id=15837",
+    "source": "https://warthunder.com/en/game/changelog/current/1915",
+    "checkedAt": "2026-11-11T11:21:05.241993+00:00"
+  },
+  "uk_olifant_optimering": {
+    "store": "https://store.gaijin.net/story.php?id=15843",
+    "source": "https://warthunder.com/en/game/changelog/current/1915",
+    "checkedAt": "2026-11-11T11:21:05.241993+00:00"
+  },
+  "uk_battleship_duke_of_york": {
+    "store": "https://store.gaijin.net/story.php?id=15717",
+    "source": "https://warthunder.com/en/game/changelog/current/1915",
+    "checkedAt": "2026-11-11T11:21:05.241993+00:00"
   }
 }

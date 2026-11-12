@@ -150,10 +150,10 @@ export function decodeCsv(text) {
 }
 /** Global check timestamps are metadata, never a reason to invalidate another country. */
 export function countryBody(payload) {
-  const { checkedAt: _checkedAt, sources: _sources, ...body } = payload;
+  const { checkedAt: _checkedAt, ...body } = payload;
   return body;
 }
 export function restoreCountry(body, metadata) {
   if (!body || typeof body !== "object") throw Error("CSV country missing");
-  return { ...body, checkedAt: metadata.checkedAt, sources: metadata.sources };
+  return { ...body, checkedAt: metadata.checkedAt, sources: body.sources ?? metadata.sources };
 }

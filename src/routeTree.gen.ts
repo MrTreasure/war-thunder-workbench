@@ -17,6 +17,7 @@ import { Route as WorkbenchHomeRouteImport } from './routes/_workbench.home'
 import { Route as WorkbenchLineupsRouteImport } from './routes/_workbench.lineups'
 import { Route as WorkbenchLoadoutsRouteImport } from './routes/_workbench.loadouts'
 import { Route as WorkbenchMapsRouteImport } from './routes/_workbench.maps'
+import { Route as WorkbenchMoreRouteImport } from './routes/_workbench.more'
 import { Route as WorkbenchSalesRouteImport } from './routes/_workbench.sales'
 import { Route as WorkbenchStatsRouteImport } from './routes/_workbench.stats'
 import { Route as WorkbenchTagPreviewRouteImport } from './routes/_workbench.tag-preview'
@@ -64,6 +65,11 @@ const WorkbenchLoadoutsRoute = WorkbenchLoadoutsRouteImport.update({
 const WorkbenchMapsRoute = WorkbenchMapsRouteImport.update({
   id: '/maps',
   path: '/maps',
+  getParentRoute: () => WorkbenchRoute,
+} as any)
+const WorkbenchMoreRoute = WorkbenchMoreRouteImport.update({
+  id: '/more',
+  path: '/more',
   getParentRoute: () => WorkbenchRoute,
 } as any)
 const WorkbenchSalesRoute = WorkbenchSalesRouteImport.update({
@@ -120,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/lineups': typeof WorkbenchLineupsRoute
   '/loadouts': typeof WorkbenchLoadoutsRoute
   '/maps': typeof WorkbenchMapsRoute
+  '/more': typeof WorkbenchMoreRoute
   '/sales': typeof WorkbenchSalesRoute
   '/stats': typeof WorkbenchStatsRoute
   '/tag-preview': typeof WorkbenchTagPreviewRoute
@@ -138,6 +145,7 @@ export interface FileRoutesByTo {
   '/lineups': typeof WorkbenchLineupsRoute
   '/loadouts': typeof WorkbenchLoadoutsRoute
   '/maps': typeof WorkbenchMapsRoute
+  '/more': typeof WorkbenchMoreRoute
   '/sales': typeof WorkbenchSalesRoute
   '/stats': typeof WorkbenchStatsRoute
   '/tag-preview': typeof WorkbenchTagPreviewRoute
@@ -158,6 +166,7 @@ export interface FileRoutesById {
   '/_workbench/lineups': typeof WorkbenchLineupsRoute
   '/_workbench/loadouts': typeof WorkbenchLoadoutsRoute
   '/_workbench/maps': typeof WorkbenchMapsRoute
+  '/_workbench/more': typeof WorkbenchMoreRoute
   '/_workbench/sales': typeof WorkbenchSalesRoute
   '/_workbench/stats': typeof WorkbenchStatsRoute
   '/_workbench/tag-preview': typeof WorkbenchTagPreviewRoute
@@ -178,6 +187,7 @@ export interface FileRouteTypes {
     | '/lineups'
     | '/loadouts'
     | '/maps'
+    | '/more'
     | '/sales'
     | '/stats'
     | '/tag-preview'
@@ -196,6 +206,7 @@ export interface FileRouteTypes {
     | '/lineups'
     | '/loadouts'
     | '/maps'
+    | '/more'
     | '/sales'
     | '/stats'
     | '/tag-preview'
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/_workbench/lineups'
     | '/_workbench/loadouts'
     | '/_workbench/maps'
+    | '/_workbench/more'
     | '/_workbench/sales'
     | '/_workbench/stats'
     | '/_workbench/tag-preview'
@@ -287,6 +299,13 @@ declare module '@tanstack/react-router' {
       path: '/maps'
       fullPath: '/maps'
       preLoaderRoute: typeof WorkbenchMapsRouteImport
+      parentRoute: typeof WorkbenchRoute
+    }
+    '/_workbench/more': {
+      id: '/_workbench/more'
+      path: '/more'
+      fullPath: '/more'
+      preLoaderRoute: typeof WorkbenchMoreRouteImport
       parentRoute: typeof WorkbenchRoute
     }
     '/_workbench/sales': {
@@ -362,6 +381,7 @@ interface WorkbenchRouteChildren {
   WorkbenchLineupsRoute: typeof WorkbenchLineupsRoute
   WorkbenchLoadoutsRoute: typeof WorkbenchLoadoutsRoute
   WorkbenchMapsRoute: typeof WorkbenchMapsRoute
+  WorkbenchMoreRoute: typeof WorkbenchMoreRoute
   WorkbenchSalesRoute: typeof WorkbenchSalesRoute
   WorkbenchStatsRoute: typeof WorkbenchStatsRoute
   WorkbenchTagPreviewRoute: typeof WorkbenchTagPreviewRoute
@@ -380,6 +400,7 @@ const WorkbenchRouteChildren: WorkbenchRouteChildren = {
   WorkbenchLineupsRoute: WorkbenchLineupsRoute,
   WorkbenchLoadoutsRoute: WorkbenchLoadoutsRoute,
   WorkbenchMapsRoute: WorkbenchMapsRoute,
+  WorkbenchMoreRoute: WorkbenchMoreRoute,
   WorkbenchSalesRoute: WorkbenchSalesRoute,
   WorkbenchStatsRoute: WorkbenchStatsRoute,
   WorkbenchTagPreviewRoute: WorkbenchTagPreviewRoute,

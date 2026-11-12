@@ -4,12 +4,14 @@ import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { decodeCsv, restoreCountry } from "../src/country-csv.mjs";
+import { isCatalogManifestSize } from "../src/catalog-transport-limits.ts";
 const root = fileURLToPath(new URL("../", import.meta.url)),
   dist = resolve(root, "dist");
 const manifest = JSON.parse(await readFile(resolve(root, "src/generated/manifest.json"), "utf8"));
 const files = await readdir(dist, { recursive: true }),
   html = await readFile(resolve(dist, "index.html"), "utf8");
 assert.equal(manifest.schemaVersion, 4);
+assert(isCatalogManifestSize(Buffer.byteLength(`export default ${JSON.stringify(manifest)};\n`)), "Catalog manifest must fit the frontend reader");
 assert(
   !files.some((file) => /\.(?:wasm|wat|json|csv|gz)$/.test(file)),
   "Publish only JS-wrapped CSV data, no browser scoring runtime",

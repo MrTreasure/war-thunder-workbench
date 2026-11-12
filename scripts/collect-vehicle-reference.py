@@ -94,6 +94,7 @@ def collect(entry, directory, pacer):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--ids-file', type=Path, help='JSON array or newVehicleIds object; only these vehicle pages, no tree pages')
     parser.add_argument('--reuse-from', type=Path, action='append', default=[], help='Reuse every byte/hash-verified anonymous snapshot with original source time')
     parser.add_argument('--concurrency', type=int, default=10, choices=range(1, 11))
     parser.add_argument('--min-interval', type=float, default=6)
@@ -111,6 +112,12 @@ def main():
     ids = list(dict.fromkeys(u['id'] for categories in trees['trees'].values()
                for tree in categories.values() if tree for rank in tree['ranks']
                for node in rank['research'] + rank['special'] for u in node['members']))
+    if args.ids_file:
+        scope = json.loads(args.ids_file.read_text())
+        scope = scope.get('newVehicleIds') if isinstance(scope, dict) else scope
+        if not isinstance(scope,list) or not scope or len(scope)!=len(set(scope)) or any(uid not in ids for uid in scope):
+            parser.error('Invalid explicit vehicle scope')
+        ids = scope
     modifications = json.loads((ROOT / 'data/modifications.json').read_text())
     presentation = json.loads((ROOT / 'data/modification-presentation.json').read_text())
     details = json.loads((ROOT / 'data/vehicle-details.json').read_text())
@@ -139,12 +146,15 @@ def main():
     ids.sort(key=lambda uid: (priority.index(uid) if uid in priority else len(priority), uid))
     queue = [('trees', category, f'https://wiki.warthunder.com/{category}')
              for category in ['ground', 'aviation', 'helicopters', 'ships', 'boats']]
+    if args.ids_file: queue = []
     queue += [('units', uid, f'https://wiki.warthunder.com/unit/{uid}') for uid in ids if uid not in complete_ids]
     checkpoint = directory / 'manifest.json'
     state = json.loads(checkpoint.read_text()) if checkpoint.exists() else {
         'schemaVersion': 1, 'startedAt': now(), 'sources': {}, 'failures': {},
-        'unitCount': len(ids), 'total': len(ids) + 5,
+        'unitCount': len(ids), 'total': len(ids) if args.ids_file else len(ids) + 5, 'scopeVehicleIds': ids if args.ids_file else None,
     }
+    if state.get('scopeVehicleIds') != (ids if args.ids_file else None):
+        parser.error('Existing collection scope differs from this run')
     if state.get('state') in ['challenge', 'rate_limited']:
         raise SystemExit('Collection is paused at an official restriction; do not resume around it')
     reused = 0

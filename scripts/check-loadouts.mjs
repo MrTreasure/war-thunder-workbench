@@ -478,3 +478,20 @@ for (const details of Object.values(catalog.vehicles)) {
 console.log(
   `Loadout checks passed: shared-station conflicts, imbalance recovery, rack counts/mass, source exclusions, whole presets, stable identities, bounded share imports; ${inspected} source station-options resolved.`,
 );
+
+// Official 2.61 selectable-BR examples: one required tier, never summed per weapon.
+const { loadoutBattleRating, rankToBr } = await import('../src/loadout-br.ts');
+assert.equal(rankToBr(24), 9.0);
+assert.equal(rankToBr(28), 10.3);
+assert.equal(loadoutBattleRating('su_25sm3', [])?.modes.rb.calculated, 10.7);
+const kh38 = loadoutBattleRating('su_25sm3', [{ name: 'Kh-38MT missiles', count: 4 }]);
+assert.equal(kh38?.modes.rb.calculated, 11.7);
+assert.equal(kh38?.modes.trb.calculated, 13.0);
+assert.equal(loadoutBattleRating('a_10a_early', [{name:'AIM-9L',count:2},{name:'AGM-65B',count:6}])?.delta, 4);
+assert.equal(loadoutBattleRating('su_25sm3', [{name:'unknown future weapon',count:1}])?.modes.rb.calculated, null);
+assert.equal(loadoutBattleRating('su_25sm3', [{name:'Kh-38MT',count:0}])?.modes.rb.calculated, 10.7);
+assert.equal(loadoutBattleRating('unknown-unit', []), null);
+console.log('Conditional loadout BR: base, maximum tier, unknown weapons and context-specific ratings passed.');
+
+assert.equal(loadoutBattleRating('a_10a_early', [{name:'AIM-9L Sidewinder air-to-air missiles',count:2}])?.modes.rb.calculated, 10.3);
+assert.equal(loadoutBattleRating('su_25sm3', [{name:'Kh-38MTE missiles',count:1}])?.modes.rb.calculated, null);

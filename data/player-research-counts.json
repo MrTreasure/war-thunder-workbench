@@ -33,7 +33,30 @@
           ],
           "fieldAudit": "data/battle-rating-reconciliation.json"
         }
-      }
+      },
+      "implementedUpdates": [
+        {
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+          "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+          "version": "2.61.0.9",
+          "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+          "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+          "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+          "vehicleIds": [
+            "ussr_btr_90_2004",
+            "it_lancia_flak38",
+            "it_v_4_straussler",
+            "us_stingray_2",
+            "germ_leopard_2a8",
+            "sw_pv_m39",
+            "sw_leopard_2a8no",
+            "uk_olifant_optimering",
+            "fr_prtl",
+            "jp_bmp_3f",
+            "cn_zbd_04"
+          ]
+        }
+      ]
     },
     "aviation": {
       "url": "https://wiki.warthunder.com/aviation",
@@ -65,7 +88,28 @@
           ],
           "fieldAudit": "data/battle-rating-reconciliation.json"
         }
-      }
+      },
+      "implementedUpdates": [
+        {
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+          "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+          "version": "2.61.0.9",
+          "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+          "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+          "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+          "vehicleIds": [
+            "f_15ex",
+            "f_15ia",
+            "fa_18d_late",
+            "saab_jas39_pre_serie",
+            "b_33_indonesia",
+            "firefly_mk1_thailand",
+            "fulmar_mk2",
+            "su_15tm",
+            "q_5d"
+          ]
+        }
+      ]
     },
     "ships": {
       "url": "https://wiki.warthunder.com/ships",
@@ -83,7 +127,28 @@
             "checkedAt": "2026-10-29T12:48:13.496Z"
           }
         ]
-      }
+      },
+      "implementedUpdates": [
+        {
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+          "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+          "version": "2.61.0.9",
+          "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+          "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+          "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+          "vehicleIds": [
+            "uk_battleship_duke_of_york",
+            "ussr_destroyer_vifor_class_lyogkiy",
+            "germ_battleship_pr_h39",
+            "ussr_battleship_imperator_nikolai_pervyi",
+            "it_destroyer_audace",
+            "fr_destroyer_le_hardi_class_le_hardi",
+            "us_erie_class",
+            "jp_cruiser_takao",
+            "uk_cruiser_danae_class"
+          ]
+        }
+      ]
     },
     "boats": {
       "url": "https://wiki.warthunder.com/boats",
@@ -101,7 +166,21 @@
             "checkedAt": "2026-10-29T12:48:13.496Z"
           }
         ]
-      }
+      },
+      "implementedUpdates": [
+        {
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+          "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+          "version": "2.61.0.9",
+          "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+          "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+          "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+          "vehicleIds": [
+            "fr_vc1",
+            "fr_l990_monitor"
+          ]
+        }
+      ]
     },
     "helicopters": {
       "url": "https://wiki.warthunder.com/helicopters",
@@ -120,7 +199,20 @@
             "checkedAt": "2026-10-29T12:47:54.929Z"
           }
         ]
-      }
+      },
+      "implementedUpdates": [
+        {
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/7897e5c17bfb66ed6582772f4bba3ab1db1de9f3/char.vromfs.bin_u/config/wpcost.blkx",
+          "sourceLabel": "Game data preserved by community datamine; corroborated by official update 1915",
+          "version": "2.61.0.9",
+          "checkedAt": "2026-11-11T11:21:05.241993+00:00",
+          "sha256": "583e9d8302fec17b94771667998cb9a619814a9a35ecbaf6ad8240834dc4db10",
+          "announcement": "https://warthunder.com/en/game/changelog/current/1915",
+          "vehicleIds": [
+            "aw_249_pre_serie"
+          ]
+        }
+      ]
     }
   },
   "categories": {
@@ -145,62 +237,62 @@
   "countries": {
     "usa": {
       "ground": 92,
-      "aviation": 131,
+      "aviation": 132,
       "helicopters": 12,
-      "ships": 38,
+      "ships": 39,
       "boats": 24
     },
     "germany": {
-      "ground": 114,
+      "ground": 115,
       "aviation": 120,
       "helicopters": 9,
-      "ships": 31,
+      "ships": 32,
       "boats": 28
     },
     "ussr": {
-      "ground": 116,
-      "aviation": 129,
+      "ground": 117,
+      "aviation": 130,
       "helicopters": 12,
-      "ships": 28,
+      "ships": 29,
       "boats": 32
     },
     "britain": {
       "ground": 101,
-      "aviation": 115,
+      "aviation": 116,
       "helicopters": 7,
-      "ships": 41,
+      "ships": 42,
       "boats": 28
     },
     "japan": {
-      "ground": 67,
-      "aviation": 102,
+      "ground": 68,
+      "aviation": 104,
       "helicopters": 6,
-      "ships": 34,
+      "ships": 35,
       "boats": 25
     },
     "china": {
-      "ground": 75,
+      "ground": 76,
       "aviation": 70,
       "helicopters": 10,
       "ships": null,
       "boats": null
     },
     "italy": {
-      "ground": 82,
+      "ground": 84,
       "aviation": 88,
-      "helicopters": 6,
-      "ships": 27,
+      "helicopters": 7,
+      "ships": 28,
       "boats": 20
     },
     "france": {
-      "ground": 82,
+      "ground": 83,
       "aviation": 84,
       "helicopters": 9,
-      "ships": 27,
-      "boats": 19
+      "ships": 28,
+      "boats": 20
     },
     "sweden": {
-      "ground": 74,
+      "ground": 75,
       "aviation": 55,
       "helicopters": 5,
       "ships": null,
@@ -208,7 +300,7 @@
     },
     "israel": {
       "ground": 50,
-      "aviation": 37,
+      "aviation": 38,
       "helicopters": 7,
       "ships": null,
       "boats": null
@@ -441,7 +533,8 @@
         "f_14d_vf_11",
         "f_16c_block_52_aesa",
         "f_15c_golden_eagle",
-        "fa_18e_block_2"
+        "fa_18e_block_2",
+        "f_15ex"
       ],
       "helicopters": [
         "ah_1g",
@@ -466,6 +559,7 @@
         "us_destroyer_fletcher",
         "us_destroyer_bagley_class_bagley",
         "us_destroyer_mitscher",
+        "us_erie_class",
         "us_destroyer_porter_1941",
         "us_cruiser_omaha_class_trenton",
         "us_destroyer_sumner",
@@ -639,7 +733,8 @@
         "germ_flarakrad",
         "germ_leopard_2a5_pso",
         "germ_iris_slm_fcs",
-        "germ_leopard_2a7v"
+        "germ_leopard_2a7v",
+        "germ_leopard_2a8"
       ],
       "aviation": [
         "bf-109b_2",
@@ -805,7 +900,8 @@
         "germ_battlecruiser_ersatz_yorck",
         "germ_battleship_sachsen",
         "germ_battleship_scharnhorst",
-        "germ_battleship_bismarck"
+        "germ_battleship_bismarck",
+        "germ_battleship_pr_h39"
       ],
       "boats": [
         "germ_ls_class",
@@ -949,6 +1045,7 @@
         "ussr_zprk_2s6",
         "ussr_t_72b3_2011",
         "ussr_tor_m1",
+        "ussr_btr_90_2004",
         "ussr_t_72b3_arena_m",
         "ussr_t_80bvm",
         "ussr_pantsyr_s1",
@@ -1065,6 +1162,7 @@
         "mig-19pt",
         "mig-21_f13",
         "su_25",
+        "su_15tm",
         "mig-21_smt",
         "mig-21_bis",
         "su_17m2",
@@ -1126,6 +1224,7 @@
         "ussr_battleship_imperatritsa_mariya",
         "ussr_battleship_parizhskaya_kommuna",
         "ussr_battlecruiser_izmail",
+        "ussr_battleship_imperator_nikolai_pervyi",
         "ussr_battleship_novorossiysk",
         "ussr_battlecruiser_kronshtadt",
         "ussr_battleship_arhangelsk",
@@ -1287,6 +1386,7 @@
         "gladiator_mk2_navy",
         "hp52_hampden_mk1_late",
         "hp52_hampden_tbmk1",
+        "fulmar_mk2",
         "hurricanemkii",
         "hurricane_mk1",
         "spitfire_mk1",
@@ -1416,6 +1516,7 @@
         "uk_cruiser_enterprise_d52",
         "uk_cruiser_arethusa",
         "uk_cruiser_hawkins",
+        "uk_cruiser_danae_class",
         "uk_cruiser_leander",
         "uk_cruiser_dido",
         "uk_cruiser_kent",
@@ -1526,6 +1627,7 @@
         "jp_btr_3e1",
         "jp_m60a3_tts",
         "jp_stingray",
+        "jp_bmp_3f",
         "jp_icv_ifv_prototype",
         "jp_type_90",
         "jp_type_90b",
@@ -1600,6 +1702,7 @@
         "ki_93_1_ko",
         "ki_67_1_ko",
         "ki_67_1_otsu",
+        "firefly_mk1_thailand",
         "a6m5otsu",
         "a6m5hei",
         "ki_61_1a_hei",
@@ -1615,6 +1718,7 @@
         "n1k2_jko",
         "ki_84_hei",
         "ki-83",
+        "b_33_indonesia",
         "kitsuka",
         "j8m1",
         "l_39za_art_thailand",
@@ -1681,6 +1785,7 @@
         "jp_cruiser_mogami",
         "jp_battlecruiser_hiei",
         "jp_battleship_hyuga",
+        "jp_cruiser_takao",
         "jp_battleship_fuso",
         "jp_battleship_ise",
         "jp_battlecruiser_kongo",
@@ -1777,6 +1882,7 @@
         "cn_cm11",
         "cn_ztz_96",
         "cn_cm_34",
+        "cn_zbd_04",
         "cn_mbt2000",
         "cn_ztz_96a",
         "cn_antelope_tc_1l_ads",
@@ -1896,6 +2002,7 @@
         "it_as_42_47",
         "it_m14_41",
         "it_lancia3ro_100",
+        "it_v_4_straussler",
         "it_ab_43",
         "it_m15_42",
         "it_pzkpfw_iii_ausf_n",
@@ -1909,6 +2016,7 @@
         "it_semovente_m43_105",
         "it_semovente_m43_75_34",
         "it_40_43m_zrinyi_2",
+        "it_lancia_flak38",
         "it_m24_chaffee",
         "it_m4a4_sherman",
         "it_m15_42_contraereo",
@@ -2063,7 +2171,8 @@
         "a_109_eoa2",
         "mi_24v_hungary",
         "a_129_cbt",
-        "a_129_d"
+        "a_129_d",
+        "aw_249_pre_serie"
       ],
       "ships": [
         "it_destroyer_turbine",
@@ -2084,6 +2193,7 @@
         "it_cruiser_trento",
         "it_cruiser_eugenio_di_savoia",
         "it_cruiser_bolzano",
+        "it_destroyer_audace",
         "it_cruiser_garibaldi_class_abruzzi",
         "it_cruiser_zara_class",
         "it_battleship_dante_alighieri",
@@ -2186,6 +2296,7 @@
         "fr_vab_santal",
         "fr_vcac_mephisto",
         "fr_vbci",
+        "fr_prtl",
         "fr_vextra_105",
         "fr_msc",
         "fr_amx_40",
@@ -2315,6 +2426,7 @@
         "fr_cruiser_jeanne_darc",
         "fr_destroyer_mogador_class_mogador",
         "fr_cruiser_dugauy_class_primaguet",
+        "fr_destroyer_le_hardi_class_le_hardi",
         "fr_cruiser_suffren_class_colbert",
         "fr_cruiser_emile_bertin",
         "fr_cruiser_suffren_class_suffren",
@@ -2339,6 +2451,7 @@
         "fr_type40k_vedette",
         "fr_mtb96_vosper",
         "fr_flower_class_aconit",
+        "fr_vc1",
         "fr_adroit_class",
         "fr_lcg_m_l9059",
         "fr_arras_class_arras",
@@ -2425,7 +2538,8 @@
         "sw_strv_122b_plus",
         "sw_eldenhet_98",
         "sw_nomads",
-        "sw_nasams_fcs"
+        "sw_nasams_fcs",
+        "sw_leopard_2a8no"
       ],
       "aviation": [
         "gladiator_j8a",
@@ -2584,7 +2698,8 @@
         "f_15c_baz_msip",
         "f_15i_raam",
         "mirage_2000_5eg_mk2_greece",
-        "rafale_eg_greece"
+        "rafale_eg_greece",
+        "f_15ia"
       ],
       "helicopters": [
         "ah_1g_iaf",

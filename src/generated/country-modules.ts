@@ -1,13 +1,13 @@
 // Generated: load only the selected country's transport module.
 export const countryModules: Record<string, () => Promise<{ default: string }>> = {
-"country-usa": () => import("./countries/country-usa.12eaa449654ce3d0.ts"),
-"country-germany": () => import("./countries/country-germany.7f4be048d1c61320.ts"),
-"country-ussr": () => import("./countries/country-ussr.44d78b53b2652e0e.ts"),
-"country-britain": () => import("./countries/country-britain.50c3e2fa3024377b.ts"),
-"country-japan": () => import("./countries/country-japan.cc6b6881ed93baa6.ts"),
-"country-china": () => import("./countries/country-china.97b3dcde5eb2465d.ts"),
-"country-italy": () => import("./countries/country-italy.2017907c44a65efa.ts"),
-"country-france": () => import("./countries/country-france.73d6dcee863d8fa7.ts"),
-"country-sweden": () => import("./countries/country-sweden.e4f50d6ef0933753.ts"),
-"country-israel": () => import("./countries/country-israel.d13d5f0f9f7bb1ab.ts")
+"country-usa": () => import("./countries/country-usa.05da3c29809a1d6a.ts"),
+"country-germany": () => import("./countries/country-germany.9d91b3217870a9ac.ts"),
+"country-ussr": () => import("./countries/country-ussr.4a1d094864a4d148.ts"),
+"country-britain": () => import("./countries/country-britain.d9570c9a670552fa.ts"),
+"country-japan": () => import("./countries/country-japan.1e03ec507e0f49b5.ts"),
+"country-china": () => import("./countries/country-china.680ed503d3c05e25.ts"),
+"country-italy": () => import("./countries/country-italy.e17bfbad8c4eef21.ts"),
+"country-france": () => import("./countries/country-france.f6ddcf772eb3b5f3.ts"),
+"country-sweden": () => import("./countries/country-sweden.94392332c9db46b3.ts"),
+"country-israel": () => import("./countries/country-israel.d180da0741f7aee2.ts")
 };

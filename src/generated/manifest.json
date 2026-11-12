@@ -4,1320 +4,320 @@
     "usa": {
       "key": "country-usa",
       "format": "csv-js-v1",
-      "file": "country-usa.12eaa449654ce3d0.js",
-      "sha256": "c08573353d1e4f68637b1c1bfb325748bded36e1b18919ea28a7184ebe9e4491",
-      "bytes": 3180736,
-      "transportSha256": "12eaa449654ce3d0cf92160d1c8bf0367dd571cdb7e54010f784ad16be4238dc",
-      "transportBytes": 3239255,
+      "file": "country-usa.05da3c29809a1d6a.js",
+      "sha256": "819022aec50be5994989567a4befd196f05272bd44f5ccee3826cfdb53312644",
+      "bytes": 3238635,
+      "transportSha256": "05da3c29809a1d6a04ba6fb178f076aa1a0ec722c52f6732baeeef34cfb18e3b",
+      "transportBytes": 3297911,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=0",
-                "sha256": "56f502fc44aca565a0a4bc4ff05853cbe1115bdaa27d50becbd8e33319f580f6",
-                "checkedAt": "2026-10-29T12:48:04.306Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/ground",
-              "checkedAt": "2026-11-03T04:53:28.080Z",
-              "sha256": "36970e861c4102488a96777fd519088508cd976b8cb3ba8ccdcfcb29e77182df",
-              "bytes": 1336258,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 258,
-              "updatedFields": 260,
-              "modes": [
-                "ab",
-                "rb",
-                "sb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/aviation",
-              "checkedAt": "2026-11-03T04:53:25.592Z",
-              "sha256": "7afb7c96ffc7d7dd67e13bdcac2a4235327176a1b193d7f6ec1669f9e8d76a15",
-              "bytes": 1478771,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 3,
-              "updatedFields": 3,
-              "modes": [
-                "sb",
-                "trb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c",
-          "checkedAt": "2026-10-20T09:15:28.530Z",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ]
-          }
+          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
         }
       }
     },
     "germany": {
       "key": "country-germany",
       "format": "csv-js-v1",
-      "file": "country-germany.7f4be048d1c61320.js",
-      "sha256": "ecbc412008ca51bd6181636098e16e1e589ee7a742ffdc768be3c7e30b6a4623",
-      "bytes": 3015452,
-      "transportSha256": "7f4be048d1c613209452cbc133426e19b6570bbc120d486f88c04528af838094",
-      "transportBytes": 3071696,
+      "file": "country-germany.9d91b3217870a9ac.js",
+      "sha256": "510ad5ef7f2abbd3d234ac351c4e741b53812111257e737e4bd59f518e9c5d6a",
+      "bytes": 3033876,
+      "transportSha256": "9d91b3217870a9ac46c67ee695e1939c830a29744c9fdbda05fb00c16973e425",
+      "transportBytes": 3090388,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=0",
-                "sha256": "56f502fc44aca565a0a4bc4ff05853cbe1115bdaa27d50becbd8e33319f580f6",
-                "checkedAt": "2026-10-29T12:48:04.306Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/ground",
-              "checkedAt": "2026-11-03T04:53:28.080Z",
-              "sha256": "36970e861c4102488a96777fd519088508cd976b8cb3ba8ccdcfcb29e77182df",
-              "bytes": 1336258,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 258,
-              "updatedFields": 260,
-              "modes": [
-                "ab",
-                "rb",
-                "sb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/aviation",
-              "checkedAt": "2026-11-03T04:53:25.592Z",
-              "sha256": "7afb7c96ffc7d7dd67e13bdcac2a4235327176a1b193d7f6ec1669f9e8d76a15",
-              "bytes": 1478771,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 3,
-              "updatedFields": 3,
-              "modes": [
-                "sb",
-                "trb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c",
-          "checkedAt": "2026-10-20T09:15:28.530Z",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ]
-          }
+          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
         }
       }
     },
     "ussr": {
       "key": "country-ussr",
       "format": "csv-js-v1",
-      "file": "country-ussr.44d78b53b2652e0e.js",
-      "sha256": "849330973c0b85db6c96d79ebf3182eacbd047e19eebf71578b764c5ae76ed6b",
-      "bytes": 3258384,
-      "transportSha256": "44d78b53b2652e0e51ac682469a7d8c9e9023e7de96362524d08e2fd426250ef",
-      "transportBytes": 3319205,
+      "file": "country-ussr.4a1d094864a4d148.js",
+      "sha256": "85d62453675e20dd89912b44d9b73f6d14ba51a8132d2d9383131adfda594403",
+      "bytes": 3289080,
+      "transportSha256": "4a1d094864a4d1483c4bdb9969d6d0c47a8c7a0644acce798ca040f480519b2f",
+      "transportBytes": 3350356,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=0",
-                "sha256": "56f502fc44aca565a0a4bc4ff05853cbe1115bdaa27d50becbd8e33319f580f6",
-                "checkedAt": "2026-10-29T12:48:04.306Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/ground",
-              "checkedAt": "2026-11-03T04:53:28.080Z",
-              "sha256": "36970e861c4102488a96777fd519088508cd976b8cb3ba8ccdcfcb29e77182df",
-              "bytes": 1336258,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 258,
-              "updatedFields": 260,
-              "modes": [
-                "ab",
-                "rb",
-                "sb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/aviation",
-              "checkedAt": "2026-11-03T04:53:25.592Z",
-              "sha256": "7afb7c96ffc7d7dd67e13bdcac2a4235327176a1b193d7f6ec1669f9e8d76a15",
-              "bytes": 1478771,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 3,
-              "updatedFields": 3,
-              "modes": [
-                "sb",
-                "trb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c",
-          "checkedAt": "2026-10-20T09:15:28.530Z",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ]
-          }
+          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
         }
       }
     },
     "britain": {
       "key": "country-britain",
       "format": "csv-js-v1",
-      "file": "country-britain.50c3e2fa3024377b.js",
-      "sha256": "795a004d23cae9efcab95d55e987bf24eee39dd435d2633a4894d888ffad48e5",
-      "bytes": 2839719,
-      "transportSha256": "50c3e2fa3024377b9706e239da31e49214013e26462980cbd854bddcffe46c18",
-      "transportBytes": 2892273,
+      "file": "country-britain.d9570c9a670552fa.js",
+      "sha256": "0f17ae25abc8a6b83e5cd41f530938cd042ba17d84b880b7582cfa796d9a04b3",
+      "bytes": 2869890,
+      "transportSha256": "d9570c9a670552faa6a7812c5a8f2dde47fcce0a60f05844cf5ce5c062b69e06",
+      "transportBytes": 2922898,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=0",
-                "sha256": "56f502fc44aca565a0a4bc4ff05853cbe1115bdaa27d50becbd8e33319f580f6",
-                "checkedAt": "2026-10-29T12:48:04.306Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/ground",
-              "checkedAt": "2026-11-03T04:53:28.080Z",
-              "sha256": "36970e861c4102488a96777fd519088508cd976b8cb3ba8ccdcfcb29e77182df",
-              "bytes": 1336258,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 258,
-              "updatedFields": 260,
-              "modes": [
-                "ab",
-                "rb",
-                "sb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/aviation",
-              "checkedAt": "2026-11-03T04:53:25.592Z",
-              "sha256": "7afb7c96ffc7d7dd67e13bdcac2a4235327176a1b193d7f6ec1669f9e8d76a15",
-              "bytes": 1478771,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 3,
-              "updatedFields": 3,
-              "modes": [
-                "sb",
-                "trb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c",
-          "checkedAt": "2026-10-20T09:15:28.530Z",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ]
-          }
+          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
         }
       }
     },
     "japan": {
       "key": "country-japan",
       "format": "csv-js-v1",
-      "file": "country-japan.cc6b6881ed93baa6.js",
-      "sha256": "5ab1c7581b69871ccbfd97101d82c845b026dfa507c7c40217dd7924ab9ca01f",
-      "bytes": 2190945,
-      "transportSha256": "cc6b6881ed93baa6f4abe7bf6fc5d92b72808810125c9507976c6212798a25f7",
-      "transportBytes": 2232195,
+      "file": "country-japan.1e03ec507e0f49b5.js",
+      "sha256": "03a59acd74111fcaec713b0a0eba2327a6550c630c43abd27a9e96566fbfba10",
+      "bytes": 2229665,
+      "transportSha256": "1e03ec507e0f49b5d659712fdee60960b4cd6107e51dae2a1f1e6b067116b73d",
+      "transportBytes": 2271678,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=0",
-                "sha256": "56f502fc44aca565a0a4bc4ff05853cbe1115bdaa27d50becbd8e33319f580f6",
-                "checkedAt": "2026-10-29T12:48:04.306Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/ground",
-              "checkedAt": "2026-11-03T04:53:28.080Z",
-              "sha256": "36970e861c4102488a96777fd519088508cd976b8cb3ba8ccdcfcb29e77182df",
-              "bytes": 1336258,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 258,
-              "updatedFields": 260,
-              "modes": [
-                "ab",
-                "rb",
-                "sb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/aviation",
-              "checkedAt": "2026-11-03T04:53:25.592Z",
-              "sha256": "7afb7c96ffc7d7dd67e13bdcac2a4235327176a1b193d7f6ec1669f9e8d76a15",
-              "bytes": 1478771,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 3,
-              "updatedFields": 3,
-              "modes": [
-                "sb",
-                "trb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c",
-          "checkedAt": "2026-10-20T09:15:28.530Z",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ]
-          }
+          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
         }
       }
     },
     "china": {
       "key": "country-china",
       "format": "csv-js-v1",
-      "file": "country-china.97b3dcde5eb2465d.js",
-      "sha256": "5ad60440d86b7e95a46c513d50d972ce03db53a82d2d757f3f599c1f9deaa2be",
-      "bytes": 1626773,
-      "transportSha256": "97b3dcde5eb2465d1fac52c2bed018b9e6497d0eb2bd176b44a6dd5a3daa937b",
-      "transportBytes": 1661727,
+      "file": "country-china.680ed503d3c05e25.js",
+      "sha256": "c5e0611a6b99ef65f286f07a8275f1ec4ffd11e6fe5ac7fdfbae0cace5584631",
+      "bytes": 1645585,
+      "transportSha256": "680ed503d3c05e258b80bf2276d8e75564b9c2f6db1b5b499ecda4b1637a88a9",
+      "transportBytes": 1680833,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=0",
-                "sha256": "56f502fc44aca565a0a4bc4ff05853cbe1115bdaa27d50becbd8e33319f580f6",
-                "checkedAt": "2026-10-29T12:48:04.306Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/ground",
-              "checkedAt": "2026-11-03T04:53:28.080Z",
-              "sha256": "36970e861c4102488a96777fd519088508cd976b8cb3ba8ccdcfcb29e77182df",
-              "bytes": 1336258,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 258,
-              "updatedFields": 260,
-              "modes": [
-                "ab",
-                "rb",
-                "sb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/aviation",
-              "checkedAt": "2026-11-03T04:53:25.592Z",
-              "sha256": "7afb7c96ffc7d7dd67e13bdcac2a4235327176a1b193d7f6ec1669f9e8d76a15",
-              "bytes": 1478771,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 3,
-              "updatedFields": 3,
-              "modes": [
-                "sb",
-                "trb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c",
-          "checkedAt": "2026-10-20T09:15:28.530Z",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ]
-          }
+          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
         }
       }
     },
     "italy": {
       "key": "country-italy",
       "format": "csv-js-v1",
-      "file": "country-italy.2017907c44a65efa.js",
-      "sha256": "3b687863c7848fcc6cb4ed8d4376df99ce467aae3a86176a867ba795b9b78d45",
-      "bytes": 2160094,
-      "transportSha256": "2017907c44a65efa948a8cb44004108ba76305e26da7883ef1d47a0f8c73e616",
-      "transportBytes": 2201320,
+      "file": "country-italy.e17bfbad8c4eef21.js",
+      "sha256": "a5b3d365bbacee47aca48b33b6bb069e369627a20712bec692bb402c1a0668e7",
+      "bytes": 2197825,
+      "transportSha256": "e17bfbad8c4eef21a526e7d52184dc561e31ad4ce0d79ee8b7292ff52487a22c",
+      "transportBytes": 2239610,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=0",
-                "sha256": "56f502fc44aca565a0a4bc4ff05853cbe1115bdaa27d50becbd8e33319f580f6",
-                "checkedAt": "2026-10-29T12:48:04.306Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/ground",
-              "checkedAt": "2026-11-03T04:53:28.080Z",
-              "sha256": "36970e861c4102488a96777fd519088508cd976b8cb3ba8ccdcfcb29e77182df",
-              "bytes": 1336258,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 258,
-              "updatedFields": 260,
-              "modes": [
-                "ab",
-                "rb",
-                "sb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/aviation",
-              "checkedAt": "2026-11-03T04:53:25.592Z",
-              "sha256": "7afb7c96ffc7d7dd67e13bdcac2a4235327176a1b193d7f6ec1669f9e8d76a15",
-              "bytes": 1478771,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 3,
-              "updatedFields": 3,
-              "modes": [
-                "sb",
-                "trb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c",
-          "checkedAt": "2026-10-20T09:15:28.530Z",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ]
-          }
+          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
         }
       }
     },
     "france": {
       "key": "country-france",
       "format": "csv-js-v1",
-      "file": "country-france.73d6dcee863d8fa7.js",
-      "sha256": "bff83ccdc23bcdaa8afc25734915ddec76d6945e4b1ca77b50087102723fc448",
-      "bytes": 2133083,
-      "transportSha256": "73d6dcee863d8fa7dfbdb8e4a0e177effcfc62aca167de138f3d13f82e6a8119",
-      "transportBytes": 2173898,
+      "file": "country-france.f6ddcf772eb3b5f3.js",
+      "sha256": "5987108cd47c725bacdc0389165049245e1a7e841dd46b07cd666cbd49cc1ef8",
+      "bytes": 2163579,
+      "transportSha256": "f6ddcf772eb3b5f3d056386be0df70997c7041612bdf3a030adc7d23cdbfd06d",
+      "transportBytes": 2204859,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=0",
-                "sha256": "56f502fc44aca565a0a4bc4ff05853cbe1115bdaa27d50becbd8e33319f580f6",
-                "checkedAt": "2026-10-29T12:48:04.306Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/ground",
-              "checkedAt": "2026-11-03T04:53:28.080Z",
-              "sha256": "36970e861c4102488a96777fd519088508cd976b8cb3ba8ccdcfcb29e77182df",
-              "bytes": 1336258,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 258,
-              "updatedFields": 260,
-              "modes": [
-                "ab",
-                "rb",
-                "sb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/aviation",
-              "checkedAt": "2026-11-03T04:53:25.592Z",
-              "sha256": "7afb7c96ffc7d7dd67e13bdcac2a4235327176a1b193d7f6ec1669f9e8d76a15",
-              "bytes": 1478771,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 3,
-              "updatedFields": 3,
-              "modes": [
-                "sb",
-                "trb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c",
-          "checkedAt": "2026-10-20T09:15:28.530Z",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ]
-          }
+          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
         }
       }
     },
     "sweden": {
       "key": "country-sweden",
       "format": "csv-js-v1",
-      "file": "country-sweden.e4f50d6ef0933753.js",
-      "sha256": "c65ef36a673536cb0e88121d94cea4567006bde723352e226aa56b3b9c1951d5",
-      "bytes": 1346254,
-      "transportSha256": "e4f50d6ef093375304a1b5a03c60733644ac02de2eec54269a341e0d3e8fbf3e",
-      "transportBytes": 1375934,
+      "file": "country-sweden.94392332c9db46b3.js",
+      "sha256": "ca96932003143718ec25184d7722a10436f91c425af2595b3e7c59c6d16f214e",
+      "bytes": 1369222,
+      "transportSha256": "94392332c9db46b32ca2a7bea79e0cde36fde00669f455b04360ae6abdf225bb",
+      "transportBytes": 1399250,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=0",
-                "sha256": "56f502fc44aca565a0a4bc4ff05853cbe1115bdaa27d50becbd8e33319f580f6",
-                "checkedAt": "2026-10-29T12:48:04.306Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/ground",
-              "checkedAt": "2026-11-03T04:53:28.080Z",
-              "sha256": "36970e861c4102488a96777fd519088508cd976b8cb3ba8ccdcfcb29e77182df",
-              "bytes": 1336258,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 258,
-              "updatedFields": 260,
-              "modes": [
-                "ab",
-                "rb",
-                "sb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/aviation",
-              "checkedAt": "2026-11-03T04:53:25.592Z",
-              "sha256": "7afb7c96ffc7d7dd67e13bdcac2a4235327176a1b193d7f6ec1669f9e8d76a15",
-              "bytes": 1478771,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 3,
-              "updatedFields": 3,
-              "modes": [
-                "sb",
-                "trb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c",
-          "checkedAt": "2026-10-20T09:15:28.530Z",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ]
-          }
+          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
         }
       }
     },
     "israel": {
       "key": "country-israel",
       "format": "csv-js-v1",
-      "file": "country-israel.d13d5f0f9f7bb1ab.js",
-      "sha256": "c415e6edb1e894b0eb44d8cb7f234aada642985536ccdc386973a69f92673a7b",
-      "bytes": 1029880,
-      "transportSha256": "d13d5f0f9f7bb1aba51e59ae4a8b45e147572687c769aa96d2380e122cd70d5a",
-      "transportBytes": 1050392,
+      "file": "country-israel.d180da0741f7aee2.js",
+      "sha256": "d0c624cf78a3f5aac37f479f7a1508e4b9210ff70593d94dfede04259d382f73",
+      "bytes": 1070207,
+      "transportSha256": "d180da0741f7aee25c3d379eab93206fef1c7b2df251a93c944be793d3753c30",
+      "transportBytes": 1091314,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=0",
-                "sha256": "56f502fc44aca565a0a4bc4ff05853cbe1115bdaa27d50becbd8e33319f580f6",
-                "checkedAt": "2026-10-29T12:48:04.306Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/ground",
-              "checkedAt": "2026-11-03T04:53:28.080Z",
-              "sha256": "36970e861c4102488a96777fd519088508cd976b8cb3ba8ccdcfcb29e77182df",
-              "bytes": 1336258,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 258,
-              "updatedFields": 260,
-              "modes": [
-                "ab",
-                "rb",
-                "sb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ],
-            "wikiSupplement": {
-              "url": "https://wiki.warthunder.com/aviation",
-              "checkedAt": "2026-11-03T04:53:25.592Z",
-              "sha256": "7afb7c96ffc7d7dd67e13bdcac2a4235327176a1b193d7f6ec1669f9e8d76a15",
-              "bytes": 1478771,
-              "scope": "Existing mode fields not covered by the implemented official final table; explicit official targets remain authoritative.",
-              "updatedVehicles": 3,
-              "updatedFields": 3,
-              "modes": [
-                "sb",
-                "trb"
-              ],
-              "fieldAudit": "data/battle-rating-reconciliation.json"
-            }
-          }
+          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=325518906",
-                "sha256": "4b4aaf2adf9313a2432159776a6668c01df1cd3a06048e524fe9d77ebb24f9d5",
-                "checkedAt": "2026-10-29T12:48:13.496Z"
-              }
-            ]
-          }
+          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c",
-          "checkedAt": "2026-10-20T09:15:28.530Z",
-          "br": {
-            "authority": "official-implemented",
-            "version": "2.59.0.92",
-            "source": "https://warthunder.com/en/game/changelog/current/1913",
-            "checkedAt": "2026-10-29T12:48:13.496Z",
-            "sha256": "ba1ff03eb57454782b68ddcaa7498b5fc87aed70c9f69f89c6224cd459b172e3",
-            "sheets": [
-              {
-                "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTBbCUv1lRwM_7YoWmiYLJkPIMUndL50-9-kIpQu2ctg6GfysVC-IW4YyzDgLaGVvlyYq1bZBhvspD9/pubhtml/sheet?headers=false&gid=380741279",
-                "sha256": "115406dfc65e7e767cf722e90a7c115c4db69c57b3ccc16b0f243b1119eb1cff",
-                "checkedAt": "2026-10-29T12:47:54.929Z"
-              }
-            ]
-          }
+          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
         }
       }
     }

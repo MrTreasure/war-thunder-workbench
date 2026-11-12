@@ -18,6 +18,17 @@
   },
   "updates": [
     {
+      "id": "update-10323",
+      "title": "Eagle’s Shadow",
+      "version": null,
+      "announcedAt": "2026-11-11",
+      "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+      "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+      "checkedAt": "2026-11-11T10:55:42.403Z",
+      "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222",
+      "wallpaperCount": 11
+    },
+    {
       "id": "update-10229",
       "title": "Sky Odyssey",
       "version": null,
@@ -576,6 +587,456 @@
     }
   ],
   "backgrounds": [
+    {
+      "id": "bg-6033dca7e7",
+      "title": "Eagle’s Shadow",
+      "category": "mixed",
+      "era": "modern",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/3840x2160_eagles_shadow_logo_eng_a89087a139766677f2231f0380bd08d6.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_eagles_shadow_logo_eng_61449190f5ec1ef8821c8fc105b21834.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+      "checkedAt": "2026-11-11T10:55:42.403Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_eagles_shadow_logo_eng_61449190f5ec1ef8821c8fc105b21834.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/2560x1440_eagles_shadow_logo_eng_411a83f1f3d700978ffb5ee4b0719735.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/3840x2160_eagles_shadow_logo_eng_a89087a139766677f2231f0380bd08d6.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit wallpaper download links on the official update announcement"
+    },
+    {
+      "id": "bg-b428a62298",
+      "title": "Eagle’s Shadow · H-39",
+      "category": "ships",
+      "era": "unknown",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/3840x2160_battleship_pr_h39_logo_6174d2ffc9d6afc6c04607e4585a935e.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/1920x1080_battleship_pr_h39_logo_e571b512af22d1d7d2badd70324079cd.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10320-development-h-39-the-ephemeral-giant-en",
+      "checkedAt": "2026-11-11T11:28:16.062Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/1920x1080_battleship_pr_h39_logo_e571b512af22d1d7d2badd70324079cd.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/2560x1440_battleship_pr_h39_logo_151d93ae4cb1eba9fcd5003d2b1efefd.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/3840x2160_battleship_pr_h39_logo_6174d2ffc9d6afc6c04607e4585a935e.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit three-resolution wallpaper download links on the vehicle development announcement; vehicle is listed in the Eagle’s Shadow update",
+      "sourcePageSha256": "57a05fff906b0189db2e374027c72f17901c078de190c17f12d842dd8aa025a1"
+    },
+    {
+      "id": "bg-4f9f21fcc3",
+      "title": "Eagle’s Shadow · F-15EX",
+      "category": "aviation",
+      "era": "unknown",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_f_15ex_logo_9a74ac3b88e6cae13e2a36b917c7af85.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_f_15ex_logo_95df599d085dbb43ebc666c5749e340d.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10315-development-f-15ex-and-f-15ia-raam-the-eagles-shadow-en",
+      "checkedAt": "2026-11-11T11:28:16.114Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_f_15ex_logo_95df599d085dbb43ebc666c5749e340d.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/2560x1440_f_15ex_logo_21ac3828fc298d9d219f216d5f86e8d3.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_f_15ex_logo_9a74ac3b88e6cae13e2a36b917c7af85.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit three-resolution wallpaper download links on the vehicle development announcement; vehicle is listed in the Eagle’s Shadow update",
+      "sourcePageSha256": "ff30cad3dda34fb64ccf0b5a59d8435bfb6b9f86f7681f634b5cf44156f94712"
+    },
+    {
+      "id": "bg-9fde77e2cd",
+      "title": "Eagle’s Shadow · Fulmar Mk.II",
+      "category": "aviation",
+      "era": "unknown",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_fulmar_mk2_logo_ca725a8848c67250d78630174a7f7296.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_fulmar_mk2_logo_897af8d8b9b84fb8f30287c37512499d.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10310-development-fulmar-mkii-a-fleeting-fleet-fighter-en",
+      "checkedAt": "2026-11-11T11:28:16.122Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_fulmar_mk2_logo_897af8d8b9b84fb8f30287c37512499d.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/2560x1440_fulmar_mk2_logo_c484c33d09c747f71072ae328267c8e9.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_fulmar_mk2_logo_ca725a8848c67250d78630174a7f7296.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit three-resolution wallpaper download links on the vehicle development announcement; vehicle is listed in the Eagle’s Shadow update",
+      "sourcePageSha256": "f9bf2c0aaccf869a3e2e7d904759478ee981383db4aa1807af7d1ae80f967c09"
+    },
+    {
+      "id": "bg-786d48590f",
+      "title": "Eagle’s Shadow · Nikolay Perviy",
+      "category": "ships",
+      "era": "unknown",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/3840x2160_battleship_imperator_nikolai_pervyi_logo_bbdd01afe14fd936c226eb6935f2e831.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/1920x1080_battleship_imperator_nikolai_pervyi_logo_8595ba5962c0b67478886868b67c9b8a.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10311-development-imperator-nikolai-i-an-autocrat-at-sea-en",
+      "checkedAt": "2026-11-11T11:28:16.130Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/1920x1080_battleship_imperator_nikolai_pervyi_logo_8595ba5962c0b67478886868b67c9b8a.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/2560x1440_battleship_imperator_nikolai_pervyi_logo_68229b0d308a93b9461b908567afecd6.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/3840x2160_battleship_imperator_nikolai_pervyi_logo_bbdd01afe14fd936c226eb6935f2e831.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit three-resolution wallpaper download links on the vehicle development announcement; vehicle is listed in the Eagle’s Shadow update",
+      "sourcePageSha256": "7f3208f7f4423a763b5ae346750e8181a01ad7db82c5a257a57db3e563b64df5"
+    },
+    {
+      "id": "bg-c6f59d4a2f",
+      "title": "Eagle’s Shadow · Olifant Mk.1B Optimering",
+      "category": "ground",
+      "era": "unknown",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/3840x2160_uk_olifant_optimering_logo_aef70251e0c17801a6b68956783b54f3.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/1920x1080_uk_olifant_optimering_logo_6f9bd4639eb580ee51fa7358f33a99c5.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10307-development-pre-orders-olifant-mk1b-optimering-and-jas39-5-en",
+      "checkedAt": "2026-11-11T11:28:16.142Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/1920x1080_uk_olifant_optimering_logo_6f9bd4639eb580ee51fa7358f33a99c5.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/2560x1440_uk_olifant_optimering_logo_a0ae7d22054c31c33377078a4777c01e.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/3840x2160_uk_olifant_optimering_logo_aef70251e0c17801a6b68956783b54f3.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit three-resolution wallpaper download links on the vehicle development announcement; vehicle is listed in the Eagle’s Shadow update",
+      "sourcePageSha256": "a9304b14e826e999be81f0d76a43c86b53fe514317a5405dcea5aece6b2e1c50"
+    },
+    {
+      "id": "bg-9eeca1b2d4",
+      "title": "Eagle’s Shadow · JAS39-5",
+      "category": "aviation",
+      "era": "unknown",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_saab_jas39_pre_serie_logo_934176e5169300cf246f938bdfcab2e5.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_saab_jas39_pre_serie_logo_7bb18733ece1d3bbcc2dc19220328a32.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10307-development-pre-orders-olifant-mk1b-optimering-and-jas39-5-en",
+      "checkedAt": "2026-11-11T11:28:16.143Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_saab_jas39_pre_serie_logo_7bb18733ece1d3bbcc2dc19220328a32.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/2560x1440_saab_jas39_pre_serie_logo_a08429abec5c42acc89f0b8d95b8ef47.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_saab_jas39_pre_serie_logo_934176e5169300cf246f938bdfcab2e5.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit three-resolution wallpaper download links on the vehicle development announcement; vehicle is listed in the Eagle’s Shadow update",
+      "sourcePageSha256": "a9304b14e826e999be81f0d76a43c86b53fe514317a5405dcea5aece6b2e1c50"
+    },
+    {
+      "id": "bg-cec79c4a78",
+      "title": "Eagle’s Shadow · Su-15TM",
+      "category": "aviation",
+      "era": "unknown",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_su_15tm_logo_ab970342f8d041855928677d528ea070.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_su_15tm_logo_0d7bfc77899bbc35b6ef6b7b3bd1090b.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10304-development-su-15tm-aerial-border-guard-en",
+      "checkedAt": "2026-11-11T11:28:16.155Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_su_15tm_logo_0d7bfc77899bbc35b6ef6b7b3bd1090b.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/2560x1440_su_15tm_logo_a8382bf28f461feff649aba2d020b102.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_su_15tm_logo_ab970342f8d041855928677d528ea070.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit three-resolution wallpaper download links on the vehicle development announcement; vehicle is listed in the Eagle’s Shadow update",
+      "sourcePageSha256": "d08a7c647316eed023e2cfb381823214df206fe0d8a5b00441c84cda55d0c42e"
+    },
+    {
+      "id": "bg-320888d5f8",
+      "title": "Eagle’s Shadow · Leopard 2A8",
+      "category": "ground",
+      "era": "unknown",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/3840x2160_leopard_2a8_logo_683acc928a1ef18d3cd03664e6b1e770.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/1920x1080_leopard_2a8_logo_141cf4837b515e268e9da1d67febd26b.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10301-development-leopard-2a8-a-coveted-trophy-en",
+      "checkedAt": "2026-11-11T11:28:16.169Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/1920x1080_leopard_2a8_logo_141cf4837b515e268e9da1d67febd26b.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/2560x1440_leopard_2a8_logo_58e05aaac2cbaa212da3da3c0c167fbd.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/3840x2160_leopard_2a8_logo_683acc928a1ef18d3cd03664e6b1e770.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit three-resolution wallpaper download links on the vehicle development announcement; vehicle is listed in the Eagle’s Shadow update",
+      "sourcePageSha256": "24fae58bf571b5b399f718a9cafe7fa202556bc239e7140476b998de4d2e96c0"
+    },
+    {
+      "id": "bg-0ad05b07ca",
+      "title": "Eagle’s Shadow · F/A-18D",
+      "category": "aviation",
+      "era": "unknown",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_fa_18d_late_logo_201cd334f3b332d6c8c2c653757f15e7.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_fa_18d_late_logo_5adca80f0b698bae8fab3a2af9bc3f78.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10293-development-pre-orders-fa-18d-and-q-5d-en",
+      "checkedAt": "2026-11-11T11:28:16.178Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_fa_18d_late_logo_5adca80f0b698bae8fab3a2af9bc3f78.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/2560x1440_fa_18d_late_logo_d3044794fe644f0681f5fe6bdff378b0.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_fa_18d_late_logo_201cd334f3b332d6c8c2c653757f15e7.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit three-resolution wallpaper download links on the vehicle development announcement; vehicle is listed in the Eagle’s Shadow update",
+      "sourcePageSha256": "e4eebebb0d031e91349ecf7d9d41ce2f9b61b8a4fdff8115adc053907391a738"
+    },
+    {
+      "id": "bg-df025e09a4",
+      "title": "Eagle’s Shadow · Q-5D",
+      "category": "aviation",
+      "era": "unknown",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_q_5d_logo_778efd9ca8d90d77e5d68ae2c8da0f67.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_q_5d_logo_16bdbba4c5698e88165e9ace879b3964.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10293-development-pre-orders-fa-18d-and-q-5d-en",
+      "checkedAt": "2026-11-11T11:28:16.178Z",
+      "update": {
+        "id": "update-10323",
+        "title": "Eagle’s Shadow",
+        "version": null,
+        "announcedAt": "2026-11-11",
+        "sourcePage": "https://warthunder.com/en/news/10323-meet-the-eagles-shadow-major-update-en",
+        "sourceTitle": "Meet the “Eagle's Shadow” Major Update! - News - War Thunder",
+        "checkedAt": "2026-11-11T10:55:42.403Z",
+        "pageSha256": "55a7d4fff6133a4b7856a0452a1b8770d9b5392aeb376cd866f166ec4f8db222"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_q_5d_logo_16bdbba4c5698e88165e9ace879b3964.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/2560x1440_q_5d_logo_5aef95138fa1b8bf75e2b49da7e2c349.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/3840x2160_q_5d_logo_778efd9ca8d90d77e5d68ae2c8da0f67.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 3840,
+      "height": 2160,
+      "sourceBasis": "Explicit three-resolution wallpaper download links on the vehicle development announcement; vehicle is listed in the Eagle’s Shadow update",
+      "sourcePageSha256": "e4eebebb0d031e91349ecf7d9d41ce2f9b61b8a4fdff8115adc053907391a738"
+    },
     {
       "id": "bg-f43b8ea30f",
       "title": "装甲前线 · 帕特里亚",

@@ -128,6 +128,18 @@ export function VehiclePerformance({
           ]}
         />
       </div>
+      {!!data?.implementedUpdates?.length && (
+        <div className="wt-performance-update">
+          {data.implementedUpdates.map((update) => (
+            <p key={update.text}>
+              <a href={update.source} target="_blank" rel="noreferrer">
+                {t("{0} 更新", [update.version])}
+              </a>{" "}
+              · {update.text}
+            </p>
+          ))}
+        </div>
+      )}
       <div
         role="tabpanel"
         id={`${id}-${comparisonMode}-panel`}
@@ -211,6 +223,18 @@ export function VehiclePerformance({
           </p>
         )}
       </div>
+      {!!data?.implementedUpdates?.length && (
+        <div className="wt-performance-update">
+          {data.implementedUpdates.map((update) => (
+            <p key={update.text}>
+              <a href={update.source} target="_blank" rel="noreferrer">
+                {t("{0} 更新", [update.version])}
+              </a>{" "}
+              · {update.text}
+            </p>
+          ))}
+        </div>
+      )}
       <div
         role="tabpanel"
         hidden
