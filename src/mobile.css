@@ -4399,3 +4399,21 @@
   .wt-recent-details-footer a { margin-left: auto; }
   .wt-recent-loading-scoreboard { gap: 8px; }
 }
+
+/* Red action surfaces inherit desktop density; touch layouts retain their target size. */
+@media (max-width: 800px), (max-width: 1100px) and (pointer: coarse) {
+  :root :is(
+    .wt-game-red-button,
+    .wt-game-button.is-primary,
+    .wt-game-button.is-battle,
+    .quiet-button.calc-open,
+    .wt-mount-page button.primary-button,
+    .wt-heybox-content .wt-heybox-primary,
+    .wt-avatar-picker .wt-avatar-save,
+    .wt-vehicle-record-actions button,
+    .wt-vehicle-share-actions .wt-vehicle-share-primary,
+    .wt-loading-retry
+  ) {
+    min-height: 44px;
+  }
+}
