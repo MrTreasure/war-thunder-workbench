@@ -16,7 +16,6 @@
   ) {
   --wt-button-top: var(--wt-button-red-top);
   --wt-button-bottom: var(--wt-button-red-bottom);
-  min-height: 44px;
   border: 2px solid var(--wt-button-red-border);
   border-radius: 4px;
   background: linear-gradient(180deg, var(--wt-button-top), var(--wt-button-bottom));
