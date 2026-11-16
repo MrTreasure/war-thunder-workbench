@@ -69,7 +69,7 @@ export function PlayerAnalysisVehicles({
                     unit={v}
                     mode={mode as Mode}
                     country={statsCountryId(v.country)}
-                    countryLabel={statsCountryLabel(v.country ?? "")}
+                    countryLabel={localize(statsCountryLabel(v.country ?? ""))}
                     showAcquisition={false}
                     showPackPrice={false}
                     href={`https://wiki.warthunder.com/unit/${encodeURIComponent(v.id)}`}

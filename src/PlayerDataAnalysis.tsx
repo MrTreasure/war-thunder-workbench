@@ -150,7 +150,7 @@ export function PlayerDataAnalysis({ profile, mode }: { profile: PlayerProfile; 
                   <tbody>
                     {rows.map((country) => (
                       <tr key={country}>
-                        <th scope="row">{statsCountryLabel(country)}</th>
+                        <th scope="row">{localize(statsCountryLabel(country))}</th>
                         {analysis.brs.map((br) => {
                           const key = `${country}:${br}`,
                             cell = cells.get(key);
@@ -172,7 +172,7 @@ export function PlayerDataAnalysis({ profile, mode }: { profile: PlayerProfile; 
                                 className="wt-heat-cell"
                                 aria-haspopup="dialog"
                                 aria-label={t("{0} BR {1} {2} {3}，查看 {4} 辆载具", [
-                                  statsCountryLabel(country),
+                                  localize(statsCountryLabel(country)),
                                   intervalLabel(br),
                                   label,
                                   show(value),
@@ -229,7 +229,7 @@ export function PlayerDataAnalysis({ profile, mode }: { profile: PlayerProfile; 
         {selected && (
           <PlayerAnalysisVehicles
             key={`${mode}:${selectedCell}`}
-            title={`${statsCountryLabel(selected.country)} · BR ${intervalLabel(selected.br)}`}
+            title={`${localize(statsCountryLabel(selected.country))} · BR ${intervalLabel(selected.br)}`}
             vehicles={selected.vehicles}
             mode={mode}
             summary={selected}

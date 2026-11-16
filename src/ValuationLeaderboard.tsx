@@ -289,7 +289,7 @@ function PublicationDetails({ id, close }: { id: string; close: () => void }) {
               <option value="all">{t("全部国家")}</option>
               {countries.map((id) => (
                 <option key={id} value={id}>
-                  {statsCountryLabel(id)}
+                  {localize(statsCountryLabel(id))}
                 </option>
               ))}
             </GameSelect>
@@ -309,7 +309,7 @@ function PublicationDetails({ id, close }: { id: string; close: () => void }) {
                 <VehicleTile
                   unit={v}
                   country={statsCountryId(v.country)}
-                  countryLabel={statsCountryLabel(v.country ?? "")}
+                  countryLabel={localize(statsCountryLabel(v.country ?? ""))}
                   owned
                   showPackPrice={false}
                   href={`https://wiki.warthunder.com/unit/${encodeURIComponent(v.id)}`}
