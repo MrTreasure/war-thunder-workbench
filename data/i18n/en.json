@@ -4509,5 +4509,6 @@
   "完整性能与挂点资料仍待核对": "Full performance and hardpoint data await verification",
   "{0} 更新": "Update {0}",
   "研发计划分页": "Research plan pagination",
-  "第 {0} / {1} 页 · 共 {2} 个计划": "Page {0} / {1} · {2} plans"
+  "第 {0} / {1} 页 · 共 {2} 个计划": "Page {0} / {1} · {2} plans",
+  "返回": "Back"
 }

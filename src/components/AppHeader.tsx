@@ -26,7 +26,7 @@ export function AppHeader() {
     return () => window.removeEventListener("wt-language-url-change", update);
   }, [page, locale]);
   return (
-    <header className="app-header">
+    <header className="app-header" data-page={page}>
       <div className="app-header-inner">
         <div className="app-identity">
           <Link
