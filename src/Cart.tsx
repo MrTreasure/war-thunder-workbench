@@ -1,8 +1,10 @@
 import { useAccountWorkspace } from "./workspace-context";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import type { CartItem } from "./models";
 import { Modal, Metrics } from "./Modal";
 import { aggregate, format, money, quoteCents } from "./quotes";
+const CartResearchDetails = lazy(() => import("./CartResearchDetails"));
+
 export function Cart({
   items,
   remove,
@@ -15,6 +17,8 @@ export function Cart({
   error: string;
 }) {
   const workspace = useAccountWorkspace();
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const selectedItem = items.find((item) => item.id === detailId);
   const [copyMessage, setCopyMessage] = useState("");
   const summary = aggregate(items);
   const text = [
@@ -104,6 +108,15 @@ export function Cart({
                 </p>
               </div>
               <strong>{money(quoteCents(item.lines))}</strong>
+              {item.kind === "vehicle" && (
+                <button
+                  className="quiet-button"
+                  onClick={() => setDetailId(item.id)}
+                  aria-haspopup="dialog"
+                >
+                  查看详情
+                </button>
+              )}
               <button className="quiet-button" onClick={() => remove(item.id)}>
                 移除
               </button>
@@ -119,6 +132,11 @@ export function Cart({
           RP 一致。
         </p>
       </div>
+      {selectedItem && (
+        <Suspense fallback={<output className="calc-note">正在打开研发明细…</output>}>
+          <CartResearchDetails item={selectedItem} close={() => setDetailId(null)} />
+        </Suspense>
+      )}
     </Modal>
   );
 }

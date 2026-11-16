@@ -93,16 +93,33 @@ export function HomeResearchPlans({
                 {status.state === "owned" && <span>已拥有</span>}
                 {owned === null && <span>绑定角色并同步车库后查看前置进度</span>}
                 <div className="wt-home-research-links">
+                  <Link
+                    to="/tree"
+                    search={{
+                      country: plan.country,
+                      category: plan.category,
+                      plan: true,
+                      target: plan.targetId,
+                    }}
+                    preload={false}
+                  >
+                    查看详情
+                  </Link>
                   <button
                     type="button"
                     className="wt-home-text-action"
                     onClick={() => setSelected(plan.key)}
                   >
-                    查看详情
+                    前置车辆
                   </button>
                   <Link
                     to="/tree"
-                    search={{ country: plan.country, category: plan.category, plan: true }}
+                    search={{
+                      country: plan.country,
+                      category: plan.category,
+                      plan: true,
+                      target: plan.targetId,
+                    }}
                     preload={false}
                   >
                     继续研发 →

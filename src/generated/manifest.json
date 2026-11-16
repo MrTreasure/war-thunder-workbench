@@ -68,11 +68,11 @@
     "ussr": {
       "key": "country-ussr",
       "format": "csv-js-v1",
-      "file": "country-ussr.4a1d094864a4d148.js",
-      "sha256": "85d62453675e20dd89912b44d9b73f6d14ba51a8132d2d9383131adfda594403",
-      "bytes": 3289080,
-      "transportSha256": "4a1d094864a4d1483c4bdb9969d6d0c47a8c7a0644acce798ca040f480519b2f",
-      "transportBytes": 3350356,
+      "file": "country-ussr.d11f39cd898eb506.js",
+      "sha256": "827922e696d3acc167bebde640f2cbd7133d2587e6911026c88267e203877d13",
+      "bytes": 3289559,
+      "transportSha256": "d11f39cd898eb506a244b64c47515ebc60e8217fdee9db5454c2d6808a872af3",
+      "transportBytes": 3350845,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {

@@ -3,7 +3,9 @@
   font-family: WTSymbols;
   src: url("./assets/WTSymbols.ttf") format("truetype");
   font-display: block;
-  unicode-range: U+22E0,U+2417,U+2419,U+2420,U+2580,U+2582-2585,U+25C4,U+25CA-25CD,U+25D0,U+25D4,U+25D7-25D8,U+25E1-25E2,U+25E5,U+F059;
+  unicode-range:
+    U+22E0, U+2417, U+2419, U+2420, U+2580, U+2582-2585, U+25C4, U+25CA-25CD, U+25D0, U+25D4,
+    U+25D7-25D8, U+25E1-25E2, U+25E5, U+F059;
 }
 /* finesse · register=product · A=graphite+seafoam+semantic-gold · B=system-sans+mono · C=research-canvas+separate-premium · D=state-feedback · E=matte · SOUL=6 SPECTACLE=2 DENSITY=9 */
 :root {
@@ -1943,4 +1945,109 @@ body {
   color: var(--wt-accent);
   border-color: var(--wt-accent);
   background: var(--wt-accent-soft);
+}
+
+.wt-tree-garage-sync {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wt-tree-garage-sync > button {
+  min-width: 94px;
+}
+.wt-tree-garage-sync > small {
+  color: var(--wt-muted);
+  font-size: 11px;
+}
+.wt-tree-garage-message {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 16px 24px;
+  border: 1px solid var(--wt-strong-line);
+  border-radius: 8px;
+  background: var(--wt-panel);
+  color: var(--wt-ink);
+  box-shadow: var(--wt-shadow);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+.wt-research-rank-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--wt-strong-line);
+  background: var(--wt-panel);
+  font-size: 14px;
+}
+.wt-research-rank-heading > :last-child {
+  color: var(--wt-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.calculator.wt-cart-research-dialog {
+  width: min(860px, calc(100vw - 24px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+}
+.calculator.wt-cart-research-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.wt-cart-research-dialog > .calc-header {
+  flex: 0 0 auto;
+}
+.wt-cart-research-content {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 20px;
+}
+.wt-cart-research-summary {
+  display: grid;
+  gap: 6px;
+}
+.wt-cart-research-summary > strong {
+  color: var(--wt-accent);
+  font:
+    700 28px WTCondensed,
+    var(--wt-mono);
+}
+.wt-cart-research-summary > :is(span, small) {
+  color: var(--wt-muted);
+  font-size: 12px;
+}
+.wt-cart-research-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--wt-line);
+}
+.wt-cart-research-row > div {
+  min-width: 0;
+}
+.wt-cart-research-row > div > small {
+  display: block;
+  color: var(--wt-muted);
+  margin-top: 6px;
+}
+.wt-cart-research-row > strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wt-cart-research-content pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
 }

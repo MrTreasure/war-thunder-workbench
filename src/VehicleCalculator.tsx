@@ -2,7 +2,7 @@ import { VehicleTile } from "./VehicleTile";
 import { useAccountWorkspace } from "./workspace-context";
 import { vehicleDisplayName } from "./vehicle-display-name";
 import { GameSelect } from "./components/GameSelect";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import type { CartItem, Catalog, Profile, Tree } from "./models";
 import { branchOwned, calculate, indexTree, prerequisitePath, rankNumber } from "./planner";
 import { OwnedVehicleImport } from "./OwnedVehicleImport";
@@ -171,6 +171,8 @@ export function VehicleCalculator({
           key: `vehicle:${category}:${country}:${row.unit.id}`,
           unitId: row.unit.id,
           name: row.unit.name,
+          rank: row.unit.rank,
+          reason: row.reason,
           rp: row.rp!,
           rateCents: rate,
           kind: "vehicle" as const,
@@ -705,58 +707,69 @@ export function VehicleCalculator({
                   <span>待研 RP</span>
                 </div>
                 {result.rows.map((row, i) => (
-                  <div
-                    className={`vehicle-route-row ${row.reason === "目标载具" ? "is-target" : ""}`}
-                    key={row.unit.id}
-                  >
-                    <input
-                      type="checkbox"
-                      aria-label={`${vehicleDisplayName(row.unit.name)} 已拥有`}
-                      checked={false}
-                      onChange={() => {
-                        const next = { ...drafts };
-                        delete next[row.unit.id];
-                        setDrafts(next);
-                        update({ owned: [...state.owned, row.unit.id] });
-                      }}
-                    />
-                    <span className="wt-research-tile-entry">
-                      <VehicleTile unit={row.unit} catalog={catalog} showRank />
-                      <small>
-                        {i + 1}. {row.reason}
-                      </small>
-                    </span>
-                    {editingCosts && (
+                  <Fragment key={row.unit.id}>
+                    {(i === 0 || result.rows[i - 1].unit.rank !== row.unit.rank) && (
+                      <h4 className="wt-research-rank-heading">
+                        <span>{row.unit.rank} 级</span>
+                        <span>
+                          {result.rows.filter((entry) => entry.unit.rank === row.unit.rank).length}{" "}
+                          辆
+                        </span>
+                      </h4>
+                    )}
+                    <div
+                      className={`vehicle-route-row ${row.reason === "目标载具" ? "is-target" : ""}`}
+                      key={row.unit.id}
+                    >
                       <input
-                        aria-label={`${vehicleDisplayName(row.unit.name)} 完整基础 RP`}
-                        type="number"
-                        min="0"
-                        max="10000000"
-                        step="1"
-                        placeholder="填写 RP"
-                        value={drafts[row.unit.id] ?? row.baseRp ?? ""}
-                        onChange={(e) => setDrafts({ ...drafts, [row.unit.id]: e.target.value })}
-                        onBlur={(e) => {
-                          if (
-                            /^\d+$/.test(e.target.value) &&
-                            integer(Number(e.target.value)) &&
-                            Number(e.target.value) <= 10_000_000
-                          ) {
-                            const next = { ...drafts };
-                            delete next[row.unit.id];
-                            setDrafts(next);
-                            update({
-                              costs: { ...state.costs, [row.unit.id]: Number(e.target.value) },
-                            });
-                          }
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") e.currentTarget.blur();
+                        type="checkbox"
+                        aria-label={`${vehicleDisplayName(row.unit.name)} 已拥有`}
+                        checked={false}
+                        onChange={() => {
+                          const next = { ...drafts };
+                          delete next[row.unit.id];
+                          setDrafts(next);
+                          update({ owned: [...state.owned, row.unit.id] });
                         }}
                       />
-                    )}
-                    <strong>{row.rp === null ? "待填" : format(row.rp)}</strong>
-                  </div>
+                      <span className="wt-research-tile-entry">
+                        <VehicleTile unit={row.unit} catalog={catalog} showRank />
+                        <small>
+                          {i + 1}. {row.reason}
+                        </small>
+                      </span>
+                      {editingCosts && (
+                        <input
+                          aria-label={`${vehicleDisplayName(row.unit.name)} 完整基础 RP`}
+                          type="number"
+                          min="0"
+                          max="10000000"
+                          step="1"
+                          placeholder="填写 RP"
+                          value={drafts[row.unit.id] ?? row.baseRp ?? ""}
+                          onChange={(e) => setDrafts({ ...drafts, [row.unit.id]: e.target.value })}
+                          onBlur={(e) => {
+                            if (
+                              /^\d+$/.test(e.target.value) &&
+                              integer(Number(e.target.value)) &&
+                              Number(e.target.value) <= 10_000_000
+                            ) {
+                              const next = { ...drafts };
+                              delete next[row.unit.id];
+                              setDrafts(next);
+                              update({
+                                costs: { ...state.costs, [row.unit.id]: Number(e.target.value) },
+                              });
+                            }
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") e.currentTarget.blur();
+                          }}
+                        />
+                      )}
+                      <strong>{row.rp === null ? "待填" : format(row.rp)}</strong>
+                    </div>
+                  </Fragment>
                 ))}
               </div>
             ) : (

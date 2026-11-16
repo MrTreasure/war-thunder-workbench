@@ -22,6 +22,7 @@ import { useTreePinch } from "./use-tree-pinch";
 import { TREE_MIN_ZOOM, TREE_MAX_ZOOM, fitTreeZoom, stepTreeZoom } from "./tree-pinch";
 import { indexTree } from "./planner";
 import { VehicleCalculator } from "./VehicleCalculator";
+import { TreeGarageSync } from "./TreeGarageSync";
 import { ModificationCalculator } from "./Modifications";
 import { Cart } from "./Cart";
 import { Lineups } from "./Lineups";
@@ -228,7 +229,12 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   });
   const treeSearch = useRouterState({
     select: (state) =>
-      state.location.search as { country?: string; category?: string; plan?: boolean },
+      state.location.search as {
+        country?: string;
+        category?: string;
+        plan?: boolean;
+        target?: string;
+      },
   });
   useEffect(() => {
     if (
@@ -246,11 +252,18 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
     const frame = requestAnimationFrame(() => {
       setCountry(requestedCountry);
       setCategory(requestedCategory);
-      setSelected(null);
+      setSelected(treeSearch.target || null);
       setModal("vehicle");
     });
     return () => cancelAnimationFrame(frame);
-  }, [page, treeSearch.country, treeSearch.category, treeSearch.plan, bootstrap]);
+  }, [
+    page,
+    treeSearch.country,
+    treeSearch.category,
+    treeSearch.plan,
+    treeSearch.target,
+    bootstrap,
+  ]);
   const preferenceSearch = useRef(location.search);
   useEffect(() => {
     function restoreRoute() {
@@ -681,6 +694,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                   {cart.length}
                 </span>
               </button>
+              <TreeGarageSync />
               <button
                 className="quiet-button"
                 disabled={!tree}
@@ -967,6 +981,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
           </Modal>
         ) : (
           <VehicleCalculator
+            key={`${country}:${category}:${selected || "saved"}`}
             {...{ catalog: P, tree, country, category, selected, add }}
             close={() => setModal(null)}
           />

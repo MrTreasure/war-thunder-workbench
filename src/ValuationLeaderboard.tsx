@@ -23,6 +23,14 @@ import "./valuation-leaderboard.css";
 
 const message = (e: unknown) => (e instanceof Error ? e.message : "排行榜暂不可用，请重试。");
 
+function maskedNickname(nickname: string) {
+  const chars = Array.from(nickname.trim()).slice(0, 80);
+  if (!chars.length) return "玩家";
+  if (chars.length === 1) return "*";
+  if (chars.length <= 4) return chars[0] + "*".repeat(chars.length - 1);
+  return chars.slice(0, 2).join("") + "*".repeat(Math.min(chars.length - 3, 8)) + chars.at(-1);
+}
+
 export function ValuationLeaderboardJoin({
   valuation,
   disabled,
@@ -36,8 +44,11 @@ export function ValuationLeaderboardJoin({
 }) {
   const workspace = useAccountWorkspace();
   const { session } = useWorkbenchAccount();
-  const bound = !!session?.user?.id && workspace?.binding?.uid === valuation.player.uid;
-  const eligible = bound && valuation.ownership?.verified === true;
+  const bound =
+    !!session?.user?.id &&
+    workspace?.userId === session.user.id &&
+    workspace?.binding?.uid === valuation.player.uid;
+  const eligible = bound && workspace?.ready === true && valuation.ownership?.verified === true;
   const [membership, setMembership] = useState<{
     key: string;
     joined: boolean;
@@ -148,42 +159,57 @@ export function ValuationLeaderboardJoin({
             if (!busy) setConfirm(false);
           }}
           className="wt-valuation-join-dialog"
+          closeDisabled={busy}
         >
-          <p>公开正常价值、普通载具数量，以及金鹰、礼包、GJN 和特殊载具清单。</p>
-          <fieldset disabled={busy}>
-            <legend>游戏昵称展示</legend>
-            <label>
-              <input
-                type="radio"
-                name="board-nickname"
-                checked={mode === "masked"}
-                onChange={() => setMode("masked")}
-              />
-              打码展示
-            </label>
-            <label>
-              <input
-                type="radio"
-                name="board-nickname"
-                checked={mode === "full"}
-                onChange={() => setMode("full")}
-              />
-              完整展示
-            </label>
-          </fieldset>
-          <p>
-            正常价值 <strong>{valuationBoardAmount(valuation.scenarios.normal.knownCents)}</strong>
-          </p>
-          <p className="wt-record-fine">
-            保留已提交的最高正常价值；同分保留原载具快照。昵称设置同时更新历史入榜记录。
-          </p>
-          {error && (
-            <p role="alert" className="wt-record-error">
-              {error}
+          <div className="wt-valuation-join-content" aria-busy={busy}>
+            <section className="wt-valuation-join-preview" aria-label="入榜预览">
+              <span>正常价值</span>
+              <strong>{valuationBoardAmount(valuation.scenarios.normal.knownCents)}</strong>
+              <p>
+                {mode === "masked"
+                  ? maskedNickname(valuation.player.nickname)
+                  : valuation.player.nickname}
+              </p>
+            </section>
+            <fieldset className="wt-valuation-nickname-options" disabled={busy}>
+              <legend>昵称展示方式</legend>
+              {(["masked", "full"] as const).map((option) => (
+                <label
+                  key={option}
+                  className={mode === option ? "is-selected" : ""}
+                  aria-label={option === "masked" ? "打码展示昵称" : "完整展示昵称"}
+                >
+                  <input
+                    type="radio"
+                    name={reasonId + "-nickname"}
+                    checked={mode === option}
+                    onChange={() => setMode(option)}
+                  />
+                  <span>
+                    <strong>{option === "masked" ? "打码展示" : "完整展示"}</strong>
+                    <small>
+                      {option === "masked"
+                        ? maskedNickname(valuation.player.nickname)
+                        : valuation.player.nickname}
+                    </small>
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+            <p className="wt-valuation-join-note">
+              确认后公开估值、普通载具数量，以及金鹰、礼包、GJN 和特殊载具清单。
             </p>
-          )}
-          <div className="wt-valuation-board-actions">
-            <button disabled={busy} onClick={() => setConfirm(false)}>
+            <p className="wt-valuation-join-note">
+              保留历史最高估值；昵称设置同步应用于历史入榜记录。
+            </p>
+            {error && (
+              <p role="alert" className="wt-record-error">
+                {error}
+              </p>
+            )}
+          </div>
+          <footer className="wt-valuation-join-actions">
+            <button className="quiet-button" disabled={busy} onClick={() => setConfirm(false)}>
               取消
             </button>
             <button
@@ -193,7 +219,7 @@ export function ValuationLeaderboardJoin({
             >
               {busy ? "正在提交…" : joined ? "确认更新" : "确认加入"}
             </button>
-          </div>
+          </footer>
         </Modal>
       )}
     </div>

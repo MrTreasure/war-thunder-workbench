@@ -1,6 +1,7 @@
 import { encodeCsv, countryBody } from "../src/country-csv.mjs";
 import "./check-tree-row-layout.mjs";
 import { validateTreeRows } from "./tree-row-layout.mjs";
+import { indexTree, prerequisitePath } from "../src/planner.ts";
 import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,6 +18,21 @@ const gameUpdate = await read("data/game-update-eagles-shadow.json");
 const manifest = await read("src/generated/manifest.json");
 const catalog = await read("data/generated/catalog.json"),
   mods = await read("data/modifications.json");
+// The BTR-90 insertion must preserve BMPT's following position and research path.
+const sovietGround = catalog.trees.ground.ussr;
+const sovietIndex = indexTree(sovietGround);
+const btr90 = sovietIndex.units.get("ussr_btr_90_2004");
+const bmpt = sovietIndex.units.get("ussr_bmpt");
+assert(btr90 && bmpt);
+const bmptRank = sovietGround.ranks.find((rank) => rank.rank === bmpt.rank);
+const btrNode = bmptRank.research.find((node) => node.id === btr90.id);
+const bmptNode = bmptRank.research.find((node) => node.id === bmpt.id);
+assert(btrNode.row < bmptNode.row, "BTR-90 must appear above BMPT");
+assert.equal(bmptNode.column, btrNode.column);
+assert.equal(bmptNode.req, btr90.id);
+assert.equal(bmpt.req, btr90.id);
+assert(sovietGround.edges.some((edge) => edge.from === btr90.id && edge.to === bmpt.id));
+assert(prerequisitePath(sovietIndex, bmpt.id).some((unit) => unit.id === btr90.id));
 const valuationUnits = {};
 for (const countries of Object.values(catalog.trees))
   for (const tree of Object.values(countries))

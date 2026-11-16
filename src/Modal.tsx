@@ -9,6 +9,7 @@ export function Modal({
   children,
   className = "",
   style,
+  closeDisabled = false,
 }: {
   title: ReactNode;
   subtitle?: string;
@@ -16,6 +17,7 @@ export function Modal({
   children: ReactNode;
   className?: string;
   style?: CSSProperties;
+  closeDisabled?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -33,6 +35,8 @@ export function Modal({
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.stopPropagation();
+        event.preventDefault();
+        if (closeDisabled) return;
         close();
       }}
     >
@@ -41,7 +45,13 @@ export function Modal({
           <h2 id={titleId}>{title}</h2>
           <p>{subtitle}</p>
         </div>
-        <GameButton tone="ghost" icon="close" onClick={close} aria-label="关闭">
+        <GameButton
+          tone="ghost"
+          icon="close"
+          onClick={close}
+          disabled={closeDisabled}
+          aria-label="关闭"
+        >
           关闭
         </GameButton>
       </header>
