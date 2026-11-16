@@ -722,7 +722,7 @@ export function VehicleCalculator({
                   >
                     {group.entries.map((row) => (
                       <div className="wt-research-card" key={row.unit.id} title={row.reason}>
-                        <VehicleTile unit={row.unit} catalog={catalog} showRank />
+                        <VehicleTile unit={row.unit} catalog={catalog} showCaption={false} />
                         {editingCosts && (
                           <label className="wt-research-card-cost">
                             基础 RP

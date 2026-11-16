@@ -1980,20 +1980,34 @@ body {
 }
 .wt-research-rank-heading {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 18px 0 0;
-  padding: 10px 8px;
+  gap: 8px 12px;
+  margin: 10px 0 0;
+  padding: 6px 8px;
   border-bottom: 1px solid var(--wt-strong-line);
   background: var(--wt-panel);
   font-size: 14px;
 }
 .wt-research-rank-heading > :last-child {
+  margin-left: auto;
   color: var(--wt-muted);
   font-size: 12px;
   font-weight: 400;
+}
+.wt-research-rank-points {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--wt-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.wt-research-rank-points > strong {
+  color: var(--wt-ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 .calculator.wt-cart-research-dialog {
   width: min(860px, calc(100vw - 24px));
@@ -2035,11 +2049,11 @@ body {
 /* finesse · component: research rank cards · register=product · tokens: inherited */
 .wt-research-rank-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 228px), 1fr));
+  grid-template-columns: repeat(auto-fill, min(228px, 100%));
   justify-items: start;
   align-items: start;
-  gap: 18px 12px;
-  padding: 18px 0;
+  gap: 10px;
+  padding: 10px 0 12px;
 }
 .wt-research-card {
   display: grid;
@@ -2058,22 +2072,6 @@ body {
 .wt-research-card-cost input {
   width: 100%;
   min-width: 0;
-}
-.wt-research-rank-total {
-  display: flex;
-  align-items: baseline;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 10px 0 16px;
-  border-bottom: 1px solid var(--wt-line);
-  color: var(--wt-muted);
-  font-size: 12px;
-}
-.wt-research-rank-total > strong {
-  color: var(--wt-ink);
-  font-size: 17px;
-  font-variant-numeric: tabular-nums;
 }
 .wt-research-gate-premiums {
   display: block;

@@ -53,7 +53,7 @@ export default function CartResearchDetails({
                   key={line.key}
                   unit={entry?.card || { id: line.unitId, name: line.name }}
                   country={line.country}
-                  showRank
+                  showCaption={false}
                 />
               );
             })}

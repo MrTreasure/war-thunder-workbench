@@ -54,6 +54,7 @@ export function VehicleTile({
   packQuote,
   footerLabel,
   showRank = false,
+  showCaption = true,
   showAcquisition = true,
   showPackPrice = true,
   countryLabel,
@@ -75,6 +76,8 @@ export function VehicleTile({
   footerLabel?: string;
   /** Adds rank to the shared right caption; tree rank bands can leave it hidden. */
   showRank?: boolean;
+  /** Hide repeated country/rank captions in listings already grouped by rank. */
+  showCaption?: boolean;
   /** Whether to display RP, GE or acquisition type in the card body. */
   showAcquisition?: boolean;
   /** Keep acquisition type visible while omitting the external pack quote. */
@@ -290,7 +293,7 @@ export function VehicleTile({
           alt="护身符"
         />
       )}
-      {caption && (
+      {showCaption && caption && (
         <span className="wt-game-card-caption" title={caption}>
           {(displayCountry || footerLabel) && (
             <span className="wt-game-card-caption-context">
