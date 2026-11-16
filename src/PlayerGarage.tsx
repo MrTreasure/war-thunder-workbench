@@ -13,6 +13,8 @@ import { useAccountWorkspace } from "./workspace-context";
 import catalog from "../data/catalog-settings.json";
 import { GameSelect } from "./components/GameSelect";
 import { Modal } from "./Modal";
+import { ResearchPoints } from "./ResearchPoints";
+import { playerVehicleAverages } from "./player-vehicle-averages";
 import {
   statsDate,
   statsNumber as num,
@@ -23,7 +25,7 @@ import {
 } from "./player-stats-api";
 import type { PlayerProfile, PlayerVehicle } from "./player-stats-api";
 import { usePlayerRead } from "./player-rankings-api";
-import type { OwnedGarage, PlayerDetails } from "./player-rankings-api";
+import type { OwnedGarage, PlayerDetails, PlayerResearchPoints } from "./player-rankings-api";
 import { compactSilver, savedVehiclePageSize, saveVehiclePageSize } from "./player-number-format";
 import { PlayerVehiclePagination } from "./PlayerVehicleCards";
 import { statsCountryMatches, statsCountryLabel } from "./stats-country";
@@ -304,6 +306,24 @@ export function PlayerVehicleDetails({
   close: () => void;
   inline?: boolean;
 }) {
+  const earnings = usePlayerRead<PlayerResearchPoints>(
+    profile,
+    "research-points",
+    vehicle.researchPoints == null && vehicle.battles != null,
+  );
+  const incomeRecord = earnings.data?.vehicles.find(
+    (row) => row.id === vehicle.id && row.mode === vehicle.mode,
+  );
+  const researchPoints = vehicle.researchPoints ?? incomeRecord?.researchPoints ?? null;
+  const averages = playerVehicleAverages(
+    vehicle,
+    researchPoints,
+    vehicle.researchPoints != null ? vehicle.battles : (incomeRecord?.battles ?? null),
+  );
+  const averageText = (value: number | null) =>
+    value == null
+      ? "—"
+      : value.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const content = (
     <div className="wt-owned-content">
       <div className="wt-vehicle-record-identity">
@@ -346,14 +366,47 @@ export function PlayerVehicleDetails({
                 <strong>{value}</strong>
               </div>
             ))}
+            <div>
+              <span>场均击杀</span>
+              <strong>{averageText(averages.killsPerBattle)}</strong>
+            </div>
+            <div>
+              <span>场均研发</span>
+              <strong>
+                <ResearchPoints>{averageText(averages.researchPerBattle)}</ResearchPoints>
+              </strong>
+            </div>
           </div>
-          <p className="wt-vehicle-record-silver">
-            <img src={statsSilverIcon} alt="银狮" />
-            累计银狮{" "}
-            <strong title={statsSilver(vehicle.silverLions)}>
-              {compactSilver(vehicle.silverLions)}
-            </strong>
-          </p>
+          <div className="wt-vehicle-record-earnings">
+            <p className="wt-vehicle-record-silver">
+              <img src={statsSilverIcon} alt="银狮" />
+              累计银狮{" "}
+              <strong title={statsSilver(vehicle.silverLions)}>
+                {compactSilver(vehicle.silverLions)}
+              </strong>
+            </p>
+            <p
+              className="wt-vehicle-record-research"
+              title="官方载具累计战绩统计，不代表当前目标已投入的研发点。"
+            >
+              累计研发点
+              <strong title={researchPoints == null ? undefined : num(researchPoints)}>
+                {researchPoints == null && earnings.busy ? (
+                  "读取中…"
+                ) : (
+                  <ResearchPoints>{compactSilver(researchPoints)}</ResearchPoints>
+                )}
+              </strong>
+            </p>
+          </div>
+          {researchPoints == null && earnings.error && (
+            <output className="calc-note">
+              研发点收益读取失败{" "}
+              <button className="quiet-button" onClick={earnings.retry}>
+                重试
+              </button>
+            </output>
+          )}
         </>
       )}
     </div>

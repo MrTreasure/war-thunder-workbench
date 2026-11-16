@@ -2775,3 +2775,8 @@ a.wt-record-vehicle:focus-visible { outline: 2px solid var(--wt-record-gold); ou
 .wt-player-avatar-framed { border-color: transparent; background: transparent; border-radius: 0; overflow: visible; }
 .wt-player-avatar-framed .wt-player-avatar-portrait { inset: 8.5%; border-radius: 3px; }
 .wt-player-avatar > img.wt-player-avatar-frame { object-fit: contain; z-index: 1; pointer-events: none; }
+
+.wt-vehicle-record-earnings { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-block: 18px; }
+.wt-vehicle-record-earnings > .wt-vehicle-record-silver { margin: 0 !important; }
+.wt-vehicle-record-research { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--wt-record-muted); }
+.wt-vehicle-record-research strong { color: var(--wt-ink); }
