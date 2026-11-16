@@ -1,6 +1,11 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import type { RefObject } from "react";
-import { beginTreePinch, updateTreePinch, treePinchScroll } from "./tree-pinch";
+import {
+  beginTreePinch,
+  updateTreePinch,
+  treePinchScroll,
+  createTreePinchQueue,
+} from "./tree-pinch";
 import type { TreePinch, TreePinchView, TreeTouchPoint } from "./tree-pinch";
 
 function positionTree(frame: HTMLElement | null, view: TreePinchView | null) {
@@ -40,20 +45,36 @@ export function useTreePinch(
     let pinch: TreePinch | null = null;
     let consumed = false;
     let last: TreeTouchPoint | null = null;
-    let animation = 0;
+    let finishAnimation = 0;
     let blockedUntil = 0;
+    const queue = createTreePinchQueue(
+      (view) => {
+        pending.current = view;
+        if (Math.abs(view.zoom - currentZoom.current) < 0.00001) {
+          positionTree(frame, view);
+          pending.current = null;
+        } else setZoom(view.zoom);
+      },
+      {
+        request: (callback) => requestAnimationFrame(callback),
+        cancel: (handle) => cancelAnimationFrame(handle),
+      },
+    );
     const touches = (event: TouchEvent) =>
       Array.from(event.touches)
         .filter((touch) => touch.target instanceof Node && frame.contains(touch.target))
+        .sort((a, b) => a.identifier - b.identifier)
         .map((touch) => ({ x: touch.clientX, y: touch.clientY }));
     const start = (event: TouchEvent) => {
-      cancelAnimationFrame(animation);
+      queue.clear();
+      cancelAnimationFrame(finishAnimation);
       const points = touches(event);
       const canvas = frame.querySelector<HTMLElement>(".canvas-space");
       if (points.length < 2 || !canvas) {
         pinch = null;
         last = points[0] || null;
         if (!consumed) blockedUntil = 0;
+        if (!consumed) frame.removeAttribute("data-tree-pinching");
         return;
       }
       const rect = canvas.getBoundingClientRect();
@@ -76,14 +97,7 @@ export function useTreePinch(
         if (event.cancelable) event.preventDefault();
         const view = updateTreePinch(pinch, points[0], points[1]);
         if (!view) return;
-        cancelAnimationFrame(animation);
-        animation = requestAnimationFrame(() => {
-          pending.current = view;
-          if (Math.abs(view.zoom - currentZoom.current) < 0.00001) {
-            positionTree(frame, view);
-            pending.current = null;
-          } else setZoom(view.zoom);
-        });
+        queue.push(view);
       } else if (consumed && points.length === 1) {
         // A pinch's remaining finger continues panning until it is lifted.
         if (event.cancelable) event.preventDefault();
@@ -100,11 +114,31 @@ export function useTreePinch(
     const end = (event: TouchEvent) => {
       const points = touches(event);
       if (consumed) blockedUntil = performance.now() + 400;
-      start(event);
+      if (points.length >= 2) {
+        start(event);
+        return;
+      }
+      queue.flush();
+      pinch = null;
+      last = points[0] || null;
       if (points.length === 0) {
         consumed = false;
-        frame.removeAttribute("data-tree-pinching");
+        finishAnimation = requestAnimationFrame(() => {
+          finishAnimation = requestAnimationFrame(() =>
+            frame.removeAttribute("data-tree-pinching"),
+          );
+        });
       }
+    };
+    const cancel = () => {
+      queue.clear();
+      cancelAnimationFrame(finishAnimation);
+      pending.current = null;
+      pinch = null;
+      consumed = false;
+      last = null;
+      blockedUntil = performance.now() + 400;
+      frame.removeAttribute("data-tree-pinching");
     };
     const click = (event: MouseEvent) => {
       if (event.detail !== 0 && performance.now() < blockedUntil) {
@@ -115,16 +149,17 @@ export function useTreePinch(
     frame.addEventListener("touchstart", start, { passive: false });
     frame.addEventListener("touchmove", move, { passive: false });
     frame.addEventListener("touchend", end);
-    frame.addEventListener("touchcancel", end);
+    frame.addEventListener("touchcancel", cancel);
     frame.addEventListener("click", click, true);
     return () => {
-      cancelAnimationFrame(animation);
+      queue.clear();
+      cancelAnimationFrame(finishAnimation);
       pending.current = null;
       frame.removeAttribute("data-tree-pinching");
       frame.removeEventListener("touchstart", start);
       frame.removeEventListener("touchmove", move);
       frame.removeEventListener("touchend", end);
-      frame.removeEventListener("touchcancel", end);
+      frame.removeEventListener("touchcancel", cancel);
       frame.removeEventListener("click", click, true);
     };
   }, [viewport, setZoom, setAutoZoom, enabled, identity]);

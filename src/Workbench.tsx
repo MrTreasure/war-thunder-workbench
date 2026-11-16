@@ -14,11 +14,12 @@ import { useAccountWorkspace } from "./workspace-context";
 import { vehicleDisplayName } from "./vehicle-display-name";
 import { GameSelect } from "./components/GameSelect";
 import { Component, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { CartItem, Catalog, CatalogIndex, DataManifest, CountryPayload, Mode } from "./models";
 import { TreeCanvas, treeLayout, modes } from "./TreeCanvas";
 import { useTreePinch } from "./use-tree-pinch";
+import { TREE_MIN_ZOOM, TREE_MAX_ZOOM, fitTreeZoom, stepTreeZoom } from "./tree-pinch";
 import { indexTree } from "./planner";
 import { VehicleCalculator } from "./VehicleCalculator";
 import { ModificationCalculator } from "./Modifications";
@@ -200,8 +201,8 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
         object(value) &&
         typeof value.zoom === "number" &&
         Number.isFinite(value.zoom) &&
-        value.zoom >= 0.5 &&
-        value.zoom <= 1.4 &&
+        value.zoom >= TREE_MIN_ZOOM &&
+        value.zoom <= TREE_MAX_ZOOM &&
         typeof value.autoZoom === "boolean",
     ),
   );
@@ -313,16 +314,13 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   );
   useEffect(() => {
     const frame = viewport.current;
-    if (!frame || !tree || !autoZoom) return;
-    const fit = () =>
-      setZoom(
-        Math.max(0.5, Math.min(1, (frame.clientWidth - 24) / treeLayout(tree, expanded).width)),
-      );
+    if (!frame || !tree || !autoZoom || page !== "tree") return;
+    const fit = () => setZoom(fitTreeZoom(frame.clientWidth, treeLayout(tree, expanded).width));
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(frame);
     return () => observer.disconnect();
-  }, [tree, expanded, autoZoom]);
+  }, [tree, expanded, autoZoom, page]);
   const indexed = useMemo(() => indexTree(tree), [tree]);
   const all =
     tree?.ranks
@@ -529,27 +527,40 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const treePage = (
     <div className={`app-shell ${fallbackFull ? "fullscreen-fallback" : ""}`}>
       <section className="workbench-header" aria-label="科技树筛选与操作">
-        <button
-          ref={mobileToolsToggle}
-          className="mobile-tools-toggle"
-          aria-expanded={mobileToolsOpen}
-          aria-controls="tree-tools"
-          onClick={() => {
-            setMobileToolsOpen(!mobileToolsOpen);
-            setShowResults(false);
-            if (countryPicker.current) countryPicker.current.open = false;
-          }}
-        >
-          <span>
-            <strong>筛选与操作</strong>
-            <small>
-              {P.countries[country] || "选择国家"} · {P.categories[category]} · {mode.toUpperCase()}
-              {query ? ` · 搜索：${query}` : filter !== "all" ? " · 已筛选" : ""}
-            </small>
-          </span>
-          <span className="mobile-tools-label">{mobileToolsOpen ? "收起" : "展开"}</span>
-          <Chevron className="mobile-tools-chevron" />
-        </button>
+        <div className="mobile-tree-controls">
+          <Link
+            to="/home"
+            preload={false}
+            className="mobile-tree-back"
+            aria-label="返回我的工作台"
+            title="返回我的工作台"
+          >
+            <Chevron />
+            <span>返回</span>
+          </Link>
+          <button
+            ref={mobileToolsToggle}
+            className="mobile-tools-toggle"
+            aria-expanded={mobileToolsOpen}
+            aria-controls="tree-tools"
+            onClick={() => {
+              setMobileToolsOpen(!mobileToolsOpen);
+              setShowResults(false);
+              if (countryPicker.current) countryPicker.current.open = false;
+            }}
+          >
+            <span>
+              <strong>筛选与操作</strong>
+              <small>
+                {P.countries[country] || "选择国家"} · {P.categories[category]} ·{" "}
+                {mode.toUpperCase()}
+                {query ? ` · 搜索：${query}` : filter !== "all" ? " · 已筛选" : ""}
+              </small>
+            </span>
+            <span className="mobile-tools-label">{mobileToolsOpen ? "收起" : "展开"}</span>
+            <Chevron className="mobile-tools-chevron" />
+          </button>
+        </div>
         <div className="tool-panel" id="tree-tools" data-expanded={mobileToolsOpen}>
           <nav className="control-row" aria-label="国家与军种">
             <div className="nation-picker">
@@ -692,10 +703,10 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
               <div className="zoom-control">
                 <button
                   aria-label="缩小"
-                  disabled={zoom <= 0.5}
+                  disabled={zoom <= TREE_MIN_ZOOM}
                   onClick={() => {
                     setAutoZoom(false);
-                    setZoom((value) => Math.max(0.5, Math.round((value - 0.1) * 10) / 10));
+                    setZoom((value) => stepTreeZoom(value, -0.1));
                   }}
                 >
                   −
@@ -719,10 +730,10 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                 </button>
                 <button
                   aria-label="放大"
-                  disabled={zoom >= 1.4}
+                  disabled={zoom >= TREE_MAX_ZOOM}
                   onClick={() => {
                     setAutoZoom(false);
-                    setZoom((value) => Math.min(1.4, Math.round((value + 0.1) * 10) / 10));
+                    setZoom((value) => stepTreeZoom(value, 0.1));
                   }}
                 >
                   ＋

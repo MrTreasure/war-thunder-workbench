@@ -12,7 +12,7 @@ export function AppHeader() {
     select: (state) => workbenchPage(state.location.pathname),
   });
   return (
-    <header className="app-header">
+    <header className="app-header" data-page={page}>
       <div className="app-header-inner">
         <div className="app-identity">
           <Link
