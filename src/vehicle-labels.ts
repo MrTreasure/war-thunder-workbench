@@ -1,6 +1,7 @@
 import { t, getLocale } from "./i18n/core";
 import type { Mode, Vehicle } from "./models";
 import { compactResearchPoints } from "./research-number-format";
+import { battleRating } from "./battle-rating";
 export const modes: Record<Mode, string> = { ab: "街机", rb: "历史", sb: "全真" };
 export const matchesVehicleFilter = (unit: Vehicle, filter: string) =>
   filter === "all" ||
@@ -12,8 +13,8 @@ export const matchesVehicleFilter = (unit: Vehicle, filter: string) =>
   (filter === "other" && !unit.premium && unit.kind !== "squadron") ||
   (!["research", "special"].includes(filter) && unit.kind === filter);
 export const rating = (unit: { br?: Vehicle["br"] }, mode: Mode | "trb" | "tsb") => {
-  const value = unit.br?.[mode];
-  return typeof value === "number" && value >= 0 ? (value / 3 + 1).toFixed(1) : "—";
+  const value = battleRating(unit.br?.[mode]);
+  return value == null ? "—" : value.toFixed(1);
 };
 export const rpText = (unit: Vehicle) =>
   unit.rp === undefined

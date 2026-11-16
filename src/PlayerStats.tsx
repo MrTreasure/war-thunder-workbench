@@ -1,3 +1,5 @@
+import { PlayerDataAnalysis } from "./PlayerDataAnalysis";
+import { ValuationLeaderboard } from "./ValuationLeaderboard";
 import { PlayerRecentMatches } from "./PlayerRecentMatches";
 import { useLocale } from "./i18n/react";
 import { t, localize } from "./i18n/core";
@@ -183,6 +185,7 @@ export function PlayerStats() {
     ...detailVehicles.get(`${v.mode}:${v.id}`),
   }));
   const displayProfile = profile ? { ...profile, vehicles: effectiveVehicles } : null;
+  const [valuationBoardOpen, setValuationBoardOpen] = useState(false);
   const [selectedVehicle, setSelectedVehicle] = useState<PlayerVehicle | null>(null);
   const [vehicleShare, setVehicleShare] = useState<{
     profile: PlayerProfile;
@@ -804,6 +807,7 @@ export function PlayerStats() {
     busyAction === "report" || !!(report && ["queued", "running"].includes(report.status));
   return (
     <div className="wt-record-page">
+      {valuationBoardOpen && <ValuationLeaderboard close={() => setValuationBoardOpen(false)} />}
       <header className="wt-record-page-title">
         <div>
           <h1>
@@ -832,6 +836,13 @@ export function PlayerStats() {
           <p>{t("查看生涯表现和官方排位，生成你的个人战报。")}</p>
         </div>
         <div className="wt-record-account">
+          <button
+            type="button"
+            className="wt-record-link"
+            onClick={() => setValuationBoardOpen(true)}
+          >
+            {t("估值排行")}
+          </button>
           {localize(
             session ? (
               <ExtraQueryCredits
@@ -1161,6 +1172,7 @@ export function PlayerStats() {
                     ),
                   },
                   { value: "recent", label: t("最近战绩") },
+                  { value: "analysis", label: t("数据分析") },
                 ]}
                 onValueChange={changeTab}
               />
@@ -1210,7 +1222,13 @@ export function PlayerStats() {
                 active={tab === "rankings"}
               />
               {localize(
-                tab === "recent" ? (
+                tab === "analysis" ? (
+                  <PlayerDataAnalysis
+                    key={`analysis:${profile.uid}`}
+                    profile={displayProfile!}
+                    mode={mode}
+                  />
+                ) : tab === "recent" ? (
                   <PlayerRecentMatches
                     key={`${identityVersion}:${profile.snapshotId}:${profile.uid}`}
                     profile={profile}

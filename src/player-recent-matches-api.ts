@@ -53,9 +53,9 @@ export type RecentMatchDetails = {
   researchPoints: null;
   silverLions: null;
 };
-const preview = import.meta.env.VITE_WT_CATALOG_SOURCE === "preview";
+// Replays use the shared read-only service; catalog channels do not select API services.
 const recentPath = (snapshot: string) =>
-  `${preview ? "recent-matches-preview/" : ""}players/${encodeURIComponent(snapshot)}/recent-matches`;
+  `recent-matches/players/${encodeURIComponent(snapshot)}/recent-matches`;
 export async function readRecentMatches(
   snapshot: string,
   uid: string,

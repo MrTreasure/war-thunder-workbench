@@ -44,7 +44,7 @@ export function PlayerAccountFacts({
               <button
                 type="button"
                 aria-pressed={showHours}
-                aria-label={showHours ? t("切换为服役年数") : t("切换为精确小时数")}
+                aria-label={showHours ? t("切换为服役年数") : t("切换为小时数")}
                 title={t(
                   "按官方已返回的各玩法、各模式载具使用时长合计，每天 8 小时、每年 365 天折算；点击切换年数与小时数。不含排队时间，不代表客户端在线或 Steam 运行时间。",
                 )}
@@ -56,7 +56,7 @@ export function PlayerAccountFacts({
                         style: "unit",
                         unit: "hour",
                         unitDisplay: "long",
-                        maximumFractionDigits: 4,
+                        maximumFractionDigits: 0,
                       }).format(hours)
                     : years > 0 && years < 0.01
                       ? t("不足 0.01 年")
