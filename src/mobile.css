@@ -2,21 +2,67 @@
  * C=collapsible-tools+single-column-dialogs · D=disclosure-feedback · E=matte · SOUL=7 SPECTACLE=1 DENSITY=7 */
 /* One set of controls serves both layouts; CSS controls visibility at the breakpoint. */
 @media (max-width: 800px), (max-width: 1100px) and (pointer: coarse) {
+  .app-header .app-identity,
   .app-header .creator-promo,
-  .app-header .app-repository-link {
+  .app-header .app-repository-link,
+  .app-header .app-header-actions .wt-feedback-trigger,
+  .workbench-layout > .wt-app-footer {
     display: none;
   }
   .app-header .app-header-inner {
-    grid-template-columns: 44px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 8px;
   }
-  .app-header .mobile-page-navigation {
-    grid-column: 2;
+  .app-header .app-header-inner > .mobile-page-navigation {
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    align-items: center;
+    gap: 4px;
+    height: 44px;
+    min-width: 0;
+    width: 100%;
+  }
+  .app-header .mobile-page-navigation > .wt-select {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 44px;
+    height: 44px;
+    padding-inline: 6px;
+    gap: 4px;
+    font-size: 14px;
+    text-align: start;
+  }
+  .app-header .mobile-page-navigation > .wt-mobile-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .wt-more-tools > button.wt-mobile-feedback {
+    display: flex;
   }
   .app-header .app-header-actions {
-    grid-column: 3;
+    grid-column: 2;
+    grid-row: 1;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .app-header .app-header-actions .wt-language-control .wt-language-select.wt-select {
+    width: 56px;
+    min-width: 56px;
+    padding-inline: 4px;
+    gap: 4px;
+  }
+  .app-header .wt-language-select .wt-language-flag {
+    display: none;
   }
   .app-header .app-header-actions .wt-account-trigger {
-    max-width: clamp(104px, 34vw, 160px);
+    max-width: clamp(88px, 28vw, 128px);
     min-width: 0;
   }
   .app-header .wt-account-trigger > .wt-account-name {
@@ -4364,18 +4410,21 @@
 /* My workbench dashboard. Higher specificity preserves these rules after lazy page CSS. */
 @media (max-width: 800px) {
   .workbench-content .wt-home {
-    padding: 20px 16px;
+    padding: 16px 12px 24px;
   }
   .workbench-content .wt-home-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
+    margin-bottom: 16px;
   }
   .workbench-content .wt-home-shortcuts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
   }
   .workbench-content .wt-home-shortcuts a {
-    padding: 14px;
+    padding: 12px;
   }
   .workbench-content .wt-home-grid {
     grid-template-columns: minmax(0, 1fr);

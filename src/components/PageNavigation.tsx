@@ -33,7 +33,9 @@ function ToolsPlus() {
 }
 export function PageNavigation({
   page,
+  onFeedback,
 }: {
+  onFeedback: () => void;
   page:
     | "home"
     | "tree"
@@ -189,6 +191,17 @@ export function PageNavigation({
                 <span aria-hidden="true">→</span>
               </Link>
             ))}
+            <button
+              type="button"
+              className="wt-mobile-feedback"
+              onClick={() => {
+                setMenu(null);
+                onFeedback();
+              }}
+            >
+              {t("我要反馈")}
+              <span aria-hidden="true">→</span>
+            </button>
           </div>,
           document.body,
         )}

@@ -5,11 +5,17 @@ import { useRouterState } from "@tanstack/react-router";
 import { Modal } from "./Modal";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { statsRequest } from "./player-stats-api";
-export function UserFeedback() {
+
+export function UserFeedback({
+  open,
+  setOpen,
+}: {
+  open: boolean;
+  setOpen: (value: boolean) => void;
+}) {
   useLocale();
   const account = useWorkbenchAccount();
   const path = useRouterState({ select: (state) => state.location.pathname });
-  const [open, setOpen] = useState(false);
   return (
     <>
       <button type="button" className="wt-feedback-trigger" onClick={() => setOpen(true)}>
