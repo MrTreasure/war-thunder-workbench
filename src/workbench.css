@@ -373,6 +373,12 @@ kbd {
   position: relative;
   margin-inline: auto;
 }
+.tree-viewport[data-tree-gestures="true"] {
+  touch-action: pan-x pan-y;
+}
+.tree-viewport[data-tree-pinching="true"] .canvas-space {
+  transition: none;
+}
 .canvas {
   position: relative;
   transform-origin: 0 0;

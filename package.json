@@ -23,7 +23,7 @@
     "refresh:prices": "node scripts/store-prices.mjs",
     "refresh:guides": "node scripts/extract-map-atlas.mjs",
     "refresh:collections": "node scripts/extract-map-collections.mjs",
-    "check": "pnpm run typecheck && pnpm run lint && pnpm run check:data && pnpm run check:map-editor && pnpm run check:map-routes && pnpm run check:platform-bootstrap && pnpm run check:image-cache && pnpm run check:sale-cart && pnpm run check:loadouts && pnpm run check:vehicle-compare && pnpm run check:video-library && pnpm run check:app-update && pnpm run check:comparison-purpose && pnpm run check:home",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run check:data && pnpm run check:map-editor && pnpm run check:map-routes && pnpm run check:platform-bootstrap && pnpm run check:image-cache && pnpm run check:sale-cart && pnpm run check:loadouts && pnpm run check:vehicle-compare && pnpm run check:video-library && pnpm run check:app-update && pnpm run check:comparison-purpose && pnpm run check:home && pnpm run check:tree-gestures",
     "check:vehicle-compare": "node --experimental-strip-types scripts/check-vehicle-compare.mjs",
     "benchmark:toolchain": "node scripts/benchmark-toolchain.mjs",
     "check:sale-cart": "node --experimental-strip-types scripts/check-sale-cart.mjs",
@@ -46,7 +46,8 @@
     "check:video-library": "node --experimental-strip-types scripts/check-video-analysis-library.mjs",
     "check:app-update": "node --experimental-strip-types scripts/check-app-update.mjs",
     "check:comparison-purpose": "node --experimental-strip-types scripts/check-comparison-purpose.mjs",
-    "check:home": "node scripts/check-home-dashboard.mjs && node scripts/check-home-watch.mjs && node --experimental-strip-types scripts/check-home-watch-totals.mjs"
+    "check:home": "node scripts/check-home-dashboard.mjs && node scripts/check-home-watch.mjs && node --experimental-strip-types scripts/check-home-watch-totals.mjs",
+    "check:tree-gestures": "node scripts/check-tree-gestures.mjs"
   },
   "dependencies": {
     "@noble/hashes": "2.4.0",

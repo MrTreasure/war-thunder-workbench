@@ -18,6 +18,7 @@ import { useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { CartItem, Catalog, CatalogIndex, DataManifest, CountryPayload, Mode } from "./models";
 import { TreeCanvas, treeLayout, modes } from "./TreeCanvas";
+import { useTreePinch } from "./use-tree-pinch";
 import { indexTree } from "./planner";
 import { VehicleCalculator } from "./VehicleCalculator";
 import { ModificationCalculator } from "./Modifications";
@@ -302,6 +303,14 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
     countryPicker = useRef<HTMLDetailsElement>(null),
     searchWrap = useRef<HTMLDivElement>(null);
   const tree = P.trees[category][country];
+  useTreePinch(
+    viewport,
+    zoom,
+    setZoom,
+    setAutoZoom,
+    page === "tree" && Boolean(tree),
+    `${country}:${category}`,
+  );
   useEffect(() => {
     const frame = viewport.current;
     if (!frame || !tree || !autoZoom) return;
@@ -777,7 +786,12 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
           </span>
         </div>
       </div>
-      <main className="viewport tree-viewport" ref={viewport} aria-label="可上下左右滚动的研发树">
+      <main
+        className="viewport tree-viewport"
+        ref={viewport}
+        data-tree-gestures={tree ? "true" : undefined}
+        aria-label="可上下左右滚动的研发树"
+      >
         {!country ? (
           <section className="nation-landing">
             <div className="nation-landing-copy">
