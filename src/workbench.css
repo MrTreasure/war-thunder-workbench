@@ -2026,28 +2026,58 @@ body {
   color: var(--wt-muted);
   font-size: 12px;
 }
-.wt-cart-research-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--wt-line);
-}
-.wt-cart-research-row > div {
-  min-width: 0;
-}
-.wt-cart-research-row > div > small {
-  display: block;
-  color: var(--wt-muted);
-  margin-top: 6px;
-}
-.wt-cart-research-row > strong {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
 .wt-cart-research-content pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-size: 12px;
+}
+
+/* finesse · component: research rank cards · register=product · tokens: inherited */
+.wt-research-rank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 228px), 1fr));
+  justify-items: start;
+  align-items: start;
+  gap: 18px 12px;
+  padding: 18px 0;
+}
+.wt-research-card {
+  display: grid;
+  gap: 12px;
+  max-width: 100%;
+  min-width: 0;
+}
+.wt-research-card-cost {
+  display: grid;
+  gap: 6px;
+  color: var(--wt-muted);
+  font-size: 12px;
+  width: 228px;
+  max-width: 100%;
+}
+.wt-research-card-cost input {
+  width: 100%;
+  min-width: 0;
+}
+.wt-research-rank-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 0 16px;
+  border-bottom: 1px solid var(--wt-line);
+  color: var(--wt-muted);
+  font-size: 12px;
+}
+.wt-research-rank-total > strong {
+  color: var(--wt-ink);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.wt-research-gate-premiums {
+  display: block;
+  margin-top: 4px;
+  color: var(--wt-muted);
+  font-size: 10px;
 }

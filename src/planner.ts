@@ -159,6 +159,7 @@ export function calculate(tree: Tree, options: Partial<Profile> = {}) {
         continue;
       }
       const count = () =>
+        // Purchased pack/GE/event vehicles count toward rank gates, without adding RP work.
         [...new Set([...owned, ...selected])].filter((id) => units.get(id)?.rankNumber === number)
           .length;
       while (count() < required) {
@@ -236,7 +237,8 @@ export function calculate(tree: Tree, options: Partial<Profile> = {}) {
     .filter((rank) => rankNumber(rank.rank) < target.rankNumber)
     .map((rank) => {
       const number = rankNumber(rank.rank),
-        have = [...owned].filter((id) => units.get(id)!.rankNumber === number).length;
+        ownedAtRank = [...owned].filter((id) => units.get(id)!.rankNumber === number),
+        have = ownedAtRank.length;
       const added = rows.filter((row) => row.unit.rankNumber === number).length;
       const required = options.gates?.[rank.rank];
       return {
@@ -245,6 +247,8 @@ export function calculate(tree: Tree, options: Partial<Profile> = {}) {
         next: ranks[number],
         required,
         have,
+        havePack: ownedAtRank.filter((id) => units.get(id)!.kind === "pack").length,
+        haveGold: ownedAtRank.filter((id) => units.get(id)!.kind === "gold").length,
         added,
         alreadyOpen: number < unlocked || owned.has(target.id),
         needed: rows.some((row) => row.unit.rankNumber > number) && number >= unlocked,

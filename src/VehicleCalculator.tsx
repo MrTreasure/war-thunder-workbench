@@ -1,8 +1,10 @@
 import { VehicleTile } from "./VehicleTile";
+import { ResearchRankGroup } from "./ResearchRankGroup";
+import { researchRankGroups } from "./research-ranks";
 import { useAccountWorkspace } from "./workspace-context";
 import { vehicleDisplayName } from "./vehicle-display-name";
 import { GameSelect } from "./components/GameSelect";
-import { Fragment, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { CartItem, Catalog, Profile, Tree } from "./models";
 import { branchOwned, calculate, indexTree, prerequisitePath, rankNumber } from "./planner";
 import { OwnedVehicleImport } from "./OwnedVehicleImport";
@@ -152,6 +154,9 @@ export function VehicleCalculator({
     [state.owned, state.ownedImport, binding, country, category, index],
   );
   const result = useMemo(() => calculate(tree, { ...state, owned }), [tree, state, owned]);
+  const rankGroups = researchRankGroups(
+    result.rows.map((row) => ({ ...row, rank: row.unit.rank })),
+  );
   const ancestors = useMemo(() => prerequisitePath(index, state.target), [index, state.target]);
   const reached = [...ancestors, index.units.get(state.target)!]
     .filter((unit) => owned.includes(unit.id))
@@ -699,77 +704,65 @@ export function VehicleCalculator({
               </button>
             </div>
             {result.rows.length > 0 ? (
-              <div className={`vehicle-route-list ${editingCosts ? "is-editing" : ""}`}>
-                <div className="vehicle-route-row is-header">
-                  <span>已有</span>
-                  <span>研发顺序 / 用途</span>
-                  {editingCosts && <span>基础 RP</span>}
-                  <span>待研 RP</span>
-                </div>
-                {result.rows.map((row, i) => (
-                  <Fragment key={row.unit.id}>
-                    {(i === 0 || result.rows[i - 1].unit.rank !== row.unit.rank) && (
-                      <h4 className="wt-research-rank-heading">
-                        <span>{row.unit.rank} 级</span>
-                        <span>
-                          {result.rows.filter((entry) => entry.unit.rank === row.unit.rank).length}{" "}
-                          辆
-                        </span>
-                      </h4>
-                    )}
-                    <div
-                      className={`vehicle-route-row ${row.reason === "目标载具" ? "is-target" : ""}`}
-                      key={row.unit.id}
-                    >
-                      <input
-                        type="checkbox"
-                        aria-label={`${vehicleDisplayName(row.unit.name)} 已拥有`}
-                        checked={false}
-                        onChange={() => {
-                          const next = { ...drafts };
-                          delete next[row.unit.id];
-                          setDrafts(next);
-                          update({ owned: [...state.owned, row.unit.id] });
-                        }}
-                      />
-                      <span className="wt-research-tile-entry">
+              <div className="wt-research-rank-list">
+                {rankGroups.map((group) => (
+                  <ResearchRankGroup
+                    key={group.rank}
+                    rank={group.rank}
+                    count={group.entries.length}
+                    rp={
+                      group.entries.some(
+                        (row) =>
+                          Object.hasOwn(drafts, row.unit.id) ||
+                          (invalidProgress && row.unit.id === state.target),
+                      )
+                        ? null
+                        : group.rp
+                    }
+                  >
+                    {group.entries.map((row) => (
+                      <div className="wt-research-card" key={row.unit.id} title={row.reason}>
                         <VehicleTile unit={row.unit} catalog={catalog} showRank />
-                        <small>
-                          {i + 1}. {row.reason}
-                        </small>
-                      </span>
-                      {editingCosts && (
-                        <input
-                          aria-label={`${vehicleDisplayName(row.unit.name)} 完整基础 RP`}
-                          type="number"
-                          min="0"
-                          max="10000000"
-                          step="1"
-                          placeholder="填写 RP"
-                          value={drafts[row.unit.id] ?? row.baseRp ?? ""}
-                          onChange={(e) => setDrafts({ ...drafts, [row.unit.id]: e.target.value })}
-                          onBlur={(e) => {
-                            if (
-                              /^\d+$/.test(e.target.value) &&
-                              integer(Number(e.target.value)) &&
-                              Number(e.target.value) <= 10_000_000
-                            ) {
-                              const next = { ...drafts };
-                              delete next[row.unit.id];
-                              setDrafts(next);
-                              update({
-                                costs: { ...state.costs, [row.unit.id]: Number(e.target.value) },
-                              });
-                            }
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter") e.currentTarget.blur();
-                          }}
-                        />
-                      )}
-                      <strong>{row.rp === null ? "待填" : format(row.rp)}</strong>
-                    </div>
-                  </Fragment>
+                        {editingCosts && (
+                          <label className="wt-research-card-cost">
+                            基础 RP
+                            <input
+                              aria-label={`${vehicleDisplayName(row.unit.name)} 完整基础 RP`}
+                              type="number"
+                              min="0"
+                              max="10000000"
+                              step="1"
+                              placeholder="填写 RP"
+                              value={drafts[row.unit.id] ?? row.baseRp ?? ""}
+                              onChange={(e) =>
+                                setDrafts({ ...drafts, [row.unit.id]: e.target.value })
+                              }
+                              onBlur={(e) => {
+                                if (
+                                  /^\d+$/.test(e.target.value) &&
+                                  integer(Number(e.target.value)) &&
+                                  Number(e.target.value) <= 10_000_000
+                                ) {
+                                  const next = { ...drafts };
+                                  delete next[row.unit.id];
+                                  setDrafts(next);
+                                  update({
+                                    costs: {
+                                      ...state.costs,
+                                      [row.unit.id]: Number(e.target.value),
+                                    },
+                                  });
+                                }
+                              }}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") e.currentTarget.blur();
+                              }}
+                            />
+                          </label>
+                        )}
+                      </div>
+                    ))}
+                  </ResearchRankGroup>
                 ))}
               </div>
             ) : (
@@ -803,7 +796,19 @@ export function VehicleCalculator({
                   <span>
                     {gate.rank} → {gate.next}
                   </span>
-                  <span>{gate.have}</span>
+                  <span>
+                    {gate.have}
+                    {(gate.havePack > 0 || gate.haveGold > 0) && (
+                      <small className="wt-research-gate-premiums">
+                        {[
+                          gate.havePack > 0 ? `礼包 ${gate.havePack}` : "",
+                          gate.haveGold > 0 ? `金鹰 ${gate.haveGold}` : "",
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </small>
+                    )}
+                  </span>
                   <span>{gate.added}</span>
                   <span>
                     {gate.alreadyOpen

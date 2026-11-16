@@ -4564,13 +4564,6 @@
   .wt-cart-research-content {
     padding: 14px;
   }
-  .wt-cart-research-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-  .wt-cart-research-row > strong {
-    justify-self: end;
-  }
   .wt-tree-garage-sync > button {
     min-height: 44px;
   }

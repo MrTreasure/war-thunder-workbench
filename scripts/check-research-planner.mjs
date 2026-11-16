@@ -1,0 +1,102 @@
+import assert from "node:assert/strict";
+import { calculate } from "../src/planner.ts";
+import { researchRankGroups } from "../src/research-ranks.ts";
+
+const node = (id, rank, { kind = "research", req = null, rp = 100, nodeId = id } = {}) => ({
+  id: nodeId,
+  req,
+  members: [
+    { id, rank, kind, req, rp, name: id, side: kind === "research" ? "research" : "special" },
+  ],
+});
+const tree = {
+  ranks: [
+    {
+      rank: "I",
+      research: [node("starter", "I"), node("extra1", "I"), node("extra2", "I", { rp: 200 })],
+      special: [
+        node("pack", "I", { kind: "pack", rp: 0 }),
+        node("gold", "I", { kind: "gold", rp: 0, nodeId: "gold_alias" }),
+        node("not_owned_pack", "I", { kind: "pack", rp: 0 }),
+      ],
+    },
+    { rank: "II", research: [node("target", "II", { req: "starter", rp: 1000 })], special: [] },
+    { rank: "III", research: [], special: [node("high_pack", "III", { kind: "pack", rp: 0 })] },
+  ],
+};
+const options = { target: "target", gates: { I: 3, II: 1 } };
+const withPremiums = calculate(tree, {
+  ...options,
+  owned: ["starter", "pack", "gold", "gold_alias", "pack", "foreign_country_vehicle"],
+});
+assert.deepEqual(withPremiums.errors, []);
+assert.equal(withPremiums.total, 1000);
+assert.deepEqual(
+  withPremiums.rows.map((row) => row.unit.id),
+  ["target"],
+);
+const gate = withPremiums.gates.find((gate) => gate.rank === "I");
+assert.equal(
+  gate.have,
+  3,
+  "Owned packs and gold vehicles count, aliases and repeated IDs count once",
+);
+assert.equal(gate.havePack, 1);
+assert.equal(gate.haveGold, 1);
+assert.equal(
+  gate.added,
+  0,
+  "No extra research is needed when owned premium vehicles fill the gate",
+);
+
+const withoutPremiums = calculate(tree, { ...options, owned: ["starter"] });
+assert.equal(withoutPremiums.total, 1300);
+assert.equal(withoutPremiums.gates[0].have, 1);
+assert.equal(withoutPremiums.gates[0].added, 2);
+assert(
+  withoutPremiums.rows.every((row) => row.unit.side === "research"),
+  "Unowned premiums must never be chosen as RP filler",
+);
+const highPremium = calculate(tree, { ...options, owned: ["starter", "high_pack"] });
+assert.equal(
+  highPremium.unlocked,
+  1,
+  "Owning a high-rank pack does not unlock regular research ranks",
+);
+assert.equal(highPremium.total, 1300, "Only vehicles of the required rank contribute to its gate");
+
+const entries = [
+  { id: "b", rank: "II", rp: 400 },
+  { id: "a", rank: "I", rp: 0 },
+  { id: "c", rank: "II", rp: 600 },
+  { id: "unknown", rank: "III", rp: null },
+];
+const snapshot = JSON.stringify(entries);
+const groups = researchRankGroups(entries);
+assert.deepEqual(
+  groups.map(({ rank, rp }) => [rank, rp]),
+  [
+    ["I", 0],
+    ["II", 1000],
+    ["III", null],
+  ],
+);
+assert.deepEqual(
+  groups[1].entries.map(({ id }) => id),
+  ["b", "c"],
+  "Keep the saved research order within each rank",
+);
+assert.equal(JSON.stringify(entries), snapshot, "Grouping must not alter saved quotations");
+const progressed = calculate(tree, {
+  ...options,
+  owned: ["starter", "pack", "gold"],
+  progress: 150,
+});
+assert.equal(
+  researchRankGroups(progressed.rows.map((row) => ({ rank: row.unit.rank, rp: row.rp })))[0].rp,
+  850,
+  "Rank subtotals use remaining RP, including target progress",
+);
+console.log(
+  "Research ranks verified: remaining RP subtotals, unknown costs, stable snapshots, pack/GE ownership, alias deduplication and rank gates.",
+);
