@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import { playerBRAnalysis, heatLevel } from "../src/player-br-analysis.ts";
+const row = (id, overrides = {}, br = 10.3, country = "china") => ({
+  country, br, vehicle: { id, name: id, mode: "rb", category: "ground", battles: 10, wins: 8,
+    knownKills: 20, deaths: 5, kd: 4, partialKills: false, ...overrides },
+});
+const records = [row("one"), row("two", { battles: 90, wins: 27, knownKills: 10, deaths: 15, kd: 2 / 3 }),
+  row("one"), row("ab", { mode: "ab" }), row("air", { category: "aviation" }, 12.7),
+  row("unknown", {}, null), row("unknown-country", {}, 4, "")];
+const result = playerBRAnalysis(records, "rb", "ground");
+assert.equal(result.cells.length, 1);
+assert.equal(result.cells[0].vehicles.length, 2);
+assert.equal(result.cells[0].winRate, 35);
+assert.equal(result.cells[0].kd, 1.5);
+assert.equal(result.cells[0].battles, 100);
+assert.equal(result.unmatched, 2);
+assert.deepEqual(playerBRAnalysis(records, "rb", "all").brs, [10.3, 12.7]);
+assert.equal(playerBRAnalysis([row("country", {}, 10.3, "usa"), row("other")], "rb", "all").cells.length, 2);
+const unknown = playerBRAnalysis([row("x", { wins: null, knownKills: null, deaths: null })], "rb", "all").cells[0];
+assert.equal(unknown.winRate, null); assert.equal(unknown.kd, null);
+assert.equal(playerBRAnalysis([row("x", { deaths: 0 })], "rb", "all").cells[0].kd, "∞");
+assert.equal(playerBRAnalysis([row("x", { deaths: 0, knownKills: 0 })], "rb", "all").cells[0].kd, null);
+assert.equal(playerBRAnalysis([row("x", { partialKills: true })], "rb", "all").cells[0].kd, null);
+assert.equal(playerBRAnalysis([row("x", { wins: 11 })], "rb", "all").cells[0].winRate, null);
+assert.equal(heatLevel(null, "kd"), null); assert.equal(heatLevel("∞", "kd"), 6);
+assert.equal(heatLevel(50, "winRate"), 3); assert.equal(heatLevel(0, "winRate"), 0);
+console.log("BR analysis passed: weighted counters, modes, branches, countries, deduplication, missing BR/counters, partial kills and zero deaths.");

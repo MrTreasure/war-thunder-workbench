@@ -12,7 +12,10 @@ export const Route = createFileRoute("/_workbench/stats")({
       typeof search.uid === "string" && /^[0-9]{1,20}$/.test(search.uid) ? search.uid : undefined,
     player: typeof search.player === "string" ? search.player : undefined,
     view:
-      search.view === "report" || search.view === "rankings" || search.view === "recent"
+      search.view === "report" ||
+      search.view === "rankings" ||
+      search.view === "recent" ||
+      search.view === "analysis"
         ? search.view
         : undefined,
   }),

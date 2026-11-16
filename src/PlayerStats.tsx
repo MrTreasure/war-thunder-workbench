@@ -1,3 +1,5 @@
+import { PlayerDataAnalysis } from "./PlayerDataAnalysis";
+import { ValuationLeaderboard } from "./ValuationLeaderboard";
 import { PlayerRecentMatches } from "./PlayerRecentMatches";
 import { PlayerAvatar as Avatar } from "./PlayerAvatar";
 import { GameTip } from "./components/GameTip";
@@ -179,6 +181,7 @@ export function PlayerStats() {
     ...detailVehicles.get(`${v.mode}:${v.id}`),
   }));
   const displayProfile = profile ? { ...profile, vehicles: effectiveVehicles } : null;
+  const [valuationBoardOpen, setValuationBoardOpen] = useState(false);
   const [selectedVehicle, setSelectedVehicle] = useState<PlayerVehicle | null>(null);
   const [vehicleShare, setVehicleShare] = useState<{
     profile: PlayerProfile;
@@ -798,6 +801,7 @@ export function PlayerStats() {
     busyAction === "report" || !!(report && ["queued", "running"].includes(report.status));
   return (
     <div className="wt-record-page">
+      {valuationBoardOpen && <ValuationLeaderboard close={() => setValuationBoardOpen(false)} />}
       <header className="wt-record-page-title">
         <div>
           <h1>
@@ -826,6 +830,13 @@ export function PlayerStats() {
           <p>查看生涯表现和官方排位，生成你的个人战报。</p>
         </div>
         <div className="wt-record-account">
+          <button
+            type="button"
+            className="wt-record-link"
+            onClick={() => setValuationBoardOpen(true)}
+          >
+            估值排行
+          </button>
           {session ? (
             <ExtraQueryCredits session={session} refresh={refreshAccountSession} config={config} />
           ) : (
@@ -1045,6 +1056,7 @@ export function PlayerStats() {
                 profile={profile}
                 session={session}
                 onSessionChange={refreshSession}
+                onOpenLeaderboard={() => setValuationBoardOpen(true)}
               />
             </div>
             <div className="wt-record-source">
@@ -1089,6 +1101,7 @@ export function PlayerStats() {
                   ),
                 },
                 { value: "recent", label: "最近战绩" },
+                { value: "analysis", label: "数据分析" },
               ]}
               onValueChange={changeTab}
             />
@@ -1137,7 +1150,13 @@ export function PlayerStats() {
               mode={mode}
               active={tab === "rankings"}
             />
-            {tab === "recent" ? (
+            {tab === "analysis" ? (
+              <PlayerDataAnalysis
+                key={`analysis:${profile.uid}`}
+                profile={displayProfile!}
+                mode={mode}
+              />
+            ) : tab === "recent" ? (
               <PlayerRecentMatches
                 key={`${identityVersion}:${profile.snapshotId}:${profile.uid}`}
                 profile={profile}

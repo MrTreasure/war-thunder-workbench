@@ -1,3 +1,4 @@
+import { ValuationLeaderboardJoin } from "./ValuationLeaderboard";
 import { reportVehicleFlag } from "./report-vehicle-flag";
 import { priceDisplayNote } from "./price-display-note";
 import { visibleValuation } from "./valuation-visibility";
@@ -490,10 +491,12 @@ export function AccountValuation({
   profile,
   session,
   onSessionChange,
+  onOpenLeaderboard,
 }: {
   profile: PlayerProfile;
   session: StatsSession | null;
   onSessionChange: () => Promise<void>;
+  onOpenLeaderboard: () => void;
 }) {
   const cacheScope = valuationCacheScope(session);
   const [storedValue, setValue] = useState<Valuation | null>(() =>
@@ -823,40 +826,48 @@ export function AccountValuation({
               </span>
             )}
           </div>
-          <div className="wt-valuation-tabs" role="tablist" aria-label="账号估值视图">
-            {(
-              [
-                ["overview", "估值总览"],
-                ["details", "载具明细"],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                id={`${tabId}-${id}-tab`}
-                aria-selected={valuationTab === id}
-                aria-controls={`${tabId}-${id}-panel`}
-                tabIndex={valuationTab === id ? 0 : -1}
-                onClick={() => setValuationTab(id)}
-                onKeyDown={(event) => {
-                  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-                  event.preventDefault();
-                  const next =
-                    event.key === "Home"
-                      ? "overview"
-                      : event.key === "End"
-                        ? "details"
-                        : id === "overview"
+          <div className="wt-valuation-tabs-row">
+            <div className="wt-valuation-tabs" role="tablist" aria-label="账号估值视图">
+              {(
+                [
+                  ["overview", "估值总览"],
+                  ["details", "载具明细"],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  id={`${tabId}-${id}-tab`}
+                  aria-selected={valuationTab === id}
+                  aria-controls={`${tabId}-${id}-panel`}
+                  tabIndex={valuationTab === id ? 0 : -1}
+                  onClick={() => setValuationTab(id)}
+                  onKeyDown={(event) => {
+                    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+                    event.preventDefault();
+                    const next =
+                      event.key === "Home"
+                        ? "overview"
+                        : event.key === "End"
                           ? "details"
-                          : "overview";
-                  setValuationTab(next);
-                  document.getElementById(`${tabId}-${next}-tab`)?.focus();
-                }}
-              >
-                {label}
-              </button>
-            ))}
+                          : id === "overview"
+                            ? "details"
+                            : "overview";
+                    setValuationTab(next);
+                    document.getElementById(`${tabId}-${next}-tab`)?.focus();
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <ValuationLeaderboardJoin
+              key={session?.user?.id || "guest"}
+              valuation={value}
+              disabled={busy || checking || !!value.localStale}
+              openBoard={onOpenLeaderboard}
+            />
           </div>
           {valuationTab === "overview" && (
             <div

@@ -1,0 +1,136 @@
+/* finesse · component: valuation leaderboard · register=product · tokens: inherited */
+.wt-valuation-join {
+  margin-left: auto;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 6px;
+}
+.wt-valuation-join > .wt-game-red-button {
+  min-width: 124px;
+  white-space: nowrap;
+}
+.wt-valuation-join small {
+  color: var(--wt-muted);
+  max-width: 300px;
+}
+.wt-valuation-tabs-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--wt-line);
+  margin-bottom: 20px;
+}
+.wt-valuation-tabs-row > .wt-valuation-tabs {
+  flex: 1;
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+.wt-valuation-board-dialog {
+  width: min(1080px, calc(100vw - 24px));
+}
+.wt-valuation-board-summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 0 0 18px;
+}
+.wt-valuation-board-summary > strong {
+  color: var(--wt-gold);
+  font-size: 28px;
+}
+.wt-valuation-board-summary > button {
+  margin-left: auto;
+}
+.wt-valuation-board-scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+.wt-valuation-board-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.wt-valuation-board-scroll :is(td, th) {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--wt-line);
+  text-align: left;
+}
+.wt-valuation-board-scroll th {
+  color: var(--wt-muted);
+  font-weight: 500;
+}
+.wt-valuation-board-scroll th[scope="row"] {
+  color: var(--wt-ink);
+  overflow-wrap: anywhere;
+  min-width: 100px;
+}
+.wt-valuation-board-filters,
+.wt-valuation-board-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.wt-valuation-board-filters > input {
+  min-width: 0;
+  flex: 1;
+}
+.wt-valuation-board-vehicles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
+}
+.wt-valuation-board-vehicles > div {
+  min-width: 0;
+}
+.wt-valuation-board-vehicles .vehicle {
+  width: 100%;
+}
+.wt-valuation-board-vehicles small {
+  display: block;
+  margin-top: 5px;
+  color: var(--wt-muted);
+}
+.wt-valuation-join-dialog {
+  width: min(520px, calc(100vw - 24px));
+}
+.wt-valuation-join-dialog fieldset {
+  border: 1px solid var(--wt-line);
+  padding: 14px;
+  display: flex;
+  gap: 20px;
+}
+.wt-valuation-join-dialog label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wt-valuation-join-dialog button {
+  min-height: 36px;
+}
+@media (max-width: 800px) {
+  .wt-valuation-tabs-row {
+    gap: 8px;
+  }
+  .wt-valuation-join {
+    padding-bottom: 8px;
+  }
+  .wt-valuation-board-filters {
+    align-items: stretch;
+  }
+  .wt-valuation-board-filters > input {
+    flex-basis: 100%;
+    font-size: 16px;
+  }
+  .wt-valuation-board-scroll :is(td, th) {
+    padding: 12px 8px;
+    white-space: nowrap;
+  }
+  .wt-valuation-board-actions button {
+    min-height: 44px;
+  }
+}

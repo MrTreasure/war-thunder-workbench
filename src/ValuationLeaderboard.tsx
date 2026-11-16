@@ -1,0 +1,404 @@
+import { useEffect, useRef, useState } from "react";
+import { Modal } from "./Modal";
+import { GameSelect } from "./components/GameSelect";
+import { VehicleTile } from "./VehicleTile";
+import { useVehicleCatalog } from "./vehicle-catalog";
+import { useAccountWorkspace } from "./workspace-context";
+import { statsCountryId, statsCountryLabel } from "./stats-country";
+import { useWorkbenchAccount } from "./WorkbenchAccount";
+import { RelativeTime } from "./RelativeTime";
+import type { Valuation } from "./AccountValuation";
+import {
+  inventoryGroups,
+  readValuationBoard,
+  readValuationPublication,
+  readValuationMembership,
+  joinValuationBoard,
+  valuationBoardAmount,
+  type NicknameMode,
+  type ValuationPublication,
+  type ValuationBoard,
+} from "./valuation-leaderboard-api";
+import "./valuation-leaderboard.css";
+
+const message = (e: unknown) => (e instanceof Error ? e.message : "排行榜暂不可用，请重试。");
+
+export function ValuationLeaderboardJoin({
+  valuation,
+  disabled,
+  openBoard,
+}: {
+  valuation: Valuation;
+  disabled: boolean;
+  openBoard: () => void;
+}) {
+  const workspace = useAccountWorkspace();
+  const { session } = useWorkbenchAccount();
+  const bound = !!session?.user?.id && workspace?.binding?.uid === valuation.player.uid;
+  const eligible = bound && valuation.ownership?.verified === true;
+  const [membership, setMembership] = useState<{
+    key: string;
+    joined: boolean;
+    error: string;
+  } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  const [mode, setMode] = useState<NicknameMode>("masked");
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const active = useRef<AbortController | null>(null);
+  const membershipKey = `${session?.user?.id}:${valuation.player.uid}:${attempt}`;
+  const joined = membership?.key === membershipKey && membership.joined;
+  const loading = eligible && membership?.key !== membershipKey;
+  const membershipError = membership?.key === membershipKey ? membership.error : "";
+  useEffect(() => {
+    if (!eligible) return;
+    const c = new AbortController();
+    void readValuationMembership(c.signal)
+      .then((value) => {
+        if (!c.signal.aborted)
+          setMembership({ key: membershipKey, joined: !!value.entry, error: "" });
+      })
+      .catch((e) => {
+        if (!c.signal.aborted)
+          setMembership({ key: membershipKey, joined: false, error: message(e) });
+      });
+    return () => c.abort();
+  }, [eligible, membershipKey]);
+  useEffect(() => () => active.current?.abort(), []);
+  async function submit() {
+    if (active.current || !eligible || disabled) return;
+    const c = new AbortController();
+    active.current = c;
+    setBusy(true);
+    setError("");
+    try {
+      await joinValuationBoard(valuation.id, mode, c.signal);
+      if (!c.signal.aborted) {
+        setMembership({ key: membershipKey, joined: true, error: "" });
+        setConfirm(false);
+        openBoard();
+      }
+    } catch (e) {
+      if (!c.signal.aborted) setError(message(e));
+    } finally {
+      if (active.current === c) active.current = null;
+      if (!c.signal.aborted) setBusy(false);
+    }
+  }
+  return (
+    <div className="wt-valuation-join">
+      <button
+        type="button"
+        className="wt-game-red-button"
+        disabled={disabled || !eligible || loading || busy}
+        title={
+          !bound
+            ? "仅本人已绑定的游戏账号可加入排行榜"
+            : !eligible
+              ? "请先同步车库并重新估值"
+              : undefined
+        }
+        onClick={() => {
+          if (membershipError) {
+            setAttempt((n) => n + 1);
+            return;
+          }
+          setMode("masked");
+          setConfirm(true);
+        }}
+      >
+        {loading
+          ? "读取入榜状态…"
+          : membershipError && !confirm
+            ? "重试读取状态"
+            : joined
+              ? "更新排行榜"
+              : "加入排行榜"}
+      </button>
+      {(error || membershipError) && !confirm && (
+        <small role="alert">{error || membershipError}</small>
+      )}
+      {confirm && (
+        <Modal
+          title={joined ? "更新估值排行榜" : "加入估值排行榜"}
+          close={() => {
+            if (!busy) setConfirm(false);
+          }}
+          className="wt-valuation-join-dialog"
+        >
+          <p>公开正常价值、普通载具数量，以及金鹰、礼包、GJN 和特殊载具清单。</p>
+          <fieldset disabled={busy}>
+            <legend>游戏昵称展示</legend>
+            <label>
+              <input
+                type="radio"
+                name="board-nickname"
+                checked={mode === "masked"}
+                onChange={() => setMode("masked")}
+              />
+              打码展示
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="board-nickname"
+                checked={mode === "full"}
+                onChange={() => setMode("full")}
+              />
+              完整展示
+            </label>
+          </fieldset>
+          <p>
+            正常价值 <strong>{valuationBoardAmount(valuation.scenarios.normal.knownCents)}</strong>
+          </p>
+          <p className="wt-record-fine">
+            保留已提交的最高正常价值；同分保留原载具快照。昵称设置同时更新历史入榜记录。
+          </p>
+          {error && (
+            <p role="alert" className="wt-record-error">
+              {error}
+            </p>
+          )}
+          <div className="wt-valuation-board-actions">
+            <button disabled={busy} onClick={() => setConfirm(false)}>
+              取消
+            </button>
+            <button
+              className="wt-game-red-button"
+              disabled={busy || disabled || !eligible}
+              onClick={() => void submit()}
+            >
+              {busy ? "正在提交…" : joined ? "确认更新" : "确认加入"}
+            </button>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+function PublicationDetails({ id, close }: { id: string; close: () => void }) {
+  const [value, setValue] = useState<ValuationPublication | null>(null);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const [group, setGroup] = useState("all"),
+    [country, setCountry] = useState("all"),
+    [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  useEffect(() => {
+    const c = new AbortController();
+    void readValuationPublication(id, c.signal)
+      .then((v) => {
+        if (!c.signal.aborted) setValue(v);
+      })
+      .catch((e) => {
+        if (!c.signal.aborted) setError(message(e));
+      });
+    return () => c.abort();
+  }, [id, attempt]);
+  const vehicles = value?.vehicles ?? [];
+  const facts = useVehicleCatalog(vehicles.map((v) => statsCountryId(v.country)));
+  const countries = [...new Set(vehicles.map((v) => statsCountryId(v.country)))];
+  const filtered = vehicles.filter(
+    (v) =>
+      (group === "all" || group === v.group) &&
+      (country === "all" || statsCountryId(v.country) === country) &&
+      (!search.trim() ||
+        [v.id, v.name, facts.get(v.id)?.name].some((s) =>
+          s?.toLowerCase().includes(search.trim().toLowerCase()),
+        )),
+  );
+  const pages = Math.max(1, Math.ceil(filtered.length / 24)),
+    currentPage = Math.min(page, pages);
+  return (
+    <Modal
+      title={value ? `${value.nickname} · 估值排行详情` : "估值排行详情"}
+      close={close}
+      className="wt-valuation-board-dialog"
+    >
+      {error && (
+        <p role="alert">
+          {error} <button onClick={() => setAttempt((n) => n + 1)}>重试</button>
+        </p>
+      )}
+      {!value && !error && <output>正在读取公开载具清单…</output>}
+      {value && (
+        <>
+          <header className="wt-valuation-board-summary">
+            <strong>{valuationBoardAmount(value.scoreCents)}</strong>
+            <span>正常价值</span>
+            <span>普通研发载具 {value.normalCount} 辆</span>
+            <span>
+              计算于 <RelativeTime value={value.calculatedAt} />
+            </span>
+          </header>
+          <div className="wt-valuation-board-filters">
+            <GameSelect
+              aria-label="排行载具分类"
+              value={group}
+              onValueChange={(v) => {
+                setGroup(v);
+                setPage(1);
+              }}
+            >
+              <option value="all">全部分类</option>
+              {Object.entries(inventoryGroups).map(([k, name]) => (
+                <option key={k} value={k}>
+                  {name}（{value.counts[k as keyof typeof inventoryGroups]}）
+                </option>
+              ))}
+            </GameSelect>
+            <GameSelect
+              aria-label="排行载具国家"
+              value={country}
+              onValueChange={(v) => {
+                setCountry(v);
+                setPage(1);
+              }}
+            >
+              <option value="all">全部国家</option>
+              {countries.map((id) => (
+                <option key={id} value={id}>
+                  {statsCountryLabel(id)}
+                </option>
+              ))}
+            </GameSelect>
+            <input
+              aria-label="搜索排行载具"
+              placeholder="搜索载具"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
+          <div className="wt-valuation-board-vehicles">
+            {filtered.slice((currentPage - 1) * 24, currentPage * 24).map((v) => (
+              <div key={v.id}>
+                <VehicleTile
+                  unit={v}
+                  country={statsCountryId(v.country)}
+                  countryLabel={statsCountryLabel(v.country ?? "")}
+                  owned
+                  showPackPrice={false}
+                  href={`https://wiki.warthunder.com/unit/${encodeURIComponent(v.id)}`}
+                />
+                <small>{inventoryGroups[v.group]}</small>
+              </div>
+            ))}
+          </div>
+          {!filtered.length && <p>暂无符合条件的载具。</p>}
+          {pages > 1 && (
+            <div className="wt-valuation-board-actions">
+              <button disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>
+                上一页
+              </button>
+              <span>
+                {currentPage} / {pages}
+              </span>
+              <button disabled={currentPage === pages} onClick={() => setPage(currentPage + 1)}>
+                下一页
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </Modal>
+  );
+}
+
+export function ValuationLeaderboard({ close }: { close: () => void }) {
+  const [offset, setOffset] = useState(0),
+    [attempt, setAttempt] = useState(0);
+  const requestKey = `${offset}:${attempt}`;
+  const [result, setResult] = useState<{
+    key: string;
+    board: ValuationBoard | null;
+    error: string;
+  } | null>(null);
+  const board = result?.key === requestKey ? result.board : null;
+  const error = result?.key === requestKey ? result.error : "";
+  const busy = result?.key !== requestKey;
+  const [selected, setSelected] = useState("");
+  useEffect(() => {
+    const c = new AbortController();
+    void readValuationBoard(offset, c.signal)
+      .then((v) => {
+        if (!c.signal.aborted) setResult({ key: requestKey, board: v, error: "" });
+      })
+      .catch((e) => {
+        if (!c.signal.aborted) setResult({ key: requestKey, board: null, error: message(e) });
+      });
+    return () => c.abort();
+  }, [offset, requestKey]);
+  return (
+    <Modal title="估值排行" close={close} className="wt-valuation-board-dialog">
+      <div className="wt-valuation-board-summary">
+        <span>按玩家主动公开的最高正常价值排名</span>
+        <button className="wt-record-link" disabled={busy} onClick={() => setAttempt((n) => n + 1)}>
+          刷新榜单
+        </button>
+      </div>
+      {busy && <output>正在读取估值排行…</output>}
+      {error && (
+        <p role="alert">
+          {error} <button onClick={() => setAttempt((n) => n + 1)}>重试</button>
+        </p>
+      )}
+      {board && (
+        <>
+          <div className="wt-valuation-board-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>游戏昵称</th>
+                  <th>正常价值</th>
+                  <th>普通载具</th>
+                  <th>特殊载具</th>
+                  <th>详情</th>
+                </tr>
+              </thead>
+              <tbody>
+                {board.items.map(({ rank, publication: p }) => (
+                  <tr key={p.id}>
+                    <td>{rank}</td>
+                    <th scope="row">{p.nickname}</th>
+                    <td className="wt-gold">{valuationBoardAmount(p.scoreCents)}</td>
+                    <td>{p.normalCount}</td>
+                    <td>{Object.values(p.counts).reduce((a, b) => a + b, 0)}</td>
+                    <td>
+                      <button className="wt-record-link" onClick={() => setSelected(p.id)}>
+                        查看详情
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {!board.items.length && (
+            <p className="wt-record-empty">暂无入榜记录。可在本人账号估值中加入排行榜。</p>
+          )}
+          <div className="wt-valuation-board-actions">
+            <button disabled={!offset || busy} onClick={() => setOffset(Math.max(0, offset - 20))}>
+              上一页
+            </button>
+            <span>第 {offset / 20 + 1} 页</span>
+            <button
+              disabled={!board.hasMore || busy || board.nextOffset > 10000}
+              onClick={() => setOffset(board.nextOffset)}
+            >
+              下一页
+            </button>
+          </div>
+        </>
+      )}
+      {selected && (
+        <PublicationDetails key={selected} id={selected} close={() => setSelected("")} />
+      )}
+    </Modal>
+  );
+}
