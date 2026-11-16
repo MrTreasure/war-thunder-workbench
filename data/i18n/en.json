@@ -4510,5 +4510,6 @@
   "{0} 更新": "Update {0}",
   "研发计划分页": "Research plan pagination",
   "第 {0} / {1} 页 · 共 {2} 个计划": "Page {0} / {1} · {2} plans",
-  "返回": "Back"
+  "返回": "Back",
+  "已经有重复队列了。": "A lineup with the same vehicles has already been published."
 }
