@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Modal } from "./Modal";
 import { GameSelect } from "./components/GameSelect";
 import { VehicleTile } from "./VehicleTile";
@@ -26,10 +26,12 @@ const message = (e: unknown) => (e instanceof Error ? e.message : "排行榜暂�
 export function ValuationLeaderboardJoin({
   valuation,
   disabled,
+  disabledReason,
   openBoard,
 }: {
   valuation: Valuation;
   disabled: boolean;
+  disabledReason?: string;
   openBoard: () => void;
 }) {
   const workspace = useAccountWorkspace();
@@ -51,6 +53,27 @@ export function ValuationLeaderboardJoin({
   const joined = membership?.key === membershipKey && membership.joined;
   const loading = eligible && membership?.key !== membershipKey;
   const membershipError = membership?.key === membershipKey ? membership.error : "";
+  const reasonId = useId();
+  const reason = !session?.user?.id
+    ? "登录后可加入排行榜"
+    : !workspace
+      ? "请先开启我的工作台并绑定游戏账号"
+      : !workspace.ready
+        ? workspace.error || "正在读取账号绑定信息"
+        : !workspace.binding
+          ? "请先绑定当前游戏账号"
+          : !bound
+            ? "仅本人当前绑定的游戏账号可加入排行榜"
+            : !eligible
+              ? "请同步车库并重新估值"
+              : disabled
+                ? disabledReason || "当前估值暂不可提交"
+                : loading
+                  ? "正在读取入榜状态"
+                  : busy
+                    ? "正在提交排行榜记录"
+                    : "";
+
   useEffect(() => {
     if (!eligible) return;
     const c = new AbortController();
@@ -92,13 +115,7 @@ export function ValuationLeaderboardJoin({
         type="button"
         className="wt-game-red-button"
         disabled={disabled || !eligible || loading || busy}
-        title={
-          !bound
-            ? "仅本人已绑定的游戏账号可加入排行榜"
-            : !eligible
-              ? "请先同步车库并重新估值"
-              : undefined
-        }
+        aria-describedby={reason ? reasonId : undefined}
         onClick={() => {
           if (membershipError) {
             setAttempt((n) => n + 1);
@@ -116,6 +133,11 @@ export function ValuationLeaderboardJoin({
               ? "更新排行榜"
               : "加入排行榜"}
       </button>
+      {reason && (
+        <small id={reasonId} className="wt-valuation-disabled-reason">
+          {reason}
+        </small>
+      )}
       {(error || membershipError) && !confirm && (
         <small role="alert">{error || membershipError}</small>
       )}
@@ -309,7 +331,7 @@ function PublicationDetails({ id, close }: { id: string; close: () => void }) {
   );
 }
 
-export function ValuationLeaderboard({ close }: { close: () => void }) {
+export function ValuationLeaderboardContent() {
   const [offset, setOffset] = useState(0),
     [attempt, setAttempt] = useState(0);
   const requestKey = `${offset}:${attempt}`;
@@ -322,6 +344,27 @@ export function ValuationLeaderboard({ close }: { close: () => void }) {
   const error = result?.key === requestKey ? result.error : "";
   const busy = result?.key !== requestKey;
   const [selected, setSelected] = useState("");
+  const { session } = useWorkbenchAccount();
+  const ownKey = `${session?.user?.id || "guest"}:${attempt}`;
+  const [ownResult, setOwnResult] = useState<{
+    key: string;
+    entry: import("./valuation-leaderboard-api").RankedValuation | null;
+    error: string;
+  } | null>(null);
+  const own = ownResult?.key === ownKey ? ownResult : null;
+  useEffect(() => {
+    if (!session?.user?.id) return;
+    const c = new AbortController();
+    void readValuationMembership(c.signal)
+      .then(({ entry }) => {
+        if (!c.signal.aborted) setOwnResult({ key: ownKey, entry, error: "" });
+      })
+      .catch((e) => {
+        if (!c.signal.aborted) setOwnResult({ key: ownKey, entry: null, error: message(e) });
+      });
+    return () => c.abort();
+  }, [session?.user?.id, ownKey]);
+
   useEffect(() => {
     const c = new AbortController();
     void readValuationBoard(offset, c.signal)
@@ -334,13 +377,39 @@ export function ValuationLeaderboard({ close }: { close: () => void }) {
     return () => c.abort();
   }, [offset, requestKey]);
   return (
-    <Modal title="估值排行" close={close} className="wt-valuation-board-dialog">
+    <section className="wt-valuation-board-content" aria-label="估值排行榜">
       <div className="wt-valuation-board-summary">
-        <span>按玩家主动公开的最高正常价值排名</span>
+        <span>前 100 名 · 按最高正常价值排名</span>
         <button className="wt-record-link" disabled={busy} onClick={() => setAttempt((n) => n + 1)}>
           刷新榜单
         </button>
       </div>
+      <section className="wt-valuation-own-position" aria-label="我的排行">
+        <span>我的排名</span>
+        {!session?.user?.id ? (
+          <span>登录后可查看</span>
+        ) : !own ? (
+          <output>正在读取…</output>
+        ) : own.error ? (
+          <span role="alert">
+            {own.error} <button onClick={() => setAttempt((n) => n + 1)}>重试</button>
+          </span>
+        ) : own.entry ? (
+          <>
+            <strong>第 {own.entry.rank} 名</strong>
+            <span>{own.entry.publication.nickname}</span>
+            <b>{valuationBoardAmount(own.entry.publication.scoreCents)}</b>
+            <button
+              className="wt-record-link"
+              onClick={() => setSelected(own.entry!.publication.id)}
+            >
+              查看详情
+            </button>
+          </>
+        ) : (
+          <span>尚未加入排行榜</span>
+        )}
+      </section>
       {busy && <output>正在读取估值排行…</output>}
       {error && (
         <p role="alert">
@@ -388,7 +457,7 @@ export function ValuationLeaderboard({ close }: { close: () => void }) {
             </button>
             <span>第 {offset / 20 + 1} 页</span>
             <button
-              disabled={!board.hasMore || busy || board.nextOffset > 10000}
+              disabled={!board.hasMore || busy || board.nextOffset >= 100}
               onClick={() => setOffset(board.nextOffset)}
             >
               下一页
@@ -399,6 +468,14 @@ export function ValuationLeaderboard({ close }: { close: () => void }) {
       {selected && (
         <PublicationDetails key={selected} id={selected} close={() => setSelected("")} />
       )}
+    </section>
+  );
+}
+
+export function ValuationLeaderboard({ close }: { close: () => void }) {
+  return (
+    <Modal title="估值排行" close={close} className="wt-valuation-board-dialog">
+      <ValuationLeaderboardContent />
     </Modal>
   );
 }

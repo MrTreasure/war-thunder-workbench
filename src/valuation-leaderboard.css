@@ -14,6 +14,29 @@
   color: var(--wt-muted);
   max-width: 300px;
 }
+.wt-valuation-disabled-reason {
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
+}
+.wt-valuation-own-position {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border: 1px solid var(--wt-line);
+  background: var(--wt-panel);
+  font-variant-numeric: tabular-nums;
+}
+.wt-valuation-own-position > strong {
+  color: var(--wt-gold);
+  font-size: 20px;
+}
+.wt-valuation-own-position > button {
+  margin-left: auto;
+}
 .wt-valuation-tabs-row {
   display: flex;
   align-items: center;

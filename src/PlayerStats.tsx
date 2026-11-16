@@ -1056,7 +1056,6 @@ export function PlayerStats() {
                 profile={profile}
                 session={session}
                 onSessionChange={refreshSession}
-                onOpenLeaderboard={() => setValuationBoardOpen(true)}
               />
             </div>
             <div className="wt-record-source">

@@ -1,4 +1,5 @@
-import { ValuationLeaderboardJoin } from "./ValuationLeaderboard";
+import { GameTabs } from "./components/GameTabs";
+import { ValuationLeaderboardJoin, ValuationLeaderboardContent } from "./ValuationLeaderboard";
 import { reportVehicleFlag } from "./report-vehicle-flag";
 import { priceDisplayNote } from "./price-display-note";
 import { visibleValuation } from "./valuation-visibility";
@@ -491,12 +492,10 @@ export function AccountValuation({
   profile,
   session,
   onSessionChange,
-  onOpenLeaderboard,
 }: {
   profile: PlayerProfile;
   session: StatsSession | null;
   onSessionChange: () => Promise<void>;
-  onOpenLeaderboard: () => void;
 }) {
   const cacheScope = valuationCacheScope(session);
   const [storedValue, setValue] = useState<Valuation | null>(() =>
@@ -537,8 +536,11 @@ export function AccountValuation({
   const [unpricedPage, setUnpricedPage] = useState(1);
   const [showResearch, setShowResearch] = useState(false);
   const [showUnpriced, setShowUnpriced] = useState(false);
-  const [valuationTab, setValuationTab] = useState<"overview" | "details">("overview");
+  const [valuationTab, setValuationTab] = useState<"overview" | "details" | "leaderboard">(
+    "overview",
+  );
   const tabId = useId();
+  const [boardVersion, setBoardVersion] = useState(0);
   const [detailKind, setDetailKind] = useState("all");
   const [scenarioKey, setScenarioKey] = useState<ScenarioKey>("normal");
   const request = useRef<AbortController | null>(null);
@@ -827,48 +829,48 @@ export function AccountValuation({
             )}
           </div>
           <div className="wt-valuation-tabs-row">
-            <div className="wt-valuation-tabs" role="tablist" aria-label="账号估值视图">
-              {(
-                [
-                  ["overview", "估值总览"],
-                  ["details", "载具明细"],
-                ] as const
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  id={`${tabId}-${id}-tab`}
-                  aria-selected={valuationTab === id}
-                  aria-controls={`${tabId}-${id}-panel`}
-                  tabIndex={valuationTab === id ? 0 : -1}
-                  onClick={() => setValuationTab(id)}
-                  onKeyDown={(event) => {
-                    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-                    event.preventDefault();
-                    const next =
-                      event.key === "Home"
-                        ? "overview"
-                        : event.key === "End"
-                          ? "details"
-                          : id === "overview"
-                            ? "details"
-                            : "overview";
-                    setValuationTab(next);
-                    document.getElementById(`${tabId}-${next}-tab`)?.focus();
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <GameTabs
+              id={tabId}
+              className="wt-valuation-tabs"
+              label="账号估值视图"
+              value={valuationTab}
+              items={[
+                { value: "overview", label: "估值总览" },
+                { value: "details", label: "载具明细" },
+                { value: "leaderboard", label: "排行榜" },
+              ]}
+              onValueChange={setValuationTab}
+            />
             <ValuationLeaderboardJoin
               key={session?.user?.id || "guest"}
               valuation={value}
               disabled={busy || checking || !!value.localStale}
-              openBoard={onOpenLeaderboard}
+              disabledReason={
+                busy
+                  ? "正在重新估值，请稍候"
+                  : checking
+                    ? "正在校验估值，请稍候"
+                    : value.localStale
+                      ? "估值已过期，请先刷新估值"
+                      : ""
+              }
+              openBoard={() => {
+                setBoardVersion((n) => n + 1);
+                setValuationTab("leaderboard");
+              }}
             />
           </div>
+          {valuationTab === "leaderboard" && (
+            <div
+              role="tabpanel"
+              id={`${tabId}-leaderboard-panel`}
+              aria-labelledby={`${tabId}-leaderboard-tab`}
+            >
+              <ValuationLeaderboardContent
+                key={`${session?.user?.id || "guest"}:${boardVersion}`}
+              />
+            </div>
+          )}
           {valuationTab === "overview" && (
             <div
               role="tabpanel"

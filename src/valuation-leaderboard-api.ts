@@ -81,8 +81,22 @@ export async function readValuationPublication(id: string, signal: AbortSignal) 
     throw Error("榜单资料暂不可用，请重试。");
   return data;
 }
-export const readValuationMembership = (signal: AbortSignal) =>
-  statsRequest<{ entry: RankedValuation | null }>("valuation-leaderboard/entry", undefined, signal);
+export async function readValuationMembership(signal: AbortSignal) {
+  const data = await statsRequest<{ entry: RankedValuation | null }>(
+    "valuation-leaderboard/entry",
+    undefined,
+    signal,
+  );
+  if (
+    data.entry !== null &&
+    (!data.entry ||
+      !Number.isSafeInteger(data.entry.rank) ||
+      data.entry.rank < 1 ||
+      !isValuationPublication(data.entry.publication))
+  )
+    throw Error("个人排行资料不完整，请重试。");
+  return data;
+}
 export async function joinValuationBoard(
   valuationId: string,
   nicknameMode: NicknameMode,
