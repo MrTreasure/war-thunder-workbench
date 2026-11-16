@@ -74,6 +74,7 @@ export function PlayerDataAnalysis({ profile, mode }: { profile: PlayerProfile; 
     ...analysis.cells.map((c) => (typeof c[metric] === "number" ? (c[metric] as number) : 0)),
   );
   const selected = cells.get(selectedCell);
+  const intervalLabel = (start: number) => `${start.toFixed(1)}–${(start + 0.7).toFixed(1)}`;
   const show = (value: number | "∞" | null) =>
     metric === "winRate"
       ? value == null
@@ -112,7 +113,9 @@ export function PlayerDataAnalysis({ profile, mode }: { profile: PlayerProfile; 
           role="tabpanel"
           aria-labelledby={`analysis-metric-${metric}-tab`}
         >
-          <p className="wt-record-fine">按当前基础 BR 分组；点击色块打开对应载具明细。</p>
+          <p className="wt-record-fine">
+            按当前模式的载具分房 BR 区间汇总；点击色块查看区间内全部载具。
+          </p>
           {loading && <output>正在匹配载具 BR…</output>}
           {failed && (
             <p className="wt-record-error">
@@ -127,14 +130,14 @@ export function PlayerDataAnalysis({ profile, mode }: { profile: PlayerProfile; 
               <section className="wt-heat-scroll" aria-label={`${label}热力图，可横向滚动`}>
                 <table className="wt-heat-table">
                   <caption className="sr-only">
-                    国家与 BR 对应的{label}，点击色块打开载具明细
+                    国家与分房 BR 区间对应的{label}，点击色块打开载具明细
                   </caption>
                   <thead>
                     <tr>
-                      <th scope="col">国家 / BR</th>
+                      <th scope="col">国家 / 分房 BR 区间</th>
                       {analysis.brs.map((br) => (
                         <th scope="col" key={br}>
-                          {br.toFixed(1)}
+                          {intervalLabel(br)}
                         </th>
                       ))}
                     </tr>
@@ -163,7 +166,7 @@ export function PlayerDataAnalysis({ profile, mode }: { profile: PlayerProfile; 
                                 type="button"
                                 className="wt-heat-cell"
                                 aria-haspopup="dialog"
-                                aria-label={`${statsCountryLabel(country)} BR ${br.toFixed(1)} ${label} ${show(value)}，查看 ${cell.vehicles.length} 辆载具`}
+                                aria-label={`${statsCountryLabel(country)} BR ${intervalLabel(br)} ${label} ${show(value)}，查看 ${cell.vehicles.length} 辆载具`}
                                 onClick={() => setSelectedCell(key)}
                               >
                                 <span>
@@ -209,7 +212,7 @@ export function PlayerDataAnalysis({ profile, mode }: { profile: PlayerProfile; 
         {selected && (
           <PlayerAnalysisVehicles
             key={`${mode}:${selectedCell}`}
-            title={`${statsCountryLabel(selected.country)} · BR ${selected.br.toFixed(1)}`}
+            title={`${statsCountryLabel(selected.country)} · BR ${intervalLabel(selected.br)}`}
             vehicles={selected.vehicles}
             mode={mode}
             summary={selected}

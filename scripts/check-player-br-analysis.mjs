@@ -33,10 +33,12 @@ assert.equal(result.cells[0].vehicles.length, 2);
 assert.equal(result.cells[0].winRate, 35);
 assert.equal(result.cells[0].kd, 1.5);
 assert.equal(result.cells[0].battles, 100);
+assert.equal(result.cells[0].br, 10);
+assert.equal(result.cells[0].brEnd, 10.7);
 assert.equal(result.cells[0].kills, 30);
 assert.equal(result.cells[0].deaths, 20);
 assert.equal(result.unmatched, 2);
-assert.deepEqual(playerBRAnalysis(records, "rb", "all").brs, [10.3, 12.7]);
+assert.deepEqual(playerBRAnalysis(records, "rb", "all").brs, [10, 12]);
 assert.equal(
   playerBRAnalysis([row("country", {}, 10.3, "usa"), row("other")], "rb", "all").cells.length,
   2,
@@ -90,6 +92,26 @@ const displayed = playerBRAnalysis(
 );
 assert.deepEqual(displayed.brs, [4]);
 assert.equal(displayed.cells[0].vehicles.length, 2);
+const interval = playerBRAnalysis(
+  [
+    row("low", { battles: 10, wins: 8, knownKills: 20, deaths: 5 }, 4, "sweden"),
+    row("middle", { battles: 20, wins: 10, knownKills: 30, deaths: 10 }, 4.3, "sweden"),
+    row("high", { battles: 30, wins: 12, knownKills: 40, deaths: 20 }, 4.7, "sweden"),
+    row("next", { battles: 40, wins: 20, knownKills: 50, deaths: 25 }, 5, "sweden"),
+  ],
+  "rb",
+  "ground",
+);
+assert.deepEqual(interval.brs, [4, 5]);
+const band = interval.cells.find((c) => c.br === 4);
+assert.equal(band.brEnd, 4.7);
+assert.equal(band.vehicles.length, 3);
+assert.equal(band.winRate, 50);
+assert.equal(band.kills, 90);
+assert.equal(band.deaths, 35);
+assert.equal(band.kd, 90 / 35);
+assert.equal(interval.cells.find((c) => c.br === 5).vehicles.length, 1);
+assert.equal(playerBRAnalysis([row("invalid", {}, 4.8)], "rb", "ground").unmatched, 1);
 console.log(
-  "BR analysis passed: shared display-rating conversion, reserve/missing values, weighted counters, independent kills/deaths, modes, country/branch filters and zero deaths.",
+  "BR intervals passed: shared rating conversion, inclusive 0/.3/.7 boundaries, one interval per vehicle, weighted ratios, independent counter coverage and country/mode isolation.",
 );

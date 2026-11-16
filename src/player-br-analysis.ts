@@ -4,7 +4,9 @@ export type AnalysisVehicle = { vehicle: PlayerVehicle; country: string; br: num
 export type BRMetric = "winRate" | "kd" | "kills" | "deaths";
 export type BRCell = {
   country: string;
+  /** Inclusive displayed BR interval; each vehicle belongs to one interval. */
   br: number;
+  brEnd: number;
   vehicles: PlayerVehicle[];
   winRate: number | null;
   kd: Ratio;
@@ -33,7 +35,12 @@ export function playerBRAnalysis(records: AnalysisVehicle[], mode: string, categ
       unmatched++;
       continue;
     }
-    const key = `${row.country}:${row.br}`;
+    const tenth = Math.round(row.br * 10);
+    if (Math.abs(tenth - row.br * 10) > 1e-7 || ![0, 3, 7].includes(tenth % 10)) {
+      unmatched++;
+      continue;
+    }
+    const key = `${row.country}:${Math.floor(row.br)}`;
     const group = groups.get(key) || [];
     group.push(row);
     groups.set(key, group);
@@ -74,7 +81,8 @@ export function playerBRAnalysis(records: AnalysisVehicle[], mode: string, categ
     }
     cells.push({
       country: rows[0].country,
-      br: rows[0].br!,
+      br: Math.floor(rows[0].br!),
+      brEnd: Number((Math.floor(rows[0].br!) + 0.7).toFixed(1)),
       vehicles: rows
         .map((r) => r.vehicle)
         .sort((a, b) => (b.battles ?? -1) - (a.battles ?? -1) || a.id.localeCompare(b.id)),
