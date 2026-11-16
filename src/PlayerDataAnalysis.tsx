@@ -12,7 +12,7 @@ import {
 } from "./player-stats-api";
 import { heatLevel, playerBRAnalysis, type BRMetric } from "./player-br-analysis";
 import { PlayerAnalysisVehicles } from "./PlayerAnalysisVehicles";
-import { PlayerStrengths } from "./PlayerStrengths";
+import { battleRating } from "./battle-rating";
 import bootstrap from "./generated/bootstrap.json";
 import type { Mode } from "./models";
 import "./player-data-analysis.css";
@@ -54,7 +54,7 @@ export function PlayerDataAnalysis({ profile, mode }: { profile: PlayerProfile; 
         return {
           vehicle: { ...vehicle, country, category: unit?.category ?? vehicle.category },
           country: Object.hasOwn(bootstrap.countries, country) ? country : "",
-          br: unit?.br?.[mode as Mode] ?? null,
+          br: battleRating(unit?.br?.[mode as Mode]),
         };
       }),
     [profile.vehicles, facts, mode],
@@ -217,12 +217,6 @@ export function PlayerDataAnalysis({ profile, mode }: { profile: PlayerProfile; 
           />
         )}
       </section>
-      <PlayerStrengths
-        key={`${profile.uid}:${mode}:${category}`}
-        records={records}
-        mode={mode}
-        category={category}
-      />
     </div>
   );
 }

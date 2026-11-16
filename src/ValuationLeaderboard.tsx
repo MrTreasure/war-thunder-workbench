@@ -407,7 +407,7 @@ export function ValuationLeaderboardContent() {
             </button>
           </>
         ) : (
-          <span>尚未加入排行榜</span>
+          <span>未入榜</span>
         )}
       </section>
       {busy && <output>正在读取估值排行…</output>}
@@ -416,55 +416,70 @@ export function ValuationLeaderboardContent() {
           {error} <button onClick={() => setAttempt((n) => n + 1)}>重试</button>
         </p>
       )}
-      {board && (
-        <>
-          <div className="wt-valuation-board-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>排名</th>
-                  <th>游戏昵称</th>
-                  <th>正常价值</th>
-                  <th>普通载具</th>
-                  <th>特殊载具</th>
-                  <th>详情</th>
-                </tr>
-              </thead>
-              <tbody>
-                {board.items.map(({ rank, publication: p }) => (
-                  <tr key={p.id}>
-                    <td>{rank}</td>
-                    <th scope="row">{p.nickname}</th>
-                    <td className="wt-gold">{valuationBoardAmount(p.scoreCents)}</td>
-                    <td>{p.normalCount}</td>
-                    <td>{Object.values(p.counts).reduce((a, b) => a + b, 0)}</td>
-                    <td>
-                      <button className="wt-record-link" onClick={() => setSelected(p.id)}>
-                        查看详情
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      {board &&
+        (board.items.length ? (
+          <>
+            <div className="wt-valuation-rank-heading" aria-hidden="true">
+              <span>名次</span>
+              <span>玩家 / 载具数量</span>
+              <span>正常价值</span>
+              <span />
+            </div>
+            <ol className="wt-valuation-rank-list" start={offset + 1}>
+              {board.items.map(({ rank, publication: p }) => (
+                <li key={p.id} data-podium={rank <= 3 || undefined}>
+                  <span className="wt-valuation-place">{rank}</span>
+                  <div className="wt-valuation-rank-player">
+                    <strong>{p.nickname}</strong>
+                    <dl className="wt-valuation-rank-inventory">
+                      <div>
+                        <dt>普通研发</dt>
+                        <dd>{p.normalCount}</dd>
+                      </div>
+                      {Object.entries(inventoryGroups).map(([id, label]) => (
+                        <div key={id}>
+                          <dt>{label.replace("载具", "")}</dt>
+                          <dd>{p.counts[id as keyof typeof inventoryGroups]}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                  <b className="wt-valuation-rank-score">{valuationBoardAmount(p.scoreCents)}</b>
+                  <button className="wt-record-link" onClick={() => setSelected(p.id)}>
+                    查看详情
+                  </button>
+                </li>
+              ))}
+            </ol>
+            {(offset > 0 || board.hasMore) && (
+              <nav className="wt-valuation-board-actions" aria-label="估值排行榜分页">
+                <button
+                  disabled={!offset || busy}
+                  onClick={() => setOffset(Math.max(0, offset - 20))}
+                >
+                  上一页
+                </button>
+                <span>{offset / 20 + 1} / 最多 5 页</span>
+                <button
+                  disabled={!board.hasMore || busy || board.nextOffset >= 100}
+                  onClick={() => setOffset(board.nextOffset)}
+                >
+                  下一页
+                </button>
+              </nav>
+            )}
+          </>
+        ) : (
+          <div className="wt-valuation-board-empty">
+            <strong>暂无入榜记录</strong>
+            <p>在本人账号估值中加入排行榜。</p>
+            {offset > 0 && (
+              <button className="wt-record-link" onClick={() => setOffset(0)}>
+                返回榜首
+              </button>
+            )}
           </div>
-          {!board.items.length && (
-            <p className="wt-record-empty">暂无入榜记录。可在本人账号估值中加入排行榜。</p>
-          )}
-          <div className="wt-valuation-board-actions">
-            <button disabled={!offset || busy} onClick={() => setOffset(Math.max(0, offset - 20))}>
-              上一页
-            </button>
-            <span>第 {offset / 20 + 1} 页</span>
-            <button
-              disabled={!board.hasMore || busy || board.nextOffset >= 100}
-              onClick={() => setOffset(board.nextOffset)}
-            >
-              下一页
-            </button>
-          </div>
-        </>
-      )}
+        ))}
       {selected && (
         <PublicationDetails key={selected} id={selected} close={() => setSelected("")} />
       )}

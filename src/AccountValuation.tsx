@@ -804,7 +804,7 @@ export function AccountValuation({
             setResearchPage(1);
             setShowUnpriced(false);
           }}
-          className="wt-valuation-dialog"
+          className={`wt-valuation-dialog${valuationTab === "leaderboard" ? " is-showing-ranking" : ""}`}
         >
           <div className="wt-valuation-coverage">
             <span className="wt-valuation-verified">
