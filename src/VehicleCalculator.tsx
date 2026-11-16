@@ -1,6 +1,8 @@
 import { t, localize, vehicleName } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 import { VehicleTile } from "./VehicleTile";
+import { ResearchRankGroup } from "./ResearchRankGroup";
+import { researchRankGroups } from "./research-ranks";
 import { useAccountWorkspace } from "./workspace-context";
 import { GameSelect } from "./components/GameSelect";
 import { useMemo, useState } from "react";
@@ -154,6 +156,9 @@ export function VehicleCalculator({
     [state.owned, state.ownedImport, binding, country, category, index],
   );
   const result = useMemo(() => calculate(tree, { ...state, owned }), [tree, state, owned]);
+  const rankGroups = researchRankGroups(
+    result.rows.map((row) => ({ ...row, rank: row.unit.rank })),
+  );
   const ancestors = useMemo(() => prerequisitePath(index, state.target), [index, state.target]);
   const reached = [...ancestors, index.units.get(state.target)!]
     .filter((unit) => owned.includes(unit.id))
@@ -173,6 +178,8 @@ export function VehicleCalculator({
           key: `vehicle:${category}:${country}:${row.unit.id}`,
           unitId: row.unit.id,
           name: row.unit.name,
+          rank: row.unit.rank,
+          reason: row.reason,
           rp: row.rp!,
           rateCents: rate,
           kind: "vehicle" as const,
@@ -808,42 +815,31 @@ export function VehicleCalculator({
                 )}
               </button>
             </div>
-            {localize(
-              result.rows.length > 0 ? (
-                <div className={`vehicle-route-list ${editingCosts ? "is-editing" : ""}`}>
-                  <div className="vehicle-route-row is-header">
-                    <span>{t("已有")}</span>
-                    <span>{t("研发顺序 / 用途")}</span>
-                    {localize(editingCosts && <span>{t("基础 RP")}</span>)}
-                    <span>{t("待研 RP")}</span>
-                  </div>
-                  {localize(
-                    result.rows.map((row, i) => (
-                      <div
-                        className={`vehicle-route-row ${row.reason === "目标载具" ? "is-target" : ""}`}
-                        key={row.unit.id}
-                      >
-                        <input
-                          type="checkbox"
-                          aria-label={t("{0} 已拥有", [localize(vehicleName(row.unit))])}
-                          checked={false}
-                          onChange={() => {
-                            const next = { ...drafts };
-                            delete next[row.unit.id];
-                            setDrafts(next);
-                            update({ owned: [...state.owned, row.unit.id] });
-                          }}
-                        />
-                        <span className="wt-research-tile-entry">
-                          <VehicleTile unit={row.unit} catalog={catalog} showRank />
-                          <small>
-                            {localize(i + 1)}. {localize(row.reason)}
-                          </small>
-                        </span>
-                        {localize(
-                          editingCosts && (
+            {result.rows.length > 0 ? (
+              <div className="wt-research-rank-list">
+                {rankGroups.map((group) => (
+                  <ResearchRankGroup
+                    key={group.rank}
+                    rank={group.rank}
+                    count={group.entries.length}
+                    rp={
+                      group.entries.some(
+                        (row) =>
+                          Object.hasOwn(drafts, row.unit.id) ||
+                          (invalidProgress && row.unit.id === state.target),
+                      )
+                        ? null
+                        : group.rp
+                    }
+                  >
+                    {group.entries.map((row) => (
+                      <div className="wt-research-card" key={row.unit.id} title={row.reason}>
+                        <VehicleTile unit={row.unit} catalog={catalog} showCaption={false} />
+                        {editingCosts && (
+                          <label className="wt-research-card-cost">
+                            {t("基础 RP")}
                             <input
-                              aria-label={t("{0} 完整基础 RP", [localize(vehicleName(row.unit))])}
+                              aria-label={t("{0} 完整基础 RP", [vehicleName(row.unit)])}
                               type="number"
                               min="0"
                               max="10000000"
@@ -874,27 +870,24 @@ export function VehicleCalculator({
                                 if (e.key === "Enter") e.currentTarget.blur();
                               }}
                             />
-                          ),
+                          </label>
                         )}
-                        <strong>{localize(row.rp === null ? t("待填") : format(row.rp))}</strong>
                       </div>
-                    )),
-                  )}
-                </div>
-              ) : (
-                <div className="vehicle-empty">
-                  <strong>
-                    {localize(
-                      result.owned.has(state.target)
-                        ? t("目标载具已拥有")
-                        : state.unlocked > targetRank
-                          ? t("目标低于计价起点")
-                          : t("本次无需新增研发"),
-                    )}
-                  </strong>
-                  <p>{t("本次无需研发，可以选择其他目标继续计算。")}</p>
-                </div>
-              ),
+                    ))}
+                  </ResearchRankGroup>
+                ))}
+              </div>
+            ) : (
+              <div className="vehicle-empty">
+                <strong>
+                  {result.owned.has(state.target)
+                    ? t("目标载具已拥有")
+                    : state.unlocked > targetRank
+                      ? t("目标低于计价起点")
+                      : t("本次无需新增研发")}
+                </strong>
+                <p>{t("本次无需研发，可以选择其他目标继续计算。")}</p>
+              </div>
             )}
 
             <details className="vehicle-disclosure vehicle-gate-check">
@@ -913,26 +906,34 @@ export function VehicleCalculator({
                   )),
                 )}
               </div>
-              {localize(
-                result.gates.map((gate) => (
-                  <div className="calc-gate-row" key={gate.rank}>
-                    <span>
-                      {localize(gate.rank)} → {localize(gate.next)}
-                    </span>
-                    <span>{localize(gate.have)}</span>
-                    <span>{localize(gate.added)}</span>
-                    <span>
-                      {localize(
-                        gate.alreadyOpen
-                          ? t("已开放")
-                          : !gate.needed
-                            ? t("无需解锁")
-                            : `${gate.have + gate.added} / ${gate.required ?? "—"}`,
-                      )}
-                    </span>
-                  </div>
-                )),
-              )}
+              {result.gates.map((gate) => (
+                <div className="calc-gate-row" key={gate.rank}>
+                  <span>
+                    {gate.rank} → {gate.next}
+                  </span>
+                  <span>
+                    {gate.have}
+                    {(gate.havePack > 0 || gate.haveGold > 0) && (
+                      <small className="wt-research-gate-premiums">
+                        {[
+                          gate.havePack > 0 ? t("礼包 {0}", [gate.havePack]) : "",
+                          gate.haveGold > 0 ? t("金鹰 {0}", [gate.haveGold]) : "",
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </small>
+                    )}
+                  </span>
+                  <span>{gate.added}</span>
+                  <span>
+                    {gate.alreadyOpen
+                      ? t("已开放")
+                      : !gate.needed
+                        ? t("无需解锁")
+                        : `${gate.have + gate.added} / ${gate.required ?? "—"}`}
+                  </span>
+                </div>
+              ))}
             </details>
             <p className="calc-note vehicle-method-note">
               {t(

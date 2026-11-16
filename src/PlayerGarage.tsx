@@ -1,4 +1,4 @@
-import { t, localize, vehicleName } from "./i18n/core";
+import { t, localize, vehicleName, getLocale } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 import { useVehicleCatalog, withVehicleFacts } from "./vehicle-catalog";
 import { VehicleTile } from "./VehicleTile";
@@ -15,6 +15,8 @@ import { useAccountWorkspace } from "./workspace-context";
 import catalog from "../data/catalog-settings.json";
 import { GameSelect } from "./components/GameSelect";
 import { Modal } from "./Modal";
+import { ResearchPoints } from "./ResearchPoints";
+import { playerVehicleAverages } from "./player-vehicle-averages";
 import {
   statsDate,
   statsNumber as num,
@@ -25,7 +27,7 @@ import {
 } from "./player-stats-api";
 import type { PlayerProfile, PlayerVehicle } from "./player-stats-api";
 import { usePlayerRead } from "./player-rankings-api";
-import type { OwnedGarage, PlayerDetails } from "./player-rankings-api";
+import type { OwnedGarage, PlayerDetails, PlayerResearchPoints } from "./player-rankings-api";
 import { compactSilver, savedVehiclePageSize, saveVehiclePageSize } from "./player-number-format";
 import { PlayerVehiclePagination } from "./PlayerVehicleCards";
 import { statsCountryMatches, statsCountryLabel } from "./stats-country";
@@ -351,7 +353,24 @@ export function PlayerVehicleDetails({
   close: () => void;
   inline?: boolean;
 }) {
-  useLocale();
+  const earnings = usePlayerRead<PlayerResearchPoints>(
+    profile,
+    "research-points",
+    vehicle.researchPoints == null && vehicle.battles != null,
+  );
+  const incomeRecord = earnings.data?.vehicles.find(
+    (row) => row.id === vehicle.id && row.mode === vehicle.mode,
+  );
+  const researchPoints = vehicle.researchPoints ?? incomeRecord?.researchPoints ?? null;
+  const averages = playerVehicleAverages(
+    vehicle,
+    researchPoints,
+    vehicle.researchPoints != null ? vehicle.battles : (incomeRecord?.battles ?? null),
+  );
+  const averageText = (value: number | null) =>
+    value == null
+      ? "—"
+      : value.toLocaleString(getLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const content = (
     <div className="wt-owned-content">
       <div className="wt-vehicle-record-identity">
@@ -372,42 +391,70 @@ export function PlayerVehicleDetails({
           </a>
         </div>
       </div>
-      {localize(
-        inline && vehicle.battles == null ? (
-          <p className="wt-vehicle-card-no-record">{t("暂无出击记录")}</p>
-        ) : (
-          <>
-            <div className="wt-vehicle-record-counters">
-              {localize(
-                [
-                  [t("战斗场次"), num(vehicle.battles)],
-                  [t("胜率"), vehicle.winRate == null ? "—" : `${vehicle.winRate.toFixed(2)}%`],
-                  [t("工作台效率"), num(vehicle.efficiency)],
-                  [t("综合 K/D"), statsRatio(vehicle.kd)],
-                  [t("对地 K/D"), statsRatio(vehicle.groundKd)],
-                  [t("对空 K/D"), statsRatio(vehicle.airKd)],
-                  [t("死亡"), num(vehicle.deaths)],
-                  [t("出击"), num(vehicle.sorties)],
-                  [t("对地击毁"), num(vehicle.groundKills)],
-                  [t("对空击毁"), num(vehicle.airKills)],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <span>{localize(label)}</span>
-                    <strong>{localize(value)}</strong>
-                  </div>
-                )),
-              )}
+      {inline && vehicle.battles == null ? (
+        <p className="wt-vehicle-card-no-record">{t("暂无出击记录")}</p>
+      ) : (
+        <>
+          <div className="wt-vehicle-record-counters">
+            {[
+              [t("战斗场次"), num(vehicle.battles)],
+              [t("胜率"), vehicle.winRate == null ? "—" : `${vehicle.winRate.toFixed(2)}%`],
+              [t("工作台效率"), num(vehicle.efficiency)],
+              [t("综合 K/D"), statsRatio(vehicle.kd)],
+              [t("对地 K/D"), statsRatio(vehicle.groundKd)],
+              [t("对空 K/D"), statsRatio(vehicle.airKd)],
+              [t("死亡"), num(vehicle.deaths)],
+              [t("出击"), num(vehicle.sorties)],
+              [t("对地击毁"), num(vehicle.groundKills)],
+              [t("对空击毁"), num(vehicle.airKills)],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <span>{label}</span>
+                <strong>{value}</strong>
+              </div>
+            ))}
+            <div>
+              <span>{t("场均击杀")}</span>
+              <strong>{averageText(averages.killsPerBattle)}</strong>
             </div>
+            <div>
+              <span>{t("场均研发")}</span>
+              <strong>
+                <ResearchPoints>{averageText(averages.researchPerBattle)}</ResearchPoints>
+              </strong>
+            </div>
+          </div>
+          <div className="wt-vehicle-record-earnings">
             <p className="wt-vehicle-record-silver">
               <img src={statsSilverIcon} alt={t("银狮")} />
-              {t("累计银狮")}
-              {localize(" ")}
+              {t("累计银狮")}{" "}
               <strong title={statsSilver(vehicle.silverLions)}>
-                {localize(compactSilver(vehicle.silverLions))}
+                {compactSilver(vehicle.silverLions)}
               </strong>
             </p>
-          </>
-        ),
+            <p
+              className="wt-vehicle-record-research"
+              title={t("官方载具累计战绩统计，不代表当前目标已投入的研发点。")}
+            >
+              {t("累计研发点")}
+              <strong title={researchPoints == null ? undefined : num(researchPoints)}>
+                {researchPoints == null && earnings.busy ? (
+                  t("读取中…")
+                ) : (
+                  <ResearchPoints>{compactSilver(researchPoints)}</ResearchPoints>
+                )}
+              </strong>
+            </p>
+          </div>
+          {researchPoints == null && earnings.error && (
+            <output className="calc-note">
+              {t("研发点收益读取失败")}{" "}
+              <button className="quiet-button" onClick={earnings.retry}>
+                {t("重试")}
+              </button>
+            </output>
+          )}
+        </>
       )}
     </div>
   );

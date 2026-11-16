@@ -58,6 +58,8 @@ export function validCart(value: unknown): value is CartItem[] {
               (k) => typeof line[k] === "string",
             ) &&
             ["vehicle", "modifications"].includes(String(line.kind)) &&
+            (line.rank === undefined || typeof line.rank === "string") &&
+            (line.reason === undefined || typeof line.reason === "string") &&
             integer(line.rp) &&
             integer(line.rateCents) &&
             integer(line.remainingBefore) &&

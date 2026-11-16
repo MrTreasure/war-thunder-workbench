@@ -30,6 +30,7 @@ export function garageVehicleRecords(
     partialKills: false,
     ...byId.get(v.id),
     ...extra.get(v.id),
+    researchPoints: extra.get(v.id)?.researchPoints ?? byId.get(v.id)?.researchPoints ?? null,
     id: v.id,
     name: v.name,
     country: v.country,

@@ -4531,3 +4531,41 @@
   .wt-valuation-rank-list>li>button { grid-column:3; justify-self:end; min-height:44px; }
   .wt-valuation-rank-inventory { gap:4px 10px; }
 }
+
+@media (max-width: 800px) {
+  .calculator.wt-valuation-join-dialog {
+    height: fit-content;
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 24px);
+  }
+  .calculator.wt-valuation-join-dialog .calc-header {
+    padding: 12px 16px;
+  }
+  .calculator.wt-valuation-join-dialog .wt-valuation-join-content {
+    padding: 16px;
+  }
+  .calculator.wt-valuation-join-dialog .wt-valuation-join-preview > strong {
+    font-size: 32px;
+  }
+  .calculator.wt-valuation-join-dialog .wt-valuation-join-actions {
+    padding: 12px 16px;
+  }
+  .calculator.wt-valuation-join-dialog .wt-valuation-join-actions > button {
+    min-height: 44px;
+    flex: 1;
+    min-width: 0;
+  }
+  .calculator.wt-valuation-join-dialog .wt-valuation-nickname-options label {
+    padding: 10px;
+  }
+  .calculator.wt-cart-research-dialog {
+    height: fit-content;
+    max-height: calc(100dvh - 24px);
+  }
+  .wt-cart-research-content {
+    padding: 14px;
+  }
+  .wt-tree-garage-sync > button {
+    min-height: 44px;
+  }
+}

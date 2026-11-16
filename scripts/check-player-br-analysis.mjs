@@ -115,3 +115,35 @@ assert.equal(playerBRAnalysis([row("invalid", {}, 4.8)], "rb", "ground").unmatch
 console.log(
   "BR intervals passed: shared rating conversion, inclusive 0/.3/.7 boundaries, one interval per vehicle, weighted ratios, independent counter coverage and country/mode isolation.",
 );
+
+const { playerVehicleAverages } = await import("../src/player-vehicle-averages.ts");
+const averageSample = { battles: 10, knownKills: 25, partialKills: false };
+assert.deepEqual(playerVehicleAverages(averageSample, 12000), {
+  killsPerBattle: 2.5,
+  researchPerBattle: 1200,
+});
+assert.deepEqual(playerVehicleAverages({ ...averageSample, battles: 0 }, 12000), {
+  killsPerBattle: null,
+  researchPerBattle: null,
+});
+assert.deepEqual(playerVehicleAverages({ ...averageSample, knownKills: 0 }, 0), {
+  killsPerBattle: 0,
+  researchPerBattle: 0,
+});
+assert.deepEqual(playerVehicleAverages({ ...averageSample, partialKills: true }, null), {
+  killsPerBattle: null,
+  researchPerBattle: null,
+});
+assert.equal(
+  playerVehicleAverages({ ...averageSample, battles: null }, 12000).researchPerBattle,
+  null,
+);
+console.log(
+  "Vehicle per-battle metrics passed: matched battle denominator, zero records, incomplete kills and unknown RP.",
+);
+
+assert.equal(
+  playerVehicleAverages(averageSample, 12000, 12).researchPerBattle,
+  1000,
+  "RP uses the battle count from the same source record",
+);

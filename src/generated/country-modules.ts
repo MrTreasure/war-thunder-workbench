@@ -2,7 +2,7 @@
 export const countryModules: Record<string, () => Promise<{ default: string }>> = {
 "country-usa": () => import("./countries/country-usa.05da3c29809a1d6a.ts"),
 "country-germany": () => import("./countries/country-germany.9d91b3217870a9ac.ts"),
-"country-ussr": () => import("./countries/country-ussr.4a1d094864a4d148.ts"),
+"country-ussr": () => import("./countries/country-ussr.d11f39cd898eb506.ts"),
 "country-britain": () => import("./countries/country-britain.d9570c9a670552fa.ts"),
 "country-japan": () => import("./countries/country-japan.1e03ec507e0f49b5.ts"),
 "country-china": () => import("./countries/country-china.680ed503d3c05e25.ts"),

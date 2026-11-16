@@ -320,6 +320,8 @@ export interface CartLine {
   key: string;
   unitId: string;
   name: string;
+  rank?: string;
+  reason?: string;
   nameEn?: string;
   nameRu?: string | null;
   nameJa?: string | null;

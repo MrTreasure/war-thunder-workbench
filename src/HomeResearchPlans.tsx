@@ -107,16 +107,33 @@ export function HomeResearchPlans({
                   {localize(status.state === "owned" && <span>{t("已拥有")}</span>)}
                   {localize(owned === null && <span>{t("绑定角色并同步车库后查看前置进度")}</span>)}
                   <div className="wt-home-research-links">
+                    <Link
+                      to="/tree"
+                      search={{
+                        country: plan.country,
+                        category: plan.category,
+                        plan: true,
+                        target: plan.targetId,
+                      }}
+                      preload={false}
+                    >
+                      {t("查看详情")}
+                    </Link>
                     <button
                       type="button"
                       className="wt-home-text-action"
                       onClick={() => setSelected(plan.key)}
                     >
-                      {t("查看详情")}
+                      {t("前置车辆")}
                     </button>
                     <Link
                       to="/tree"
-                      search={{ country: plan.country, category: plan.category, plan: true }}
+                      search={{
+                        country: plan.country,
+                        category: plan.category,
+                        plan: true,
+                        target: plan.targetId,
+                      }}
                       preload={false}
                     >
                       {t("继续研发 →")}

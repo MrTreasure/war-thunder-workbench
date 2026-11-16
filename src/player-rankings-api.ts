@@ -25,6 +25,12 @@ export type PlayerMedal = {
   names: Partial<Record<"zh-CN" | "en" | "ru" | "ja", string>>;
 };
 export type PlayerMedals = { items: PlayerMedal[]; unmatchedCount: number };
+export type PlayerResearchPoints = {
+  uid: string;
+  snapshotId: string;
+  fetchedAt: string;
+  vehicles: Pick<PlayerVehicle, "id" | "mode" | "battles" | "researchPoints">[];
+};
 export type PlayerDetails = {
   medals?: PlayerMedals | null;
   stale?: boolean;

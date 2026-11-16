@@ -2,10 +2,12 @@ import { localize } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 import { t } from "./i18n/core";
 import { useAccountWorkspace } from "./workspace-context";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import type { CartItem } from "./models";
 import { Modal, Metrics } from "./Modal";
 import { aggregate, format, money, quoteCents } from "./quotes";
+const CartResearchDetails = lazy(() => import("./CartResearchDetails"));
+
 export function Cart({
   items,
   remove,
@@ -20,6 +22,8 @@ export function Cart({
   useLocale();
 
   const workspace = useAccountWorkspace();
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const selectedItem = items.find((item) => item.id === detailId);
   const [copyMessage, setCopyMessage] = useState("");
   const summary = aggregate(items);
   const text = [
@@ -114,37 +118,48 @@ export function Cart({
             </p>
           ),
         )}
-        {localize(
-          items.map((item) => (
-            <article className="cart-item" key={item.id}>
-              <div className="cart-item-title">
-                <div>
-                  <h3>{localize(item.title)}</h3>
-                  <p>
-                    {localize(item.kind === "vehicle" ? t("载具研发") : t("配件研发"))} ·
-                    {localize(" ")}
-                    {localize(new Date(item.createdAt).toLocaleString("zh-CN"))} ·{localize(" ")}
-                    {localize(format(item.lines.reduce((sum, line) => sum + line.rp, 0)))} RP
-                  </p>
-                </div>
-                <strong>{localize(money(quoteCents(item.lines)))}</strong>
-                <button className="quiet-button" onClick={() => remove(item.id)}>
-                  {t("移除")}
-                </button>
+        {items.map((item) => (
+          <article className="cart-item" key={item.id}>
+            <div className="cart-item-title">
+              <div>
+                <h3>{item.title}</h3>
+                <p>
+                  {item.kind === "vehicle" ? t("载具研发") : t("配件研发")} ·{" "}
+                  {new Date(item.createdAt).toLocaleString("zh-CN")} ·{" "}
+                  {format(item.lines.reduce((sum, line) => sum + line.rp, 0))} RP
+                </p>
               </div>
-              <details>
-                <summary>{t("研发明细 / 计价依据")}</summary>
-                <pre>{localize(item.details)}</pre>
-              </details>
-            </article>
-          )),
-        )}
+              <strong>{money(quoteCents(item.lines))}</strong>
+              {item.kind === "vehicle" && (
+                <button
+                  className="quiet-button"
+                  onClick={() => setDetailId(item.id)}
+                  aria-haspopup="dialog"
+                >
+                  {t("查看详情")}
+                </button>
+              )}
+              <button className="quiet-button" onClick={() => remove(item.id)}>
+                {t("移除")}
+              </button>
+            </div>
+            <details>
+              <summary>{t("研发明细 / 计价依据")}</summary>
+              <pre>{item.details}</pre>
+            </details>
+          </article>
+        ))}
         <p className="calc-note">
           {t(
             "不同类型的研发分别计价；配件报价按同一载具更新已有条目。加入多个目标时，共有前置不会重复收费。购物车不是游戏实际进度记录，请在新报价中保持已有载具和已研 RP 一致。",
           )}
         </p>
       </div>
+      {selectedItem && (
+        <Suspense fallback={<output className="calc-note">{t("正在打开研发明细…")}</output>}>
+          <CartResearchDetails item={selectedItem} close={() => setDetailId(null)} />
+        </Suspense>
+      )}
     </Modal>
   );
 }

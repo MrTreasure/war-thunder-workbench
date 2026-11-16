@@ -26,6 +26,7 @@ export type Counters = {
   groundKills: number | null;
   navalKills: number | null;
   silverLions?: number | null;
+  researchPoints?: number | null;
   winRate?: number | null;
 };
 export type Branch = Metrics &
