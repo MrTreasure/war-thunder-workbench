@@ -60,6 +60,8 @@ export async function communityRequest<T>(
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const value = await response.json().catch(() => null);
+  if (value?.code === "DUPLICATE_LINEUP" && !response.ok)
+    throw new Error("已经有重复队列了。");
   if (!response.ok) throw new Error(value?.message || "队列大厅暂时无法连接，请稍后重试。");
   return value as T;
 }
