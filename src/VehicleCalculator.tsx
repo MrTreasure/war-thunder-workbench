@@ -4,7 +4,7 @@ import { researchRankGroups } from "./research-ranks";
 import { useAccountWorkspace } from "./workspace-context";
 import { vehicleDisplayName } from "./vehicle-display-name";
 import { GameSelect } from "./components/GameSelect";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { CartItem, Catalog, Profile, Tree } from "./models";
 import { branchOwned, calculate, indexTree, prerequisitePath, rankNumber } from "./planner";
 import { OwnedVehicleImport } from "./OwnedVehicleImport";
@@ -115,13 +115,7 @@ export function VehicleCalculator({
       gates: { ...gates, ...stored.gates },
     };
   });
-  const [targetOverride, setTargetOverride] = useState<string | null>(() => {
-    const id = index.aliases.get(selected || "") || selected;
-    return workspace?.userId && id && index.units.get(id)?.side === "research" ? id : null;
-  });
-  const target =
-    targetOverride ||
-    (index.units.get(stored.target)?.side === "research" ? stored.target : fallback);
+  const target = index.units.get(stored.target)?.side === "research" ? stored.target : fallback;
   const state = useMemo(
     () => ({
       ...stored,
@@ -131,13 +125,39 @@ export function VehicleCalculator({
     }),
     [stored, target, gates],
   );
+  const initialTargetSaved = useRef(false);
+  useEffect(() => {
+    if (initialTargetSaved.current) return;
+    if (workspace?.userId && (!workspace.ready || !workspace.consented)) return;
+    const chosen = index.aliases.get(selected || "") || selected;
+    if (
+      !chosen ||
+      index.units.get(chosen)?.side !== "research" ||
+      (workspace?.userId &&
+        valid(workspace.documents[profileKey]?.value) &&
+        (workspace.documents[profileKey].value as Profile).target === chosen)
+    ) {
+      initialTargetSaved.current = true;
+      return;
+    }
+    // Opening a selected research target creates the account plan too, even
+    // when the user closes the dialog without editing another field.
+    if (
+      save({ ...state, target: chosen, progress: chosen === state.target ? state.progress : 0 })
+    ) {
+      initialTargetSaved.current = true;
+    }
+  }, [workspace, selected, index, profileKey, save, state]);
   const [tab, setTab] = useState<"owned" | "route">("owned");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [rankFilter, setRankFilter] = useState("all");
   const [message, setMessage] = useState("");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const [progressDraft, setProgressDraft] = useState(String(state.progress));
+  const [progressEdit, setProgressEdit] = useState<{ target: string; value: string } | null>(null);
+  const progressDraft =
+    progressEdit?.target === state.target ? progressEdit.value : String(state.progress);
+  const setProgressDraft = (value: string) => setProgressEdit({ target: state.target, value });
   const [gateDrafts, setGateDrafts] = useState<Record<string, string>>({});
   const [editCosts, setEditCosts] = useState(false);
   const owned = useMemo(
@@ -190,7 +210,7 @@ export function VehicleCalculator({
   const cents = total !== null && rate !== null ? quoteCents(lines) : null;
   const update = (patch: Partial<Profile>) => {
     setMessage("");
-    if (save({ ...state, ...patch }) && patch.target) setTargetOverride(patch.target);
+    save({ ...state, ...patch });
   };
   const targetRank = index.units.get(state.target)!.rankNumber;
   const visible = all.filter(
@@ -234,7 +254,7 @@ export function VehicleCalculator({
     <Modal
       className="vehicle-calculator"
       title="载具研发报价"
-      subtitle={`${catalog.countries[country]} / ${catalog.categories[category]} · 账号进度自动保存在本地`}
+      subtitle={`${catalog.countries[country]} / ${catalog.categories[category]} · ${workspace?.userId ? workspace.status : "账号进度自动保存在本地"}`}
       close={close}
     >
       <div className="calc-main vehicle-workbench">

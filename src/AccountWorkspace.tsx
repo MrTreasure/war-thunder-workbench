@@ -32,6 +32,7 @@ import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { Modal } from "./Modal";
 import { statsCountryLabel } from "./stats-country";
 import { collectGuestDefaults } from "./workspace-guest-defaults";
+import { refreshWorkspaceDocuments } from "./workspace-documents";
 import "./account-workspace.css";
 
 function documentLabel(key: string) {
@@ -237,33 +238,29 @@ const AccountWorkspace = memo(function AccountWorkspace({
     garageFlight.current = job;
     return job;
   }, [userId, syncOwnedGarage]);
-  const load = useCallback(
-    async (preserveDocuments = false) => {
-      if (!userId) return;
-      const data = await statsRequest<Snapshot>(
-        "account/workspace",
-        undefined,
-        controller.current.signal,
+  const load = useCallback(async () => {
+    if (!userId) return;
+    const data = await statsRequest<Snapshot>(
+      "account/workspace",
+      undefined,
+      controller.current.signal,
+    );
+    if (data.ownerKey !== "user:" + userId) throw Error("登录账号已变化，已停止读取旧账号数据。");
+    if (!controller.current.signal.aborted) {
+      data.binding = preferOwnedBinding(data.binding, current.current.snapshot?.binding || null);
+      data.documents = refreshWorkspaceDocuments(
+        data.documents,
+        current.current.snapshot?.documents || [],
       );
-      if (data.ownerKey !== "user:" + userId) throw Error("登录账号已变化，已停止读取旧账号数据。");
-      if (!controller.current.signal.aborted) {
-        data.binding = preferOwnedBinding(data.binding, current.current.snapshot?.binding || null);
-        if (preserveDocuments && current.current.snapshot)
-          data.documents = [
-            ...current.current.snapshot.documents.filter((d) => d.key !== saleWatchKey),
-            ...data.documents.filter((d) => d.key === saleWatchKey),
-          ];
-        current.current.snapshot = data;
-        setSnapshot(data);
-        if (data.consented && outboxReady.current) importGuestDefaults(data);
-        if (!data.consented && !prompted.current.has(data.version)) {
-          prompted.current.add(data.version);
-          setOpen(true);
-        }
+      current.current.snapshot = data;
+      setSnapshot(data);
+      if (data.consented && outboxReady.current) importGuestDefaults(data);
+      if (!data.consented && !prompted.current.has(data.version)) {
+        prompted.current.add(data.version);
+        setOpen(true);
       }
-    },
-    [userId, importGuestDefaults],
-  );
+    }
+  }, [userId, importGuestDefaults]);
   useEffect(() => {
     controller.current = new AbortController();
     const c = controller.current;
@@ -282,7 +279,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
     if (!userId) return;
     const refresh = () => {
       if (!document.hidden && !flight.current)
-        void load(true)
+        void load()
           .then(refreshOwnedGarage)
           .catch((e) => setError(message(e)));
     };
@@ -407,7 +404,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
   useEffect(() => {
     const online = () => {
       setError("");
-      void load(true)
+      void load()
         .then(() => drain())
         .catch((e) => setError(message(e)));
     };
