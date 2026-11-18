@@ -1,6 +1,26 @@
 import assert from "node:assert/strict";
 import { calculate } from "../src/planner.ts";
 import { researchRankGroups } from "../src/research-ranks.ts";
+import { refreshWorkspaceDocuments } from "../src/workspace-documents.ts";
+
+const planKey = "wt-planner-v1:ground:ussr";
+const browserA = [{ key: planKey, value: { target: "old-target" }, revision: 1 }];
+const savedOnBrowserB = [{ key: planKey, value: { target: "new-target" }, revision: 2 }];
+const originalBrowserA = JSON.stringify(browserA);
+assert.deepEqual(
+  refreshWorkspaceDocuments(savedOnBrowserB, browserA),
+  savedOnBrowserB,
+  "Returning to browser A must load the research target saved by browser B",
+);
+assert.deepEqual(
+  refreshWorkspaceDocuments(browserA, savedOnBrowserB),
+  savedOnBrowserB,
+  "A stale GET cannot overwrite a newer completed save",
+);
+const deletedPlan = [{ key: planKey, value: null, revision: 3 }];
+assert.deepEqual(refreshWorkspaceDocuments(deletedPlan, savedOnBrowserB), deletedPlan);
+assert.deepEqual(refreshWorkspaceDocuments(savedOnBrowserB, deletedPlan), deletedPlan);
+assert.equal(JSON.stringify(browserA), originalBrowserA, "Refresh must not mutate stored input");
 
 const node = (id, rank, { kind = "research", req = null, rp = 100, nodeId = id } = {}) => ({
   id: nodeId,

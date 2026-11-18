@@ -1200,6 +1200,7 @@
   "RP未知": "RP unknown",
   "新增车辆需研究后购买才能计入门槛。不含银狮、金币购车、改装或联队研发。自动补位不保证全局最低。": "New vehicles count toward rank gates only after research and purchase. Excludes Silver Lions, GE purchases, modifications and squadron research. Automatic fillers do not guarantee the global minimum.",
   "载具研发报价": "Research calculator",
+  "账号进度自动保存在本地": "Account progress saved locally",
   "{0} / {1} · 账号进度自动保存在本地": "{0} / {1} · Account progress saved locally",
   "报价设置": "Quote settings",
   "目标与单价": "Target & rate",

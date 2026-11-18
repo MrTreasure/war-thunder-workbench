@@ -15,6 +15,7 @@ import {
 import type { ComparedVehicle } from "./vehicle-compare";
 import { Chevron } from "./components/Chevron";
 import { useAccountWorkspace } from "./workspace-context";
+import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { GameSelect } from "./components/GameSelect";
 import { Component, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
@@ -81,6 +82,8 @@ export function useWorkbenchPage(page: "tree" | "lineups") {
 export function WorkbenchProvider({ children }: { children: ReactNode }) {
   useLocale();
   const workspace = useAccountWorkspace();
+  const { session } = useWorkbenchAccount();
+  const accountId = session?.user?.id || "";
   const bootstrap = bootstrapData as CatalogIndex;
   const [initial] = useState(() =>
     initialSelection(bootstrap.countries, bootstrap.categories, location.search),
@@ -1060,7 +1063,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       {localize(
         modal === "vehicle" &&
           tree &&
-          (workspace?.userId && !workspace.ready ? (
+          (accountId && (workspace?.userId !== accountId || !workspace.ready) ? (
             <Modal title={t("正在读取云端研发计划")} close={() => setModal(null)}>
               <p className="calc-note">
                 {t("请等待账号数据读取完成。如读取失败，可从用户名菜单打开云端数据重试。")}
@@ -1068,7 +1071,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
             </Modal>
           ) : (
             <VehicleCalculator
-              key={`${country}:${category}:${selected || "saved"}`}
+              key={`${accountId || "guest"}:${country}:${category}:${selected || "saved"}`}
               {...{ catalog: P, tree, country, category, selected, add }}
               close={() => setModal(null)}
             />
