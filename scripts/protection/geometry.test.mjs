@@ -119,3 +119,27 @@ test("mirrored node transforms preserve source normal orientation for entry and 
   ];
   assert.throws(() => compileCollision([node]));
 });
+
+test("a configuration-disabled collision node never produces a hit", () => {
+  const disabled = compileCollision([
+    {
+      name: "disabled",
+      kind: "Mesh",
+      behavior: 1,
+      enabled: false,
+      transform: [
+        [1, 0, 0],
+        [0, 1, 0],
+        [0, 0, 1],
+        [0, 0, 0],
+      ],
+      positions: [
+        [-1, -1, 0],
+        [1, -1, 0],
+        [0, 1, 0],
+      ],
+      indices: [0, 1, 2],
+    },
+  ]);
+  assert.equal(traceContacts(disabled, [0, 0, 1], [0, 0, -1]).length, 0);
+});

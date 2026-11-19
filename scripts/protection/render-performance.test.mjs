@@ -94,3 +94,36 @@ test("unmodeled fuel volumes remain visible and highlightable without extra draw
   interior.select(["fuel"]);
   assert.notDeepEqual(interior.mesh.geometry.attributes.color.array, before);
 });
+
+test("hover pointer updates only the effect layer, not the expensive vehicle scene", async () => {
+  const { createAnalysisVisuals } =
+    await import("../../previews/protection-result/analysis-visuals.js");
+  const scene = new THREE.Scene(),
+    effectScene = new THREE.Scene(),
+    model = new THREE.Group();
+  let main = 0,
+    effects = 0;
+  const visuals = createAnalysisVisuals({
+    data: { collision: { nodes: [] }, parts: {} },
+    model,
+    interior: {
+      mesh: new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial()),
+      select() {},
+    },
+    scene,
+    effectScene,
+    draw: () => main++,
+    drawEffects: () => effects++,
+  });
+  visuals.aim({ point: [0, 0, 0] }, [-1, 0, 0], "penetrated");
+  assert.equal(main, 0);
+  assert.equal(effects, 1);
+  visuals.aim(null);
+  assert.equal(main, 0);
+  assert.equal(effects, 2);
+  visuals.setMode("armor");
+  assert.equal(main, 1);
+  assert.equal(model.visible, false);
+  visuals.setMode("exterior");
+  assert.equal(model.visible, true);
+});

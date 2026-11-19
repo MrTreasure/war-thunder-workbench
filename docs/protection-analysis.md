@@ -2,7 +2,7 @@
 
 独立预览路径：`/war-thunder-trees/protection-analysis/`。该页面独立加载模型与分析资料，不加载国家载具包，不修改账号或方案数据。
 
-当前目标为豹 2A4 的原始导出构型，包含推土铲，炮塔朝前。支持旋转、缩放、点击取点、键盘 Enter 分析画面中心，以及 DM13、DM23 和 10～2000 米距离选择。DM12 保留为禁用选项。
+当前目标为豹 2A4 的未安装推土铲构型，炮塔朝前。支持旋转、缩放、点击取点、键盘 Enter 分析画面中心，以及 DM13、DM23 和 10～2000 米距离选择。DM12 保留为禁用选项。
 
 结果来自本地游戏碰撞网格、材质与弹药配置，以及重建的数值计算分支。距离穿深、默认弹道、斜角查表、薄板／实体阻力、剩余穿深反查具有隔离原生指令数值对照；这不等于整套客户端命中验证。
 
@@ -14,14 +14,14 @@
 
 ```sh
 pnpm run check:protection
-pnpm run build:protection -- /path/to/private-lod1-source /path/to/private-built-output /path/to/private-xray-source
+pnpm run build:protection -- /path/to/private-lod1-source /path/to/private-built-output /path/to/private-xray-source /path/to/private-lod0-source
 ```
 
-构建需要 Python 3、FFmpeg 和项目锁定的 Three.js、esbuild。模型输入为游戏 LOD 1 导出的 `leopard_2a4.gltf`、其几何缓冲和贴图，以及 `leopard_2a4_xray.gltf` 与缓冲。构建输出哈希资源、ZIP 与 HTML；数据仅嵌入模型 ZIP，不发布独立 JSON 文件。构建清单保存在输出目录旁，记录 Git 版本、规范数据哈希和每个发布文件。
+构建需要 Python 3、FFmpeg 和项目锁定的 Three.js、esbuild。模型输入为游戏 LOD 1 导出的 `leopard_2a4.gltf`、其几何缓冲和贴图，LOD 0 高清外观及贴图，以及 `leopard_2a4_xray.gltf` 与缓冲。构建输出哈希资源、ZIP 与 HTML；数据仅嵌入模型 ZIP，不发布独立 JSON 文件。构建清单保存在输出目录旁，记录 Git 版本、规范数据哈希和每个发布文件。
 
 预览发布先完成项目规定的 `check`、`build` 和本页面检查，创建 Git 版本，再从干净工作区构建。用 `scripts/protection/stage.mjs` 将清单内资源按资源先于 HTML 的顺序写入既有 Render 输入目录；该脚本保留旧哈希并核对父页面未变。
 
-最后调用共享发布项目的 `pnpm run publish:render --skip-edge-verification`。只核对部署状态与必要入口／资源，不进行浏览器截图或全量边缘验收。正式站发布须另行授权。
+最后调用共享发布项目的 `pnpm run publish:render --skip-edge-verification`。只核对部署状态与必要入口／资源，默认不进行浏览器截图或全量边缘验收；本轮用户已明确授权 Playwright 性能与交互检查。正式站发布须另行授权。
 
 ## 模型上的分析展示
 
@@ -33,8 +33,16 @@ pnpm run build:protection -- /path/to/private-lod1-source /path/to/private-built
 
 ## 交互性能与加载进度
 
-外观采用游戏自带 LOD 1，按材质批量合并；透视隐藏高精度外观，使用一批原始 X-ray 内部模型与独立轻量外壳。部件高亮通过顶点颜色更新，不为每件内饰建立透明网格与描边绘制。画质可选流畅／清晰，限制实际渲染像素总数；同一帧多次刷新合并为一次 GPU 提交。防御图分片计算主动休眠，给输入与浏览器留出 CPU 时间。
+外观采用游戏自带 LOD 1，按材质批量合并；透视隐藏高精度外观，使用一批原始 X-ray 内部模型与独立轻量外壳。部件高亮通过顶点颜色更新，不为每件内饰建立透明网格与描边绘制。画质可选流畅（LOD 1 / 1024）与原画高清（LOD 0 / 2048），高清包仅在选择时加载；高清静止时使用设备像素比（最高 2），拖动暂时降低分辨率，停止恢复；同一帧多次刷新合并为一次 GPU 提交。防御图分片计算主动休眠，给输入与浏览器留出 CPU 时间。
 
 资源下载读取真实流式字节进度，缓存检查、SHA-256 校验、解压、材质解码和 GPU 准备分别显示阶段；未知阶段使用不定进度，不编造百分比。解压放在独立同源 Worker 中；加载完并完成首帧准备后才隐藏加载提示。X-ray 模型仍按原始节点与碰撞部件对应，高亮含义仍是路径相交，不冒充完整毁伤模拟。
 
 原始 X-ray 资源没有提供两个内部油箱的独立网格；它们继续按原始碰撞体积显示并参与高亮，不冒充独立美术模型。该例外记录在 canonical rendering.xrayFallbackParts。
+
+## 2026-11-20 视图与性能修正
+
+提供外观、装甲、内构三种视图。装甲颜色表示原始名义厚度，不冒充复合装甲等效防护。原始配置中默认隐藏的伪装网、装饰节点，以及未安装推土铲时隐藏的节点均在构建时剔除；推土铲碰撞也同步禁用。
+
+主场景与弹丸、瞄准、命中特效采用独立透明画布，悬停只重绘特效。命中计算在 Worker 执行，悬停只保留最新请求且至多一个在途；无相交可能的射线先经过模型包围盒筛选。防御图继续使用同一计算分支。性能面板提供渲染器、实际资源和画布尺寸、计算耗时及主场景／特效帧数。软件渲染路径简化光照，不能将服务器 SwiftShader 测试解释为用户设备 GPU 性能。
+
+命中后单独列出乘员及直接相交设备，显示可能受损与程度未判定。完整血量扣减、死亡、爆炸与二次破片尚未完成验证，现有命中动画不是游戏原生毁伤效果。当前计算为 JavaScript Worker，未实现或宣称 WASM 提速。

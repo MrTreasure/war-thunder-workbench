@@ -27,7 +27,7 @@ export function transformPoint(point, matrix) {
 }
 export function compileCollision(nodes) {
   const names = new Set();
-  return nodes.map((node) => {
+  const compiled = nodes.map((node) => {
     if (typeof node.name !== "string" || names.has(node.name)) throw Error("Invalid node identity");
     names.add(node.name);
     if (node.kind !== "Mesh" || node.indices.length % 3) throw Error("Unsupported geometry");
@@ -54,6 +54,7 @@ export function compileCollision(nodes) {
     return {
       triangles,
       name: node.name,
+      enabled: node.enabled !== false,
       behavior: node.behavior,
       vertices,
       indices: node.indices,
@@ -64,6 +65,32 @@ export function compileCollision(nodes) {
       ]),
     };
   });
+  const active = compiled.filter((node) => node.enabled !== false && node.behavior & 1);
+  compiled.worldBounds = active.length
+    ? [0, 1, 2].map((axis) => [
+        Math.min(...active.map((n) => n.bounds[axis][0])),
+        Math.max(...active.map((n) => n.bounds[axis][1])),
+      ])
+    : null;
+  return compiled;
+}
+export function rayMayHitModel(nodes, origin, direction, margin = 0) {
+  if (nodes.worldBounds === undefined) return true;
+  if (nodes.worldBounds === null) return false;
+  let near = 0,
+    far = Infinity;
+  for (let axis = 0; axis < 3; axis++) {
+    const [lo, hi] = nodes.worldBounds[axis];
+    if (Math.abs(direction[axis]) < 1e-15) {
+      if (origin[axis] < lo - margin || origin[axis] > hi + margin) return false;
+    } else {
+      const a = (lo - margin - origin[axis]) / direction[axis],
+        b = (hi + margin - origin[axis]) / direction[axis];
+      near = Math.max(near, Math.min(a, b));
+      far = Math.min(far, Math.max(a, b));
+    }
+  }
+  return near <= far;
 }
 
 // Geometric intervals only. Whether the game treats a node as solid is a
@@ -117,7 +144,7 @@ export function traceContacts(nodes, origin, direction) {
   const ray = direction.map((v) => v / length);
   const hits = [];
   for (const node of nodes) {
-    if (!(node.behavior & 1)) continue;
+    if (node.enabled === false || !(node.behavior & 1)) continue;
     let near = 0,
       far = Infinity;
     if (node.bounds)

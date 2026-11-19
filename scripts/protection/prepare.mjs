@@ -33,6 +33,12 @@ for (const [name, expected] of Object.entries(audit.sources)) {
   )
     throw Error(`Stale audit: ${name}`);
 }
+const hidden = new Set([...(unit.commonWeapons?.hideNodes?.node ?? []), ...
+  (profile.disabledModifications ?? []).flatMap(
+    (name) => unit.modifications[name]?.disableModEffects?.hideNodes?.node ?? [],
+  ),
+]);
+for (const node of collision.nodes) node.enabled = !hidden.has(node.name.replace(/_dm$/, ""));
 compileCollision(collision.nodes);
 const collisionByName = new Map(collision.nodes.map((node) => [node.name, node]));
 const fields = [
@@ -67,6 +73,9 @@ for (const node of audit.nodes) {
     group: path[1],
     label: profile.partLabels?.[node.name] ?? profile.groupLabels[path[1]] ?? "部件",
     internal: profile.internalGroups.includes(path[1]),
+    baseHp:
+      [...chain].reverse().find((entry) => Number.isFinite(entry.properties.hp))?.properties.hp ??
+      null,
     properties,
     propertyPaths,
     material,

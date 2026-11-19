@@ -48,111 +48,160 @@ async function openModel() {
   phase("初始化图形设备…");
   await paint();
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.domElement.setAttribute("aria-label", "豹 2A4 三维外观，可拖动旋转，滚轮或双指缩放");
+  const effectRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+  effectRenderer.setClearColor(0, 0);
+  effectRenderer.domElement.className = "effects-layer";
+  effectRenderer.domElement.setAttribute("aria-hidden", "true");
   renderer.domElement.inert = true;
   renderer.domElement.style.pointerEvents = "none";
   stage.prepend(renderer.domElement);
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 180);
+  stage.append(effectRenderer.domElement);
+  const gl = renderer.getContext(),
+    ext = gl.getExtension("WEBGL_debug_renderer_info");
+  const rendererName = ext
+    ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
+    : gl.getParameter(gl.RENDERER);
+  const software = /swiftshader|llvmpipe|software|softpipe/i.test(rendererName);
+  const metrics = {
+    renderer: rendererName,
+    software,
+    baseFrames: 0,
+    effectFrames: 0,
+    baseMs: 0,
+    effectMs: 0,
+    workerMs: 0,
+    roundTripMs: 0,
+    uiMs: 0,
+    quality: "LOD 1 / 1024",
+  };
+  const scene = new THREE.Scene(),
+    effectScene = new THREE.Scene(),
+    camera = new THREE.PerspectiveCamera(36, 1, 0.05, 180);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = false;
-  const generator = new THREE.PMREMGenerator(renderer);
-  const room = new RoomEnvironment();
-  const lighting = generator.fromScene(room, 0.04);
-  scene.environment = lighting.texture;
-  room.dispose();
-  generator.dispose();
-  scene.add(new THREE.HemisphereLight(0xfff7dc, 0x686d63, 1.2));
-  const sun = new THREE.DirectionalLight(0xffefd1, 2.0);
+  if (!software) {
+    const generator = new THREE.PMREMGenerator(renderer),
+      room = new RoomEnvironment();
+    scene.environment = generator.fromScene(room, 0.04).texture;
+    room.dispose();
+    generator.dispose();
+  }
+  scene.add(new THREE.HemisphereLight(0xfff7dc, 0x686d63, 2));
+  const sun = new THREE.DirectionalLight(0xffefd1, 2);
   sun.position.set(5, 9, 4);
   scene.add(sun);
-  const base = new URL(".", document.baseURI);
+  const base = new URL(".", document.baseURI),
+    quality = document.querySelector("#render-quality");
   const cache = createModelCache(MODEL_ASSETS, base, undefined, undefined, {
-    onProgress(event) {
+    onProgress(e) {
       const labels = {
         cache: "检查本地模型缓存…",
         verify: "校验资源完整性…",
         cached: "已读取本地缓存",
         store: "保存本地缓存…",
       };
-      if (event.stage === "download")
+      if (e.stage === "download")
         phase(
-          "下载模型与内饰",
-          event.loaded,
-          event.total,
-          `${(event.loaded / 1048576).toFixed(1)} / ${(event.total / 1048576).toFixed(1)} MB · ${Math.floor((event.loaded / event.total) * 100)}%`,
+          e.name === HD_ARCHIVE ? "下载原始高清模型与贴图" : "下载模型与内饰",
+          e.loaded,
+          e.total,
+          `${(e.loaded / 1048576).toFixed(1)} / ${(e.total / 1048576).toFixed(1)} MiB · ${Math.floor((e.loaded / e.total) * 100)}%`,
         );
-      else phase(labels[event.stage]);
+      else phase(labels[e.stage]);
     },
   });
-  const contents = await unpack(await cache.read(MODEL_ARCHIVE));
-  phase("读取模型与材质…");
-  await paint();
-  const decoded = new Set();
-  const totalTextures = Object.keys(contents).filter((name) => name.endsWith(".webp")).length;
-  const geometry = contents["exterior.glb"];
-  const loader = new GLTFLoader();
-  let missingTexture = false;
-  loader.manager = new THREE.LoadingManager();
-  loader.manager.onError = () => {
-    missingTexture = true;
-  };
-  const images = new THREE.TextureLoader();
-  loader.manager.addHandler(/^surface\.[0-9a-f]{16}\.webp$/, {
-    load(url, ready, _progress, failed) {
-      const asset = new URL(url, base);
-      const name = asset.pathname.split("/").pop();
-      (async () => {
-        if (asset.href !== new URL(name, base).href) throw Error("未知贴图地址");
-        const bytes = contents[name];
-        if (!bytes) throw Error("资源包缺少贴图");
-        const local = URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
-        try {
-          const texture = await images.loadAsync(local);
-          decoded.add(name);
-          phase(
-            "解析材质贴图",
-            decoded.size,
-            totalTextures,
-            `${decoded.size} / ${totalTextures} 张`,
-          );
-          ready(texture);
-        } finally {
-          URL.revokeObjectURL(local);
+  async function loadExterior(files) {
+    const loader = new GLTFLoader(),
+      images = new THREE.TextureLoader(),
+      decoded = new Set(),
+      total = Object.keys(files).filter((n) => n.endsWith(".webp")).length;
+    loader.manager = new THREE.LoadingManager();
+    loader.manager.addHandler(/^surface\.[0-9a-f]{16}\.webp$/, {
+      load(url, ready, _progress, failed) {
+        const name = new URL(url, base).pathname.split("/").pop();
+        (async () => {
+          const bytes = files[name];
+          if (!bytes) throw Error("缺少贴图");
+          const local = URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
+          try {
+            const texture = await images.loadAsync(local);
+            texture.anisotropy = software
+              ? 1
+              : Math.min(8, renderer.capabilities.getMaxAnisotropy());
+            decoded.add(name);
+            phase("解析材质贴图", decoded.size, total, `${decoded.size} / ${total} 张`);
+            ready(texture);
+          } finally {
+            URL.revokeObjectURL(local);
+          }
+        })().catch(failed);
+      },
+    });
+    const bytes = files["exterior.glb"];
+    const parsed = await loader.parseAsync(
+      bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+      base.href,
+    );
+    if (software) {
+      const replacements = new Map();
+      parsed.scene.traverse((mesh) => {
+        if (!mesh.isMesh) return;
+        let material = replacements.get(mesh.material);
+        if (!material) {
+          const m = mesh.material;
+          material = new THREE.MeshLambertMaterial({
+            color: m.color,
+            map: m.map,
+            alphaMap: m.alphaMap,
+            transparent: m.transparent,
+            opacity: m.opacity,
+            alphaTest: m.alphaTest,
+            side: m.side,
+          });
+          replacements.set(m, material);
         }
-      })().catch((error) => {
-        missingTexture = true;
-        failed(error);
+        mesh.material = material;
       });
-    },
-  });
-  const model = await loader.parseAsync(
-    geometry.buffer.slice(geometry.byteOffset, geometry.byteOffset + geometry.byteLength),
-    new URL(".", document.baseURI).href,
-  );
-  if (missingTexture) throw Error("材质资源缺失");
-  phase("整理外观与游戏原始内饰…");
+      for (const m of replacements.keys()) m.dispose();
+    }
+    return batchExterior(parsed.scene);
+  }
+  const files = await unpack(await cache.read(MODEL_ARCHIVE));
+  phase("整理模型…");
   await paint();
-  const exterior = batchExterior(model.scene);
-  const data = JSON.parse(new TextDecoder().decode(contents["protection-data.json"]));
-  const inside = contents["interior.glb"];
-  if (!inside) throw Error("缺少原始内饰模型");
-  const internalModel = await new GLTFLoader().parseAsync(
-    inside.buffer.slice(inside.byteOffset, inside.byteOffset + inside.byteLength),
+  const data = JSON.parse(new TextDecoder().decode(files["protection-data.json"]));
+  const exterior = new THREE.Group();
+  exterior.add(await loadExterior(files));
+  scene.add(exterior);
+  function resourceStats(root) {
+    let triangles = 0,
+      textureEdge = 0;
+    root.traverse((mesh) => {
+      if (!mesh.isMesh) return;
+      triangles += (mesh.geometry.index?.count ?? mesh.geometry.attributes.position.count) / 3;
+      const image = mesh.material.map?.image;
+      if (image) textureEdge = Math.max(textureEdge, image.width, image.height);
+    });
+    metrics.triangles = triangles;
+    metrics.textureEdge = textureEdge;
+  }
+  resourceStats(exterior);
+  const bytes = files["interior.glb"];
+  const inside = await new GLTFLoader().parseAsync(
+    bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
     base.href,
   );
   const interior = batchInterior(
-    internalModel.scene,
+    inside.scene,
     data.parts,
-    data.collision.nodes.filter((node) => data.rendering.xrayFallbackParts.includes(node.name)),
+    data.collision.nodes.filter((n) => data.rendering.xrayFallbackParts.includes(n.name)),
   );
-  scene.add(exterior);
-  const bounds = new THREE.Box3().setFromObject(exterior);
+  const bounds = new THREE.Box3().setFromObject(exterior),
+    sphere = bounds.getBoundingSphere(new THREE.Sphere());
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(60, 60),
-    new THREE.MeshStandardMaterial({ color: 0x1a2524, roughness: 1 }),
+    new THREE.MeshLambertMaterial({ color: 0x1a2524 }),
   );
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = bounds.min.y - 0.035;
@@ -162,18 +211,51 @@ async function openModel() {
   grid.material.transparent = true;
   grid.material.opacity = 0.25;
   scene.add(grid);
-  const sphere = bounds.getBoundingSphere(new THREE.Sphere());
-  let renderReady = false;
-  const scheduler = createRenderScheduler(() => {
-    if (renderReady) renderer.render(scene, camera);
+  let ready = false,
+    interacting = false,
+    dynamic = false,
+    resourceQuality = "smooth";
+  const mainScheduler = createRenderScheduler(() => {
+    if (!ready) return;
+    const t = performance.now();
+    renderer.render(scene, camera);
+    metrics.baseMs = performance.now() - t;
+    metrics.baseFrames++;
+    metrics.width = gl.drawingBufferWidth;
+    metrics.height = gl.drawingBufferHeight;
   });
-  const draw = scheduler.draw;
-  window.addEventListener("pagehide", scheduler.cancel);
+  const effectScheduler = createRenderScheduler(() => {
+    if (!ready) return;
+    const t = performance.now();
+    effectRenderer.render(effectScene, camera);
+    metrics.effectMs = performance.now() - t;
+    metrics.effectFrames++;
+  });
+  const draw = mainScheduler.draw,
+    drawEffects = effectScheduler.draw;
+  function resize() {
+    const pixels = stage.clientWidth * stage.clientHeight;
+    let ratio =
+      quality.value === "detail"
+        ? Math.min(devicePixelRatio, 2)
+        : Math.min(devicePixelRatio, 1, Math.sqrt(1000000 / Math.max(1, pixels)));
+    if (dynamic)
+      ratio = Math.min(ratio, Math.sqrt((software ? 500000 : 1600000) / Math.max(1, pixels)));
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+    effectRenderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    effectRenderer.setSize(stage.clientWidth, stage.clientHeight, false);
+    camera.aspect = stage.clientWidth / stage.clientHeight;
+    camera.updateProjectionMatrix();
+    draw();
+    drawEffects();
+  }
   function reset() {
     controls.target.copy(sphere.center);
-    const half = THREE.MathUtils.degToRad(camera.fov / 2);
-    const dist =
-      (sphere.radius * 1.08) / Math.sin(Math.min(half, Math.atan(Math.tan(half) * camera.aspect)));
+    const half = THREE.MathUtils.degToRad(camera.fov / 2),
+      dist =
+        (sphere.radius * 1.08) /
+        Math.sin(Math.min(half, Math.atan(Math.tan(half) * camera.aspect)));
     controls.minDistance = sphere.radius * 0.35;
     controls.maxDistance = dist * 3;
     camera.position
@@ -181,23 +263,26 @@ async function openModel() {
       .addScaledVector(new THREE.Vector3(1, 0.2, 0.02).normalize(), dist);
     controls.update();
     draw();
+    drawEffects();
   }
-  function resize() {
-    const detailed = document.querySelector("#render-quality").value === "detail";
-    const budget = detailed ? 2400000 : 1000000;
-    renderer.setPixelRatio(
-      Math.min(
-        devicePixelRatio,
-        detailed ? 1.5 : 1,
-        Math.sqrt(budget / Math.max(1, stage.clientWidth * stage.clientHeight)),
-      ),
-    );
-    renderer.setSize(stage.clientWidth, stage.clientHeight, false);
-    camera.aspect = stage.clientWidth / stage.clientHeight;
-    camera.updateProjectionMatrix();
+  controls.addEventListener("start", () => {
+    interacting = true;
+  });
+  controls.addEventListener("end", () => {
+    interacting = false;
+    if (dynamic) {
+      dynamic = false;
+      resize();
+    }
+  });
+  controls.addEventListener("change", () => {
+    if (interacting && !dynamic) {
+      dynamic = true;
+      resize();
+    }
     draw();
-  }
-  controls.addEventListener("change", draw);
+    drawEffects();
+  });
   new ResizeObserver(resize).observe(stage);
   resize();
   reset();
@@ -206,24 +291,89 @@ async function openModel() {
     model: exterior,
     interior,
     scene,
+    effectScene,
     camera,
     controls,
     canvas: renderer.domElement,
     draw,
+    drawEffects,
+    metrics,
   });
   phase("准备 GPU 材质…");
   await paint();
-  await renderer.compileAsync(scene, camera);
-  await analysis.warmup(() => renderer.compileAsync(scene, camera));
-  renderReady = true;
+  await analysis.warmup(
+    async () => {
+      await renderer.compileAsync(scene, camera);
+      renderer.render(scene, camera);
+    },
+    async () => {
+      await effectRenderer.compileAsync(effectScene, camera);
+      effectRenderer.render(effectScene, camera);
+    },
+  );
+  ready = true;
   draw();
-  document.querySelector("#render-quality").disabled = false;
-  document.querySelector("#render-quality").onchange = resize;
+  drawEffects();
   await paint();
   analysis.activate();
   renderer.domElement.inert = false;
   renderer.domElement.style.pointerEvents = "";
   loading.hidden = true;
+  document.querySelector("#poster").hidden = true;
+  function disposeModel(root) {
+    const mats = new Set(),
+      textures = new Set();
+    root.traverse((m) => {
+      if (m.isMesh) {
+        m.geometry.dispose();
+        mats.add(m.material);
+      }
+    });
+    for (const m of mats) {
+      for (const value of Object.values(m)) if (value?.isTexture) textures.add(value);
+      m.dispose();
+    }
+    textures.forEach((t) => t.dispose());
+  }
+  quality.disabled = false;
+  quality.onchange = async () => {
+    const next = quality.value;
+    if (next === resourceQuality) {
+      resize();
+      return;
+    }
+    quality.disabled = true;
+    loading.hidden = false;
+    try {
+      const pack = await unpack(await cache.read(next === "detail" ? HD_ARCHIVE : MODEL_ARCHIVE));
+      const nextModel = await loadExterior(pack);
+      const previous = [...exterior.children];
+      previous.forEach((m) => exterior.remove(m));
+      exterior.add(nextModel);
+      await renderer.compileAsync(scene, camera);
+      previous.forEach(disposeModel);
+      resourceQuality = next;
+      resourceStats(exterior);
+      metrics.quality = next === "detail" ? "LOD 0 / 原始贴图 2048" : "LOD 1 / 1024";
+      try {
+        localStorage.setItem("wt-protection-quality-v1", next);
+      } catch {}
+      resize();
+      await paint();
+      loading.hidden = true;
+    } catch {
+      quality.value = resourceQuality;
+      phase("画质资源加载失败，请重新选择重试");
+    } finally {
+      quality.disabled = false;
+    }
+  };
+  try {
+    if (localStorage.getItem("wt-protection-quality-v1") === "detail") {
+      quality.value = "detail";
+      void quality.onchange();
+    }
+  } catch {}
   const turn = document.querySelector("#turn"),
     home = document.querySelector("#reset");
   turn.disabled = home.disabled = false;
@@ -235,20 +385,20 @@ async function openModel() {
       .add(controls.target);
     controls.update();
   };
-  document.querySelector("#poster").hidden = true;
-  status.textContent = "移动瞄准 / 点击发射 / 拖动旋转 / 滚轮缩放";
+  status.textContent = software
+    ? "检测到软件渲染 · 已简化光照，建议启用浏览器硬件加速"
+    : "移动瞄准 / 点击发射 / 拖动旋转 / 滚轮缩放";
   renderer.domElement.addEventListener("webglcontextlost", () => {
     status.textContent = "图形上下文已断开，请刷新重试。";
     document.querySelector("#poster").hidden = false;
     turn.disabled = home.disabled = true;
   });
+  window.addEventListener("pagehide", () => {
+    mainScheduler.cancel();
+    effectScheduler.cancel();
+  });
 }
-openModel().catch(() => {
-  phase(
-    "模型加载失败，请刷新重试",
-    undefined,
-    undefined,
-    "已保留可用缓存；请检查网络与 WebGL 支持。",
-  );
-  status.textContent = "3D 加载失败，现显示官方外观图。请检查 WebGL 2 支持与网络后刷新。";
+openModel().catch((error) => {
+  phase("模型加载失败，请刷新重试", undefined, undefined, error.message);
+  status.textContent = "3D 加载失败，现显示官方外观图。";
 });

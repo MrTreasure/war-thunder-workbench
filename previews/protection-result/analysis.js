@@ -4,12 +4,24 @@ import { shellPenetration } from "./ballistics.mjs";
 import { createAnalysisVisuals } from "./analysis-visuals.js";
 import { visualVerdict } from "./presentation.mjs";
 
-export function attachAnalysis({ data, model, interior, scene, camera, canvas, controls, draw }) {
+export function attachAnalysis({
+  data,
+  model,
+  interior,
+  scene,
+  effectScene,
+  camera,
+  canvas,
+  controls,
+  draw,
+  drawEffects,
+  metrics,
+}) {
   const stage = canvas.parentElement,
     host = document.createElement("aside");
   host.className = "analysis-controls";
   host.inert = true;
-  host.innerHTML = `<div class="panel-heading"><h2>防护分析</h2><button id="panel-fold" aria-expanded="true" aria-label="折叠分析面板">−</button></div><div class="panel-body"><div class="field-heading">攻击条件</div><label>炮弹<select id="analysis-shell"></select></label><label>距离 <span class="distance-unit">米</span><div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"></div></label><div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div><div class="panel-separator"></div><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><label>着色依据<select id="map-criterion"><option value="entry">首个装甲接触组</option><option value="path">完整穿行路径</option></select></label><p id="map-progress" role="status">按当前视角、炮弹与距离计算</p><div class="map-legend"><span class="green">可穿透</span><span class="red">被阻挡</span><span class="gray">未知</span></div><label class="check-row"><input id="xray" type="checkbox">内部透视</label><label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label><div class="panel-separator"></div><button id="analysis-center">向画面中心发射</button><div class="secondary-actions"><button id="replay-shot" disabled>重播命中</button><button id="clear-shot">清除命中</button></div><output id="analysis-status" aria-live="polite">移动指针瞄准，点击发射。</output><details class="shot-details"><summary>命中路径与部件</summary><div id="analysis-parts">尚未发射</div></details><p class="analysis-note">透视显示游戏原始 X-ray 内部模型；两个油箱按原始碰撞体积显示。红色仅表示计算路径相交，不代表部件损毁；火花为命中动画示意。</p></div>`;
+  host.innerHTML = `<div class="panel-heading"><h2>防护分析</h2><button id="panel-fold" aria-expanded="true" aria-label="折叠分析面板">−</button></div><div class="panel-body"><div class="field-heading">攻击条件</div><label>炮弹<select id="analysis-shell"></select></label><label>距离 <span class="distance-unit">米</span><div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"></div></label><div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div><div class="panel-separator"></div><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><label>着色依据<select id="map-criterion"><option value="entry">首个装甲接触组</option><option value="path">完整穿行路径</option></select></label><p id="map-progress" role="status">按当前视角、炮弹与距离计算</p><div class="map-legend"><span class="green">可穿透</span><span class="red">被阻挡</span><span class="gray">未知</span></div><label>载具视图<select id="view-mode"><option value="exterior">外观</option><option value="armor">装甲</option><option value="internal">内构</option></select></label><p id="view-description">原始外观模型</p><label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label><div class="panel-separator"></div><button id="analysis-center">向画面中心发射</button><div class="secondary-actions"><button id="replay-shot" disabled>重播命中</button><button id="clear-shot">清除命中</button></div><output id="analysis-status" aria-live="polite">移动指针瞄准，点击发射。</output><details class="shot-details"><summary>命中路径与部件</summary><div id="analysis-parts">尚未发射</div></details><p class="analysis-note">透视显示游戏原始 X-ray 内部模型；两个油箱按原始碰撞体积显示。红色仅表示计算路径相交，不代表部件损毁；火花为命中动画示意。</p><details id="performance-details"><summary>性能信息</summary><pre id="performance-info"></pre></details></div>`;
   document.querySelector("main").append(host);
   const $ = (s) => host.querySelector(s),
     select = $("#analysis-shell"),
@@ -20,7 +32,7 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
     mapButton = $("#protection-map"),
     progress = $("#map-progress"),
     criterion = $("#map-criterion"),
-    xray = $("#xray");
+    viewMode = $("#view-mode");
   const overlay = document.createElement("canvas");
   overlay.className = "protection-overlay";
   overlay.setAttribute("aria-hidden", "true");
@@ -36,13 +48,27 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
   tip.hidden = true;
   tip.setAttribute("role", "tooltip");
   stage.append(tip);
-  const visuals = createAnalysisVisuals({ data, model, interior, scene, draw });
+  const componentPanel = document.createElement("section");
+  componentPanel.className = "impact-report";
+  componentPanel.hidden = true;
+  componentPanel.setAttribute("aria-live", "polite");
+  stage.append(componentPanel);
+  const visuals = createAnalysisVisuals({
+    data,
+    model,
+    interior,
+    scene,
+    effectScene,
+    draw,
+    drawEffects,
+  });
   let ready = false,
     revision = 0,
     sequence = 0,
     latestHover = 0,
     latestShot = 0,
     hoverTimer,
+    hoverPoint = null,
     mapTimer,
     mapOn = false,
     cameraMoved = false,
@@ -70,11 +96,26 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
   function valid() {
     return distance.checkValidity() && Number.isFinite(distance.valueAsNumber);
   }
-  function setXray(on) {
-    xray.checked = on;
-    stage.classList.toggle("xray-active", on);
-    visuals.setXray(on);
+  function setMode(mode) {
+    viewMode.value = mode;
+    stage.classList.toggle("xray-active", mode === "internal");
+    $("#view-description").textContent =
+      mode === "armor"
+        ? "颜色表示配置厚度，不是等效防护"
+        : mode === "internal"
+          ? "游戏原始 X-ray 模型"
+          : "原始外观模型";
+    visuals.setMode(mode);
   }
+  function setXray(on) {
+    setMode(on ? "internal" : "exterior");
+  }
+  function updateMetrics() {
+    if (!$("#performance-details").open) return;
+    $("#performance-info").textContent =
+      `渲染器：${metrics.renderer}\n${metrics.software ? "软件渲染 / 简化光照" : "WebGL 渲染路径"}\n资源：${metrics.quality}\n外观面数：${metrics.triangles} / 贴图：${metrics.textureEdge} px\n画布：${metrics.width} × ${metrics.height}\n计算 Worker：${metrics.workerMs.toFixed(2)} ms\n消息往返：${metrics.roundTripMs.toFixed(2)} ms\n界面更新：${metrics.uiMs.toFixed(2)} ms\n主场景提交：${metrics.baseMs.toFixed(2)} ms\n特效提交：${metrics.effectMs.toFixed(2)} ms\n主场景帧：${metrics.baseFrames} / 特效帧：${metrics.effectFrames}`;
+  }
+  $("#performance-details").ontoggle = updateMetrics;
   function clearMap() {
     overlay.hidden = true;
     mapContext?.clearRect(0, 0, overlay.width, overlay.height);
@@ -87,6 +128,8 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
     revision++;
     latestHover = ++sequence;
     clearTimeout(hoverTimer);
+    hoverTimer = null;
+    hoverPoint = null;
     worker?.postMessage({ type: "cancel" });
     if (requests.has(latestShot)) result.textContent = "视角或条件已改变，请重新发射。";
     requests.clear();
@@ -139,7 +182,7 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
     const origin = mirrorZ(ray.ray.origin.toArray());
     if (shot) latestShot = id;
     else latestHover = id;
-    requests.set(id, { direction, origin, x, y });
+    requests.set(id, { direction, origin, x, y, sent: performance.now() });
     worker.postMessage({ type: "hit", id, revision, shot, origin, direction, ...conditions() });
     if (shot) result.textContent = "正在计算命中路径…";
   }
@@ -234,6 +277,33 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
     parts.append(list);
     if (!a.layers.length)
       parts.textContent = payload.first ? "缺少完整防护输入" : "弹道没有命中载具";
+    const report = componentPanel;
+    report.hidden = false;
+    report.replaceChildren();
+    const heading = document.createElement("h3");
+    heading.textContent = "人员与设备 · 直击预测";
+    const close = document.createElement("button");
+    close.textContent = "×";
+    close.setAttribute("aria-label", "关闭命中报告");
+    close.onclick = () => {
+      report.hidden = true;
+    };
+    report.append(close, heading);
+    const hitNames = new Set(payload.internals);
+    const rows = Object.entries(data.parts).filter(
+      ([name, p]) => p.internal && (p.group === "crew" || hitNames.has(name)),
+    );
+    for (const [name, part] of rows) {
+      const row = document.createElement("div");
+      row.className = "component-row";
+      const hit = hitNames.has(name);
+      row.dataset.hit = String(hit);
+      row.textContent = `${part.label}：${hit ? "直接命中，可能受损 · 程度未判定" : a.status === "unsupported" ? "后续路径未完成判定" : "未记录直接命中"}`;
+      report.append(row);
+    }
+    const note = document.createElement("p");
+    note.textContent = "未记录直接命中不代表不会受破片伤害。当前尚不能确认死亡、损毁或剩余 HP。";
+    report.append(note);
     if (payload.first && $("#auto-xray").checked) {
       setXray(true);
     }
@@ -262,6 +332,7 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
         return;
       }
       if (payload.type === "error") {
+        requests.delete(payload.id);
         if (payload.request === "map") {
           progress.textContent = "分布计算失败，可关闭后重试";
           clearMap();
@@ -272,12 +343,21 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
         const meta = requests.get(payload.id);
         requests.delete(payload.id);
         if (!meta || payload.id !== (payload.shot ? latestShot : latestHover)) return;
+        metrics.workerMs = payload.computeMs ?? 0;
+        metrics.roundTripMs = performance.now() - meta.sent;
+        const uiStart = performance.now();
         showTip(payload, meta);
+        metrics.uiMs = performance.now() - uiStart;
+        updateMetrics();
         if (payload.shot) showShot(payload, meta);
       }
     };
     worker.onerror = () => {
       ready = false;
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+      hoverPoint = null;
+      requests.clear();
       clearMap();
       progress.textContent = "分析线程不可用";
       result.textContent = "分析线程发生错误，请刷新重试。";
@@ -289,6 +369,7 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
     visuals.clear();
     $("#replay-shot").disabled = true;
     parts.textContent = "条件已改变，请重新发射";
+    componentPanel.hidden = true;
     result.textContent = valid() ? "移动指针瞄准，点击发射。" : "请输入 10～2000 米内的距离。";
     if (mapOn)
       progress.textContent = valid() ? "条件已改变，等待重新采样…" : "请输入有效距离后计算分布";
@@ -318,7 +399,7 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
       progress.textContent = "按当前视角、炮弹与距离计算";
     }
   };
-  xray.onchange = () => setXray(xray.checked);
+  viewMode.onchange = () => setMode(viewMode.value);
   $("#replay-shot").onclick = () => visuals.replay();
   $("#clear-shot").onclick = () => {
     invalidate();
@@ -326,6 +407,7 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
     setXray(false);
     $("#replay-shot").disabled = true;
     parts.textContent = "尚未发射";
+    componentPanel.hidden = true;
     result.textContent = "移动指针瞄准，点击发射。";
     scheduleMap();
   };
@@ -357,16 +439,28 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
         ? { id: e.pointerId, x: e.clientX, y: e.clientY }
         : null;
     clearTimeout(hoverTimer);
+    hoverTimer = null;
+    hoverPoint = null;
   });
+  function flushHover() {
+    hoverTimer = null;
+    if (!hoverPoint || !ready) return;
+    if (requests.has(latestHover)) {
+      hoverTimer = setTimeout(flushHover, 20);
+      return;
+    }
+    const point = hoverPoint;
+    hoverPoint = null;
+    request(...point);
+  }
   canvas.addEventListener("pointermove", (e) => {
     if (gesture && Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) > 6) gesture = null;
     if (pointers.size) return;
-    latestHover = ++sequence;
-    clearTimeout(hoverTimer);
     const [x, y] = position(e);
+    hoverPoint = [x, y];
     reticle.style.left = `${x * stage.clientWidth}px`;
     reticle.style.top = `${y * stage.clientHeight}px`;
-    hoverTimer = setTimeout(() => request(x, y), 100);
+    if (!hoverTimer) hoverTimer = setTimeout(flushHover, 40);
   });
   canvas.addEventListener("pointerup", (e) => {
     pointers.delete(e.pointerId);
@@ -381,6 +475,8 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
   });
   canvas.addEventListener("pointerleave", () => {
     clearTimeout(hoverTimer);
+    hoverTimer = null;
+    hoverPoint = null;
     latestHover = ++sequence;
     hideAim();
   });
@@ -392,6 +488,8 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
     pointers.clear();
     gesture = null;
     clearTimeout(hoverTimer);
+    hoverTimer = null;
+    hoverPoint = null;
     hideAim();
   });
   canvas.tabIndex = 0;
@@ -415,10 +513,12 @@ export function attachAnalysis({ data, model, interior, scene, camera, canvas, c
     activate() {
       host.inert = false;
     },
-    async warmup(compile) {
-      visuals.setXray(true);
-      await compile();
-      visuals.setXray(false);
+    async warmup(render, renderEffects) {
+      for (const mode of ["armor", "internal", "exterior"]) {
+        visuals.setMode(mode);
+        await render();
+      }
+      await visuals.warmEffects(renderEffects);
     },
   };
 }

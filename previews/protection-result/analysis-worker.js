@@ -38,6 +38,7 @@ self.onmessage = async ({ data: message }) => {
     }
     if (!nodes) throw Error("资料尚未准备好");
     if (message.type === "hit") {
+      const start = performance.now();
       const analysis = calculate(message, message.direction);
       const first =
         analysis.layers[0]?.contact ??
@@ -46,6 +47,7 @@ self.onmessage = async ({ data: message }) => {
         );
       self.postMessage({
         type: "hit",
+        computeMs: performance.now() - start,
         id: message.id,
         revision: message.revision,
         shot: message.shot,

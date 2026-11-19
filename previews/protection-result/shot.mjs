@@ -1,4 +1,4 @@
-import { traceContacts, contactIntervals } from "./geometry.mjs";
+import { traceContacts, contactIntervals, rayMayHitModel } from "./geometry.mjs";
 import {
   calculatePlateResistance,
   calculateSolidResistance,
@@ -17,6 +17,13 @@ export function analyzeKineticPath({ nodes, parts, shell, rules, distance, origi
   const initial = shellPenetration(shell, distance);
   if (initial === null) return { status: "unsupported", reason: "missing-penetration", layers: [] };
   const unitDirection = direction.map((v) => v / Math.hypot(...direction));
+  const footprint =
+    (shell.compiledTracePattern?.caliberMm ?? f(shell.damageCaliber * 1000)) * 0.0005;
+  if (
+    unitDirection.every(Number.isFinite) &&
+    !rayMayHitModel(nodes, origin, unitDirection, footprint + 1e-5)
+  )
+    return { status: "miss", layers: [], diagnostics: [], initial };
   const origins = traceRayOrigins(
     origin,
     unitDirection,

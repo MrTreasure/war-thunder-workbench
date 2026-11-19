@@ -4,7 +4,7 @@
   "model": "leopard_2a4",
   "display": {
     "name": "豹 2A4",
-    "configuration": "推土铲已安装 · 炮塔朝前",
+    "configuration": "未安装推土铲 · 炮塔朝前",
     "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a4"
   },
   "clientBuildUsedForArithmetic": "2.61.0.11",
@@ -46,7 +46,18 @@
     "commander_dm": "车长",
     "engine_dm": "发动机",
     "transmission_dm": "传动装置",
-    "driver_controls_dm": "驾驶操纵装置"
+    "driver_controls_dm": "驾驶操纵装置",
+    "radiator_dm": "散热器",
+    "radio_station_dm": "无线电台",
+    "fire_control_system_dm": "火控系统",
+    "power_system_dm": "电力系统",
+    "power_system_01_dm": "辅助电力系统",
+    "turret_hydraulics_dm": "炮塔液压机构",
+    "drive_turret_h_dm": "炮塔水平传动",
+    "drive_turret_v_dm": "火炮俯仰传动",
+    "cannon_breech_dm": "炮闩",
+    "fuel_tank_l_01_dm": "左侧内部油箱",
+    "fuel_tank_r_01_dm": "右侧内部油箱"
   },
   "rendering": {
     "exteriorLod": 1,
@@ -123,11 +134,40 @@
       "interior": {
         "gltfSha256": "3d6d63e3f072cc1d0a006e6366d8ee341c01ff0dce1523cea16254cc50825c5c",
         "bufferSha256": "9f36aeb2889cf4f199554ae439d7684d2099a3e1e6df8462ee9e3a2762ff2cc9"
+      },
+      "hdExterior": {
+        "gltfSha256": "c51d6368b0d7c3aa9a4bef58a6e9e3f36f4d6377ac7ce4e42ecfe6bef543f1ac",
+        "bufferSha256": "9be7046ad47ee1154ab8bc426583471290f8bb7cf5da8b56610d772a1cb2c05c"
       }
     },
     "xrayFallbackParts": [
       "fuel_tank_l_01_dm",
       "fuel_tank_r_01_dm"
+    ],
+    "hiddenNodes": [
+      "turret_net",
+      "body_net",
+      "gun_mask_net",
+      "gun_net",
+      "ex_decor_r_08",
+      "ex_decor_l_08",
+      "ex_decor_10",
+      "ex_armor_02",
+      "body_01",
+      "body_02",
+      "roll_01",
+      "roll_02",
+      "roll_03",
+      "roll_04"
+    ],
+    "hdTextureMaxEdge": 2048,
+    "hdExteriorLod": 0,
+    "hiddenNodeSources": [
+      "commonWeapons/hideNodes/node",
+      "modifications/tank_bulldozer_blade/disableModEffects/hideNodes/node"
     ]
-  }
+  },
+  "disabledModifications": [
+    "tank_bulldozer_blade"
+  ]
 }
