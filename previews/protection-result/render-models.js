@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { mirrorZ, transformPoint } from "./geometry.mjs";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 // The exported rest pose has baked world coordinates. Bake any remaining node
 // transform before merging; never apply this to an animated/articulated model.
@@ -25,7 +26,33 @@ export function batchExterior(root) {
   originals.forEach((m) => m.geometry.dispose());
   return result;
 }
-export function batchInterior(root, parts) {
+export function batchInterior(root, parts, fallbackNodes = []) {
+  for (const node of fallbackNodes) {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(
+        node.positions.flatMap((p) => mirrorZ(transformPoint(p, node.transform))),
+        3,
+      ),
+    );
+    const matrix = new THREE.Matrix3().set(
+      ...[0, 1, 2].flatMap((row) => [0, 1, 2].map((column) => node.transform[column][row])),
+    );
+    const indices = [...node.indices];
+    if (matrix.determinant() > 0)
+      for (let i = 0; i < indices.length; i += 3)
+        [indices[i + 1], indices[i + 2]] = [indices[i + 2], indices[i + 1]];
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    geometry.setAttribute(
+      "uv",
+      new THREE.Float32BufferAttribute(new Float32Array(node.positions.length * 2), 2),
+    );
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial());
+    mesh.userData.protectionPart = node.name;
+    root.add(mesh);
+  }
   root.updateMatrixWorld(true);
   const geometries = [],
     ranges = new Map();

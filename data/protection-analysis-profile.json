@@ -124,6 +124,10 @@
         "gltfSha256": "3d6d63e3f072cc1d0a006e6366d8ee341c01ff0dce1523cea16254cc50825c5c",
         "bufferSha256": "9f36aeb2889cf4f199554ae439d7684d2099a3e1e6df8462ee9e3a2762ff2cc9"
       }
-    }
+    },
+    "xrayFallbackParts": [
+      "fuel_tank_l_01_dm",
+      "fuel_tank_r_01_dm"
+    ]
   }
 }

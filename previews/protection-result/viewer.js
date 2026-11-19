@@ -143,7 +143,11 @@ async function openModel() {
     inside.buffer.slice(inside.byteOffset, inside.byteOffset + inside.byteLength),
     base.href,
   );
-  const interior = batchInterior(internalModel.scene, data.parts);
+  const interior = batchInterior(
+    internalModel.scene,
+    data.parts,
+    data.collision.nodes.filter((node) => data.rendering.xrayFallbackParts.includes(node.name)),
+  );
   scene.add(exterior);
   const bounds = new THREE.Box3().setFromObject(exterior);
   const floor = new THREE.Mesh(

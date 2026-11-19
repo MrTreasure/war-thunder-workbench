@@ -64,3 +64,33 @@ test("batched original interior preserves independent component highlights", () 
   interior.select([]);
   assert.deepEqual(colors.array, original);
 });
+
+test("unmodeled fuel volumes remain visible and highlightable without extra draw batches", () => {
+  const root = new THREE.Group();
+  const crew = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial());
+  crew.userData.protectionPart = "crew";
+  root.add(crew);
+  const fuel = {
+    name: "fuel",
+    transform: [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+      [2, 0, 0],
+    ],
+    positions: [
+      [0, 0, 0],
+      [1, 0, 0],
+      [0, 1, 0],
+    ],
+    indices: [0, 1, 2],
+  };
+  const interior = batchInterior(root, { crew: { group: "crew" }, fuel: { group: "fuel_tanks" } }, [
+    fuel,
+  ]);
+  assert.equal(interior.partCount, 2);
+  assert.equal(interior.mesh.geometry.index.count, 39);
+  const before = interior.mesh.geometry.attributes.color.array.slice();
+  interior.select(["fuel"]);
+  assert.notDeepEqual(interior.mesh.geometry.attributes.color.array, before);
+});
