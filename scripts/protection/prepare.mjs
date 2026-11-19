@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { compileCollision } from "../../previews/protection-result/geometry.mjs";
 import { buildTungstenPenetrationTable } from "../../previews/protection-result/ballistics.mjs";
+import { selectTracePattern } from "../../previews/protection-result/trace-pattern.mjs";
 import {
   compileSlopePreset,
   compileRicochetPreset,
@@ -98,6 +99,7 @@ const shells = Object.entries(weapon)
     ballisticModel: bullet.ballisticsModel ?? (bullet.dynamicKv ? "DYNAMIC_KV" : "DEFAULT"),
     ballisticCaliber: bullet.ballisticCaliber ?? bullet.caliber,
     damageCaliber: bullet.damageCaliber ?? bullet.caliber,
+    tracePattern: bullet.tracePattern ?? null,
     Cx: bullet.Cx,
   }));
 if (new Set(shells.map((shell) => shell.id)).size !== shells.length)
@@ -108,6 +110,11 @@ for (const shell of shells)
 // HEAT body penetration is not its shaped-charge jet penetration.
 for (const shell of shells) if (shell.type.startsWith("heat")) shell.penetrationTable = [];
 for (const shell of shells) {
+  shell.compiledTracePattern = selectTracePattern(
+    shell.damageCaliber,
+    shell.tracePattern,
+    Object.values(damageModel.traceStrategy),
+  );
   const ricochet = damageModel.ricochetPresets[shell.ricochetPreset];
   shell.compiledRicochet = ricochet ? compileRicochetPreset(ricochet) : null;
   const sourceSlope = shell.slopeTable?.table ?? slopePresets[shell.slopePreset];
@@ -153,6 +160,9 @@ const payload = {
     maxArmorEffectiveScale: damageModel.maxArmorEffectiveScale,
     minCaliberForSlopeEffect: damageModel.minCaliberForSlopeEffect,
     armorBreachK: damageModel.armorBreachK,
+    usedArmorOverlap: damageModel.usedArmorOverlap,
+    minArmorOverlap: damageModel.minArmorOverlap,
+    maxArmorOverlap: damageModel.maxArmorOverlap,
   },
 };
 await writeFile(

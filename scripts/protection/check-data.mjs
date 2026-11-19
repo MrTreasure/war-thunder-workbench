@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
+import { compileTracePattern, traceRayOrigins } from "../../previews/protection-result/trace-pattern.mjs";
 import { compileCollision } from "../../previews/protection-result/geometry.mjs";
 import { shellPenetration } from "../../previews/protection-result/ballistics.mjs";
 const data = JSON.parse(
@@ -19,6 +20,15 @@ assert.equal(new Set(data.shells.map((s) => s.id)).size, data.shells.length);
 let supported = 0;
 for (const shell of data.shells) {
   assert(Number.isFinite(shell.damageCaliber) && shell.damageCaliber > 0);
+  const trace = shell.compiledTracePattern;
+  assert(trace && ["projectile-override", "global-preset"].includes(trace.basis));
+  traceRayOrigins([0, 0, 0], [1, 0, 0], trace);
+  if (shell.tracePattern) {
+    assert.equal(trace.basis, "projectile-override");
+    assert.deepEqual(trace.points, compileTracePattern(shell.tracePattern));
+    assert.equal(trace.caliberMm, Math.fround(shell.tracePattern.caliber > 0
+      ? shell.tracePattern.caliber : Math.fround(shell.damageCaliber) * 1000));
+  }
   assert(Number.isFinite(shell.maxDistance) && shell.maxDistance >= 2000);
   if (!shell.penetrationTable.length) continue;
   supported++;
@@ -27,6 +37,9 @@ for (const shell of data.shells) {
   assert(shell.compiledSlope?.length && shell.compiledRicochet?.length);
 }
 assert(supported >= 2);
+const overlap = [data.rules.usedArmorOverlap, data.rules.minArmorOverlap, data.rules.maxArmorOverlap];
+assert(overlap.every(v => Number.isFinite(v) && v >= 0 && v <= 1));
+assert(overlap[0] <= overlap[1] && overlap[1] <= overlap[2]);
 for (const [name, part] of Object.entries(data.parts)) {
   assert(names.has(name));
   assert(part.label);
