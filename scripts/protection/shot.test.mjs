@@ -76,7 +76,7 @@ test("missing penetration data and missed geometry never produce a success verdi
   );
   assert.equal(analyzeKineticPath({ ...input, origin: [20, 20, 5] }).status, "miss");
 });
-test("overlapping solid and plate geometry remains unresolved instead of double-counted", () => {
+test("fully covered overlapping parts remain sequential, matching native multiray grouping", () => {
   const solid = plate("solid", 0),
     back = plate("exit", -2);
   solid.positions.push(...back.positions);
@@ -85,9 +85,69 @@ test("overlapping solid and plate geometry remains unresolved instead of double-
   const result = analyzeKineticPath({
     ...input,
     nodes: compileCollision([solid, plate("rear", -1)]),
-    parts: { solid: { ...part(25), contactMode: "solid" }, rear: part(20) },
+    parts: {
+      solid: {
+        ...part(25),
+        contactMode: "solid",
+        kinetic: { ...part(25).kinetic, armorQuality: 0.01 },
+      },
+      rear: part(20),
+    },
+  });
+  assert.equal(result.status, "path-penetrated");
+  assert.equal(result.layers.length, 2);
+  assert.equal(result.layers[0].required, 20);
+  assert.equal(result.layers[1].required, 20);
+});
+
+test("incomplete solid traversal still cannot produce a penetration verdict", () => {
+  const result = analyzeKineticPath({
+    ...input,
+    parts: { front: { ...part(25), contactMode: "solid" }, rear: part(20) },
   });
   assert.equal(result.status, "unsupported");
-  assert.equal(result.reason, "overlapping-armor");
-  assert.equal(result.layers.length, 0);
+  assert.equal(result.reason, "incomplete-solid");
+});
+
+test("caliber breach replaces oblique resistance with normal equivalent as native code does", () => {
+  const result = analyzeKineticPath({
+    ...input,
+    nodes: compileCollision([plate("front", 0)]),
+    origin: [0, 0, 0.01],
+    direction: [0.999, 0, -0.01],
+    parts: { front: part(1) },
+  });
+  assert.equal(result.layers[0].breach, true);
+  assert.equal(result.layers[0].required, 1);
+});
+
+test("finite projectile footprint combines a seam instead of summing both full plates", () => {
+  const left = plate("left", 0),
+    right = plate("right", 0);
+  left.positions = left.positions.map(([x, y, z]) => [x > 0 ? 0 : x, y, z]);
+  right.positions = right.positions.map(([x, y, z]) => [x < 0 ? 0 : x, y, z]);
+  const result = analyzeKineticPath({
+    ...input,
+    nodes: compileCollision([left, right]),
+    parts: { left: part(20), right: part(80) },
+    origin: [0.002, 0, 5],
+    shell: {
+      ...input.shell,
+      compiledTracePattern: {
+        caliberMm: 20,
+        points: [
+          [0, 1],
+          [1, 0],
+          [0, -1],
+          [-1, 0],
+        ],
+      },
+    },
+    rules: { ...input.rules, usedArmorOverlap: 0.1, minArmorOverlap: 0.3, maxArmorOverlap: 0.8 },
+  });
+  assert.equal(result.status, "path-penetrated");
+  assert.equal(result.layers.length, 1);
+  assert.equal(result.layers[0].aggregation, "weighted");
+  assert.equal(result.layers[0].required, 68);
+  assert.equal(result.layers[0].members.length, 2);
 });

@@ -84,7 +84,9 @@ export function attachAnalysis({ data, scene, camera, canvas, draw }) {
     for (const layer of analysis.layers) {
       const item = document.createElement("li");
       const title = document.createElement("strong");
-      title.textContent = data.parts[layer.node]?.label ?? "部件";
+      title.textContent = [
+        ...new Set(layer.members.map((member) => data.parts[member.node]?.label ?? "部件")),
+      ].join(" / ");
       const detail = document.createElement("span");
       detail.textContent = ` · ${layer.mode === "solid" ? "实体" : "薄板"} · 本层防护 ${layer.required.toFixed(1)} mm · 到达穿深 ${layer.available.toFixed(1)} mm · ${layer.penetrated ? `剩余 ${layer.remaining.toFixed(1)} mm` : "未穿透"}`;
       const source = document.createElement("details");
@@ -92,17 +94,19 @@ export function attachAnalysis({ data, scene, camera, canvas, draw }) {
       summary.textContent = "部件与材质依据";
       const identity = document.createElement("p");
       identity.className = "source-id";
-      identity.textContent = `${layer.node} · ${data.parts[layer.node].material.className} · 配置厚度 ${data.parts[layer.node].kinetic.thickness} mm`;
+      identity.textContent = layer.members
+        .map(
+          (member) =>
+            `${member.node} · ${data.parts[member.node].material.className} · 配置厚度 ${data.parts[member.node].kinetic.thickness} mm · 弹体采样命中 ${(member.coverage * 100).toFixed(0)}%`,
+        )
+        .join("；");
       source.append(summary, identity);
       item.append(title, detail, source);
       list.append(item);
     }
     if (analysis.status === "unsupported") {
       const note = document.createElement("p");
-      note.textContent =
-        analysis.reason === "overlapping-armor"
-          ? "这条路径存在重叠装甲，组合判定仍待核对；已列出此前可以计算的装甲层。"
-          : "路径包含缺少可靠输入的部件，后续层不作击穿推断。";
+      note.textContent = "路径包含缺少可靠输入的部件，后续层不作击穿推断。";
       parts.append(note);
     }
     parts.append(list);

@@ -6,6 +6,9 @@ import {
 } from "./armor.mjs";
 import { shellPenetration, interpolateTable, penetrationShift } from "./ballistics.mjs";
 import { evaluateSlopeTable } from "./slope.mjs";
+import { traceRayOrigins } from "./trace-pattern.mjs";
+import { groupRayContacts } from "./multiray-group.mjs";
+import { aggregateArmorGroup } from "./armor-group.mjs";
 const f = Math.fround;
 
 // Computes the fresh, straight, non-ricocheting kinetic branch. Contact-mode
@@ -13,80 +16,130 @@ const f = Math.fround;
 export function analyzeKineticPath({ nodes, parts, shell, rules, distance, origin, direction }) {
   const initial = shellPenetration(shell, distance);
   if (initial === null) return { status: "unsupported", reason: "missing-penetration", layers: [] };
-  const contacts = traceContacts(nodes, origin, direction);
-  const intervals = contactIntervals(contacts);
-  const layers = [];
-  const diagnostics = [];
+  const unitDirection = direction.map((v) => v / Math.hypot(...direction));
+  const origins = traceRayOrigins(
+    origin,
+    unitDirection,
+    shell.compiledTracePattern ?? {
+      caliberMm: f(shell.damageCaliber * 1000),
+      points: [],
+    },
+  );
+  const layers = [],
+    diagnostics = [],
+    rows = [];
   let shift = 0,
     firstDistance = null;
-  const entries = [];
-  for (const interval of intervals) {
-    const part = parts[interval.node];
-    if (!part) {
-      diagnostics.push({ node: interval.node, reason: "unmapped-part" });
-      continue;
-    }
-    if (!part.contactMode) {
-      entries.push({ interval, part, unknown: "unverified-contact-mode" });
-      continue;
-    }
-    if (part.contactMode === "solid") {
-      if (
-        !interval.entry ||
-        (!part.kinetic.ignoreSolidDimension && interval.traversedMetres === null)
-      ) {
-        entries.push({ interval, part, unknown: "incomplete-solid" });
+  origins.forEach((rayOrigin, ray) => {
+    const contacts = traceContacts(nodes, rayOrigin, unitDirection);
+    for (const interval of contactIntervals(contacts)) {
+      const part = parts[interval.node];
+      if (!part) {
+        if (ray === 0) diagnostics.push({ node: interval.node, reason: "unmapped-part" });
         continue;
       }
-      entries.push({ interval, part });
-    } else if (part.contactMode === "plate") {
-      if (interval.entry) entries.push({ interval, part });
-    } else throw Error("Unknown contact mode");
-  }
-  for (const { interval, part, unknown } of entries) {
-    const contact = interval.entry ?? interval.exit;
-    firstDistance ??= contact.distance;
-    if (unknown)
-      return { status: "unsupported", reason: unknown, layers, diagnostics, node: interval.node };
-    if (part.contactMode === "solid" && !part.kinetic.ignoreSolidDimension && interval.exit) {
-      const overlap = entries.some(
-        (other) =>
-          other.interval.node !== interval.node &&
-          other.interval.entry &&
-          other.interval.entry.distance > contact.distance + 1e-7 &&
-          other.interval.entry.distance < interval.exit.distance - 1e-7,
+      if (part.contactMode === "plate" && !interval.entry) continue;
+      const contact = interval.entry ?? interval.exit;
+      let unknown = !part.contactMode ? "unverified-contact-mode" : null;
+      const solid = part.contactMode === "solid" && !part.kinetic.ignoreSolidDimension;
+      if (solid && (!interval.entry || interval.traversedMetres === null))
+        unknown = "incomplete-solid";
+      const cosine = Math.min(
+        1,
+        Math.abs(contact.normal.reduce((sum, v, i) => sum + v * unitDirection[i], 0)),
       );
-      if (overlap)
+      rows.push({
+        part: interval.node,
+        interval,
+        unknown,
+        ray,
+        cosine,
+        distance: contact.distance,
+        exit: solid && interval.exit ? interval.exit.distance : contact.distance,
+        traversal: solid ? (interval.traversedMetres ?? 0) : 0,
+      });
+    }
+  });
+  const grouped = groupRayContacts(
+    rows,
+    origins.length,
+    shell.compiledTracePattern?.caliberMm ?? f(shell.damageCaliber * 1000),
+  );
+  const groups = [];
+  for (const row of grouped) {
+    const existing = row.group > 0 ? groups.find((group) => group.id === row.group) : null;
+    if (existing) existing.rows.push(row);
+    else groups.push({ id: row.group, rows: [row] });
+  }
+  for (const group of groups) {
+    const members = [];
+    for (const row of group.rows) {
+      const unresolved = row.memberIndices.map((i) => rows[i]).find((c) => c.unknown);
+      if (unresolved)
         return {
           status: "unsupported",
-          reason: "overlapping-armor",
+          reason: unresolved.unknown,
           layers,
           diagnostics,
-          node: interval.node,
+          node: row.part,
         };
+      const part = parts[row.part];
+      const original = rows[row.normalIndex].interval;
+      const rawContact = original.entry ?? original.exit;
+      const contact = {
+        ...rawContact,
+        distance: row.distance,
+        point: origins[row.ray].map((v, i) => v + unitDirection[i] * row.distance),
+        incidenceDegrees: (Math.acos(row.cosine) * 180) / Math.PI,
+      };
+      const parameters = {
+        ...part.kinetic,
+        normalCosine: row.cosine,
+        angleMultiplierMax: rules.maxArmorEffectiveScale,
+        integrity: 1,
+      };
+      const solid = part.contactMode === "solid" && !parameters.ignoreSolidDimension;
+      let resistance = solid
+        ? calculateSolidResistance({
+            ...parameters,
+            traversedMetres: row.traversal,
+            nominalFloorScale: 0,
+          })
+        : calculatePlateResistance(parameters);
+      const caliber = f(shell.damageCaliber * 1000);
+      const breach = caliber >= f(rules.armorBreachK * resistance.normalEquivalent);
+      if (breach) resistance = { ...resistance, effectiveEquivalent: resistance.normalEquivalent };
+      members.push({
+        node: row.part,
+        contact,
+        parameters,
+        solid,
+        breach,
+        coverage: row.coverage,
+        resistance: {
+          ...resistance,
+          equivalentMax: parameters.equivalentMax,
+          effectiveMax: parameters.effectiveMax,
+        },
+      });
     }
+    const combined =
+      members.length > 1
+        ? aggregateArmorGroup(
+            members.map((m) => ({ ...m.resistance, coverage: m.coverage })),
+            rules,
+          )
+        : { selected: 0, resistance: members[0].resistance, mode: "single" };
+    if (combined.selected < 0) continue;
+    const primary = members[combined.selected];
+    const { contact, parameters, solid, breach } = primary;
+    const interval = { node: primary.node };
+    let resistance = combined.resistance;
+    firstDistance ??= contact.distance;
     const travel = f(f(distance) + f(contact.distance - firstDistance));
     const available = interpolateTable(shell.penetrationTable, f(travel + shift));
-    const cosine = Math.abs(
-      contact.normal.reduce((sum, v, i) => sum + (v * direction[i]) / Math.hypot(...direction), 0),
-    );
-    const parameters = {
-      ...part.kinetic,
-      normalCosine: Math.min(1, cosine),
-      angleMultiplierMax: rules.maxArmorEffectiveScale,
-      integrity: 1,
-    };
-    const solid = part.contactMode === "solid" && !parameters.ignoreSolidDimension;
-    let resistance = solid
-      ? calculateSolidResistance({
-          ...parameters,
-          traversedMetres: interval.traversedMetres,
-          nominalFloorScale: 0,
-        })
-      : calculatePlateResistance(parameters);
     const caliber = f(shell.damageCaliber * 1000),
       normal = resistance.normalEquivalent;
-    const breach = caliber >= f(rules.armorBreachK * normal);
     let ricochetProbability = 0;
     if (parameters.allowRicochet && !breach && normal > 0) {
       if (!shell.compiledRicochet)
@@ -106,7 +159,7 @@ export function analyzeKineticPath({ nodes, parts, shell, rules, distance, origi
       resistance = applySlopeResistance(
         resistance,
         lookup,
-        parameters.effectiveMax,
+        resistance.effectiveMax,
         rules.maxArmorEffectiveScale,
       );
     }
@@ -117,6 +170,8 @@ export function analyzeKineticPath({ nodes, parts, shell, rules, distance, origi
     const remaining = Math.max(0, f(available - required));
     layers.push({
       node: interval.node,
+      members: members.map((m) => ({ node: m.node, coverage: m.coverage })),
+      aggregation: combined.mode,
       contact,
       mode: solid ? "solid" : "plate",
       resistance,
