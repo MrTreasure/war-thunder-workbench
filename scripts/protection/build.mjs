@@ -5,8 +5,10 @@ import { dirname, resolve } from "node:path";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const require = createRequire(import.meta.url);
 const esbuild = resolve(dirname(require.resolve("esbuild/package.json")), "bin/esbuild");
-const source = process.argv[2] ?? resolve(root, "artifacts/private-leopard-exterior");
-const output = process.argv[3] ?? resolve(root, "artifacts/protection-analysis-candidate");
+const args = process.argv.slice(2);
+if (args[0] === "--") args.shift();
+const source = args[0] ?? resolve(root, "artifacts/private-leopard-exterior");
+const output = args[1] ?? resolve(root, "artifacts/protection-analysis-candidate");
 const result = spawnSync(
   "python3",
   [
