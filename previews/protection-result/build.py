@@ -66,7 +66,9 @@ with zipfile.ZipFile(packed, 'w', zipfile.ZIP_DEFLATED) as archive:
 payload = packed.getvalue()
 archive_name = asset('leopard-2a4', 'zip', payload)
 manifest = {archive_name: {'size': len(payload), 'sha256': hashlib.sha256(payload).hexdigest()}}
-bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--define:MODEL_ARCHIVE=' + json.dumps(archive_name), '--define:MODEL_ASSETS=' + json.dumps(manifest, sort_keys=True)])
+worker_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'analysis-worker.js'), '--bundle', '--minify', '--format=iife'])
+worker_name = asset('analysis-worker', 'js', worker_bundle)
+bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:MODEL_ARCHIVE=' + json.dumps(archive_name), '--define:MODEL_ASSETS=' + json.dumps(manifest, sort_keys=True)])
 viewer = asset('viewer', 'js', bundle)
 html = (here / 'index.html').read_text()
 if len(sys.argv) > 3:

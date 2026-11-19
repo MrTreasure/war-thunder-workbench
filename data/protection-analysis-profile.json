@@ -30,5 +30,22 @@
     "fuel_tanks": "内部油箱",
     "fuel_tanks_exterior": "外部油箱",
     "commander_panoramic_sight": "车长周视镜"
+  },
+  "internalGroups": [
+    "crew",
+    "equipment_body_turret",
+    "cannon_breech",
+    "power_block",
+    "ammo",
+    "fuel_tanks"
+  ],
+  "partLabels": {
+    "driver_dm": "驾驶员",
+    "gunner_dm": "炮手",
+    "loader_dm": "装填手",
+    "commander_dm": "车长",
+    "engine_dm": "发动机",
+    "transmission_dm": "传动装置",
+    "driver_controls_dm": "驾驶操纵装置"
   }
 }

@@ -65,7 +65,8 @@ for (const node of audit.nodes) {
   const sourceCollision = collisionByName.get(node.name);
   parts[node.name] = {
     group: path[1],
-    label: profile.groupLabels[path[1]] ?? "部件",
+    label: profile.partLabels?.[node.name] ?? profile.groupLabels[path[1]] ?? "部件",
+    internal: profile.internalGroups.includes(path[1]),
     properties,
     propertyPaths,
     material,

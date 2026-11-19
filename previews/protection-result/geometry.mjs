@@ -37,12 +37,31 @@ export function compileCollision(nodes) {
       throw Error("Singular collision transform");
     if (!node.indices.every((i) => Number.isInteger(i) && i >= 0 && i < vertices.length))
       throw Error("Invalid triangle indices");
+    const triangles = new Float64Array((node.indices.length / 3) * 12);
+    for (let i = 0; i < node.indices.length; i += 3) {
+      const a = vertices[node.indices[i]],
+        b = vertices[node.indices[i + 1]],
+        c = vertices[node.indices[i + 2]];
+      const e1 = subtract(b, a),
+        e2 = subtract(c, a),
+        n = cross(e1, e2),
+        length = Math.hypot(...n);
+      triangles.set(
+        [...a, ...e1, ...e2, ...n.map((v) => (length ? (v / length) * Math.sign(determinant) : 0))],
+        i * 4,
+      );
+    }
     return {
+      triangles,
       name: node.name,
       behavior: node.behavior,
       vertices,
       indices: node.indices,
       normalOrientation: Math.sign(determinant),
+      bounds: [0, 1, 2].map((axis) => [
+        Math.min(...vertices.map((v) => v[axis])),
+        Math.max(...vertices.map((v) => v[axis])),
+      ]),
     };
   });
 }
@@ -99,37 +118,54 @@ export function traceContacts(nodes, origin, direction) {
   const hits = [];
   for (const node of nodes) {
     if (!(node.behavior & 1)) continue;
-    for (let i = 0; i < node.indices.length; i += 3) {
-      const [a, b, c] = node.indices.slice(i, i + 3).map((index) => node.vertices[index]);
-      const e1 = subtract(b, a),
-        e2 = subtract(c, a);
-      const p = cross(ray, e2),
-        determinant = dot(e1, p);
+    let near = 0,
+      far = Infinity;
+    if (node.bounds)
+      for (let axis = 0; axis < 3; axis++) {
+        const [minimum, maximum] = node.bounds[axis];
+        if (Math.abs(ray[axis]) < 1e-15) {
+          if (origin[axis] < minimum - 1e-8 || origin[axis] > maximum + 1e-8) far = -1;
+        } else {
+          const a = (minimum - 1e-8 - origin[axis]) / ray[axis];
+          const b = (maximum + 1e-8 - origin[axis]) / ray[axis];
+          near = Math.max(near, Math.min(a, b));
+          far = Math.min(far, Math.max(a, b));
+        }
+      }
+    if (near > far) continue;
+    const t = node.triangles;
+    for (let i = 0; i < t.length; i += 12) {
+      const px = ray[1] * t[i + 8] - ray[2] * t[i + 7];
+      const py = ray[2] * t[i + 6] - ray[0] * t[i + 8];
+      const pz = ray[0] * t[i + 7] - ray[1] * t[i + 6];
+      const determinant = t[i + 3] * px + t[i + 4] * py + t[i + 5] * pz;
       if (Math.abs(determinant) < 1e-10) continue;
-      const tvec = subtract(origin, a),
-        u = dot(tvec, p) / determinant;
+      const tx = origin[0] - t[i],
+        ty = origin[1] - t[i + 1],
+        tz = origin[2] - t[i + 2];
+      const u = (tx * px + ty * py + tz * pz) / determinant;
       if (u < -1e-9 || u > 1 + 1e-9) continue;
-      const q = cross(tvec, e1),
-        v = dot(ray, q) / determinant;
+      const qx = ty * t[i + 5] - tz * t[i + 4],
+        qy = tz * t[i + 3] - tx * t[i + 5],
+        qz = tx * t[i + 4] - ty * t[i + 3];
+      const v = (ray[0] * qx + ray[1] * qy + ray[2] * qz) / determinant;
       if (v < -1e-9 || u + v > 1 + 1e-9) continue;
-      const distance = dot(e2, q) / determinant;
+      const distance = (t[i + 6] * qx + t[i + 7] * qy + t[i + 8] * qz) / determinant;
       if (distance < 0) continue;
-      const rawNormal = cross(e1, e2),
-        normalLength = Math.hypot(...rawNormal);
-      // Match inverse-transpose transformation of the source local normal.
-      // A reflected node reverses transformed triangle winding, not its outside.
-      const normal = rawNormal.map((value) => (value / normalLength) * node.normalOrientation);
+      const normal = [t[i + 9], t[i + 10], t[i + 11]],
+        cosine = dot(ray, normal);
       hits.push({
         node: node.name,
-        triangle: i / 3,
+        triangle: i / 12,
         distance,
         point: origin.map((value, j) => value + ray[j] * distance),
         normal,
-        incidenceDegrees: (Math.acos(Math.min(1, Math.abs(dot(ray, normal)))) * 180) / Math.PI,
-        facing: dot(ray, normal) < 0 ? "front" : "back",
+        incidenceDegrees: (Math.acos(Math.min(1, Math.abs(cosine))) * 180) / Math.PI,
+        facing: cosine < 0 ? "front" : "back",
       });
     }
   }
+
   hits.sort(
     (a, b) => a.distance - b.distance || a.node.localeCompare(b.node) || a.triangle - b.triangle,
   );

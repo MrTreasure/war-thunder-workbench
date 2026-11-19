@@ -67,6 +67,18 @@ async function openModel() {
   if (missingTexture) throw Error("材质资源缺失");
   scene.add(model.scene);
   const bounds = new THREE.Box3().setFromObject(model.scene);
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(60, 60),
+    new THREE.MeshStandardMaterial({ color: 0x1a2524, roughness: 1 }),
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = bounds.min.y - 0.035;
+  scene.add(floor);
+  const grid = new THREE.GridHelper(30, 30, 0x687069, 0x3c4741);
+  grid.position.y = floor.position.y + 0.005;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.25;
+  scene.add(grid);
   const sphere = bounds.getBoundingSphere(new THREE.Sphere());
   const draw = () => renderer.render(scene, camera);
   function reset() {
@@ -78,7 +90,7 @@ async function openModel() {
     controls.maxDistance = dist * 3;
     camera.position
       .copy(sphere.center)
-      .addScaledVector(new THREE.Vector3(1, 0.48, 1.15).normalize(), dist);
+      .addScaledVector(new THREE.Vector3(1, 0.2, 0.02).normalize(), dist);
     controls.update();
     draw();
   }
@@ -94,7 +106,15 @@ async function openModel() {
   reset();
   if (contents["protection-data.json"]) {
     const data = JSON.parse(new TextDecoder().decode(contents["protection-data.json"]));
-    attachAnalysis({ data, scene, camera, canvas: renderer.domElement, draw });
+    attachAnalysis({
+      data,
+      model: model.scene,
+      scene,
+      camera,
+      controls,
+      canvas: renderer.domElement,
+      draw,
+    });
   } else
     enableImpact({
       scene,
@@ -116,11 +136,7 @@ async function openModel() {
     controls.update();
   };
   document.querySelector("#poster").hidden = true;
-  const { local, fetched, stored } = cache.stats;
-  const cacheLabel = !fetched
-    ? `全部 ${local} 项来自本地缓存`
-    : `本地命中 ${local} 项，新缓存 ${stored} 项${stored < fetched ? "（部分资源仅本次使用）" : ""}`;
-  status.textContent = `点击分析 / 拖动旋转 / 双指缩放 · ${cacheLabel}`;
+  status.textContent = "移动瞄准 / 点击发射 / 拖动旋转 / 滚轮缩放";
   renderer.domElement.addEventListener("webglcontextlost", () => {
     status.textContent = "图形上下文已断开，请刷新重试。";
     document.querySelector("#poster").hidden = false;

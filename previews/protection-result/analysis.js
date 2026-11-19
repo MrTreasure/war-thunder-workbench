@@ -1,18 +1,59 @@
 import * as THREE from "three";
-import { compileCollision, mirrorZ, traceContacts } from "./geometry.mjs";
+import { mirrorZ } from "./geometry.mjs";
 import { shellPenetration } from "./ballistics.mjs";
-import { analyzeKineticPath } from "./shot.mjs";
+import { createAnalysisVisuals } from "./analysis-visuals.js";
+import { visualVerdict } from "./presentation.mjs";
 
-export function attachAnalysis({ data, scene, camera, canvas, draw }) {
-  const nodes = compileCollision(data.collision.nodes);
-  const host = document.createElement("section");
+export function attachAnalysis({ data, model, scene, camera, canvas, controls, draw }) {
+  const stage = canvas.parentElement,
+    host = document.createElement("aside");
   host.className = "analysis-controls";
-  host.innerHTML = `<h2>命中分析</h2><div class="analysis-inputs"><label>弹药<select id="analysis-shell"></select></label><label>射击距离（米）<input id="analysis-distance" type="number" min="10" max="2000" step="10" value="500"></label><button type="button" id="analysis-center">分析画面中心</button></div><p id="analysis-penetration"></p><output id="analysis-status" aria-live="polite">旋转模型后，点击要分析的位置。</output><div id="analysis-parts"></div><p class="analysis-note">基于本地游戏配置与原生数值分支的重建计算。下列直线路径以不发生跳弹为条件；路径穿透不等同于乘员或组件被摧毁，尚未完成整套客户端命中结果一致性验证。</p>`;
-  document.querySelector(".vehicle").after(host);
-  const select = host.querySelector("#analysis-shell"),
-    distance = host.querySelector("#analysis-distance");
-  const result = host.querySelector("#analysis-status"),
-    parts = host.querySelector("#analysis-parts");
+  host.innerHTML = `<div class="panel-heading"><h2>防护分析</h2><button id="panel-fold" aria-expanded="true" aria-label="折叠分析面板">−</button></div><div class="panel-body"><div class="field-heading">攻击条件</div><label>炮弹<select id="analysis-shell"></select></label><label>距离 <span class="distance-unit">米</span><div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"></div></label><div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div><div class="panel-separator"></div><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><label>着色依据<select id="map-criterion"><option value="entry">首个装甲接触组</option><option value="path">完整穿行路径</option></select></label><p id="map-progress" role="status">按当前视角、炮弹与距离计算</p><div class="map-legend"><span class="green">可穿透</span><span class="red">被阻挡</span><span class="gray">未知</span></div><label class="check-row"><input id="xray" type="checkbox">内部透视</label><label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label><div class="panel-separator"></div><button id="analysis-center">向画面中心发射</button><div class="secondary-actions"><button id="replay-shot" disabled>重播命中</button><button id="clear-shot">清除命中</button></div><output id="analysis-status" aria-live="polite">移动指针瞄准，点击发射。</output><details class="shot-details"><summary>命中路径与部件</summary><div id="analysis-parts">尚未发射</div></details><p class="analysis-note">透视显示原始部件碰撞几何。红色仅表示计算路径相交，不代表部件损毁；火花为命中动画示意。</p></div>`;
+  document.querySelector("main").append(host);
+  const $ = (s) => host.querySelector(s),
+    select = $("#analysis-shell"),
+    distance = $("#analysis-distance"),
+    slider = $("#distance-slider"),
+    result = $("#analysis-status"),
+    parts = $("#analysis-parts"),
+    mapButton = $("#protection-map"),
+    progress = $("#map-progress"),
+    criterion = $("#map-criterion"),
+    xray = $("#xray");
+  const overlay = document.createElement("canvas");
+  overlay.className = "protection-overlay";
+  overlay.setAttribute("aria-hidden", "true");
+  stage.append(overlay);
+  const mapContext = overlay.getContext("2d");
+  const reticle = document.createElement("div");
+  reticle.className = "aim-reticle";
+  reticle.hidden = true;
+  reticle.setAttribute("aria-hidden", "true");
+  stage.append(reticle);
+  const tip = document.createElement("div");
+  tip.className = "aim-tip";
+  tip.hidden = true;
+  tip.setAttribute("role", "tooltip");
+  stage.append(tip);
+  const visuals = createAnalysisVisuals({ data, model, scene, draw });
+  let ready = false,
+    revision = 0,
+    sequence = 0,
+    latestHover = 0,
+    latestShot = 0,
+    hoverTimer,
+    mapTimer,
+    mapOn = false,
+    cameraMoved = false,
+    gesture = null,
+    requests = new Map();
+  const pointers = new Set();
+  let worker;
+  try {
+    worker = new Worker(new URL(ANALYSIS_WORKER_FILE, document.baseURI));
+  } catch {
+    result.textContent = "分析线程无法启动，请刷新或更换支持 Web Worker 的浏览器。";
+  }
   for (const shell of data.shells) {
     const option = document.createElement("option");
     option.value = shell.id;
@@ -21,158 +62,352 @@ export function attachAnalysis({ data, scene, camera, canvas, draw }) {
       shell.id.replace("120mm_", "").toUpperCase() + (option.disabled ? " · 待接入" : "");
     select.append(option);
   }
-  select.value =
-    data.shells.find((shell) => shell.penetrationTable.length)?.id ?? data.shells[0].id;
-  const marker = new THREE.Mesh(
-    new THREE.SphereGeometry(0.035, 12, 8),
-    new THREE.MeshBasicMaterial({ color: 0xffd176, depthTest: false }),
-  );
-  marker.renderOrder = 100;
-  marker.visible = false;
-  scene.add(marker);
-  let lastRay = null;
-  function update() {
-    const shell = data.shells.find((item) => item.id === select.value),
-      metres = distance.valueAsNumber;
-    if (!distance.checkValidity() || !Number.isFinite(metres)) {
-      result.textContent = "请输入 10～2000 米内的距离。";
-      result.dataset.kind = "";
-      host.querySelector("#analysis-penetration").textContent = "";
-      parts.replaceChildren();
-      marker.visible = false;
-      draw();
-      return;
-    }
-    const penetration = shellPenetration(shell, metres);
-    host.querySelector("#analysis-penetration").textContent =
-      penetration === null
-        ? `${shell.id.replace("120mm_", "").toUpperCase()}：该距离的法向穿深计算尚未接入。`
-        : `${metres} 米 · 法向穿深 ${penetration.toFixed(1)} mm（${shell.penetrationBasis === "native-tungsten-default-ballistics" ? "原生公式与默认弹道复现" : "原配置表"}，距离线性插值）`;
-    if (!lastRay) return;
-    const analysis = analyzeKineticPath({
-      nodes,
-      parts: data.parts,
-      shell,
-      rules: data.rules,
-      distance: metres,
-      origin: lastRay[0],
-      direction: lastRay[1],
-    });
-    const hits = traceContacts(nodes, ...lastRay);
-    parts.replaceChildren();
-    const first =
-      analysis.layers[0]?.contact ??
-      hits.find((hit) => data.parts[hit.node] && hit.facing === "front");
-    marker.visible = !!first;
-    if (!first) {
-      result.textContent = "未命中已对应配置的部件。";
-      result.dataset.kind = "miss";
-      draw();
-      return;
-    }
-    marker.position.fromArray(mirrorZ(first.point));
-    const captions = {
-      stopped: "路径被阻挡",
-      "path-penetrated": "路径可穿透",
-      miss: "未命中",
-      unsupported: "该路径暂不能完整判定",
+  select.value = data.shells.find((s) => s.penetrationTable.length)?.id;
+  function conditions() {
+    return { shell: select.value, distance: distance.valueAsNumber, criterion: criterion.value };
+  }
+  function valid() {
+    return distance.checkValidity() && Number.isFinite(distance.valueAsNumber);
+  }
+  function setXray(on) {
+    xray.checked = on;
+    stage.classList.toggle("xray-active", on);
+    visuals.setXray(on);
+  }
+  function clearMap() {
+    overlay.hidden = true;
+    mapContext?.clearRect(0, 0, overlay.width, overlay.height);
+  }
+  function hideAim() {
+    tip.hidden = reticle.hidden = true;
+    visuals.aim(null);
+  }
+  function invalidate() {
+    revision++;
+    latestHover = ++sequence;
+    clearTimeout(hoverTimer);
+    worker?.postMessage({ type: "cancel" });
+    if (requests.has(latestShot)) result.textContent = "视角或条件已改变，请重新发射。";
+    requests.clear();
+    clearMap();
+    hideAim();
+  }
+  function renderPower() {
+    const shell = data.shells.find((s) => s.id === select.value);
+    const value = valid() ? shellPenetration(shell, distance.valueAsNumber) : null;
+    $("#analysis-penetration").textContent = value === null ? "—" : `${value.toFixed(0)} mm`;
+  }
+  function frame() {
+    const origin = camera.position.toArray();
+    const vector = (x, y) =>
+      mirrorZ(new THREE.Vector3(x, y, 0.5).unproject(camera).sub(camera.position).toArray());
+    const corner = vector(-1, 1),
+      right = vector(1, 1),
+      bottom = vector(-1, -1);
+    return {
+      origin: mirrorZ(origin),
+      corner,
+      dx: right.map((v, i) => v - corner[i]),
+      dy: bottom.map((v, i) => v - corner[i]),
     };
-    const probability = Math.max(0, ...analysis.layers.map((layer) => layer.ricochetProbability));
-    result.textContent = `${captions[analysis.status]} · 接触角 ${first.incidenceDegrees.toFixed(1)}°${probability > 0 ? ` · 存在跳弹风险，单层最高 ${(probability * 100).toFixed(1)}%` : ""}`;
-    result.dataset.kind = analysis.status;
+  }
+  function generateMap() {
+    clearTimeout(mapTimer);
+    if (!mapOn || !ready || !valid()) return;
+    const width = 112,
+      height = Math.max(
+        32,
+        Math.min(100, Math.round((width * canvas.clientHeight) / canvas.clientWidth)),
+      );
+    overlay.width = width;
+    overlay.height = height;
+    overlay.hidden = false;
+    progress.textContent = "防御分布计算中 · 0%";
+    worker.postMessage({ type: "map", revision, width, height, ...frame(), ...conditions() });
+  }
+  function scheduleMap() {
+    clearTimeout(mapTimer);
+    if (mapOn) mapTimer = setTimeout(generateMap, 300);
+  }
+  function request(x, y, shot = false) {
+    if (!ready || !valid()) return;
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), camera);
+    const id = ++sequence;
+    const direction = mirrorZ(ray.ray.direction.toArray());
+    const origin = mirrorZ(ray.ray.origin.toArray());
+    if (shot) latestShot = id;
+    else latestHover = id;
+    requests.set(id, { direction, origin, x, y });
+    worker.postMessage({ type: "hit", id, revision, shot, origin, direction, ...conditions() });
+    if (shot) result.textContent = "正在计算命中路径…";
+  }
+  const titles = {
+    penetrated: "能够击穿",
+    stopped: "未能击穿",
+    unknown: "防护待核对",
+    miss: "未命中",
+  };
+  function showTip(payload, request) {
+    const { analysis, first } = payload;
+    if (!first) {
+      hideAim();
+      return;
+    }
+    const verdict = visualVerdict(analysis, criterion.value);
+    const bounds = stage.getBoundingClientRect(),
+      x = request.x * bounds.width,
+      y = request.y * bounds.height;
+    reticle.hidden = false;
+    reticle.dataset.verdict = verdict;
+    reticle.style.left = `${x}px`;
+    reticle.style.top = `${y}px`;
+    tip.replaceChildren();
+    const heading = document.createElement("strong");
+    heading.textContent = titles[verdict];
+    heading.dataset.verdict = verdict;
+    tip.append(heading);
+    const firstLayer = analysis.layers[0],
+      azimuth = (Math.atan2(-request.direction[2], -request.direction[0]) * 180) / Math.PI;
+    const lines = [
+      `入射角：${first.incidenceDegrees.toFixed(1)}°`,
+      `相对车体方位：${azimuth.toFixed(1)}°`,
+      firstLayer ? `首组等效阻力：${firstLayer.required.toFixed(0)} 毫米` : "首组防护缺少完整输入",
+      `判读：${criterion.value === "entry" ? "首个装甲接触组" : "完整穿行路径"}`,
+    ];
+    if (analysis.status === "stopped" && firstLayer?.penetrated) lines.push("后续路径被装甲阻挡");
+    if (analysis.status === "unsupported") lines.push("后续路径存在待核对部件");
+    const probability = Math.max(0, ...analysis.layers.map((l) => l.ricochetProbability));
+    if (probability > 0) lines.push(`单层最高跳弹概率：${(probability * 100).toFixed(0)}%`);
+    for (const text of lines) {
+      const p = document.createElement("div");
+      p.textContent = text;
+      tip.append(p);
+    }
+    if (payload.internals.length) {
+      const p = document.createElement("p");
+      p.textContent =
+        "路径相交部件：" +
+        [...new Set(payload.internals.map((n) => data.parts[n].label))].join("、");
+      tip.append(p);
+    }
+    tip.hidden = false;
+    tip.style.left = `${Math.max(8, Math.min(bounds.width - tip.offsetWidth - 8, x + 26))}px`;
+    tip.style.top = `${Math.max(8, Math.min(bounds.height - tip.offsetHeight - 8, y + 26))}px`;
+    const panelBounds = host.getBoundingClientRect(),
+      tipBounds = tip.getBoundingClientRect();
+    if (
+      tipBounds.bottom > panelBounds.top &&
+      tipBounds.top < panelBounds.bottom &&
+      tipBounds.left < panelBounds.right &&
+      tipBounds.right > panelBounds.left
+    ) {
+      tip.style.top = `${Math.max(8, y - tip.offsetHeight - 26)}px`;
+    }
+    visuals.aim(first, request.direction, verdict);
+  }
+  function showShot(payload, request) {
+    $("#replay-shot").disabled = !payload.first;
+    const a = payload.analysis;
+    result.textContent =
+      a.status === "path-penetrated"
+        ? "计算路径可穿透"
+        : a.status === "stopped"
+          ? "计算路径被阻挡"
+          : a.status === "miss"
+            ? "未命中载具"
+            : "该路径存在待核对部件";
+    parts.replaceChildren();
     const list = document.createElement("ol");
-    for (const layer of analysis.layers) {
-      const item = document.createElement("li");
-      const title = document.createElement("strong");
-      title.textContent = [
-        ...new Set(layer.members.map((member) => data.parts[member.node]?.label ?? "部件")),
-      ].join(" / ");
-      const detail = document.createElement("span");
-      detail.textContent = ` · ${layer.mode === "solid" ? "实体" : "薄板"} · 本层防护 ${layer.required.toFixed(1)} mm · 到达穿深 ${layer.available.toFixed(1)} mm · ${layer.penetrated ? `剩余 ${layer.remaining.toFixed(1)} mm` : "未穿透"}`;
-      const source = document.createElement("details");
-      const summary = document.createElement("summary");
-      summary.textContent = "部件与材质依据";
-      const identity = document.createElement("p");
-      identity.className = "source-id";
-      identity.textContent = layer.members
-        .map(
-          (member) =>
-            `${member.node} · ${data.parts[member.node].material.className} · 配置厚度 ${data.parts[member.node].kinetic.thickness} mm · 弹体采样命中 ${(member.coverage * 100).toFixed(0)}%`,
-        )
-        .join("；");
-      source.append(summary, identity);
-      item.append(title, detail, source);
+    for (const layer of a.layers) {
+      const item = document.createElement("li"),
+        name = document.createElement("strong"),
+        detail = document.createElement("span");
+      name.textContent = [...new Set(layer.members.map((m) => data.parts[m.node].label))].join(
+        " / ",
+      );
+      detail.textContent = `${layer.required.toFixed(1)} mm · ${layer.penetrated ? `剩余穿深 ${layer.remaining.toFixed(1)} mm` : "未穿透"}`;
+      item.append(name, detail);
       list.append(item);
     }
-    if (analysis.status === "unsupported") {
-      const note = document.createElement("p");
-      note.textContent = "路径包含缺少可靠输入的部件，后续层不作击穿推断。";
-      parts.append(note);
-    }
     parts.append(list);
-    draw();
+    if (!a.layers.length)
+      parts.textContent = payload.first ? "缺少完整防护输入" : "弹道没有命中载具";
+    if (payload.first && $("#auto-xray").checked) {
+      setXray(true);
+    }
+    visuals.shoot(payload, request.direction);
   }
-  function analyze(x, y) {
-    const ray = new THREE.Raycaster();
-    ray.setFromCamera(new THREE.Vector2(x, y), camera);
-    lastRay = [mirrorZ(ray.ray.origin.toArray()), mirrorZ(ray.ray.direction.toArray())];
-    update();
+  if (worker) {
+    worker.onmessage = ({ data: payload }) => {
+      if (payload.type === "ready") {
+        ready = true;
+        renderPower();
+        scheduleMap();
+        return;
+      }
+      if (payload.revision !== revision) return;
+      if (payload.type === "map") {
+        if (!mapOn) return;
+        mapContext?.putImageData(
+          new ImageData(payload.pixels, payload.width, payload.count),
+          0,
+          payload.y,
+        );
+        progress.textContent =
+          payload.completed === payload.height
+            ? "当前条件的采样分布 · 视角改变后重算"
+            : `防御分布计算中 · ${Math.round((payload.completed / payload.height) * 100)}%`;
+        return;
+      }
+      if (payload.type === "error") {
+        if (payload.request === "map") {
+          progress.textContent = "分布计算失败，可关闭后重试";
+          clearMap();
+        } else result.textContent = "命中分析失败，请重新选择位置。";
+        return;
+      }
+      if (payload.type === "hit") {
+        const meta = requests.get(payload.id);
+        requests.delete(payload.id);
+        if (!meta || payload.id !== (payload.shot ? latestShot : latestHover)) return;
+        showTip(payload, meta);
+        if (payload.shot) showShot(payload, meta);
+      }
+    };
+    worker.onerror = () => {
+      ready = false;
+      clearMap();
+      progress.textContent = "分析线程不可用";
+      result.textContent = "分析线程发生错误，请刷新重试。";
+    };
+    worker.postMessage({ type: "init", data });
   }
-  const pointers = new Set();
-  let gesture = null;
-  canvas.addEventListener("pointerdown", (event) => {
-    pointers.add(event.pointerId);
+  function changed() {
+    invalidate();
+    visuals.clear();
+    $("#replay-shot").disabled = true;
+    parts.textContent = "条件已改变，请重新发射";
+    result.textContent = valid() ? "移动指针瞄准，点击发射。" : "请输入 10～2000 米内的距离。";
+    if (mapOn)
+      progress.textContent = valid() ? "条件已改变，等待重新采样…" : "请输入有效距离后计算分布";
+    renderPower();
+    scheduleMap();
+  }
+  select.onchange = changed;
+  criterion.onchange = () => {
+    invalidate();
+    scheduleMap();
+  };
+  distance.oninput = () => {
+    if (valid()) slider.value = distance.value;
+    changed();
+  };
+  slider.oninput = () => {
+    distance.value = slider.value;
+    changed();
+  };
+  mapButton.onclick = () => {
+    mapOn = !mapOn;
+    mapButton.setAttribute("aria-pressed", String(mapOn));
+    worker?.postMessage({ type: "cancel" });
+    if (mapOn) generateMap();
+    else {
+      clearMap();
+      progress.textContent = "按当前视角、炮弹与距离计算";
+    }
+  };
+  xray.onchange = () => setXray(xray.checked);
+  $("#replay-shot").onclick = () => visuals.replay();
+  $("#clear-shot").onclick = () => {
+    invalidate();
+    visuals.clear();
+    setXray(false);
+    $("#replay-shot").disabled = true;
+    parts.textContent = "尚未发射";
+    result.textContent = "移动指针瞄准，点击发射。";
+    scheduleMap();
+  };
+  $("#analysis-center").onclick = () => request(0.5, 0.5, true);
+  $("#panel-fold").onclick = () => {
+    const collapsed = host.classList.toggle("collapsed");
+    $("#panel-fold").setAttribute("aria-expanded", String(!collapsed));
+    $("#panel-fold").textContent = collapsed ? "+" : "−";
+  };
+  controls.addEventListener("change", () => {
+    cameraMoved = true;
+    invalidate();
+    scheduleMap();
+  });
+  controls.addEventListener("end", () => {
+    if (cameraMoved) {
+      cameraMoved = false;
+      scheduleMap();
+    }
+  });
+  function position(e) {
+    const b = canvas.getBoundingClientRect();
+    return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height];
+  }
+  canvas.addEventListener("pointerdown", (e) => {
+    pointers.add(e.pointerId);
     gesture =
-      pointers.size === 1 && event.button === 0
-        ? { id: event.pointerId, x: event.clientX, y: event.clientY }
+      pointers.size === 1 && e.button === 0
+        ? { id: e.pointerId, x: e.clientX, y: e.clientY }
         : null;
+    clearTimeout(hoverTimer);
   });
-  canvas.addEventListener("pointermove", (event) => {
-    if (
-      gesture?.id === event.pointerId &&
-      Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > 6
-    )
-      gesture = null;
+  canvas.addEventListener("pointermove", (e) => {
+    if (gesture && Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) > 6) gesture = null;
+    if (pointers.size) return;
+    latestHover = ++sequence;
+    clearTimeout(hoverTimer);
+    const [x, y] = position(e);
+    reticle.style.left = `${x * stage.clientWidth}px`;
+    reticle.style.top = `${y * stage.clientHeight}px`;
+    hoverTimer = setTimeout(() => request(x, y), 100);
   });
-  canvas.addEventListener("pointercancel", (event) => {
-    pointers.delete(event.pointerId);
+  canvas.addEventListener("pointerup", (e) => {
+    pointers.delete(e.pointerId);
+    const down = gesture;
+    gesture = null;
+    if (down?.id === e.pointerId && Math.hypot(e.clientX - down.x, e.clientY - down.y) <= 6)
+      request(...position(e), true);
+  });
+  canvas.addEventListener("pointercancel", (e) => {
+    pointers.delete(e.pointerId);
     gesture = null;
   });
-  window.addEventListener("pointerup", (event) => {
-    pointers.delete(event.pointerId);
-    if (gesture?.id === event.pointerId) gesture = null;
+  canvas.addEventListener("pointerleave", () => {
+    clearTimeout(hoverTimer);
+    latestHover = ++sequence;
+    hideAim();
+  });
+  window.addEventListener("pointerup", (e) => {
+    pointers.delete(e.pointerId);
+    gesture = null;
   });
   window.addEventListener("blur", () => {
     pointers.clear();
     gesture = null;
-  });
-  canvas.addEventListener("pointerup", (event) => {
-    pointers.delete(event.pointerId);
-    const start = gesture;
-    gesture = null;
-    if (
-      start?.id !== event.pointerId ||
-      Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6
-    )
-      return;
-    const bounds = canvas.getBoundingClientRect();
-    analyze(
-      (2 * (event.clientX - bounds.left)) / bounds.width - 1,
-      1 - (2 * (event.clientY - bounds.top)) / bounds.height,
-    );
+    clearTimeout(hoverTimer);
+    hideAim();
   });
   canvas.tabIndex = 0;
-  canvas.setAttribute(
-    "aria-label",
-    "豹 2A4。拖动旋转，滚轮或双指缩放，点击查询命中路径，Enter 分析中心。",
-  );
-  canvas.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.repeat) {
-      event.preventDefault();
-      analyze(0, 0);
+  canvas.setAttribute("aria-label", "拖动旋转载具，移动指针瞄准，点击发射；Enter 向画面中心发射。");
+  canvas.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.repeat) {
+      e.preventDefault();
+      request(0.5, 0.5, true);
     }
   });
-  host.querySelector("#analysis-center").onclick = () => analyze(0, 0);
-  select.onchange = distance.oninput = update;
-  update();
+  new ResizeObserver(() => {
+    invalidate();
+    scheduleMap();
+  }).observe(stage);
+  window.addEventListener("pagehide", () => {
+    worker?.terminate();
+    visuals.clear();
+  });
+  renderPower();
 }
