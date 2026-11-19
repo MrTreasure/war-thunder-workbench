@@ -73,3 +73,32 @@ test("invalid network bytes are not persisted, unknown resources are refused", a
   assert.equal(disk.size, 0);
   assert.throws(() => cache.read("../other"));
 });
+
+test("download progress reports actual streamed bytes and distinguishes verification", async () => {
+  const bytes = new TextEncoder().encode("texture"),
+    events = [];
+  const manifest = {
+    texture: { size: 7, sha256: createHash("sha256").update(bytes).digest("hex") },
+  };
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(bytes.slice(0, 3));
+      controller.enqueue(bytes.slice(3));
+      controller.close();
+    },
+  });
+  const cache = createModelCache(
+    manifest,
+    "https://example.test/",
+    () => null,
+    () => new Response(body),
+    { onProgress: (event) => events.push(event) },
+  );
+  assert.equal((await cache.read("texture")).byteLength, 7);
+  assert.deepEqual(
+    events.filter((e) => e.stage === "download").map((e) => e.loaded),
+    [0, 3, 7],
+  );
+  assert.equal(events.at(-1).stage, "verify");
+  assert(events.every((e) => e.total === 7));
+});

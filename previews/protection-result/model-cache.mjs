@@ -9,6 +9,7 @@ export function createModelCache(
   base,
   openDirectory = openModelDirectory,
   request = fetch,
+  { onProgress = () => {} } = {},
 ) {
   const directory = Promise.resolve()
     .then(openDirectory)
@@ -27,28 +28,64 @@ export function createModelCache(
 
   async function load(name) {
     const expected = manifest[name];
+    const progress = (stage, loaded = 0) =>
+      onProgress({ name, stage, loaded, total: expected.size });
+    progress("cache");
     const dir = await directory;
     if (dir) {
       try {
         const file = await (await dir.getFileHandle(name)).getFile();
         if (file.size === expected.size) {
           const bytes = await file.arrayBuffer();
+          progress("verify", bytes.byteLength);
           if (await valid(bytes, expected)) {
             stats.local++;
+            progress("cached", bytes.byteLength);
             return bytes;
           }
         }
       } catch {}
     }
+    progress("download");
     const response = await request(new URL(name, base), {
       credentials: "same-origin",
       redirect: "error",
     });
     if (!response.ok) throw Error("模型资源无法读取");
-    const bytes = await response.arrayBuffer();
+    let bytes;
+    if (response.body?.getReader) {
+      const reader = response.body.getReader(),
+        chunks = [];
+      let received = 0;
+      try {
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          received += value.byteLength;
+          if (received > expected.size) throw Error("模型资源大小异常");
+          chunks.push(value);
+          progress("download", received);
+        }
+      } catch (error) {
+        await reader.cancel().catch(() => {});
+        throw error;
+      }
+      const joined = new Uint8Array(received);
+      let offset = 0;
+      for (const chunk of chunks) {
+        joined.set(chunk, offset);
+        offset += chunk.byteLength;
+      }
+      bytes = joined.buffer;
+    } else {
+      bytes = await response.arrayBuffer();
+      progress("download", bytes.byteLength);
+    }
+    progress("verify", bytes.byteLength);
     if (!(await valid(bytes, expected))) throw Error("模型资源校验失败");
     stats.fetched++;
     if (dir) {
+      progress("store", bytes.byteLength);
       let writer;
       try {
         writer = await (await dir.getFileHandle(name, { create: true })).createWritable();

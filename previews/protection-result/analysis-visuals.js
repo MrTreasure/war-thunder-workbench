@@ -1,58 +1,50 @@
 import * as THREE from "three";
-import { compileCollision, mirrorZ } from "./geometry.mjs";
+import { transformPoint, mirrorZ } from "./geometry.mjs";
 import { verdictColors } from "./presentation.mjs";
-export function createAnalysisVisuals({ data, model, scene, draw }) {
-  const nodes = compileCollision(data.collision.nodes),
-    internals = new Map(),
-    xrays = new THREE.Group();
+export function createAnalysisVisuals({ data, model, interior, scene, draw }) {
+  const xrays = new THREE.Group();
+  const positions = [],
+    indices = [];
+  for (const node of data.collision.nodes) {
+    if (!data.parts[node.name] || data.parts[node.name].internal || !(node.behavior & 1)) continue;
+    const offset = positions.length / 3;
+    for (const point of node.positions)
+      positions.push(...mirrorZ(transformPoint(point, node.transform)));
+    const [a, b, c] = node.transform;
+    const determinant =
+      a[0] * (b[1] * c[2] - b[2] * c[1]) +
+      a[1] * (b[2] * c[0] - b[0] * c[2]) +
+      a[2] * (b[0] * c[1] - b[1] * c[0]);
+    for (let i = 0; i < node.indices.length; i += 3) {
+      const triangle = node.indices.slice(i, i + 3);
+      if (determinant > 0) [triangle[1], triangle[2]] = [triangle[2], triangle[1]];
+      indices.push(...triangle.map((index) => index + offset));
+    }
+  }
+  const shellGeometry = new THREE.BufferGeometry();
+  shellGeometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  shellGeometry.setIndex(indices);
+  const shell = new THREE.Mesh(
+    shellGeometry,
+    new THREE.MeshBasicMaterial({
+      color: 0x879da8,
+      transparent: true,
+      opacity: 0.09,
+      depthWrite: false,
+    }),
+  );
+  const edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(shellGeometry, 35),
+    new THREE.LineBasicMaterial({
+      color: 0xa6b6c0,
+      transparent: true,
+      opacity: 0.15,
+      depthWrite: false,
+    }),
+  );
+  xrays.add(interior.mesh, shell, edges);
   scene.add(xrays);
   xrays.visible = false;
-  for (const node of nodes) {
-    if (!data.parts[node.name]?.internal) continue;
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute(
-      "position",
-      new THREE.Float32BufferAttribute(node.vertices.flatMap(mirrorZ), 3),
-    );
-    geometry.setIndex(node.indices);
-    geometry.computeVertexNormals();
-    const mesh = new THREE.Mesh(
-      geometry,
-      new THREE.MeshBasicMaterial({
-        color: 0x8bacbf,
-        transparent: true,
-        opacity: 0.22,
-        depthTest: false,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-      }),
-    );
-    const edges = new THREE.LineSegments(
-      new THREE.EdgesGeometry(geometry, 22),
-      new THREE.LineBasicMaterial({
-        color: 0xa3b9c9,
-        transparent: true,
-        opacity: 0.5,
-        depthTest: false,
-      }),
-    );
-    mesh.renderOrder = 5;
-    edges.renderOrder = 6;
-    mesh.add(edges);
-    xrays.add(mesh);
-    internals.set(node.name, { mesh, edges });
-  }
-  const materials = new Map();
-  model.traverse((object) => {
-    if (object.isMesh)
-      for (const material of Array.isArray(object.material) ? object.material : [object.material])
-        if (!materials.has(material))
-          materials.set(material, {
-            opacity: material.opacity,
-            transparent: material.transparent,
-            depthWrite: material.depthWrite,
-          });
-  });
   const pointer = new THREE.ArrowHelper(
     new THREE.Vector3(0, 0, -1),
     new THREE.Vector3(),
@@ -110,16 +102,13 @@ export function createAnalysisVisuals({ data, model, scene, draw }) {
   let frame = 0,
     latest = null;
   function setXray(on) {
+    if (xrays.visible === on) return;
     xrays.visible = on;
-    for (const [material, original] of materials) {
-      material.opacity = on ? original.opacity * 0.14 : original.opacity;
-      material.transparent = on || original.transparent;
-      material.depthWrite = on ? false : original.depthWrite;
-      material.needsUpdate = true;
-    }
+    model.visible = !on;
     draw();
   }
   function aim(first, direction, verdict) {
+    if (!first && !pointer.visible) return;
     pointer.visible = !!first;
     if (first) {
       const p = new THREE.Vector3().fromArray(mirrorZ(first.point));
@@ -134,27 +123,14 @@ export function createAnalysisVisuals({ data, model, scene, draw }) {
     cancelAnimationFrame(frame);
     latest = null;
     trail.visible = projectile.visible = sparks.visible = flash.visible = false;
-    for (const { mesh, edges } of internals.values()) {
-      mesh.material.color.setHex(0x8bacbf);
-      mesh.material.opacity = 0.22;
-      edges.material.color.setHex(0xa3b9c9);
-      edges.material.opacity = 0.5;
-    }
+    interior.select([]);
     draw();
   }
   function shoot(payload, direction) {
     clear();
     if (!payload.first) return;
     latest = [payload, direction];
-    for (const name of payload.internals) {
-      const part = internals.get(name);
-      if (part) {
-        part.mesh.material.color.setHex(0xff5240);
-        part.mesh.material.opacity = 0.5;
-        part.edges.material.color.setHex(0xff6b54);
-        part.edges.material.opacity = 1;
-      }
-    }
+    interior.select(payload.internals);
     const first = new THREE.Vector3().fromArray(mirrorZ(payload.first.point));
     const d = new THREE.Vector3().fromArray(mirrorZ(direction)).normalize();
     const start = first.clone().addScaledVector(d, -2.2);

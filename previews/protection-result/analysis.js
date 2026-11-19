@@ -4,11 +4,12 @@ import { shellPenetration } from "./ballistics.mjs";
 import { createAnalysisVisuals } from "./analysis-visuals.js";
 import { visualVerdict } from "./presentation.mjs";
 
-export function attachAnalysis({ data, model, scene, camera, canvas, controls, draw }) {
+export function attachAnalysis({ data, model, interior, scene, camera, canvas, controls, draw }) {
   const stage = canvas.parentElement,
     host = document.createElement("aside");
   host.className = "analysis-controls";
-  host.innerHTML = `<div class="panel-heading"><h2>防护分析</h2><button id="panel-fold" aria-expanded="true" aria-label="折叠分析面板">−</button></div><div class="panel-body"><div class="field-heading">攻击条件</div><label>炮弹<select id="analysis-shell"></select></label><label>距离 <span class="distance-unit">米</span><div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"></div></label><div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div><div class="panel-separator"></div><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><label>着色依据<select id="map-criterion"><option value="entry">首个装甲接触组</option><option value="path">完整穿行路径</option></select></label><p id="map-progress" role="status">按当前视角、炮弹与距离计算</p><div class="map-legend"><span class="green">可穿透</span><span class="red">被阻挡</span><span class="gray">未知</span></div><label class="check-row"><input id="xray" type="checkbox">内部透视</label><label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label><div class="panel-separator"></div><button id="analysis-center">向画面中心发射</button><div class="secondary-actions"><button id="replay-shot" disabled>重播命中</button><button id="clear-shot">清除命中</button></div><output id="analysis-status" aria-live="polite">移动指针瞄准，点击发射。</output><details class="shot-details"><summary>命中路径与部件</summary><div id="analysis-parts">尚未发射</div></details><p class="analysis-note">透视显示原始部件碰撞几何。红色仅表示计算路径相交，不代表部件损毁；火花为命中动画示意。</p></div>`;
+  host.inert = true;
+  host.innerHTML = `<div class="panel-heading"><h2>防护分析</h2><button id="panel-fold" aria-expanded="true" aria-label="折叠分析面板">−</button></div><div class="panel-body"><div class="field-heading">攻击条件</div><label>炮弹<select id="analysis-shell"></select></label><label>距离 <span class="distance-unit">米</span><div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"></div></label><div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div><div class="panel-separator"></div><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><label>着色依据<select id="map-criterion"><option value="entry">首个装甲接触组</option><option value="path">完整穿行路径</option></select></label><p id="map-progress" role="status">按当前视角、炮弹与距离计算</p><div class="map-legend"><span class="green">可穿透</span><span class="red">被阻挡</span><span class="gray">未知</span></div><label class="check-row"><input id="xray" type="checkbox">内部透视</label><label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label><div class="panel-separator"></div><button id="analysis-center">向画面中心发射</button><div class="secondary-actions"><button id="replay-shot" disabled>重播命中</button><button id="clear-shot">清除命中</button></div><output id="analysis-status" aria-live="polite">移动指针瞄准，点击发射。</output><details class="shot-details"><summary>命中路径与部件</summary><div id="analysis-parts">尚未发射</div></details><p class="analysis-note">透视显示游戏原始 X-ray 内部模型。红色仅表示计算路径相交，不代表部件损毁；火花为命中动画示意。</p></div>`;
   document.querySelector("main").append(host);
   const $ = (s) => host.querySelector(s),
     select = $("#analysis-shell"),
@@ -35,7 +36,7 @@ export function attachAnalysis({ data, model, scene, camera, canvas, controls, d
   tip.hidden = true;
   tip.setAttribute("role", "tooltip");
   stage.append(tip);
-  const visuals = createAnalysisVisuals({ data, model, scene, draw });
+  const visuals = createAnalysisVisuals({ data, model, interior, scene, draw });
   let ready = false,
     revision = 0,
     sequence = 0,
@@ -114,7 +115,7 @@ export function attachAnalysis({ data, model, scene, camera, canvas, controls, d
   function generateMap() {
     clearTimeout(mapTimer);
     if (!mapOn || !ready || !valid()) return;
-    const width = 112,
+    const width = 80,
       height = Math.max(
         32,
         Math.min(100, Math.round((width * canvas.clientHeight) / canvas.clientWidth)),
@@ -410,4 +411,14 @@ export function attachAnalysis({ data, model, scene, camera, canvas, controls, d
     visuals.clear();
   });
   renderPower();
+  return {
+    activate() {
+      host.inert = false;
+    },
+    async warmup(compile) {
+      visuals.setXray(true);
+      await compile();
+      visuals.setXray(false);
+    },
+  };
 }

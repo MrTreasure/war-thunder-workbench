@@ -147,6 +147,7 @@ const payload = {
   schema: 1,
   vehicleId: profile.vehicleId,
   display: profile.display,
+  rendering: profile.rendering,
   sourceStatus: "local-snapshot-version-unverified",
   collision,
   parts,

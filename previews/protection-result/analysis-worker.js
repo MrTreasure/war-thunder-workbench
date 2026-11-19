@@ -4,7 +4,7 @@ import { visualVerdict, intersectedInternals } from "./presentation.mjs";
 let data,
   nodes,
   generation = 0;
-const pause = () => new Promise((resolve) => setTimeout(resolve, 0));
+const pause = () => new Promise((resolve) => setTimeout(resolve, 12));
 function calculate(message, direction) {
   const shell = data.shells.find((s) => s.id === message.shell);
   if (
@@ -88,7 +88,7 @@ self.onmessage = async ({ data: message }) => {
                     ? [169, 185, 200, 125]
                     : [0, 0, 0, 0];
             pixels.set(color, (row * width + x) * 4);
-            if (performance.now() - sliceStart > 12) {
+            if (performance.now() - sliceStart > 8) {
               await pause();
               if (token !== generation) return;
               sliceStart = performance.now();

@@ -1,0 +1,66 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import * as THREE from "three";
+import { createRenderScheduler } from "../../previews/protection-result/render-scheduler.mjs";
+import { batchExterior, batchInterior } from "../../previews/protection-result/render-models.js";
+
+test("multiple interaction redraws coalesce into one frame and can be cancelled", () => {
+  let callback,
+    calls = 0,
+    scheduled = 0,
+    cancelled = 0;
+  const scheduler = createRenderScheduler(
+    () => calls++,
+    (fn) => {
+      callback = fn;
+      scheduled++;
+      return scheduled;
+    },
+    () => cancelled++,
+  );
+  for (let i = 0; i < 100; i++) scheduler.draw();
+  assert.equal(scheduled, 1);
+  callback();
+  assert.equal(calls, 1);
+  scheduler.draw();
+  assert.equal(scheduled, 2);
+  scheduler.cancel();
+  assert.equal(cancelled, 1);
+});
+test("exterior batching preserves the baked rest pose and material identity", () => {
+  const root = new THREE.Group(),
+    material = new THREE.MeshStandardMaterial();
+  for (const x of [-2, 2]) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(), material);
+    mesh.position.x = x;
+    root.add(mesh);
+  }
+  const before = new THREE.Box3().setFromObject(root),
+    merged = batchExterior(root),
+    after = new THREE.Box3().setFromObject(merged);
+  assert.equal(merged.children.length, 1);
+  assert.equal(merged.children[0].material, material);
+  assert.deepEqual(after.min.toArray(), before.min.toArray());
+  assert.deepEqual(after.max.toArray(), before.max.toArray());
+  assert.equal(merged.children[0].geometry.index.count, 72);
+});
+test("batched original interior preserves independent component highlights", () => {
+  const root = new THREE.Group();
+  for (const name of ["crew", "engine"]) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial());
+    mesh.userData.protectionPart = name;
+    root.add(mesh);
+  }
+  const interior = batchInterior(root, {
+    crew: { group: "crew" },
+    engine: { group: "power_block" },
+  });
+  assert.equal(interior.partCount, 2);
+  const colors = interior.mesh.geometry.attributes.color;
+  const original = colors.array.slice();
+  interior.select(["engine"]);
+  assert.deepEqual(colors.array.slice(0, 72), original.slice(0, 72));
+  assert.notDeepEqual(colors.array.slice(72), original.slice(72));
+  interior.select([]);
+  assert.deepEqual(colors.array, original);
+});

@@ -7,7 +7,7 @@ const require = createRequire(import.meta.url);
 const esbuild = resolve(dirname(require.resolve("esbuild/package.json")), "bin/esbuild");
 const args = process.argv.slice(2);
 if (args[0] === "--") args.shift();
-const source = args[0] ?? resolve(root, "artifacts/private-leopard-exterior");
+const source = args[0] ?? resolve(root, "artifacts/private-leopard-exterior-lod1");
 const output = args[1] ?? resolve(root, "artifacts/protection-analysis-candidate");
 const result = spawnSync(
   "python3",
@@ -16,6 +16,7 @@ const result = spawnSync(
     source,
     output,
     resolve(root, "data/protection-analysis.json"),
+    args[2] ?? resolve(root, "artifacts/private-leopard-xray"),
   ],
   { cwd: root, stdio: "inherit", env: { ...process.env, ESBUILD: esbuild } },
 );
