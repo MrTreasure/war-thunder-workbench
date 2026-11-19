@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "vehicleId": "germ_leopard_2a4",
+  "model": "leopard_2a4",
+  "display": {
+    "name": "豹 2A4",
+    "configuration": "推土铲已安装 · 炮塔朝前",
+    "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a4"
+  },
+  "clientBuildUsedForArithmetic": "2.61.0.11",
+  "groupLabels": {
+    "hull_front_composite_armor": "车体复合装甲",
+    "hull": "车体装甲",
+    "turret": "炮塔装甲",
+    "inner_armor": "内部装甲",
+    "hull_turret_spaced_armor": "间隔装甲",
+    "heavy_body_screens": "重型侧裙",
+    "tank_structural_steel_elements": "结构部件",
+    "mask": "炮盾",
+    "body_shields": "外部护板",
+    "optics": "观瞄设备",
+    "chassis": "行走装置",
+    "gun": "炮管",
+    "tracks": "履带",
+    "crew": "乘员",
+    "equipment_body_turret": "车内设备",
+    "cannon_breech": "炮闩与装填机构",
+    "power_block": "动力组件",
+    "ammo": "弹药",
+    "fuel_tanks": "内部油箱",
+    "fuel_tanks_exterior": "外部油箱",
+    "commander_panoramic_sight": "车长周视镜"
+  }
+}

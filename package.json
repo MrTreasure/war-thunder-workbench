@@ -23,7 +23,7 @@
     "refresh:prices": "node scripts/store-prices.mjs",
     "refresh:guides": "node scripts/extract-map-atlas.mjs",
     "refresh:collections": "node scripts/extract-map-collections.mjs",
-    "check": "pnpm run typecheck && pnpm run lint && pnpm run check:data && pnpm run check:map-editor && pnpm run check:map-routes && pnpm run check:platform-bootstrap && pnpm run check:image-cache && pnpm run check:sale-cart && pnpm run check:loadouts && pnpm run check:vehicle-compare && pnpm run check:video-library && pnpm run check:app-update && pnpm run check:comparison-purpose && pnpm run check:home && pnpm run check:tree-gestures && pnpm run check:player-analysis && pnpm run check:research-planner",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run check:data && pnpm run check:map-editor && pnpm run check:map-routes && pnpm run check:platform-bootstrap && pnpm run check:image-cache && pnpm run check:sale-cart && pnpm run check:loadouts && pnpm run check:vehicle-compare && pnpm run check:video-library && pnpm run check:app-update && pnpm run check:comparison-purpose && pnpm run check:home && pnpm run check:tree-gestures && pnpm run check:player-analysis && pnpm run check:research-planner && pnpm run check:protection",
     "check:vehicle-compare": "node --experimental-strip-types scripts/check-vehicle-compare.mjs",
     "benchmark:toolchain": "node scripts/benchmark-toolchain.mjs",
     "check:sale-cart": "node --experimental-strip-types scripts/check-sale-cart.mjs",
@@ -49,7 +49,9 @@
     "check:home": "node scripts/check-home-dashboard.mjs && node scripts/check-home-watch.mjs && node --experimental-strip-types scripts/check-home-watch-totals.mjs",
     "check:tree-gestures": "node scripts/check-tree-gestures.mjs",
     "check:research-planner": "node --experimental-strip-types scripts/check-research-planner.mjs",
-    "check:player-analysis": "node --experimental-strip-types scripts/check-player-br-analysis.mjs"
+    "check:player-analysis": "node --experimental-strip-types scripts/check-player-br-analysis.mjs",
+    "check:protection": "node --test scripts/protection/*.test.mjs previews/protection-result/model-cache.test.mjs && node scripts/protection/check-data.mjs && oxlint previews/protection-result scripts/protection --deny-warnings",
+    "build:protection": "node scripts/protection/build.mjs"
   },
   "dependencies": {
     "@noble/hashes": "2.4.0",
@@ -75,11 +77,13 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "5.2.0",
+    "esbuild": "0.28.2",
     "jsqr": "1.4.0",
     "linkedom": "0.18.13",
     "oxfmt": "0.73.0",
     "oxlint": "1.88.0",
     "playwright": "1.64.1",
+    "three": "0.187.0",
     "typescript": "7.0.2",
     "vite": "8.3.4",
     "vite-tsconfig-paths": "6.0.2",

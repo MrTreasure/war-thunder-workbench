@@ -1,0 +1,104 @@
+import { readFile, writeFile, mkdir, rename, copyFile, lstat, mkdtemp, rm } from "node:fs/promises";
+import { resolve, join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const source = resolve(process.argv[2] ?? "artifacts/protection-analysis-candidate");
+const manifestPath = process.argv[3] ?? `${source}-manifest.json`;
+const reportPath = process.argv[4];
+if (!reportPath) throw Error("Usage: stage.mjs <built directory> <manifest> <private report path>");
+const git = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+if (
+  execFileSync("git", ["status", "--porcelain", "--untracked-files=normal"], {
+    cwd: root,
+    encoding: "utf8",
+  }).trim()
+)
+  throw Error("Stage from a clean Git version");
+const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
+if (
+  manifest.schema !== 1 ||
+  manifest.git !== git ||
+  manifest.sourceDataSha256 !== sha(await readFile(join(root, "data/protection-analysis.json")))
+)
+  throw Error("Build does not match this version");
+const parent = "/vol1/1000/appdata/nginx/public/resume/muse/war-thunder-trees";
+const target = join(parent, "protection-analysis");
+const parentHash = sha(await readFile(join(parent, "index.html")));
+const files = [];
+const names = new Set();
+for (const entry of manifest.files) {
+  if (
+    names.has(entry.name) ||
+    !(
+      /^[a-z0-9-]+\.[a-f0-9]{16}\.(js|css|ttf|zip)$/.test(entry.name) || entry.name === "index.html"
+    )
+  )
+    throw Error("Invalid publication name");
+  names.add(entry.name);
+  const path = join(source, entry.name),
+    bytes = await readFile(path);
+  if (
+    !(await lstat(path)).isFile() ||
+    bytes.length !== entry.bytes ||
+    sha(bytes) !== entry.sha256 ||
+    bytes.length > 25 * 1024 * 1024
+  )
+    throw Error("Invalid build resource");
+  if (entry.name !== "index.html" && !entry.sha256.startsWith(entry.name.split(".")[1]))
+    throw Error("Filename hash mismatch");
+  if (
+    /\.(html|js|css)$/.test(entry.name) &&
+    /-----BEGIN .*PRIVATE KEY-----|cfut_[A-Za-z0-9_-]{20,}|sk-(?:proj-)?[A-Za-z0-9_-]{24,}/.test(
+      bytes.toString(),
+    )
+  )
+    throw Error("Private content in build");
+  files.push({ ...entry, path });
+}
+if (!names.has("index.html") || files.length < 4) throw Error("Incomplete build");
+await mkdir(dirname(resolve(reportPath)), { recursive: true });
+const temporary = await mkdtemp(join(dirname(resolve(reportPath)), "stage-"));
+try {
+  await mkdir(target, { recursive: true });
+  for (const entry of files.sort(
+    (a, b) => Number(a.name === "index.html") - Number(b.name === "index.html"),
+  )) {
+    const destination = join(target, entry.name);
+    if (entry.name !== "index.html") {
+      try {
+        if (sha(await readFile(destination)) !== entry.sha256)
+          throw Error("Immutable resource collision");
+        continue;
+      } catch (error) {
+        if (error.code !== "ENOENT") throw error;
+      }
+    }
+    const staged = join(temporary, entry.name);
+    await copyFile(entry.path, staged);
+    await rename(staged, destination);
+  }
+  if (sha(await readFile(join(parent, "index.html"))) !== parentHash)
+    throw Error("Parent entry changed during staging");
+  await writeFile(
+    reportPath,
+    JSON.stringify(
+      {
+        git,
+        parentHash,
+        preview: "https://render.mrtreasure.cc/war-thunder-trees/protection-analysis/",
+        files: manifest.files,
+        status: "staged-not-yet-published",
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+} finally {
+  await rm(temporary, { recursive: true, force: true });
+}
+console.log(
+  "Protection preview staged; publish the existing Render Worker with --skip-edge-verification.",
+);

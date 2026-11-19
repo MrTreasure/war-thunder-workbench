@@ -1,0 +1,60 @@
+import { readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { compileCollision } from "../../previews/protection-result/geometry.mjs";
+import { shellPenetration } from "../../previews/protection-result/ballistics.mjs";
+const data = JSON.parse(
+  await readFile(new URL("../../data/protection-analysis.json", import.meta.url), "utf8"),
+);
+const profile = JSON.parse(
+  await readFile(new URL("../../data/protection-analysis-profile.json", import.meta.url), "utf8"),
+);
+assert.equal(data.schema, 1);
+assert.equal(data.vehicleId, profile.vehicleId);
+assert.deepEqual(data.display, profile.display);
+assert.equal(data.collision.resource, `${profile.model}_collision`);
+assert.equal(data.provenance.fullClientParityVerified, false);
+const nodes = compileCollision(data.collision.nodes),
+  names = new Set(nodes.map((n) => n.name));
+assert.equal(new Set(data.shells.map((s) => s.id)).size, data.shells.length);
+let supported = 0;
+for (const shell of data.shells) {
+  assert(Number.isFinite(shell.damageCaliber) && shell.damageCaliber > 0);
+  assert(Number.isFinite(shell.maxDistance) && shell.maxDistance >= 2000);
+  if (!shell.penetrationTable.length) continue;
+  supported++;
+  for (const distance of [10, 100, 500, 1000, 2000])
+    assert(Number.isFinite(shellPenetration(shell, distance)));
+  assert(shell.compiledSlope?.length && shell.compiledRicochet?.length);
+}
+assert(supported >= 2);
+for (const [name, part] of Object.entries(data.parts)) {
+  assert(names.has(name));
+  assert(part.label);
+  assert(["solid", "plate"].includes(part.contactMode));
+  assert.equal(
+    part.contactMode,
+    nodes.find((n) => n.name === name).behavior & 4 ? "solid" : "plate",
+  );
+  for (const type of ["kinetic", "cumulative"]) {
+    const material = part[type];
+    for (const key of [
+      "thickness",
+      "armorQuality",
+      "typeQuality",
+      "effectiveMax",
+      "equivalentMax",
+      "minSolidThickness",
+      "armorThrough",
+    ])
+      assert(Number.isFinite(material[key]) && material[key] >= 0, `${name}/${type}/${key}`);
+    assert.equal(typeof material.allowRicochet, "boolean");
+    assert.equal(typeof material.ignoreSolidDimension, "boolean");
+  }
+}
+for (const source of Object.values(data.provenance.sources)) {
+  assert(/^[a-f0-9]{64}$/.test(source.sha256));
+  assert(Number.isInteger(source.bytes) && source.bytes > 0);
+}
+console.log(
+  `Protection data: ${nodes.length} collision nodes, ${Object.keys(data.parts).length} mapped parts, ${supported} supported ammunition records.`,
+);
