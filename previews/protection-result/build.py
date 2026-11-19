@@ -15,7 +15,7 @@ source, output = map(Path, sys.argv[1:3])
 here = Path(__file__).resolve().parent
 output.mkdir(parents=True, exist_ok=True)
 analysis = json.loads(Path(sys.argv[3]).read_text())
-from model_assets import exterior
+from model_assets import exterior, motion_exterior
 emitted = []
 
 def asset(prefix, ext, data):
@@ -28,6 +28,7 @@ def asset(prefix, ext, data):
 glb, textures, exterior_stats = exterior(source, analysis['rendering'])
 packed = io.BytesIO()
 with zipfile.ZipFile(packed, 'w', zipfile.ZIP_DEFLATED) as archive:
+    archive.writestr(zipfile.ZipInfo('motion.glb'), motion_exterior(Path(sys.argv[6]), analysis['rendering']), compress_type=zipfile.ZIP_DEFLATED)
     entry = zipfile.ZipInfo('exterior.glb', (1980, 1, 1, 0, 0, 0))
     archive.writestr(entry, glb, compress_type=zipfile.ZIP_DEFLATED)
     for name, data in sorted(textures.items()):

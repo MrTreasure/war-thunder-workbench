@@ -51,3 +51,31 @@ def exterior(source, settings, high=False):
     for key in ['extensionsUsed','extensionsRequired']:model.setdefault(key,[]).append('EXT_texture_webp')
     stats={'primitives':len(primitives),'materials':len(model['materials']),'textures':len(textures),'triangles':sum(model['accessors'][p['indices']]['count']//3 for p in primitives),'lod':settings['hdExteriorLod' if high else 'exteriorLod'],'textureMaxEdge':limit}
     return glb(model,binary),textures,stats
+
+
+def motion_exterior(source, settings):
+    source = Path(source)
+    raw = (source/'leopard_2a4.gltf').read_bytes()
+    proof = settings['assetSources']['motionExterior']
+    assert hashlib.sha256(raw).hexdigest() == proof['gltfSha256']
+    model = json.loads(raw)
+    binary = (source/model['buffers'][0].pop('uri')).read_bytes()
+    assert hashlib.sha256(binary).hexdigest() == proof['bufferSha256']
+    tree = model['nodes'][0]['extras']['vehicleNodes']
+    hidden = set(settings['hiddenNodes'])
+    def visible(index):
+        seen = set()
+        while index is not None:
+            assert index not in seen
+            seen.add(index)
+            if tree[index]['name'] in hidden: return False
+            index = tree[index]['parent']
+        return True
+    primitives = [p for p in model['meshes'][0]['primitives'] if visible(p['extras']['vehicleNode'])]
+    model['meshes'][0]['primitives'] = primitives
+    # Names bind to already-loaded exterior materials at runtime. No additional
+    # texture download/decoding, and both quality modes share the same motion LOD.
+    model['materials'] = [{'name': m['name']} for m in model['materials']]
+    for key in ['images', 'textures', 'samplers']: model.pop(key, None)
+    assert len({m['name'] for m in model['materials']}) == len(model['materials'])
+    return glb(model, binary)

@@ -21,7 +21,7 @@ export function attachAnalysis({
     host = document.createElement("aside");
   host.className = "analysis-controls";
   host.inert = true;
-  host.innerHTML = `<div class="panel-heading"><h2>防护分析</h2><button id="panel-fold" aria-expanded="true" aria-label="折叠分析面板">−</button></div><div class="panel-body"><div class="field-heading">攻击条件</div><label>炮弹<select id="analysis-shell"></select></label><label>距离 <span class="distance-unit">米</span><div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"></div></label><div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div><div class="panel-separator"></div><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><label>着色依据<select id="map-criterion"><option value="entry">首个装甲接触组</option><option value="path">完整穿行路径</option></select></label><p id="map-progress" role="status">按当前视角、炮弹与距离计算</p><div class="map-legend"><span class="green">可穿透</span><span class="red">被阻挡</span><span class="gray">未知</span></div><label>载具视图<select id="view-mode"><option value="exterior">外观</option><option value="armor">装甲</option><option value="internal">内构</option></select></label><p id="view-description">原始外观模型</p><label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label><div class="panel-separator"></div><button id="analysis-center">向画面中心发射</button><div class="secondary-actions"><button id="replay-shot" disabled>重播命中</button><button id="clear-shot">清除命中</button></div><output id="analysis-status" aria-live="polite">移动指针瞄准，点击发射。</output><details class="shot-details"><summary>命中路径与部件</summary><div id="analysis-parts">尚未发射</div></details><p class="analysis-note">透视显示游戏原始 X-ray 内部模型；两个油箱按原始碰撞体积显示。红色仅表示计算路径相交，不代表部件损毁；火花为命中动画示意。</p><details id="performance-details"><summary>性能信息</summary><pre id="performance-info"></pre></details></div>`;
+  host.innerHTML = `<div class="panel-heading"><h2>防护分析</h2><button id="panel-fold" aria-expanded="true" aria-label="折叠分析面板">−</button></div><div class="panel-body"><div class="field-heading">攻击条件</div><label>炮弹<select id="analysis-shell"></select></label><label>距离 <span class="distance-unit">米</span><div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"></div></label><div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div><div class="panel-separator"></div><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><label>着色依据<select id="map-criterion"><option value="entry">首个装甲接触组</option><option value="path">完整穿行路径</option></select></label><p id="map-progress" role="status">按当前视角、炮弹与距离计算</p><div class="map-legend"><span class="green">可穿透</span><span class="red">被阻挡</span><span class="gray">未知</span></div><label>载具视图<select id="view-mode"><option value="exterior">外观</option><option value="armor">装甲</option><option value="internal">内构</option></select></label><p id="view-description">原始外观模型</p><label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label><label class="check-row"><input id="fragment-preview" type="checkbox">破片范围推演（实验）</label><p class="analysis-note">使用原始破片分区，线段遇首个表面停止；不计算穿越、伤害或真实随机分布。</p><div class="panel-separator"></div><button id="analysis-center">向画面中心发射</button><div class="secondary-actions"><button id="replay-shot" disabled>重播命中</button><button id="clear-shot">清除命中</button><button id="view-shot" disabled>侧看弹道</button></div><div class="shot-playback" hidden><button id="pause-shot" aria-label="暂停或继续回放">暂停</button><input id="shot-time" type="range" min="0" max="1000" step="1" value="0" aria-label="命中回放进度"><output id="shot-time-label">慢放示意</output></div><output id="analysis-status" aria-live="polite">移动指针瞄准，点击发射。</output><details class="shot-details"><summary>命中路径与部件</summary><div id="analysis-parts">尚未发射</div></details><p class="analysis-note">透视显示游戏原始 X-ray 内部模型；两个油箱按原始碰撞体积显示。红色仅表示计算路径相交，不代表部件损毁；火花为命中动画示意。</p><details id="performance-details"><summary>性能信息</summary><pre id="performance-info"></pre></details></div>`;
   document.querySelector("main").append(host);
   const $ = (s) => host.querySelector(s),
     select = $("#analysis-shell"),
@@ -61,12 +61,21 @@ export function attachAnalysis({
     effectScene,
     draw,
     drawEffects,
+    onPlayback(state) {
+      $("#shot-time").value = String(Math.round(state.progress * 1000));
+      $("#pause-shot").textContent = state.playing ? "暂停" : "播放";
+      $("#shot-time-label").textContent = `慢放示意 · ${Math.round(state.progress * 100)}%`;
+      const reached = new Set(state.reached.flatMap((l) => l.members.map((m) => m.node)));
+      for (const row of componentPanel.querySelectorAll("[data-node]"))
+        row.dataset.reached = String(reached.has(row.dataset.node));
+    },
   });
   let ready = false,
     revision = 0,
     sequence = 0,
     latestHover = 0,
     latestShot = 0,
+    shotView = null,
     hoverTimer,
     hoverPoint = null,
     mapTimer,
@@ -91,7 +100,7 @@ export function attachAnalysis({
   }
   select.value = data.shells.find((s) => s.penetrationTable.length)?.id;
   function conditions() {
-    return { shell: select.value, distance: distance.valueAsNumber, criterion: criterion.value };
+    return { shell: select.value, distance: distance.valueAsNumber, criterion: criterion.value, fragments: $("#fragment-preview").checked };
   }
   function valid() {
     return distance.checkValidity() && Number.isFinite(distance.valueAsNumber);
@@ -251,7 +260,17 @@ export function attachAnalysis({
     visuals.aim(first, request.direction, verdict);
   }
   function showShot(payload, request) {
+    hideAim();
     $("#replay-shot").disabled = !payload.first;
+    $("#view-shot").disabled = !payload.first;
+    if (payload.first) {
+      const end = payload.analysis.layers.at(-1)?.contact.point ?? payload.first.point;
+      shotView = {
+        target: new THREE.Vector3().fromArray(mirrorZ(payload.first.point.map((v,i)=>(v+end[i])/2))),
+        direction: new THREE.Vector3().fromArray(mirrorZ(request.direction)).normalize(),
+      };
+    }
+    $(".shot-playback").hidden = !payload.first;
     const a = payload.analysis;
     result.textContent =
       a.status === "path-penetrated"
@@ -290,20 +309,31 @@ export function attachAnalysis({
     };
     report.append(close, heading);
     const hitNames = new Set(payload.internals);
+    const fragmentNames = new Set(payload.fragments?.contacts ?? []);
     const rows = Object.entries(data.parts).filter(
-      ([name, p]) => p.internal && (p.group === "crew" || hitNames.has(name)),
+      ([name, p]) => p.internal && (p.group === "crew" || hitNames.has(name) || fragmentNames.has(name)),
     );
     for (const [name, part] of rows) {
       const row = document.createElement("div");
       row.className = "component-row";
+      row.dataset.node = name;
+      row.dataset.fragment = String(fragmentNames.has(name) && !hitNames.has(name));
       const hit = hitNames.has(name);
       row.dataset.hit = String(hit);
-      row.textContent = `${part.label}：${hit ? "直接命中，可能受损 · 程度未判定" : a.status === "unsupported" ? "后续路径未完成判定" : "未记录直接命中"}`;
+      row.textContent = `${part.label}：${hit ? "直接命中，可能受损 · 程度未判定" : fragmentNames.has(name) ? "破片示意线接触 · 非伤害判定" : a.status === "unsupported" ? "后续路径未完成判定" : "未记录直接命中"}`;
       report.append(row);
     }
     const note = document.createElement("p");
     note.textContent = "未记录直接命中不代表不会受破片伤害。当前尚不能确认死亡、损毁或剩余 HP。";
     report.append(note);
+    if (payload.fragments) {
+      const summary = document.createElement("p");
+      summary.className = "fragment-note";
+      summary.textContent = payload.fragments.source
+        ? `破片推演：${payload.fragments.source.preset} · ${payload.fragments.rays.length} 条参考线。橙色仅为几何接触；不含穿甲、随机生成或伤害判定。`
+        : "本次没有可用的穿透出口或破片分区，未生成推演。";
+      report.append(summary);
+    }
     if (payload.first && $("#auto-xray").checked) {
       setXray(true);
     }
@@ -318,6 +348,10 @@ export function attachAnalysis({
         return;
       }
       if (payload.revision !== revision) return;
+      if (payload.type === "fragment-progress") {
+        if (payload.id === latestShot) result.textContent = `破片范围推演 ${payload.completed} / ${payload.total}`;
+        return;
+      }
       if (payload.type === "map") {
         if (!mapOn) return;
         mapContext?.putImageData(
@@ -367,7 +401,10 @@ export function attachAnalysis({
   function changed() {
     invalidate();
     visuals.clear();
+    $(".shot-playback").hidden = true;
     $("#replay-shot").disabled = true;
+    $("#view-shot").disabled = true;
+    shotView = null;
     parts.textContent = "条件已改变，请重新发射";
     componentPanel.hidden = true;
     result.textContent = valid() ? "移动指针瞄准，点击发射。" : "请输入 10～2000 米内的距离。";
@@ -376,6 +413,7 @@ export function attachAnalysis({
     renderPower();
     scheduleMap();
   }
+  $("#fragment-preview").onchange = changed;
   select.onchange = changed;
   criterion.onchange = () => {
     invalidate();
@@ -400,12 +438,30 @@ export function attachAnalysis({
     }
   };
   viewMode.onchange = () => setMode(viewMode.value);
+  $("#view-shot").onclick = () => {
+    if (!shotView) return;
+    const { target, direction } = shotView;
+    const length = camera.position.distanceTo(controls.target);
+    const up = Math.abs(direction.y) > 0.9 ? new THREE.Vector3(1,0,0) : new THREE.Vector3(0,1,0);
+    const side = new THREE.Vector3().crossVectors(direction, up).normalize();
+    const offset = side.addScaledVector(direction, -0.3).addScaledVector(up, 0.3).normalize();
+    controls.target.copy(target);
+    camera.position.copy(target).addScaledVector(offset, length);
+    controls.update();
+    draw();
+    drawEffects();
+  };
+  $("#pause-shot").onclick = () => visuals.togglePlayback();
+  $("#shot-time").oninput = () => visuals.seek($("#shot-time").valueAsNumber / 1000);
   $("#replay-shot").onclick = () => visuals.replay();
   $("#clear-shot").onclick = () => {
     invalidate();
     visuals.clear();
+    $(".shot-playback").hidden = true;
     setXray(false);
     $("#replay-shot").disabled = true;
+    $("#view-shot").disabled = true;
+    shotView = null;
     parts.textContent = "尚未发射";
     componentPanel.hidden = true;
     result.textContent = "移动指针瞄准，点击发射。";
@@ -507,6 +563,7 @@ export function attachAnalysis({
   window.addEventListener("pagehide", () => {
     worker?.terminate();
     visuals.clear();
+    $(".shot-playback").hidden = true;
   });
   renderPower();
   return {

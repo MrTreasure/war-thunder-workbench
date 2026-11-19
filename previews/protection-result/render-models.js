@@ -89,9 +89,14 @@ export function batchInterior(root, parts, fallbackNodes = []) {
   const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ vertexColors: true }));
   const highlight = new THREE.Color(0xff4938),
     base = geometry.attributes.color.array.slice();
-  function select(names) {
+  function select(names, fragmentNames = []) {
     const colors = geometry.attributes.color;
     colors.array.set(base);
+    const possible = new THREE.Color(0xffbd59);
+    for (const name of fragmentNames)
+      for (const range of ranges.get(name) ?? [])
+        for (let i = range.start; i < range.start + range.count; i++)
+          colors.setXYZ(i, possible.r, possible.g, possible.b);
     for (const name of names)
       for (const range of ranges.get(name) ?? [])
         for (let i = range.start; i < range.start + range.count; i++)

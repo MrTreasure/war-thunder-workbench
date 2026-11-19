@@ -14,7 +14,7 @@
 
 ```sh
 pnpm run check:protection
-pnpm run build:protection -- /path/to/private-lod1-source /path/to/private-built-output /path/to/private-xray-source /path/to/private-lod0-source
+pnpm run build:protection -- /path/to/private-lod1-source /path/to/private-built-output /path/to/private-xray-source /path/to/private-lod0-source /path/to/private-motion-lod2-source
 ```
 
 构建需要 Python 3、FFmpeg 和项目锁定的 Three.js、esbuild。模型输入为游戏 LOD 1 导出的 `leopard_2a4.gltf`、其几何缓冲和贴图，LOD 0 高清外观及贴图，以及 `leopard_2a4_xray.gltf` 与缓冲。构建输出哈希资源、ZIP 与 HTML；数据仅嵌入模型 ZIP，不发布独立 JSON 文件。构建清单保存在输出目录旁，记录 Git 版本、规范数据哈希和每个发布文件。
@@ -46,3 +46,15 @@ pnpm run build:protection -- /path/to/private-lod1-source /path/to/private-built
 主场景与弹丸、瞄准、命中特效采用独立透明画布，悬停只重绘特效。命中计算在 Worker 执行，悬停只保留最新请求且至多一个在途；无相交可能的射线先经过模型包围盒筛选。防御图继续使用同一计算分支。性能面板提供渲染器、实际资源和画布尺寸、计算耗时及主场景／特效帧数。软件渲染路径简化光照，不能将服务器 SwiftShader 测试解释为用户设备 GPU 性能。
 
 命中后单独列出乘员及直接相交设备，显示可能受损与程度未判定。完整血量扣减、死亡、爆炸与二次破片尚未完成验证，现有命中动画不是游戏原生毁伤效果。当前计算为 JavaScript Worker，未实现或宣称 WASM 提速。
+
+## 命中回放与破片范围推演
+
+命中回放支持暂停、继续和拖动时间轴；“侧看弹道”切换到侧方观察角，方便看到贯穿路径和破片范围。回放采用演示慢放时间，不宣称弹丸真实飞行速度；内部部件随主弹道接触顺序高亮，倒放恢复相应状态。轨迹到阻挡层停止，可穿透时延伸至最后已知出口。发射后收起瞄准浮窗，避免遮住命中过程。
+
+可选的“破片范围推演（实验）”读取炮弹引用的原始 secondaryShatters 分区。DM13／DM23 当前分区原始参考条数合计 105。使用确定性的均匀立体角采样，从首个已穿透外部接触组的已知几何出口发散，参考线在射程或第一个碰撞表面处终止，未知材质表面也阻挡；没有可靠出口就不生成。橙色部件仅表示参考线接触，红色为主路径相交。
+
+这不是原生破片生成或伤害求解：未应用动态破片数量倍率、原生随机序列、穿越后续装甲、能量损失或血量扣减，不以参考条数当成实际破片数量。开关默认关闭，结果面板明确保留这一边界。推演只在发射时由 Worker 分片执行，悬停与防御图不计算它，取消、换条件或新发射会使旧推演失效。
+
+碰撞查询采用 BVH 候选筛选，仍使用原始 Float64 三角形、法向与三角形身份。500 条实车射线与关闭索引的逐三角形路径逐项相同。私有基准中 1000 条射线的五轮中位数为逐三角形约 127 ms、BVH 约 53 ms；这是该机器的碰撞查询基准，不等于浏览器帧率。
+
+新增原始 LOD 2 几何输入作为软件渲染下的拖动模型；同样剔除推土铲和默认隐藏节点，复用当前画质材质，不额外下载贴图。松手立即恢复 LOD 1 或 LOD 0；硬件渲染继续使用所选模型。该切换不涉及分析碰撞网格。默认从斜前方构图，并按物理车体范围取景，避免细长天线使坦克主体显得过小。

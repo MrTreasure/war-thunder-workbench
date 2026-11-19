@@ -1,3 +1,4 @@
+import { buildTriangleBvh, intersectsBounds, triangleCandidates } from "./collision-bvh.mjs";
 // Geometry only: contact does not establish penetration or damage.
 const subtract = (a, b) => a.map((v, i) => v - b[i]);
 const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
@@ -25,7 +26,7 @@ export function transformPoint(point, matrix) {
       matrix[0][i] * point[0] + matrix[1][i] * point[1] + matrix[2][i] * point[2] + matrix[3][i],
   );
 }
-export function compileCollision(nodes) {
+export function compileCollision(nodes, { acceleration = true } = {}) {
   const names = new Set();
   const compiled = nodes.map((node) => {
     if (typeof node.name !== "string" || names.has(node.name)) throw Error("Invalid node identity");
@@ -53,6 +54,7 @@ export function compileCollision(nodes) {
     }
     return {
       triangles,
+      bvh: acceleration ? buildTriangleBvh(triangles) : null,
       name: node.name,
       enabled: node.enabled !== false,
       behavior: node.behavior,
@@ -145,23 +147,12 @@ export function traceContacts(nodes, origin, direction) {
   const hits = [];
   for (const node of nodes) {
     if (node.enabled === false || !(node.behavior & 1)) continue;
-    let near = 0,
-      far = Infinity;
-    if (node.bounds)
-      for (let axis = 0; axis < 3; axis++) {
-        const [minimum, maximum] = node.bounds[axis];
-        if (Math.abs(ray[axis]) < 1e-15) {
-          if (origin[axis] < minimum - 1e-8 || origin[axis] > maximum + 1e-8) far = -1;
-        } else {
-          const a = (minimum - 1e-8 - origin[axis]) / ray[axis];
-          const b = (maximum + 1e-8 - origin[axis]) / ray[axis];
-          near = Math.max(near, Math.min(a, b));
-          far = Math.min(far, Math.max(a, b));
-        }
-      }
-    if (near > far) continue;
+    if (node.bounds && !intersectsBounds(node.bounds, origin, ray)) continue;
     const t = node.triangles;
-    for (let i = 0; i < t.length; i += 12) {
+    const candidates = node.bvh ? triangleCandidates(node.bvh, origin, ray) : null;
+    const count = candidates ? candidates.length : t.length / 12;
+    for (let index = 0; index < count; index++) {
+      const i = (candidates ? candidates[index] : index) * 12;
       const px = ray[1] * t[i + 8] - ray[2] * t[i + 7];
       const py = ray[2] * t[i + 6] - ray[0] * t[i + 8];
       const pz = ray[0] * t[i + 7] - ray[1] * t[i + 6];

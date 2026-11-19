@@ -138,6 +138,10 @@
       "hdExterior": {
         "gltfSha256": "c51d6368b0d7c3aa9a4bef58a6e9e3f36f4d6377ac7ce4e42ecfe6bef543f1ac",
         "bufferSha256": "9be7046ad47ee1154ab8bc426583471290f8bb7cf5da8b56610d772a1cb2c05c"
+      },
+      "motionExterior": {
+        "gltfSha256": "a23a9d313e53068a939663fcd3b12cf1d337ed4a4eeff29f1c71b39bf6c355ca",
+        "bufferSha256": "26c2dd1b18125e12c133d78726d2a46445032095e2320690377445c1a025c57e"
       }
     },
     "xrayFallbackParts": [
@@ -165,7 +169,8 @@
     "hiddenNodeSources": [
       "commonWeapons/hideNodes/node",
       "modifications/tank_bulldozer_blade/disableModEffects/hideNodes/node"
-    ]
+    ],
+    "motionExteriorLod": 2
   },
   "disabledModifications": [
     "tank_bulldozer_blade"

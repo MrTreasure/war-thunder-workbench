@@ -18,6 +18,7 @@ const result = spawnSync(
     resolve(root, "data/protection-analysis.json"),
     args[2] ?? resolve(root, "artifacts/private-leopard-xray"),
     args[3] ?? resolve(root, "artifacts/private-leopard-exterior"),
+    args[4] ?? resolve(root, "artifacts/private-leopard-motion"),
   ],
   { cwd: root, stdio: "inherit", env: { ...process.env, ESBUILD: esbuild } },
 );

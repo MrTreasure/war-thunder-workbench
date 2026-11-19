@@ -111,6 +111,17 @@ const shells = Object.entries(weapon)
     damageCaliber: bullet.damageCaliber ?? bullet.caliber,
     tracePattern: bullet.tracePattern ?? null,
     Cx: bullet.Cx,
+    fragmentPreview: damageModel.secondaryShatters[bullet.secondaryShattersPreset]
+      ? {
+          preset: bullet.secondaryShattersPreset,
+          basis: "source-preset-geometric-illustration",
+          sourcePath: `damageModel/secondaryShatters/${bullet.secondaryShattersPreset}`,
+          sections: Object.entries(damageModel.secondaryShatters[bullet.secondaryShattersPreset])
+            .filter(([key, value]) => key.startsWith("section") && Number.isInteger(value.shatter?.count))
+            .map(([, value]) => value),
+          nativeDamageVerified: false,
+        }
+      : null,
   }));
 if (new Set(shells.map((shell) => shell.id)).size !== shells.length)
   throw Error("Duplicate selectable ammunition identity");

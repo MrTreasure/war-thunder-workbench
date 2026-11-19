@@ -1,9 +1,11 @@
 import { compileCollision, traceContacts } from "./geometry.mjs";
+import { previewFragments } from "./fragment-preview.mjs";
 import { analyzeKineticPath } from "./shot.mjs";
 import { visualVerdict, intersectedInternals } from "./presentation.mjs";
 let data,
   nodes,
-  generation = 0;
+  generation = 0,
+  shotGeneration = 0;
 const pause = () => new Promise((resolve) => setTimeout(resolve, 12));
 function calculate(message, direction) {
   const shell = data.shells.find((s) => s.id === message.shell);
@@ -34,6 +36,7 @@ self.onmessage = async ({ data: message }) => {
     }
     if (message.type === "cancel") {
       generation++;
+      shotGeneration++;
       return;
     }
     if (!nodes) throw Error("资料尚未准备好");
@@ -45,9 +48,22 @@ self.onmessage = async ({ data: message }) => {
         traceContacts(nodes, message.origin, message.direction).find(
           (hit) => hit.facing === "front" && data.parts[hit.node],
         );
+      const computeMs = performance.now() - start;
+      let fragments = null;
+      if (message.shot) {
+        const token = ++shotGeneration;
+        if (message.fragments) fragments = await previewFragments({
+          analysis, shell: data.shells.find((s) => s.id === message.shell),
+          nodes, parts: data.parts, direction: message.direction,
+          cancelled: () => token !== shotGeneration, pause,
+          progress: (completed, total) => self.postMessage({ type: "fragment-progress", id: message.id, revision: message.revision, completed, total }),
+        });
+        if (token !== shotGeneration) return;
+      }
       self.postMessage({
         type: "hit",
-        computeMs: performance.now() - start,
+        fragments,
+        computeMs,
         id: message.id,
         revision: message.revision,
         shot: message.shot,

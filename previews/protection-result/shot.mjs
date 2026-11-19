@@ -119,6 +119,7 @@ export function analyzeKineticPath({ nodes, parts, shell, rules, distance, origi
       members.push({
         node: row.part,
         contact,
+        exitContact: original.exit ?? null,
         parameters,
         solid,
         breach,
@@ -180,6 +181,7 @@ export function analyzeKineticPath({ nodes, parts, shell, rules, distance, origi
       members: members.map((m) => ({ node: m.node, coverage: m.coverage })),
       aggregation: combined.mode,
       contact,
+      exitContact: primary.exitContact,
       mode: solid ? "solid" : "plate",
       resistance,
       required,

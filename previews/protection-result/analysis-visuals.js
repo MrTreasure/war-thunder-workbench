@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { transformPoint, mirrorZ } from "./geometry.mjs";
+import { playbackState } from "./playback.mjs";
 import { verdictColors } from "./presentation.mjs";
 export function createAnalysisVisuals({
   data,
@@ -9,6 +10,7 @@ export function createAnalysisVisuals({
   effectScene,
   draw,
   drawEffects,
+  onPlayback = () => {},
 }) {
   const xrays = new THREE.Group();
   const positions = [],
@@ -88,6 +90,7 @@ export function createAnalysisVisuals({
       depthTest: false,
     }),
   );
+  trail.frustumCulled = false;
   trail.renderOrder = 9;
   trail.visible = false;
   effectScene.add(trail);
@@ -122,8 +125,14 @@ export function createAnalysisVisuals({
   sparks.visible = false;
   sparks.renderOrder = 10;
   effectScene.add(sparks);
-  let frame = 0,
-    latest = null;
+  const fragmentGeometry = new THREE.BufferGeometry();
+  const fragmentLines = new THREE.LineSegments(fragmentGeometry,
+    new THREE.LineBasicMaterial({ color: 0xffc85c, transparent: true, opacity: 0.65, depthTest: false }));
+  fragmentLines.frustumCulled = false;
+  fragmentLines.visible = false;
+  effectScene.add(fragmentLines);
+  let frame = 0, latest = null, renderPlayback = null, resumePlayback = null,
+    playing = false, currentProgress = 0;
   let viewMode = "exterior";
   function setMode(mode) {
     if (mode === viewMode) return;
@@ -150,7 +159,11 @@ export function createAnalysisVisuals({
   }
   function clear() {
     cancelAnimationFrame(frame);
-    latest = null;
+    latest = renderPlayback = resumePlayback = null;
+    playing = false;
+    currentProgress = 0;
+    fragmentLines.visible = false;
+    onPlayback({ progress: 0, playing: false, reached: [] });
     trail.visible = projectile.visible = sparks.visible = flash.visible = false;
     interior.select([]);
     draw();
@@ -160,67 +173,94 @@ export function createAnalysisVisuals({
     clear();
     if (!payload.first) return;
     latest = [payload, direction];
-    interior.select(payload.internals);
-    draw();
     const first = new THREE.Vector3().fromArray(mirrorZ(payload.first.point));
     const d = new THREE.Vector3().fromArray(mirrorZ(direction)).normalize();
     const start = first.clone().addScaledVector(d, -2.2);
-    const last = payload.analysis.layers.at(-1)?.contact;
+    const lastLayer = payload.analysis.layers.at(-1);
+    const last = lastLayer?.penetrated ? (lastLayer.exitContact ?? lastLayer.contact) : lastLayer?.contact;
     const end = last ? new THREE.Vector3().fromArray(mirrorZ(last.point)) : first.clone();
-    trailGeometry.setFromPoints([start, first, end]);
+    const trailPositions = new Float32Array(9);
+    trailGeometry.setAttribute("position", new THREE.BufferAttribute(trailPositions, 3));
     trail.visible = true;
     projectile.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
     flash.position.copy(first);
     flash.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d);
     const up = Math.abs(d.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
-    const side = new THREE.Vector3().crossVectors(d, up).normalize(),
-      vertical = new THREE.Vector3().crossVectors(side, d).normalize();
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches,
-      begin = performance.now();
-    function tick(now) {
-      const t = (now - begin) / 1000,
-        impact = Math.max(0, t - 0.26),
-        fade = Math.max(0, 1 - impact / 0.7);
-      projectile.visible = !reduced && t < 0.85;
-      projectile.position.copy(
-        t < 0.26
-          ? start.clone().lerp(first, t / 0.26)
-          : first.clone().lerp(end, Math.min(1, (t - 0.26) / 0.59)),
-      );
-      flash.visible = t >= 0.26 && fade > 0;
+    const side = new THREE.Vector3().crossVectors(d, up).normalize();
+    const vertical = new THREE.Vector3().crossVectors(side, d).normalize();
+    const axes = Array.from({ length: 20 }, (_, i) => {
+      const angle = i * 2.399963, spread = 0.2 + (i % 5) * 0.07;
+      return d.clone().multiplyScalar(-0.35).addScaledVector(side, Math.cos(angle)*spread)
+        .addScaledVector(vertical, Math.sin(angle)*spread).normalize().toArray();
+    });
+    const fragmentRays = payload.fragments?.rays ?? [];
+    fragmentGeometry.setAttribute("position", new THREE.Float32BufferAttribute(
+      fragmentRays.flatMap((r) => [...mirrorZ(r.start), ...mirrorZ(r.end)]), 3));
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let previousSelection = "", began = 0;
+    const duration = 2200;
+    renderPlayback = (progress) => {
+      currentProgress = Math.max(0, Math.min(1, progress));
+      const state = playbackState(payload.analysis, data.parts, currentProgress);
+      const impact = Math.max(0, (currentProgress - 0.2) * duration / 1000);
+      const fade = Math.max(0, 1 - impact / 0.7);
+      projectile.visible = !reduced && currentProgress < 0.85;
+      if (currentProgress < 0.2) projectile.position.copy(start).lerp(first, currentProgress / 0.2);
+      else projectile.position.copy(first).lerp(end, state.pathProgress);
+      trailPositions.set(start.toArray(), 0);
+      trailPositions.set((currentProgress < 0.2 ? projectile.position : first).toArray(), 3);
+      trailPositions.set(projectile.position.toArray(), 6);
+      trailGeometry.attributes.position.needsUpdate = true;
+      flash.visible = currentProgress >= 0.2 && fade > 0;
       flash.scale.setScalar(1 + impact * 9);
       flash.material.opacity = fade;
       sparks.visible = !reduced && flash.visible;
       sparks.material.opacity = fade;
-      for (let i = 0; i < 20; i++) {
-        const angle = i * 2.399963,
-          spread = 0.2 + (i % 5) * 0.07;
-        const axis = d
-          .clone()
-          .multiplyScalar(-0.35)
-          .addScaledVector(side, Math.cos(angle) * spread)
-          .addScaledVector(vertical, Math.sin(angle) * spread)
-          .normalize();
+      for (let i = 0; i < 20; i++)
         for (let e = 0; e < 2; e++)
-          sparkPositions.set(
-            first
-              .clone()
-              .addScaledVector(axis, impact * (0.8 + (i % 3) * 0.3) * (e ? 0.95 : 0.5))
-              .toArray(),
-            i * 6 + e * 3,
-          );
-      }
+          for (let j = 0; j < 3; j++)
+            sparkPositions[i*6+e*3+j] = first.getComponent(j) + axes[i][j]*impact*(0.8+(i%3)*0.3)*(e?0.95:0.5);
       sparksGeometry.attributes.position.needsUpdate = true;
+      fragmentLines.visible = fragmentRays.length > 0 && currentProgress >= 0.85;
+      const fragmentContacts = fragmentLines.visible ? payload.fragments.contacts : [];
+      const key = JSON.stringify([state.internals, fragmentContacts]);
+      if (key !== previousSelection) {
+        previousSelection = key;
+        interior.select(state.internals, fragmentContacts);
+        draw();
+      }
+      onPlayback({ ...state, playing });
       drawEffects();
-      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    function tick(now) {
+      const progress = Math.min(1, (now - began) / duration);
+      if (progress === 1) playing = false;
+      renderPlayback(progress);
+      if (playing) frame = requestAnimationFrame(tick);
     }
-    if (reduced) {
-      projectile.visible = false;
-      drawEffects();
-    } else frame = requestAnimationFrame(tick);
+    resumePlayback = () => {
+      if (currentProgress === 1) currentProgress = 0;
+      playing = true;
+      began = performance.now() - currentProgress * duration;
+      frame = requestAnimationFrame(tick);
+    };
+    if (reduced) renderPlayback(1);
+    else resumePlayback();
   }
   return {
     aim,
+    seek(progress) {
+      cancelAnimationFrame(frame);
+      playing = false;
+      renderPlayback?.(progress);
+    },
+    togglePlayback() {
+      if (playing) {
+        cancelAnimationFrame(frame);
+        playing = false;
+        renderPlayback?.(currentProgress);
+      } else resumePlayback?.();
+    },
     setXray,
     setMode,
     async warmEffects(render) {

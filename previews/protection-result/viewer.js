@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { mirrorZ, transformPoint } from "./geometry.mjs";
 import { createRenderScheduler } from "./render-scheduler.mjs";
 import { batchExterior, batchInterior } from "./render-models.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -151,6 +152,7 @@ async function openModel() {
         if (!material) {
           const m = mesh.material;
           material = new THREE.MeshLambertMaterial({
+            name: m.name,
             color: m.color,
             map: m.map,
             alphaMap: m.alphaMap,
@@ -172,7 +174,27 @@ async function openModel() {
   await paint();
   const data = JSON.parse(new TextDecoder().decode(files["protection-data.json"]));
   const exterior = new THREE.Group();
-  exterior.add(await loadExterior(files));
+  let activeModel = await loadExterior(files);
+  exterior.add(activeModel);
+  const motionBytes = files["motion.glb"];
+  const motion = batchExterior((await new GLTFLoader().parseAsync(
+    motionBytes.buffer.slice(motionBytes.byteOffset, motionBytes.byteOffset + motionBytes.byteLength), base.href)).scene);
+  function bindMotionMaterials(root) {
+    const materials = new Map();
+    root.traverse((m) => { if (m.isMesh) materials.set(m.material.name, m.material); });
+    motion.traverse((m) => {
+      if (!m.isMesh) return;
+      const name = m.userData.materialName ?? m.material.name;
+      m.userData.materialName = name;
+      if (!materials.has(name)) throw Error("拖动模型材质不匹配");
+      if (!m.userData.sharedMaterial) m.material.dispose();
+      m.material = materials.get(name);
+      m.userData.sharedMaterial = true;
+    });
+  }
+  bindMotionMaterials(activeModel);
+  motion.visible = false;
+  exterior.add(motion);
   scene.add(exterior);
   function resourceStats(root) {
     let triangles = 0,
@@ -186,7 +208,7 @@ async function openModel() {
     metrics.triangles = triangles;
     metrics.textureEdge = textureEdge;
   }
-  resourceStats(exterior);
+  resourceStats(activeModel);
   const bytes = files["interior.glb"];
   const inside = await new GLTFLoader().parseAsync(
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
@@ -197,8 +219,16 @@ async function openModel() {
     data.parts,
     data.collision.nodes.filter((n) => data.rendering.xrayFallbackParts.includes(n.name)),
   );
-  const bounds = new THREE.Box3().setFromObject(exterior),
-    sphere = bounds.getBoundingSphere(new THREE.Sphere());
+  const bounds = new THREE.Box3().setFromObject(activeModel);
+  // Frame the physical vehicle, rather than letting thin visual antennas make
+  // the hull occupy only a small fraction of the available viewport.
+  const framingBounds = new THREE.Box3(), framingPoint = new THREE.Vector3();
+  for (const node of data.collision.nodes) {
+    if (node.enabled === false || !data.parts[node.name]) continue;
+    for (const point of node.positions)
+      framingBounds.expandByPoint(framingPoint.fromArray(mirrorZ(transformPoint(point, node.transform))));
+  }
+  const sphere = framingBounds.getBoundingSphere(new THREE.Sphere());
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(60, 60),
     new THREE.MeshLambertMaterial({ color: 0x1a2524 }),
@@ -252,15 +282,24 @@ async function openModel() {
   }
   function reset() {
     controls.target.copy(sphere.center);
-    const half = THREE.MathUtils.degToRad(camera.fov / 2),
-      dist =
-        (sphere.radius * 1.08) /
-        Math.sin(Math.min(half, Math.atan(Math.tan(half) * camera.aspect)));
+    const half = THREE.MathUtils.degToRad(camera.fov / 2);
+    const facing = new THREE.Vector3(0.85, 0.35, 0.75).normalize();
+    const right = new THREE.Vector3().crossVectors(camera.up, facing).normalize();
+    const vertical = new THREE.Vector3().crossVectors(facing, right).normalize();
+    let dist = 0;
+    for (const x of [framingBounds.min.x, framingBounds.max.x])
+      for (const y of [framingBounds.min.y, framingBounds.max.y])
+        for (const z of [framingBounds.min.z, framingBounds.max.z]) {
+          const corner = new THREE.Vector3(x, y, z).sub(sphere.center);
+          dist = Math.max(dist, corner.dot(facing) + Math.max(
+            Math.abs(corner.dot(right)) / (Math.tan(half) * camera.aspect),
+            Math.abs(corner.dot(vertical)) / Math.tan(half)) * 1.08);
+        }
     controls.minDistance = sphere.radius * 0.35;
     controls.maxDistance = dist * 3;
     camera.position
       .copy(sphere.center)
-      .addScaledVector(new THREE.Vector3(1, 0.2, 0.02).normalize(), dist);
+      .addScaledVector(facing, dist);
     controls.update();
     draw();
     drawEffects();
@@ -272,12 +311,15 @@ async function openModel() {
     interacting = false;
     if (dynamic) {
       dynamic = false;
+      activeModel.visible = true;
+      motion.visible = false;
       resize();
     }
   });
   controls.addEventListener("change", () => {
     if (interacting && !dynamic) {
       dynamic = true;
+      if (software) { activeModel.visible = false; motion.visible = true; }
       resize();
     }
     draw();
@@ -311,6 +353,14 @@ async function openModel() {
       effectRenderer.render(effectScene, camera);
     },
   );
+  if (software) {
+    activeModel.visible = false;
+    motion.visible = true;
+    await renderer.compileAsync(scene, camera);
+    renderer.render(scene, camera);
+    activeModel.visible = true;
+    motion.visible = false;
+  }
   ready = true;
   draw();
   drawEffects();
@@ -347,13 +397,16 @@ async function openModel() {
     try {
       const pack = await unpack(await cache.read(next === "detail" ? HD_ARCHIVE : MODEL_ARCHIVE));
       const nextModel = await loadExterior(pack);
-      const previous = [...exterior.children];
-      previous.forEach((m) => exterior.remove(m));
+      const previous = activeModel;
+      bindMotionMaterials(nextModel);
+      exterior.remove(previous);
       exterior.add(nextModel);
       await renderer.compileAsync(scene, camera);
-      previous.forEach(disposeModel);
+      activeModel = nextModel;
+      activeModel.visible = !motion.visible;
+      disposeModel(previous);
       resourceQuality = next;
-      resourceStats(exterior);
+      resourceStats(activeModel);
       metrics.quality = next === "detail" ? "LOD 0 / 原始贴图 2048" : "LOD 1 / 1024";
       try {
         localStorage.setItem("wt-protection-quality-v1", next);
@@ -386,7 +439,7 @@ async function openModel() {
     controls.update();
   };
   status.textContent = software
-    ? "检测到软件渲染 · 已简化光照，建议启用浏览器硬件加速"
+    ? "软件渲染 · 拖动采用轻量模型，停止恢复所选画质"
     : "移动瞄准 / 点击发射 / 拖动旋转 / 滚轮缩放";
   renderer.domElement.addEventListener("webglcontextlost", () => {
     status.textContent = "图形上下文已断开，请刷新重试。";

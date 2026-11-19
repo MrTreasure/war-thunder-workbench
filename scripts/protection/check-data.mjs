@@ -44,6 +44,9 @@ for (const shell of data.shells) {
   for (const distance of [10, 100, 500, 1000, 2000])
     assert(Number.isFinite(shellPenetration(shell, distance)));
   assert(shell.compiledSlope?.length && shell.compiledRicochet?.length);
+  assert.equal(shell.fragmentPreview?.nativeDamageVerified, false);
+  assert.equal(shell.fragmentPreview?.basis, "source-preset-geometric-illustration");
+  assert(shell.fragmentPreview.sections.length > 0);
 }
 assert(supported >= 2);
 const overlap = [
