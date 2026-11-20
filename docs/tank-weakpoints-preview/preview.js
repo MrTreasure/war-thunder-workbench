@@ -175,14 +175,14 @@ function render() {
   if (local) {
     const details = element("details");
     details.append(element("summary", local.counts.penetrated > 0 ? "本地重建绿色分布补充图 · 非游戏原生截图" : "本地重建防护分布 · 当前配置无绿色路径"));
-    details.append(element("p", `${local.attacker.name} BR ${local.attacker.br} → 目标BR ${local.targetBR}；${local.ammo.name}，${local.ammo.distanceM}米，${local.ammo.penetrationMm.toFixed(1)}毫米。正面偏航0°／俯仰0°，各面入射角分别计算。`));
+    details.append(element("p", `${local.attacker.name} BR ${local.attacker.br} → 目标BR ${local.targetBR}；${local.ammo.name}，${local.ammo.distanceM}米穿深取值距离，${local.ammo.penetrationMm.toFixed(1)}毫米。正面偏航0°／俯仰0°，各面入射角分别计算。`));
     const basis = local.penetrationBasis === "wiki-round-normal-incidence-table" ? "官方Wiki精确弹种0°距离表，斜效应使用已存原生参数" : local.penetrationBasis === "native-projectile" ? "已存原生弹药参数" : "已存穿深表";
     details.append(element("p", `穿深依据：${basis}。距离表来源及游戏资源版本分别保存。`));
     const image = document.createElement("img");
     image.loading = "lazy"; image.src = local.image; image.alt = `${model.name}正面本地重建分布图`;
     image.style.cssText = "display:block;width:min(100%,768px);height:auto;image-rendering:pixelated";
     details.append(image);
-    details.append(element("p", `绿色=完整路径通过；红色=阻挡；灰色=未知；深色=无接触。${local.sampling.width}×${local.sampling.height}真实采样，射线路径栅格图；放大不增加细节。不含跳弹及杀伤结果，不等同游戏实射或原生绿区审核。资源${local.versions.assets}，算式${local.versions.arithmetic}；BR使用已存版本。`));
+    details.append(element("p", `绿色=完整路径通过；红色=阻挡；灰色=未知；深色=无接触。${local.sampling.width}×${local.sampling.height}真实采样，射线路径栅格图；放大不增加细节。不含落弹轨迹、跳弹及杀伤结果，不等同游戏实射或原生绿区审核。资源${local.versions.assets}，算式${local.versions.arithmetic}；BR使用已存版本。`));
     const source = element("a", "攻击车弹药来源 ↗"); source.href = local.attacker.source; source.target = "_blank"; source.rel = "noopener noreferrer"; details.append(source);
     if (local.ammoSource?.wikiUrl) {
       const tableSource = element("a", " · 穿深表来源 ↗"); tableSource.href = local.ammoSource.wikiUrl; tableSource.target = "_blank"; tableSource.rel = "noopener noreferrer"; details.append(tableSource);

@@ -15,7 +15,7 @@ for(const id of ids){
  const matches=manifests.flatMap(({directory,manifest})=>manifest.records.filter(r=>r.modelId===id).map(record=>({directory,record})));
  assert(matches.length<=1,'Overlapping shard results');
  if(matches.length){
-  const {directory,record}=matches[0];const bytes=await readFile(join(directory,record.image));assert.equal(createHash('sha256').update(bytes).digest('hex'),record.imageSHA256);
+  const {directory,record}=matches[0];record.sampling.rayStartXMetres=record.sampling.bounds[0][1]+10;record.sampling.distanceMeaning='penetration-table-only';const bytes=await readFile(join(directory,record.image));assert.equal(createHash('sha256').update(bytes).digest('hex'),record.imageSHA256);
   const shell=ammunition.find(s=>s.id===record.ammo.id);
   if(shell&&sha(JSON.stringify(shell))===record.ammoSHA256)record.penetrationBasis=shell.penetrationBasis||'stored-penetration-table';
   await copyFile(join(directory,record.image),join(destination,record.image));records.push(record);
@@ -24,7 +24,7 @@ for(const id of ids){
   assert(reasons.length===1,'Incomplete shard output: '+id);pending.push(reasons[0]);
  }
 }
-const report={...base,createdAt:new Date().toISOString(),records,pending};
+const report={...base,notes:[...base.notes,'500米为穿深表取值距离；射线起点在车头包围盒前10米，平行入射，不含落弹轨迹。'],createdAt:new Date().toISOString(),records,pending};
 assert.equal(records.length+pending.length,base.originalGreenGap);
 await writeFile(join(destination,'manifest.json'),JSON.stringify(report,null,2));
 await writeFile(join(destination,'manifest.js'),'const WT_GREEN_RECONSTRUCTION = '+JSON.stringify(report)+';\n');
