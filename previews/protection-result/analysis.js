@@ -6,6 +6,7 @@ import presentation from "../../data/protection-presentation.json";
 import attackerCatalog from "../../data/protection-attackers.json";
 import targetStats from "../../data/protection-target-stats.json";
 import reconstructionProfile from "../../data/protection-reconstruction.json";
+import { summarizeDamage } from "./damage-summary.mjs";
 
 export function attachAnalysis({
   data,
@@ -148,6 +149,7 @@ export function attachAnalysis({
     },
   });
   let ready = false,
+    simpleReport = true,
     shotBusy = false,
     destroyed = false,
     simulation = false,
@@ -535,6 +537,36 @@ export function attachAnalysis({
       report.hidden = true;
     };
     report.append(close, heading);
+    const modes = document.createElement("div");
+    modes.className = "report-modes";
+    modes.setAttribute("role", "group");
+    modes.setAttribute("aria-label", "命中报告展示方式");
+    const compact = document.createElement("div"), detailed = document.createElement("div");
+    compact.className = "compact-damage-report";
+    const summary = summarizeDamage(payload, data.parts);
+    const fields = [["受损内构", summary.internals], ["起火", summary.fire],
+      ["弹药殉爆", summary.detonation], ["乘员损伤", summary.crew], ["是否直接击毁", summary.conclusion]];
+    const descriptions = document.createElement("dl");
+    for (const [label, value] of fields) {
+      const term = document.createElement("dt"), description = document.createElement("dd");
+      term.textContent = label; description.textContent = value;
+      descriptions.append(term, description);
+    }
+    const basis = document.createElement("small");
+    basis.textContent = "本发结果 · 本地重建判定";
+    compact.append(descriptions, basis);
+    const simpleButton = document.createElement("button"), detailButton = document.createElement("button");
+    simpleButton.textContent = "简化"; detailButton.textContent = "详细";
+    const setReportMode = value => {
+      simpleReport = value; compact.hidden = !value; detailed.hidden = value;
+      simpleButton.setAttribute("aria-pressed", String(value));
+      detailButton.setAttribute("aria-pressed", String(!value));
+    };
+    simpleButton.onclick = () => setReportMode(true);
+    detailButton.onclick = () => setReportMode(false);
+    modes.append(simpleButton, detailButton);
+    report.append(modes, compact, detailed);
+    setReportMode(simpleReport);
     const destruction = document.createElement("p");
     destruction.className = "damage-verdict";
     const damage = payload.damage;
@@ -542,12 +574,12 @@ export function attachAnalysis({
       : damage?.destroyed ? `载具击毁 · ${damage.reason === "crew-loss" ? "乘员不足" : "弹药殉爆"}（本地重建判定）`
       : a.status === "miss" ? "本发未命中载具。"
       : "载具未击毁（本地重建判定）";
-    report.append(destruction);
+    detailed.append(destruction);
     const contactSummary = document.createElement("p");
     contactSummary.textContent = payload.internals.length
       ? `直接命中部件：${[...new Set(payload.internals.map((name) => data.parts[name].label))].join("、")}`
       : "本次路径未记录内部部件直接命中。";
-    report.append(contactSummary);
+    detailed.append(contactSummary);
     const hitNames = new Set(payload.internals);
     const fragmentNames = new Set(payload.fragments?.contacts ?? []);
     const rows = Object.entries(data.parts).filter(
@@ -570,7 +602,7 @@ export function attachAnalysis({
         const meter = document.createElement("meter"); meter.min = 0; meter.max = health.maxHp; meter.value = health.hp;
         meter.setAttribute("aria-label", `${part.label}剩余耐久`); row.append(meter);
       }
-      report.append(row);
+      detailed.append(row);
       if (hit || fragmentNames.has(name)) {
         const configuration = document.createElement("details");
         const summary = document.createElement("summary");
@@ -579,19 +611,19 @@ export function attachAnalysis({
         const response = part.damageResponse;
         description.textContent = `配置基准耐久 ${part.baseHp ?? "未知"}；动能伤害倍率 ${response?.kineticMultiplier ?? "未知"}；二次破片伤害倍率 ${response?.secondaryShatterMultiplier ?? "未知"}。扣血采用本地重建模型。`;
         configuration.append(summary, description);
-        report.append(configuration);
+        detailed.append(configuration);
       }
     }
     const note = document.createElement("p");
     note.textContent = damage ? `累计第 ${damage.shots} 发 · 乘员 ${damage.crewAlive} 人可用 · ${damage.mobility ? "动力可用" : "动力失能"} · ${damage.firepower ? "火炮可用" : "火炮失能"}。回放不会重复扣血。` : "未提交损伤。";
-    report.append(note);
+    detailed.append(note);
     if (payload.fragments) {
       const summary = document.createElement("p");
       summary.className = "fragment-note";
       summary.textContent = payload.fragments.source
         ? `破片起点：第 ${payload.fragments.source.index + 1} 层 ${data.parts[payload.fragments.source.node].label} · ${payload.fragments.rays.length} 条重建破片路径，已参与损伤计算。`
         : "没有同时满足允许二次破片、已穿透及出口完整的部位，未生成推演。";
-      report.append(summary);
+      detailed.append(summary);
     }
     if (payload.first && $("#auto-xray").checked) {
       setXray(true);
