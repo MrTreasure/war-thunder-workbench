@@ -24,6 +24,19 @@ export function energyHitPower({ mass, speed, table }) {
   if(!Number.isFinite(kinetic))throw Error("Hit energy overflow");
   return lookup(table,kinetic);
 }
+export function initializeHitPower({ mass, horizontal, vertical, override, table }) {
+  nonnegative(mass, horizontal, override);
+  if (!Number.isFinite(vertical) || !Number.isFinite(f(vertical)))
+    throw Error("Invalid vertical velocity");
+  if (f(override) > 0) return f(override);
+  if (!Array.isArray(table)) throw Error("Missing hit-power table");
+  if (table.length < 2) return lookup(table, 0);
+  const horizontalSquared = f(f(horizontal) * f(horizontal));
+  const verticalSquared = f(f(vertical) * f(vertical));
+  const energy = f(f(f(mass) * f(0.5)) * f(horizontalSquared + verticalSquared));
+  if (!Number.isFinite(energy)) throw Error("Hit energy overflow");
+  return lookup(table, energy);
+}
 export function distanceHitPower({ basePower, distance, relativeVelocity = 0, relativeShift, table }) {
   nonnegative(basePower,distance);
   if (!Number.isFinite(relativeVelocity) || !Array.isArray(relativeShift) || relativeShift.length!==2)
