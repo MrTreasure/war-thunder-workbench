@@ -15,9 +15,10 @@ const ratings=new Map();function walk(x){if(!x||typeof x!=='object')return;if(x.
 const approved=new Set(audit.models.filter(x=>x.status==='region').map(x=>x.modelId));
 const decode=await createNativeDecoder(await readFile(join(root,'artifacts/private-native-browser/decoder.wasm')));
 const sha=b=>createHash('sha256').update(b).digest('hex');
+const engineSHA256=sha(Buffer.concat(await Promise.all(['engine/index.mjs','shot.mjs','ballistics.mjs','armor.mjs','slope.mjs','geometry.mjs','multiray-group.mjs'].map(p=>readFile(join(root,'previews/protection-result',p))))));
 const records=[],pending=[];
 let previous=[];try{previous=JSON.parse(await readFile(join(output,'manifest.json'))).records||[];}catch(error){if(error.code!=='ENOENT')throw error;}
-let ammunition=[];try{ammunition=(await read('data/protection-ammunition.json')).shells||[];}catch(error){if(error.code!=='ENOENT')throw error;}
+let ammunition=[],ammunitionArchiveSHA256=null;try{const library=await read('data/protection-ammunition.json');ammunition=library.shells||[];ammunitionArchiveSHA256=library.archiveSha256;}catch(error){if(error.code!=='ENOENT')throw error;}
 await mkdir(join(output,'assets'),{recursive:true});
 const width=128,height=96,distanceM=500;
 const report={schema:1,kind:'local-reconstruction',createdAt:new Date().toISOString(),sourceRegionApproved:approved.size,originalGreenGap:samples.models.filter(x=>!approved.has(x.id)).length,notes:['本地重建科学可视化，不是游戏原生截图或实射。','正面正交投影，沿原生-X方向；各面入射角由网格法线计算，并非统一0度。','绿色表示完整几何路径通过；红色被阻挡；灰色未知；深色无接触。不计算跳弹概率、杀伤或游戏完整等价。','使用已存BR版本，±1.0匹配；当前游戏权重未重新查询。'],records,pending};
@@ -42,7 +43,7 @@ for(const model of samples.models.filter(x=>!approved.has(x.id))){
  for(const c of candidates)c.power=engine.ballistics({ammoId:c.shell.id,distanceM}).penetrationMm;
  candidates.sort((a,b)=>Math.abs(a.br-targetBR)-Math.abs(b.br-targetBR)||b.power-a.power||a.attacker.id.localeCompare(b.attacker.id));
  const selected=candidates[0];
- const cached=previous.find(r=>r.modelId===model.id&&r.datasetSHA256===sha(raw)&&r.collisionSHA256===resource.sha256&&r.ammoSHA256===sha(JSON.stringify(selected.shell))&&r.ammo.id===selected.shell.id&&r.ammo.penetrationMm===selected.power&&r.attacker.id===selected.attacker.id);
+ const cached=previous.find(r=>r.engineSHA256===engineSHA256&&r.modelId===model.id&&r.datasetSHA256===sha(raw)&&r.collisionSHA256===resource.sha256&&r.ammoSHA256===sha(JSON.stringify(selected.shell))&&r.ammo.id===selected.shell.id&&r.ammo.penetrationMm===selected.power&&r.attacker.id===selected.attacker.id);
  if(cached){const bytes=await readFile(join(output,cached.image)).catch(()=>null);if(bytes&&sha(bytes)===cached.imageSHA256){records.push(cached);console.log(`${records.length} ${model.id} reused identical conditions`);continue;}}
 
  const bounds=[[Infinity,-Infinity],[Infinity,-Infinity],[Infinity,-Infinity]];
@@ -58,7 +59,7 @@ for(const model of samples.models.filter(x=>!approved.has(x.id))){
  const imageName=model.id+'-local-frontal.webp';const ppm=Buffer.concat([Buffer.from(`P6\n${width} ${height}\n255\n`),pixels]);
  const image=execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-f','image2pipe','-vcodec','ppm','-i','pipe:0','-vf','scale=768:576:flags=neighbor','-frames:v','1','-c:v','libwebp','-lossless','1','-f','webp','pipe:1'],{input:ppm,maxBuffer:2000000});
  if(image.length>2000000)throw Error('image-size-limit');await writeFile(join(output,'assets',imageName),image);
- records.push({modelId:model.id,name:model.name,kind:'local-reconstruction',nativeGreenCoverageUnchanged:true,image:'assets/'+imageName,imageSHA256:sha(image),imageBytes:image.length,sampling:{width,height,projection:'orthographic',direction:[-1,0,0],yawDeg:0,pitchDeg:0,scaleMetresPerSample:scale,bounds},targetBR:(1+targetBR/3).toFixed(1),attacker:{id:selected.attacker.id,name:selected.attacker.name,br:(1+selected.br/3).toFixed(1),source:selected.attacker.source,checkedAt:selected.attacker.checkedAt},ammoSHA256:sha(JSON.stringify(selected.shell)),ammo:{id:selected.shell.id,name:selected.ammo.name,type:selected.ammo.type,penetrationMm:selected.power,distanceM},versions:{assets:data.provenance.assetVersion,arithmetic:data.provenance.clientBuildUsedForArithmetic,br:catalog.sources.ground.br},datasetSHA256:sha(raw),collisionSHA256:resource.sha256,sourceProvenance:data.provenance,counts});
+ records.push({engineSHA256,modelId:model.id,name:model.name,kind:'local-reconstruction',nativeGreenCoverageUnchanged:true,image:'assets/'+imageName,imageSHA256:sha(image),imageBytes:image.length,sampling:{width,height,projection:'orthographic',direction:[-1,0,0],yawDeg:0,pitchDeg:0,scaleMetresPerSample:scale,bounds},targetBR:(1+targetBR/3).toFixed(1),attacker:{id:selected.attacker.id,name:selected.attacker.name,br:(1+selected.br/3).toFixed(1),source:selected.attacker.source,checkedAt:selected.attacker.checkedAt},ammoSHA256:sha(JSON.stringify(selected.shell)),ammoSource:selected.shell.source||null,ammunitionArchiveSHA256,ammo:{id:selected.shell.id,name:selected.ammo.name,type:selected.ammo.type,penetrationMm:selected.power,distanceM},versions:{assets:data.provenance.assetVersion,arithmetic:data.provenance.clientBuildUsedForArithmetic,br:catalog.sources.ground.br},datasetSHA256:sha(raw),collisionSHA256:resource.sha256,sourceProvenance:data.provenance,counts});
  console.log(`${records.length} ${model.id} ${selected.attacker.name}/${selected.ammo.name} green=${counts.penetrated}`);
  }catch(error){pending.push({modelId:model.id,name:model.name,reason:error.message});}
  await writeFile(join(output,'manifest.json'),JSON.stringify(report,null,2));
