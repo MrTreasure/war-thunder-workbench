@@ -83,6 +83,31 @@ export function createAnalysisVisuals({
   ));
   armor.visible = false;
   scene.add(armor);
+  const mapMaterial = new THREE.ShaderMaterial({
+    uniforms: { distribution: { value: null } },
+    vertexShader: `varying vec4 projectedPosition;
+      void main() {
+        projectedPosition = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectedPosition;
+      }`,
+    fragmentShader: `uniform sampler2D distribution;
+      varying vec4 projectedPosition;
+      void main() {
+        vec2 uv = projectedPosition.xy / projectedPosition.w * 0.5 + 0.5;
+        vec4 sampleColor = texture2D(distribution, uv);
+        if (sampleColor.a < 0.01) discard;
+        gl_FragColor = sampleColor;
+      }`,
+    transparent: true, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+  });
+  const distributionModel = model.clone(true);
+  distributionModel.traverse((object) => {
+    if (object.isMesh) { object.material = mapMaterial; object.renderOrder = 3; }
+  });
+  distributionModel.visible = false;
+  scene.add(distributionModel);
+  let mapTexture = null, mapVisible = false;
   xrays.add(interior.mesh, shell, edges);
   scene.add(xrays);
   xrays.visible = false;
@@ -156,6 +181,7 @@ export function createAnalysisVisuals({
     xrays.visible = mode === "internal";
     armor.visible = mode === "armor";
     model.visible = mode !== "internal";
+    distributionModel.visible = mapVisible && mode === "exterior";
     draw();
   }
   function setXray(on) {
@@ -277,6 +303,25 @@ export function createAnalysisVisuals({
     },
     setXray,
     setMode,
+    updateMap(canvas) {
+      mapVisible = !!canvas;
+      if (canvas) {
+        distributionModel.clear();
+        for (const child of model.children) distributionModel.add(child.clone(true));
+        distributionModel.traverse((object) => {
+          if (object.isMesh) { object.material = mapMaterial; object.renderOrder = 3; }
+        });
+        if (!mapTexture) {
+          mapTexture = new THREE.CanvasTexture(canvas);
+          mapTexture.minFilter = mapTexture.magFilter = THREE.LinearFilter;
+          mapTexture.generateMipmaps = false;
+          mapMaterial.uniforms.distribution.value = mapTexture;
+        }
+        mapTexture.needsUpdate = true;
+      }
+      distributionModel.visible = mapVisible && viewMode === "exterior";
+      draw();
+    },
     async warmEffects(render) {
       const objects = [pointer, projectile, flash, sparks];
       const visible = objects.map((o) => o.visible);
