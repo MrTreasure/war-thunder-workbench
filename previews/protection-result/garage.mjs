@@ -5,14 +5,16 @@ import configuration from "../../data/protection-garage.json" with { type: "json
 import { mirrorZ, transformPoint } from "./geometry.mjs";
 
 export function garagePlacement(nodes) {
-  const tracks = nodes.filter(node => node.enabled !== false && /^track_[lr]_dm$/.test(node.name));
-  if (tracks.length !== 2) throw Error("缺少履带支撑坐标");
+  const tracks = nodes.filter(node => node.enabled !== false && /^track_[lr](?:_\d+)?_dm$/.test(node.name));
+  const wheels = nodes.filter(node => node.enabled !== false && /^(?:wheel|tire|tyre)_[a-z0-9_]+_dm$/.test(node.name) && !/spare|decor/.test(node.name));
+  const supports = tracks.length >= 2 ? tracks : wheels;
+  if (supports.length < 2) throw Error("缺少履带或车轮支撑坐标");
   const points = [];
   let floorY = Infinity;
-  for (const track of tracks) {
+  for (const track of supports) {
     const box = new THREE.Box3().setFromPoints(track.positions.map(p => new THREE.Vector3(...mirrorZ(transformPoint(p, track.transform)))));
     floorY = Math.min(floorY, box.min.y);
-    for (const t of [0.2, 0.5, 0.8]) points.push([THREE.MathUtils.lerp(box.min.x, box.max.x, t), 0, (box.min.z + box.max.z) / 2]);
+    for (const t of supports === tracks ? [0.2, 0.5, 0.8] : [0.5]) points.push([THREE.MathUtils.lerp(box.min.x, box.max.x, t), 0, (box.min.z + box.max.z) / 2]);
   }
   return { floorY: floorY - 0.015, points };
 }

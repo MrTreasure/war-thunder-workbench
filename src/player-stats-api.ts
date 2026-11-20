@@ -129,6 +129,14 @@ export type StatsSession = {
   } | null;
   role: "guest" | "user" | "superadmin";
   unlimited: boolean;
+  gold?: {
+    enabled: boolean;
+    preview?: boolean;
+    dailyGrant: number;
+    cumulative: boolean;
+    grantedToday: boolean;
+    nextGrantAt: string;
+  };
   credits?: {
     enabled: boolean;
     total: number | null;
@@ -239,7 +247,8 @@ export async function statsRequest<T>(
   signal?: AbortSignal,
 ): Promise<T> {
   const requestToken = sessionToken;
-  const response = await fetch(settings.apiBaseUrl + "/" + path, {
+  const previewBilling = import.meta.env.VITE_WT_GOLD_PREVIEW === "1" && /^(?:session|config|status|players|queries|reports|valuations|owned-imports|account\/game-binding|account\/game-garage|valuation-leaderboard)(?:[/?]|$)/.test(path);
+  const response = await fetch(settings.apiBaseUrl + "/" + (previewBilling ? "gold-preview/" : "") + path, {
     method: body === undefined ? "GET" : "POST",
     headers: statsHeaders(),
     credentials: path.startsWith("auth/") ? "include" : "omit",
@@ -520,11 +529,18 @@ export function clearStatsQueryHistory() {
   return statsQueryHistory();
 }
 
-/** Presentation only: daily free requests plus the shared extra-points balance. */
+/** Presentation only; charging and reservations are always server-owned. */
 export function statsAvailableRequests(
   session: StatsSession,
   kind: "query" | "report" | "valuation",
 ): number | null {
+  if (session.gold?.enabled && session.role !== "superadmin") {
+    const credits = session.credits;
+    if (!credits?.enabled) return 0;
+    if (credits.total === null) return null;
+    const cost = credits.costs[kind];
+    return cost > 0 ? Math.floor(Math.max(0, credits.remaining ?? 0) / cost) : 0;
+  }
   const limit =
     session.limits[
       kind === "query" ? "queryLimit" : kind === "report" ? "reportLimit" : "valuationLimit"
@@ -536,4 +552,11 @@ export function statsAvailableRequests(
   if (extra.total === null) return null;
   const cost = extra.costs?.[kind];
   return free + (cost > 0 ? Math.floor(Math.max(0, extra.remaining || 0) / cost) : 0);
+}
+
+export function statsGoldBalanceLabel(session: StatsSession | null): string {
+  const credits = session?.credits;
+  if (!credits) return "—";
+  if (!credits.enabled) return "0 金鹰";
+  return credits.total === null ? "不限" : `${(credits.remaining ?? 0).toLocaleString("zh-CN")} 金鹰`;
 }

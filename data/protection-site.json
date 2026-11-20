@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "url": "https://render.mrtreasure.cc/war-thunder-analysis/",
+  "resourceBaseUrl": "https://render.mrtreasure.cc/war-thunder-trees/protection-resources/",
+  "workbenchUrl": "https://render.mrtreasure.cc/war-thunder-trees/",
+  "apiPrefix": "protection",
+  "previewApiPrefix": "gold-preview/protection"
+}

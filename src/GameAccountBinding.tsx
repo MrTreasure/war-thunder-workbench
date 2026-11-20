@@ -1,5 +1,5 @@
 import { notifyGameTagAccess } from "./game-tag-access";
-import { statsAvailableRequests } from "./player-stats-api";
+import { statsGoldBalanceLabel } from "./player-stats-api";
 import { useEffect, useRef, useState } from "react";
 import { useAccountWorkspace } from "./workspace-context";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
@@ -70,14 +70,7 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
         已绑定
       </output>
     ) : null;
-  const available = session ? statsAvailableRequests(session, "valuation") : 0;
-  const remaining = !session
-    ? "—"
-    : available === null
-      ? "不限次"
-      : available === 0
-        ? "今日额度已达上限"
-        : `${available} 次`;
+  const remaining = statsGoldBalanceLabel(session);
   return (
     <>
       <button
@@ -156,7 +149,7 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
               请勿绑定他人游戏账号。绑定后将使用该账号的车库数据标记已拥有载具，并影响你的研发路线及研发点计算。此操作用于防止误绑，不代表官方身份认证。
             </p>
             <p>
-              本次导入优先使用每日免费次数，用完后扣额外点数；同一请求重试不会重复扣次。可用次数：
+              本次导入按估值规则消耗金鹰；同一请求重试不重复扣减。可用金鹰：
               {remaining}
               。读取保存的关联车库不重复扣次。
             </p>

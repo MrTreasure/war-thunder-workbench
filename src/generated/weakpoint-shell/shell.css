@@ -1033,3 +1033,5 @@ body[data-embedded="true"] main { padding-top:20px; }
 .workbench-content .lineup-page {
   background-color: transparent;
 }
+
+.protection-analysis-entry{margin-top:10px;width:100%;min-height:40px;border:1px solid #a48b57;background:#332f24;color:#ecd5a1;font:inherit;cursor:pointer}.protection-analysis-entry:hover{background:#49412e}.protection-analysis-entry:focus-visible{outline:2px solid #e4bd81;outline-offset:3px}

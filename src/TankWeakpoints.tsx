@@ -5,6 +5,7 @@ import { statsRequest } from "./player-stats-api";
 import "./tank-weakpoints.css";
 import { weakpointShellDocument, weakpointDisplayResources } from "./weakpoint-shell";
 import { VideoAnalysisLibrary } from "./VideoAnalysisLibrary";
+import { ProtectionAnalysisEntry } from "./ProtectionAnalysisEntry";
 
 type Payload = { schema: number; models: { id: string }[] };
 export function TankWeakpoints() {
@@ -21,6 +22,7 @@ export function TankWeakpoints() {
   } | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [height, setHeight] = useState(1000);
+  const [analysisVehicle, setAnalysisVehicle] = useState<string | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const identity = account.session?.user?.id;
   const requestKey = `${identity || "guest"}:${account.identityVersion}:${attempt}`;
@@ -55,6 +57,8 @@ export function TankWeakpoints() {
   useEffect(() => {
     const listener = (event: MessageEvent) => {
       if (event.origin !== location.origin || event.source !== frame.current?.contentWindow) return;
+      if (event.data?.type === "wt-protection-request" && payload?.models.some(model => model.id === event.data.vehicleId))
+        setAnalysisVehicle(event.data.vehicleId);
       if (event.data?.type === "wt-weakpoints-ready" && payload)
         frame.current?.contentWindow?.postMessage(
           { type: "wt-weakpoints-data", payload },
@@ -107,6 +111,7 @@ export function TankWeakpoints() {
   return (
     <>
       {library}
+      {analysisVehicle && <ProtectionAnalysisEntry key={`${identity}:${analysisVehicle}`} vehicleId={analysisVehicle} close={() => setAnalysisVehicle(null)} />}
       <iframe
         key={requestKey}
         className="tank-weakpoints-frame"

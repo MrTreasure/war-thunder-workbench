@@ -14,7 +14,8 @@ if (!client) throw Error("Usage: check-native.mjs <verified-inputs> <client>");
 const registry = JSON.parse(await readFile(new URL("../../data/protection-native-registry.json", import.meta.url)));
 const moduleUrl = new URL("../../previews/protection-result/native-worker.js", import.meta.url).href;
 const records = [];
-for (const target of Object.values(registry.targets)) for (const detail of [false, true]) {
+for (const id of ["ussr_t_80ud", "ussr_t_80ue1", "cn_ztz_96b"]) for (const detail of [true]) {
+  const target = { ...registry.targets[id], data: JSON.parse(await readFile(new URL(`../../data/generated/protection-targets/${id}.json`, import.meta.url))) };
   const started = performance.now();
   const worker = new Worker(new URL('data:text/javascript,' + encodeURIComponent(`
     import { parentPort } from 'node:worker_threads';

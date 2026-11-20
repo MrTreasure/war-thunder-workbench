@@ -4,6 +4,7 @@ import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { statsQueryHistory } from "./player-stats-api";
 import { homeQueryQuota, homeRecentQueries } from "./home-activity-model";
 import { GameIcon } from "./components/GameIcon";
+import goldenEagles from "../data/site-golden-eagles.json";
 import { PlayerAvatar } from "./PlayerAvatar";
 import { Modal } from "./Modal";
 import "./home-activity.css";
@@ -33,8 +34,6 @@ function HomeActivityContent({ initializing }: { initializing: boolean }) {
   }, []);
   const recent = homeRecentQueries(history);
   const quota = homeQueryQuota(session);
-  const showCredits =
-    quota?.creditsEnabled && (quota.creditRemaining === null || (quota.creditRemaining ?? 0) > 0);
   return (
     <div className="wt-home-activity">
       <section className="wt-home-section" aria-labelledby="wt-home-recent-title">
@@ -86,7 +85,7 @@ function HomeActivityContent({ initializing }: { initializing: boolean }) {
         <header>
           <h3 id="wt-home-quota-title">
             <GameIcon name="crew" />
-            查询额度
+            站内金鹰
           </h3>
         </header>
         <div className="wt-home-activity-balances">
@@ -96,66 +95,52 @@ function HomeActivityContent({ initializing }: { initializing: boolean }) {
             disabled={!quota || initializing}
             onClick={() => setQuotaOpen(true)}
           >
-            <span>今日免费查询</span>
+            <span>可用金鹰</span>
             <strong>
               {initializing || !quota
                 ? "读取中…"
-                : quota.dailyRemaining === null
-                  ? "不限次数"
-                  : `剩余 ${quota.dailyRemaining} 次`}
+                : quota.creditRemaining === null
+                  ? "不限"
+                  : `${quota.creditRemaining.toLocaleString("zh-CN")} 金鹰`}
             </strong>
           </button>
-          {showCredits && (
-            <button
-              type="button"
-              className="wt-home-activity-quota"
-              onClick={() => setQuotaOpen(true)}
-            >
-              <span>累计通用查询点</span>
-              <strong>
-                {quota.creditRemaining === null ? "不限点数" : `${quota.creditRemaining} 点`}
-              </strong>
-            </button>
-          )}
         </div>
         <p className="wt-home-activity-note">
-          每日免费次数按北京时间恢复。通用查询点累计保留，不按日刷新；先使用免费次数。
+          {goldenEagles.notice}
         </p>
+        {session?.user && session.gold?.enabled && <p className="wt-home-activity-note">
+          每日赠送 {session.gold.dailyGrant} 金鹰，{session.gold.grantedToday ? "今日已到账" : "今日待领取"}。
+          {session.gold.cumulative ? "未使用金鹰可累积。" : "每日赠送部分到期后清零。"}
+        </p>}
+        {session?.gold?.preview && <p className="wt-home-activity-note">预览金鹰独立记录，不影响正式账号余额。</p>}
         <div className="wt-home-activity-rewards">
-          <strong>绑定奖励</strong>
-          <p>绑定小黑盒账号，增加20点通用查询点；绑定游戏角色账号，增加10点通用查询点。</p>
+          <strong>金鹰获取</strong>
+          <p>注册用户一次性赠送{goldenEagles.registrationGrant}金鹰，按北京时间每天首次访问赠送{goldenEagles.dailyVisitGrant}金鹰，未用完可累积。</p>
+          <p>绑定小黑盒账号，增加20金鹰；绑定游戏角色账号，增加10金鹰。</p>
           <p>绑定奖励一次性发放，解绑重绑不重复领取。是否到账以当前账号实际余额为准。</p>
           <p>小黑盒绑定请打开右上角账号菜单；游戏角色绑定请在对应玩家战绩页操作。</p>
         </div>
       </section>
       {quotaOpen && quota && session && (
-        <Modal title="查询额度说明" close={() => setQuotaOpen(false)}>
+        <Modal title="站内金鹰说明" close={() => setQuotaOpen(false)}>
           <div className="wt-home-activity-explanation">
-            <h3>每日免费查询</h3>
-            <p>
-              {quota.dailyLimit === null
-                ? "当前身份不限免费查询次数。"
-                : `今日免费上限 ${quota.dailyLimit} 次，已用 ${session.query.used} 次，处理中预占 ${session.query.reserved} 次。`}{" "}
-              每日按北京时间恢复，缓存命中不消耗新查询次数。
-            </p>
-            {showCredits && (
+            <p>{goldenEagles.notice}</p>
+            {quota && (
               <>
-                <h3>累计通用查询点</h3>
+                <h3>金鹰余额</h3>
                 <p>
                   {quota.creditRemaining === null
-                    ? "当前账号通用点数不限。"
-                    : `当前可用 ${quota.creditRemaining} 点，已用 ${session.credits?.used ?? 0} 点，处理中预占 ${session.credits?.reserved ?? 0} 点。`}{" "}
-                  该余额累计保留，不每日重置。
+                    ? "当前账号金鹰不限。"
+                    : `当前可用 ${quota.creditRemaining} 金鹰，已用 ${session.credits?.used ?? 0} 金鹰，处理中预占 ${session.credits?.reserved ?? 0} 金鹰。`}
                 </p>
                 {quota.queryCost != null && quota.queryCost > 0 && (
                   <p>
-                    免费次数用完后，每次新查询消耗 {quota.queryCost}{" "}
-                    点。战报、估值等功能按当前服务端规则共用通用点数。
+                    每次新查询消耗 {quota.queryCost} 金鹰。战报、估值等功能共用金鹰余额；缓存命中不扣金鹰。
                   </p>
                 )}
               </>
             )}
-            <p>绑定小黑盒奖励20点，绑定游戏角色奖励10点；奖励说明不代表当前账号已领取。</p>
+            <p>绑定小黑盒奖励20金鹰，绑定游戏角色奖励10金鹰；奖励说明不代表当前账号已领取。</p>
           </div>
         </Modal>
       )}

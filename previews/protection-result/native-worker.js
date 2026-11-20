@@ -23,10 +23,12 @@ async function load({ target, resources, detail, wasm }) {
   const options = { model: target.model, lod: detail ? 0 : 1, rigidMaterials: descriptor.rigidMaterials, materialCount: descriptor.materials.length };
   const exterior = decode(1, pack, options);
   const motion = decode(1, pack, { ...options, lod: 2 });
-  const collision = decode(4, pack, options).metadata;
+  const collisionPack = target.collisionPack && target.collisionPack !== target.pack ? await read(target.collisionPack) : pack;
+  const collision = decode(4, collisionPack, options).metadata;
   const xrayName = target.model + "_xray";
   const xrayDescriptor = decode(0, descriptorBytes, { model: xrayName }).metadata;
-  const interior = decode(1, pack, { model: xrayName, lod: 0, rigidMaterials: xrayDescriptor.rigidMaterials, materialCount: xrayDescriptor.materials.length });
+  const interiorPack = target.interiorPack && target.interiorPack !== target.pack ? await read(target.interiorPack) : pack;
+  const interior = decode(1, interiorPack, { model: xrayName, lod: 0, rigidMaterials: xrayDescriptor.rigidMaterials, materialCount: xrayDescriptor.materials.length });
   const hidden = new Set(target.data.rendering.hiddenNodes);
   exterior.metadata.meshes = exterior.metadata.meshes.filter(m => !hidden.has(m.node));
   motion.metadata.meshes = motion.metadata.meshes.filter(m => !hidden.has(m.node));

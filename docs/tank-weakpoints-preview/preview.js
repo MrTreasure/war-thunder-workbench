@@ -136,6 +136,14 @@ function renderBaseReference(model) {
 function render() {
   const model = SAMPLE.models[selected];
   if (!model) return;
+  let analysisButton = document.getElementById("protection-analysis-entry");
+  if (!analysisButton) {
+    analysisButton = element("button", "击毁分析 →", "protection-analysis-entry");
+    analysisButton.type = "button";
+    $("current-vehicle-card").after(analysisButton);
+  }
+  analysisButton.onclick = () => window.parent.postMessage({ type: "wt-protection-request", vehicleId: model.id }, document.documentElement.dataset.wtParentOrigin || location.origin);
+  analysisButton.setAttribute("aria-label", `进入${model.name}击毁分析`);
   const cardHost = $("current-vehicle-card");
   if (cardHost.dataset.vehicle !== model.id) {
     // This markup is produced by the shared VehicleTile from canonical data at build time.

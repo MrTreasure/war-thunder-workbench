@@ -1,6 +1,6 @@
 export function vehicleResourceGroups(registry, manifest, files) {
   const groups = Object.values(registry.targets).map(target => {
-    const common = [target.pack, target.descriptor, registry.wasm].filter(Boolean);
+    const common = [target.pack, target.interiorPack, target.collisionPack, target.descriptor, target.parameterResource, registry.wasm].filter(Boolean);
     const names = target.textureNames ?? [];
     const base = new Set(common), high = new Set(common);
     for (const name of names) {

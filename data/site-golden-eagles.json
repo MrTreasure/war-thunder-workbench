@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "金鹰",
+  "notice": "金鹰为本站查询权益，与战争雷霆官方金鹰无关，不可在游戏内使用。",
+  "legacyBalanceConversion": "1:1",
+  "registrationGrant": 10,
+  "dailyVisitGrant": 5,
+  "cumulative": true,
+  "guestGrant": 0,
+  "analysis": {
+    "dailyFreeVehicles": 2,
+    "additionalEntryCost": 5
+  }
+}

@@ -48,8 +48,9 @@ export async function communityRequest<T>(
   body?: unknown,
   signal?: AbortSignal,
 ): Promise<T> {
-  // The static catalog preview does not select a different community database.
-  const namespace = "lineup-community";
+  // Currency acceptance uses an explicit isolated channel; ordinary catalog
+  // previews keep their existing community database.
+  const namespace = import.meta.env.VITE_WT_GOLD_PREVIEW === "1" ? "gold-preview/lineup-community" : "lineup-community";
   const response = await fetch(`${settings.apiBaseUrl}/${namespace}/${path}`, {
     method: body === undefined ? "GET" : "POST",
     headers: statsHeaders(),

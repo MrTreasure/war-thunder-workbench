@@ -29,6 +29,12 @@ export function attachAnalysis({
   host.className = "analysis-controls";
   host.inert = true;
   host.innerHTML = analysisPanelMarkup;
+  if (data.unresolvedParts?.length) {
+    const note = document.createElement("p");
+    note.className = "analysis-note";
+    note.textContent = `${data.unresolvedParts.length} 个部件存在尚未核对的参数，相关防护保留未知，不按无防护计算。`;
+    host.querySelector(".panel-body").append(note);
+  }
   document.querySelector("main").append(host);
   const $ = (s) => host.querySelector(s),
     select = $("#analysis-shell"),

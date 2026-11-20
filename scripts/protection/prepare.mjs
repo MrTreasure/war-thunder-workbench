@@ -52,6 +52,7 @@ const fields = [
   "ignoreSolidDimension",
 ];
 const parts = {};
+const unresolvedParts = [];
 for (const node of audit.nodes) {
   if (node.mapping !== "unique") continue;
   const path = node.definitions[0].path;
@@ -67,6 +68,13 @@ for (const node of audit.nodes) {
         properties[field] = value[field];
         propertyPaths[field] = path.slice(0, i + 1).join("/") + "/" + field;
       }
+  }
+  const duplicateScalars = chain.flatMap(entry => Object.entries(entry.properties)
+    .filter(([key, value]) => Array.isArray(value) && /^(?:hp|armorThickness|armorThrough|.*ArmorQuality|armorQuality|.*DamageMult|.*EffectiveThicknessMax)$/.test(key))
+    .map(([key]) => `${entry.path}/${key}`));
+  if (profile.allowUnresolvedParts && duplicateScalars.length) {
+    unresolvedParts.push({ name: node.name, reason: "duplicate-scalar-properties", paths: duplicateScalars });
+    continue;
   }
   const material = resolveMaterial(chain, classes);
   const sourceCollision = collisionByName.get(node.name);
@@ -182,6 +190,7 @@ const payload = {
   sourceStatus: "local-snapshot-version-unverified",
   collision,
   parts,
+  unresolvedParts,
   shells,
   provenance: {
     kind: "local-game-snapshot",

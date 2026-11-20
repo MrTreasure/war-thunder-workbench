@@ -20,13 +20,14 @@ const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 if (
   manifest.schema !== 1 ||
+  manifest.accessRequired !== true ||
   manifest.git !== git ||
   manifest.sourceDataSha256 !== sha(await readFile(join(root, "data/protection-analysis.json"))) ||
   manifest.nativeRegistrySha256 !== sha(await readFile(join(root, "data/protection-native-registry.json")))
 )
   throw Error("Build does not match this version");
 const parent = "/vol1/1000/appdata/nginx/public/resume/muse/war-thunder-trees";
-const target = join(parent, "protection-analysis");
+const target = join(dirname(parent), "war-thunder-analysis");
 const parentHash = sha(await readFile(join(parent, "index.html")));
 const files = [];
 const names = new Set();
@@ -93,7 +94,7 @@ try {
       {
         git,
         parentHash,
-        preview: "https://render.mrtreasure.cc/war-thunder-trees/protection-analysis/",
+        preview: "https://render.mrtreasure.cc/war-thunder-analysis/",
         files: manifest.files,
         status: "staged-not-yet-published",
       },

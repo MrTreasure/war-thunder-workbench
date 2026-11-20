@@ -39,6 +39,21 @@ load_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'load-w
 load_name = asset('load-worker', 'js', load_bundle)
 native_registry_bytes = (here.parent.parent / 'data/protection-native-registry.json').read_bytes()
 native_registry = json.loads(native_registry_bytes)
+site_settings = json.loads((here.parent.parent / 'data/protection-site.json').read_text())
+require_access = True
+public_registry = json.loads(native_registry_bytes)
+private_targets = {}
+if require_access:
+    for vehicle_id, target in public_registry['targets'].items():
+        target.pop('data', None)
+        assert target.get('parameterResource'), 'Encrypted vehicle parameters are required'
+    private_output = output.parent / (output.name + '-private-targets')
+    private_output.mkdir(exist_ok=True)
+    for vehicle_id, target in public_registry['targets'].items():
+        body = (here.parent.parent / 'artifacts/private-native-browser/access-metadata' / (vehicle_id + '.json')).read_bytes()
+        metadata = json.loads(body)
+        assert metadata['plaintextSha256'] == target['dataSha256'] and metadata['resource']['name'] == target['parameterResource'], 'Stale parameter access metadata'
+        (private_output / (vehicle_id + '.json')).write_bytes(body)
 wasm_path = Path(sys.argv[8]) if len(sys.argv) > 8 else source.parent / 'private-native-browser/decoder.wasm'
 wasm_bytes = wasm_path.read_bytes()
 wasm_build = json.loads(wasm_path.with_name('decoder-build.json').read_text())
@@ -59,9 +74,12 @@ if not native_client:
     raise RuntimeError('WT_NATIVE_CLIENT is required to publish verified raw resource slices')
 (output / 'resources').mkdir(exist_ok=True)
 for name, resource in native_registry['resources'].items():
-    with (Path(native_client) / resource['path']).open('rb') as raw:
-        raw.seek(resource['offset'])
-        payload = raw.read(resource['size'])
+    if resource.get('kind') == 'parameters':
+        payload = (here.parent.parent / 'artifacts/private-native-browser/encrypted-parameters' / name).read_bytes()
+    else:
+        with (Path(native_client) / resource['path']).open('rb') as raw:
+            raw.seek(resource['offset'])
+            payload = raw.read(resource['size'])
     assert len(payload) == resource['size'] and hashlib.sha256(payload).hexdigest() == resource['sha256'], 'Original resource changed: ' + name
     assert len(payload) <= 25 * 1024 * 1024
     (output / 'resources' / name).write_bytes(payload)
@@ -69,11 +87,18 @@ for name, resource in native_registry['resources'].items():
 license_text = (here.parent.parent / 'tools/protection-wasm/vendor/LICENSE-MIT').read_text()
 native_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'native-worker.js'), '--bundle', '--minify', '--format=iife'])
 native_name = asset('native-worker', 'js', ('/*! WASM decoder includes wt-unpack / wt-formats; MIT OR Apache-2.0.\n' + license_text.replace('*/', '* /') + '\n*/\n').encode() + native_bundle)
-bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--define:NATIVE_WORKER_FILE=' + json.dumps('./' + native_name), '--define:NATIVE_WASM_FILE=' + json.dumps(wasm_name), '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:GARAGE_ARCHIVE=' + json.dumps(garage_name), '--define:MODEL_ASSETS=' + json.dumps(manifest, sort_keys=True)])
+injection = output / 'build-inputs.mjs'
+injection.write_text('export const MODEL_ASSETS=' + json.dumps(manifest, separators=(',', ':')) + ';\nexport const NATIVE_REGISTRY=' + json.dumps(public_registry, separators=(',', ':')) + ';\n')
+try:
+    bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--inject:' + str(injection), '--define:PROTECTION_ACCESS_REQUIRED=' + ('true' if require_access else 'false'), '--define:PROTECTION_API_PREFIX=' + json.dumps(os.environ.get('WT_PROTECTION_API_PREFIX', site_settings['apiPrefix'])), '--define:NATIVE_WORKER_FILE=' + json.dumps('./' + native_name), '--define:NATIVE_WASM_FILE=' + json.dumps(wasm_name), '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:GARAGE_ARCHIVE=' + json.dumps(garage_name)])
+finally:
+    injection.unlink(missing_ok=True)
 viewer = asset('viewer', 'js', bundle)
 html = (here / 'index.html').read_text().replace('</style>', (here / 'game-panel.css').read_text() + '</style>')
 default_target = native_registry['targets'][native_registry['defaultVehicleId']]
 html = html.replace('豹 2A4', html_utils.escape(default_target['name'])).replace('germ_leopard_2a4', default_target['id'])
+if require_access:
+    html = html.replace('href="../"', 'href="' + html_utils.escape(site_settings['workbenchUrl'] + '#/weakpoints', quote=True) + '"').replace('防护分析 —', '击毁分析 —')
 font = asset('font', 'ttf', (here.parent.parent / 'src/assets/FiraSansCondensed-Regular.ttf').read_bytes())
 html = html.replace('<style>', '<style>@font-face{font-family:"Fira Sans Condensed";src:url("./' + font + '") format("truetype");font-display:swap}')
 html = re.sub(r'<style>(.*?)</style>', lambda match: '<link rel="stylesheet" href="./' + asset('panel','css',match[1].encode()) + '">', html, flags=re.S)
@@ -81,6 +106,7 @@ html = re.sub(r'<script(?: id="logic")?>(.*?)</script>', lambda match: '<script 
 (output / 'index.html').write_text(html.replace('</html>', f'<script defer src="./{viewer}"></script></html>'))
 emitted.append('index.html')
 report = {'schema': 1, 'git': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=here, text=True).strip(),
+          'accessRequired': require_access,
           'sourceDataSha256': hashlib.sha256(Path(sys.argv[3]).read_bytes()).hexdigest() if len(sys.argv) > 3 else None,
           'nativeRegistrySha256': hashlib.sha256(native_registry_bytes).hexdigest(),
           'files': [

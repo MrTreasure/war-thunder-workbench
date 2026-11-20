@@ -9,12 +9,18 @@ import { attachAnalysis } from "./analysis.js";
 import { decodeGarage, garagePlacement } from "./garage.mjs";
 import { attachResourceManager } from "./resource-manager.mjs";
 import { configureLighting, createQualityRenderer, useEnhancedRendering, captureGarageEnvironment } from "./render-quality.mjs";
-import nativeRegistry from "../../data/protection-native-registry.json";
+import { authorizeProtection, returnToWeakpoints } from "./protection-access.mjs";
 import { createNativeLoader, nativeExterior, nativeInterior } from "./native-models.js";
 
-const registry = { ...nativeRegistry, wasm: NATIVE_WASM_FILE };
+async function boot() {
+const nativeRegistry = NATIVE_REGISTRY;
+const registry = { ...nativeRegistry, targets: { ...nativeRegistry.targets }, wasm: NATIVE_WASM_FILE };
 const requestedTarget = new URL(location.href).searchParams.get("vehicle");
 const targetId = Object.hasOwn(registry.targets, requestedTarget) ? requestedTarget : registry.defaultVehicleId;
+if (PROTECTION_ACCESS_REQUIRED) {
+  const data = await authorizeProtection(targetId, document.querySelector("#loading-text"), registry.targets[targetId], MODEL_ASSETS);
+  registry.targets[targetId] = { ...registry.targets[targetId], data };
+}
 const selectedTarget = registry.targets[targetId];
 document.querySelector("header h1").textContent = `防护分析 — ${selectedTarget.name}`;
 document.querySelector("header p").remove();
@@ -24,7 +30,7 @@ document.querySelector("#poster").alt = `${selectedTarget.name}，正在载入�
 document.querySelector("footer > a").href = selectedTarget.data.display.wikiUrl;
 
 const stage = document.querySelector("#stage");
-attachResourceManager(MODEL_ASSETS, registry, targetId);
+attachResourceManager(MODEL_ASSETS, registry, targetId, PROTECTION_ACCESS_REQUIRED ? { onSelect: returnToWeakpoints } : {});
 const status = document.querySelector("#model-status");
 const loading = document.querySelector("#model-loading"),
   loadingText = document.querySelector("#loading-text"),
@@ -111,9 +117,9 @@ async function openModel() {
   let shadowDirty = true;
   const base = new URL(".", document.baseURI),
     quality = document.querySelector("#render-quality");
-  let initialDetail = false;
-  try { initialDetail = localStorage.getItem("wt-protection-quality-v1") === "detail"; } catch {}
-  quality.value = initialDetail ? "detail" : "smooth";
+  const initialDetail = true;
+  quality.value = "detail";
+  quality.hidden = true;
   const loadNative = createNativeLoader(registry, MODEL_ASSETS, base, phase);
   const decoded = await loadNative(targetId, initialDetail);
   metrics.quality = initialDetail ? "LOD 0 / 原始贴图 2048" : "LOD 1 / 基础贴图";
@@ -122,7 +128,7 @@ async function openModel() {
   const data = decoded.data;
   const nativeOptions = { software, anisotropy: software ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy()) };
   const exterior = new THREE.Group();
-  let activeModel = nativeExterior(decoded, nativeOptions);
+  const activeModel = nativeExterior(decoded, nativeOptions);
   exterior.add(activeModel);
   const motion = nativeExterior(decoded, { ...nativeOptions, motion: true, sharedMaterials: activeModel });
   function bindMotionMaterials(root) {
@@ -185,8 +191,7 @@ async function openModel() {
   scene.add(grid);
   let ready = false,
     interacting = false,
-    dynamic = false,
-    resourceQuality = initialDetail ? "detail" : "smooth";
+    dynamic = false;
   const mainScheduler = createRenderScheduler(() => {
     if (!ready) return;
     const t = performance.now();
@@ -335,48 +340,6 @@ async function openModel() {
     }
     textures.forEach((t) => t.dispose());
   }
-  quality.disabled = false;
-  quality.onchange = async () => {
-    const next = quality.value;
-    if (next === resourceQuality) {
-      resize();
-      return;
-    }
-    quality.disabled = true;
-    loading.hidden = false;
-    try {
-      const nextModel = nativeExterior(await loadNative(targetId, next === "detail"), nativeOptions);
-      const previous = activeModel;
-      bindMotionMaterials(nextModel);
-      exterior.remove(previous);
-      exterior.add(nextModel);
-      await renderer.compileAsync(scene, camera);
-      activeModel = nextModel;
-      shadowDirty = true;
-      activeModel.visible = !motion.visible;
-      disposeModel(previous);
-      resourceQuality = next;
-      resourceStats(activeModel);
-      metrics.quality = next === "detail" ? "LOD 0 / 原始贴图 2048" : "LOD 1 / 基础贴图";
-      try {
-        localStorage.setItem("wt-protection-quality-v1", next);
-      } catch {}
-      resize();
-      await paint();
-      loading.hidden = true;
-    } catch {
-      quality.value = resourceQuality;
-      phase("画质资源加载失败，请重新选择重试");
-    } finally {
-      quality.disabled = false;
-    }
-  };
-  try {
-    if (localStorage.getItem("wt-protection-quality-v1") === "detail") {
-      quality.value = "detail";
-      void quality.onchange();
-    }
-  } catch {}
   const turn = document.querySelector("#turn"),
     home = document.querySelector("#reset");
   turn.disabled = home.disabled = false;
@@ -475,4 +438,11 @@ async function openModel() {
 openModel().catch((error) => {
   phase("模型加载失败，请刷新重试", undefined, undefined, error.message);
   status.textContent = "3D 加载失败，现显示官方外观图。";
+});
+
+}
+boot().catch(error => {
+  document.querySelector("#loading-text").textContent = error.message || "无法进入击毁分析，请从弱点页重试。";
+  document.querySelector("#loading-meter").hidden = true;
+  document.querySelector("#poster").hidden = true;
 });

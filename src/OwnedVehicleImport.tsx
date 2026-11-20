@@ -1,4 +1,4 @@
-import { statsAvailableRequests } from "./player-stats-api";
+import { statsGoldBalanceLabel } from "./player-stats-api";
 import { useEffect, useRef, useState } from "react";
 import { statsDate, statsRequest } from "./player-stats-api";
 import type { PlayerCandidate, PlayerProfile } from "./player-stats-api";
@@ -66,14 +66,7 @@ export function OwnedVehicleImport({
       }
     }
   }
-  const available = session ? statsAvailableRequests(session, "valuation") : 0;
-  const remaining = !session
-    ? "—"
-    : available === null
-      ? "不限次"
-      : available === 0
-        ? "今日额度已达上限"
-        : `${available} 次`;
+  const remaining = statsGoldBalanceLabel(session);
   return (
     <div className="vehicle-garage-import">
       <div className="vehicle-import-actions">
@@ -109,8 +102,8 @@ export function OwnedVehicleImport({
       {open && (
         <div className="vehicle-import-panel">
           <p className="calc-note">
-            优先使用账号估值每日免费次数，用完后扣额外点数。可用次数 {remaining}
-            ；失败不扣。搜索使用战绩查询额度，命中查询缓存不扣次。仅应用于当前国别和军种，包含未出战载具；导入后恢复自动等级计算，目标已研进度归零。
+            本次导入按估值规则消耗金鹰。可用金鹰 {remaining}
+            ；失败不扣。搜索按战绩查询规则消耗金鹰，命中查询缓存不扣金鹰。仅应用于当前国别和军种，包含未出战载具；导入后恢复自动等级计算，目标已研进度归零。
           </p>
           <label className="calc-field">
             游戏昵称

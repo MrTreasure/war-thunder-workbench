@@ -45,15 +45,16 @@ export function createResourceManager(manifest, openDirectory = openModelDirecto
   return { list, remove, clear };
 }
 
-export function attachResourceManager(manifest, registry, selectedId) {
+export function attachResourceManager(manifest, registry, selectedId, { onSelect } = {}) {
   const manager = createResourceManager(manifest);
   const details = document.createElement("details");
   details.className = "resource-manager";
-  details.innerHTML = '<summary>载具与资源</summary><section class="resource-manager-panel" aria-label="载具切换与资源管理"><h2>载具与资源</h2><p class="resource-total" role="status">读取缓存中…</p><div class="vehicle-resource-list"></div><details class="resource-file-details"><summary>缓存文件明细</summary><div class="resource-list"></div></details><div class="resource-actions"><button type="button" data-refresh>刷新</button><button type="button" data-clear>清理全部缓存</button></div><p class="resource-note">下载大小包含该画质所需的原始模型与贴图。共享资源只需下载一次；清理本车保留共享资源及车库。全部清理只影响防护分析缓存。</p></section>';
+  details.innerHTML = '<summary>载具与资源</summary><section class="resource-manager-panel" aria-label="载具切换与资源管理"><h2>载具与资源</h2><p class="resource-total" role="status">读取缓存中…</p><label>搜索载具 <input type="search" data-search placeholder="名称或型号" /></label><div class="vehicle-resource-list"></div><div class="resource-actions"><button type="button" data-previous>上一页</button><output data-page></output><button type="button" data-next>下一页</button></div><details class="resource-file-details"><summary>缓存文件明细</summary><div class="resource-list"></div></details><div class="resource-actions"><button type="button" data-refresh>刷新</button><button type="button" data-clear>清理全部缓存</button></div><p class="resource-note">下载大小包含该画质所需的原始模型与贴图。共享资源只需下载一次；清理本车保留共享资源及车库。全部清理只影响防护分析缓存。</p></section>';
   document.querySelector("header").append(details);
   const total = details.querySelector(".resource-total"), list = details.querySelector(".resource-list"),
     clear = details.querySelector("[data-clear]"), refresh = details.querySelector("[data-refresh]");
-  let busy = false, revision = 0;
+  let busy = false, revision = 0, page = 0;
+  const search = details.querySelector("[data-search]"), previous = details.querySelector("[data-previous]"), next = details.querySelector("[data-next]");
   const size = bytes => `${(bytes / 1048576).toFixed(2)} MiB`;
   async function render(message = "") {
     const token = ++revision;
@@ -65,7 +66,13 @@ export function attachResourceManager(manifest, registry, selectedId) {
     clear.disabled = busy || !state.available || !state.files.length;
     const vehicles = details.querySelector(".vehicle-resource-list");
     vehicles.replaceChildren();
-    for (const group of vehicleResourceGroups(registry, manifest, state.files)) {
+    const query = search.value.trim().toLowerCase();
+    const groups = vehicleResourceGroups(registry, manifest, state.files).filter(group => `${group.target.name} ${group.target.id}`.toLowerCase().includes(query));
+    const pages = Math.max(1, Math.ceil(groups.length / 12));
+    page = Math.min(page, pages - 1);
+    previous.disabled = busy || page === 0; next.disabled = busy || page + 1 >= pages;
+    details.querySelector("[data-page]").textContent = `${page + 1} / ${pages} · ${groups.length} 辆`;
+    for (const group of groups.slice(page * 12, (page + 1) * 12)) {
       const { target } = group, current = target.id === selectedId;
       const card = document.createElement("article"); card.className = "vehicle-resource-card"; card.dataset.current = String(current);
       const thumbnail = document.createElement("img");
@@ -74,12 +81,15 @@ export function attachResourceManager(manifest, registry, selectedId) {
       const heading = document.createElement("h3"); heading.textContent = target.name;
       const badge = document.createElement("span"); badge.className = "vehicle-resource-badge"; badge.textContent = current ? "当前载具" : "可分析";
       const amounts = document.createElement("p"); amounts.className = "vehicle-resource-sizes";
-      amounts.textContent = `基础下载 ${size(group.baseBytes)} · 高清下载 ${size(group.highBytes)}`;
+      amounts.textContent = `高清资源 ${size(group.highBytes)}`;
       const cached = document.createElement("p"); cached.className = "vehicle-resource-cached";
       cached.textContent = state.available ? `本车缓存 ${size(group.cachedBytes)} · 共享 ${size(group.sharedBytes)}` : "本地缓存不可用";
       const actions = document.createElement("div"); actions.className = "vehicle-resource-actions";
       const select = document.createElement("button"); select.type = "button"; select.textContent = current ? "正在展示" : "切换载具"; select.disabled = current || busy;
-      select.onclick = () => { const url = new URL(location.href); url.searchParams.set("vehicle", target.id); location.assign(url); };
+      select.onclick = () => {
+        if (onSelect) { onSelect(target.id); return; }
+        const url = new URL(location.href); url.searchParams.set("vehicle", target.id); location.assign(url);
+      };
       const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "清理本车"; remove.disabled = busy || !group.clearNames.length;
       remove.setAttribute("aria-label", `清理${target.name}专属缓存`);
       remove.onclick = () => mutate(async () => { for (const name of group.clearNames) await manager.remove(name); }, `${target.name}专属缓存已清理。 `);
@@ -112,6 +122,9 @@ export function attachResourceManager(manifest, registry, selectedId) {
     try { await render(); } catch { total.textContent = "读取缓存失败，请重试。"; }
   }
   details.ontoggle = () => { if (details.open) void reload(); };
+  search.oninput = () => { page = 0; void reload(); };
+  previous.onclick = () => { page = Math.max(0, page - 1); void reload(); };
+  next.onclick = () => { page++; void reload(); };
   refresh.onclick = reload;
   clear.onclick = () => mutate(() => manager.clear(), "已清理。 ");
   details.addEventListener("keydown", event => {
