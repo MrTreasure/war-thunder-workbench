@@ -9,6 +9,33 @@
   "guestGrant": 0,
   "analysis": {
     "dailyFreeVehicles": 2,
-    "additionalEntryCost": 5
+    "additionalEntryCost": 5,
+    "paidVehicleUnlimitedForDay": true
+  },
+  "qmuseRewards": {
+    "inviteUrl": "https://www.qmuse.cn/oauth-login?inviteCode=B0E123AB",
+    "rules": [
+      {
+        "id": "invite-registration",
+        "title": "通过邀请链接注册 QMuse",
+        "amount": 20,
+        "identifier": "UID",
+        "condition": "通过指定邀请链接注册，经人工核验邀请关系后发放。"
+      },
+      {
+        "id": "published-app",
+        "title": "创作并发布网页或游戏应用",
+        "amount": 10,
+        "identifier": "应用 ID",
+        "condition": "每个由你创作并发布的网页或游戏应用，经人工审核后发放。"
+      },
+      {
+        "id": "community-miniapp",
+        "title": "创作小程序并发布到社区",
+        "amount": 20,
+        "identifier": "应用 ID",
+        "condition": "每个由你创作并发布到 QMuse 社区的小程序，经人工审核后发放。"
+      }
+    ]
   }
 }

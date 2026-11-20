@@ -9,7 +9,7 @@ import { attachAnalysis } from "./analysis.js";
 import { decodeGarage, garagePlacement } from "./garage.mjs";
 import { attachResourceManager } from "./resource-manager.mjs";
 import { configureLighting, createQualityRenderer, useEnhancedRendering, captureGarageEnvironment } from "./render-quality.mjs";
-import { authorizeProtection, returnToWeakpoints } from "./protection-access.mjs";
+import { authorizeProtection, switchLoadedVehicle } from "./protection-access.mjs";
 import { createNativeLoader, nativeExterior, nativeInterior } from "./native-models.js";
 
 import { attachLoadingProgress } from "./loading-progress.mjs";
@@ -35,7 +35,7 @@ document.querySelector("#poster").alt = `${selectedTarget.name}，正在载入�
 document.querySelector("footer > a").href = selectedTarget.data.display.wikiUrl;
 
 const stage = document.querySelector("#stage");
-attachResourceManager(MODEL_ASSETS, registry, targetId, PROTECTION_ACCESS_REQUIRED ? { onSelect: returnToWeakpoints } : {});
+attachResourceManager(MODEL_ASSETS, registry, targetId, PROTECTION_ACCESS_REQUIRED ? { onSelect: switchLoadedVehicle } : {});
 const status = document.querySelector("#model-status");
 const loading = document.querySelector("#model-loading"),
   loadingText = document.querySelector("#loading-text"),
@@ -450,6 +450,9 @@ openModel().catch((error) => {
 boot().catch(error => {
   loadProgress?.fail(error.message);
   document.querySelector("#loading-text").textContent = error.message || "无法进入击毁分析，请从弱点页重试。";
+  const link = document.createElement("a"); link.textContent = "返回工作台登录 / 获取查询点";
+  link.href = "https://render.mrtreasure.cc/war-thunder-trees/#/weakpoints"; link.className = "analysis-login-link";
+  document.querySelector("#model-loading").append(link);
   document.querySelector("#loading-meter").hidden = true;
   document.querySelector("#poster").hidden = true;
 });

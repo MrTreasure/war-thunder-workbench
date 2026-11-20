@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { vehicleResourceGroups } from "../../previews/protection-result/vehicle-resources.mjs";
+import { vehicleResourceGroups, loadedVehicleIds } from "../../previews/protection-result/vehicle-resources.mjs";
 
 test("vehicle resource sizes deduplicate shared dependencies and cleanup keeps shared files", () => {
   const target = id => ({ id, pack: id, descriptor: "descriptor", textureNames: [id, "shared"], textures: {
@@ -14,4 +14,11 @@ test("vehicle resource sizes deduplicate shared dependencies and cleanup keeps s
   assert.equal(a.cachedBytes, 30); assert.equal(a.sharedBytes, 20);
   assert.deepEqual(a.clearNames, ["a", "a-base", "native-decoded-a-base.hash.bin"]);
   assert.deepEqual(b.clearNames, ["b"]);
+});
+
+test("resource shelf contains only the active vehicle and cached decoded vehicles", () => {
+  const registry = { targets: { current: {}, cached: {}, unloaded: {} } };
+  const files = ["native-decoded-cached-hq.0123456789abcdef.bin", "native-decoded-unknown-hq.0123456789abcdef.bin", "native-shared.0123456789abcdef.bin"].map(name => ({ name }));
+  assert.deepEqual([...loadedVehicleIds(registry, files, "current")].sort(), ["cached", "current"]);
+  assert.deepEqual([...loadedVehicleIds(registry, [], "current")], ["current"]);
 });

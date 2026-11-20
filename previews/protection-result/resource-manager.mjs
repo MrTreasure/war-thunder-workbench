@@ -1,6 +1,6 @@
 import { openModelDirectory } from "./model-cache.mjs";
 import { invalidateCacheWrites, withResourceLock } from "./resource-storage.mjs";
-import { vehicleResourceGroups } from "./vehicle-resources.mjs";
+import { vehicleResourceGroups, loadedVehicleIds } from "./vehicle-resources.mjs";
 const owned = name => /^(?:leopard-2a4(?:-hd)?|garage)\.[a-f0-9]{16}\.zip$/.test(name) || /^native-[a-z0-9_-]+\.[a-f0-9]{16}\.(?:bin|wasm)$/.test(name);
 const prefix = name => name.replace(/\.[a-f0-9]{16}\.(?:zip|bin|wasm)$/, "");
 export function createResourceManager(manifest, openDirectory = openModelDirectory) {
@@ -67,7 +67,8 @@ export function attachResourceManager(manifest, registry, selectedId, { onSelect
     const vehicles = details.querySelector(".vehicle-resource-list");
     vehicles.replaceChildren();
     const query = search.value.trim().toLowerCase();
-    const groups = vehicleResourceGroups(registry, manifest, state.files).filter(group => `${group.target.name} ${group.target.id}`.toLowerCase().includes(query));
+    const loadedVehicles = loadedVehicleIds(registry, state.files, selectedId);
+    const groups = vehicleResourceGroups(registry, manifest, state.files).filter(group => loadedVehicles.has(group.target.id)).filter(group => `${group.target.name} ${group.target.id}`.toLowerCase().includes(query));
     const pages = Math.max(1, Math.ceil(groups.length / 12));
     page = Math.min(page, pages - 1);
     previous.disabled = busy || page === 0; next.disabled = busy || page + 1 >= pages;
@@ -79,7 +80,7 @@ export function attachResourceManager(manifest, registry, selectedId, { onSelect
       thumbnail.src = `https://static.encyclopedia.warthunder.com/images/${target.id}.png`;
       thumbnail.alt = target.name; thumbnail.width = 128; thumbnail.height = 72; thumbnail.loading = "lazy";
       const heading = document.createElement("h3"); heading.textContent = target.name;
-      const badge = document.createElement("span"); badge.className = "vehicle-resource-badge"; badge.textContent = current ? "当前载具" : "可分析";
+      const badge = document.createElement("span"); badge.className = "vehicle-resource-badge"; badge.textContent = current ? "当前载具" : "已加载";
       const amounts = document.createElement("p"); amounts.className = "vehicle-resource-sizes";
       amounts.textContent = `高清资源 ${size(group.highBytes)}`;
       const cached = document.createElement("p"); cached.className = "vehicle-resource-cached";

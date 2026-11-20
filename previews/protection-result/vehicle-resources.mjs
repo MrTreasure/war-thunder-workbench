@@ -25,3 +25,9 @@ export function vehicleResourceGroups(registry, manifest, files) {
   }
   return groups;
 }
+
+export function loadedVehicleIds(registry, files, selectedId) {
+  const ids = new Set(files.map(file => /^native-decoded-([a-z0-9_]+)-(?:hq|base)\.[a-f0-9]{16}\.bin$/.exec(file.name)?.[1]).filter(id => id && registry.targets[id]));
+  if (registry.targets[selectedId]) ids.add(selectedId);
+  return ids;
+}

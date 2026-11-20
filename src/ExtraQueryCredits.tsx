@@ -40,7 +40,7 @@ export function ExtraQueryCredits({ session, refresh }: {
         <div><dt>新查询</dt><dd>{credits?.costs?.query ?? "—"} 金鹰／次</dd></div>
         <div><dt>新战报</dt><dd>{credits?.costs?.report ?? "—"} 金鹰／次</dd></div>
         <div><dt>账号估值</dt><dd>{credits?.costs?.valuation ?? "—"} 金鹰／次</dd></div>
-        <div><dt>额外击毁分析跳转</dt><dd>{goldenEagles.analysis.additionalEntryCost} 金鹰／次</dd></div>
+        <div><dt>额外载具当日解锁</dt><dd>{goldenEagles.analysis.additionalEntryCost} 查询点／辆</dd></div>
       </dl>
       {session.gold?.preview && <p>预览金鹰独立记录，不影响正式账号余额。</p>}
       <button type="button" onClick={() => { setOpen(false); setAcquisitionOpen(true); }}>获取更多查询金鹰</button>
