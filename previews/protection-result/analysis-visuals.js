@@ -14,6 +14,24 @@ export function createAnalysisVisuals({
   onPlayback = () => {},
 }) {
   const xrays = new THREE.Group();
+  const ghost = new THREE.Group();
+  function refreshGhost() {
+    ghost.traverse((object) => { if (object.isMesh) object.material.dispose(); });
+    ghost.clear();
+    for (const child of model.children) ghost.add(child.clone(true));
+    ghost.traverse((object) => {
+      if (!object.isMesh) return;
+      const original = object.material;
+      object.material = new THREE.MeshBasicMaterial({
+        map: original.map ?? null,
+        color: new THREE.Color(0xa9b9bd),
+        transparent: true, opacity: 0.14, depthWrite: false,
+        alphaTest: original.alphaTest ?? 0,
+        side: THREE.FrontSide,
+      });
+      object.renderOrder = 3;
+    });
+  }
   const positions = [],
     indices = [],
     armorColors = [];
@@ -50,7 +68,7 @@ export function createAnalysisVisuals({
     new THREE.MeshBasicMaterial({
       color: 0x879da8,
       transparent: true,
-      opacity: 0.09,
+      opacity: 0.04,
       depthWrite: false,
     }),
   );
@@ -59,7 +77,7 @@ export function createAnalysisVisuals({
     new THREE.LineBasicMaterial({
       color: 0xa6b6c0,
       transparent: true,
-      opacity: 0.15,
+      opacity: 0.24,
       depthWrite: false,
     }),
   );
@@ -108,7 +126,11 @@ export function createAnalysisVisuals({
   distributionModel.visible = false;
   scene.add(distributionModel);
   let mapTexture = null, mapVisible = false;
-  xrays.add(interior.mesh, shell, edges);
+  const interiorEdges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(interior.mesh.geometry, 50),
+    new THREE.LineBasicMaterial({ color: 0xc8dae1, transparent: true, opacity: 0.18, depthWrite: false }),
+  );
+  xrays.add(interior.mesh, interiorEdges, shell, edges, ghost);
   scene.add(xrays);
   xrays.visible = false;
   const pointer = new THREE.ArrowHelper(
@@ -178,6 +200,7 @@ export function createAnalysisVisuals({
   function setMode(mode) {
     if (mode === viewMode) return;
     viewMode = mode;
+    if (mode === "internal") refreshGhost();
     xrays.visible = mode === "internal";
     armor.visible = mode === "armor";
     model.visible = mode !== "internal";

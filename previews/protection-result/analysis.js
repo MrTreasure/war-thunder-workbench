@@ -23,7 +23,7 @@ export function attachAnalysis({
     host = document.createElement("aside");
   host.className = "analysis-controls";
   host.inert = true;
-  host.innerHTML = `<div class="panel-heading"><h2>防护分析</h2><button id="panel-fold" aria-expanded="true" aria-label="折叠分析面板">−</button></div><div class="panel-body"><div class="field-heading">攻击条件</div><label>炮弹<select id="analysis-shell"></select></label><label>距离 <span class="distance-unit">米</span><div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"></div></label><div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div><div class="panel-separator"></div><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><label>着色依据<select id="map-criterion"><option value="path">完整穿行路径</option><option value="entry">仅首个接触组（调试）</option></select></label><p id="map-progress" role="status">按当前视角、炮弹与距离计算；假设未发生跳弹</p><div class="map-legend"><span class="green">路径通过</span><span class="red">被阻挡</span><span class="gray">未知</span></div><label>载具视图<select id="view-mode"><option value="exterior">外观</option><option value="armor">装甲</option><option value="internal">内构</option></select></label><p id="view-description">原始外观模型</p><label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label><label class="check-row"><input id="fragment-preview" type="checkbox">破片范围推演（实验）</label><label>破片起点<select id="fragment-source" disabled><option value="">发射后选择穿透层</option></select></label><p class="analysis-note">使用原始破片分区，线段遇首个表面停止；不计算穿越、伤害或真实随机分布。</p><div class="panel-separator"></div><button id="simulate-shot" aria-pressed="false">模拟发射</button><button id="analysis-center" disabled>向画面中心发射</button><div class="secondary-actions"><button id="replay-shot" disabled>重播命中</button><button id="clear-shot">清除命中</button><button id="view-shot" disabled>侧看弹道</button></div><div class="shot-playback" hidden><button id="pause-shot" aria-label="暂停或继续回放">暂停</button><input id="shot-time" type="range" min="0" max="1000" step="1" value="0" aria-label="命中回放进度"><output id="shot-time-label">慢放示意</output></div><output id="analysis-status" aria-live="polite">拖动旋转，悬停查看；开启模拟发射后点击开炮。</output><details class="shot-details"><summary>命中路径与部件</summary><div id="analysis-parts">尚未发射</div></details><p class="analysis-note">透视显示游戏原始 X-ray 内部模型；两个油箱按原始碰撞体积显示。红色仅表示计算路径相交，不代表部件损毁；火花为命中动画示意。</p><details id="performance-details"><summary>性能信息</summary><pre id="performance-info"></pre></details></div>`;
+  host.innerHTML = `<div class="panel-heading"><h2>防护分析</h2><button id="panel-fold" aria-expanded="true" aria-label="折叠分析面板">−</button></div><div class="panel-body"><div class="field-heading">攻击条件</div><label>炮弹<select id="analysis-shell"></select></label><label>距离 <span class="distance-unit">米</span><div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"></div></label><div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div><div class="panel-separator"></div><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><p class="analysis-note">着色依据：完整穿行路径</p><p id="map-progress" role="status">按当前视角、炮弹与距离计算；假设未发生跳弹</p><div class="map-legend"><span class="green">路径通过</span><span class="red">被阻挡</span><span class="gray">未知</span></div><label>载具视图<select id="view-mode"><option value="exterior">外观</option><option value="armor">装甲</option><option value="internal">内构</option></select></label><p id="view-description">原始外观模型</p><label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label><label class="check-row"><input id="fragment-preview" type="checkbox">破片范围推演（实验）</label><label>破片起点<select id="fragment-source" disabled><option value="">发射后选择穿透层</option></select></label><p class="analysis-note">使用原始破片分区，线段遇首个表面停止；不计算穿越、伤害或真实随机分布。</p><div class="panel-separator"></div><button id="simulate-shot" aria-pressed="false">模拟发射</button><button id="analysis-center" disabled>向画面中心发射</button><div class="secondary-actions"><button id="replay-shot" disabled>重播命中</button><button id="clear-shot">清除命中</button><button id="view-shot" disabled>侧看弹道</button></div><div class="shot-playback" hidden><button id="pause-shot" aria-label="暂停或继续回放">暂停</button><input id="shot-time" type="range" min="0" max="1000" step="1" value="0" aria-label="命中回放进度"><output id="shot-time-label">慢放示意</output></div><output id="analysis-status" aria-live="polite">拖动旋转，悬停查看；开启模拟发射后点击开炮。</output><details class="shot-details"><summary>命中路径与部件</summary><div id="analysis-parts">尚未发射</div></details><p class="analysis-note">透视显示游戏原始 X-ray 内部模型；两个油箱按原始碰撞体积显示。红色仅表示计算路径相交，不代表部件损毁；火花为命中动画示意。</p><details id="performance-details"><summary>性能信息</summary><pre id="performance-info"></pre></details></div>`;
   document.querySelector("main").append(host);
   const $ = (s) => host.querySelector(s),
     select = $("#analysis-shell"),
@@ -33,7 +33,6 @@ export function attachAnalysis({
     parts = $("#analysis-parts"),
     mapButton = $("#protection-map"),
     progress = $("#map-progress"),
-    criterion = $("#map-criterion"),
     viewMode = $("#view-mode");
   const overlay = document.createElement("canvas");
   overlay.className = "protection-overlay";
@@ -204,7 +203,7 @@ export function attachAnalysis({
   }
   viewMode.parentElement.after(viewTabs);
   function conditions() {
-    return { shell: select.value, distance: distance.valueAsNumber, criterion: criterion.value, fragments: $("#fragment-preview").checked };
+    return { shell: select.value, distance: distance.valueAsNumber, criterion: "path", fragments: $("#fragment-preview").checked };
   }
   function valid() {
     return distance.checkValidity() && Number.isFinite(distance.valueAsNumber)
@@ -330,7 +329,7 @@ export function attachAnalysis({
       hideAim();
       return;
     }
-    const verdict = payload.verdicts[criterion.value];
+    const verdict = payload.verdicts.path;
     const bounds = stage.getBoundingClientRect(),
       x = request.x * bounds.width,
       y = request.y * bounds.height;
@@ -356,7 +355,7 @@ export function attachAnalysis({
       `入射角：${first.incidenceDegrees.toFixed(1)}°`,
       `相对车体方位：${azimuth.toFixed(1)}°`,
       firstLayer ? `首组等效阻力：${firstLayer.required.toFixed(0)} 毫米` : "首组防护缺少完整输入",
-      `判读：${criterion.value === "entry" ? "首个装甲接触组" : "完整穿行路径"}`,
+      "判读：完整穿行路径",
     ];
     if (!armorMode && analysis.status === "stopped" && firstLayer?.penetrated) lines.push("后续路径被装甲阻挡");
     if (!armorMode && analysis.status === "unsupported") lines.push("后续路径存在待核对部件");
@@ -448,7 +447,7 @@ export function attachAnalysis({
     report.hidden = false;
     report.replaceChildren();
     const heading = document.createElement("h3");
-    heading.textContent = "人员与设备 · 直击预测";
+    heading.textContent = "本次命中结果";
     const close = document.createElement("button");
     close.textContent = "×";
     close.setAttribute("aria-label", "关闭命中报告");
@@ -456,6 +455,17 @@ export function attachAnalysis({
       report.hidden = true;
     };
     report.append(close, heading);
+    const destruction = document.createElement("p");
+    destruction.className = "damage-verdict";
+    destruction.textContent = a.status === "miss"
+      ? "本发未命中载具。"
+      : "是否击毁：尚不能判定。部件扣血与乘员失能计算未接入。";
+    report.append(destruction);
+    const contactSummary = document.createElement("p");
+    contactSummary.textContent = payload.internals.length
+      ? `直接命中部件：${[...new Set(payload.internals.map((name) => data.parts[name].label))].join("、")}`
+      : "本次路径未记录内部部件直接命中。";
+    report.append(contactSummary);
     const hitNames = new Set(payload.internals);
     const fragmentNames = new Set(payload.fragments?.contacts ?? []);
     const rows = Object.entries(data.parts).filter(
@@ -605,11 +615,6 @@ export function attachAnalysis({
   };
   $("#fragment-preview").onchange = changed;
   select.onchange = changed;
-  criterion.onchange = () => {
-    $(".map-legend .green").textContent = criterion.value === "entry" ? "首组已穿" : "路径通过";
-    invalidate();
-    scheduleMap();
-  };
   distance.oninput = () => {
     if (valid()) slider.value = distance.value;
     changed();
