@@ -1,0 +1,1019 @@
+{
+  "clientVersion": "2.61.0.11",
+  "binarySha256": "e0ee2777618c4c4ffec7b264fa2b9bedd1150b23a0067568bdc086d2928f1bd6",
+  "scope": "isolated candidate health reduction; does not replicate server/application guards or projectile damage calculation",
+  "rva": [
+    "0xcc11b3",
+    "0xcc1222"
+  ],
+  "cases": [
+    {
+      "maxHp": 40,
+      "healthUnits": 0,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 0,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 0,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 1639,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 0,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 32768,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 0,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 0,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 0,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 1,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 1
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 1,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 1,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 1639,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 1,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 32768,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 1,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 1,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 1,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 32768,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 32768
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 32768,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 32767
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 32768,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 1639,
+        "healthUnits": 31129
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 32768,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 32768,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 32768,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 32768,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 32768,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 65535,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 65535
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 65535,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 65534
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 65535,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 1639,
+        "healthUnits": 63896
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 65535,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 32768,
+        "healthUnits": 32767
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 65535,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 65535,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 40,
+      "healthUnits": 65535,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 0,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 0,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 0,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 656,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 0,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 13107,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 0,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 26214,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 0,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 0,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 1,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 1
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 1,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 1,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 656,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 1,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 13107,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 1,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 26214,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 1,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 1,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 32768,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 32768
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 32768,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 32767
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 32768,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 656,
+        "healthUnits": 32112
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 32768,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 13107,
+        "healthUnits": 19661
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 32768,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 26214,
+        "healthUnits": 6554
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 32768,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 32768,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 65535,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 65535
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 65535,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 65534
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 65535,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 656,
+        "healthUnits": 64879
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 65535,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 13107,
+        "healthUnits": 52428
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 65535,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 26214,
+        "healthUnits": 39321
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 65535,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 100,
+      "healthUnits": 65535,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 0,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 0,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 0,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 437,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 0,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 8738,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 0,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 17476,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 0,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 43690,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 0,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 1,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 1
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 1,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 1,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 437,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 1,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 8738,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 1,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 17476,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 1,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 43690,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 1,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 32768,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 32768
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 32768,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 32767
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 32768,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 437,
+        "healthUnits": 32331
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 32768,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 8738,
+        "healthUnits": 24030
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 32768,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 17476,
+        "healthUnits": 15292
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 32768,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 43690,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 32768,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 65535,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 65535
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 65535,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 65534
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 65535,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 437,
+        "healthUnits": 65098
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 65535,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 8738,
+        "healthUnits": 56797
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 65535,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 17476,
+        "healthUnits": 48059
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 65535,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 43690,
+        "healthUnits": 21845
+      }
+    },
+    {
+      "maxHp": 150,
+      "healthUnits": 65535,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 0,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 0,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 0,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 219,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 0,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 4369,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 0,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 8738,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 0,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 21845,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 0,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 1,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 1
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 1,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 1,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 219,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 1,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 4369,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 1,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 8738,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 1,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 21845,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 1,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 32768,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 32768
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 32768,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 32767
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 32768,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 219,
+        "healthUnits": 32549
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 32768,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 4369,
+        "healthUnits": 28399
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 32768,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 8738,
+        "healthUnits": 24030
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 32768,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 21845,
+        "healthUnits": 10923
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 32768,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 65535,
+      "damage": 0,
+      "expected": {
+        "damageUnits": 0,
+        "healthUnits": 65535
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 65535,
+      "damage": 1e-08,
+      "expected": {
+        "damageUnits": 1,
+        "healthUnits": 65534
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 65535,
+      "damage": 1,
+      "expected": {
+        "damageUnits": 219,
+        "healthUnits": 65316
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 65535,
+      "damage": 20,
+      "expected": {
+        "damageUnits": 4369,
+        "healthUnits": 61166
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 65535,
+      "damage": 40,
+      "expected": {
+        "damageUnits": 8738,
+        "healthUnits": 56797
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 65535,
+      "damage": 100,
+      "expected": {
+        "damageUnits": 21845,
+        "healthUnits": 43690
+      }
+    },
+    {
+      "maxHp": 300,
+      "healthUnits": 65535,
+      "damage": 1000,
+      "expected": {
+        "damageUnits": 65535,
+        "healthUnits": 0
+      }
+    }
+  ]
+}

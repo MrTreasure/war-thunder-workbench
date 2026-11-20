@@ -13,6 +13,17 @@ const data = JSON.parse(
   readFileSync(new URL("../../data/protection-analysis.json", import.meta.url)),
 );
 const engine = createProtectionEngine(data);
+test("resolved damage state is explicit and never infers whole-vehicle destruction", () => {
+  const input = { part: { healthUnits: 65535, maxHp: 100, damage: 100 },
+    crew: { total: 1, lost: 0, alive: 2, accumulated: 0, perMember: 40, minimum: 2, reserveCredit: 0 } };
+  const result = engine.advanceResolvedDamage(input);
+  assert.equal(result.part.healthUnits, 0);
+  assert.equal(result.crew.alive, 1);
+  assert.equal(result.crewDeathBranch, true);
+  assert.equal(result.vehicleDestroyed, null);
+  assert.equal(input.part.healthUnits, 65535);
+  assert.equal(engine.capabilities.hpDamage, false);
+});
 test("interior inspection skips external armor without requiring ammunition or penetration", () => {
   const ray = { origin: [15, 1.7, 0], direction: [-1, 0, 0] };
   const exterior = engine.inspect(ray);

@@ -1,0 +1,1098 @@
+{
+  "clientVersion": "2.61.0.11",
+  "binarySha256": "e0ee2777618c4c4ffec7b264fa2b9bedd1150b23a0067568bdc086d2928f1bd6",
+  "scope": "isolated native arithmetic with synthetic state; crew accessor stubbed for gate; not projectile-to-HP or final vehicle death parity",
+  "accumulatorRva": [
+    "0x3cc251",
+    "0x3cc302"
+  ],
+  "gateRva": [
+    "0x4820e0",
+    "0x482105",
+    "0x4821fd"
+  ],
+  "accumulation": [
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 0,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 0,
+        "alive": 4,
+        "accumulated": 0.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 0,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 0,
+        "alive": 4,
+        "accumulated": 20.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 0.1,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 0,
+        "alive": 4,
+        "accumulated": 0.10000000149011612
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 0.1,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 0,
+        "alive": 4,
+        "accumulated": 20.100000381469727
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 19,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 0,
+        "alive": 4,
+        "accumulated": 19.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 19,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 0,
+        "alive": 4,
+        "accumulated": 39.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 20,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 0,
+        "alive": 4,
+        "accumulated": 20.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 20,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 0.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 39.999,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 0,
+        "alive": 4,
+        "accumulated": 39.999000549316406
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 39.999,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 19.999000549316406
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 40,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 0.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 40,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 20.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 40.001,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 0.00099945068359375
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 40.001,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 20.000999450683594
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 80,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 40.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 80,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 60.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 1000,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 960.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 1000,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 980.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 0,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 0.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 0,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 20.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 0.1,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 0.10000000149011612
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 0.1,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 20.100000381469727
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 19,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 19.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 19,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 39.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 20,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 20.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 20,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 40.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 39.999,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 39.999000549316406
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 39.999,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 59.999000549316406
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 40,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 40.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 40,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 60.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 40.001,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 40.000999450683594
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 40.001,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 60.000999450683594
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 80,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 80.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 80,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 100.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 1000,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 1000.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 1,
+      "alive": 3,
+      "damage": 1000,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 1020.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 0,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 0.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 0,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 20.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 0.1,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 0.10000000149011612
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 0.1,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 20.100000381469727
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 19,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 19.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 19,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 39.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 20,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 20.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 20,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 2,
+        "alive": 2,
+        "accumulated": 0.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 39.999,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 0,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 39.999000549316406
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 39.999,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 2,
+        "alive": 2,
+        "accumulated": 19.999000549316406
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 40,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 2,
+        "alive": 2,
+        "accumulated": 0.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 40,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 2,
+        "alive": 2,
+        "accumulated": 20.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 40.001,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 2,
+        "alive": 2,
+        "accumulated": 0.00099945068359375
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 40.001,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 1,
+        "lost": 2,
+        "alive": 2,
+        "accumulated": 20.000999450683594
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 80,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 2,
+        "lost": 3,
+        "alive": 1,
+        "accumulated": 0.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 80,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 2,
+        "lost": 3,
+        "alive": 1,
+        "accumulated": 20.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 1000,
+      "accumulated": 0,
+      "perMember": 40,
+      "expected": {
+        "loss": 3,
+        "lost": 4,
+        "alive": 0,
+        "accumulated": 880.0
+      }
+    },
+    {
+      "total": 4,
+      "lost": 1,
+      "alive": 3,
+      "damage": 1000,
+      "accumulated": 20,
+      "perMember": 40,
+      "expected": {
+        "loss": 3,
+        "lost": 4,
+        "alive": 0,
+        "accumulated": 900.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 0,
+      "accumulated": 0,
+      "perMember": 0,
+      "expected": {
+        "loss": 0,
+        "lost": 0,
+        "alive": 4,
+        "accumulated": 0.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 1e-20,
+      "accumulated": 0,
+      "perMember": 1e-20,
+      "expected": {
+        "loss": 0,
+        "lost": 0,
+        "alive": 4,
+        "accumulated": 9.999999682655225e-21
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 4e-19,
+      "accumulated": 0,
+      "perMember": 4e-19,
+      "expected": {
+        "loss": 0,
+        "lost": 0,
+        "alive": 4,
+        "accumulated": 3.99999987306209e-19
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 5e-19,
+      "accumulated": 0,
+      "perMember": 5e-19,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 0.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 1,
+      "accumulated": 0,
+      "perMember": 1,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 0.0
+      }
+    },
+    {
+      "total": 1,
+      "lost": 0,
+      "alive": 4,
+      "damage": 100,
+      "accumulated": 0,
+      "perMember": 100,
+      "expected": {
+        "loss": 1,
+        "lost": 1,
+        "alive": 3,
+        "accumulated": 0.0
+      }
+    }
+  ],
+  "gate": [
+    {
+      "alive": 0,
+      "minimum": 1,
+      "reserveCredit": 0,
+      "expected": true
+    },
+    {
+      "alive": 0,
+      "minimum": 1,
+      "reserveCredit": 1,
+      "expected": true
+    },
+    {
+      "alive": 0,
+      "minimum": 2,
+      "reserveCredit": 0,
+      "expected": true
+    },
+    {
+      "alive": 0,
+      "minimum": 2,
+      "reserveCredit": 1,
+      "expected": true
+    },
+    {
+      "alive": 0,
+      "minimum": 3,
+      "reserveCredit": 0,
+      "expected": true
+    },
+    {
+      "alive": 0,
+      "minimum": 3,
+      "reserveCredit": 1,
+      "expected": true
+    },
+    {
+      "alive": 0,
+      "minimum": 4,
+      "reserveCredit": 0,
+      "expected": true
+    },
+    {
+      "alive": 0,
+      "minimum": 4,
+      "reserveCredit": 1,
+      "expected": true
+    },
+    {
+      "alive": 1,
+      "minimum": 1,
+      "reserveCredit": 0,
+      "expected": false
+    },
+    {
+      "alive": 1,
+      "minimum": 1,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 1,
+      "minimum": 2,
+      "reserveCredit": 0,
+      "expected": true
+    },
+    {
+      "alive": 1,
+      "minimum": 2,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 1,
+      "minimum": 3,
+      "reserveCredit": 0,
+      "expected": true
+    },
+    {
+      "alive": 1,
+      "minimum": 3,
+      "reserveCredit": 1,
+      "expected": true
+    },
+    {
+      "alive": 1,
+      "minimum": 4,
+      "reserveCredit": 0,
+      "expected": true
+    },
+    {
+      "alive": 1,
+      "minimum": 4,
+      "reserveCredit": 1,
+      "expected": true
+    },
+    {
+      "alive": 2,
+      "minimum": 1,
+      "reserveCredit": 0,
+      "expected": false
+    },
+    {
+      "alive": 2,
+      "minimum": 1,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 2,
+      "minimum": 2,
+      "reserveCredit": 0,
+      "expected": false
+    },
+    {
+      "alive": 2,
+      "minimum": 2,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 2,
+      "minimum": 3,
+      "reserveCredit": 0,
+      "expected": true
+    },
+    {
+      "alive": 2,
+      "minimum": 3,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 2,
+      "minimum": 4,
+      "reserveCredit": 0,
+      "expected": true
+    },
+    {
+      "alive": 2,
+      "minimum": 4,
+      "reserveCredit": 1,
+      "expected": true
+    },
+    {
+      "alive": 3,
+      "minimum": 1,
+      "reserveCredit": 0,
+      "expected": false
+    },
+    {
+      "alive": 3,
+      "minimum": 1,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 3,
+      "minimum": 2,
+      "reserveCredit": 0,
+      "expected": false
+    },
+    {
+      "alive": 3,
+      "minimum": 2,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 3,
+      "minimum": 3,
+      "reserveCredit": 0,
+      "expected": false
+    },
+    {
+      "alive": 3,
+      "minimum": 3,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 3,
+      "minimum": 4,
+      "reserveCredit": 0,
+      "expected": true
+    },
+    {
+      "alive": 3,
+      "minimum": 4,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 4,
+      "minimum": 1,
+      "reserveCredit": 0,
+      "expected": false
+    },
+    {
+      "alive": 4,
+      "minimum": 1,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 4,
+      "minimum": 2,
+      "reserveCredit": 0,
+      "expected": false
+    },
+    {
+      "alive": 4,
+      "minimum": 2,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 4,
+      "minimum": 3,
+      "reserveCredit": 0,
+      "expected": false
+    },
+    {
+      "alive": 4,
+      "minimum": 3,
+      "reserveCredit": 1,
+      "expected": false
+    },
+    {
+      "alive": 4,
+      "minimum": 4,
+      "reserveCredit": 0,
+      "expected": false
+    },
+    {
+      "alive": 4,
+      "minimum": 4,
+      "reserveCredit": 1,
+      "expected": false
+    }
+  ]
+}

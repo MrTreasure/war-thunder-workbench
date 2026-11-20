@@ -14,6 +14,8 @@ import {
   intersectedInternals,
 } from "./contract.mjs";
 import { primaryEvents, trajectory, fragmentEvents } from "./events.mjs";
+import { calculatePartHealthReduction } from "./part-health.mjs";
+import { accumulateCrewDamage, entersCrewDeathBranch } from "./crew-state.mjs";
 export { ENGINE_SCHEMA, ENGINE_COORDINATES, EngineError, OUTCOME_CODES } from "./contract.mjs";
 const defaultPause = () => new Promise((resolve) => setTimeout(resolve, 12));
 
@@ -58,6 +60,7 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
     ),
     kineticPath: "conditional-no-ricochet",
     hpDamage: false,
+    resolvedDamageArithmetic: "native-isolated-inputs",
     nativeFragments: false,
     fragmentGeometry: "experimental",
     persistentDamage: false,
@@ -209,5 +212,18 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
     return traceContacts(nodes, rayOrigin, rayDirection).find((contact) =>
       data.parts[contact.node] && (!internalOnly || data.parts[contact.node].internal)) ?? null;
   }
-  return Object.freeze({ capabilities, evaluate, simulate, sampleGrid, ballistics, inspect });
+  function advanceResolvedDamage({ part, crew = null }) {
+    const partState = calculatePartHealthReduction(part);
+    const crewState = crew === null ? null : accumulateCrewDamage({ ...crew, damage: part.damage });
+    return {
+      part: partState,
+      crew: crewState,
+      crewDeathBranch: crewState === null ? null : entersCrewDeathBranch({
+        alive: crewState.alive, minimum: crew.minimum, reserveCredit: crew.reserveCredit,
+      }),
+      vehicleDestroyed: null,
+      basis: "caller-supplied-resolved-damage-and-runtime-state",
+    };
+  }
+  return Object.freeze({ capabilities, evaluate, simulate, sampleGrid, ballistics, inspect, advanceResolvedDamage });
 }
