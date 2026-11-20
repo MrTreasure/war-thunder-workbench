@@ -64,7 +64,19 @@ export function createAnalysisVisuals({
   );
   const armorGeometry = shellGeometry.clone();
   armorGeometry.setAttribute("color", new THREE.Float32BufferAttribute(armorColors, 3));
-  const armor = new THREE.Mesh(armorGeometry, new THREE.MeshBasicMaterial({ vertexColors: true }));
+  armorGeometry.computeVertexNormals();
+  const armor = new THREE.Group();
+  armor.add(new THREE.Mesh(armorGeometry, new THREE.MeshLambertMaterial({
+    vertexColors: true,
+    side: THREE.DoubleSide,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
+  })));
+  armor.add(new THREE.LineSegments(
+    new THREE.EdgesGeometry(armorGeometry, 35),
+    new THREE.LineBasicMaterial({ color: 0x29313a, transparent: true, opacity: 0.35 }),
+  ));
   armor.visible = false;
   scene.add(armor);
   xrays.add(interior.mesh, shell, edges);
