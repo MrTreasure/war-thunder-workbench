@@ -69,14 +69,17 @@ export function createAnalysisVisuals({
   const armor = new THREE.Group();
   armor.add(new THREE.Mesh(armorGeometry, new THREE.MeshLambertMaterial({
     vertexColors: true,
-    side: THREE.DoubleSide,
+    side: THREE.FrontSide,
+    transparent: true,
+    opacity: 0.38,
+    depthWrite: false,
     polygonOffset: true,
-    polygonOffsetFactor: 1,
-    polygonOffsetUnits: 1,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
   })));
   armor.add(new THREE.LineSegments(
     new THREE.EdgesGeometry(armorGeometry, 35),
-    new THREE.LineBasicMaterial({ color: 0x29313a, transparent: true, opacity: 0.35 }),
+    new THREE.LineBasicMaterial({ color: 0xc5d5d4, transparent: true, opacity: 0.12, depthWrite: false }),
   ));
   armor.visible = false;
   scene.add(armor);
@@ -152,7 +155,7 @@ export function createAnalysisVisuals({
     viewMode = mode;
     xrays.visible = mode === "internal";
     armor.visible = mode === "armor";
-    model.visible = mode === "exterior";
+    model.visible = mode !== "internal";
     draw();
   }
   function setXray(on) {

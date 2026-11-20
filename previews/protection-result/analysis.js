@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { mirrorZ } from "./geometry.mjs";
 import { createAnalysisVisuals } from "./analysis-visuals.js";
 import { armorThicknessTicks, armorThicknessCss } from "./armor-palette.mjs";
+import presentation from "../../data/protection-presentation.json";
 
 export function attachAnalysis({
   data,
@@ -118,6 +119,63 @@ export function attachAnalysis({
     select.append(option);
   }
   select.value = data.shells.find((s) => s.penetrationTable.length)?.id;
+  select.parentElement.hidden = true;
+  const shellChoices = document.createElement("div");
+  shellChoices.className = "shell-choices";
+  shellChoices.setAttribute("role", "group");
+  shellChoices.setAttribute("aria-label", "炮弹");
+  for (const option of select.options) {
+    const info = presentation.shells[option.value];
+    const button = document.createElement("button");
+    button.disabled = option.disabled;
+    button.dataset.shell = option.value;
+    button.setAttribute("aria-pressed", String(option.value === select.value));
+    if (info?.imageUrl) {
+      const image = document.createElement("img");
+      image.src = info.imageUrl;
+      image.alt = "";
+      image.width = 48;
+      image.height = 48;
+      button.append(image);
+    }
+    const name = document.createElement("span");
+    name.textContent = option.textContent;
+    const type = document.createElement("small");
+    type.textContent = info?.type ?? "";
+    button.append(name, type);
+    button.onclick = () => {
+      select.value = option.value;
+      for (const sibling of shellChoices.children)
+        sibling.setAttribute("aria-pressed", String(sibling === button));
+      select.dispatchEvent(new Event("change"));
+    };
+    shellChoices.append(button);
+  }
+  select.parentElement.after(shellChoices);
+  viewMode.parentElement.hidden = true;
+  const viewTabs = document.createElement("div");
+  viewTabs.className = "vehicle-view-tabs";
+  viewTabs.setAttribute("role", "tablist");
+  viewTabs.setAttribute("aria-label", "载具视图");
+  for (const option of viewMode.options) {
+    const button = document.createElement("button");
+    button.textContent = option.textContent;
+    button.dataset.mode = option.value;
+    button.setAttribute("role", "tab");
+    button.setAttribute("aria-selected", String(option.value === viewMode.value));
+    button.tabIndex = option.value === viewMode.value ? 0 : -1;
+    button.onclick = () => setMode(option.value);
+    button.onkeydown = (event) => {
+      const tabs = [...viewTabs.children];
+      const index = tabs.indexOf(button);
+      const target = event.key === "ArrowRight" ? tabs[(index + 1) % tabs.length]
+        : event.key === "ArrowLeft" ? tabs[(index + tabs.length - 1) % tabs.length]
+          : event.key === "Home" ? tabs[0] : event.key === "End" ? tabs.at(-1) : null;
+      if (target) { event.preventDefault(); target.click(); target.focus(); }
+    };
+    viewTabs.append(button);
+  }
+  viewMode.parentElement.after(viewTabs);
   function conditions() {
     return { shell: select.value, distance: distance.valueAsNumber, criterion: criterion.value, fragments: $("#fragment-preview").checked };
   }
@@ -126,6 +184,11 @@ export function attachAnalysis({
   }
   function setMode(mode) {
     viewMode.value = mode;
+    for (const tab of viewTabs.children) {
+      const selected = tab.dataset.mode === mode;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    }
     armorLegend.hidden = mode !== "armor";
     tip.hidden = true;
     if (mode === "armor" && mapOn) {

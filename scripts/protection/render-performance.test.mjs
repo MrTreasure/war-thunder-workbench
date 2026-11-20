@@ -123,6 +123,8 @@ test("hover pointer updates only the effect layer, not the expensive vehicle sce
   assert.equal(effects, 2);
   visuals.setMode("armor");
   assert.equal(main, 1);
+  assert.equal(model.visible, true);
+  visuals.setMode("internal");
   assert.equal(model.visible, false);
   visuals.setMode("exterior");
   assert.equal(model.visible, true);

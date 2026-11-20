@@ -1,0 +1,8 @@
+{
+  "source": "data/vehicle-details.json: Leopard 2A4 main gun ammunition",
+  "shells": {
+    "120mm_dm12": { "name": "DM12", "type": "HEATFS", "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/heat_fs_tank.png" },
+    "120mm_dm13": { "name": "DM13", "type": "APFSDS", "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/apdsfs_tank.png" },
+    "120mm_dm23": { "name": "DM23", "type": "APFSDS", "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/apdsfs_tank.png" }
+  }
+}
