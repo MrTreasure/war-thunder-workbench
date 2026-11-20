@@ -1,5 +1,5 @@
 // Public UI only. No vehicle payload or private evidence is read here.
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { bootAppearance } from "../../src/boot-appearance.mjs";
@@ -23,7 +23,27 @@ const { apiBaseUrl } = JSON.parse(await readFile(resolve(project, "src/config/pl
 const backgroundCss = await readFile(resolve(project, "src/workbench-background.css"), "utf8");
 const backgroundDefaults = `:root{--wt-loading-background-image:url(${JSON.stringify(appearance.backgroundUrl)});--wt-loading-background-position:${appearance.positionX}% ${appearance.positionY}%}`;
 const css = Buffer.from(backgroundDefaults + "\n" + cardCss + "\n" + (await readFile(new URL("preview.css", import.meta.url), "utf8")).replaceAll("__SYMBOL_FONT__", fontFile) + "\n" + backgroundCss);
+let localGreen = {};
+if (process.env.WT_GREEN_RECONSTRUCTION && process.env.WT_GREEN_RECONSTRUCTION_PUBLIC_BASE) {
+  const directory = resolve(process.env.WT_GREEN_RECONSTRUCTION);
+  const base = new URL(process.env.WT_GREEN_RECONSTRUCTION_PUBLIC_BASE);
+  if (base.origin !== "https://render.mrtreasure.cc") throw Error("Reconstruction supplement requires isolated Render preview");
+  const manifest = JSON.parse(await readFile(resolve(directory, "manifest.json"), "utf8"));
+  if (manifest.kind !== "local-reconstruction" || manifest.records.length + manifest.pending.length !== manifest.originalGreenGap) throw Error("Incomplete reconstruction batch");
+  const images = resolve(out, "green-reconstruction/assets");
+  await mkdir(images, { recursive: true });
+  for (const r of manifest.records) {
+    if (!/^assets\/[a-z0-9_-]+\.webp$/.test(r.image)) throw Error("Invalid reconstruction image path");
+    const bytes = await readFile(resolve(directory, r.image));
+    if (bytes.length !== r.imageBytes || bytes.length > 2_000_000 || hash(bytes) !== r.imageSHA256) throw Error("Reconstruction image integrity failure");
+    const file = r.image.slice(7).replace(/\.webp$/, "." + r.imageSHA256.slice(0, 16) + ".webp");
+    await copyFile(resolve(directory, r.image), resolve(images, file));
+    localGreen[r.modelId] = { name: r.name, image: new URL("assets/" + file, base).href, attacker: r.attacker, ammo: r.ammo, targetBR: r.targetBR, versions: { assets: r.versions.assets, arithmetic: r.versions.arithmetic }, counts: r.counts };
+    supportFiles.push({ file: "green-reconstruction/assets/" + file, bytes: bytes.length, sha256: hash(bytes), kind: "local-reconstruction" });
+  }
+}
 const loader = `(async () => {
+  const LOCAL_GREEN = ${JSON.stringify(localGreen)};
   if (window.parent === window || new URLSearchParams(location.search).get("embedded") !== "1" && document.documentElement.dataset.wtEmbedded !== "true") {
     const root = new URL("./", location.href);
     const vehicle = new URLSearchParams(location.hash.slice(1)).get("vehicle");

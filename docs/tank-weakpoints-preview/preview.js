@@ -163,6 +163,27 @@ function render() {
     });
   }
   renderBaseReference(model);
+  let reconstructed = document.getElementById("local-green-reconstruction");
+  if (!reconstructed) {
+    reconstructed = element("section", undefined, "local-green-reconstruction");
+    reconstructed.id = "local-green-reconstruction";
+    $("green-note").after(reconstructed);
+  }
+  reconstructed.replaceChildren();
+  const local = typeof LOCAL_GREEN === "object" ? LOCAL_GREEN[model.id] : null;
+  reconstructed.hidden = !local;
+  if (local) {
+    const details = element("details");
+    details.append(element("summary", "本地重建绿色分布补充图 · 非游戏原生截图"));
+    details.append(element("p", `${local.attacker.name} BR ${local.attacker.br} → 目标BR ${local.targetBR}；${local.ammo.name}，${local.ammo.distanceM}米，${local.ammo.penetrationMm.toFixed(1)}毫米。正面偏航0°／俯仰0°，各面入射角分别计算。`));
+    const image = document.createElement("img");
+    image.loading = "lazy"; image.src = local.image; image.alt = `${model.name}正面本地重建分布图`;
+    image.style.cssText = "display:block;width:min(100%,768px);height:auto;image-rendering:pixelated";
+    details.append(image);
+    details.append(element("p", `绿色=完整路径通过；红色=阻挡；灰色=未知；深色=无接触。128×96采样放大，不增加细节。不含跳弹及杀伤结果，不等同游戏实射或原生绿区审核。资源${local.versions.assets}，算式${local.versions.arithmetic}；BR使用已存版本。`));
+    const source = element("a", "攻击车弹药来源 ↗"); source.href = local.attacker.source; source.target = "_blank"; source.rel = "noopener noreferrer"; details.append(source);
+    reconstructed.append(details);
+  }
   $("green-status").textContent = coverage(model).label;
   $("green-status").dataset.status = coverage(model).status;
   $("green-note").textContent = coverage(model).note;

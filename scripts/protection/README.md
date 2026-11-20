@@ -18,3 +18,44 @@ These contacts are not penetration, destruction, or crew damage results.
 
 Extracted game data and local source paths remain in ignored `artifacts/`.
 No game archives or private native-code research belong in a public build.
+
+## Isolated green-region reconstruction gallery
+
+`build-green-reconstruction.mjs` reads the existing 231-vehicle sample index,
+original green-region audit, verified local collision packs and supported
+ammunition. Set `WT_NATIVE_CLIENT` to the existing client directory; optionally
+set `WT_GREEN_LIMIT` for a bounded first batch. Its default output is the ignored
+`artifacts/private-native-browser/green-reconstruction/` directory.
+
+This scientific visualization is a 128×96 orthographic frontal ray raster,
+shown at 768×576 with nearest-neighbor scaling. Every ray uses the existing
+engine's complete-path result, not entry-only penetration or simulated kills.
+The image is explicitly labeled as local reconstruction. It never upgrades the
+original screenshot audit or writes production data. The generated gallery and
+manifest can be staged as an isolated preview supplement.
+
+Attacker selection uses existing US/German/USSR weapon identity bindings and the
+stored Ground RB rating snapshot. Only attackers within 1.0 BR are considered;
+nearest BR is preferred, then highest supported penetration at 500 m. Missing
+ratings, ammunition or models remain pending. Stored BR and original resource
+versions are reported separately; they are not asserted to be current game
+values. A zero vehicle yaw/pitch does not imply zero local armor incidence.
+
+Run `node scripts/protection/check-green-reconstruction.mjs [output-directory]`
+to verify image hashes, sizes, condition identity, sample totals and gap coverage.
+This performs data checks only, without image viewing or visual acceptance.
+
+The optional `data/protection-ammunition.json` library is merged by shell ID.
+Only ammunition with an exact attacker catalog binding and a penetration table
+can be selected; chemical and HE rounds without a supported engine binding stay
+out of calculations. Existing images are reused only for matching target input,
+collision pack, full ammunition parameter hash, selected attacker and power.
+
+To include the supplement inside the existing weakness viewer, explicitly set
+`WT_GREEN_RECONSTRUCTION` to the generated private gallery directory and
+`WT_GREEN_RECONSTRUCTION_PUBLIC_BASE` to its HTTPS Render preview URL while
+building the weakpoint shell. The builder verifies and copies hashed WebP files
+under `green-reconstruction/assets/`; it embeds only presentation metadata in
+the shell. Default builds contain no supplement. The private `manifest.json`
+must not be included in a public upload. The standalone review gallery links a
+fixed JavaScript literal index instead of publishing standalone JSON.
