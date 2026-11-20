@@ -23,6 +23,8 @@ await writeFile(new URL("data/protection-attackers.json", root), JSON.stringify(
   countries: weakpoints.countries.map(({ id, name }) => ({ id, name })), vehicles,
 }, null, 2) + "\n");
 console.log(`Protection selection: ${vehicles.length} weakpoint vehicles`);
+// Regenerate exact native main-gun mappings after updating the source selection.
+await import("./prepare-ammunition.mjs");
 const target = await read("protection-analysis");
 const performance = details.vehicles[target.vehicleId]?.performance;
 const metricIds = ["max-speed-forward", "max-speed-backward", "weight", "engine-power", "power-to-weight", "reload", "turret-rotation-horizontal"];

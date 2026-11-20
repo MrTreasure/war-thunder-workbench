@@ -1,3 +1,4 @@
+import ammunitionLibrary from "../../../data/protection-ammunition.json" with { type: "json" };
 import { compileCollision, traceContacts, contactIntervals } from "../geometry.mjs";
 import { inspectionThickness } from "../armor-inspection.mjs";
 import { analyzeKineticPath } from "../shot.mjs";
@@ -42,6 +43,8 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
   // Own a snapshot: caller mutations and experiment results cannot alter physics
   // for later shots. BVH compilation happens once per engine, not per request.
   const data = structuredClone(dataset);
+  requireCondition(new Set(data.shells.map(shell => shell.id)).size === data.shells.length, "INVALID_DATASET", "Duplicate ammunition identity");
+  data.shells = [...new Map([...data.shells, ...structuredClone(ammunitionLibrary.shells)].map(shell => [shell.id, shell])).values()];
   const ammunition = new Map(data.shells.map((shell) => [shell.id, shell]));
   requireCondition(
     ammunition.size === data.shells.length,

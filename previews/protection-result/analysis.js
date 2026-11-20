@@ -4,6 +4,7 @@ import { createAnalysisVisuals } from "./analysis-visuals.js";
 import { armorThicknessTicks, armorThicknessCss } from "./armor-palette.mjs";
 import presentation from "../../data/protection-presentation.json";
 import attackerCatalog from "../../data/protection-attackers.json";
+import ammunitionLibrary from "../../data/protection-ammunition.json";
 import legacyTargetStats from "../../data/protection-target-stats.json";
 import reconstructionProfile from "../../data/protection-reconstruction.json";
 import { analysisPanelMarkup } from "./analysis-panel.mjs";
@@ -24,6 +25,7 @@ export function attachAnalysis({
   drawEffects,
   metrics,
 }) {
+  data = { ...data, shells: [...new Map([...data.shells, ...ammunitionLibrary.shells].map(shell => [shell.id, shell])).values()] };
   const stage = canvas.parentElement,
     host = document.createElement("aside");
   host.className = "analysis-controls";
@@ -54,6 +56,9 @@ export function attachAnalysis({
     const item = document.createElement("li"); item.textContent = text; damageBox.querySelector("ul").append(item);
   }
   $(".firing-controls").after(damageBox);
+  const resetDamage = damageBox.querySelector("#reset-damage");
+  resetDamage.style.cssText = "display:block;width:100%;margin-top:6px";
+  $("#simulate-shot").after(resetDamage);
   $("#fragment-preview").closest("label").hidden = true;
   $("#fragment-source").closest("label").hidden = true;
   for (const note of host.querySelectorAll(".analysis-note")) {
@@ -222,8 +227,19 @@ export function attachAnalysis({
     shellIcon.hidden = !shell?.imageUrl;
     if (shell?.imageUrl) shellIcon.src = shell.imageUrl;
     const supported = !!shell?.engineId;
-    selectionNote.textContent = supported ? `目标：${data.display.name} · 当前弹种已接入计算`
+    const computed = data.shells.find(s => s.id === shell?.engineId);
+    if (computed) {
+      distance.max = slider.max = String(computed.maxDistance);
+      distance.value = slider.value = String(Math.min(Number(distance.value), computed.maxDistance));
+    }
+    selectionNote.textContent = supported ? `目标：${data.display.name} · 当前弹种已接入动能穿透路径（爆炸、引信后效未核对）`
       : `目标：${data.display.name} · 所选攻击弹药尚未接入计算，仅展示已有资料`;
+    const info = [shell?.caliberMm != null ? `口径 ${shell.caliberMm} 毫米` : null,
+      shell?.velocityMps != null ? `初速 ${shell.velocityMps} 米/秒` : null,
+      shell?.massKg != null ? `弹重 ${shell.massKg} 千克` : null,
+      ...(shell?.parameters ?? []).filter(p => /fuze|explosive|tnt/.test(p.id)).map(p => `${p.label} ${p.value}`),
+      shell?.penetration?.length ? `垂直穿深：${shell.penetration.filter(p => p.mm != null).map(p => `${p.distanceM}米 ${p.mm}毫米`).join("；")}` : null].filter(Boolean);
+    selectionNote.textContent += info.length ? ` · ${info.join(" · ")}` : "";
     $("#simulate-shot").disabled = !supported;
     $("#analysis-center").disabled = !supported || !simulation;
     mapButton.disabled = !supported;
