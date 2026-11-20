@@ -548,7 +548,7 @@ export function attachAnalysis({
     report.append(close, heading);
     const modes = document.createElement("div");
     modes.className = "report-modes";
-    modes.setAttribute("role", "group");
+    modes.setAttribute("role", "tablist");
     modes.setAttribute("aria-label", "命中报告展示方式");
     const compact = document.createElement("div"), detailed = document.createElement("div");
     compact.className = "compact-damage-report";
@@ -565,14 +565,25 @@ export function attachAnalysis({
     basis.textContent = "本发结果 · 本地重建判定";
     compact.append(descriptions, basis);
     const simpleButton = document.createElement("button"), detailButton = document.createElement("button");
+    for (const [button, panel, id] of [[simpleButton, compact, "simple"], [detailButton, detailed, "detail"]]) {
+      button.id = `report-tab-${id}`; button.setAttribute("role", "tab");
+      panel.id = `report-panel-${id}`; panel.setAttribute("role", "tabpanel");
+      button.setAttribute("aria-controls", panel.id); panel.setAttribute("aria-labelledby", button.id);
+    }
     simpleButton.textContent = "简化"; detailButton.textContent = "详细";
     const setReportMode = value => {
       simpleReport = value; compact.hidden = !value; detailed.hidden = value;
-      simpleButton.setAttribute("aria-pressed", String(value));
-      detailButton.setAttribute("aria-pressed", String(!value));
+      simpleButton.setAttribute("aria-selected", String(value)); simpleButton.tabIndex = value ? 0 : -1;
+      detailButton.setAttribute("aria-selected", String(!value)); detailButton.tabIndex = value ? -1 : 0;
     };
     simpleButton.onclick = () => setReportMode(true);
     detailButton.onclick = () => setReportMode(false);
+    modes.onkeydown = event => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      setReportMode(event.key === "Home" ? true : event.key === "End" ? false : !simpleReport);
+      (simpleReport ? simpleButton : detailButton).focus();
+    };
     modes.append(simpleButton, detailButton);
     report.append(modes, compact, detailed);
     setReportMode(simpleReport);

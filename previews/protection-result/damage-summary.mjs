@@ -3,13 +3,24 @@ export function summarizeDamage(payload, parts) {
   const damage = payload.damage;
   const valid = !!damage && !damage.incomplete && !damage.blocked;
   const changed = valid ? (damage.changes ?? []).filter(change => change.hpLost > 0) : [];
-  const labels = crew => changed.filter(change => {
-    const part = parts[change.id];
-    return part && (crew ? part.group === "crew" : part.internal && part.group !== "crew");
-  }).map(change => {
-    const state = damage.parts[change.id];
-    return `${parts[change.id].label}（${state?.healthUnits === 0 ? crew ? "失能" : "损毁" : "受损"}）`;
-  });
+  const labels = crew => {
+    const groups = new Map();
+    for (const change of changed) {
+      const part = parts[change.id];
+      if (!part || !(crew ? part.group === "crew" : part.internal && part.group !== "crew")) continue;
+      const label = part.label, state = groups.get(label) ?? { damaged: 0, destroyed: 0, ids: new Set() };
+      if (state.ids.has(change.id)) continue;
+      state.ids.add(change.id);
+      if (damage.parts[change.id]?.healthUnits === 0) state.destroyed++; else state.damaged++;
+      groups.set(label, state);
+    }
+    return [...groups].map(([label, state]) => {
+      const multiple = state.ids.size > 1;
+      const descriptions = [state.destroyed ? `${crew ? "失能" : "损毁"}${multiple ? ` ${state.destroyed}处` : ""}` : null,
+        state.damaged ? `受损${multiple ? ` ${state.damaged}处` : ""}` : null].filter(Boolean);
+      return `${label}（${descriptions.join("、")}）`;
+    });
+  };
   let conclusion = "未完成判定";
   if (damage?.blocked) conclusion = "载具此前已击毁，本发未计算";
   else if (valid) {

@@ -18,3 +18,11 @@ test("cumulative and uncomputed outcomes never claim a fresh-target one-shot kil
   assert.equal(summarize({ changes: [] }).crew, "本发无新增损伤");
   assert.equal(summarize({ destroyed: false, reason: null }).conclusion, "否，本发未击毁");
 });
+test("same-label components appear once with damage counts and duplicate IDs are not counted twice", () => {
+  const p = { a: { label: "弹药", internal: true, group: "ammo" }, b: { label: "弹药", internal: true, group: "ammo" } };
+  const result = summarizeDamage({ ...payload, damage: { ...payload.damage,
+    parts: { a: { healthUnits: 0 }, b: { healthUnits: 20 } },
+    changes: [{ id: "a", hpLost: 10 }, { id: "b", hpLost: 5 }, { id: "a", hpLost: 10 }],
+  } }, p);
+  assert.equal(result.internals, "弹药（损毁 1处、受损 1处）");
+});
