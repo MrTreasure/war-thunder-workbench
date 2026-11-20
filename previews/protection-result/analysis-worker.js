@@ -1,141 +1,122 @@
-import { compileCollision, traceContacts } from "./geometry.mjs";
-import { previewFragments } from "./fragment-preview.mjs";
-import { analyzeKineticPath } from "./shot.mjs";
-import { visualVerdict, intersectedInternals } from "./presentation.mjs";
-let data,
-  nodes,
+import { createProtectionEngine, ENGINE_SCHEMA, ENGINE_COORDINATES } from "./engine/index.mjs";
+// Transport adapter only. Geometry, ballistics, grid sampling and experiments
+// are implemented by the same DOM-free engine used in Node regression tests.
+let engine,
   generation = 0,
   shotGeneration = 0;
-const pause = () => new Promise((resolve) => setTimeout(resolve, 12));
-function calculate(message, direction) {
-  const shell = data.shells.find((s) => s.id === message.shell);
-  if (
-    !shell ||
-    !Number.isFinite(message.distance) ||
-    message.distance < 10 ||
-    message.distance > 2000
-  )
-    throw Error("无效的分析条件");
-  return analyzeKineticPath({
-    nodes,
-    parts: data.parts,
-    shell,
-    rules: data.rules,
-    distance: message.distance,
-    origin: message.origin,
-    direction,
-  });
+function request(message, active) {
+  return {
+    schemaVersion: ENGINE_SCHEMA,
+    coordinateSystem: ENGINE_COORDINATES,
+    vehicleId: active.capabilities.vehicleId,
+    ammoId: message.shell,
+    distanceM: message.distance,
+    targetState: "fresh",
+    ray: { origin: message.origin, direction: message.direction ?? message.corner },
+    experiments: {
+      fragmentGeometry: {
+        enabled: !!(message.shot && message.fragments),
+        sourceIndex: message.fragmentSourceIndex ?? null,
+      },
+    },
+  };
 }
+const colors = [
+  [0, 0, 0, 0],
+  [65, 255, 24, 155],
+  [255, 59, 40, 145],
+  [169, 185, 200, 125],
+];
 self.onmessage = async ({ data: message }) => {
   try {
     if (message.type === "init") {
-      data = message.data;
-      nodes = compileCollision(data.collision.nodes);
-      self.postMessage({ type: "ready" });
+      generation++;
+      shotGeneration++;
+      engine = null;
+      engine = createProtectionEngine(message.data, { datasetId: message.datasetId ?? null });
+      self.postMessage({ type: "ready", engine: engine.capabilities });
       return;
     }
     if (message.type === "cancel") {
-      generation++;
-      shotGeneration++;
+      if (message.scope !== "shot") generation++;
+      if (message.scope !== "map") shotGeneration++;
       return;
     }
-    if (!nodes) throw Error("资料尚未准备好");
-    if (message.type === "hit") {
-      const start = performance.now();
-      const analysis = calculate(message, message.direction);
-      const first =
-        analysis.layers[0]?.contact ??
-        traceContacts(nodes, message.origin, message.direction).find(
-          (hit) => hit.facing === "front" && data.parts[hit.node],
-        );
-      const computeMs = performance.now() - start;
-      let fragments = null;
-      if (message.shot) {
-        const token = ++shotGeneration;
-        if (message.fragments) fragments = await previewFragments({
-          analysis, shell: data.shells.find((s) => s.id === message.shell),
-          nodes, parts: data.parts, direction: message.direction,
-          sourceIndex: message.fragmentSourceIndex ?? null,
-          cancelled: () => token !== shotGeneration, pause,
-          progress: (completed, total) => self.postMessage({ type: "fragment-progress", id: message.id, revision: message.revision, completed, total }),
-        });
-        if (token !== shotGeneration) return;
-      }
+    const active = engine;
+    if (!active) throw Error("资料尚未准备好");
+    if (message.type === "power") {
       self.postMessage({
+        type: "power",
+        id: message.id,
+        ...active.ballistics({ ammoId: message.shell, distanceM: message.distance }),
+      });
+      return;
+    }
+    if (message.type === "hit") {
+      const started = performance.now(),
+        token = message.shot ? ++shotGeneration : shotGeneration;
+      let computeMs = 0;
+      const result = message.shot
+        ? await active.simulate(request(message, active), {
+            cancelled: () => token !== shotGeneration || active !== engine,
+            onProgress(event) {
+              if (event.stage === "primary") computeMs = performance.now() - started;
+              else
+                self.postMessage({
+                  type: "fragment-progress",
+                  id: message.id,
+                  revision: message.revision,
+                  completed: event.completed,
+                  total: event.total,
+                });
+            },
+          })
+        : active.evaluate(request(message, active));
+      if (!result || active !== engine || (message.shot && token !== shotGeneration)) return;
+      if (!message.shot) computeMs = performance.now() - started;
+      self.postMessage({
+        ...result,
         type: "hit",
-        fragments,
-        computeMs,
         id: message.id,
         revision: message.revision,
         shot: message.shot,
-        analysis,
-        first,
-        internals: intersectedInternals(analysis, data.parts),
+        computeMs,
+        fragments: result.experiments.fragmentGeometry?.result ?? null,
       });
-    } else if (message.type === "map") {
-      const token = ++generation,
-        { width, height } = message;
-      if (
-        !Number.isInteger(width) ||
-        !Number.isInteger(height) ||
-        width < 1 ||
-        height < 1 ||
-        width * height > 20000
-      )
-        throw Error("无效的采样网格");
-      let sliceStart = performance.now();
-      for (let y = 0; y < height; y += 2) {
-        if (token !== generation) return;
-        const count = Math.min(2, height - y),
-          pixels = new Uint8ClampedArray(width * count * 4);
-        for (let row = 0; row < count; row++)
-          for (let x = 0; x < width; x++) {
-            const direction = message.corner.map(
-              (v, i) =>
-                v +
-                (message.dx[i] * (x + 0.5)) / width +
-                (message.dy[i] * (y + row + 0.5)) / height,
-            );
-            const result = calculate(message, direction),
-              verdict = visualVerdict(result, message.criterion);
-            const color =
-              verdict === "penetrated"
-                ? [65, 255, 24, 155]
-                : verdict === "stopped"
-                  ? [255, 59, 40, 145]
-                  : verdict === "unknown"
-                    ? [169, 185, 200, 125]
-                    : [0, 0, 0, 0];
-            pixels.set(color, (row * width + x) * 4);
-            if (performance.now() - sliceStart > 8) {
-              await pause();
-              if (token !== generation) return;
-              sliceStart = performance.now();
-            }
-          }
-        if (token !== generation) return;
+      return;
+    }
+    if (message.type === "map") {
+      const token = ++generation;
+      for await (const chunk of active.sampleGrid(request(message, active), message, {
+        cancelled: () => token !== generation || active !== engine,
+      })) {
+        if (token !== generation || active !== engine) return;
+        const pixels = new Uint8ClampedArray(chunk.values.length * 4);
+        chunk.values.forEach((code, i) => pixels.set(colors[code], i * 4));
         self.postMessage(
           {
             type: "map",
             revision: message.revision,
-            y,
-            count,
-            width,
-            height,
+            y: chunk.row,
+            count: chunk.rows,
+            width: chunk.width,
+            height: chunk.height,
+            completed: chunk.completed,
             pixels,
-            completed: y + count,
           },
           [pixels.buffer],
         );
-        await pause();
       }
+      return;
     }
+    throw Error("未知分析请求");
   } catch (error) {
     self.postMessage({
       type: "error",
       request: message.type,
       id: message.id,
       revision: message.revision,
+      code: error.code ?? "ENGINE_FAILURE",
       message: error.message,
     });
   }

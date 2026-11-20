@@ -1,0 +1,208 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  createProtectionEngine,
+  ENGINE_COORDINATES,
+  OUTCOME_CODES,
+} from "../../previews/protection-result/engine/index.mjs";
+import { classifyProtection } from "../../previews/protection-result/engine/contract.mjs";
+import { compileCollision } from "../../previews/protection-result/geometry.mjs";
+import { analyzeKineticPath } from "../../previews/protection-result/shot.mjs";
+const data = JSON.parse(
+  readFileSync(new URL("../../data/protection-analysis.json", import.meta.url)),
+);
+const engine = createProtectionEngine(data);
+const request = (overrides = {}) => ({
+  schemaVersion: 1,
+  coordinateSystem: ENGINE_COORDINATES,
+  vehicleId: data.vehicleId,
+  ammoId: "120mm_dm23",
+  distanceM: 500,
+  targetState: "fresh",
+  ray: { origin: [15, 1.5, 0], direction: [-1, 0, 0] },
+  ...overrides,
+});
+test("the unified engine preserves the existing solver across both rounds and 40 real rays", () => {
+  const nodes = compileCollision(data.collision.nodes);
+  for (let i = 0; i < 40; i++) {
+    const a = i * 2.399963229728653,
+      origin = [12 * Math.cos(a), 0.5 + (i % 11) * 0.18, 12 * Math.sin(a)];
+    const direction = [0.2 * ((i % 7) - 3), 1.2, 0.2 * ((i % 5) - 2)].map((n, j) => n - origin[j]);
+    const input = request({
+      ammoId: i % 2 ? "120mm_dm13" : "120mm_dm23",
+      distanceM: 10 + i * 40,
+      ray: { origin, direction },
+    });
+    const result = engine.evaluate(input);
+    assert.deepEqual(
+      result.analysis,
+      analyzeKineticPath({
+        nodes,
+        parts: data.parts,
+        rules: data.rules,
+        shell: data.shells.find((s) => s.id === input.ammoId),
+        distance: input.distanceM,
+        origin,
+        direction,
+      }),
+    );
+    assert.deepEqual(structuredClone(result), result);
+    assert(result.events.every((e, index) => e.sequence === index));
+    assert(result.events.every((e) => !["damaged", "destroyed", "killed"].includes(e.type)));
+  }
+});
+test("compiled data and returned results cannot contaminate later shots", () => {
+  const source = structuredClone(data),
+    local = createProtectionEngine(source),
+    before = local.evaluate(request());
+  source.parts.engine_dm.kinetic.thickness = 0;
+  source.shells.length = 0;
+  const changed = local.evaluate(request());
+  changed.analysis.layers[0].contact.point[0] = 999;
+  assert.deepEqual(local.evaluate(request()), before);
+  assert.equal(local.capabilities.hpDamage, false);
+  assert.equal(local.capabilities.persistentDamage, false);
+  assert.throws(() => local.capabilities.kineticAmmoIds.push("invented"));
+  const other = { ...data, vehicleId: "fixture-other-vehicle" };
+  assert.deepEqual(
+    createProtectionEngine(other).evaluate(request({ vehicleId: other.vehicleId })).analysis,
+    before.analysis,
+  );
+});
+test("unsupported state, mismatched model/coordinates/schema and invalid rays are explicit errors", () => {
+  for (const [overrides, code] of [
+    [{ targetState: "damaged" }, "UNSUPPORTED_TARGET_STATE"],
+    [{ vehicleId: "other" }, "VEHICLE_MISMATCH"],
+    [{ coordinateSystem: "three-world" }, "COORDINATE_MISMATCH"],
+    [{ schemaVersion: 2 }, "SCHEMA_MISMATCH"],
+    [{ ray: { origin: [0, 0, 0], direction: [0, 0, 0] } }, "INVALID_VECTOR"],
+    [{ ammoId: "unknown" }, "UNKNOWN_AMMUNITION"],
+    [{ distanceM: -1 }, "INVALID_DISTANCE"],
+    [{ experiments: { hpDamage: true } }, "UNSUPPORTED_EXPERIMENT"],
+  ])
+    assert.throws(
+      () => engine.evaluate(request(overrides)),
+      (e) => e.code === code,
+    );
+  const unsupported = data.shells.find((s) => !s.penetrationTable.length);
+  assert.equal(engine.evaluate(request({ ammoId: unsupported.id })).analysis.status, "unsupported");
+  assert.equal(engine.ballistics({ ammoId: unsupported.id, distanceM: 500 }).penetrationMm, null);
+});
+test("grid cells use exactly the same conditions and solver as point evaluation", async () => {
+  const grid = {
+    width: 5,
+    height: 3,
+    corner: [-1, 0.05, -0.08],
+    dx: [0, 0, 0.16],
+    dy: [0, -0.1, 0],
+    criterion: "path",
+  };
+  const input = request();
+  let count = 0;
+  for await (const chunk of engine.sampleGrid(input, grid, { pause: async () => {} })) {
+    for (let r = 0; r < chunk.rows; r++)
+      for (let x = 0; x < grid.width; x++) {
+        const direction = grid.corner.map(
+          (v, j) =>
+            v +
+            (grid.dx[j] * (x + 0.5)) / grid.width +
+            (grid.dy[j] * (chunk.row + r + 0.5)) / grid.height,
+        );
+        const point = engine.evaluate({ ...input, ray: { origin: input.ray.origin, direction } });
+        assert.equal(
+          chunk.values[r * grid.width + x],
+          OUTCOME_CODES[classifyProtection(point.analysis, "path")],
+        );
+        count++;
+      }
+  }
+  assert.equal(count, 15);
+});
+test("experiments have separate events and never alter the authoritative primary path", async () => {
+  const input = request({ experiments: { fragmentGeometry: { enabled: true } } });
+  const primary = engine.evaluate(input),
+    simulated = await engine.simulate(input, { pause: async () => {} });
+  assert.deepEqual(simulated.analysis, primary.analysis);
+  assert.deepEqual(simulated.events, primary.events);
+  const experiment = simulated.experiments.fragmentGeometry;
+  assert.equal(experiment.basis, "geometric-illustration");
+  assert.equal(experiment.result.nativeDamageVerified, false);
+  assert(
+    experiment.events.every(
+      (e) => e.damageState === "not-evaluated" && e.type === "fragment-reference-contact",
+    ),
+  );
+  assert.equal(await engine.simulate(input, { cancelled: () => true }), null);
+  let cancelled = false;
+  assert.equal(
+    await engine.simulate(input, {
+      cancelled: () => cancelled,
+      onProgress: () => {
+        cancelled = true;
+      },
+    }),
+    null,
+  );
+  let chunks = 0;
+  for await (const _chunk of engine.sampleGrid(
+    request(),
+    { width: 3, height: 9, corner: [-1, 0, 0], dx: [0, 0, 0.1], dy: [0, 0.1, 0] },
+    {
+      cancelled: () => cancelled,
+      pause: async () => {
+        cancelled = true;
+      },
+    },
+  ))
+    chunks++;
+  assert.equal(chunks, 0);
+  cancelled = false;
+  const iterator = engine.sampleGrid(
+    request(),
+    { width: 3, height: 9, corner: [-1, 0, 0], dx: [0, 0, 0.1], dy: [0, 0.1, 0] },
+    { cancelled: () => cancelled, pause: async () => {} },
+  );
+  assert.equal((await iterator.next()).done, false);
+  cancelled = true;
+  assert.equal((await iterator.next()).done, true);
+});
+test("Worker adapter isolates map cancellation, cancels old shots and invalidates jobs on reinitialization", async (t) => {
+  const previous = globalThis.self,
+    messages = [];
+  globalThis.self = { postMessage: (m) => messages.push(m) };
+  t.after(() => {
+    globalThis.self = previous;
+  });
+  await import("../../previews/protection-result/analysis-worker.js");
+  const send = (data) => self.onmessage({ data });
+  await send({ type: "init", data });
+  const hit = {
+    type: "hit",
+    id: 1,
+    revision: 1,
+    shot: true,
+    shell: "120mm_dm23",
+    distance: 500,
+    origin: [15, 1.5, 0],
+    direction: [-1, 0, 0],
+  };
+  let pending = send(hit);
+  await send({ type: "cancel", scope: "map" });
+  await pending;
+  assert(messages.some((m) => m.type === "hit" && m.id === 1));
+  pending = send({ ...hit, id: 2 });
+  await send({ type: "cancel" });
+  await pending;
+  assert(!messages.some((m) => m.type === "hit" && m.id === 2));
+  pending = send({ ...hit, id: 3 });
+  await send({ type: "init", data: { ...data, vehicleId: "replacement" } });
+  await pending;
+  assert(!messages.some((m) => m.type === "hit" && m.id === 3));
+  await send({ type: "power", id: 4, shell: hit.shell, distance: 500 });
+  assert.equal(
+    messages.find((m) => m.type === "power").penetrationMm,
+    engine.ballistics({ ammoId: hit.shell, distanceM: 500 }).penetrationMm,
+  );
+  assert(!messages.some((m) => m.type === "error"));
+});

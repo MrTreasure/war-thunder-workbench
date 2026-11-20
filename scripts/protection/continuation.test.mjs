@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { compileCollision, traceContacts } from "../../previews/protection-result/geometry.mjs";
 import { fragmentDirections, previewFragments } from "../../previews/protection-result/fragment-preview.mjs";
+import { primaryEvents, trajectory } from "../../previews/protection-result/engine/events.mjs";
 import { playbackState } from "../../previews/protection-result/playback.mjs";
 const data = JSON.parse(readFileSync(new URL("../../data/protection-analysis.json", import.meta.url)));
 
@@ -41,12 +42,13 @@ test("fragment preview stops at unknown shielding and never invents a missing ar
   assert.equal(await previewFragments({...args,cancelled:()=>true}),null);
 });
 test("scrubbing highlights only reached contacts and stops at the blocking layer",()=>{
-  const a={layers:[{contact:{distance:10},exitContact:{distance:11},penetrated:true,members:[{node:'armor'}]},
-    {contact:{distance:12},exitContact:{distance:15},penetrated:false,members:[{node:'crew'}]}]};
+  const a={layers:[{contact:{distance:10,point:[0,0,10]},exitContact:{distance:11,point:[0,0,11]},penetrated:true,members:[{node:'armor'}]},
+    {contact:{distance:12,point:[0,0,12]},exitContact:{distance:15,point:[0,0,15]},penetrated:false,members:[{node:'crew'}]}]};
   const parts={crew:{internal:true}};
-  assert.deepEqual(playbackState(a,parts,.1).internals,[]);
-  assert.deepEqual(playbackState(a,parts,.4).internals,[]);
-  assert.deepEqual(playbackState(a,parts,1).internals,['crew']);
-  assert.equal(playbackState(a,parts,1).distance,12);
-  assert.deepEqual(playbackState(a,parts,0).internals,[]);
+  const result={analysis:a,events:primaryEvents(a,parts),trajectory:trajectory(a,a.layers[0].contact)};
+  assert.deepEqual(playbackState(result,.1).internals,[]);
+  assert.deepEqual(playbackState(result,.4).internals,[]);
+  assert.deepEqual(playbackState(result,1).internals,['crew']);
+  assert.equal(playbackState(result,1).distance,12);
+  assert.deepEqual(playbackState(result,0).internals,[]);
 });

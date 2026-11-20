@@ -176,9 +176,7 @@ export function createAnalysisVisuals({
     const first = new THREE.Vector3().fromArray(mirrorZ(payload.first.point));
     const d = new THREE.Vector3().fromArray(mirrorZ(direction)).normalize();
     const start = first.clone().addScaledVector(d, -2.2);
-    const lastLayer = payload.analysis.layers.at(-1);
-    const last = lastLayer?.penetrated ? (lastLayer.exitContact ?? lastLayer.contact) : lastLayer?.contact;
-    const end = last ? new THREE.Vector3().fromArray(mirrorZ(last.point)) : first.clone();
+    const end = payload.trajectory.end ? new THREE.Vector3().fromArray(mirrorZ(payload.trajectory.end)) : first.clone();
     const trailPositions = new Float32Array(9);
     trailGeometry.setAttribute("position", new THREE.BufferAttribute(trailPositions, 3));
     trail.visible = true;
@@ -201,7 +199,7 @@ export function createAnalysisVisuals({
     const duration = 2200;
     renderPlayback = (progress) => {
       currentProgress = Math.max(0, Math.min(1, progress));
-      const state = playbackState(payload.analysis, data.parts, currentProgress);
+      const state = playbackState(payload, currentProgress);
       const impact = Math.max(0, (currentProgress - 0.2) * duration / 1000);
       const fade = Math.max(0, 1 - impact / 0.7);
       projectile.visible = !reduced && currentProgress < 0.85;

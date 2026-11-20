@@ -330,6 +330,7 @@ async function openModel() {
   reset();
   const analysis = attachAnalysis({
     data,
+    datasetId: MODEL_ASSETS[MODEL_ARCHIVE].sha256,
     model: exterior,
     interior,
     scene,
@@ -361,6 +362,8 @@ async function openModel() {
     activeModel.visible = true;
     motion.visible = false;
   }
+  phase("准备计算引擎…");
+  await analysis.whenReady;
   ready = true;
   draw();
   drawEffects();

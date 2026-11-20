@@ -1,11 +1,10 @@
 import * as THREE from "three";
 import { mirrorZ } from "./geometry.mjs";
-import { shellPenetration } from "./ballistics.mjs";
 import { createAnalysisVisuals } from "./analysis-visuals.js";
-import { visualVerdict } from "./presentation.mjs";
 
 export function attachAnalysis({
   data,
+  datasetId,
   model,
   interior,
   scene,
@@ -75,6 +74,7 @@ export function attachAnalysis({
     sequence = 0,
     latestHover = 0,
     latestShot = 0,
+    latestPower = 0,
     shotView = null,
     lastShotRay = null,
     hoverTimer,
@@ -85,11 +85,14 @@ export function attachAnalysis({
     gesture = null,
     requests = new Map();
   const pointers = new Set();
+  let settleEngine;
+  const whenReady = new Promise((resolve) => { settleEngine = resolve; });
   let worker;
   try {
     worker = new Worker(new URL(ANALYSIS_WORKER_FILE, document.baseURI));
   } catch {
     result.textContent = "分析线程无法启动，请刷新或更换支持 Web Worker 的浏览器。";
+    settleEngine(false);
   }
   for (const shell of data.shells) {
     const option = document.createElement("option");
@@ -123,7 +126,7 @@ export function attachAnalysis({
   function updateMetrics() {
     if (!$("#performance-details").open) return;
     $("#performance-info").textContent =
-      `渲染器：${metrics.renderer}\n${metrics.software ? "软件渲染 / 简化光照" : "WebGL 渲染路径"}\n资源：${metrics.quality}\n外观面数：${metrics.triangles} / 贴图：${metrics.textureEdge} px\n画布：${metrics.width} × ${metrics.height}\n计算 Worker：${metrics.workerMs.toFixed(2)} ms\n消息往返：${metrics.roundTripMs.toFixed(2)} ms\n界面更新：${metrics.uiMs.toFixed(2)} ms\n主场景提交：${metrics.baseMs.toFixed(2)} ms\n特效提交：${metrics.effectMs.toFixed(2)} ms\n主场景帧：${metrics.baseFrames} / 特效帧：${metrics.effectFrames}`;
+      `计算引擎：v${metrics.engine?.schemaVersion ?? "—"} / ${metrics.engine?.backend ?? "加载中"} / Worker\n渲染器：${metrics.renderer}\n${metrics.software ? "软件渲染 / 简化光照" : "WebGL 渲染路径"}\n资源：${metrics.quality}\n外观面数：${metrics.triangles} / 贴图：${metrics.textureEdge} px\n画布：${metrics.width} × ${metrics.height}\n计算 Worker：${metrics.workerMs.toFixed(2)} ms\n消息往返：${metrics.roundTripMs.toFixed(2)} ms\n界面更新：${metrics.uiMs.toFixed(2)} ms\n主场景提交：${metrics.baseMs.toFixed(2)} ms\n特效提交：${metrics.effectMs.toFixed(2)} ms\n主场景帧：${metrics.baseFrames} / 特效帧：${metrics.effectFrames}`;
   }
   $("#performance-details").ontoggle = updateMetrics;
   function clearMap() {
@@ -147,9 +150,10 @@ export function attachAnalysis({
     hideAim();
   }
   function renderPower() {
-    const shell = data.shells.find((s) => s.id === select.value);
-    const value = valid() ? shellPenetration(shell, distance.valueAsNumber) : null;
-    $("#analysis-penetration").textContent = value === null ? "—" : `${value.toFixed(0)} mm`;
+    $("#analysis-penetration").textContent = "—";
+    latestPower = ++sequence;
+    if (ready && worker && valid())
+      worker.postMessage({ type: "power", id: latestPower, shell: select.value, distance: distance.valueAsNumber });
   }
   function frame() {
     const origin = camera.position.toArray();
@@ -211,7 +215,7 @@ export function attachAnalysis({
       hideAim();
       return;
     }
-    const verdict = visualVerdict(analysis, criterion.value);
+    const verdict = payload.verdicts[criterion.value];
     const bounds = stage.getBoundingClientRect(),
       x = request.x * bounds.width,
       y = request.y * bounds.height;
@@ -373,9 +377,23 @@ export function attachAnalysis({
   if (worker) {
     worker.onmessage = ({ data: payload }) => {
       if (payload.type === "ready") {
+        metrics.engine = payload.engine;
         ready = true;
+        settleEngine(true);
         renderPower();
         scheduleMap();
+        return;
+      }
+      if (payload.type === "error" && payload.request === "init") {
+        ready = false;
+        settleEngine(false);
+        result.textContent = "计算引擎初始化失败，请刷新重试。";
+        progress.textContent = "引擎资料校验失败";
+        return;
+      }
+      if (payload.type === "power") {
+        if (payload.id === latestPower && payload.ammoId === select.value && payload.distanceM === distance.valueAsNumber)
+          $("#analysis-penetration").textContent = payload.penetrationMm === null ? "—" : `${payload.penetrationMm.toFixed(0)} mm`;
         return;
       }
       if (payload.revision !== revision) return;
@@ -419,6 +437,7 @@ export function attachAnalysis({
     };
     worker.onerror = () => {
       ready = false;
+      settleEngine(false);
       clearTimeout(hoverTimer);
       hoverTimer = null;
       hoverPoint = null;
@@ -427,7 +446,7 @@ export function attachAnalysis({
       progress.textContent = "分析线程不可用";
       result.textContent = "分析线程发生错误，请刷新重试。";
     };
-    worker.postMessage({ type: "init", data });
+    worker.postMessage({ type: "init", data, datasetId });
   }
   function changed() {
     invalidate();
@@ -475,7 +494,7 @@ export function attachAnalysis({
   mapButton.onclick = () => {
     mapOn = !mapOn;
     mapButton.setAttribute("aria-pressed", String(mapOn));
-    worker?.postMessage({ type: "cancel" });
+    worker?.postMessage({ type: "cancel", scope: "map" });
     if (mapOn) generateMap();
     else {
       clearMap();
@@ -609,11 +628,13 @@ export function attachAnalysis({
   }).observe(stage);
   window.addEventListener("pagehide", () => {
     worker?.terminate();
+    settleEngine(false);
     visuals.clear();
     $(".shot-playback").hidden = true;
   });
   renderPower();
   return {
+    whenReady,
     activate() {
       host.inert = false;
     },
