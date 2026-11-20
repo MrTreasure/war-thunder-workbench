@@ -27,7 +27,7 @@ ammunition. Set `WT_NATIVE_CLIENT` to the existing client directory; optionally
 set `WT_GREEN_LIMIT` for a bounded first batch. Its default output is the ignored
 `artifacts/private-native-browser/green-reconstruction/` directory.
 
-This scientific visualization is a 128×96 orthographic frontal ray raster,
+This scientific visualization is a 256×192 orthographic frontal ray raster,
 shown at 768×576 with nearest-neighbor scaling. Every ray uses the existing
 engine's complete-path result, not entry-only penetration or simulated kills.
 The image is explicitly labeled as local reconstruction. It never upgrades the
@@ -59,3 +59,10 @@ under `green-reconstruction/assets/`; it embeds only presentation metadata in
 the shell. Default builds contain no supplement. The private `manifest.json`
 must not be included in a public upload. The standalone review gallery links a
 fixed JavaScript literal index instead of publishing standalone JSON.
+
+For larger batches set `WT_GREEN_SHARDS=4` and run independent jobs with
+`WT_GREEN_SHARD=0` through `3`, each with its own output directory. After all
+jobs finish, merge them with `merge-green-reconstruction.mjs <output> <shard...>`
+and run the data checker. The merger rejects overlapping results and incomplete
+shards. `WT_GREEN_WIDTH` / `WT_GREEN_HEIGHT` can explicitly change real sampling;
+the viewer always reports the stored dimensions, rather than display dimensions.

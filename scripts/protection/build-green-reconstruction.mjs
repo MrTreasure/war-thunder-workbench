@@ -20,11 +20,15 @@ const records=[],pending=[];
 let previous=[];try{previous=JSON.parse(await readFile(join(output,'manifest.json'))).records||[];}catch(error){if(error.code!=='ENOENT')throw error;}
 let ammunition=[],ammunitionArchiveSHA256=null;try{const library=await read('data/protection-ammunition.json');ammunition=library.shells||[];ammunitionArchiveSHA256=library.archiveSha256;}catch(error){if(error.code!=='ENOENT')throw error;}
 await mkdir(join(output,'assets'),{recursive:true});
-const width=128,height=96,distanceM=500;
+const width=Number(process.env.WT_GREEN_WIDTH||256),height=Number(process.env.WT_GREEN_HEIGHT||192),distanceM=500;
+const shard=Number(process.env.WT_GREEN_SHARD||0),shards=Number(process.env.WT_GREEN_SHARDS||1);
+if(!Number.isInteger(width)||!Number.isInteger(height)||width<32||height<32||width*height>262144)throw Error('Invalid reconstruction sampling');
 const report={schema:1,kind:'local-reconstruction',createdAt:new Date().toISOString(),sourceRegionApproved:approved.size,originalGreenGap:samples.models.filter(x=>!approved.has(x.id)).length,notes:['本地重建科学可视化，不是游戏原生截图或实射。','正面正交投影，沿原生-X方向；各面入射角由网格法线计算，并非统一0度。','绿色表示完整几何路径通过；红色被阻挡；灰色未知；深色无接触。不计算跳弹概率、杀伤或游戏完整等价。','使用已存BR版本，±1.0匹配；当前游戏权重未重新查询。'],records,pending};
 const max=Number(process.env.WT_GREEN_LIMIT||Infinity);
-for(const model of samples.models.filter(x=>!approved.has(x.id))){
+const missing=samples.models.filter(x=>!approved.has(x.id));
+for(const [modelIndex,model] of missing.entries()){
  try{
+ if(modelIndex%shards!==shard)throw Error('other-shard');
  const target=registry.targets[model.id];if(!target)throw Error('missing-local-model');
  const raw=await readFile(join(root,'data/generated/protection-targets',model.id+'.json'));const data=JSON.parse(raw);
  data.shells=[...new Map([...data.shells,...ammunition].map(s=>[s.id,s])).values()];
@@ -43,7 +47,7 @@ for(const model of samples.models.filter(x=>!approved.has(x.id))){
  for(const c of candidates)c.power=engine.ballistics({ammoId:c.shell.id,distanceM}).penetrationMm;
  candidates.sort((a,b)=>Math.abs(a.br-targetBR)-Math.abs(b.br-targetBR)||b.power-a.power||a.attacker.id.localeCompare(b.attacker.id));
  const selected=candidates[0];
- const cached=previous.find(r=>r.engineSHA256===engineSHA256&&r.modelId===model.id&&r.datasetSHA256===sha(raw)&&r.collisionSHA256===resource.sha256&&r.ammoSHA256===sha(JSON.stringify(selected.shell))&&r.ammo.id===selected.shell.id&&r.ammo.penetrationMm===selected.power&&r.attacker.id===selected.attacker.id);
+ const cached=previous.find(r=>r.sampling.width===width&&r.sampling.height===height&&r.engineSHA256===engineSHA256&&r.modelId===model.id&&r.datasetSHA256===sha(raw)&&r.collisionSHA256===resource.sha256&&r.ammoSHA256===sha(JSON.stringify(selected.shell))&&r.ammo.id===selected.shell.id&&r.ammo.penetrationMm===selected.power&&r.attacker.id===selected.attacker.id);
  if(cached){const bytes=await readFile(join(output,cached.image)).catch(()=>null);if(bytes&&sha(bytes)===cached.imageSHA256){records.push(cached);console.log(`${records.length} ${model.id} reused identical conditions`);continue;}}
 
  const bounds=[[Infinity,-Infinity],[Infinity,-Infinity],[Infinity,-Infinity]];
@@ -67,5 +71,5 @@ for(const model of samples.models.filter(x=>!approved.has(x.id))){
 await writeFile(join(output,'manifest.json'),JSON.stringify(report,null,2));
 await writeFile(join(output,'manifest.js'), 'const WT_GREEN_RECONSTRUCTION = ' + JSON.stringify(report) + ';\n');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-await writeFile(join(output,'index.html'),`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>绿色区域 · 本地重建补充</title><style>body{background:#12191d;color:#ddd;font:16px system-ui;max-width:1400px;margin:auto;padding:24px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}article{border:1px solid #566;padding:16px}img{width:100%;image-rendering:pixelated}a{color:#acd}small{display:block}</style><h1>绿色区域 · 本地重建补充</h1>${report.notes.map(n=>`<p>${esc(n)}</p>`).join('')}<p>原生绿区缺口 ${report.originalGreenGap} 辆；本批重建 ${records.length} 辆；待补 ${pending.length} 辆。<a href="manifest.js">条件与证据索引</a></p><p>颜色：绿色=路径通过；红色=阻挡；灰色=未知；深色=无接触。栅格分辨率128×96，放大显示不增加细节。</p><section>${records.map(r=>`<article><h2>${esc(r.name)}</h2><strong>本地重建 · 非原生截图</strong><img loading="lazy" src="${r.image}" alt="${esc(r.name)}正面本地重建分布"><p>${esc(r.attacker.name)} BR ${r.attacker.br} → 目标 BR ${r.targetBR}<br>${esc(r.ammo.name)} · ${distanceM}米 · ${r.ammo.penetrationMm.toFixed(1)}毫米<br>正面：偏航0°／俯仰0°，各装甲入射角分别计算</p><small>资源 ${esc(r.versions.assets)}；算式 ${esc(r.versions.arithmetic)}；${r.counts.penetrated}个通过样本</small><a href="${esc(r.attacker.source)}">攻击车弹药来源</a></article>`).join('')}</section></html>`);
+await writeFile(join(output,'index.html'),`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>绿色区域 · 本地重建补充</title><style>body{background:#12191d;color:#ddd;font:16px system-ui;max-width:1400px;margin:auto;padding:24px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}article{border:1px solid #566;padding:16px}img{width:100%;image-rendering:pixelated}a{color:#acd}small{display:block}</style><h1>绿色区域 · 本地重建补充</h1>${report.notes.map(n=>`<p>${esc(n)}</p>`).join('')}<p>原生绿区缺口 ${report.originalGreenGap} 辆；本批重建 ${records.length} 辆；待补 ${pending.length} 辆。<a href="manifest.js">条件与证据索引</a></p><p>颜色：绿色=路径通过；红色=阻挡；灰色=未知；深色=无接触。栅格分辨率${width}×${height}，放大显示不增加细节。</p><section>${records.map(r=>`<article><h2>${esc(r.name)}</h2><strong>本地重建 · 非原生截图</strong><img loading="lazy" src="${r.image}" alt="${esc(r.name)}正面本地重建分布"><p>${esc(r.attacker.name)} BR ${r.attacker.br} → 目标 BR ${r.targetBR}<br>${esc(r.ammo.name)} · ${distanceM}米 · ${r.ammo.penetrationMm.toFixed(1)}毫米<br>正面：偏航0°／俯仰0°，各装甲入射角分别计算</p><small>资源 ${esc(r.versions.assets)}；算式 ${esc(r.versions.arithmetic)}；${r.counts.penetrated}个通过样本</small><a href="${esc(r.attacker.source)}">攻击车弹药来源</a></article>`).join('')}</section></html>`);
 console.log(JSON.stringify({completed:records.length,pending:pending.length,output}));

@@ -10,6 +10,8 @@ const ids=new Set();
 for(const item of [...manifest.records,...manifest.pending]){assert(!ids.has(item.modelId));ids.add(item.modelId);}
 for(const r of manifest.records){
  assert.equal(r.nativeGreenCoverageUnchanged,true);
+ if(r.engineSHA256)assert.match(r.engineSHA256,/^[a-f0-9]{64}$/);
+ if(r.ammoSHA256)assert.match(r.ammoSHA256,/^[a-f0-9]{64}$/);
  assert(Math.abs(Number(r.targetBR)-Number(r.attacker.br))<=1.01);
  assert(Number.isFinite(r.ammo.penetrationMm)&&r.ammo.penetrationMm>0);
  assert.equal(r.ammo.distanceM,500);

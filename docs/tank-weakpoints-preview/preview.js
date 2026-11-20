@@ -180,7 +180,7 @@ function render() {
     image.loading = "lazy"; image.src = local.image; image.alt = `${model.name}正面本地重建分布图`;
     image.style.cssText = "display:block;width:min(100%,768px);height:auto;image-rendering:pixelated";
     details.append(image);
-    details.append(element("p", `绿色=完整路径通过；红色=阻挡；灰色=未知；深色=无接触。128×96采样放大，不增加细节。不含跳弹及杀伤结果，不等同游戏实射或原生绿区审核。资源${local.versions.assets}，算式${local.versions.arithmetic}；BR使用已存版本。`));
+    details.append(element("p", `绿色=完整路径通过；红色=阻挡；灰色=未知；深色=无接触。${local.sampling.width}×${local.sampling.height}真实采样，射线路径栅格图；放大不增加细节。不含跳弹及杀伤结果，不等同游戏实射或原生绿区审核。资源${local.versions.assets}，算式${local.versions.arithmetic}；BR使用已存版本。`));
     const source = element("a", "攻击车弹药来源 ↗"); source.href = local.attacker.source; source.target = "_blank"; source.rel = "noopener noreferrer"; details.append(source);
     reconstructed.append(details);
   }
