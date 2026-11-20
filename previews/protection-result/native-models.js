@@ -86,13 +86,16 @@ function geometry(binary, mesh) {
 }
 
 export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null }) {
+  const textures = new WeakMap();
   const texture = (image, color = false) => {
     if (!image) return null;
+    if (textures.has(image.binary)) return textures.get(image.binary);
     const map = new THREE.DataTexture(image.binary, image.metadata.width, image.metadata.height);
     map.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     map.wrapS = map.wrapT = THREE.RepeatWrapping;
     map.magFilter = THREE.LinearFilter; map.minFilter = THREE.LinearMipmapLinearFilter;
     map.generateMipmaps = true; map.anisotropy = anisotropy; map.needsUpdate = true;
+    textures.set(image.binary, map);
     return map;
   };
   const shared = new Map();
