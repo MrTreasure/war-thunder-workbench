@@ -1,0 +1,474 @@
+{
+  "binarySha256": "e0ee2777618c4c4ffec7b264fa2b9bedd1150b23a0067568bdc086d2928f1bd6",
+  "rva": "0x3ff1b00",
+  "scope": "isolated full native effect draw helper; synthetic compiled effects, seeds and probability multipliers; semantic IDs and runtime seed origin unverified",
+  "effects": [
+    {
+      "id": 0,
+      "chance": 0.0
+    },
+    {
+      "id": 3,
+      "chance": 0.20000000298023224
+    },
+    {
+      "id": 5,
+      "chance": 0.5
+    },
+    {
+      "id": 7,
+      "chance": 1.0
+    },
+    {
+      "id": 9,
+      "chance": 1.2000000476837158
+    },
+    {
+      "id": 31,
+      "chance": -0.20000000298023224
+    }
+  ],
+  "cases": [
+    {
+      "seed": 0,
+      "multipliers": null,
+      "extra": false,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 3041712726,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 0,
+      "multipliers": null,
+      "extra": true,
+      "expected": {
+        "mask": 2147488384,
+        "seed": 1401181199,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 0,
+      "multipliers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extra": false,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 3041712726,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 0,
+      "multipliers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extra": true,
+      "expected": {
+        "mask": 2147488384,
+        "seed": 1401181199,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 0,
+      "multipliers": [
+        0,
+        0.5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "extra": false,
+      "expected": {
+        "mask": 2147483680,
+        "seed": 3041712726,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 0,
+      "multipliers": [
+        0,
+        0.5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "extra": true,
+      "expected": {
+        "mask": 2147487776,
+        "seed": 1401181199,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 1,
+      "multipliers": null,
+      "extra": false,
+      "expected": {
+        "mask": 2147484320,
+        "seed": 3041712727,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 1,
+      "multipliers": null,
+      "extra": true,
+      "expected": {
+        "mask": 2147488416,
+        "seed": 1401181200,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 1,
+      "multipliers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extra": false,
+      "expected": {
+        "mask": 2147484320,
+        "seed": 3041712727,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 1,
+      "multipliers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extra": true,
+      "expected": {
+        "mask": 2147488416,
+        "seed": 1401181200,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 1,
+      "multipliers": [
+        0,
+        0.5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "extra": false,
+      "expected": {
+        "mask": 2147483680,
+        "seed": 3041712727,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 1,
+      "multipliers": [
+        0,
+        0.5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "extra": true,
+      "expected": {
+        "mask": 2147487776,
+        "seed": 1401181200,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 4294967295,
+      "multipliers": null,
+      "extra": false,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 3041712725,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 4294967295,
+      "multipliers": null,
+      "extra": true,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 1401181198,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 4294967295,
+      "multipliers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extra": false,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 3041712725,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 4294967295,
+      "multipliers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extra": true,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 1401181198,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 4294967295,
+      "multipliers": [
+        0,
+        0.5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "extra": false,
+      "expected": {
+        "mask": 2147483680,
+        "seed": 3041712725,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 4294967295,
+      "multipliers": [
+        0,
+        0.5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "extra": true,
+      "expected": {
+        "mask": 2147483680,
+        "seed": 1401181198,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 123456789,
+      "multipliers": null,
+      "extra": false,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 3165169515,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 123456789,
+      "multipliers": null,
+      "extra": true,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 1524637988,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 123456789,
+      "multipliers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extra": false,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 3165169515,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 123456789,
+      "multipliers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extra": true,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 1524637988,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 123456789,
+      "multipliers": [
+        0,
+        0.5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "extra": false,
+      "expected": {
+        "mask": 2147483680,
+        "seed": 3165169515,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 123456789,
+      "multipliers": [
+        0,
+        0.5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "extra": true,
+      "expected": {
+        "mask": 2147483680,
+        "seed": 1524637988,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 2147483647,
+      "multipliers": null,
+      "extra": false,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 894229077,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 2147483647,
+      "multipliers": null,
+      "extra": true,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 3548664846,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 2147483647,
+      "multipliers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extra": false,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 894229077,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 2147483647,
+      "multipliers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extra": true,
+      "expected": {
+        "mask": 2147484288,
+        "seed": 3548664846,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 2147483647,
+      "multipliers": [
+        0,
+        0.5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "extra": false,
+      "expected": {
+        "mask": 2147483680,
+        "seed": 894229077,
+        "flag": 35
+      }
+    },
+    {
+      "seed": 2147483647,
+      "multipliers": [
+        0,
+        0.5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "extra": true,
+      "expected": {
+        "mask": 2147483680,
+        "seed": 3548664846,
+        "flag": 35
+      }
+    }
+  ],
+  "passed": 30
+}

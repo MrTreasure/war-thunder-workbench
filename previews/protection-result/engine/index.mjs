@@ -16,6 +16,7 @@ import {
 import { primaryEvents, trajectory, fragmentEvents } from "./events.mjs";
 import { calculatePartHealthReduction } from "./part-health.mjs";
 import { accumulateCrewDamage, entersCrewDeathBranch } from "./crew-state.mjs";
+import { selectDamageEffectRule, drawHitEffects, drawKillEffect } from "./damage-effects.mjs";
 export { ENGINE_SCHEMA, ENGINE_COORDINATES, EngineError, OUTCOME_CODES } from "./contract.mjs";
 const defaultPause = () => new Promise((resolve) => setTimeout(resolve, 12));
 
@@ -61,6 +62,7 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
     kineticPath: "conditional-no-ricochet",
     hpDamage: false,
     resolvedDamageArithmetic: "native-isolated-inputs",
+    resolvedEffectSelection: "native-compiled-records",
     nativeFragments: false,
     fragmentGeometry: "experimental",
     persistentDamage: false,
@@ -225,5 +227,17 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
       basis: "caller-supplied-resolved-damage-and-runtime-state",
     };
   }
-  return Object.freeze({ capabilities, evaluate, simulate, sampleGrid, ballistics, inspect, advanceResolvedDamage });
+  function resolveCompiledEffects({ rules, event, seed, mask = 0, flag = 0 }) {
+    requireCondition([seed, mask].every(value => Number.isInteger(value) && value >= 0 && value <= 0xffffffff)
+      && Number.isInteger(flag) && flag >= 0 && flag <= 255, "INVALID_EFFECT_STATE", "Invalid effect runtime state");
+    const selected = selectDamageEffectRule(rules, event);
+    const rule = selected === null ? null : rules[selected];
+    requireCondition(rule === null || (rule.payload && typeof rule.payload === "object"),
+      "INVALID_EFFECT_PAYLOAD", "Missing compiled effect payload");
+    const effects = rule === null ? { seed, mask, flag } : (event.kind === 0 ? drawHitEffects : drawKillEffect)({
+      ...rule.payload, seed, mask, flag,
+    });
+    return { selected, ...effects, vehicleDestroyed: null, basis: "caller-supplied-compiled-effect-records" };
+  }
+  return Object.freeze({ capabilities, evaluate, simulate, sampleGrid, ballistics, inspect, advanceResolvedDamage, resolveCompiledEffects });
 }

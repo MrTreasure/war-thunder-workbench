@@ -13,6 +13,25 @@ const data = JSON.parse(
   readFileSync(new URL("../../data/protection-analysis.json", import.meta.url)),
 );
 const engine = createProtectionEngine(data);
+test("compiled effects route hit and kill through distinct native algorithms without declaring a vehicle kill", () => {
+  const rules = [{ kind: 0, state: 0, threshold: 0, bits: 0, words: [],
+    payload: { effects: [{ id: 1, chance: 1 }, { id: 2, chance: 1 }], reportFlag: 3 } },
+  { kind: 1, state: 0, threshold: 0, bits: 0, words: [],
+    payload: { entries: [[1, 0.5], [2, 1]], reportFlag: 3 } }];
+  const input = { rules, event: { kind: 0, state: 0, type: 1, damage: 1 }, seed: 0 };
+  const hit = engine.resolveCompiledEffects(input);
+  assert.equal(hit.mask, 6);
+  assert.equal(hit.vehicleDestroyed, null);
+  const kill = engine.resolveCompiledEffects({ ...input, event: { ...input.event, kind: 1 } });
+  assert([2, 4].includes(kill.mask));
+  assert.notEqual(kill.seed, hit.seed);
+  assert.equal(kill.vehicleDestroyed, null);
+  const missing = engine.resolveCompiledEffects({ ...input, event: { ...input.event, damage: 0 } });
+  assert.equal(missing.selected, null);
+  assert.equal(missing.seed, 0);
+  assert.throws(() => engine.resolveCompiledEffects({ ...input, seed: -1 }));
+  assert.equal(input.seed, 0);
+});
 test("resolved damage state is explicit and never infers whole-vehicle destruction", () => {
   const input = { part: { healthUnits: 65535, maxHp: 100, damage: 100 },
     crew: { total: 1, lost: 0, alive: 2, accumulated: 0, perMember: 40, minimum: 2, reserveCredit: 0 } };
