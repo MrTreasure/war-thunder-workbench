@@ -9,6 +9,7 @@ test("garage batching preserves instanced geometry, reflected winding and displa
   const material = new THREE.MeshStandardMaterial();
   const texture = new THREE.Texture({ width: 1, height: 1 });
   material.map = texture;
+  material.roughness = 0.67; material.metalness = 0.2;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), material);
   floor.rotation.x = -Math.PI / 2; floor.position.set(x, y, -z); root.add(floor);
   const boxes = new THREE.InstancedMesh(new THREE.BoxGeometry(), material, 2);
@@ -18,6 +19,9 @@ test("garage batching preserves instanced geometry, reflected winding and displa
   const garage = await positionGarage(root, -0.04);
   assert.equal(garage.children[0].children.length, 1);
   assert.equal(garage.children[0].children[0].material.map, texture);
+  assert.equal(garage.children[0].children[0].material.isMeshStandardMaterial, true);
+  assert.equal(garage.children[0].children[0].material.roughness, 0.67);
+  assert.equal(garage.children[0].children[0].material.metalness, 0.2);
   assert.equal(garage.children[0].children[0].geometry.index.count / 3, 26);
   garage.updateMatrixWorld(true);
   const hits = new THREE.Raycaster(new THREE.Vector3(0, 2, 0), new THREE.Vector3(0, -1, 0)).intersectObject(garage, true);

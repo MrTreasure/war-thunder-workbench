@@ -63,10 +63,14 @@ export async function positionGarage(root, floorY, supportPoints = [[0, 0, 0]]) 
   let slice = performance.now();
   for (const mesh of meshes) {
     const old = mesh.material;
-    const key = JSON.stringify([old.color.getHex(), old.map?.uuid, old.alphaTest, old.side, old.transparent, old.opacity, old.vertexColors]);
-    if (!materials.has(key)) materials.set(key, new THREE.MeshLambertMaterial({
+    const key = JSON.stringify([old.color.getHex(), old.map?.uuid, old.alphaTest, old.side, old.transparent, old.opacity, old.vertexColors,
+      old.roughness, old.metalness, old.normalMap?.uuid, old.roughnessMap?.uuid, old.metalnessMap?.uuid, old.emissive?.getHex()]);
+    if (!materials.has(key)) materials.set(key, new THREE.MeshStandardMaterial({
       color: old.color, map: old.map, alphaTest: old.alphaTest, side: old.side,
       transparent: old.transparent, opacity: old.opacity, vertexColors: old.vertexColors,
+      roughness: old.roughness ?? 0.85, metalness: old.metalness ?? 0,
+      normalMap: old.normalMap, roughnessMap: old.roughnessMap, metalnessMap: old.metalnessMap,
+      emissive: old.emissive, emissiveMap: old.emissiveMap,
     }));
     const geometries = batches.get(key) ?? [];
     for (let i = 0; i < (mesh.isInstancedMesh ? mesh.count : 1); i++) {
@@ -89,7 +93,9 @@ export async function positionGarage(root, floorY, supportPoints = [[0, 0, 0]]) 
   for (const [key, geometries] of batches) {
     const geometry = mergeGeometries(geometries, false);
     if (!geometry) throw Error("车库模型合并失败");
-    batched.add(new THREE.Mesh(geometry, materials.get(key)));
+    const mesh = new THREE.Mesh(geometry, materials.get(key));
+    mesh.receiveShadow = true;
+    batched.add(mesh);
     for (const item of geometries) item.dispose();
     await new Promise(resolve => setTimeout(resolve, 0));
   }

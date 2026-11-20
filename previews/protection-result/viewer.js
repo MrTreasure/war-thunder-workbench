@@ -9,6 +9,7 @@ import { createModelCache } from "./model-cache.mjs";
 import { attachAnalysis } from "./analysis.js";
 import { decodeGarage, garagePlacement } from "./garage.mjs";
 import { attachResourceManager } from "./resource-manager.mjs";
+import { configureLighting, createQualityRenderer, useEnhancedRendering, captureGarageEnvironment } from "./render-quality.mjs";
 
 const stage = document.querySelector("#stage");
 attachResourceManager(MODEL_ASSETS);
@@ -84,17 +85,18 @@ async function openModel() {
     camera = new THREE.PerspectiveCamera(36, 1, 0.05, 180);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = false;
+  let roomEnvironmentTarget, garageEnvironmentTarget;
   if (!software) {
     const generator = new THREE.PMREMGenerator(renderer),
       room = new RoomEnvironment();
-    scene.environment = generator.fromScene(room, 0.04).texture;
+    roomEnvironmentTarget = generator.fromScene(room, 0.04);
+    scene.environment = roomEnvironmentTarget.texture;
     room.dispose();
     generator.dispose();
   }
-  scene.add(new THREE.HemisphereLight(0xfff7dc, 0x686d63, 2));
-  const sun = new THREE.DirectionalLight(0xffefd1, 2);
-  sun.position.set(5, 9, 4);
-  scene.add(sun);
+  const lighting = configureLighting(renderer, scene, software);
+  const qualityRenderer = createQualityRenderer(renderer, scene, camera);
+  let shadowDirty = true;
   const base = new URL(".", document.baseURI),
     quality = document.querySelector("#render-quality");
   const cache = createModelCache(MODEL_ASSETS, base, undefined, undefined, {
@@ -170,7 +172,9 @@ async function openModel() {
       });
       for (const m of replacements.keys()) m.dispose();
     }
-    return batchExterior(parsed.scene);
+    const batched = batchExterior(parsed.scene);
+    batched.traverse(mesh => { if (mesh.isMesh) { mesh.castShadow = !software; mesh.receiveShadow = !software; } });
+    return batched;
   }
   const files = await unpack(await cache.read(MODEL_ARCHIVE));
   phase("整理模型…");
@@ -238,6 +242,7 @@ async function openModel() {
   );
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = bounds.min.y - 0.035;
+  floor.receiveShadow = true;
   scene.add(floor);
   const grid = new THREE.GridHelper(30, 30, 0x687069, 0x3c4741);
   grid.position.y = floor.position.y + 0.005;
@@ -251,7 +256,11 @@ async function openModel() {
   const mainScheduler = createRenderScheduler(() => {
     if (!ready) return;
     const t = performance.now();
-    renderer.render(scene, camera);
+    const state = analysis.renderState();
+    const enhanced = useEnhancedRendering({ software, detail: quality.value === "detail", moving: dynamic, ...state });
+    if (shadowDirty && state.mode !== "internal") { renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
+    qualityRenderer.render(enhanced);
+    metrics.shading = enhanced ? "PBR / 接触阴影 / 半分辨率 N8AO / SMAA" : software ? "软件渲染 · 轻量显示" : "PBR / 缓存接触阴影";
     metrics.baseMs = performance.now() - t;
     metrics.baseFrames++;
     metrics.width = gl.drawingBufferWidth;
@@ -276,6 +285,7 @@ async function openModel() {
       ratio = Math.min(ratio, Math.sqrt((software ? 500000 : 1600000) / Math.max(1, pixels)));
     renderer.setPixelRatio(ratio);
     renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+    qualityRenderer.resize(stage.clientWidth, stage.clientHeight, ratio);
     effectRenderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     effectRenderer.setSize(stage.clientWidth, stage.clientHeight, false);
     camera.aspect = stage.clientWidth / stage.clientHeight;
@@ -409,6 +419,7 @@ async function openModel() {
       exterior.add(nextModel);
       await renderer.compileAsync(scene, camera);
       activeModel = nextModel;
+      shadowDirty = true;
       activeModel.visible = !motion.visible;
       disposeModel(previous);
       resourceQuality = next;
@@ -473,11 +484,20 @@ async function openModel() {
       garage = await decodeGarage(files, placement.floorY, placement.points);
       metrics.garage = `原始车库 · ${garage.children[0].children.length} 个材质批次`;
       scene.add(garage);
+      if (!software) {
+        garageStatus.textContent = "采集车库反射环境…";
+        try {
+          garageEnvironmentTarget?.dispose();
+          garageEnvironmentTarget = captureGarageEnvironment(renderer, garage, Object.values(lighting));
+        } catch { metrics.environment = "车库环境采集失败，使用基础环境"; }
+      }
       const setGarage = enabled => {
         garage.visible = enabled;
         floor.visible = grid.visible = !enabled;
         scene.background = enabled ? new THREE.Color(0x66716e) : null;
         scene.fog = enabled ? new THREE.Fog(0x66716e, 65, 135) : null;
+        scene.environment = (enabled ? garageEnvironmentTarget?.texture : null) ?? roomEnvironmentTarget?.texture ?? null;
+        shadowDirty = true;
         garageButton.textContent = enabled ? "车库：开" : "车库：关";
         garageButton.setAttribute("aria-pressed", String(enabled));
         draw();
@@ -497,6 +517,8 @@ async function openModel() {
       if (garage) { scene.remove(garage); disposeModel(garage); }
       floor.visible = grid.visible = true;
       scene.background = scene.fog = null;
+      scene.environment = roomEnvironmentTarget?.texture ?? null;
+      shadowDirty = true;
       draw();
       garageStatus.textContent = `车库加载失败：${error.message}；载具分析仍可使用。`;
       garageButton.textContent = "重试车库";
@@ -513,6 +535,8 @@ async function openModel() {
   window.addEventListener("pagehide", () => {
     mainScheduler.cancel();
     effectScheduler.cancel();
+    qualityRenderer.dispose();
+    roomEnvironmentTarget?.dispose(); garageEnvironmentTarget?.dispose();
   });
 }
 openModel().catch((error) => {

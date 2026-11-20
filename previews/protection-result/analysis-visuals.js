@@ -30,6 +30,8 @@ export function createAnalysisVisuals({
         side: THREE.FrontSide,
       });
       object.renderOrder = 3;
+      object.castShadow = false;
+      object.receiveShadow = false;
     });
   }
   const positions = [],
