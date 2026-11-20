@@ -1,3 +1,4 @@
+import "./query-points.css";
 import { Modal } from "./Modal";
 import goldenEagles from "../data/site-golden-eagles.json";
 export function GoldAcquisitionDialog({ close }: { close: () => void }) {
