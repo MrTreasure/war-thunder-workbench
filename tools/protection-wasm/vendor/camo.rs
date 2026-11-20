@@ -2,8 +2,10 @@
 //!
 //! Dagor's masked tank materials (`dynamic_masked_tank`) take a base texture whose alpha marks the
 //! painted areas and a camouflage texture mapped through the mesh's second UV set. The game's shader
-//! is not public, so this approximates it: painted texels get the camouflage colour modulated by the
-//! base texture's detail (dirt, scratches); unpainted texels keep the base colour.
+//! is not public, so this approximates its layer composition: painted texels get the camouflage
+//! texture; unpainted texels keep the base colour. The base RGB is the exposed material, not a
+//! greyscale detail multiplier. Wear is already represented by its alpha coverage and the camouflage
+//! texture contains its own colour variation.
 //!
 //! The ambient occlusion map is laid out on the same second UV set (a unique, non-overlapping unwrap),
 //! while the base texture is a tiling detail atlas on the first set; the occlusion darkens it.
@@ -70,25 +72,15 @@ pub fn bake(
         ensure!(false, "triangle {i} has a texture coordinate that is not finite: {:?}", triangles[i]);
     }
     let original = base.to_vec();
-    let luma = |p: &[u8]| (f32::from(p[0]) + f32::from(p[1]) + f32::from(p[2])) / 3.0;
-
-    // The average detail of fully painted areas maps to the plain camouflage colour
-    let (mut sum, mut n) = (0f64, 0f64);
-    for p in original.chunks_exact(4).filter(|p| p[3] > 200) {
-        sum += f64::from(luma(p));
-        n += 1.0;
-    }
-    let painted_luma = if n > 0.0 { (sum / n) as f32 } else { 128.0 };
 
     // `colour`: camouflage colour at this texel (None: keep the base colour); `ao`: occlusion factor
     let paint = |o: usize, colour: Option<[f32; 3]>, ao: f32, out: &mut [u8]| {
         let p = &original[o..o + 4];
         let mask = f32::from(p[3]) / 255.0;
-        let detail = luma(p) / painted_luma.max(1.0);
         for k in 0..3 {
             let base_k = f32::from(p[k]);
             let mixed = match colour {
-                Some(c) => base_k * (1.0 - mask) + (c[k] * detail).min(255.0) * mask,
+                Some(c) => base_k * (1.0 - mask) + c[k] * mask,
                 None => base_k,
             };
             out[o + k] = (mixed * ao).round().clamp(0.0, 255.0) as u8;
@@ -189,8 +181,21 @@ mod tests {
     }
 
     #[test]
+    fn paint_coverage_does_not_turn_exposed_metal_into_a_detail_multiplier() {
+        // T-54's colour atlas stores contrasting rust/metal RGB under a separate paint mask.
+        // Fully covered metal must not imprint its brightness on the camouflage.
+        let mut base = [[10, 20, 30, 255], [220, 180, 140, 255], [120, 60, 30, 0], [120, 60, 30, 128]].concat();
+        let pixels = solid([80, 70, 50, 255]);
+        let camo = Image { width: 2, height: 2, rgba: &pixels };
+        bake(&mut base, 2, 2, Some(&camo), None, &full_square(), true).unwrap();
+        assert_eq!(&base[..8], &[80, 70, 50, 255, 80, 70, 50, 255]);
+        assert_eq!(&base[8..12], &[120, 60, 30, 255]);
+        assert_eq!(&base[12..], &[100, 65, 40, 255]);
+    }
+
+    #[test]
     fn painted_texels_take_the_camouflage_colour() {
-        // Fully painted base whose detail equals the painted average: result is the camouflage colour
+        // Fully painted base: result is the camouflage colour.
         let mut base = solid([100, 100, 100, 255]);
         let camo = solid([80, 70, 50, 255]);
         let camo = Image { width: 2, height: 2, rgba: &camo };
