@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { mirrorZ } from "./geometry.mjs";
 import { createAnalysisVisuals } from "./analysis-visuals.js";
+import { armorThicknessTicks, armorThicknessCss } from "./armor-palette.mjs";
 
 export function attachAnalysis({
   data,
@@ -37,6 +38,20 @@ export function attachAnalysis({
   overlay.setAttribute("aria-hidden", "true");
   stage.append(overlay);
   const mapContext = overlay.getContext("2d");
+  const armorLegend = document.createElement("div");
+  armorLegend.hidden = true;
+  armorLegend.className = "armor-thickness-legend";
+  const legendTitle = document.createElement("strong");
+  legendTitle.textContent = "标称装甲厚度 · 毫米";
+  armorLegend.append(legendTitle);
+  for (const thickness of armorThicknessTicks) {
+    const swatch = document.createElement("span");
+    swatch.style.borderInlineStart = `12px solid ${armorThicknessCss(thickness)}`;
+    swatch.style.paddingInlineStart = "5px";
+    swatch.textContent = thickness === 500 ? "500+" : String(thickness);
+    armorLegend.append(swatch);
+  }
+  $("#view-description").after(armorLegend);
   const reticle = document.createElement("div");
   reticle.className = "aim-reticle";
   reticle.hidden = true;
@@ -111,10 +126,19 @@ export function attachAnalysis({
   }
   function setMode(mode) {
     viewMode.value = mode;
+    armorLegend.hidden = mode !== "armor";
+    tip.hidden = true;
+    if (mode === "armor" && mapOn) {
+      mapOn = false;
+      clearTimeout(mapTimer);
+      worker?.postMessage({ type: "cancel", scope: "map" });
+      mapButton.setAttribute("aria-pressed", "false");
+      clearMap();
+    }
     stage.classList.toggle("xray-active", mode === "internal");
     $("#view-description").textContent =
       mode === "armor"
-        ? "颜色表示配置厚度，不是等效防护"
+        ? "按标称厚度着色；色带为网页近似。复合装甲不以单层厚度代表整体防护。"
         : mode === "internal"
           ? "游戏原始 X-ray 模型"
           : "原始外观模型";
@@ -218,32 +242,39 @@ export function attachAnalysis({
       x = request.x * bounds.width,
       y = request.y * bounds.height;
     reticle.hidden = false;
-    reticle.dataset.verdict = verdict;
+    reticle.dataset.verdict = viewMode.value === "armor" ? "unknown" : verdict;
     reticle.style.left = `${x}px`;
     reticle.style.top = `${y}px`;
     tip.replaceChildren();
     const heading = document.createElement("strong");
-    heading.textContent = titles[verdict];
-    heading.dataset.verdict = verdict;
+    const armorMode = viewMode.value === "armor";
+    const armorPart = data.parts[first.node];
+    heading.textContent = armorMode ? (armorPart?.label ?? "装甲部件") : titles[verdict];
+    if (!armorMode) heading.dataset.verdict = verdict;
     tip.append(heading);
     const firstLayer = analysis.layers[0],
       azimuth = (Math.atan2(-request.direction[2], -request.direction[0]) * 180) / Math.PI;
-    const lines = [
+    const lines = armorMode ? [
+      `标称厚度：${Number.isFinite(armorPart?.kinetic?.thickness) ? `${armorPart.kinetic.thickness} 毫米` : "未知"}`,
+      `材料：${armorPart?.material?.className ?? "未知"}`,
+      `表面入射角：${first.incidenceDegrees.toFixed(1)}°`,
+      ...(armorPart?.contactMode === "solid" ? ["实体装甲：实际穿行厚度随位置和方向变化"] : []),
+    ] : [
       `入射角：${first.incidenceDegrees.toFixed(1)}°`,
       `相对车体方位：${azimuth.toFixed(1)}°`,
       firstLayer ? `首组等效阻力：${firstLayer.required.toFixed(0)} 毫米` : "首组防护缺少完整输入",
       `判读：${criterion.value === "entry" ? "首个装甲接触组" : "完整穿行路径"}`,
     ];
-    if (analysis.status === "stopped" && firstLayer?.penetrated) lines.push("后续路径被装甲阻挡");
-    if (analysis.status === "unsupported") lines.push("后续路径存在待核对部件");
+    if (!armorMode && analysis.status === "stopped" && firstLayer?.penetrated) lines.push("后续路径被装甲阻挡");
+    if (!armorMode && analysis.status === "unsupported") lines.push("后续路径存在待核对部件");
     const probability = Math.max(0, ...analysis.layers.map((l) => l.ricochetProbability));
-    if (probability > 0) lines.push(`单层最高跳弹概率：${(probability * 100).toFixed(0)}%`);
+    if (!armorMode && probability > 0) lines.push(`单层最高跳弹概率：${(probability * 100).toFixed(0)}%`);
     for (const text of lines) {
       const p = document.createElement("div");
       p.textContent = text;
       tip.append(p);
     }
-    if (payload.internals.length) {
+    if (!armorMode && payload.internals.length) {
       const p = document.createElement("p");
       p.textContent =
         "路径相交部件：" +
@@ -263,7 +294,7 @@ export function attachAnalysis({
     ) {
       tip.style.top = `${Math.max(8, y - tip.offsetHeight - 26)}px`;
     }
-    visuals.aim(first, request.direction, verdict);
+    visuals.aim(first, request.direction, armorMode ? "unknown" : verdict);
   }
   function showShot(payload, request) {
     hideAim();
@@ -491,6 +522,7 @@ export function attachAnalysis({
     changed();
   };
   mapButton.onclick = () => {
+    if (!mapOn && viewMode.value === "armor") setMode("exterior");
     mapOn = !mapOn;
     mapButton.setAttribute("aria-pressed", String(mapOn));
     worker?.postMessage({ type: "cancel", scope: "map" });

@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { transformPoint, mirrorZ } from "./geometry.mjs";
 import { playbackState } from "./playback.mjs";
 import { verdictColors } from "./presentation.mjs";
+import { armorThicknessStyle } from "./armor-palette.mjs";
 export function createAnalysisVisuals({
   data,
   model,
@@ -25,8 +26,8 @@ export function createAnalysisVisuals({
     )
       continue;
     const offset = positions.length / 3;
-    const value = Math.min(1, Math.log1p(data.parts[node.name].kinetic.thickness) / Math.log(501));
-    const color = new THREE.Color().setHSL(0.62 - value * 0.62, 0.7, 0.48);
+    const { hue, saturation, lightness } = armorThicknessStyle(data.parts[node.name].kinetic.thickness);
+    const color = new THREE.Color().setHSL(hue, saturation, lightness, THREE.SRGBColorSpace);
     for (let i = 0; i < node.positions.length; i++) armorColors.push(color.r, color.g, color.b);
     for (const point of node.positions)
       positions.push(...mirrorZ(transformPoint(point, node.transform)));
