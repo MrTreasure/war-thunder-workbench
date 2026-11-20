@@ -44,6 +44,11 @@ self.onmessage = async ({ data: message }) => {
     }
     const active = engine;
     if (!active) throw Error("资料尚未准备好");
+    if (message.type === "reset-damage") {
+      shotGeneration++;
+      self.postMessage({ type: "damage-state", damage: active.resetDamage() });
+      return;
+    }
     if (message.type === "inspect") {
       const started = performance.now();
       const first = active.inspect(message);
@@ -65,7 +70,7 @@ self.onmessage = async ({ data: message }) => {
         token = message.shot ? ++shotGeneration : shotGeneration;
       let computeMs = 0;
       const result = message.shot
-        ? await active.simulate(request(message, active), {
+        ? await (message.reconstruction && !message.previewOnly ? active.fire : active.simulate)(request(message, active), {
             cancelled: () => token !== shotGeneration || active !== engine,
             onProgress(event) {
               if (event.stage === "primary") computeMs = performance.now() - started;
@@ -81,7 +86,7 @@ self.onmessage = async ({ data: message }) => {
           })
         : active.evaluate(request(message, active));
       if (!result || active !== engine || (message.shot && token !== shotGeneration)) return;
-      if (!message.shot) computeMs = performance.now() - started;
+      if (!message.shot || message.reconstruction) computeMs = performance.now() - started;
       self.postMessage({
         ...result,
         type: "hit",
@@ -89,7 +94,7 @@ self.onmessage = async ({ data: message }) => {
         revision: message.revision,
         shot: message.shot,
         computeMs,
-        fragments: result.experiments.fragmentGeometry?.result ?? null,
+        fragments: result.fragments ?? result.experiments.fragmentGeometry?.result ?? null,
       });
       return;
     }

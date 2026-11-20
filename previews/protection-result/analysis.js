@@ -5,6 +5,7 @@ import { armorThicknessTicks, armorThicknessCss } from "./armor-palette.mjs";
 import presentation from "../../data/protection-presentation.json";
 import attackerCatalog from "../../data/protection-attackers.json";
 import targetStats from "../../data/protection-target-stats.json";
+import reconstructionProfile from "../../data/protection-reconstruction.json";
 
 export function attachAnalysis({
   data,
@@ -35,6 +36,19 @@ export function attachAnalysis({
     mapButton = $("#protection-map"),
     progress = $("#map-progress"),
     viewMode = $("#view-mode");
+  const damageBox = document.createElement("section");
+  damageBox.className = "persistent-damage";
+  damageBox.innerHTML = '<strong>本地重建 · 累计损伤</strong><p id="damage-summary" role="status">载具完好 · 尚未发射</p><button id="reset-damage">重置载具损伤</button><details><summary>与原版的差异与计算条件</summary><ul></ul></details>';
+  for (const text of reconstructionProfile.differences) {
+    const item = document.createElement("li"); item.textContent = text; damageBox.querySelector("ul").append(item);
+  }
+  $("#analysis-status").before(damageBox);
+  $("#fragment-preview").closest("label").hidden = true;
+  $("#fragment-source").closest("label").hidden = true;
+  for (const note of host.querySelectorAll(".analysis-note")) {
+    if (note.textContent.includes("使用原始破片分区")) note.textContent = "实射包含本地重建破片伤害；橙线显示破片路径。";
+    if (note.textContent.includes("红色仅表示")) note.textContent = "内构颜色：黄为受损，红为重损，深灰为损毁／失能。火花和弹道时间为慢放示意。";
+  }
   const overlay = document.createElement("canvas");
   overlay.className = "protection-overlay";
   overlay.setAttribute("aria-hidden", "true");
@@ -134,6 +148,8 @@ export function attachAnalysis({
     },
   });
   let ready = false,
+    shotBusy = false,
+    destroyed = false,
     simulation = false,
     revision = 0,
     sequence = 0,
@@ -305,6 +321,7 @@ export function attachAnalysis({
     visuals.hoverInternal(null);
   }
   function invalidate() {
+    shotBusy = false;
     revision++;
     latestHover = ++sequence;
     clearTimeout(hoverTimer);
@@ -354,6 +371,8 @@ export function attachAnalysis({
   }
   function request(x, y, shot = false) {
     if (shot && !simulation) return;
+    if (shot && shotBusy) return;
+    if (shot && destroyed) { result.textContent = "载具已击毁，请先重置载具损伤。"; return; }
     const inspection = !shot && (viewMode.value === "internal" || !simulation);
     if (!ready || (!inspection && !valid())) return;
     const ray = new THREE.Raycaster();
@@ -362,13 +381,14 @@ export function attachAnalysis({
     const direction = mirrorZ(ray.ray.direction.toArray());
     const origin = mirrorZ(ray.ray.origin.toArray());
     if (shot) {
+      shotBusy = true;
       latestShot = id;
       $("#fragment-source").disabled = true;
     }
     else latestHover = id;
     requests.set(id, { direction, origin, x, y, sent: performance.now() });
     worker.postMessage({ type: inspection ? "inspect" : "hit", internalOnly: viewMode.value === "internal",
-      id, revision, shot, origin, direction, ...conditions() });
+      id, revision, shot, reconstruction: shot, origin, direction, ...conditions() });
     if (shot) result.textContent = "正在计算命中路径…";
   }
   const titles = {
@@ -464,7 +484,7 @@ export function attachAnalysis({
       sourceSelect.append(option);
     }
     sourceSelect.value = payload.fragments?.source ? String(payload.fragments.source.index) : "";
-    sourceSelect.disabled = !payload.fragments?.candidates.length;
+    sourceSelect.disabled = true;
     $("#replay-shot").disabled = !payload.first;
     $("#view-shot").disabled = !payload.first;
     if (payload.first) {
@@ -477,7 +497,8 @@ export function attachAnalysis({
     $(".shot-playback").hidden = !payload.first;
     const a = payload.analysis;
     result.textContent =
-      a.status === "path-penetrated"
+      a.status === "ricochet" ? "本发跳弹"
+      : a.status === "path-penetrated"
         ? "计算路径可穿透"
         : a.status === "stopped"
           ? "计算路径被阻挡"
@@ -516,9 +537,11 @@ export function attachAnalysis({
     report.append(close, heading);
     const destruction = document.createElement("p");
     destruction.className = "damage-verdict";
-    destruction.textContent = a.status === "miss"
-      ? "本发未命中载具。"
-      : "是否击毁：尚不能判定。部件扣血与乘员失能计算未接入。";
+    const damage = payload.damage;
+    destruction.textContent = damage?.incomplete ? "路径资料不完整，本发未提交损伤。"
+      : damage?.destroyed ? `载具击毁 · ${damage.reason === "crew-loss" ? "乘员不足" : "弹药殉爆"}（本地重建判定）`
+      : a.status === "miss" ? "本发未命中载具。"
+      : "载具未击毁（本地重建判定）";
     report.append(destruction);
     const contactSummary = document.createElement("p");
     contactSummary.textContent = payload.internals.length
@@ -528,7 +551,8 @@ export function attachAnalysis({
     const hitNames = new Set(payload.internals);
     const fragmentNames = new Set(payload.fragments?.contacts ?? []);
     const rows = Object.entries(data.parts).filter(
-      ([name, p]) => p.internal && (p.group === "crew" || hitNames.has(name) || fragmentNames.has(name)),
+      ([name, p]) => (p.internal || damage?.parts[name]?.fraction < 1) &&
+        (p.group === "crew" || hitNames.has(name) || fragmentNames.has(name) || damage?.parts[name]?.fraction < 1),
     );
     for (const [name, part] of rows) {
       const row = document.createElement("div");
@@ -537,7 +561,15 @@ export function attachAnalysis({
       row.dataset.fragment = String(fragmentNames.has(name) && !hitNames.has(name));
       const hit = hitNames.has(name);
       row.dataset.hit = String(hit);
-      row.textContent = `${part.label}：${hit ? "直接命中，可能受损 · 程度未判定" : fragmentNames.has(name) ? "破片示意线接触 · 非伤害判定" : a.status === "unsupported" ? "后续路径未完成判定" : "未记录直接命中"}`;
+      const health = damage?.parts[name];
+      const change = damage?.changes.find(c => c.id === name);
+      const status = health?.status === "incapacitated" ? "失能" : health?.status === "destroyed" ? "损毁" : health?.status === "damaged" ? "受损" : "完好";
+      row.dataset.status = health?.status ?? "unknown";
+      row.textContent = `${part.label}：${health ? `${status} · ${health.hp.toFixed(1)} / ${health.maxHp.toFixed(1)}` : "无可用耐久配置"}${change ? ` · 本发 −${change.hpLost.toFixed(1)}（${change.mechanisms.map(m => m === "primary" ? "弹体" : "破片").join("＋")}）` : ""}`;
+      if (health) {
+        const meter = document.createElement("meter"); meter.min = 0; meter.max = health.maxHp; meter.value = health.hp;
+        meter.setAttribute("aria-label", `${part.label}剩余耐久`); row.append(meter);
+      }
       report.append(row);
       if (hit || fragmentNames.has(name)) {
         const configuration = document.createElement("details");
@@ -545,19 +577,19 @@ export function attachAnalysis({
         summary.textContent = "部件配置";
         const description = document.createElement("p");
         const response = part.damageResponse;
-        description.textContent = `配置基准耐久 ${part.baseHp ?? "未知"}；动能伤害倍率 ${response?.kineticMultiplier ?? "未知"}；二次破片伤害倍率 ${response?.secondaryShatterMultiplier ?? "未知"}。这些不是剩余血量或最终扣血。`;
+        description.textContent = `配置基准耐久 ${part.baseHp ?? "未知"}；动能伤害倍率 ${response?.kineticMultiplier ?? "未知"}；二次破片伤害倍率 ${response?.secondaryShatterMultiplier ?? "未知"}。扣血采用本地重建模型。`;
         configuration.append(summary, description);
         report.append(configuration);
       }
     }
     const note = document.createElement("p");
-    note.textContent = "未记录直接命中不代表不会受破片伤害。当前尚不能确认死亡、损毁或剩余 HP。";
+    note.textContent = damage ? `累计第 ${damage.shots} 发 · 乘员 ${damage.crewAlive} 人可用 · ${damage.mobility ? "动力可用" : "动力失能"} · ${damage.firepower ? "火炮可用" : "火炮失能"}。回放不会重复扣血。` : "未提交损伤。";
     report.append(note);
     if (payload.fragments) {
       const summary = document.createElement("p");
       summary.className = "fragment-note";
       summary.textContent = payload.fragments.source
-        ? `破片起点：第 ${payload.fragments.source.index + 1} 层 ${data.parts[payload.fragments.source.node].label} · ${payload.fragments.source.preset} · ${payload.fragments.rays.length} 条参考线。橙色仅为几何接触；不含穿甲、随机生成或伤害判定。`
+        ? `破片起点：第 ${payload.fragments.source.index + 1} 层 ${data.parts[payload.fragments.source.node].label} · ${payload.fragments.rays.length} 条重建破片路径，已参与损伤计算。`
         : "没有同时满足允许二次破片、已穿透及出口完整的部位，未生成推演。";
       report.append(summary);
     }
@@ -566,8 +598,17 @@ export function attachAnalysis({
     }
     visuals.shoot(payload, request.direction);
   }
+  function showDamageState(damage) {
+    destroyed = damage.destroyed;
+    $("#damage-summary").textContent = `${destroyed ? "已击毁" : "未击毁"} · ${damage.shots} 发 · 乘员 ${damage.crewAlive} 人 · ${damage.mobility ? "动力可用" : "动力失能"} · ${damage.firepower ? "火炮可用" : "火炮失能"}`;
+    visuals.damage(damage.parts);
+  }
   if (worker) {
     worker.onmessage = ({ data: payload }) => {
+      if (payload.type === "damage-state") {
+        shotBusy = false; showDamageState(payload.damage); return;
+      }
+      if (payload.type === "hit" && payload.damage) showDamageState(payload.damage);
       if (payload.type === "ready") {
         metrics.engine = payload.engine;
         ready = true;
@@ -608,6 +649,7 @@ export function attachAnalysis({
         return;
       }
       if (payload.type === "error") {
+        if (payload.id === latestShot) shotBusy = false;
         requests.delete(payload.id);
         if (payload.request === "map") {
           progress.textContent = "分布计算失败，可关闭后重试";
@@ -616,6 +658,7 @@ export function attachAnalysis({
         return;
       }
       if (payload.type === "hit") {
+        if (payload.shot && payload.id === latestShot) shotBusy = false;
         const meta = requests.get(payload.id);
         requests.delete(payload.id);
         if (!meta || payload.id !== (payload.shot ? latestShot : latestHover)) return;
@@ -667,7 +710,7 @@ export function attachAnalysis({
     const meta = { ...lastShotRay, sent: performance.now() };
     requests.set(id, meta);
     const selected = $("#fragment-source").value;
-    worker.postMessage({ type: "hit", id, revision, shot: true,
+    worker.postMessage({ type: "hit", id, revision, shot: true, previewOnly: true,
       origin: meta.origin, direction: meta.direction, ...conditions(),
       fragmentSourceIndex: selected === "" ? null : Number(selected) });
     result.textContent = "正在重新计算所选穿透层的破片范围…";
@@ -724,6 +767,14 @@ export function attachAnalysis({
     componentPanel.hidden = true;
     result.textContent = "移动指针瞄准，点击发射。";
     scheduleMap();
+  };
+  $("#reset-damage").onclick = () => {
+    invalidate(); visuals.clear(); visuals.damage({}); destroyed = false;
+    componentPanel.hidden = true; lastShotRay = null; shotView = null;
+    $(".shot-playback").hidden = true;
+    $("#replay-shot").disabled = $("#view-shot").disabled = true;
+    worker?.postMessage({ type: "reset-damage" });
+    result.textContent = "已重置载具，可重新发射。";
   };
   $("#simulate-shot").onclick = () => {
     simulation = !simulation;

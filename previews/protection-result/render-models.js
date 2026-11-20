@@ -89,7 +89,7 @@ export function batchInterior(root, parts, fallbackNodes = []) {
   const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ vertexColors: true }));
   const highlight = new THREE.Color(0xff4938),
     base = geometry.attributes.color.array.slice();
-  let selected = [], fragments = [], hovered = null;
+  let selected = [], fragments = [], hovered = null, damageState = {};
   function recolor() {
     const colors = geometry.attributes.color;
     colors.array.set(base);
@@ -102,6 +102,12 @@ export function batchInterior(root, parts, fallbackNodes = []) {
       for (const range of ranges.get(name) ?? [])
         for (let i = range.start; i < range.start + range.count; i++)
           colors.setXYZ(i, highlight.r, highlight.g, highlight.b);
+    for (const [name, state] of Object.entries(damageState)) {
+      if (state.fraction >= 1) continue;
+      const color = new THREE.Color(state.fraction === 0 ? 0x353238 : state.fraction < 0.4 ? 0xec5942 : 0xe8ac43);
+      for (const range of ranges.get(name) ?? [])
+        for (let i = range.start; i < range.start + range.count; i++) colors.setXYZ(i, color.r, color.g, color.b);
+    }
     if (hovered) {
       const hoverColor = new THREE.Color(0xd7f5ff);
       for (const range of ranges.get(hovered) ?? [])
@@ -117,5 +123,6 @@ export function batchInterior(root, parts, fallbackNodes = []) {
     recolor();
     return true;
   }
-  return { mesh, select, hover, partCount: ranges.size };
+  function damage(state) { damageState = state ?? {}; recolor(); }
+  return { mesh, select, hover, damage, partCount: ranges.size };
 }

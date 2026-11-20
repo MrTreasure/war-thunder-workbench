@@ -17,6 +17,7 @@ import { primaryEvents, trajectory, fragmentEvents } from "./events.mjs";
 import { calculatePartHealthReduction } from "./part-health.mjs";
 import { accumulateCrewDamage, entersCrewDeathBranch } from "./crew-state.mjs";
 import { selectDamageEffectRule, drawHitEffects, drawKillEffect } from "./damage-effects.mjs";
+import { createReconstruction } from "./reconstruction.mjs";
 export { ENGINE_SCHEMA, ENGINE_COORDINATES, EngineError, OUTCOME_CODES } from "./contract.mjs";
 const defaultPause = () => new Promise((resolve) => setTimeout(resolve, 12));
 
@@ -47,6 +48,7 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
     "Duplicate ammunition identity",
   );
   const nodes = compileCollision(data.collision.nodes);
+  const reconstruction = createReconstruction(data, nodes);
   const capabilities = Object.freeze({
     schemaVersion: ENGINE_SCHEMA,
     backend: "javascript",
@@ -67,6 +69,7 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
     fragmentGeometry: "experimental",
     persistentDamage: false,
     fullClientParityVerified: false,
+    reconstruction: "persistent-local-model",
   });
   function resolve(input) {
     return normalizeRequest(input, data.vehicleId, ammunition);
@@ -239,5 +242,15 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
     });
     return { selected, ...effects, vehicleDestroyed: null, basis: "caller-supplied-compiled-effect-records" };
   }
-  return Object.freeze({ capabilities, evaluate, simulate, sampleGrid, ballistics, inspect, advanceResolvedDamage, resolveCompiledEffects });
+  async function fire(input, options) {
+    const result = await reconstruction.fire(evaluate(input), ammunition.get(input.ammoId), options);
+    if (!result) return null;
+    result.events = primaryEvents(result.analysis, data.parts);
+    result.internals = intersectedInternals(result.analysis, data.parts);
+    result.trajectory = trajectory(result.analysis, result.first);
+    result.verification = { ...result.verification, hpDamage: "local-reconstruction", targetState: "persistent-local-reconstruction" };
+    return result;
+  }
+  return Object.freeze({ capabilities, evaluate, simulate, sampleGrid, ballistics, inspect, advanceResolvedDamage, resolveCompiledEffects,
+    fire, resetDamage: reconstruction.reset, damageState: reconstruction.snapshot });
 }

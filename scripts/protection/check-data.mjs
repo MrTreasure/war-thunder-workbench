@@ -13,6 +13,16 @@ const profile = JSON.parse(
   await readFile(new URL("../../data/protection-analysis-profile.json", import.meta.url), "utf8"),
 );
 assert.equal(data.schema, 1);
+const reconstruction = JSON.parse(await readFile(new URL("../../data/protection-reconstruction.json", import.meta.url), "utf8"));
+const nativeEnergy = JSON.parse(await readFile(new URL("./fixtures/native-initial-hit-power.json", import.meta.url), "utf8"));
+assert.equal(reconstruction.schema, 1);
+assert.equal(reconstruction.vehicleId, data.vehicleId);
+assert.equal(reconstruction.basis, "local-reconstruction-not-native-parity");
+assert.deepEqual(reconstruction.energyTable, nativeEnergy.table);
+assert(reconstruction.differences.length >= 6);
+assert(reconstruction.ammoIds.every(id => data.shells.some(shell => shell.id === id && shell.penetrationTable.length)));
+assert(reconstruction.rules.ammoDetonationChance >= 0 && reconstruction.rules.ammoDetonationChance <= 1);
+assert(Number.isInteger(reconstruction.rules.minimumCrew) && reconstruction.rules.minimumCrew > 0);
 assert.equal(data.vehicleId, profile.vehicleId);
 assert.deepEqual(data.display, profile.display);
 assert.equal(data.collision.resource, `${profile.model}_collision`);

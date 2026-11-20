@@ -69,6 +69,18 @@ test("batched original interior preserves independent component highlights", () 
   assert.deepEqual(colors.array, damaged);
   interior.select([]);
   assert.deepEqual(colors.array, original);
+  interior.damage({ engine: { fraction: 0 } });
+  const destroyed = colors.array.slice();
+  interior.select(["engine"]);
+  assert.deepEqual(colors.array, destroyed);
+  interior.select([]);
+  assert.deepEqual(colors.array, destroyed);
+  interior.hover("engine");
+  assert.notDeepEqual(colors.array, destroyed);
+  interior.hover(null);
+  assert.deepEqual(colors.array, destroyed);
+  interior.damage({});
+  assert.deepEqual(colors.array, original);
 });
 
 test("unmodeled fuel volumes remain visible and highlightable without extra draw batches", () => {

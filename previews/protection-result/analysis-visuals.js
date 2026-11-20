@@ -329,6 +329,7 @@ export function createAnalysisVisuals({
     hoverInternal(name) {
       if (interior.hover?.(name)) draw();
     },
+    damage(state) { interior.damage?.(state); draw(); },
     updateMap(canvas) {
       mapVisible = !!canvas;
       if (canvas) {
