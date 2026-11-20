@@ -77,7 +77,7 @@ function VehicleTagDialog({
       <div className="wt-vehicle-tag-dialog-body">
         <p className="calc-note">选择一个文案和样式。同一载具可重复打标，每次消耗 {quota.pointCost} 站内金鹰。</p>
         <p>
-          可用金鹰 {credits?.enabled ? credits.remaining === null ? "不限" : credits.remaining : 0}
+          可用查询点 {credits?.enabled ? credits.remaining === null ? "不限" : credits.remaining : 0}
         </p>
         <details className="calc-note">
           <summary>金鹰与展示规则</summary>

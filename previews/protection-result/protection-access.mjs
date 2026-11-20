@@ -2,7 +2,7 @@ import settings from "../../src/config/player-stats.json";
 import site from "../../data/protection-site.json";
 import { createModelCache } from "./model-cache.mjs";
 
-export async function authorizeProtection(vehicleId, status, target, manifest) {
+export async function authorizeProtection(vehicleId, status, target, manifest, onProgress = () => {}) {
   const fragment = new URLSearchParams(location.hash.slice(1));
   const storageKey = `wt-protection-access-v1:${vehicleId}`;
   let key = fragment.get("entry");
@@ -30,7 +30,7 @@ export async function authorizeProtection(vehicleId, status, target, manifest) {
     || !/^[a-f0-9]{24}$/.test(resource.iv) || resource.sha256 !== manifest[resource.name]?.sha256 || resource.size !== manifest[resource.name]?.size)
     throw Error("载具参数授权信息不完整。");
   status.textContent = "正在读取已授权的载具参数…";
-  const cache = createModelCache(manifest, new URL(site.resourceBaseUrl));
+  const cache = createModelCache(manifest, new URL(site.resourceBaseUrl), undefined, undefined, { onProgress });
   const bytes = await cache.read(resource.name);
   const fromHex = value => Uint8Array.from(value.match(/.{2}/g), v => parseInt(v, 16));
   const cipherKey = await crypto.subtle.importKey("raw", fromHex(resource.key), { name: "AES-GCM" }, false, ["decrypt"]);

@@ -1,4 +1,6 @@
 import { useRef, useState } from "react";
+import { QueryPointsBalance } from "./QueryPointsBalance";
+import { GoldAcquisitionDialog } from "./GoldAcquisitionDialog";
 import { Modal } from "./Modal";
 import type { StatsConfig, StatsSession } from "./player-stats-api";
 import goldenEagles from "../data/site-golden-eagles.json";
@@ -10,6 +12,7 @@ export function ExtraQueryCredits({ session, refresh }: {
   config: StatsConfig | null;
 }) {
   const [open, setOpen] = useState(false);
+  const [acquisitionOpen, setAcquisitionOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -26,10 +29,11 @@ export function ExtraQueryCredits({ session, refresh }: {
   }
   return <div className="wt-extra-query-credits">
     <button ref={trigger} className="wt-extra-query-credit-button" type="button" onClick={explain}
-      aria-haspopup="dialog" aria-expanded={open}>金鹰 {balance}</button>
+      aria-haspopup="dialog" aria-expanded={open}><QueryPointsBalance value={balance} /></button>
+    {acquisitionOpen && <GoldAcquisitionDialog close={() => setAcquisitionOpen(false)} />}
     {open && <Modal title="站内金鹰" close={close} className="wt-query-credit-dialog">
       <p>{goldenEagles.notice}</p>
-      <p className="wt-query-credit-balance">当前可用 <strong>{balance}</strong> 金鹰</p>
+      <p className="wt-query-credit-balance"><QueryPointsBalance value={balance} /></p>
       {refreshing && <output>正在更新余额…</output>}
       {error && <p role="alert">余额更新失败，请稍后重试。</p>}
       <dl className="wt-query-credit-rates" aria-label="金鹰消耗规则">
@@ -38,10 +42,8 @@ export function ExtraQueryCredits({ session, refresh }: {
         <div><dt>账号估值</dt><dd>{credits?.costs?.valuation ?? "—"} 金鹰／次</dd></div>
         <div><dt>额外击毁分析跳转</dt><dd>{goldenEagles.analysis.additionalEntryCost} 金鹰／次</dd></div>
       </dl>
-      {session.user && session.gold?.enabled && <p>每日赠送 {session.gold.dailyGrant} 金鹰，
-        {session.gold.grantedToday ? "今日已到账" : "今日待领取"}。
-        {session.gold.cumulative ? "未使用部分累积保留。" : "每日赠送部分到期清零，原有累计余额保留。"}</p>}
       {session.gold?.preview && <p>预览金鹰独立记录，不影响正式账号余额。</p>}
+      <button type="button" onClick={() => { setOpen(false); setAcquisitionOpen(true); }}>获取更多查询金鹰</button>
       <p>缓存命中不扣金鹰；请求失败释放预占，同一请求重试不重复扣减。</p>
       {!!credits?.reserved && <p>处理中预占 {credits.reserved.toLocaleString("zh-CN")} 金鹰，已从可用余额中扣除。</p>}
     </Modal>}

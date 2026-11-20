@@ -102,7 +102,7 @@ export function OwnedVehicleImport({
       {open && (
         <div className="vehicle-import-panel">
           <p className="calc-note">
-            本次导入按估值规则消耗金鹰。可用金鹰 {remaining}
+            本次导入按估值规则消耗金鹰。可用查询点 {remaining}
             ；失败不扣。搜索按战绩查询规则消耗金鹰，命中查询缓存不扣金鹰。仅应用于当前国别和军种，包含未出战载具；导入后恢复自动等级计算，目标已研进度归零。
           </p>
           <label className="calc-field">

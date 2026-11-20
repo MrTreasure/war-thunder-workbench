@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { GoldAcquisitionDialog } from "./GoldAcquisitionDialog";
 import { Modal } from "./Modal";
 import { statsRequest, StatsError } from "./player-stats-api";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
@@ -57,6 +58,7 @@ export function ProtectionAnalysisEntry({ vehicleId, close }: { vehicleId: strin
   const identity = account.session?.user?.id;
   const route = import.meta.env.VITE_WT_GOLD_PREVIEW === "1" ? site.previewApiPrefix : site.apiPrefix;
   const [attempt, setAttempt] = useState(0);
+  const [acquisitionOpen, setAcquisitionOpen] = useState(false);
   const [failure, setFailure] = useState<{ attempt: number; message: string; insufficient: boolean } | null>(null);
   const operation = useRef<{ key: string; promise: Promise<EntryResult> } | null>(null);
   useEffect(() => {
@@ -69,20 +71,18 @@ export function ProtectionAnalysisEntry({ vehicleId, close }: { vehicleId: strin
       if ("destination" in result) {
         try { sessionStorage.removeItem(`wt-protection-pending-v1:${identity}:${vehicleId}`); } catch {}
         location.assign(result.destination);
-      } else setFailure({ attempt, message: "当前金鹰不足，本次未扣费。", insufficient: true });
+      } else setFailure({ attempt, message: "可用查询点不足，本次未扣费。", insufficient: true });
     }).catch(error => {
       if (active) setFailure({ attempt, message: error instanceof Error ? error.message : "进入分析失败，请重试。", insufficient: false });
     });
     return () => { active = false; };
   }, [identity, vehicleId, route, attempt]);
   if (!failure || failure.attempt !== attempt) return <output className="weakpoints-access">正在进入击毁分析…</output>;
-  return <Modal title={failure.insufficient ? "获取更多查询金鹰" : "暂时无法进入分析"} close={close} className="wt-query-credit-dialog">
+  if (acquisitionOpen) return <GoldAcquisitionDialog close={() => setAcquisitionOpen(false)} />;
+  return <Modal title={failure.insufficient ? "查询点不足" : "暂时无法进入分析"} close={close} className="wt-query-credit-dialog">
     <p role="alert">{failure.message}</p>
-    {failure.insufficient && <>
-      <p>每天首次访问赠送 {goldenEagles.dailyVisitGrant} 金鹰，未使用部分累积保留。今日已领取的，可明天再来。</p>
-      <p className="calc-note">{goldenEagles.notice}</p>
-    </>}
     <div className="modal-actions">
+      {failure.insufficient && <button type="button" onClick={() => setAcquisitionOpen(true)}>获取更多查询金鹰</button>}
       <button type="button" onClick={() => setAttempt(value => value + 1)}>重新检查</button>
       <button type="button" onClick={close}>关闭</button>
     </div>

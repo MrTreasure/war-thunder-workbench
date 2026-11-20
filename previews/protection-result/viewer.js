@@ -12,15 +12,20 @@ import { configureLighting, createQualityRenderer, useEnhancedRendering, capture
 import { authorizeProtection, returnToWeakpoints } from "./protection-access.mjs";
 import { createNativeLoader, nativeExterior, nativeInterior } from "./native-models.js";
 
+import { attachLoadingProgress } from "./loading-progress.mjs";
+let loadProgress;
 async function boot() {
 const nativeRegistry = NATIVE_REGISTRY;
 const registry = { ...nativeRegistry, targets: { ...nativeRegistry.targets }, wasm: NATIVE_WASM_FILE };
 const requestedTarget = new URL(location.href).searchParams.get("vehicle");
 const targetId = Object.hasOwn(registry.targets, requestedTarget) ? requestedTarget : registry.defaultVehicleId;
+const plannedTarget = registry.targets[targetId];
+loadProgress = attachLoadingProgress(MODEL_ASSETS, [plannedTarget.parameterResource, plannedTarget.pack, plannedTarget.collisionPack, plannedTarget.interiorPack, plannedTarget.descriptor, registry.wasm, GARAGE_ARCHIVE, ...Object.values(plannedTarget.textures).map(t => (t.hq ?? t.base).key)]);
 if (PROTECTION_ACCESS_REQUIRED) {
-  const data = await authorizeProtection(targetId, document.querySelector("#loading-text"), registry.targets[targetId], MODEL_ASSETS);
+  const data = await authorizeProtection(targetId, document.querySelector("#loading-text"), registry.targets[targetId], MODEL_ASSETS, loadProgress.event);
   registry.targets[targetId] = { ...registry.targets[targetId], data };
 }
+loadProgress.done(0);
 const selectedTarget = registry.targets[targetId];
 document.querySelector("header h1").textContent = `防护分析 — ${selectedTarget.name}`;
 document.querySelector("header p").remove();
@@ -34,17 +39,13 @@ attachResourceManager(MODEL_ASSETS, registry, targetId, PROTECTION_ACCESS_REQUIR
 const status = document.querySelector("#model-status");
 const loading = document.querySelector("#model-loading"),
   loadingText = document.querySelector("#loading-text"),
-  meter = document.querySelector("#loading-meter"),
   loadingDetail = document.querySelector("#loading-detail");
 const paint = () =>
   new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-function phase(text, value, total, detail = "") {
+function phase(text, _value, _total, detail = "") {
   loadingText.textContent = text;
   loadingDetail.textContent = detail;
-  if (Number.isFinite(value) && total > 0) {
-    meter.max = total;
-    meter.value = value;
-  } else meter.removeAttribute("value");
+  loadProgress.phase(text);
 }
 function unpack(bytes, showPhase = phase) {
   return new Promise((resolve, reject) => {
@@ -120,7 +121,9 @@ async function openModel() {
   const initialDetail = true;
   quality.value = "detail";
   quality.hidden = true;
-  const loadNative = createNativeLoader(registry, MODEL_ASSETS, base, phase);
+  const garageCache = createModelCache(MODEL_ASSETS, base, undefined, undefined, { onProgress: loadProgress.event });
+  let garageDownload = garageCache.read(GARAGE_ARCHIVE).then(bytes => ({ bytes }), error => ({ error }));
+  const loadNative = createNativeLoader(registry, MODEL_ASSETS, base, phase, loadProgress);
   const decoded = await loadNative(targetId, initialDetail);
   metrics.quality = initialDetail ? "LOD 0 / 原始贴图 2048" : "LOD 1 / 基础贴图";
   phase("整理模型…");
@@ -294,6 +297,7 @@ async function openModel() {
     drawEffects,
     metrics,
   });
+  loadProgress.done(3);
   phase("准备 GPU 材质…");
   await paint();
   await analysis.warmup(
@@ -314,8 +318,10 @@ async function openModel() {
     activeModel.visible = true;
     motion.visible = false;
   }
+  loadProgress.done(4);
   phase("准备计算引擎…");
   await analysis.whenReady;
+  loadProgress.done(5);
   ready = true;
   draw();
   drawEffects();
@@ -363,18 +369,14 @@ async function openModel() {
   garageButton.textContent = "车库加载中";
   garageButton.disabled = true;
   quality.parentElement.append(garageButton);
-  const garageCache = createModelCache(MODEL_ASSETS, base, undefined, undefined, {
-    onProgress(event) {
-      garageStatus.textContent = event.stage === "download"
-        ? `下载原始车库 ${(event.loaded / 1048576).toFixed(1)} / ${(event.total / 1048576).toFixed(1)} MiB · ${Math.floor(event.loaded / event.total * 100)}%`
-        : event.stage === "cached" ? "已读取车库缓存" : "正在校验原始车库资源…";
-    },
-  });
   async function loadGarageBackground() {
     let garage;
     garageStatus.hidden = false;
     try {
-      const files = await unpack(await garageCache.read(GARAGE_ARCHIVE), text => { garageStatus.textContent = text; });
+      loadProgress.phase("准备车库背景…");
+      const downloaded = await garageDownload;
+      if (downloaded.error) throw downloaded.error;
+      const files = await unpack(downloaded.bytes, text => { garageStatus.textContent = text; loadProgress.phase(text); });
       garageStatus.textContent = "正在解析车库模型与贴图…";
       const placement = garagePlacement(data.collision.nodes);
       garage = await decodeGarage(files, placement.floorY, placement.points);
@@ -407,6 +409,8 @@ async function openModel() {
         controls.addEventListener("start", () => { garage.visible = false; draw(); });
         controls.addEventListener("end", () => { garage.visible = garageButton.getAttribute("aria-pressed") === "true"; draw(); });
       }
+      loadProgress.done(6);
+      loadProgress.phase("全部资源已就绪");
       garageStatus.hidden = true;
       draw();
     } catch (error) {
@@ -417,9 +421,10 @@ async function openModel() {
       shadowDirty = true;
       draw();
       garageStatus.textContent = `车库加载失败：${error.message}；载具分析仍可使用。`;
+      loadProgress.fail(garageStatus.textContent);
       garageButton.textContent = "重试车库";
       garageButton.disabled = false;
-      garageButton.onclick = () => { garageButton.disabled = true; void loadGarageBackground(); };
+      garageButton.onclick = () => { garageButton.disabled = true; garageDownload = garageCache.read(GARAGE_ARCHIVE).then(bytes => ({ bytes }), error => ({ error })); void loadGarageBackground(); };
     }
   }
   void loadGarageBackground();
@@ -436,12 +441,14 @@ async function openModel() {
   });
 }
 openModel().catch((error) => {
+  loadProgress.fail(error.message);
   phase("模型加载失败，请刷新重试", undefined, undefined, error.message);
   status.textContent = "3D 加载失败，现显示官方外观图。";
 });
 
 }
 boot().catch(error => {
+  loadProgress?.fail(error.message);
   document.querySelector("#loading-text").textContent = error.message || "无法进入击毁分析，请从弱点页重试。";
   document.querySelector("#loading-meter").hidden = true;
   document.querySelector("#poster").hidden = true;

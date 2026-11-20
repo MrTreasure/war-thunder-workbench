@@ -33,6 +33,7 @@ export function createModelCache(
       onProgress({ name, stage, loaded, total: expected.size });
     progress("cache");
     const dir = await directory;
+    if (!dir) progress("storage-unavailable");
     if (dir) {
       try {
         const file = await (await dir.getFileHandle(name)).getFile();
@@ -98,9 +99,11 @@ export function createModelCache(
           globalThis.dispatchEvent?.(new Event("wt-protection-cache-update"));
         } catch {
           if (writer) await writer.abort().catch(() => {});
+          progress("store-failed", bytes.byteLength);
         }
       });
     }
+    progress("ready", bytes.byteLength);
     return bytes;
   }
 

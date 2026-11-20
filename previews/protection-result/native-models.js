@@ -2,18 +2,15 @@ import * as THREE from "three";
 import { createModelCache, openModelDirectory } from "./model-cache.mjs";
 import { cacheRevision, withResourceLock } from "./resource-storage.mjs";
 import { batchExterior } from "./render-models.js";
-import site from "../../data/protection-site.json";
+import site from "../../data/protection-site.json" with { type: "json" };
 
-export function createNativeLoader(registry, manifest, base, phase) {
+export function createNativeLoader(registry, manifest, base, phase, progress) {
   const cache = createModelCache(manifest, base, undefined, (url, options) => {
     const name = url.pathname.split("/").pop();
     const resource = registry.resources[name];
     return fetch(resource ? new URL(name, site.resourceBaseUrl) : url, options);
   }, { onProgress(event) {
-    const label = manifest[event.name]?.label ?? "原始载具资源";
-    if (event.stage === "download") phase(`下载${label}`, event.loaded, event.total, `${(event.loaded / 1048576).toFixed(2)} / ${(event.total / 1048576).toFixed(2)} MiB`);
-    else if (event.stage === "verify") phase(`校验${label}…`);
-    else if (event.stage === "cached") phase(`已读取本地缓存 · ${label}`);
+    progress?.event(event);
   } });
   let active = null;
   window.addEventListener("pagehide", () => active?.terminate());
@@ -25,6 +22,7 @@ export function createNativeLoader(registry, manifest, base, phase) {
     const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", signature))].map(b => b.toString(16).padStart(2, "0")).join("");
     const cacheName = `native-decoded-${id}-${detail ? "hq" : "base"}.${hash.slice(0, 16)}.bin`;
     manifest[cacheName] = { label: `${registry.targets[id].name} · ${detail ? "高清" : "基础"}解析缓存`, contents: "已解析几何与材质 · 下次免解码" };
+    phase("检查本地模型与贴图缓存…");
     let directory = null, cached = null;
     try {
       directory = await openModelDirectory();
@@ -40,6 +38,8 @@ export function createNativeLoader(registry, manifest, base, phase) {
         if (data.type === "phase") phase(data.message);
         else if (data.type === "complete") {
           stop();
+          progress?.skip([registry.targets[id].pack, registry.targets[id].collisionPack, registry.targets[id].interiorPack, registry.targets[id].descriptor, ...Object.values(registry.targets[id].textures).map(t => (t.hq ?? t.base).key)]);
+          progress?.done(2);
           if (directory && data.cached) {
             phase("保存已解析的模型与贴图…");
             try {

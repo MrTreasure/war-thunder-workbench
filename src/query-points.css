@@ -1,0 +1,6 @@
+.wt-query-points-balance{display:inline-flex;align-items:center;gap:14px;font-size:18px;line-height:1.4;flex-wrap:wrap}
+.wt-query-points-value{display:inline-flex;align-items:center;gap:8px;color:var(--wt-gold,#e4c477)}
+.wt-query-points-value img{width:32px;height:32px;object-fit:contain}
+.wt-query-points-value strong{font-size:30px!important;line-height:1.2;font-variant-numeric:tabular-nums}
+
+.wt-home-activity-quota .wt-query-points-balance>span:first-child{font-size:18px}

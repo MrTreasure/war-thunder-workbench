@@ -557,6 +557,6 @@ export function statsAvailableRequests(
 export function statsGoldBalanceLabel(session: StatsSession | null): string {
   const credits = session?.credits;
   if (!credits) return "—";
-  if (!credits.enabled) return "0 金鹰";
-  return credits.total === null ? "不限" : `${(credits.remaining ?? 0).toLocaleString("zh-CN")} 金鹰`;
+  if (!credits.enabled) return "0";
+  return credits.total === null ? "不限" : `${(credits.remaining ?? 0).toLocaleString("zh-CN")}`;
 }

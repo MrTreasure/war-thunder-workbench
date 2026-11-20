@@ -3,7 +3,12 @@ import { encodeNativeCache, decodeNativeCache } from "./native-cache.mjs";
 
 let sequence = 0;
 const pending = new Map();
+const reads = new Map();
 function read(key) {
+  if (!reads.has(key)) reads.set(key, requestResource(key));
+  return reads.get(key);
+}
+function requestResource(key) {
   return new Promise((resolve, reject) => {
     const id = ++sequence;
     pending.set(id, { resolve, reject });
@@ -16,32 +21,36 @@ const view = (binary, field, Type = Float32Array) => new Type(binary.buffer, bin
 async function load({ target, resources, detail, wasm }) {
   phase("准备 WASM 原始资源解码器…");
   const decode = await createNativeDecoder(wasm);
-  const descriptorBytes = await read(target.descriptor);
+  const [descriptorBytes, pack, collisionSource, interiorSource] = await Promise.all([target.descriptor, target.pack, target.collisionPack || target.pack, target.interiorPack || target.pack].map(read));
   const { metadata: descriptor } = decode(0, descriptorBytes, { model: target.model });
-  const pack = await read(target.pack);
   phase("解析原始载具几何与碰撞部件…");
   const options = { model: target.model, lod: detail ? 0 : 1, rigidMaterials: descriptor.rigidMaterials, materialCount: descriptor.materials.length };
   const exterior = decode(1, pack, options);
   const motion = decode(1, pack, { ...options, lod: 2 });
-  const collisionPack = target.collisionPack && target.collisionPack !== target.pack ? await read(target.collisionPack) : pack;
+  const collisionPack = collisionSource;
   const collision = decode(4, collisionPack, options).metadata;
   const xrayName = target.model + "_xray";
   const xrayDescriptor = decode(0, descriptorBytes, { model: xrayName }).metadata;
-  const interiorPack = target.interiorPack && target.interiorPack !== target.pack ? await read(target.interiorPack) : pack;
+  const interiorPack = interiorSource;
   const interior = decode(1, interiorPack, { model: xrayName, lod: 0, rigidMaterials: xrayDescriptor.rigidMaterials, materialCount: xrayDescriptor.materials.length });
   const hidden = new Set(target.data.rendering.hiddenNodes);
   exterior.metadata.meshes = exterior.metadata.meshes.filter(m => !hidden.has(m.node));
   motion.metadata.meshes = motion.metadata.meshes.filter(m => !hidden.has(m.node));
   const images = new Map();
   const keys = [...new Set(descriptor.materials.flatMap(m => [m.color, m.normal, m.camo, m.occlusion]).filter(Boolean))];
-  for (const [index, name] of keys.entries()) {
-    const candidates = target.textures[name];
-    const entry = detail ? candidates?.hq ?? candidates?.base : candidates?.base ?? candidates?.hq;
-    if (!entry || !resources[entry.key]) throw Error(`缺少已验证贴图：${name}`);
-    const raw = await read(entry.key);
-    phase(`WASM 解码贴图 ${index + 1} / ${keys.length}`);
-    images.set(name, decode(3, raw, { header: entry.header, maxEdge: detail ? 2048 : 1024 }));
-  }
+  let cursor = 0, decodedTextures = 0;
+  // Four compressed downloads overlap; CPU decoding stays in this Worker.
+  await Promise.all(Array.from({ length: Math.min(4, keys.length) }, async () => {
+    while (cursor < keys.length) {
+      const name = keys[cursor++];
+      const candidates = target.textures[name];
+      const entry = detail ? candidates?.hq ?? candidates?.base : candidates?.base ?? candidates?.hq;
+      if (!entry || !resources[entry.key]) throw Error(`缺少已验证贴图：${name}`);
+      const raw = await read(entry.key);
+      images.set(name, decode(3, raw, { header: entry.header, maxEdge: detail ? 2048 : 1024 }));
+      phase(`WASM 解码贴图 ${++decodedTextures} / ${keys.length}`);
+    }
+  }));
   const materials = [], bakedImages = new Map(), normalImages = new Map();
   const combination = m => JSON.stringify([m.color, m.camo, m.occlusion, m.blend, m.cutoff]);
   for (const [index, material] of descriptor.materials.entries()) {

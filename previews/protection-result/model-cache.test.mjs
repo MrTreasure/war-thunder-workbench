@@ -99,6 +99,7 @@ test("download progress reports actual streamed bytes and distinguishes verifica
     events.filter((e) => e.stage === "download").map((e) => e.loaded),
     [0, 3, 7],
   );
-  assert.equal(events.at(-1).stage, "verify");
+  assert.equal(events.at(-1).stage, "ready");
+  assert(events.some(event => event.stage === "verify"));
   assert(events.every((e) => e.total === 7));
 });
