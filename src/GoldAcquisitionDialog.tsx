@@ -13,15 +13,13 @@ const labels = { pending: "待审核", approved: "已发放", rejected: "未通�
 export function GoldAcquisitionDialog({ close }: { close: () => void }) {
   const account = useWorkbenchAccount();
   const identity = account.session?.user?.id;
-  const [kind, setKind] = useState(rules[0].id);
   const [identifiers, setIdentifiers] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
   const [records, setRecords] = useState<{ identity: string; rows: Claim[] } | null>(null);
-  const [posterOpen, setPosterOpen] = useState(false);
-  const rule = rules.find(item => item.id === kind)!;
+  const [posterOpen, setPosterOpen] = useState(true);
   useEffect(() => {
     if (!identity) return;
     const controller = new AbortController();
@@ -34,13 +32,12 @@ export function GoldAcquisitionDialog({ close }: { close: () => void }) {
     event.preventDefault();
     if (busy || !identity) return;
     const values = [...new Set(identifiers.trim().split(/\s+/).filter(Boolean))];
-    const pattern = kind === "invite-registration" ? /^U[0-9]{6,24}$/ : /^[0-9]{6,32}$/;
-    if (!values.length || values.length > 20 || values.some(value => !pattern.test(value))) {
-      setError(`请填写1至20个${rule.identifier}，以空格分隔。${kind === "invite-registration" ? "UID 以 U 开头。" : "仅填写网址 /app/ 后的数字，不要填写整个链接。"}`); return;
+    if (!values.length || values.length > 20 || values.some(value => !/^(?:U[0-9]{6,24}|[0-9]{6,32})$/.test(value))) {
+      setError("请填写 1 至 20 个 UID 或作品 ID，可混填，用空格分隔。UID 以 U 开头，作品 ID 只填数字。"); return;
     }
     setBusy(true); setError(""); setMessage("");
     try {
-      await statsRequest(endpoint, { kind, identifiers: values.join(" ") });
+      await statsRequest(endpoint, { identifiers: values.join(" ") });
       setMessage(`已提报 ${values.length} 项，人工审核通过后发放。`); setIdentifiers(""); setRevision(value => value + 1);
     } catch (failure) { setError(failure instanceof Error ? failure.message : "提报失败，请重试"); }
     finally { setBusy(false); }
@@ -58,10 +55,8 @@ export function GoldAcquisitionDialog({ close }: { close: () => void }) {
     <form onSubmit={event => void submit(event)} className="wt-gold-claim-form">
       <h3>提报领取奖励</h3>
       {account.session?.gold?.preview && <p className="calc-note">当前为隔离预览提报，审核发放仅影响预览查询点。</p>}
-      <label htmlFor="wt-gold-reward-kind">提报项目</label>
-      <select id="wt-gold-reward-kind" value={kind} disabled={busy} onChange={event => { setKind(event.target.value); setIdentifiers(""); setError(""); }}>{rules.map(item => <option key={item.id} value={item.id}>{item.title} · +{item.amount}</option>)}</select>
-      <label htmlFor="wt-gold-reward-identifiers">{rule.identifier}（多个使用空格分隔）</label>
-      <textarea id="wt-gold-reward-identifiers" value={identifiers} onChange={event => setIdentifiers(event.target.value)} maxLength={2000} rows={3} disabled={busy || !identity} autoCapitalize="off" spellCheck={false} placeholder={kind === "invite-registration" ? "U1234567890 U2345678901" : "填写应用 ID，多个使用空格分隔"} aria-describedby="wt-gold-id-help" />
+      <label htmlFor="wt-gold-reward-identifiers">UID 或作品 ID（可混填，用空格分隔）</label>
+      <textarea id="wt-gold-reward-identifiers" value={identifiers} onChange={event => setIdentifiers(event.target.value)} maxLength={2000} rows={3} disabled={busy || !identity} autoCapitalize="off" spellCheck={false} placeholder="例如：U1234567890 1234567890" aria-describedby="wt-gold-id-help" />
       <p id="wt-gold-id-help" className="calc-note">UID：打开 QMuse 首页左下角头像，在账号菜单中复制 ID。应用 ID：打开作品编辑页，复制浏览器网址 qmuse.cn/app/ 后的数字。</p>
       <p className="calc-note">提报不立即到账。审核人员核验邀请关系、作品归属、应用类型及发布状态后发放；同一 UID 或作品不重复奖励。</p>
       {!identity ? <button type="button" onClick={() => void account.login().catch(failure => setError(failure instanceof Error ? failure.message : "登录失败"))}>登录后提报</button> : <button type="submit" disabled={busy || !identifiers.trim()}>{busy ? "正在提报…" : "提交人工审核"}</button>}
@@ -69,7 +64,7 @@ export function GoldAcquisitionDialog({ close }: { close: () => void }) {
     </form>
     {account.session?.user?.isSuperAdmin && <p><a href={`https://orbit.mrtreasure.cc/wt-stats-api/admin/${endpoint}/ui`} target="_blank" rel="noopener noreferrer">审核提报（管理台） ↗</a></p>}
     {identity && <section className="wt-gold-claim-records"><div className="wt-gold-records-heading"><h3>我的提报</h3><button type="button" disabled={busy} onClick={() => { setRevision(value => value + 1); void account.refreshSession().catch(() => {}); }}>刷新记录与余额</button></div>
-      {records?.identity !== identity ? <p>正在读取…</p> : !records.rows.length ? <p className="calc-note">暂无提报记录。</p> : <ul>{records.rows.map(item => <li key={item.id}><div><strong>{rules.find(value => value.id === item.kind)?.title ?? item.kind}</strong><span>{labels[item.status]} · {item.amount} 查询点</span></div><code>{item.external_id}</code>{item.review_note && <p>{item.review_note}</p>}</li>)}</ul>}
+      {records?.identity !== identity ? <p>正在读取…</p> : !records.rows.length ? <p className="calc-note">暂无提报记录。</p> : <ul>{records.rows.map(item => <li key={item.id}><div><strong>{rules.find(value => value.id === item.kind)?.title ?? "作品发布"}</strong><span>{labels[item.status]}{item.status === "approved" ? ` · ${item.amount} 查询点` : ""}</span></div><code>{item.external_id}</code>{item.review_note && <p>{item.review_note}</p>}</li>)}</ul>}
     </section>}
   </Modal>;
 }

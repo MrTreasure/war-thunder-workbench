@@ -3,13 +3,18 @@ import site from "../../data/protection-site.json";
 import { createModelCache } from "./model-cache.mjs";
 
 let accountToken = "", accountID = "";
+function accountHeaders() {
+  let device = "";
+  try { device = localStorage.getItem("wt-stats-device-v1") || ""; } catch {}
+  return { "Content-Type": "application/json", Accept: "application/json", "X-WT-Device": device };
+}
 async function resumeAccount() {
   if (!accountToken) {
-  const response = await fetch(`${settings.apiBaseUrl}/auth/resume`, { method: "POST", credentials: "include",
-    headers: { "Content-Type": "application/json", Accept: "application/json" }, body: "{}", signal: AbortSignal.timeout(15000) });
-  const result = await response.json().catch(() => null);
-  if (!response.ok || !result?.token) throw Error("请先登录研发工作台，再进入击毁分析。");
-  accountToken = result.token;
+    const response = await fetch(`${settings.apiBaseUrl}/auth/resume`, { method: "POST", credentials: "include",
+      headers: accountHeaders(), body: "{}", signal: AbortSignal.timeout(15000) });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !result?.token) throw Error("请先登录研发工作台，再进入击毁分析。");
+    accountToken = result.token;
   }
   const sessionPath = PROTECTION_API_PREFIX.startsWith("gold-preview/") ? "gold-preview/session" : "session";
   const sessionResponse = await fetch(`${settings.apiBaseUrl}/${sessionPath}`, { headers: { Authorization: `Bearer ${accountToken}`, Accept: "application/json" }, credentials: "omit", signal: AbortSignal.timeout(15000) });
@@ -25,7 +30,7 @@ async function interactiveLogin() {
   const state = b64(crypto.getRandomValues(new Uint8Array(24)));
   const challenge = b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
   const auth = async (path, body) => {
-    const response = await fetch(`${settings.apiBaseUrl}/auth/${path}`, { method: "POST", credentials: "include", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
+    const response = await fetch(`${settings.apiBaseUrl}/auth/${path}`, { method: "POST", credentials: "include", headers: accountHeaders(), body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
     const result = await response.json().catch(() => null);
     if (!response.ok) throw Error(result?.message || "登录失败，请重试。");
     return result;

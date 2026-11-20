@@ -12,6 +12,7 @@ function environment(request) {
     navigator: { storage: { getDirectory() { throw Error("no storage"); } } },
     location: { hash: "#entry=" + "1".repeat(64), pathname: "/war-thunder-analysis/", search: "?vehicle=fixture", origin: "https://render.mrtreasure.cc" },
     history: { state: null, replaceState() {} }, sessionStorage: { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) },
+    localStorage: { getItem: key => key === "wt-stats-device-v1" ? "fixture-device-ticket" : null },
     document: { hidden: false, querySelector: () => host, createElement: tag => ({ tag, remove() {} }), addEventListener() {} },
     setInterval: () => 1, clearInterval() {}, setTimeout: () => 1, clearTimeout() {},
   });
@@ -39,7 +40,11 @@ test("parameter access requires current login and validates decrypted resource i
   const calls = [];
   const env = environment(async (url, options) => {
     url = String(url); calls.push(url);
-    if (url.endsWith("/auth/resume")) return Response.json({ token: "fixture-account-token" });
+    if (url.endsWith("/auth/resume")) {
+      assert.equal(options.credentials, "include");
+      assert.equal(options.headers["X-WT-Device"], "fixture-device-ticket");
+      return Response.json({ token: "fixture-account-token" });
+    }
     if (url.endsWith("/gold-preview/session")) { assert.equal(options.headers.Authorization, "Bearer fixture-account-token"); return Response.json({ user: { id: "fixture-user" } }); }
     if (url.endsWith("/protection/access")) {
       assert.equal(options.headers.Authorization, "Bearer fixture-account-token");
