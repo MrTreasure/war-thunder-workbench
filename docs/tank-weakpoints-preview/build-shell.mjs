@@ -38,12 +38,12 @@ if (process.env.WT_GREEN_RECONSTRUCTION && process.env.WT_GREEN_RECONSTRUCTION_P
     if (bytes.length !== r.imageBytes || bytes.length > 2_000_000 || hash(bytes) !== r.imageSHA256) throw Error("Reconstruction image integrity failure");
     const file = r.image.slice(7).replace(/\.webp$/, "." + r.imageSHA256.slice(0, 16) + ".webp");
     await copyFile(resolve(directory, r.image), resolve(images, file));
-    localGreen[r.modelId] = { name: r.name, image: new URL("assets/" + file, base).href, attacker: r.attacker, ammo: r.ammo, targetBR: r.targetBR, sampling: r.sampling, versions: { assets: r.versions.assets, arithmetic: r.versions.arithmetic }, counts: r.counts };
+    localGreen[r.modelId] = { name: r.name, image: new URL("assets/" + file, base).href, attacker: r.attacker, ammo: r.ammo, ammoSource: r.ammoSource, penetrationBasis: r.penetrationBasis, targetBR: r.targetBR, sampling: r.sampling, versions: { assets: r.versions.assets, arithmetic: r.versions.arithmetic }, counts: r.counts };
     supportFiles.push({ file: "green-reconstruction/assets/" + file, bytes: bytes.length, sha256: hash(bytes), kind: "local-reconstruction" });
   }
 }
 const loader = `(async () => {
-  const LOCAL_GREEN = ${JSON.stringify(localGreen)};
+  const LOCAL_GREEN = (document.documentElement.dataset.wtParentOrigin || location.origin) === "https://render.mrtreasure.cc" ? ${JSON.stringify(localGreen)} : {};
   if (window.parent === window || new URLSearchParams(location.search).get("embedded") !== "1" && document.documentElement.dataset.wtEmbedded !== "true") {
     const root = new URL("./", location.href);
     const vehicle = new URLSearchParams(location.hash.slice(1)).get("vehicle");

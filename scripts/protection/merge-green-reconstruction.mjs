@@ -7,6 +7,8 @@ const sources=process.argv.slice(3).map(p=>resolve(p));
 assert(sources.length>0,'Supply completed shard directories');
 const manifests=await Promise.all(sources.map(async directory=>({directory,manifest:JSON.parse(await readFile(join(directory,'manifest.json')))})));
 const base=manifests[0].manifest,records=[],pending=[];
+const ammunition=JSON.parse(await readFile(new URL('../../data/protection-ammunition.json',import.meta.url))).shells;
+const sha=b=>createHash('sha256').update(b).digest('hex');
 const ids=new Set([...base.records,...base.pending].map(r=>r.modelId));
 await mkdir(join(destination,'assets'),{recursive:true});
 for(const id of ids){
@@ -14,6 +16,8 @@ for(const id of ids){
  assert(matches.length<=1,'Overlapping shard results');
  if(matches.length){
   const {directory,record}=matches[0];const bytes=await readFile(join(directory,record.image));assert.equal(createHash('sha256').update(bytes).digest('hex'),record.imageSHA256);
+  const shell=ammunition.find(s=>s.id===record.ammo.id);
+  if(shell&&sha(JSON.stringify(shell))===record.ammoSHA256)record.penetrationBasis=shell.penetrationBasis||'stored-penetration-table';
   await copyFile(join(directory,record.image),join(destination,record.image));records.push(record);
  }else{
   const reasons=manifests.flatMap(x=>x.manifest.pending.filter(r=>r.modelId===id&&r.reason!=='other-shard'));
