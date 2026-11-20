@@ -26,7 +26,7 @@ export function createLoadingProgress(manifest, names, now = () => performance.n
     const at = now();
     while (samples.length > 1 && samples[1].at < at - 2500) samples.shift();
     const first = samples[0];
-    const speed = first && at - first.at > 100 ? (transferred - first.bytes) / ((at - first.at) / 1000) : 0;
+    const speed = first && at - first.at > 100 && at - samples.at(-1).at <= 2500 ? (transferred - first.bytes) / ((at - first.at) / 1000) : 0;
     const all = [...files.values()], total = all.reduce((sum, f) => sum + f.size, 0);
     const ready = all.filter(f => ["ready", "cached", "skipped"].includes(f.state)).length;
     const loaded = all.reduce((sum, f) => sum + (["ready", "cached", "skipped"].includes(f.state) ? f.size : f.loaded), 0);

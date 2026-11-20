@@ -20,7 +20,7 @@ test("aggregate progress deduplicates resources and separates network bytes from
   for (const i of [0, 2, 3, 4, 5, 6]) p.done(i);
   assert.equal(p.snapshot().percent, 100);
   time = 10000;
-  assert(p.snapshot().speed < 20);
+  assert.equal(p.snapshot().speed, 0);
 });
 test("unavailable OPFS is visible without fabricating successful persistence", () => {
   const p = createLoadingProgress({ a: { size: 100 } }, ["a"]);
