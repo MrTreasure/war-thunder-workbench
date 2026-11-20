@@ -174,7 +174,7 @@ function render() {
   reconstructed.hidden = !local;
   if (local) {
     const details = element("details");
-    details.append(element("summary", "本地重建绿色分布补充图 · 非游戏原生截图"));
+    details.append(element("summary", local.counts.penetrated > 0 ? "本地重建绿色分布补充图 · 非游戏原生截图" : "本地重建防护分布 · 当前配置无绿色路径"));
     details.append(element("p", `${local.attacker.name} BR ${local.attacker.br} → 目标BR ${local.targetBR}；${local.ammo.name}，${local.ammo.distanceM}米，${local.ammo.penetrationMm.toFixed(1)}毫米。正面偏航0°／俯仰0°，各面入射角分别计算。`));
     const image = document.createElement("img");
     image.loading = "lazy"; image.src = local.image; image.alt = `${model.name}正面本地重建分布图`;
