@@ -7,6 +7,7 @@ import { batchExterior, batchInterior } from "./render-models.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createModelCache } from "./model-cache.mjs";
 import { attachAnalysis } from "./analysis.js";
+import { decodeGarage } from "./garage.mjs";
 
 const stage = document.querySelector("#stage");
 const status = document.querySelector("#model-status");
@@ -24,11 +25,11 @@ function phase(text, value, total, detail = "") {
     meter.value = value;
   } else meter.removeAttribute("value");
 }
-function unpack(bytes) {
+function unpack(bytes, showPhase = phase) {
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL(LOAD_WORKER_FILE, document.baseURI));
     worker.onmessage = ({ data }) => {
-      if (data.type === "phase") phase(data.phase);
+      if (data.type === "phase") showPhase(data.phase);
       if (data.type === "complete") {
         worker.terminate();
         resolve(data.files);
@@ -444,6 +445,63 @@ async function openModel() {
   status.textContent = software
     ? "软件渲染 · 拖动采用轻量模型，停止恢复所选画质"
     : "移动瞄准 / 点击发射 / 拖动旋转 / 滚轮缩放";
+  const garageStatus = document.createElement("div");
+  garageStatus.className = "garage-status";
+  garageStatus.setAttribute("role", "status");
+  garageStatus.textContent = "正在准备原始车库…";
+  stage.append(garageStatus);
+  const garageButton = document.createElement("button");
+  garageButton.textContent = "车库加载中";
+  garageButton.disabled = true;
+  quality.parentElement.append(garageButton);
+  const garageCache = createModelCache(MODEL_ASSETS, base, undefined, undefined, {
+    onProgress(event) {
+      garageStatus.textContent = event.stage === "download"
+        ? `下载原始车库 ${(event.loaded / 1048576).toFixed(1)} / ${(event.total / 1048576).toFixed(1)} MiB · ${Math.floor(event.loaded / event.total * 100)}%`
+        : event.stage === "cached" ? "已读取车库缓存" : "正在校验原始车库资源…";
+    },
+  });
+  async function loadGarageBackground() {
+    let garage;
+    garageStatus.hidden = false;
+    try {
+      const files = await unpack(await garageCache.read(GARAGE_ARCHIVE), text => { garageStatus.textContent = text; });
+      garageStatus.textContent = "正在解析车库模型与贴图…";
+      garage = await decodeGarage(files, floor.position.y);
+      metrics.garage = `原始车库 · ${garage.children[0].children.length} 个材质批次`;
+      scene.add(garage);
+      const setGarage = enabled => {
+        garage.visible = enabled;
+        floor.visible = grid.visible = !enabled;
+        scene.background = enabled ? new THREE.Color(0x66716e) : null;
+        scene.fog = enabled ? new THREE.Fog(0x66716e, 65, 135) : null;
+        garageButton.textContent = enabled ? "车库：开" : "车库：关";
+        garageButton.setAttribute("aria-pressed", String(enabled));
+        draw();
+      };
+      setGarage(true);
+      garageStatus.textContent = "正在准备车库材质…";
+      await renderer.compileAsync(scene, camera);
+      garageButton.disabled = false;
+      garageButton.onclick = () => setGarage(!garage.visible);
+      if (software) {
+        controls.addEventListener("start", () => { garage.visible = false; draw(); });
+        controls.addEventListener("end", () => { garage.visible = garageButton.getAttribute("aria-pressed") === "true"; draw(); });
+      }
+      garageStatus.hidden = true;
+      draw();
+    } catch (error) {
+      if (garage) { scene.remove(garage); disposeModel(garage); }
+      floor.visible = grid.visible = true;
+      scene.background = scene.fog = null;
+      draw();
+      garageStatus.textContent = `车库加载失败：${error.message}；载具分析仍可使用。`;
+      garageButton.textContent = "重试车库";
+      garageButton.disabled = false;
+      garageButton.onclick = () => { garageButton.disabled = true; void loadGarageBackground(); };
+    }
+  }
+  void loadGarageBackground();
   renderer.domElement.addEventListener("webglcontextlost", () => {
     status.textContent = "图形上下文已断开，请刷新重试。";
     document.querySelector("#poster").hidden = false;

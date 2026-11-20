@@ -19,6 +19,7 @@ const result = spawnSync(
     args[2] ?? resolve(root, "artifacts/private-leopard-xray"),
     args[3] ?? resolve(root, "artifacts/private-leopard-exterior"),
     args[4] ?? resolve(root, "artifacts/private-leopard-motion"),
+    args[5] ?? resolve(dirname(source), "private-protection-garage/garage.glb"),
   ],
   { cwd: root, stdio: "inherit", env: { ...process.env, ESBUILD: esbuild } },
 );

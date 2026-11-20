@@ -13,6 +13,14 @@ const profile = JSON.parse(
   await readFile(new URL("../../data/protection-analysis-profile.json", import.meta.url), "utf8"),
 );
 assert.equal(data.schema, 1);
+const garage = JSON.parse(await readFile(new URL("../../data/protection-garage.json", import.meta.url), "utf8"));
+assert.equal(garage.basis, "original-local-client-garage-crop");
+assert(garage.anchor.length === 3 && garage.anchor.every(Number.isFinite));
+assert(Number.isFinite(garage.rotationDegrees));
+assert(garage.bytes > 0 && garage.bytes < 25 * 1024 * 1024);
+assert(/^[a-f0-9]{64}$/.test(garage.sha256));
+assert(garage.uniqueTriangles > 0 && garage.uniqueTriangles < 250000);
+assert(garage.textureMaxEdge <= 512);
 const reconstruction = JSON.parse(await readFile(new URL("../../data/protection-reconstruction.json", import.meta.url), "utf8"));
 const nativeEnergy = JSON.parse(await readFile(new URL("./fixtures/native-initial-hit-power.json", import.meta.url), "utf8"));
 assert.equal(reconstruction.schema, 1);

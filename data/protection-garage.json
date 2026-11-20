@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "level": "hangar_field_premium",
+  "place": "tank_premium",
+  "anchor": [
+    -56.84109878540039,
+    46.65599822998047,
+    -712.030029296875
+  ],
+  "rotationDegrees": 45,
+  "radiusMetres": 45,
+  "textureMaxEdge": 512,
+  "placements": 1394,
+  "meshes": 213,
+  "materials": 380,
+  "primitives": 380,
+  "uniqueTriangles": 130504,
+  "bytes": 14601640,
+  "sha256": "e096607c27a5caa9f6e2d9b7d2b7b563ba6747bbac48371f8670e87acc64da32",
+  "sourceGlbSha256": "549c03ba8b0d8dae60a32c17ee33966c3e393907c531d1013529a69097780394",
+  "basis": "original-local-client-garage-crop",
+  "limitations": [
+    "Cropped original garage geometry; decorative debris and small plants omitted.",
+    "Original diffuse textures resized and WebP encoded. Native lighting, atmosphere and material shaders are not reproduced."
+  ]
+}

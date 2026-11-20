@@ -76,14 +76,25 @@ hd_bytes = hd_packed.getvalue()
 assert len(hd_bytes)<25*1024*1024
 hd_name = asset('leopard-2a4-hd','zip',hd_bytes)
 manifest[hd_name] = {'size':len(hd_bytes),'sha256':hashlib.sha256(hd_bytes).hexdigest()}
+garage_settings = json.loads((here.parent.parent / 'data/protection-garage.json').read_text())
+garage_glb = Path(sys.argv[7]).read_bytes()
+assert len(garage_glb) == garage_settings['bytes']
+assert hashlib.sha256(garage_glb).hexdigest() == garage_settings['sha256']
+garage_packed = io.BytesIO()
+with zipfile.ZipFile(garage_packed, 'w', zipfile.ZIP_DEFLATED) as archive:
+    archive.writestr(zipfile.ZipInfo('garage.glb', (1980,1,1,0,0,0)), garage_glb, compress_type=zipfile.ZIP_DEFLATED)
+garage_bytes = garage_packed.getvalue()
+assert len(garage_bytes) < 25 * 1024 * 1024
+garage_name = asset('garage', 'zip', garage_bytes)
+manifest[garage_name] = {'size':len(garage_bytes),'sha256':hashlib.sha256(garage_bytes).hexdigest()}
 
 worker_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'analysis-worker.js'), '--bundle', '--minify', '--format=iife'])
 worker_name = asset('analysis-worker', 'js', worker_bundle)
 load_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'load-worker.js'), '--bundle', '--minify', '--format=iife'])
 load_name = asset('load-worker', 'js', load_bundle)
-bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:HD_ARCHIVE=' + json.dumps(hd_name), '--define:MODEL_ARCHIVE=' + json.dumps(archive_name), '--define:MODEL_ASSETS=' + json.dumps(manifest, sort_keys=True)])
+bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:GARAGE_ARCHIVE=' + json.dumps(garage_name), '--define:HD_ARCHIVE=' + json.dumps(hd_name), '--define:MODEL_ARCHIVE=' + json.dumps(archive_name), '--define:MODEL_ASSETS=' + json.dumps(manifest, sort_keys=True)])
 viewer = asset('viewer', 'js', bundle)
-html = (here / 'index.html').read_text()
+html = (here / 'index.html').read_text().replace('</style>', (here / 'game-panel.css').read_text() + '</style>')
 if len(sys.argv) > 3:
     html = html.replace('豹 2A4', html_utils.escape(analysis['display']['name']))
     html = html.replace('推土铲已安装 · 炮塔朝前', html_utils.escape(analysis['display']['configuration']))
