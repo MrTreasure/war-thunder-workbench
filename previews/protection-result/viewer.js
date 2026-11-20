@@ -7,7 +7,7 @@ import { batchExterior, batchInterior } from "./render-models.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createModelCache } from "./model-cache.mjs";
 import { attachAnalysis } from "./analysis.js";
-import { decodeGarage } from "./garage.mjs";
+import { decodeGarage, garagePlacement } from "./garage.mjs";
 
 const stage = document.querySelector("#stage");
 const status = document.querySelector("#model-status");
@@ -467,7 +467,8 @@ async function openModel() {
     try {
       const files = await unpack(await garageCache.read(GARAGE_ARCHIVE), text => { garageStatus.textContent = text; });
       garageStatus.textContent = "正在解析车库模型与贴图…";
-      garage = await decodeGarage(files, floor.position.y);
+      const placement = garagePlacement(data.collision.nodes);
+      garage = await decodeGarage(files, placement.floorY, placement.points);
       metrics.garage = `原始车库 · ${garage.children[0].children.length} 个材质批次`;
       scene.add(garage);
       const setGarage = enabled => {

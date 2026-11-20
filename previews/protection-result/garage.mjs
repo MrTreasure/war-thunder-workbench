@@ -2,21 +2,62 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import configuration from "../../data/protection-garage.json" with { type: "json" };
+import { mirrorZ, transformPoint } from "./geometry.mjs";
 
-export async function decodeGarage(files, floorY) {
-  const bytes = files["garage.glb"];
-  if (!bytes) throw Error("车库资源不完整");
-  const loaded = await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), "");
-  const root = loaded.scene;
-  return positionGarage(root, floorY);
+export function garagePlacement(nodes) {
+  const tracks = nodes.filter(node => node.enabled !== false && /^track_[lr]_dm$/.test(node.name));
+  if (tracks.length !== 2) throw Error("缺少履带支撑坐标");
+  const points = [];
+  let floorY = Infinity;
+  for (const track of tracks) {
+    const box = new THREE.Box3().setFromPoints(track.positions.map(p => new THREE.Vector3(...mirrorZ(transformPoint(p, track.transform)))));
+    floorY = Math.min(floorY, box.min.y);
+    for (const t of [0.2, 0.5, 0.8]) points.push([THREE.MathUtils.lerp(box.min.x, box.max.x, t), 0, (box.min.z + box.max.z) / 2]);
+  }
+  return { floorY: floorY - 0.015, points };
 }
 
-export async function positionGarage(root, floorY) {
+export function createGarageLoader() {
+  const loader = new GLTFLoader();
+  loader.register(parser => ({
+    name: "garage_image_loading",
+    beforeRoot() {
+      // ImageBitmapLoader fetches blob URLs (connect-src); TextureLoader uses
+      // the already permitted img-src blob path, like the vehicle's textures.
+      parser.textureLoader = new THREE.TextureLoader(parser.options.manager);
+    },
+  }));
+  return loader;
+}
+
+export async function verifyGarageTextures(loaded) {
+  const materials = await loaded.parser.getDependencies("material");
+  for (const [index, source] of loaded.parser.json.materials.entries()) {
+    if (source.pbrMetallicRoughness?.baseColorTexture && !materials[index]?.map?.image)
+      throw Error("车库贴图加载失败，已停止显示白模");
+  }
+}
+
+export async function decodeGarage(files, floorY, supportPoints) {
+  const bytes = files["garage.glb"];
+  if (!bytes) throw Error("车库资源不完整");
+  const loaded = await createGarageLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), "");
+  await verifyGarageTextures(loaded);
+  const root = loaded.scene;
+  return positionGarage(root, floorY, supportPoints);
+}
+
+export async function positionGarage(root, floorY, supportPoints = [[0, 0, 0]]) {
   root.updateMatrixWorld(true);
   const [x, y, z] = configuration.anchor;
-  const ray = new THREE.Raycaster(new THREE.Vector3(x, y + 3, -z), new THREE.Vector3(0, -1, 0), 0, 12);
-  const ground = ray.intersectObject(root, true)[0];
-  if (!ground) throw Error("无法定位原始车库地面");
+  const supports = supportPoints.map(point => {
+    const source = new THREE.Vector3(...point).applyAxisAngle(new THREE.Vector3(0, 1, 0), -THREE.MathUtils.degToRad(configuration.rotationDegrees));
+    source.add(new THREE.Vector3(x, y + 3, -z));
+    const ray = new THREE.Raycaster(source, new THREE.Vector3(0, -1, 0), 0, 12);
+    return ray.intersectObject(root, true)[0];
+  });
+  if (!supports.length || supports.some(hit => !hit)) throw Error("无法定位原始车库地面");
+  const groundY = Math.max(...supports.map(hit => hit.point.y));
   const materials = new Map(), batches = new Map(), meshes = [], oldMaterials = new Set(), oldGeometry = new Set();
   root.traverse(mesh => { if (mesh.isMesh) meshes.push(mesh); });
   let slice = performance.now();
@@ -54,7 +95,7 @@ export async function positionGarage(root, floorY) {
   }
   for (const material of oldMaterials) material.dispose();
   for (const geometry of oldGeometry) geometry.dispose();
-  batched.position.set(-x, -ground.point.y, z);
+  batched.position.set(-x, -groundY, z);
   const group = new THREE.Group();
   group.name = "original-garage";
   group.add(batched);
@@ -62,5 +103,6 @@ export async function positionGarage(root, floorY) {
   // to its surroundings. Dagor Z is reflected in glTF, hence this rotation sign.
   group.rotation.y = THREE.MathUtils.degToRad(configuration.rotationDegrees);
   group.position.y = floorY;
+  group.userData.supportHeights = supports.map(hit => hit.point.y - groundY + floorY);
   return group;
 }
