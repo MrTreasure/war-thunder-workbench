@@ -326,6 +326,9 @@ export function createAnalysisVisuals({
     },
     setXray,
     setMode,
+    hoverInternal(name) {
+      if (interior.hover?.(name)) draw();
+    },
     updateMap(canvas) {
       mapVisible = !!canvas;
       if (canvas) {

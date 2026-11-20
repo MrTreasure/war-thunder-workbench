@@ -13,6 +13,17 @@ const data = JSON.parse(
   readFileSync(new URL("../../data/protection-analysis.json", import.meta.url)),
 );
 const engine = createProtectionEngine(data);
+test("interior inspection skips external armor without requiring ammunition or penetration", () => {
+  const ray = { origin: [15, 1.7, 0], direction: [-1, 0, 0] };
+  const exterior = engine.inspect(ray);
+  const interior = engine.inspect({ ...ray, internalOnly: true });
+  assert.equal(data.parts[exterior.node].internal, false);
+  assert.equal(interior.node, "cannon_breech_dm");
+  assert.equal(data.parts[interior.node].internal, true);
+  assert.ok(interior.distance > exterior.distance);
+  assert.equal(engine.inspect({ origin: [15, 20, 0], direction: [-1, 0, 0], internalOnly: true }), null);
+  assert.throws(() => engine.inspect({ ...ray, direction: [0, 0, 0] }));
+});
 const request = (overrides = {}) => ({
   schemaVersion: 1,
   coordinateSystem: ENGINE_COORDINATES,

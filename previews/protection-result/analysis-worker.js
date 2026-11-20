@@ -44,6 +44,14 @@ self.onmessage = async ({ data: message }) => {
     }
     const active = engine;
     if (!active) throw Error("资料尚未准备好");
+    if (message.type === "inspect") {
+      const started = performance.now();
+      const first = active.inspect(message);
+      self.postMessage({ type: "hit", inspection: true, id: message.id, revision: message.revision,
+        shot: false, first, computeMs: performance.now() - started,
+        analysis: { layers: [], status: "inspection" }, internals: [], verdicts: { path: "unknown" } });
+      return;
+    }
     if (message.type === "power") {
       self.postMessage({
         type: "power",

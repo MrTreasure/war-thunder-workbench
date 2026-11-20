@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { mirrorZ, transformPoint } from "./geometry.mjs";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import presentation from "../../data/protection-presentation.json" with { type: "json" };
 // The exported rest pose has baked world coordinates. Bake any remaining node
 // transform before merging; never apply this to an animated/articulated model.
 export function batchExterior(root) {
@@ -64,8 +65,7 @@ export function batchInterior(root, parts, fallbackNodes = []) {
     let part = mesh.userData.protectionPart;
     for (let node = mesh.parent; !part && node; node = node.parent)
       part = node.userData.protectionPart;
-    const crew = parts[part]?.group === "crew";
-    const color = new THREE.Color(crew ? 0xabc8d4 : 0x8296a5),
+    const color = new THREE.Color(presentation.internalGroups[parts[part]?.group]?.color ?? "#a4b1b7"),
       colors = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) colors.set([color.r, color.g, color.b], i * 3);
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
@@ -89,19 +89,33 @@ export function batchInterior(root, parts, fallbackNodes = []) {
   const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ vertexColors: true }));
   const highlight = new THREE.Color(0xff4938),
     base = geometry.attributes.color.array.slice();
-  function select(names, fragmentNames = []) {
+  let selected = [], fragments = [], hovered = null;
+  function recolor() {
     const colors = geometry.attributes.color;
     colors.array.set(base);
     const possible = new THREE.Color(0xffbd59);
-    for (const name of fragmentNames)
+    for (const name of fragments)
       for (const range of ranges.get(name) ?? [])
         for (let i = range.start; i < range.start + range.count; i++)
           colors.setXYZ(i, possible.r, possible.g, possible.b);
-    for (const name of names)
+    for (const name of selected)
       for (const range of ranges.get(name) ?? [])
         for (let i = range.start; i < range.start + range.count; i++)
           colors.setXYZ(i, highlight.r, highlight.g, highlight.b);
+    if (hovered) {
+      const hoverColor = new THREE.Color(0xd7f5ff);
+      for (const range of ranges.get(hovered) ?? [])
+        for (let i = range.start; i < range.start + range.count; i++)
+          colors.setXYZ(i, hoverColor.r, hoverColor.g, hoverColor.b);
+    }
     colors.needsUpdate = true;
   }
-  return { mesh, select, partCount: ranges.size };
+  function select(names, fragmentNames = []) { selected = names; fragments = fragmentNames; recolor(); }
+  function hover(name) {
+    if (hovered === name) return false;
+    hovered = name;
+    recolor();
+    return true;
+  }
+  return { mesh, select, hover, partCount: ranges.size };
 }

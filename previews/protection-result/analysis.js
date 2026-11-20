@@ -4,6 +4,7 @@ import { createAnalysisVisuals } from "./analysis-visuals.js";
 import { armorThicknessTicks, armorThicknessCss } from "./armor-palette.mjs";
 import presentation from "../../data/protection-presentation.json";
 import attackerCatalog from "../../data/protection-attackers.json";
+import targetStats from "../../data/protection-target-stats.json";
 
 export function attachAnalysis({
   data,
@@ -23,7 +24,7 @@ export function attachAnalysis({
     host = document.createElement("aside");
   host.className = "analysis-controls";
   host.inert = true;
-  host.innerHTML = `<div class="panel-heading"><h2>防护分析</h2><button id="panel-fold" aria-expanded="true" aria-label="折叠分析面板">−</button></div><div class="panel-body"><div class="field-heading">攻击条件</div><label>炮弹<select id="analysis-shell"></select></label><label>距离 <span class="distance-unit">米</span><div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"></div></label><div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div><div class="panel-separator"></div><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><p class="analysis-note">着色依据：完整穿行路径</p><p id="map-progress" role="status">按当前视角、炮弹与距离计算；假设未发生跳弹</p><div class="map-legend"><span class="green">路径通过</span><span class="red">被阻挡</span><span class="gray">未知</span></div><label>载具视图<select id="view-mode"><option value="exterior">外观</option><option value="armor">装甲</option><option value="internal">内构</option></select></label><p id="view-description">原始外观模型</p><label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label><label class="check-row"><input id="fragment-preview" type="checkbox">破片范围推演（实验）</label><label>破片起点<select id="fragment-source" disabled><option value="">发射后选择穿透层</option></select></label><p class="analysis-note">使用原始破片分区，线段遇首个表面停止；不计算穿越、伤害或真实随机分布。</p><div class="panel-separator"></div><button id="simulate-shot" aria-pressed="false">模拟发射</button><button id="analysis-center" disabled>向画面中心发射</button><div class="secondary-actions"><button id="replay-shot" disabled>重播命中</button><button id="clear-shot">清除命中</button><button id="view-shot" disabled>侧看弹道</button></div><div class="shot-playback" hidden><button id="pause-shot" aria-label="暂停或继续回放">暂停</button><input id="shot-time" type="range" min="0" max="1000" step="1" value="0" aria-label="命中回放进度"><output id="shot-time-label">慢放示意</output></div><output id="analysis-status" aria-live="polite">拖动旋转，悬停查看；开启模拟发射后点击开炮。</output><details class="shot-details"><summary>命中路径与部件</summary><div id="analysis-parts">尚未发射</div></details><p class="analysis-note">透视显示游戏原始 X-ray 内部模型；两个油箱按原始碰撞体积显示。红色仅表示计算路径相交，不代表部件损毁；火花为命中动画示意。</p><details id="performance-details"><summary>性能信息</summary><pre id="performance-info"></pre></details></div>`;
+  host.innerHTML = `<div class="panel-heading"><h2>防护分析</h2><button id="panel-fold" aria-expanded="true" aria-label="折叠分析面板">−</button></div><div class="panel-body"><details class="attack-conditions" open><summary>攻击条件</summary><label>炮弹<select id="analysis-shell"></select></label><label>距离 <span class="distance-unit">米</span><div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"></div></label><div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div></details><div class="panel-separator"></div><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><p class="analysis-note">着色依据：完整穿行路径</p><p id="map-progress" role="status">按当前视角、炮弹与距离计算；假设未发生跳弹</p><div class="map-legend"><span class="green">路径通过</span><span class="red">被阻挡</span><span class="gray">未知</span></div><label>载具视图<select id="view-mode"><option value="exterior">外观</option><option value="armor">装甲</option><option value="internal">内构</option></select></label><p id="view-description">原始外观模型</p><label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label><label class="check-row"><input id="fragment-preview" type="checkbox">破片范围推演（实验）</label><label>破片起点<select id="fragment-source" disabled><option value="">发射后选择穿透层</option></select></label><p class="analysis-note">使用原始破片分区，线段遇首个表面停止；不计算穿越、伤害或真实随机分布。</p><div class="panel-separator"></div><button id="simulate-shot" aria-pressed="false">模拟发射</button><button id="analysis-center" disabled>向画面中心发射</button><div class="secondary-actions"><button id="replay-shot" disabled>重播命中</button><button id="clear-shot">清除命中</button><button id="view-shot" disabled>侧看弹道</button></div><div class="shot-playback" hidden><button id="pause-shot" aria-label="暂停或继续回放">暂停</button><input id="shot-time" type="range" min="0" max="1000" step="1" value="0" aria-label="命中回放进度"><output id="shot-time-label">慢放示意</output></div><output id="analysis-status" aria-live="polite">拖动旋转，悬停查看；开启模拟发射后点击开炮。</output><details class="shot-details"><summary>命中路径与部件</summary><div id="analysis-parts">尚未发射</div></details><p class="analysis-note">透视显示游戏原始 X-ray 内部模型；两个油箱按原始碰撞体积显示。红色仅表示计算路径相交，不代表部件损毁；火花为命中动画示意。</p><details id="performance-details"><summary>性能信息</summary><pre id="performance-info"></pre></details></div>`;
   document.querySelector("main").append(host);
   const $ = (s) => host.querySelector(s),
     select = $("#analysis-shell"),
@@ -53,6 +54,53 @@ export function attachAnalysis({
     armorLegend.append(swatch);
   }
   $("#view-description").after(armorLegend);
+  const internalLegend = document.createElement("div");
+  internalLegend.className = "internal-color-legend";
+  internalLegend.hidden = true;
+  for (const group of Object.values(presentation.internalGroups)) {
+    const item = document.createElement("span");
+    item.textContent = group.label;
+    item.style.borderInlineStart = `10px solid ${group.color}`;
+    internalLegend.append(item);
+  }
+  armorLegend.after(internalLegend);
+  const stats = document.createElement("details");
+  stats.className = "vehicle-stats";
+  stats.open = true;
+  const statsTitle = document.createElement("summary");
+  statsTitle.textContent = `当前展示载具 · ${data.display.name}`;
+  const statsMode = document.createElement("p");
+  statsMode.className = "analysis-note";
+  statsMode.textContent = targetStats.mode;
+  const parameters = document.createElement("dl");
+  if (targetStats.vehicleId === data.vehicleId) {
+    for (const metric of targetStats.metrics) {
+      const label = document.createElement("dt"), value = document.createElement("dd");
+      label.textContent = metric.label;
+      value.textContent = metric.value === null ? "未知" : `${metric.value} ${metric.unit}`;
+      parameters.append(label, value);
+    }
+    const crewLabel = document.createElement("dt"), crewValue = document.createElement("dd");
+    crewLabel.textContent = "乘员配置";
+    crewValue.textContent = `${Object.values(data.parts).filter((part) => part.group === "crew").length} 人`;
+    parameters.append(crewLabel, crewValue);
+    for (const armor of targetStats.armor) {
+      const label = document.createElement("dt"), value = document.createElement("dd");
+      label.textContent = `${armor.label} · 前/侧/后`;
+      value.textContent = `${armor.front ?? "未知"}/${armor.side ?? "未知"}/${armor.rear ?? "未知"} 毫米`;
+      parameters.append(label, value);
+    }
+  }
+  const source = document.createElement("a");
+  source.href = data.display.wikiUrl;
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  source.textContent = `Wiki 参数 · ${targetStats.checkedAt?.slice(0, 10) ?? "日期未知"}`;
+  const armorNote = document.createElement("p");
+  armorNote.className = "analysis-note";
+  armorNote.textContent = "装甲栏为 Wiki 标称厚度，不代表复合装甲等效防护。";
+  stats.append(statsTitle, statsMode, parameters, armorNote, source);
+  $(".panel-body").append(stats);
   const reticle = document.createElement("div");
   reticle.className = "aim-reticle";
   reticle.hidden = true;
@@ -211,12 +259,15 @@ export function attachAnalysis({
   }
   function setMode(mode) {
     viewMode.value = mode;
+    latestHover = ++sequence;
+    hideAim();
     for (const tab of viewTabs.children) {
       const selected = tab.dataset.mode === mode;
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? 0 : -1;
     }
     armorLegend.hidden = mode !== "armor";
+    internalLegend.hidden = mode !== "internal";
     tip.hidden = true;
     if (mode === "armor" && mapOn) {
       mapOn = false;
@@ -251,6 +302,7 @@ export function attachAnalysis({
   function hideAim() {
     tip.hidden = reticle.hidden = true;
     visuals.aim(null);
+    visuals.hoverInternal(null);
   }
   function invalidate() {
     revision++;
@@ -302,7 +354,8 @@ export function attachAnalysis({
   }
   function request(x, y, shot = false) {
     if (shot && !simulation) return;
-    if (!ready || !valid()) return;
+    const inspection = !shot && (viewMode.value === "internal" || !simulation);
+    if (!ready || (!inspection && !valid())) return;
     const ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), camera);
     const id = ++sequence;
@@ -314,7 +367,8 @@ export function attachAnalysis({
     }
     else latestHover = id;
     requests.set(id, { direction, origin, x, y, sent: performance.now() });
-    worker.postMessage({ type: "hit", id, revision, shot, origin, direction, ...conditions() });
+    worker.postMessage({ type: inspection ? "inspect" : "hit", internalOnly: viewMode.value === "internal",
+      id, revision, shot, origin, direction, ...conditions() });
     if (shot) result.textContent = "正在计算命中路径…";
   }
   const titles = {
@@ -333,20 +387,25 @@ export function attachAnalysis({
     const bounds = stage.getBoundingClientRect(),
       x = request.x * bounds.width,
       y = request.y * bounds.height;
-    reticle.hidden = !simulation;
+    reticle.hidden = !simulation || payload.inspection;
     reticle.dataset.verdict = viewMode.value === "armor" ? "unknown" : verdict;
     reticle.style.left = `${x}px`;
     reticle.style.top = `${y}px`;
     tip.replaceChildren();
     const heading = document.createElement("strong");
-    const armorMode = !simulation || viewMode.value === "armor";
+    const armorMode = payload.inspection || !simulation || viewMode.value === "armor";
     const armorPart = data.parts[first.node];
+    const internalMode = payload.inspection && viewMode.value === "internal";
+    visuals.hoverInternal(internalMode ? first.node : null);
     heading.textContent = armorMode ? (armorPart?.label ?? "装甲部件") : titles[verdict];
     if (!armorMode) heading.dataset.verdict = verdict;
     tip.append(heading);
     const firstLayer = analysis.layers[0],
       azimuth = (Math.atan2(-request.direction[2], -request.direction[0]) * 180) / Math.PI;
-    const lines = armorMode ? [
+    const lines = internalMode ? [
+      `类别：${presentation.internalGroups[armorPart?.group]?.label ?? "内部设备"}`,
+      "内构查看 · 非损伤判定",
+    ] : armorMode ? [
       `标称厚度：${Number.isFinite(armorPart?.kinetic?.thickness) ? `${armorPart.kinetic.thickness} 毫米` : "未知"}`,
       `材料：${presentation.materials[armorPart?.material?.className] ?? "材质待核对"}`,
       `表面入射角：${first.incidenceDegrees.toFixed(1)}°`,
@@ -386,7 +445,7 @@ export function attachAnalysis({
     ) {
       tip.style.top = `${Math.max(8, y - tip.offsetHeight - 26)}px`;
     }
-    if (simulation) visuals.aim(first, request.direction, armorMode ? "unknown" : verdict);
+    if (simulation && !payload.inspection) visuals.aim(first, request.direction, armorMode ? "unknown" : verdict);
     else visuals.aim(null);
   }
   function showShot(payload, request) {

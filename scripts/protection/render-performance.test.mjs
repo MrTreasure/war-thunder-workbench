@@ -61,6 +61,12 @@ test("batched original interior preserves independent component highlights", () 
   interior.select(["engine"]);
   assert.deepEqual(colors.array.slice(0, 72), original.slice(0, 72));
   assert.notDeepEqual(colors.array.slice(72), original.slice(72));
+  const damaged = colors.array.slice();
+  assert.equal(interior.hover("engine"), true);
+  assert.equal(interior.hover("engine"), false);
+  assert.notDeepEqual(colors.array, damaged);
+  interior.hover(null);
+  assert.deepEqual(colors.array, damaged);
   interior.select([]);
   assert.deepEqual(colors.array, original);
 });

@@ -23,3 +23,18 @@ await writeFile(new URL("data/protection-attackers.json", root), JSON.stringify(
   countries: weakpoints.countries.map(({ id, name }) => ({ id, name })), vehicles,
 }, null, 2) + "\n");
 console.log(`Protection selection: ${vehicles.length} weakpoint vehicles`);
+const target = await read("protection-analysis");
+const performance = details.vehicles[target.vehicleId]?.performance;
+const metricIds = ["max-speed-forward", "max-speed-backward", "weight", "engine-power", "power-to-weight", "reload", "turret-rotation-horizontal"];
+await writeFile(new URL("data/protection-target-stats.json", root), JSON.stringify({
+  vehicleId: target.vehicleId,
+  source: performance?.source ?? null,
+  checkedAt: performance?.checkedAt ?? null,
+  mode: "陆战历史 · 完全体 · 基础乘员",
+  metrics: (performance?.metrics ?? []).filter((metric) => metricIds.includes(metric.id)).map((metric) => ({
+    id: metric.id, label: metric.label.replace(" · 武器1", ""),
+    unit: ({ "km/h": "千米/时", "t": "吨", "hp": "马力", "hp/t": "马力/吨", "s": "秒", "°/s": "度/秒" })[metric.unit] ?? metric.unit,
+    value: metric.modes?.rb?.spaded ?? null,
+  })),
+  armor: performance?.groundCombat?.armor ?? [],
+}, null, 2) + "\n");

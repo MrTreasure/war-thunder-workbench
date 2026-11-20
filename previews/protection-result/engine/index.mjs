@@ -202,5 +202,12 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
       status: penetrationMm === null ? "unsupported" : "available",
     };
   }
-  return Object.freeze({ capabilities, evaluate, simulate, sampleGrid, ballistics });
+  function inspect({ origin, direction, internalOnly = false }) {
+    const rayOrigin = vector(origin, "inspection origin");
+    const rayDirection = vector(direction, "inspection direction");
+    requireCondition(Math.hypot(...rayDirection) > 1e-12, "INVALID_VECTOR", "Empty inspection ray");
+    return traceContacts(nodes, rayOrigin, rayDirection).find((contact) =>
+      data.parts[contact.node] && (!internalOnly || data.parts[contact.node].internal)) ?? null;
+  }
+  return Object.freeze({ capabilities, evaluate, simulate, sampleGrid, ballistics, inspect });
 }
