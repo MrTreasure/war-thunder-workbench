@@ -1,7 +1,7 @@
 import { openModelDirectory } from "./model-cache.mjs";
 import { invalidateCacheWrites, withResourceLock } from "./resource-storage.mjs";
-const owned = name => /^(?:leopard-2a4(?:-hd)?|garage)\.[a-f0-9]{16}\.zip$/.test(name);
-const prefix = name => name.replace(/\.[a-f0-9]{16}\.zip$/, "");
+const owned = name => /^(?:leopard-2a4(?:-hd)?|garage)\.[a-f0-9]{16}\.zip$/.test(name) || /^native-[a-z0-9_-]+\.[a-f0-9]{16}\.(?:bin|wasm)$/.test(name);
+const prefix = name => name.replace(/\.[a-f0-9]{16}\.(?:zip|bin|wasm)$/, "");
 export function createResourceManager(manifest, openDirectory = openModelDirectory) {
   const labels = new Map(Object.entries(manifest).map(([name, value]) => [prefix(name), value.label ?? prefix(name)]));
   async function list() {
@@ -12,7 +12,7 @@ export function createResourceManager(manifest, openDirectory = openModelDirecto
       if (handle.kind !== "file" || !owned(name)) continue;
       try {
         const file = await handle.getFile();
-        files.push({ name, label: labels.get(prefix(name)) ?? prefix(name), size: file.size,
+        files.push({ name, label: manifest[name]?.label ?? labels.get(prefix(name)) ?? prefix(name), size: file.size,
           modified: file.lastModified, current: Object.hasOwn(manifest, name),
           contents: manifest[name]?.contents ?? "历史版本资源包" });
       } catch (error) { if (error.name !== "NotFoundError") throw error; }
@@ -48,7 +48,7 @@ export function attachResourceManager(manifest) {
   const manager = createResourceManager(manifest);
   const details = document.createElement("details");
   details.className = "resource-manager";
-  details.innerHTML = '<summary>资源管理</summary><section class="resource-manager-panel" aria-label="OPFS 资源缓存"><h2>本地资源 · OPFS</h2><p class="resource-total" role="status">读取缓存中…</p><div class="resource-list"></div><div class="resource-actions"><button type="button" data-refresh>刷新列表</button><button type="button" data-clear>清理全部资源</button></div><p class="resource-note">只管理防护分析的模型资源包。基础包包含外观、内饰与防护资料，按包清理。清理后当前场景仍可使用，下次加载时重新缓存。</p></section>';
+  details.innerHTML = '<summary>资源管理</summary><section class="resource-manager-panel" aria-label="OPFS 资源缓存"><h2>本地资源 · OPFS</h2><p class="resource-total" role="status">读取缓存中…</p><div class="resource-list"></div><div class="resource-actions"><button type="button" data-refresh>刷新列表</button><button type="button" data-clear>清理全部资源</button></div><p class="resource-note">只管理防护分析资源：官方原始模型、分段贴图、WASM、解析缓存及车库。清理后当前场景仍可使用，下次加载时重新缓存。</p></section>';
   document.querySelector("header h1").after(details);
   const total = details.querySelector(".resource-total"), list = details.querySelector(".resource-list"),
     clear = details.querySelector("[data-clear]"), refresh = details.querySelector("[data-refresh]");

@@ -4,7 +4,7 @@ import { createAnalysisVisuals } from "./analysis-visuals.js";
 import { armorThicknessTicks, armorThicknessCss } from "./armor-palette.mjs";
 import presentation from "../../data/protection-presentation.json";
 import attackerCatalog from "../../data/protection-attackers.json";
-import targetStats from "../../data/protection-target-stats.json";
+import legacyTargetStats from "../../data/protection-target-stats.json";
 import reconstructionProfile from "../../data/protection-reconstruction.json";
 import { analysisPanelMarkup } from "./analysis-panel.mjs";
 import { summarizeDamage } from "./damage-summary.mjs";
@@ -83,6 +83,7 @@ export function attachAnalysis({
     internalLegend.append(item);
   }
   armorLegend.after(internalLegend);
+  const targetStats = data.stats ?? legacyTargetStats;
   const stats = document.createElement("details");
   stats.className = "vehicle-stats";
   stats.open = false;
@@ -90,7 +91,7 @@ export function attachAnalysis({
   statsTitle.textContent = `当前展示载具 · ${data.display.name}`;
   const statsMode = document.createElement("p");
   statsMode.className = "analysis-note";
-  statsMode.textContent = targetStats.mode;
+  statsMode.textContent = targetStats.vehicleId === data.vehicleId ? targetStats.mode : `资源版本 ${data.provenance.assetVersion ?? "未知"} · 原始碰撞与内构`;
   const parameters = document.createElement("dl");
   if (targetStats.vehicleId === data.vehicleId) {
     for (const metric of targetStats.metrics) {
@@ -114,7 +115,7 @@ export function attachAnalysis({
   source.href = data.display.wikiUrl;
   source.target = "_blank";
   source.rel = "noopener noreferrer";
-  source.textContent = `Wiki 参数 · ${targetStats.checkedAt?.slice(0, 10) ?? "日期未知"}`;
+  source.textContent = targetStats.vehicleId === data.vehicleId ? `Wiki 参数 · ${targetStats.checkedAt?.slice(0, 10) ?? "日期未知"}` : "官方载具资料";
   const armorNote = document.createElement("p");
   armorNote.className = "analysis-note";
   armorNote.textContent = "装甲栏为 Wiki 标称厚度，不代表复合装甲等效防护。";
@@ -215,8 +216,8 @@ export function attachAnalysis({
     shellIcon.hidden = !shell?.imageUrl;
     if (shell?.imageUrl) shellIcon.src = shell.imageUrl;
     const supported = !!shell?.engineId;
-    selectionNote.textContent = supported ? "目标：豹 2A4 · 当前弹种已接入计算"
-      : "目标：豹 2A4 · 所选攻击弹药尚未接入计算，仅展示已有资料";
+    selectionNote.textContent = supported ? `目标：${data.display.name} · 当前弹种已接入计算`
+      : `目标：${data.display.name} · 所选攻击弹药尚未接入计算，仅展示已有资料`;
     $("#simulate-shot").disabled = !supported;
     $("#analysis-center").disabled = !supported || !simulation;
     mapButton.disabled = !supported;

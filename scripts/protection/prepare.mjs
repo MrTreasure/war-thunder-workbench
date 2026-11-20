@@ -17,7 +17,7 @@ const directory = process.argv[2];
 if (!directory) throw Error("Usage: node scripts/protection/prepare.mjs <private directory>");
 const read = async (name) => JSON.parse(await readFile(join(directory, name), "utf8"));
 const profile = JSON.parse(
-  await readFile(new URL("../../data/protection-analysis-profile.json", import.meta.url), "utf8"),
+  await readFile(process.argv[4] ?? new URL("../../data/protection-analysis-profile.json", import.meta.url), "utf8"),
 );
 const [collision, unit, weapon, audit] = await Promise.all(
   ["leopard-collision.json", "leopard-unit.json", "weapon.json", "audit.json"].map(read),
@@ -135,8 +135,9 @@ const shells = Object.entries(weapon)
   }));
 if (new Set(shells.map((shell) => shell.id)).size !== shells.length)
   throw Error("Duplicate selectable ammunition identity");
+const attackerUnit = process.argv[5] ? JSON.parse(await readFile(process.argv[5], "utf8")) : unit;
 for (const shell of shells)
-  if (!Object.hasOwn(unit.modifications, shell.preset))
+  if (!Object.hasOwn(attackerUnit.modifications, shell.preset))
     throw Error(`Ammunition preset is not registered on this vehicle: ${shell.preset}`);
 // HEAT body penetration is not its shaped-charge jet penetration.
 for (const shell of shells) if (shell.type.startsWith("heat")) shell.penetrationTable = [];

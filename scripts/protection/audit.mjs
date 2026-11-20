@@ -18,7 +18,7 @@ const weapon = await read("weapon.json");
 await read("damage-model.json");
 await read("slope-effects.json");
 await read("damage-types.json");
-assert.equal(unit.model, "leopard_2a4");
+assert.equal(unit.model, process.argv[3] ?? "leopard_2a4");
 assert.equal(collision.resource, `${unit.model}_collision`);
 const definitions = new Map();
 function walk(value, path = []) {

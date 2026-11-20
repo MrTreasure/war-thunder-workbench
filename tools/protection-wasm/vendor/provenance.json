@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/patodois/wt-unpack",
+  "version": "0.5.1",
+  "files": {
+    "blk.rs": "a3e8a48b15c47351ec07e3e0c42e22232af47db597ca894643f49a75643905c1",
+    "bytes.rs": "969fa1455b99b67a187a6c81aa79c704320c665df675c889d26086d7b665acb1",
+    "unzstd.rs": "a216874129b3b4ab1fc41b46799b3db91c60e3c8ecedeee671fbb2bcd8e6cee8",
+    "camo.rs": "4692adbd6a9a41cbc63263eab3c5120613e5c0a1d85f6ad861d2d9f23fbcfe72",
+    "collision.rs": "d0ef62fdcd4424c42a97d6300ccb1a6348210fc52c6fe572f45d19905677c9a0",
+    "level.rs": "f62933742a392c78c4ed8f40fd8e5d6c130794a0eff7ff779d0b298bc815246f",
+    "blk_output.rs": "29b44f442f62e87dbdfcf98f56eed11901d95a69cdc24e901b68464182718974"
+  },
+  "note": "Vendored from the locally maintained wt-unpack 0.5.1 tree; file hashes identify the exact input, including local parser hardening."
+}

@@ -21,7 +21,8 @@ const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 if (
   manifest.schema !== 1 ||
   manifest.git !== git ||
-  manifest.sourceDataSha256 !== sha(await readFile(join(root, "data/protection-analysis.json")))
+  manifest.sourceDataSha256 !== sha(await readFile(join(root, "data/protection-analysis.json"))) ||
+  manifest.nativeRegistrySha256 !== sha(await readFile(join(root, "data/protection-native-registry.json")))
 )
   throw Error("Build does not match this version");
 const parent = "/vol1/1000/appdata/nginx/public/resume/muse/war-thunder-trees";
@@ -33,7 +34,7 @@ for (const entry of manifest.files) {
   if (
     names.has(entry.name) ||
     !(
-      /^[a-z0-9-]+\.[a-f0-9]{16}\.(js|css|ttf|zip)$/.test(entry.name) || entry.name === "index.html"
+      /^[a-z0-9-]+\.[a-f0-9]{16}\.(js|css|ttf|zip|wasm)$/.test(entry.name) || entry.name === "index.html"
     )
   )
     throw Error("Invalid publication name");

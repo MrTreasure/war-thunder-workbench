@@ -1,11 +1,9 @@
-import concurrent.futures
 import hashlib
 import io
 import html as html_utils
 import json
 import os
 import re
-import struct
 import subprocess
 import sys
 import zipfile
@@ -14,8 +12,6 @@ from pathlib import Path
 source, output = map(Path, sys.argv[1:3])
 here = Path(__file__).resolve().parent
 output.mkdir(parents=True, exist_ok=True)
-analysis = json.loads(Path(sys.argv[3]).read_text())
-from model_assets import exterior, motion_exterior
 emitted = []
 
 def asset(prefix, ext, data):
@@ -24,58 +20,7 @@ def asset(prefix, ext, data):
     emitted.append(name)
     return name
 
-
-glb, textures, exterior_stats = exterior(source, analysis['rendering'])
-packed = io.BytesIO()
-with zipfile.ZipFile(packed, 'w', zipfile.ZIP_DEFLATED) as archive:
-    archive.writestr(zipfile.ZipInfo('motion.glb'), motion_exterior(Path(sys.argv[6]), analysis['rendering']), compress_type=zipfile.ZIP_DEFLATED)
-    entry = zipfile.ZipInfo('exterior.glb', (1980, 1, 1, 0, 0, 0))
-    archive.writestr(entry, glb, compress_type=zipfile.ZIP_DEFLATED)
-    for name, data in sorted(textures.items()):
-        archive.writestr(zipfile.ZipInfo(name), data, compress_type=zipfile.ZIP_DEFLATED)
-    if len(sys.argv) > 3:
-        analysis = json.loads(Path(sys.argv[3]).read_text())
-        assert analysis['schema'] == 1 and analysis['vehicleId'] == 'germ_leopard_2a4'
-        archive.writestr(zipfile.ZipInfo('protection-data.json', (1980, 1, 1, 0, 0, 0)),
-                        json.dumps(analysis, separators=(',', ':')).encode(), compress_type=zipfile.ZIP_DEFLATED)
-    xray_source = Path(sys.argv[4])
-    xray_name = analysis['rendering']['xrayModel']
-    xray = json.loads((xray_source / (xray_name + '.gltf')).read_text())
-    assert hashlib.sha256((xray_source / (xray_name + '.gltf')).read_bytes()).hexdigest() == analysis['rendering']['assetSources']['interior']['gltfSha256']
-    tree = xray['nodes'][0]['extras']['vehicleNodes']
-    registry = analysis['rendering']['xrayParts']
-    primitives = xray['meshes'][0]['primitives']
-    xray['nodes'] = [{'name': xray_name, 'children': []}]
-    xray['meshes'] = []
-    for primitive in primitives:
-        name = tree[primitive['extras']['vehicleNode']]['name']
-        if name not in registry:
-            continue
-        mesh_index = len(xray['meshes'])
-        xray['meshes'].append({'name': name, 'primitives': [primitive]})
-        xray['nodes'][0]['children'].append(len(xray['nodes']))
-        xray['nodes'].append({'name': name, 'mesh': mesh_index, 'extras': {'protectionPart': registry[name]}})
-    assert set(registry) == {m['name'] for m in xray['meshes']}
-    assert xray['meshes'] and not xray.get('images')
-    xray_binary = (xray_source / xray['buffers'][0].pop('uri')).read_bytes()
-    assert hashlib.sha256(xray_binary).hexdigest() == analysis['rendering']['assetSources']['interior']['bufferSha256']
-    xray_schema = json.dumps(xray, separators=(',', ':')).encode()
-    xray_schema += b' ' * (-len(xray_schema) % 4)
-    xray_binary += bytes(-len(xray_binary) % 4)
-    xray_glb = struct.pack('<4sIII4s', b'glTF', 2, 28 + len(xray_schema) + len(xray_binary), len(xray_schema), b'JSON') + xray_schema + struct.pack('<I4s', len(xray_binary), b'BIN\0') + xray_binary
-    archive.writestr(zipfile.ZipInfo('interior.glb', (1980, 1, 1, 0, 0, 0)), xray_glb, compress_type=zipfile.ZIP_DEFLATED)
-payload = packed.getvalue()
-archive_name = asset('leopard-2a4', 'zip', payload)
-manifest = {archive_name: {'size': len(payload), 'sha256': hashlib.sha256(payload).hexdigest(), 'label': analysis['display']['name'] + ' · 基础模型', 'contents': '外观 LOD 1、内饰 X-ray、防护与碰撞资料'}}
-hd_glb, hd_textures, hd_stats = exterior(Path(sys.argv[5]), analysis['rendering'], high=True)
-hd_packed = io.BytesIO()
-with zipfile.ZipFile(hd_packed, 'w', zipfile.ZIP_DEFLATED) as archive:
-    archive.writestr(zipfile.ZipInfo('exterior.glb', (1980,1,1,0,0,0)), hd_glb, compress_type=zipfile.ZIP_DEFLATED)
-    for name, data in sorted(hd_textures.items()): archive.writestr(zipfile.ZipInfo(name), data, compress_type=zipfile.ZIP_DEFLATED)
-hd_bytes = hd_packed.getvalue()
-assert len(hd_bytes)<25*1024*1024
-hd_name = asset('leopard-2a4-hd','zip',hd_bytes)
-manifest[hd_name] = {'size':len(hd_bytes),'sha256':hashlib.sha256(hd_bytes).hexdigest(), 'label': analysis['display']['name'] + ' · 高清外观', 'contents': '外观 LOD 0 与高清贴图'}
+manifest = {}
 garage_settings = json.loads((here.parent.parent / 'data/protection-garage.json').read_text())
 garage_glb = Path(sys.argv[7]).read_bytes()
 assert len(garage_glb) == garage_settings['bytes']
@@ -92,13 +37,31 @@ worker_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'anal
 worker_name = asset('analysis-worker', 'js', worker_bundle)
 load_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'load-worker.js'), '--bundle', '--minify', '--format=iife'])
 load_name = asset('load-worker', 'js', load_bundle)
-bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:GARAGE_ARCHIVE=' + json.dumps(garage_name), '--define:HD_ARCHIVE=' + json.dumps(hd_name), '--define:MODEL_ARCHIVE=' + json.dumps(archive_name), '--define:MODEL_ASSETS=' + json.dumps(manifest, sort_keys=True)])
+native_registry_bytes = (here.parent.parent / 'data/protection-native-registry.json').read_bytes()
+native_registry = json.loads(native_registry_bytes)
+wasm_path = Path(sys.argv[8]) if len(sys.argv) > 8 else source.parent / 'private-native-browser/decoder.wasm'
+wasm_bytes = wasm_path.read_bytes()
+wasm_build = json.loads(wasm_path.with_name('decoder-build.json').read_text())
+wasm_sources = here.parent.parent / 'tools/protection-wasm'
+source_files = sorted(['Cargo.toml', 'Cargo.lock', 'src/lib.rs'] + ['vendor/' + path.name for path in (wasm_sources / 'vendor').iterdir() if path.is_file()])
+source_hash = hashlib.sha256()
+for name in source_files:
+    source_hash.update(name.encode() + b'\0')
+    source_hash.update((wasm_sources / name).read_bytes())
+    source_hash.update(b'\0')
+assert source_hash.hexdigest() == wasm_build['sourceSha256'], 'Stale WASM source'
+assert hashlib.sha256(wasm_bytes).hexdigest() == wasm_build['sha256'], 'Stale WASM binary'
+wasm_name = asset('native-decoder', 'wasm', wasm_bytes)
+manifest[wasm_name] = {'size': len(wasm_bytes), 'sha256': hashlib.sha256(wasm_bytes).hexdigest(), 'label': '原始资源 WASM 解码器', 'contents': 'GRP、DDSx、碰撞与材质解析'}
+manifest.update(native_registry['resources'])
+license_text = (here.parent.parent / 'tools/protection-wasm/vendor/LICENSE-MIT').read_text()
+native_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'native-worker.js'), '--bundle', '--minify', '--format=iife'])
+native_name = asset('native-worker', 'js', ('/*! WASM decoder includes wt-unpack / wt-formats; MIT OR Apache-2.0.\n' + license_text.replace('*/', '* /') + '\n*/\n').encode() + native_bundle)
+bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--define:NATIVE_WORKER_FILE=' + json.dumps('./' + native_name), '--define:NATIVE_WASM_FILE=' + json.dumps(wasm_name), '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:GARAGE_ARCHIVE=' + json.dumps(garage_name), '--define:MODEL_ASSETS=' + json.dumps(manifest, sort_keys=True)])
 viewer = asset('viewer', 'js', bundle)
 html = (here / 'index.html').read_text().replace('</style>', (here / 'game-panel.css').read_text() + '</style>')
-if len(sys.argv) > 3:
-    html = html.replace('豹 2A4', html_utils.escape(analysis['display']['name']))
-    html = html.replace('推土铲已安装 · 炮塔朝前', html_utils.escape(analysis['display']['configuration']))
-    html = html.replace('https://wiki.warthunder.com/unit/germ_leopard_2a4', html_utils.escape(analysis['display']['wikiUrl'], quote=True))
+default_target = native_registry['targets'][native_registry['defaultVehicleId']]
+html = html.replace('豹 2A4', html_utils.escape(default_target['name'])).replace('germ_leopard_2a4', default_target['id'])
 font = asset('font', 'ttf', (here.parent.parent / 'src/assets/FiraSansCondensed-Regular.ttf').read_bytes())
 html = html.replace('<style>', '<style>@font-face{font-family:"Fira Sans Condensed";src:url("./' + font + '") format("truetype");font-display:swap}')
 html = re.sub(r'<style>(.*?)</style>', lambda match: '<link rel="stylesheet" href="./' + asset('panel','css',match[1].encode()) + '">', html, flags=re.S)
@@ -107,10 +70,11 @@ html = re.sub(r'<script(?: id="logic")?>(.*?)</script>', lambda match: '<script 
 emitted.append('index.html')
 report = {'schema': 1, 'git': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=here, text=True).strip(),
           'sourceDataSha256': hashlib.sha256(Path(sys.argv[3]).read_bytes()).hexdigest() if len(sys.argv) > 3 else None,
+          'nativeRegistrySha256': hashlib.sha256(native_registry_bytes).hexdigest(),
           'files': [
     {'name': name, 'bytes': (output / name).stat().st_size,
      'sha256': hashlib.sha256((output / name).read_bytes()).hexdigest()}
     for name in emitted
 ]}
 (output.parent / (output.name + '-manifest.json')).write_text(json.dumps(report, indent=2) + '\n')
-print(json.dumps({'exterior': exterior_stats, 'hd': hd_stats, 'baseBytes':len(payload),'hdBytes':len(hd_bytes)}))
+print(json.dumps({'targets': list(native_registry['targets']), 'nativeResources': len(native_registry['resources']), 'wasmBytes': len(wasm_bytes), 'garageBytes': len(garage_bytes)}))

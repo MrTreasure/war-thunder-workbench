@@ -9,7 +9,7 @@ import { calculatePlateResistance, calculateSolidResistance } from "../armor.mjs
 // Deliberately distinct from native parity: all bridging assumptions live in the
 // versioned JSON profile and are returned to the UI alongside each result.
 export function createReconstruction(data, nodes) {
-  const eligible = data.vehicleId === config.vehicleId;
+  const eligible = (config.vehicleIds ?? [config.vehicleId]).includes(data.vehicleId);
   const velocities = new Map();
   let epoch = 0;
   const fresh = () => ({ shots: 0, seed: config.rules.initialSeed, destroyed: false, reason: null,

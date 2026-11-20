@@ -1,15 +1,35 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mirrorZ, transformPoint } from "./geometry.mjs";
 import { createRenderScheduler } from "./render-scheduler.mjs";
-import { batchExterior, batchInterior } from "./render-models.js";
+import { batchInterior } from "./render-models.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createModelCache } from "./model-cache.mjs";
 import { attachAnalysis } from "./analysis.js";
 import { decodeGarage, garagePlacement } from "./garage.mjs";
 import { attachResourceManager } from "./resource-manager.mjs";
 import { configureLighting, createQualityRenderer, useEnhancedRendering, captureGarageEnvironment } from "./render-quality.mjs";
+import nativeRegistry from "../../data/protection-native-registry.json";
+import { createNativeLoader, nativeExterior, nativeInterior } from "./native-models.js";
+
+const registry = { ...nativeRegistry, wasm: NATIVE_WASM_FILE };
+const requestedTarget = new URL(location.href).searchParams.get("vehicle");
+const targetId = Object.hasOwn(registry.targets, requestedTarget) ? requestedTarget : registry.defaultVehicleId;
+const selectedTarget = registry.targets[targetId];
+const targetSelect = document.createElement("select");
+targetSelect.setAttribute("aria-label", "分析目标载具");
+for (const target of Object.values(registry.targets)) targetSelect.add(new Option(target.name, target.id));
+targetSelect.value = targetId;
+targetSelect.onchange = () => {
+  const url = new URL(location.href); url.searchParams.set("vehicle", targetSelect.value);
+  location.assign(url);
+};
+document.querySelector("header h1").textContent = `防护分析 — ${selectedTarget.name}`;
+document.querySelector("header p").replaceChildren(targetSelect);
+document.title = `${selectedTarget.name} · 防护分析`;
+document.querySelector("#poster").src = `https://static.encyclopedia.warthunder.com/images/${targetId}.png`;
+document.querySelector("#poster").alt = `${selectedTarget.name}，正在载入交互模型`;
+document.querySelector("footer > a").href = selectedTarget.data.display.wikiUrl;
 
 const stage = document.querySelector("#stage");
 attachResourceManager(MODEL_ASSETS);
@@ -78,7 +98,7 @@ async function openModel() {
     workerMs: 0,
     roundTripMs: 0,
     uiMs: 0,
-    quality: "LOD 1 / 1024",
+    quality: "LOD 1 / 基础贴图",
   };
   const scene = new THREE.Scene(),
     effectScene = new THREE.Scene(),
@@ -99,93 +119,20 @@ async function openModel() {
   let shadowDirty = true;
   const base = new URL(".", document.baseURI),
     quality = document.querySelector("#render-quality");
-  const cache = createModelCache(MODEL_ASSETS, base, undefined, undefined, {
-    onProgress(e) {
-      const labels = {
-        cache: "检查本地模型缓存…",
-        verify: "校验资源完整性…",
-        cached: "已读取本地缓存",
-        store: "保存本地缓存…",
-      };
-      if (e.stage === "download")
-        phase(
-          e.name === HD_ARCHIVE ? "下载原始高清模型与贴图" : "下载模型与内饰",
-          e.loaded,
-          e.total,
-          `${(e.loaded / 1048576).toFixed(1)} / ${(e.total / 1048576).toFixed(1)} MiB · ${Math.floor((e.loaded / e.total) * 100)}%`,
-        );
-      else phase(labels[e.stage]);
-    },
-  });
-  async function loadExterior(files) {
-    const loader = new GLTFLoader(),
-      images = new THREE.TextureLoader(),
-      decoded = new Set(),
-      total = Object.keys(files).filter((n) => n.endsWith(".webp")).length;
-    loader.manager = new THREE.LoadingManager();
-    loader.manager.addHandler(/^surface\.[0-9a-f]{16}\.webp$/, {
-      load(url, ready, _progress, failed) {
-        const name = new URL(url, base).pathname.split("/").pop();
-        (async () => {
-          const bytes = files[name];
-          if (!bytes) throw Error("缺少贴图");
-          const local = URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
-          try {
-            const texture = await images.loadAsync(local);
-            texture.anisotropy = software
-              ? 1
-              : Math.min(8, renderer.capabilities.getMaxAnisotropy());
-            decoded.add(name);
-            phase("解析材质贴图", decoded.size, total, `${decoded.size} / ${total} 张`);
-            ready(texture);
-          } finally {
-            URL.revokeObjectURL(local);
-          }
-        })().catch(failed);
-      },
-    });
-    const bytes = files["exterior.glb"];
-    const parsed = await loader.parseAsync(
-      bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
-      base.href,
-    );
-    if (software) {
-      const replacements = new Map();
-      parsed.scene.traverse((mesh) => {
-        if (!mesh.isMesh) return;
-        let material = replacements.get(mesh.material);
-        if (!material) {
-          const m = mesh.material;
-          material = new THREE.MeshLambertMaterial({
-            name: m.name,
-            color: m.color,
-            map: m.map,
-            alphaMap: m.alphaMap,
-            transparent: m.transparent,
-            opacity: m.opacity,
-            alphaTest: m.alphaTest,
-            side: m.side,
-          });
-          replacements.set(m, material);
-        }
-        mesh.material = material;
-      });
-      for (const m of replacements.keys()) m.dispose();
-    }
-    const batched = batchExterior(parsed.scene);
-    batched.traverse(mesh => { if (mesh.isMesh) { mesh.castShadow = !software; mesh.receiveShadow = !software; } });
-    return batched;
-  }
-  const files = await unpack(await cache.read(MODEL_ARCHIVE));
+  let initialDetail = false;
+  try { initialDetail = localStorage.getItem("wt-protection-quality-v1") === "detail"; } catch {}
+  quality.value = initialDetail ? "detail" : "smooth";
+  const loadNative = createNativeLoader(registry, MODEL_ASSETS, base, phase);
+  const decoded = await loadNative(targetId, initialDetail);
+  metrics.quality = initialDetail ? "LOD 0 / 原始贴图 2048" : "LOD 1 / 基础贴图";
   phase("整理模型…");
   await paint();
-  const data = JSON.parse(new TextDecoder().decode(files["protection-data.json"]));
+  const data = decoded.data;
+  const nativeOptions = { software, anisotropy: software ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy()) };
   const exterior = new THREE.Group();
-  let activeModel = await loadExterior(files);
+  let activeModel = nativeExterior(decoded, nativeOptions);
   exterior.add(activeModel);
-  const motionBytes = files["motion.glb"];
-  const motion = batchExterior((await new GLTFLoader().parseAsync(
-    motionBytes.buffer.slice(motionBytes.byteOffset, motionBytes.byteOffset + motionBytes.byteLength), base.href)).scene);
+  const motion = nativeExterior(decoded, { ...nativeOptions, motion: true, sharedMaterials: activeModel });
   function bindMotionMaterials(root) {
     const materials = new Map();
     root.traverse((m) => { if (m.isMesh) materials.set(m.material.name, m.material); });
@@ -216,13 +163,8 @@ async function openModel() {
     metrics.textureEdge = textureEdge;
   }
   resourceStats(activeModel);
-  const bytes = files["interior.glb"];
-  const inside = await new GLTFLoader().parseAsync(
-    bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
-    base.href,
-  );
   const interior = batchInterior(
-    inside.scene,
+    nativeInterior(decoded),
     data.parts,
     data.collision.nodes.filter((n) => data.rendering.xrayFallbackParts.includes(n.name)),
   );
@@ -252,7 +194,7 @@ async function openModel() {
   let ready = false,
     interacting = false,
     dynamic = false,
-    resourceQuality = "smooth";
+    resourceQuality = initialDetail ? "detail" : "smooth";
   const mainScheduler = createRenderScheduler(() => {
     if (!ready) return;
     const t = performance.now();
@@ -343,7 +285,7 @@ async function openModel() {
   reset();
   const analysis = attachAnalysis({
     data,
-    datasetId: MODEL_ASSETS[MODEL_ARCHIVE].sha256,
+    datasetId: MODEL_ASSETS[selectedTarget.pack].sha256,
     model: exterior,
     interior,
     scene,
@@ -411,8 +353,7 @@ async function openModel() {
     quality.disabled = true;
     loading.hidden = false;
     try {
-      const pack = await unpack(await cache.read(next === "detail" ? HD_ARCHIVE : MODEL_ARCHIVE));
-      const nextModel = await loadExterior(pack);
+      const nextModel = nativeExterior(await loadNative(targetId, next === "detail"), nativeOptions);
       const previous = activeModel;
       bindMotionMaterials(nextModel);
       exterior.remove(previous);
@@ -424,7 +365,7 @@ async function openModel() {
       disposeModel(previous);
       resourceQuality = next;
       resourceStats(activeModel);
-      metrics.quality = next === "detail" ? "LOD 0 / 原始贴图 2048" : "LOD 1 / 1024";
+      metrics.quality = next === "detail" ? "LOD 0 / 原始贴图 2048" : "LOD 1 / 基础贴图";
       try {
         localStorage.setItem("wt-protection-quality-v1", next);
       } catch {}
