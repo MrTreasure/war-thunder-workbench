@@ -189,7 +189,7 @@ function render() {
     }
     reconstructed.append(details);
   }
-  $("green-status").textContent = coverage(model).label;
+  $("green-status").textContent = coverage(model).label + (local?.counts.penetrated > 0 ? " · 已补本地重建图" : local ? " · 有本地重建图" : "");
   $("green-status").dataset.status = coverage(model).status;
   $("green-note").textContent = coverage(model).note;
   const source = sourceOf(model);
