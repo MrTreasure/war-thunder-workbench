@@ -18,7 +18,7 @@ for(const r of manifest.records){
  assert.deepEqual(r.sampling.direction,[-1,0,0]);
  assert.equal(Object.values(r.counts).reduce((a,b)=>a+b,0),r.sampling.width*r.sampling.height);
  assert.equal(r.sampling.yawDeg,0);assert.equal(r.sampling.pitchDeg,0);
- assert.match(r.image,/^assets\/[a-z0-9_-]+\.webp$/);
+ assert.match(r.image,/^assets\/[a-z0-9_-]+(?:\.[a-f0-9]{16})?\.webp$/);
  const bytes=await readFile(join(dir,r.image));assert.equal(bytes.length,r.imageBytes);assert(bytes.length<=2_000_000);
  assert.equal(createHash('sha256').update(bytes).digest('hex'),r.imageSHA256);
  assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');

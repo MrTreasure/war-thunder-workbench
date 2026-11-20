@@ -1,4 +1,4 @@
-import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,copyFile,readdir,unlink} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -18,7 +18,8 @@ for(const id of ids){
   const {directory,record}=matches[0];record.sampling.rayStartXMetres=record.sampling.bounds[0][1]+10;record.sampling.distanceMeaning='penetration-table-only';const bytes=await readFile(join(directory,record.image));assert.equal(createHash('sha256').update(bytes).digest('hex'),record.imageSHA256);
   const shell=ammunition.find(s=>s.id===record.ammo.id);
   if(shell&&sha(JSON.stringify(shell))===record.ammoSHA256)record.penetrationBasis=shell.penetrationBasis||'stored-penetration-table';
-  await copyFile(join(directory,record.image),join(destination,record.image));records.push(record);
+  const originalImage=record.image;record.image=record.image.replace(/\.webp$/,'.'+record.imageSHA256.slice(0,16)+'.webp');
+  await copyFile(join(directory,originalImage),join(destination,record.image));records.push(record);
  }else{
   const reasons=manifests.flatMap(x=>x.manifest.pending.filter(r=>r.modelId===id&&r.reason!=='other-shard'));
   assert(reasons.length===1,'Incomplete shard output: '+id);pending.push(reasons[0]);
@@ -26,6 +27,8 @@ for(const id of ids){
 }
 const report={...base,notes:[...base.notes,'500米为穿深表取值距离；射线起点在车头包围盒前10米，平行入射，不含落弹轨迹。'],createdAt:new Date().toISOString(),records,pending};
 assert.equal(records.length+pending.length,base.originalGreenGap);
+const publishedImages=new Set(records.map(r=>r.image.slice(7)));
+for(const file of await readdir(join(destination,'assets')))if(/^[a-z0-9_.-]+\.webp$/.test(file)&&!publishedImages.has(file))await unlink(join(destination,'assets',file));
 await writeFile(join(destination,'manifest.json'),JSON.stringify(report,null,2));
 await writeFile(join(destination,'manifest.js'),'const WT_GREEN_RECONSTRUCTION = '+JSON.stringify(report)+';\n');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

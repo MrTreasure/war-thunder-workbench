@@ -33,10 +33,12 @@ if (process.env.WT_GREEN_RECONSTRUCTION && process.env.WT_GREEN_RECONSTRUCTION_P
   const images = resolve(out, "green-reconstruction/assets");
   await mkdir(images, { recursive: true });
   for (const r of manifest.records) {
-    if (!/^assets\/[a-z0-9_-]+\.webp$/.test(r.image)) throw Error("Invalid reconstruction image path");
+    if (!/^assets\/[a-z0-9_-]+(?:\.[a-f0-9]{16})?\.webp$/.test(r.image)) throw Error("Invalid reconstruction image path");
     const bytes = await readFile(resolve(directory, r.image));
     if (bytes.length !== r.imageBytes || bytes.length > 2_000_000 || hash(bytes) !== r.imageSHA256) throw Error("Reconstruction image integrity failure");
-    const file = r.image.slice(7).replace(/\.webp$/, "." + r.imageSHA256.slice(0, 16) + ".webp");
+    const originalFile = r.image.slice(7);
+    const suffix = "." + r.imageSHA256.slice(0, 16) + ".webp";
+    const file = originalFile.endsWith(suffix) ? originalFile : originalFile.replace(/\.webp$/, suffix);
     await copyFile(resolve(directory, r.image), resolve(images, file));
     localGreen[r.modelId] = { name: r.name, image: new URL("assets/" + file, base).href, attacker: r.attacker, ammo: r.ammo, ammoSource: r.ammoSource, penetrationBasis: r.penetrationBasis, targetBR: r.targetBR, sampling: r.sampling, versions: { assets: r.versions.assets, arithmetic: r.versions.arithmetic }, counts: r.counts };
     supportFiles.push({ file: "green-reconstruction/assets/" + file, bytes: bytes.length, sha256: hash(bytes), kind: "local-reconstruction" });
