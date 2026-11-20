@@ -18,26 +18,29 @@ function requestResource(key) {
 const phase = message => postMessage({ type: "phase", message });
 const view = (binary, field, Type = Float32Array) => new Type(binary.buffer, binary.byteOffset + field.offset, field.count);
 
-async function load({ target, resources, detail, wasm }) {
+async function load({ target, resources, detail, wasm, exteriorOnly = false }) {
   phase("准备 WASM 原始资源解码器…");
   const decode = await createNativeDecoder(wasm);
-  const [descriptorBytes, pack, collisionSource, interiorSource] = await Promise.all([target.descriptor, target.pack, target.collisionPack || target.pack, target.interiorPack || target.pack].map(read));
+  const keysToRead = [target.descriptor, target.pack];
+  if (!exteriorOnly) keysToRead.push(target.collisionPack || target.pack, target.interiorPack || target.pack);
+  const [descriptorBytes, pack, collisionSource, interiorSource] = await Promise.all(keysToRead.map(read));
   const { metadata: descriptor } = decode(0, descriptorBytes, { model: target.model });
   phase("解析原始载具几何与碰撞部件…");
   const options = { model: target.model, lod: detail ? 0 : 1, rigidMaterials: descriptor.rigidMaterials, materialCount: descriptor.materials.length };
   const exterior = decode(1, pack, options);
-  const motion = decode(1, pack, { ...options, lod: 2 });
-  const collisionPack = collisionSource;
-  const collision = decode(4, collisionPack, options).metadata;
-  const xrayName = target.model + "_xray";
-  const xrayDescriptor = decode(0, descriptorBytes, { model: xrayName }).metadata;
-  const interiorPack = interiorSource;
-  const interior = decode(1, interiorPack, { model: xrayName, lod: 0, rigidMaterials: xrayDescriptor.rigidMaterials, materialCount: xrayDescriptor.materials.length });
+  let motion, collision, interior;
+  if (!exteriorOnly) {
+    motion = decode(1, pack, { ...options, lod: 2 });
+    collision = decode(4, collisionSource, options).metadata;
+    const xrayName = target.model + "_xray";
+    const xrayDescriptor = decode(0, descriptorBytes, { model: xrayName }).metadata;
+    interior = decode(1, interiorSource, { model: xrayName, lod: 0, rigidMaterials: xrayDescriptor.rigidMaterials, materialCount: xrayDescriptor.materials.length });
+  }
   const hidden = new Set(target.data.rendering.hiddenNodes);
   exterior.metadata.meshes = exterior.metadata.meshes.filter(m => !hidden.has(m.node));
-  motion.metadata.meshes = motion.metadata.meshes.filter(m => !hidden.has(m.node));
+  if (motion) motion.metadata.meshes = motion.metadata.meshes.filter(m => !hidden.has(m.node));
   const images = new Map();
-  const keys = [...new Set(descriptor.materials.flatMap(m => [m.color, m.normal, m.camo, m.occlusion]).filter(Boolean))];
+  const keys = [...new Set(descriptor.materials.flatMap(m => [m.color, exteriorOnly ? null : m.normal, m.camo, m.occlusion]).filter(Boolean))];
   let cursor = 0, decodedTextures = 0;
   // Four compressed downloads overlap; CPU decoding stays in this Worker.
   await Promise.all(Array.from({ length: Math.min(4, keys.length) }, async () => {
@@ -47,7 +50,7 @@ async function load({ target, resources, detail, wasm }) {
       const entry = detail ? candidates?.hq ?? candidates?.base : candidates?.base ?? candidates?.hq;
       if (!entry || !resources[entry.key]) throw Error(`缺少已验证贴图：${name}`);
       const raw = await read(entry.key);
-      images.set(name, decode(3, raw, { header: entry.header, maxEdge: detail ? 2048 : 1024 }));
+      images.set(name, decode(3, raw, { header: entry.header, maxEdge: exteriorOnly ? 512 : detail ? 2048 : 1024 }));
       phase(`WASM 解码贴图 ${++decodedTextures} / ${keys.length}`);
     }
   }));
@@ -99,6 +102,7 @@ async function load({ target, resources, detail, wasm }) {
     }
     materials.push({ ...material, color: baked ?? null, normal, roughMetal });
   }
+  if (exteriorOnly) { complete({ exterior, materials }); return; }
   const data = structuredClone(target.data);
   data.collision = collision;
   for (const node of collision.nodes) node.enabled = !hidden.has(node.name.replace(/_dm$/, ""));
@@ -108,7 +112,7 @@ async function load({ target, resources, detail, wasm }) {
   complete(result, cached);
 }
 function complete(result, cached = null) {
-  const transfers = new Set([result.exterior.binary.buffer, result.motion.binary.buffer, result.interior.binary.buffer]);
+  const transfers = new Set([result.exterior, result.motion, result.interior].filter(Boolean).map(section => section.binary.buffer));
   for (const material of result.materials)
     for (const image of [material.color, material.normal, material.roughMetal]) if (image) transfers.add(image.binary.buffer);
   if (cached) transfers.add(cached.buffer);

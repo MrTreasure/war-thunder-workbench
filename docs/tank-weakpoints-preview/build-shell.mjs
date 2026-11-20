@@ -3,7 +3,6 @@ import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { bootAppearance } from "../../src/boot-appearance.mjs";
-import { distributionFocus } from "./distribution-focus.mjs";
 export async function buildWeakpointShell(project, out) {
 const assets = resolve(out, "assets");
 await mkdir(assets, { recursive: true });
@@ -24,26 +23,29 @@ const { apiBaseUrl } = JSON.parse(await readFile(resolve(project, "src/config/pl
 const backgroundCss = await readFile(resolve(project, "src/workbench-background.css"), "utf8");
 const backgroundDefaults = `:root{--wt-loading-background-image:url(${JSON.stringify(appearance.backgroundUrl)});--wt-loading-background-position:${appearance.positionX}% ${appearance.positionY}%}`;
 const css = Buffer.from(backgroundDefaults + "\n" + cardCss + "\n" + (await readFile(new URL("preview.css", import.meta.url), "utf8")).replaceAll("__SYMBOL_FONT__", fontFile) + "\n" + backgroundCss);
-let localGreen = {};
-if (process.env.WT_GREEN_RECONSTRUCTION && process.env.WT_GREEN_RECONSTRUCTION_PUBLIC_BASE) {
-  const directory = resolve(process.env.WT_GREEN_RECONSTRUCTION);
+const localGreen = {};
+if (process.env.WT_DISTRIBUTION_PORTRAITS && process.env.WT_GREEN_RECONSTRUCTION && process.env.WT_GREEN_RECONSTRUCTION_PUBLIC_BASE) {
+  const directory = resolve(process.env.WT_DISTRIBUTION_PORTRAITS);
   const base = new URL(process.env.WT_GREEN_RECONSTRUCTION_PUBLIC_BASE);
-  if (base.origin !== "https://render.mrtreasure.cc") throw Error("Reconstruction supplement requires isolated Render preview");
-  const manifest = JSON.parse(await readFile(resolve(directory, "manifest.json"), "utf8"));
-  if (manifest.kind !== "local-reconstruction" || manifest.records.length + manifest.pending.length !== manifest.originalGreenGap) throw Error("Incomplete reconstruction batch");
-  const images = resolve(out, "green-reconstruction/assets");
-  await mkdir(images, { recursive: true });
+  if (base.origin !== "https://render.mrtreasure.cc") throw Error("Distribution portraits require isolated Render preview");
+  const { portraits } = JSON.parse(await readFile(resolve(directory, "manifest.json"), "utf8"));
+  const manifest = JSON.parse(await readFile(resolve(process.env.WT_GREEN_RECONSTRUCTION, "manifest.json"), "utf8"));
+  if (manifest.kind !== "local-reconstruction" || manifest.records.length + manifest.pending.length !== manifest.originalGreenGap) throw Error("Incomplete sampling batch");
   for (const r of manifest.records) {
-    if (!/^assets\/[a-z0-9_-]+(?:\.[a-f0-9]{16})?\.webp$/.test(r.image)) throw Error("Invalid reconstruction image path");
-    const bytes = await readFile(resolve(directory, r.image));
-    if (bytes.length !== r.imageBytes || bytes.length > 2_000_000 || hash(bytes) !== r.imageSHA256) throw Error("Reconstruction image integrity failure");
-    const originalFile = r.image.slice(7);
-    const suffix = "." + r.imageSHA256.slice(0, 16) + ".webp";
-    const file = originalFile.endsWith(suffix) ? originalFile : originalFile.replace(/\.webp$/, suffix);
-    await copyFile(resolve(directory, r.image), resolve(images, file));
-    const focus = distributionFocus(bytes, r.sampling, r.counts);
-    localGreen[r.modelId] = { name: r.name, image: new URL("assets/" + file, base).href, attacker: r.attacker, ammo: r.ammo, ammoSource: r.ammoSource, penetrationBasis: r.penetrationBasis, targetBR: r.targetBR, sampling: { width: r.sampling.width, height: r.sampling.height }, versions: { assets: r.versions.assets, arithmetic: r.versions.arithmetic }, counts: r.counts, focus };
-    supportFiles.push({ file: "green-reconstruction/assets/" + file, bytes: bytes.length, sha256: hash(bytes), kind: "local-reconstruction" });
+    const portrait = portraits[r.modelId];
+    if (!portrait) continue;
+    const { width, height } = r.sampling;
+    if (!/^[a-z0-9_]+$/.test(r.modelId) || !/^[a-f0-9]{64}$/.test(portrait.sha256)) throw Error("Invalid portrait identity");
+    const file = `weakpoints-${r.modelId}-distribution.${portrait.sha256.slice(0, 16)}.webp`;
+    const path = `assets/${file}`;
+    if (portrait.image !== path || portrait.samplesSha256 !== r.imageSHA256 || !Number.isInteger(portrait.marked)
+        || portrait.marked < 0 || portrait.marked > Math.min(r.counts.penetrated, 0.19 * (width * height - r.counts.miss))) throw Error("Invalid portrait evidence");
+    const bytes = await readFile(resolve(directory, path));
+    if (bytes.length !== portrait.bytes || bytes.length > 2_000_000 || hash(bytes) !== portrait.sha256) throw Error("Portrait integrity failure");
+    await copyFile(resolve(directory, path), resolve(assets, file));
+    localGreen[r.modelId] = { image: new URL(path, base).href, attacker: r.attacker, ammo: r.ammo, ammoSource: r.ammoSource,
+      targetBR: r.targetBR, marked: portrait.marked, width: 768, height: 576 };
+    supportFiles.push({ file, bytes: bytes.length, sha256: portrait.sha256, kind: "distribution-portrait" });
   }
 }
 const loader = `(async () => {

@@ -51,14 +51,25 @@ can be selected; chemical and HE rounds without a supported engine binding stay
 out of calculations. Existing images are reused only for matching target input,
 collision pack, full ammunition parameter hash, selected attacker and power.
 
-To include the supplement inside the existing weakness viewer, explicitly set
-`WT_GREEN_RECONSTRUCTION` to the generated private gallery directory and
-`WT_GREEN_RECONSTRUCTION_PUBLIC_BASE` to its HTTPS Render preview URL while
-building the weakpoint shell. The builder verifies and copies hashed WebP files
-under `green-reconstruction/assets/`; it embeds only presentation metadata in
-the shell. Default builds contain no supplement. The private `manifest.json`
-must not be included in a public upload. The standalone review gallery links a
-fixed JavaScript literal index instead of publishing standalone JSON.
+The weakness viewer uses textured portraits instead of showing the verdict
+raster. Prepare them from local verified assets with:
+
+```sh
+node scripts/protection/build-distribution-portraits.mjs <sample-dir> <native-assets-dir> <portrait-dir>
+```
+
+The renderer uses the exact vehicle and orthographic camera from the sampler.
+One connected region of passing rays is tinted in the existing material;
+untinted surfaces carry no verdict. A verified game screenshot remains the
+first view when one exists. Sampling is used only for display and does not
+change the underlying protection analysis results.
+
+For the isolated Render preview, set `WT_DISTRIBUTION_PORTRAITS` to the portrait
+directory, `WT_GREEN_RECONSTRUCTION` to the sample directory, and
+`WT_GREEN_RECONSTRUCTION_PUBLIC_BASE` to the HTTPS Workbench preview base URL (with a trailing
+slash) when building the weakpoint shell. Stage the checked, hashed WebPs under
+`assets/` before the shell that references them. Do not
+publish private manifests, model data or the verdict raster with this viewer.
 
 For larger batches set `WT_GREEN_SHARDS=4` and run independent jobs with
 `WT_GREEN_SHARD=0` through `3`, each with its own output directory. After all

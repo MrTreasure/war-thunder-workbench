@@ -7,6 +7,7 @@ let selected = -1;
 let point = 0;
 let original = false;
 let evidenceId = null;
+const distributionView = "@distribution";
 let country = "all";
 let rank = "all";
 let green = "all";
@@ -54,7 +55,14 @@ function matchesScope(model) {
 }
 function coverage(model) { return model.greenCoverage || { status: "pending", label: "待补绿区", note: "绿区待核实" }; }
 function localGreen(model) { return typeof LOCAL_GREEN === "object" ? LOCAL_GREEN[model.id] : null; }
-function hasLocalGreen(model) { return localGreen(model)?.counts.penetrated > 0; }
+function hasLocalGreen(model) { return localGreen(model)?.marked > 0; }
+function defaultView(model) {
+  const approved = coverage(model).status === "region" && coverage(model).viewIds?.[0];
+  if (approved === "main" && (model.imageUrl || model.rawUrl)) return null;
+  if (approved && model.protectionEvidence?.some(item => item.id === approved && item.imageUrl)) return approved;
+  if (localGreen(model)?.marked || (localGreen(model) && !model.imageUrl && !model.rawUrl)) return distributionView;
+  return model.defaultEvidenceId || null;
+}
 function hasGreen(model) { return coverage(model).status === "region" || hasLocalGreen(model); }
 function matches(model) {
   return matchesScope(model) && (green === "all" || (green === "pending" ? !hasGreen(model) : green === "region" ? hasGreen(model) : !hasGreen(model) && coverage(model).status === green));
@@ -102,7 +110,7 @@ function renderPoint() {
     $("point-detail").textContent = evidence.description || evidence.caption || "该视图的条件见来源测试。";
     return;
   }
-  const pin = (evidence ? evidence.pins : SAMPLE.models[selected]?.pins)?.[point];
+  const pin = evidenceId === distributionView ? null : (evidence ? evidence.pins : SAMPLE.models[selected]?.pins)?.[point];
   const model = SAMPLE.models[selected];
   const summary = model?.frontSummary || model?.videoAdvice?.[0]?.text;
   const preview = model?.mainViewKind === "protection-preview";
@@ -168,53 +176,13 @@ function render() {
     });
   }
   renderBaseReference(model);
-  let reconstructed = document.getElementById("local-green-reconstruction");
-  if (!reconstructed) {
-    reconstructed = element("section", undefined, "local-green-reconstruction");
-    reconstructed.id = "local-green-reconstruction";
-  }
-  reconstructed.replaceChildren();
   const local = localGreen(model);
+  const distribution = evidenceId === distributionView && local;
   const evidence = selectedEvidence(model);
-  const exterior = !evidence?.imageUrl && !model.imageUrl && !model.rawUrl ? model.vehicleCard.imageFallback : null;
-  const primaryDistribution = Boolean(local?.focus && !evidence?.imageUrl && !model.imageUrl && !model.rawUrl);
-  if (primaryDistribution) $("photo-stage").before(reconstructed);
-  else $("figure-caption").after(reconstructed);
-  $("photo-stage").hidden = primaryDistribution;
-  $("figure-caption").hidden = primaryDistribution;
-  reconstructed.hidden = !local?.focus;
-  if (local?.focus) {
-    const figure = element("figure", undefined, "distribution-preview");
-    const frame = element("div", undefined, "distribution-preview-frame");
-    const outline = element("img", undefined, "distribution-outline");
-    outline.alt = `${model.name}正面局部防护图`;
-    outline.width = local.sampling.width;
-    outline.height = local.sampling.height;
-    outline.loading = primaryDistribution ? "eager" : "lazy";
-    outline.src = local.image;
-    const overlay = outline.cloneNode();
-    overlay.className = "distribution-colors";
-    overlay.alt = "";
-    overlay.style.clipPath = `inset(${local.focus.map(value => `${value}%`).join(" ")})`;
-    frame.append(outline, overlay);
-    const caption = element("figcaption", undefined, "distribution-preview-caption");
-    caption.append(element("strong", "正面局部防护"), element("span", `${local.ammo.name} · ${local.ammo.distanceM} 米`));
-    figure.append(frame, caption);
-    const details = element("details");
-    details.append(element("summary", "测试条件与图例"));
-    details.append(element("p", `${local.attacker.name} BR ${local.attacker.br} → 目标BR ${local.targetBR}；${local.ammo.name}，${local.ammo.distanceM}米穿深取值距离，${local.ammo.penetrationMm.toFixed(1)}毫米。正面偏航0°／俯仰0°，各面入射角分别计算。`));
-    const basis = local.penetrationBasis === "wiki-round-normal-incidence-table" ? "官方Wiki精确弹种0°距离表，斜效应使用已存原生参数" : local.penetrationBasis === "native-projectile" ? "已存原生弹药参数" : "已存穿深表";
-    details.append(element("p", `穿深依据：${basis}。距离表来源及游戏资源版本分别保存。`));
-    details.append(element("p", "绿色：通过；红色：阻挡。着色范围外未标示结果。"));
-    const source = element("a", "攻击车弹药来源 ↗"); source.href = local.attacker.source; source.target = "_blank"; source.rel = "noopener noreferrer"; details.append(source);
-    if (local.ammoSource?.wikiUrl) {
-      const tableSource = element("a", " · 穿深表来源 ↗"); tableSource.href = local.ammoSource.wikiUrl; tableSource.target = "_blank"; tableSource.rel = "noopener noreferrer"; details.append(tableSource);
-    }
-    reconstructed.append(figure, details);
-  }
-  $("green-status").textContent = local ? "有分布图" : coverage(model).label;
-  $("green-status").dataset.status = hasGreen(model) ? "region" : coverage(model).status;
-  $("green-note").textContent = local ? "" : coverage(model).note;
+  const exterior = !distribution && !evidence?.imageUrl && !model.imageUrl && !model.rawUrl ? model.vehicleCard.imageFallback : null;
+  $("green-status").textContent = distribution?.marked ? "绿区·局部" : coverage(model).label;
+  $("green-status").dataset.status = distribution?.marked ? "region" : coverage(model).status;
+  $("green-note").textContent = distribution ? "" : coverage(model).note;
   const source = sourceOf(model);
   const articleImage = source.kind === "article-image";
   const staticSource = source.kind === "forum-image" || articleImage;
@@ -222,7 +190,8 @@ function render() {
   const protectionPreview = model.mainViewKind === "protection-preview";
   const armorLayout = model.mainViewKind === "armor-layout";
   const imageViews = $("image-views");
-  const views = [{ id: null, label: !model.imageUrl && !model.rawUrl ? local?.focus ? "局部防护" : "载具外观" : authorDiagram ? "作者防护示意" : protectionPreview ? "单点防护预览" : armorLayout ? "装甲布局" : model.mainViewKind === "protection-analysis" ? "防护分析" : "外观与标注" }, ...(model.protectionEvidence || [])];
+  const views = [{ id: null, label: !model.imageUrl && !model.rawUrl ? "载具外观" : authorDiagram ? "作者防护示意" : protectionPreview ? "单点防护预览" : armorLayout ? "装甲布局" : model.mainViewKind === "protection-analysis" ? "防护分析" : "外观与标注" }, ...(model.protectionEvidence || [])];
+  if (local?.marked || (local && !model.imageUrl && !model.rawUrl)) views.unshift({ id: distributionView, label: local.marked ? "局部防护" : "正面外观" });
   imageViews.hidden = views.length < 2;
   imageViews.replaceChildren(...views.map((view) => {
     const button = element("button", view.label);
@@ -240,7 +209,7 @@ function render() {
   $("reload-gun").textContent = model.reload?.gun || "";
   $("reload-note").textContent = model.reload?.note || "";
   const test = evidence ? model.testCases?.find((item) => item.id === evidence.caseId) : model.testContext;
-  const hasVideoTest = !!test || (model.mainViewKind !== "frontal-position-reference" && !articleImage && !armorLayout && !authorDiagram && !!model.imageUrl && !!model.videoAdvice?.some((advice) => advice.sourceKind !== "article-text"));
+  const hasVideoTest = !distribution && (!!test || (model.mainViewKind !== "frontal-position-reference" && !articleImage && !armorLayout && !authorDiagram && !!model.imageUrl && !!model.videoAdvice?.some((advice) => advice.sourceKind !== "article-text")));
   $("test-section").hidden = !hasVideoTest;
   $("test-attacker").textContent = (test?.attackerDisplayName || test?.attacker)?.trim() || "来源未显示／待核对";
   $("test-shell").textContent = test?.shell?.trim() || "来源未显示／待核对";
@@ -277,12 +246,12 @@ function render() {
   const analysisExcerpt = (evidence || model).displayImagePolicy === "analysis-excerpt";
   const rawOnly = !model.imageUrl && !!model.rawUrl;
   const showRaw = !analysisExcerpt && (original || rawOnly);
-  const imageUrl = primaryDistribution ? null : exterior || evidence?.imageUrl || (showRaw ? model.rawUrl : model.imageUrl);
+  const imageUrl = distribution ? local.image : exterior || evidence?.imageUrl || (showRaw ? model.rawUrl : model.imageUrl);
   image.hidden = !imageUrl;
   $("image-status").hidden = !!imageUrl;
   const fallbacks = evidence?.imageFallbackUrls || (showRaw ? model.rawFallbackUrls : model.imageFallbackUrls)
     || [evidence?.imageFallbackUrl || (showRaw ? model.rawFallbackUrl : model.imageFallbackUrl)];
-  const candidates = [...new Set([imageUrl, ...(exterior ? [cardHost.querySelector(".unit-art")?.getAttribute("src")] : fallbacks)].filter(Boolean))];
+  const candidates = [...new Set([imageUrl, ...(distribution ? [] : exterior ? [cardHost.querySelector(".unit-art")?.getAttribute("src")] : fallbacks)].filter(Boolean))];
   const generation = ++imageLoadGeneration;
   clearTimeout(imageLoadTimer);
   let candidateIndex = 0;
@@ -296,7 +265,11 @@ function render() {
     if (generation !== imageLoadGeneration) return;
     clearTimeout(imageLoadTimer);
     if (++candidateIndex < candidates.length) loadCandidate();
-    else imageMissing(exterior ? "载具外观图加载失败，请稍后重试。" : "高清正面图加载失败，请稍后重试；此图暂不显示标注。");
+    else if (distribution) {
+      evidenceId = model.defaultEvidenceId || null;
+      original = false;
+      render();
+    } else imageMissing(exterior ? "载具外观图加载失败，请稍后重试。" : "高清正面图加载失败，请稍后重试；此图暂不显示标注。");
   };
   image.onerror = nextCandidate;
   image.onload = () => { if (generation === imageLoadGeneration) clearTimeout(imageLoadTimer); };
@@ -306,14 +279,18 @@ function render() {
   image.width = evidence?.sourceDimensions?.[0] || (showRaw ? (model.sourceDimensions?.[0] || 1920) : (model.crop?.[2] || 1100));
   image.height = evidence?.sourceDimensions?.[1] || (showRaw ? (model.sourceDimensions?.[1] || 1080) : (model.crop?.[3] || 690));
   $("photo-stage").classList.toggle("vehicle-exterior", Boolean(exterior));
-  if (exterior) {
+  if (distribution) {
+    image.alt = `${model.name}正面${local.marked ? "局部防护" : "外观"}`;
+    image.width = local.width;
+    image.height = local.height;
+  } else if (exterior) {
     image.alt = `${model.name}载具外观`;
     image.removeAttribute("width");
     image.removeAttribute("height");
   }
   const fullFrameView = model.crop?.[0] === 0 && model.crop?.[1] === 0
     && model.crop?.[2] === model.sourceDimensions?.[0] && model.crop?.[3] === model.sourceDimensions?.[1];
-  $("toggle-original").hidden = analysisExcerpt || !!evidence || !(model.imageUrl && model.rawUrl) || model.imageUrl === model.rawUrl || fullFrameView;
+  $("toggle-original").hidden = !!distribution || analysisExcerpt || !!evidence || !(model.imageUrl && model.rawUrl) || model.imageUrl === model.rawUrl || fullFrameView;
   $("toggle-original").textContent = original ? "返回标注图" : "查看完整高清图";
   $("toggle-original").setAttribute("aria-pressed", String(original));
   $("evidence-full").hidden = !evidence;
@@ -324,11 +301,17 @@ function render() {
   const versionDescription = `${analysisExcerpt ? `画面为局部分析引用，完整内容见来源${staticSource ? "原帖" : "视频"}。` : ""}${source.gameVersion ? `画面版本 ${source.gameVersion}。` : ""}`;
   const analysisConditions = authorDiagram || armorLayout ? "" : protectionPreview ? "该点条件见来源测试。" : "防护分析颜色对应当时的弹种与视角，条件见来源测试。";
   $("figure-caption").textContent = evidence ? evidence.caption : imageUrl ? `画面：${source.author || "来源见下方"} / 《战争雷霆》。${imageDescription}${versionDescription}${analysisConditions}${["unknown", "in-progress", "incomplete"].includes(model.distributionCompletionStatus) && model.mainViewNote ? ` ${model.mainViewNote}` : ""}` : "图像资料待补充，不以其他车型画面代替。";
-  if (exterior) $("figure-caption").textContent = "载具外观";
-  $("pins").hidden = Boolean(exterior) || showRaw || !imageUrl;
+  if (distribution) {
+    if (local.marked) {
+      const swatch = element("span", undefined, "distribution-swatch");
+      swatch.setAttribute("aria-hidden", "true");
+      $("figure-caption").replaceChildren(swatch, element("strong", "绿色：示例可穿区域"), " · ", `${local.attacker.name} / ${local.ammo.name} · ${local.ammo.distanceM} 米 · 正面。未着色区域不表示无法击穿。`);
+    } else $("figure-caption").textContent = "当前条件下未标示局部绿区。";
+  } else if (exterior) $("figure-caption").textContent = "载具外观";
+  $("pins").hidden = Boolean(exterior || distribution) || showRaw || !imageUrl;
   $("pins").replaceChildren();
   $("pin-buttons").replaceChildren();
-  const viewPins = exterior ? [] : (evidence ? evidence.pins : model.pins) || [];
+  const viewPins = exterior || distribution ? [] : (evidence ? evidence.pins : model.pins) || [];
   $("pin-buttons").hidden = !viewPins.length;
   viewPins.forEach((pin, index) => {
     const marker = element("button", undefined, "pin");
@@ -343,7 +326,7 @@ function render() {
     $("pins").append(marker); $("pin-buttons").append(alternative);
   });
   const records = [];
-  if (local) records.push(sourceLink("分布图数据来源", local.attacker.source, `游戏资源 ${local.versions.assets} · 计算版本 ${local.versions.arithmetic}`));
+  if (local?.marked) records.push(sourceLink("局部防护测试条件", local.ammoSource?.wikiUrl || local.attacker.source, `${local.ammo.name} · ${local.ammo.distanceM} 米 · ${local.ammo.penetrationMm.toFixed(1)} 毫米（0°穿深）`));
   if (source.url) records.push(sourceLink(source.title || (articleImage ? "文章来源" : staticSource ? "原帖来源" : "视频来源"), videoUrl(source, staticSource ? null : model.time), [source.author, source.publishedAt, source.gameVersion ? `游戏版本 ${source.gameVersion}` : null, !staticSource && Number.isFinite(model.time) ? `${Math.floor(model.time / 60)}:${String(Math.floor(model.time % 60)).padStart(2, "0")}` : null, model.imageQuality].filter(Boolean).join(" · ")));
   if (staticSource && source.imageUrl) records.push(sourceLink(articleImage ? "文章原始图片" : "原帖公开图片", source.imageUrl, articleImage ? "保留作者原始图片尺寸与标注；图中数值不作为Wiki基础数据或弹药实测穿深。" : "原始附件；高清归档保留同一截图的原生尺寸。"));
   const sourceUrls = new Set([source.url].filter(Boolean));
@@ -365,7 +348,7 @@ function render() {
   $("sources").replaceChildren(...records);
   renderPoint();
 }
-function select(index) { selected = index; point = 0; original = false; evidenceId = SAMPLE.models[index]?.defaultEvidenceId || null; render(); }
+function select(index) { selected = index; point = 0; original = false; evidenceId = defaultView(SAMPLE.models[index]); render(); }
 function updateList(preferredId) {
   const visible = SAMPLE.models.filter(matches);
   for (const id of ["study", "source-section"]) $(id).hidden = !visible.length;
