@@ -27,6 +27,7 @@ export function createModelCache(
   }
 
   async function load(name) {
+    const revision = cacheRevision();
     const expected = manifest[name];
     const progress = (stage, loaded = 0) =>
       onProgress({ name, stage, loaded, total: expected.size });
@@ -86,15 +87,19 @@ export function createModelCache(
     stats.fetched++;
     if (dir) {
       progress("store", bytes.byteLength);
-      let writer;
-      try {
-        writer = await (await dir.getFileHandle(name, { create: true })).createWritable();
-        await writer.write(bytes);
-        await writer.close();
-        stats.stored++;
-      } catch {
-        if (writer) await writer.abort().catch(() => {});
-      }
+      await withResourceLock(async () => {
+        if (revision !== cacheRevision()) return;
+        let writer;
+        try {
+          writer = await (await dir.getFileHandle(name, { create: true })).createWritable();
+          await writer.write(bytes);
+          await writer.close();
+          stats.stored++;
+          globalThis.dispatchEvent?.(new Event("wt-protection-cache-update"));
+        } catch {
+          if (writer) await writer.abort().catch(() => {});
+        }
+      });
     }
     return bytes;
   }
@@ -110,3 +115,4 @@ export function createModelCache(
   }
   return { read, stats };
 }
+import { cacheRevision, withResourceLock } from "./resource-storage.mjs";

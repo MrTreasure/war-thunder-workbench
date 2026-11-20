@@ -8,8 +8,10 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createModelCache } from "./model-cache.mjs";
 import { attachAnalysis } from "./analysis.js";
 import { decodeGarage, garagePlacement } from "./garage.mjs";
+import { attachResourceManager } from "./resource-manager.mjs";
 
 const stage = document.querySelector("#stage");
+attachResourceManager(MODEL_ASSETS);
 const status = document.querySelector("#model-status");
 const loading = document.querySelector("#model-loading"),
   loadingText = document.querySelector("#loading-text"),

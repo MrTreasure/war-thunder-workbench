@@ -66,7 +66,7 @@ with zipfile.ZipFile(packed, 'w', zipfile.ZIP_DEFLATED) as archive:
     archive.writestr(zipfile.ZipInfo('interior.glb', (1980, 1, 1, 0, 0, 0)), xray_glb, compress_type=zipfile.ZIP_DEFLATED)
 payload = packed.getvalue()
 archive_name = asset('leopard-2a4', 'zip', payload)
-manifest = {archive_name: {'size': len(payload), 'sha256': hashlib.sha256(payload).hexdigest()}}
+manifest = {archive_name: {'size': len(payload), 'sha256': hashlib.sha256(payload).hexdigest(), 'label': analysis['display']['name'] + ' · 基础模型', 'contents': '外观 LOD 1、内饰 X-ray、防护与碰撞资料'}}
 hd_glb, hd_textures, hd_stats = exterior(Path(sys.argv[5]), analysis['rendering'], high=True)
 hd_packed = io.BytesIO()
 with zipfile.ZipFile(hd_packed, 'w', zipfile.ZIP_DEFLATED) as archive:
@@ -75,7 +75,7 @@ with zipfile.ZipFile(hd_packed, 'w', zipfile.ZIP_DEFLATED) as archive:
 hd_bytes = hd_packed.getvalue()
 assert len(hd_bytes)<25*1024*1024
 hd_name = asset('leopard-2a4-hd','zip',hd_bytes)
-manifest[hd_name] = {'size':len(hd_bytes),'sha256':hashlib.sha256(hd_bytes).hexdigest()}
+manifest[hd_name] = {'size':len(hd_bytes),'sha256':hashlib.sha256(hd_bytes).hexdigest(), 'label': analysis['display']['name'] + ' · 高清外观', 'contents': '外观 LOD 0 与高清贴图'}
 garage_settings = json.loads((here.parent.parent / 'data/protection-garage.json').read_text())
 garage_glb = Path(sys.argv[7]).read_bytes()
 assert len(garage_glb) == garage_settings['bytes']
@@ -86,7 +86,7 @@ with zipfile.ZipFile(garage_packed, 'w', zipfile.ZIP_DEFLATED) as archive:
 garage_bytes = garage_packed.getvalue()
 assert len(garage_bytes) < 25 * 1024 * 1024
 garage_name = asset('garage', 'zip', garage_bytes)
-manifest[garage_name] = {'size':len(garage_bytes),'sha256':hashlib.sha256(garage_bytes).hexdigest()}
+manifest[garage_name] = {'size':len(garage_bytes),'sha256':hashlib.sha256(garage_bytes).hexdigest(), 'label': '原始车库 · 坦克展示区', 'contents': '车库模型与贴图'}
 
 worker_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'analysis-worker.js'), '--bundle', '--minify', '--format=iife'])
 worker_name = asset('analysis-worker', 'js', worker_bundle)
