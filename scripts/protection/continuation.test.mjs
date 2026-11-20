@@ -31,13 +31,13 @@ test("original fragment section bounds and counts are preserved for every axis",
 test("fragment preview stops at unknown shielding and never invents a missing armor exit",async()=>{
   const plate=(name,z)=>({name,kind:'Mesh',behavior:1,transform:[[1,0,0],[0,1,0],[0,0,1],[0,0,0]],positions:[[-10,-10,z],[10,-10,z],[10,10,z],[-10,10,z]],indices:[0,1,2,0,2,3]});
   const shell={fragmentPreview:{preset:'test',sections:[{angles:[0,0],shatter:{count:1,distance:5}}]}};
-  const parts={armor:{internal:false},crew:{internal:true}},nodes=compileCollision([plate('unknown',1),plate('crew',2)]);
+  const parts={armor:{internal:false,damageResponse:{createSecondaryShatters:true}},crew:{internal:true}},nodes=compileCollision([plate('unknown',1),plate('crew',2)]);
   const layer={node:'armor',penetrated:true,exitContact:{point:[0,0,0]}};
   const args={analysis:{layers:[layer]},shell,parts,nodes,direction:[0,0,1]};
   const result=await previewFragments(args);
   assert.equal(result.rays[0].node,'unknown');assert.deepEqual(result.contacts,[]);
   assert.equal(result.nativeDamageVerified,false);
-  assert.equal((await previewFragments({...args,analysis:{layers:[{...layer,exitContact:null}]}})).reason,'missing-exit');
+  assert.equal((await previewFragments({...args,analysis:{layers:[{...layer,exitContact:null}]}})).reason,'no-eligible-source');
   assert.equal(await previewFragments({...args,cancelled:()=>true}),null);
 });
 test("scrubbing highlights only reached contacts and stops at the blocking layer",()=>{

@@ -60,6 +60,11 @@ for (const [name, part] of Object.entries(data.parts)) {
   assert(names.has(name));
   assert(part.label);
   assert.equal(typeof part.internal, "boolean");
+  assert.equal(typeof part.damageResponse.createSecondaryShatters, "boolean");
+  assert.equal(part.damageResponse.finalHpLossVerified, false);
+  for (const key of ["kineticMultiplier", "secondaryShatterMultiplier", "restrainDamage", "ricochetDamage"])
+    assert(Number.isFinite(part.damageResponse[key]) && part.damageResponse[key] >= 0);
+  assert(part.damageResponse.fragmentGateSource);
   assert(["solid", "plate"].includes(part.contactMode));
   assert.equal(
     part.contactMode,

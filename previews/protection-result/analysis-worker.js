@@ -55,6 +55,7 @@ self.onmessage = async ({ data: message }) => {
         if (message.fragments) fragments = await previewFragments({
           analysis, shell: data.shells.find((s) => s.id === message.shell),
           nodes, parts: data.parts, direction: message.direction,
+          sourceIndex: message.fragmentSourceIndex ?? null,
           cancelled: () => token !== shotGeneration, pause,
           progress: (completed, total) => self.postMessage({ type: "fragment-progress", id: message.id, revision: message.revision, completed, total }),
         });

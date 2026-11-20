@@ -30,17 +30,27 @@ export function fragmentDirections(sections, direction) {
   if (rays.length > 512) throw Error("Too many fragment samples");
   return rays;
 }
-export async function previewFragments({ analysis, shell, parts, nodes, direction, cancelled = () => false, pause = () => new Promise((r) => setTimeout(r, 0)), progress = () => {} }) {
-  const result = { kind: "preset-geometry-preview", nativeDamageVerified: false, rays: [], contacts: [], source: null };
+export function fragmentSources(analysis, parts) {
+  return analysis.layers.flatMap((layer, index) => {
+    const part = parts[layer.node];
+    return layer.penetrated && layer.exitContact && part && !part.internal &&
+      part.damageResponse?.createSecondaryShatters === true
+      ? [{ index, node: layer.node, point: layer.exitContact.point }] : [];
+  });
+}
+export async function previewFragments({ analysis, shell, parts, nodes, direction, sourceIndex = null, cancelled = () => false, pause = () => new Promise((r) => setTimeout(r, 0)), progress = () => {} }) {
+  const result = { kind: "preset-geometry-preview", nativeDamageVerified: false, rays: [], contacts: [], source: null, candidates: fragmentSources(analysis, parts) };
   const sections = shell.fragmentPreview?.sections;
   if (!sections?.length) return { ...result, reason: "missing-preset" };
-  // Use the first penetrated exterior group only; unknown exit geometry must
-  // never be replaced by an arbitrary point inside the vehicle.
-  const layer = analysis.layers.find((l) => l.penetrated && !parts[l.node]?.internal);
-  if (!layer?.exitContact) return { ...result, reason: "missing-exit" };
+  // The source gate is inherited from the original part/material definition.
+  // A valid gate is necessary, not proof that the native random generator fires.
+  const selected = sourceIndex === null ? result.candidates[0]
+    : result.candidates.find((candidate) => candidate.index === sourceIndex);
+  if (!selected) return { ...result, reason: sourceIndex === null ? "no-eligible-source" : "invalid-source" };
+  const layer = analysis.layers[selected.index];
   const axisLength = Math.hypot(...direction), axis = direction.map((n) => n / axisLength);
   const origin = layer.exitContact.point.map((n, i) => n + axis[i] * 0.0001);
-  result.source = { node: layer.node, point: origin, preset: shell.fragmentPreview.preset };
+  result.source = { index: selected.index, node: layer.node, point: origin, preset: shell.fragmentPreview.preset };
   const rays = fragmentDirections(sections, direction), contacts = new Set();
   let slice = performance.now();
   for (const ray of rays) {

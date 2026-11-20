@@ -7,9 +7,12 @@ const scalarFields = new Set([
   "minSolidArmorThickness",
   "ignoreSolidDimension",
   "allowRicochet",
+  "createSecondaryShatters",
+  "restrainDamage",
+  "ricochetDamage",
 ]);
 const isField = (key) =>
-  scalarFields.has(key) || /(ArmorQuality|EffectiveThicknessMax|ThicknessEquivalentMax)$/.test(key);
+  scalarFields.has(key) || /(ArmorQuality|EffectiveThicknessMax|ThicknessEquivalentMax|DamageMult)$/.test(key);
 // Defaults read from the native material constructor. They are material state,
 // not stand-ins for missing source records: an unknown class remains an error.
 const defaults = {
@@ -20,6 +23,9 @@ const defaults = {
   minSolidArmorThickness: 0,
   ignoreSolidDimension: false,
   allowRicochet: true,
+  createSecondaryShatters: true,
+  restrainDamage: 0,
+  ricochetDamage: 0,
 };
 
 export function resolveMaterial(chain, classes) {

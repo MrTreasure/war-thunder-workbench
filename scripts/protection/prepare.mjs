@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
+import { resolveDamageTypeValue } from "../../previews/protection-result/armor.mjs";
 import { compileCollision } from "../../previews/protection-result/geometry.mjs";
 import { buildTungstenPenetrationTable } from "../../previews/protection-result/ballistics.mjs";
 import { selectTracePattern } from "../../previews/protection-result/trace-pattern.mjs";
@@ -79,6 +80,15 @@ for (const node of audit.nodes) {
     properties,
     propertyPaths,
     material,
+    damageResponse: {
+      createSecondaryShatters: material.properties.createSecondaryShatters,
+      fragmentGateSource: material.sources.createSecondaryShatters,
+      kineticMultiplier: resolveDamageTypeValue(material.properties, damageTypes, damageModel.defaultKineticDamageProps.damageType, "DamageMult", 1).value,
+      secondaryShatterMultiplier: resolveDamageTypeValue(material.properties, damageTypes, damageModel.defaultSecondaryShatterDamageProps.damageType, "DamageMult", 1).value,
+      restrainDamage: material.properties.restrainDamage,
+      ricochetDamage: material.properties.ricochetDamage,
+      finalHpLossVerified: false,
+    },
     contactMode: sourceCollision.behavior & 4 ? "solid" : "plate",
     contactModeBasis: "collision-SOLID-flag",
     kinetic: materialForDamageType(
