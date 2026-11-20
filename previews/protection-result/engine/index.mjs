@@ -1,4 +1,5 @@
-import { compileCollision, traceContacts } from "../geometry.mjs";
+import { compileCollision, traceContacts, contactIntervals } from "../geometry.mjs";
+import { inspectionThickness } from "../armor-inspection.mjs";
 import { analyzeKineticPath } from "../shot.mjs";
 import { shellPenetration } from "../ballistics.mjs";
 import { previewFragments } from "../fragment-preview.mjs";
@@ -214,8 +215,14 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
     const rayOrigin = vector(origin, "inspection origin");
     const rayDirection = vector(direction, "inspection direction");
     requireCondition(Math.hypot(...rayDirection) > 1e-12, "INVALID_VECTOR", "Empty inspection ray");
-    return traceContacts(nodes, rayOrigin, rayDirection).find((contact) =>
-      data.parts[contact.node] && (!internalOnly || data.parts[contact.node].internal)) ?? null;
+    const contacts = traceContacts(nodes, rayOrigin, rayDirection);
+    const first = contacts.find((contact) =>
+      data.parts[contact.node] && (!internalOnly || data.parts[contact.node].internal));
+    if (!first) return null;
+    const part = data.parts[first.node];
+    const intervals = !part.internal && part.contactMode === "solid" && !part.kinetic.ignoreSolidDimension
+      ? contactIntervals(contacts) : [];
+    return { ...first, inspectionThickness: inspectionThickness(part, first, intervals) };
   }
   function advanceResolvedDamage({ part, crew = null }) {
     const partState = calculatePartHealthReduction(part);

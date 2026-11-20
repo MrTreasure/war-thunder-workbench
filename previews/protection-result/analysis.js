@@ -7,6 +7,7 @@ import attackerCatalog from "../../data/protection-attackers.json";
 import targetStats from "../../data/protection-target-stats.json";
 import reconstructionProfile from "../../data/protection-reconstruction.json";
 import { summarizeDamage } from "./damage-summary.mjs";
+import { inspectionThickness } from "./armor-inspection.mjs";
 
 export function attachAnalysis({
   data,
@@ -37,6 +38,8 @@ export function attachAnalysis({
     mapButton = $("#protection-map"),
     progress = $("#map-progress"),
     viewMode = $("#view-mode");
+  const performancePanel = $("#performance-details"), performanceInfo = $("#performance-info");
+  stage.append(performancePanel);
   const damageBox = document.createElement("section");
   damageBox.className = "persistent-damage";
   damageBox.innerHTML = '<strong>本地重建 · 累计损伤</strong><p id="damage-summary" role="status">载具完好 · 尚未发射</p><button id="reset-damage">重置载具损伤</button><details><summary>与原版的差异与计算条件</summary><ul></ul></details>';
@@ -307,11 +310,11 @@ export function attachAnalysis({
     setMode(on ? "internal" : "exterior");
   }
   function updateMetrics() {
-    if (!$("#performance-details").open) return;
-    $("#performance-info").textContent =
+    if (!performancePanel.open) return;
+    performanceInfo.textContent =
       `计算引擎：v${metrics.engine?.schemaVersion ?? "—"} / ${metrics.engine?.backend ?? "加载中"} / Worker\n渲染器：${metrics.renderer}\n${metrics.software ? "软件渲染 / 简化光照" : "WebGL 渲染路径"}\n资源：${metrics.quality}\n外观面数：${metrics.triangles} / 贴图：${metrics.textureEdge} px\n画布：${metrics.width} × ${metrics.height}\n计算 Worker：${metrics.workerMs.toFixed(2)} ms\n消息往返：${metrics.roundTripMs.toFixed(2)} ms\n界面更新：${metrics.uiMs.toFixed(2)} ms\n主场景提交：${metrics.baseMs.toFixed(2)} ms\n特效提交：${metrics.effectMs.toFixed(2)} ms\n主场景帧：${metrics.baseFrames} / 特效帧：${metrics.effectFrames}`;
   }
-  $("#performance-details").ontoggle = updateMetrics;
+  performancePanel.ontoggle = updateMetrics;
   function clearMap() {
     overlay.hidden = true;
     mapContext?.clearRect(0, 0, overlay.width, overlay.height);
@@ -424,14 +427,19 @@ export function attachAnalysis({
     tip.append(heading);
     const firstLayer = analysis.layers[0],
       azimuth = (Math.atan2(-request.direction[2], -request.direction[0]) * 180) / Math.PI;
+    const equivalent = payload.inspection ? first.inspectionThickness : inspectionThickness(armorPart, first,
+      firstLayer?.node === first.node && firstLayer.exitContact ? [{ node: first.node, entry: first,
+        traversedMetres: firstLayer.exitContact.distance - first.distance }] : []);
     const lines = internalMode ? [
       `类别：${presentation.internalGroups[armorPart?.group]?.label ?? "内部设备"}`,
       "内构查看 · 非损伤判定",
     ] : armorMode ? [
       `标称厚度：${Number.isFinite(armorPart?.kinetic?.thickness) ? `${armorPart.kinetic.thickness} 毫米` : "未知"}`,
+      `等效厚度（视线）：${equivalent ? `${equivalent.millimetres.toFixed(1)} 毫米` : "无法确定"}`,
       `材料：${presentation.materials[armorPart?.material?.className] ?? "材质待核对"}`,
       `表面入射角：${first.incidenceDegrees.toFixed(1)}°`,
       ...(armorPart?.contactMode === "solid" ? ["实体装甲：实际穿行厚度随位置和方向变化"] : []),
+      "当前部位的几何厚度，不含后方装甲与材质换算",
     ] : [
       `入射角：${first.incidenceDegrees.toFixed(1)}°`,
       `相对车体方位：${azimuth.toFixed(1)}°`,
