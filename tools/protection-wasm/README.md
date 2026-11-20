@@ -27,12 +27,19 @@ own parameters; `prepare-native-registry.mjs` validates all selected DDSx ranges
 with WASM. It writes the canonical registry under `data/`, bundled into JavaScript
 by the preview build. Raw game archives are not committed.
 
-The Render Worker forwards only registered paths and byte ranges, strips caller
-credentials, checks Content-Range/size/SHA-256, and uses two official CDN hosts.
-The client checks the bytes again before OPFS caching. Parsed model/material
+The preview build reads only registered byte ranges from verified source packs
+and checks every range's size and SHA-256. Set `WT_NATIVE_CLIENT` to the source
+client directory when building the preview. The slices are published under
+`/war-thunder-trees/protection-resources/` as Cloudflare Static Assets. New clients
+download these files directly without invoking Worker code or contacting the NAS.
+The old `native-assets` route reads the same static binding for already-open pages;
+it no longer makes external CDN subrequests. The client checks bytes again before
+OPFS caching. Parsed model/material
 caches are compressed and checksummed in the decoding Worker; their identity
 includes the target configuration, decoding Worker build, WASM hash and quality.
 Clearing resources invalidates pending writes and preserves other app storage.
+The right-aligned vehicle/resource shelf lists verified download sizes, exclusive
+cache sizes and shared cache sizes. Per-vehicle cleanup preserves shared files.
 
 Functional checks (private inputs required):
 

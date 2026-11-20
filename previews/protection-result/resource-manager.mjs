@@ -1,5 +1,6 @@
 import { openModelDirectory } from "./model-cache.mjs";
 import { invalidateCacheWrites, withResourceLock } from "./resource-storage.mjs";
+import { vehicleResourceGroups } from "./vehicle-resources.mjs";
 const owned = name => /^(?:leopard-2a4(?:-hd)?|garage)\.[a-f0-9]{16}\.zip$/.test(name) || /^native-[a-z0-9_-]+\.[a-f0-9]{16}\.(?:bin|wasm)$/.test(name);
 const prefix = name => name.replace(/\.[a-f0-9]{16}\.(?:zip|bin|wasm)$/, "");
 export function createResourceManager(manifest, openDirectory = openModelDirectory) {
@@ -44,12 +45,12 @@ export function createResourceManager(manifest, openDirectory = openModelDirecto
   return { list, remove, clear };
 }
 
-export function attachResourceManager(manifest) {
+export function attachResourceManager(manifest, registry, selectedId) {
   const manager = createResourceManager(manifest);
   const details = document.createElement("details");
   details.className = "resource-manager";
-  details.innerHTML = '<summary>资源管理</summary><section class="resource-manager-panel" aria-label="OPFS 资源缓存"><h2>本地资源 · OPFS</h2><p class="resource-total" role="status">读取缓存中…</p><div class="resource-list"></div><div class="resource-actions"><button type="button" data-refresh>刷新列表</button><button type="button" data-clear>清理全部资源</button></div><p class="resource-note">只管理防护分析资源：官方原始模型、分段贴图、WASM、解析缓存及车库。清理后当前场景仍可使用，下次加载时重新缓存。</p></section>';
-  document.querySelector("header h1").after(details);
+  details.innerHTML = '<summary>载具与资源</summary><section class="resource-manager-panel" aria-label="载具切换与资源管理"><h2>载具与资源</h2><p class="resource-total" role="status">读取缓存中…</p><div class="vehicle-resource-list"></div><details class="resource-file-details"><summary>缓存文件明细</summary><div class="resource-list"></div></details><div class="resource-actions"><button type="button" data-refresh>刷新</button><button type="button" data-clear>清理全部缓存</button></div><p class="resource-note">下载大小包含该画质所需的原始模型与贴图。共享资源只需下载一次；清理本车保留共享资源及车库。全部清理只影响防护分析缓存。</p></section>';
+  document.querySelector("header").append(details);
   const total = details.querySelector(".resource-total"), list = details.querySelector(".resource-list"),
     clear = details.querySelector("[data-clear]"), refresh = details.querySelector("[data-refresh]");
   let busy = false, revision = 0;
@@ -62,6 +63,28 @@ export function attachResourceManager(manifest) {
     total.textContent = !state.available ? "此浏览器无法访问 OPFS，本页使用网络加载。"
       : `${message}${state.files.length} 个缓存包 · ${size(state.total)}`;
     clear.disabled = busy || !state.available || !state.files.length;
+    const vehicles = details.querySelector(".vehicle-resource-list");
+    vehicles.replaceChildren();
+    for (const group of vehicleResourceGroups(registry, manifest, state.files)) {
+      const { target } = group, current = target.id === selectedId;
+      const card = document.createElement("article"); card.className = "vehicle-resource-card"; card.dataset.current = String(current);
+      const thumbnail = document.createElement("img");
+      thumbnail.src = `https://static.encyclopedia.warthunder.com/images/${target.id}.png`;
+      thumbnail.alt = target.name; thumbnail.width = 128; thumbnail.height = 72; thumbnail.loading = "lazy";
+      const heading = document.createElement("h3"); heading.textContent = target.name;
+      const badge = document.createElement("span"); badge.className = "vehicle-resource-badge"; badge.textContent = current ? "当前载具" : "可分析";
+      const amounts = document.createElement("p"); amounts.className = "vehicle-resource-sizes";
+      amounts.textContent = `基础下载 ${size(group.baseBytes)} · 高清下载 ${size(group.highBytes)}`;
+      const cached = document.createElement("p"); cached.className = "vehicle-resource-cached";
+      cached.textContent = state.available ? `本车缓存 ${size(group.cachedBytes)} · 共享 ${size(group.sharedBytes)}` : "本地缓存不可用";
+      const actions = document.createElement("div"); actions.className = "vehicle-resource-actions";
+      const select = document.createElement("button"); select.type = "button"; select.textContent = current ? "正在展示" : "切换载具"; select.disabled = current || busy;
+      select.onclick = () => { const url = new URL(location.href); url.searchParams.set("vehicle", target.id); location.assign(url); };
+      const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "清理本车"; remove.disabled = busy || !group.clearNames.length;
+      remove.setAttribute("aria-label", `清理${target.name}专属缓存`);
+      remove.onclick = () => mutate(async () => { for (const name of group.clearNames) await manager.remove(name); }, `${target.name}专属缓存已清理。 `);
+      actions.append(select, remove); card.append(thumbnail, heading, badge, amounts, cached, actions); vehicles.append(card);
+    }
     for (const file of state.files) {
       const row = document.createElement("div"); row.className = "resource-row";
       const title = document.createElement("strong"), description = document.createElement("small"), metadata = document.createElement("span"), remove = document.createElement("button");

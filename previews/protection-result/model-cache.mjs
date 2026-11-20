@@ -52,7 +52,7 @@ export function createModelCache(
       credentials: "same-origin",
       redirect: "error",
     });
-    if (!response.ok) throw Error("模型资源无法读取");
+    if (!response.ok) throw Error(`模型资源无法读取（HTTP ${response.status}）`);
     let bytes;
     if (response.body?.getReader) {
       const reader = response.body.getReader(),

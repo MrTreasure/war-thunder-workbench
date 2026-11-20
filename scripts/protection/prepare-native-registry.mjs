@@ -46,7 +46,10 @@ try {
 } finally { for (const handle of handles.values()) await handle.close(); }
 for (const vehicle of vehicles.vehicles) {
   const data = normalized[vehicle.id];
-  targets[vehicle.id] = { ...vehicle, descriptor, pack: await file(`content/base/res/tanks/${vehicle.id}.grp`, vehicle.id), textures, data };
+  const descriptorBytes = await readFile(join(directory, "cdn-content_base_res_dynModelDesc.bin"));
+  const material = decode(0, descriptorBytes, { model: vehicle.model }).metadata;
+  const textureNames = [...new Set(material.materials.flatMap(m => [m.color, m.normal, m.camo, m.occlusion]).filter(Boolean))];
+  targets[vehicle.id] = { ...vehicle, descriptor, pack: await file(`content/base/res/tanks/${vehicle.id}.grp`, vehicle.id), textures, textureNames, data };
 }
 const registry = { schema: 1, version: source.version, bundle: source.bundle, manifestSha256: source.manifestSha256, defaultVehicleId: vehicles.defaultVehicleId, resources, targets };
 await writeFile(join(root, "data/protection-native-registry.json"), JSON.stringify(registry) + "\n");

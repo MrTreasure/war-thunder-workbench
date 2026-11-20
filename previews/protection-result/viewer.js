@@ -16,23 +16,15 @@ const registry = { ...nativeRegistry, wasm: NATIVE_WASM_FILE };
 const requestedTarget = new URL(location.href).searchParams.get("vehicle");
 const targetId = Object.hasOwn(registry.targets, requestedTarget) ? requestedTarget : registry.defaultVehicleId;
 const selectedTarget = registry.targets[targetId];
-const targetSelect = document.createElement("select");
-targetSelect.setAttribute("aria-label", "分析目标载具");
-for (const target of Object.values(registry.targets)) targetSelect.add(new Option(target.name, target.id));
-targetSelect.value = targetId;
-targetSelect.onchange = () => {
-  const url = new URL(location.href); url.searchParams.set("vehicle", targetSelect.value);
-  location.assign(url);
-};
 document.querySelector("header h1").textContent = `防护分析 — ${selectedTarget.name}`;
-document.querySelector("header p").replaceChildren(targetSelect);
+document.querySelector("header p").remove();
 document.title = `${selectedTarget.name} · 防护分析`;
 document.querySelector("#poster").src = `https://static.encyclopedia.warthunder.com/images/${targetId}.png`;
 document.querySelector("#poster").alt = `${selectedTarget.name}，正在载入交互模型`;
 document.querySelector("footer > a").href = selectedTarget.data.display.wikiUrl;
 
 const stage = document.querySelector("#stage");
-attachResourceManager(MODEL_ASSETS);
+attachResourceManager(MODEL_ASSETS, registry, targetId);
 const status = document.querySelector("#model-status");
 const loading = document.querySelector("#model-loading"),
   loadingText = document.querySelector("#loading-text"),

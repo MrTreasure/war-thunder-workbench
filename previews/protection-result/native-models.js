@@ -7,7 +7,7 @@ export function createNativeLoader(registry, manifest, base, phase) {
   const cache = createModelCache(manifest, base, undefined, (url, options) => {
     const name = url.pathname.split("/").pop();
     const resource = registry.resources[name];
-    return fetch(resource ? new URL(`native-assets/${name}`, base) : url, options);
+    return fetch(resource ? new URL(`../protection-resources/${name}`, base) : url, options);
   }, { onProgress(event) {
     const label = manifest[event.name]?.label ?? "原始载具资源";
     if (event.stage === "download") phase(`下载${label}`, event.loaded, event.total, `${(event.loaded / 1048576).toFixed(2)} / ${(event.total / 1048576).toFixed(2)} MiB`);

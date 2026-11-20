@@ -54,6 +54,18 @@ assert hashlib.sha256(wasm_bytes).hexdigest() == wasm_build['sha256'], 'Stale WA
 wasm_name = asset('native-decoder', 'wasm', wasm_bytes)
 manifest[wasm_name] = {'size': len(wasm_bytes), 'sha256': hashlib.sha256(wasm_bytes).hexdigest(), 'label': '原始资源 WASM 解码器', 'contents': 'GRP、DDSx、碰撞与材质解析'}
 manifest.update(native_registry['resources'])
+native_client = os.environ.get('WT_NATIVE_CLIENT')
+if not native_client:
+    raise RuntimeError('WT_NATIVE_CLIENT is required to publish verified raw resource slices')
+(output / 'resources').mkdir(exist_ok=True)
+for name, resource in native_registry['resources'].items():
+    with (Path(native_client) / resource['path']).open('rb') as raw:
+        raw.seek(resource['offset'])
+        payload = raw.read(resource['size'])
+    assert len(payload) == resource['size'] and hashlib.sha256(payload).hexdigest() == resource['sha256'], 'Original resource changed: ' + name
+    assert len(payload) <= 25 * 1024 * 1024
+    (output / 'resources' / name).write_bytes(payload)
+    emitted.append('resources/' + name)
 license_text = (here.parent.parent / 'tools/protection-wasm/vendor/LICENSE-MIT').read_text()
 native_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'native-worker.js'), '--bundle', '--minify', '--format=iife'])
 native_name = asset('native-worker', 'js', ('/*! WASM decoder includes wt-unpack / wt-formats; MIT OR Apache-2.0.\n' + license_text.replace('*/', '* /') + '\n*/\n').encode() + native_bundle)

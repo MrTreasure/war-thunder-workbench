@@ -35,6 +35,7 @@ for (const entry of manifest.files) {
     names.has(entry.name) ||
     !(
       /^[a-z0-9-]+\.[a-f0-9]{16}\.(js|css|ttf|zip|wasm)$/.test(entry.name) || entry.name === "index.html"
+      || /^resources\/native-[a-z0-9_-]+\.[a-f0-9]{16}\.bin$/.test(entry.name)
     )
   )
     throw Error("Invalid publication name");
@@ -67,7 +68,9 @@ try {
   for (const entry of files.sort(
     (a, b) => Number(a.name === "index.html") - Number(b.name === "index.html"),
   )) {
-    const destination = join(target, entry.name);
+    const destination = entry.name.startsWith("resources/")
+      ? join(parent, "protection-resources", entry.name.slice("resources/".length)) : join(target, entry.name);
+    await mkdir(dirname(destination), { recursive: true });
     if (entry.name !== "index.html") {
       try {
         if (sha(await readFile(destination)) !== entry.sha256)
@@ -78,6 +81,7 @@ try {
       }
     }
     const staged = join(temporary, entry.name);
+    await mkdir(dirname(staged), { recursive: true });
     await copyFile(entry.path, staged);
     await rename(staged, destination);
   }
