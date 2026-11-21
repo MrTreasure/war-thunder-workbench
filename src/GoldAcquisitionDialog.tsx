@@ -177,17 +177,6 @@ export function GoldAcquisitionDialog({ close }: { close: () => void }) {
         {message && <output>{message}</output>}
         {error && <p role="alert">{error}</p>}
       </form>
-      {account.user?.isSuperAdmin && (
-        <p>
-          <a
-            href={`https://orbit.mrtreasure.cc/wt-stats-api/admin/${endpoint}/ui`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t("审核提报（管理台） ↗")}
-          </a>
-        </p>
-      )}
       {identity && (
         <section className="wt-gold-claim-records">
           <div className="wt-gold-records-heading">
