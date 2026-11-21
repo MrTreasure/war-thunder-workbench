@@ -9,6 +9,8 @@ import { distributionPatch, readDistribution } from "../../docs/tank-weakpoints-
 
 const [source, resources, destination, ...ids] = process.argv.slice(2);
 if (!destination) throw Error("Usage: build-distribution-portraits.mjs <sample dir> <native assets> <output dir> [vehicle IDs]");
+const workers = Number(process.env.WT_DISTRIBUTION_WORKERS ?? 1);
+if (!Number.isInteger(workers) || workers < 1 || workers > 3) throw Error("Expected 1–3 distribution workers");
 const root = resolve(import.meta.dirname, "../..");
 const wasm = join(root, "artifacts/private-native-browser/decoder.wasm");
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -57,7 +59,7 @@ try {
   browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   const queue = manifest.records.filter(record => !ids.length || ids.includes(record.modelId));
   let completed = 0;
-  await Promise.all(Array.from({ length: Math.min(3, queue.length) }, async () => {
+  await Promise.all(Array.from({ length: Math.min(workers, queue.length) }, async () => {
     const page = await browser.newPage();
     page.on("console", message => { if (message.type() === "error") console.error(message.text()); });
     page.on("pageerror", error => console.error(error.message));

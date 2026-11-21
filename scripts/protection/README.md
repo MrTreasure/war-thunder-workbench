@@ -58,10 +58,12 @@ raster. Prepare them from local verified assets with:
 node scripts/protection/build-distribution-portraits.mjs <sample-dir> <native-assets-dir> <portrait-dir>
 ```
 
-The renderer uses the exact vehicle and orthographic camera from the sampler.
-One connected region of passing rays is tinted in the existing material;
-untinted surfaces carry no verdict. A verified game screenshot remains the
-first view when one exists. Sampling is used only for display and does not
+The offline renderer uses one worker by default and matches the sampler’s
+vehicle and orthographic camera.
+Separated local regions of passing rays are tinted in the existing material.
+The selection favors coverage across the visible silhouette and caps the marked
+area; untinted surfaces carry no verdict. A verified game screenshot remains
+available when one exists. Sampling is used only for display and does not
 change the underlying protection analysis results.
 
 For the isolated Render preview, set `WT_DISTRIBUTION_PORTRAITS` to the portrait

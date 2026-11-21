@@ -20,49 +20,77 @@ export function readDistribution(bytes, { width, height }, expected) {
   return values;
 }
 
-// Find a coherent local patch where confirmed passing rays meet stopped rays.
-// Keep the unmarked vehicle neutral: a uniform result has no local weak region.
+// Mark representative local patches only where passing and stopped rays coexist.
+// A vehicle part left neutral carries no verdict.
 export function distributionPatch(values, width, height) {
   const mask = new Uint8Array(values.length);
   const stride = width + 1;
   const tables = [new Uint32Array(stride * (height + 1)), new Uint32Array(stride * (height + 1))];
-  let contact = 0;
+  let contact = 0, firstRow = height;
   for (let index = 0; index < values.length; index++) {
-    contact += Number(values[index] !== 0);
-    const offset = (Math.floor(index / width) + 1) * stride + index % width + 1;
+    const row = Math.floor(index / width);
+    if (values[index] !== 0) { contact++; firstRow = Math.min(firstRow, row); }
+    const offset = (row + 1) * stride + index % width + 1;
     tables.forEach((table, code) => {
       table[offset] = table[offset - 1] + table[offset - stride] - table[offset - stride - 1] + Number(values[index] === code + 1);
     });
   }
+  const budget = Math.floor(contact * 0.19), minPatch = 12, maxPatches = 6;
   const radius = Math.max(2, Math.round(Math.sqrt(contact) * 0.085));
-  let seed = -1, best = 0;
+  const reach = Math.max(3, Math.round(radius * 1.65));
+  const bandHeight = radius * 2, spacing = radius * 2.4;
+  const limit = Math.floor(budget / maxPatches);
+  if (budget < minPatch) return { mask, marked: 0, patches: 0 };
+
+  const candidates = [];
   for (let index = 0; index < values.length; index++) {
     if (values[index] !== 1) continue;
     const y = Math.floor(index / width), x = index % width;
     const left = Math.max(0, x - radius), right = Math.min(width, x + radius + 1);
     const top = Math.max(0, y - radius) * stride, bottom = Math.min(height, y + radius + 1) * stride;
     const [passed, stopped] = tables.map(table => table[bottom + right] - table[bottom + left] - table[top + right] + table[top + left]);
-    const score = passed >= 4 && stopped >= 4 ? Math.sqrt(passed * stopped) : 0;
-    if (score > best) { seed = index; best = score; }
+    if (passed >= 4 && stopped >= 4) candidates.push({ index, x, y, score: passed * stopped, band: Math.floor((y - firstRow) / bandHeight) });
   }
-  if (seed < 0) return { mask, marked: 0 };
+  candidates.sort((a, b) => b.score - a.score || a.index - b.index);
 
-  const budget = Math.floor(contact * 0.19);
-  const reach = Math.round(Math.sqrt(contact) * 0.21);
-  const distances = new Int32Array(values.length).fill(-1);
-  const queue = [seed]; distances[seed] = 0;
+  const seeds = [], bands = new Set();
+  const visited = new Uint8Array(values.length);
   let marked = 0;
-  for (let i = 0; i < queue.length && marked < budget; i++) {
-    const index = queue[i], distance = distances[index], x = index % width;
-    if (distance >= reach) break;
-    mask[index] = Math.round(255 * Math.min(1, (reach - distance) / Math.max(1, reach * 0.33)));
-    marked++;
-    for (const next of [x > 0 ? index - 1 : -1, x + 1 < width ? index + 1 : -1, index - width, index + width]) {
-      if (values[next] !== 1 || distances[next] !== -1) continue;
-      distances[next] = distance + 1;
-      queue.push(next);
+  function mark(seed) {
+    if (mask[seed.index] || seeds.some(other => (other.x - seed.x) ** 2 + (other.y - seed.y) ** 2 < spacing ** 2)) return;
+    const allowance = Math.min(budget - marked, Math.max(minPatch, limit));
+    if (allowance < minPatch) return;
+    const queue = [seed.index], distances = [0];
+    visited[seed.index] = 1;
+    let count = 0;
+    for (; count < queue.length && count < allowance; count++) {
+      const index = queue[count], distance = distances[count], x = index % width;
+      if (distance + 1 >= reach) continue;
+      for (const next of [x > 0 ? index - 1 : -1, x + 1 < width ? index + 1 : -1, index - width, index + width]) {
+        if (values[next] !== 1 || mask[next] || visited[next]) continue;
+        visited[next] = 1;
+        queue.push(next);
+        distances.push(distance + 1);
+      }
+    }
+    if (count >= minPatch) {
+      for (let i = 0; i < count; i++) {
+        mask[queue[i]] = Math.round(255 * Math.min(1, (reach - distances[i]) / Math.max(1, reach * 0.45)));
+      }
+      marked += count;
+      seeds.push(seed);
+      bands.add(seed.band);
+    }
+    for (const index of queue) visited[index] = 0;
+  }
+
+  // Prefer distinct rows of the silhouette before adding more patches to the
+  // same area, so a strong turret boundary cannot hide a lower isolated patch.
+  for (const distinctBands of [true, false]) {
+    for (const seed of candidates) {
+      if (seeds.length >= maxPatches || budget - marked < minPatch) break;
+      if (!distinctBands || !bands.has(seed.band)) mark(seed);
     }
   }
-  if (marked < 12) { mask.fill(0); marked = 0; }
-  return { mask, marked };
+  return { mask, marked, patches: seeds.length };
 }
