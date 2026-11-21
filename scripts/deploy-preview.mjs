@@ -12,6 +12,8 @@ if (!["production", "preview"].includes(priceSource))
 const env = {
   ...process.env,
   WT_DEPLOY_TARGET: "preview",
+  WT_GAME_PROTECTION_CAPTURES: process.env.WT_GAME_PROTECTION_CAPTURES ||
+    fileURLToPath(new URL("../artifacts/private-native-browser/reviewed-distribution-captures/", import.meta.url)),
   VITE_WT_CATALOG_SOURCE: "preview",
   VITE_WT_PRICE_SOURCE: priceSource,
   WT_SITE_URL: "https://wt.mrtreasure.cc/",
@@ -20,10 +22,10 @@ function run(args) {
   const result = spawnSync("pnpm", args, { cwd: root, stdio: "inherit", env });
   if (result.status !== 0) throw Error(`Preview command failed: pnpm ${args.join(" ")}`);
 }
+run(["exec", "node", "docs/tank-weakpoints-preview/build.mjs"]);
 run(["run", "check"]);
 run(["run", "build"]);
 run(["exec", "node", "scripts/build-preview-catalog.mjs"]);
-run(["exec", "node", "docs/tank-weakpoints-preview/build.mjs"]);
 run(["exec", "node", "scripts/stage-weakpoints-preview.mjs"]);
 if (args.includes("--dry-run")) {
   console.log(

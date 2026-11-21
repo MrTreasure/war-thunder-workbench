@@ -2,6 +2,7 @@
 import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
+import { stageGameCaptures } from "./game-captures.mjs";
 import { bootAppearance } from "../../src/boot-appearance.mjs";
 export async function buildWeakpointShell(project, out) {
 const assets = resolve(out, "assets");
@@ -50,6 +51,11 @@ if (process.env.WT_DISTRIBUTION_PORTRAITS && process.env.WT_GREEN_RECONSTRUCTION
       targetBR: r.targetBR, marked: portrait.marked, width: 768, height: 576 };
     supportFiles.push({ file, bytes: bytes.length, sha256: portrait.sha256, kind: "distribution-portrait" });
   }
+}
+if (process.env.WT_GAME_PROTECTION_CAPTURES) {
+  const captures = await stageGameCaptures(project, resolve(process.env.WT_GAME_PROTECTION_CAPTURES), assets);
+  Object.assign(localGreen, captures.views);
+  supportFiles.push(...captures.supportFiles);
 }
 const loader = `(async () => {
   const LOCAL_GREEN = (document.documentElement.dataset.wtParentOrigin || location.origin) === "https://render.mrtreasure.cc" ? ${JSON.stringify(localGreen)} : {};

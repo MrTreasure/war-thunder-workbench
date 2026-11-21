@@ -102,3 +102,13 @@ alignment only; it does not establish equivalence with the game. The optional
 portrait renderer uses the detailed rays directly without a patch budget or a
 vehicle-specific marking window. Native-grid diagnostic portraits are excluded
 from the public shell. Keep diagnostic rasters and their manifest private.
+
+A confirmed frontal game capture can fill a gap without going through the
+sampled overlay. Record the exact target, shooter, round, range and both image
+hashes in `data/weakpoint-game-captures.json`. Keep the original as
+`source/<vehicleId>.png` and the content-addressed display WebP under `assets/`
+in the ignored `artifacts/private-native-browser/reviewed-distribution-captures/`
+directory. Set `WT_GAME_PROTECTION_CAPTURES` to this directory when staging the
+Render preview. The builder verifies both files and exposes only the reviewed
+shot conditions plus the display reference. Current captures take precedence
+over calculated portraits; the original PNG is never published by this step.
