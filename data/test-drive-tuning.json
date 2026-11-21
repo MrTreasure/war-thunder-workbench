@@ -7,6 +7,11 @@
     "maxForwardKmh": 60,
     "maxReverseKmh": 4,
     "turretHorizontalDegS": 16.8,
-    "turretVerticalDegS": 3.1
+    "turretVerticalDegS": 3.1,
+    "scope": {
+      "source": "aces.vromfs.bin:gamedata/units/tankmodels/ussr_t_80ud.blk#cockpit",
+      "wideFov": 27.540000915527344,
+      "zoomFov": 6.139999866485596
+    }
   }
 }

@@ -99,8 +99,8 @@ function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollbac
   const shell = document.createElement('dialog'); shell.className = 'wt-test-drive'; shell.setAttribute('aria-label','T-80UD 娱乐试驾');rollback.push(()=>{if(shell.open)shell.close();shell.remove();});
   const style = document.createElement('style'); style.textContent = styles; shell.append(style);
   const hud = document.createElement('div'); hud.className = 'wt-drive-hud';
-  hud.innerHTML = `<div class="wt-drive-top"><div class="wt-drive-title"><small>ARCADE · TEST DRIVE</small>T-80UD / 试驾场</div><div class="wt-drive-actions"><button data-action="scope" aria-pressed="false">炮镜 Shift</button><button data-action="zoom" aria-pressed="false">变焦</button><button data-action="sound" aria-pressed="false">声音：关</button><button data-action="reset">重置 R</button><button data-action="pause">暂停 Esc</button><button data-action="exit">退出</button></div></div><div class="wt-drive-reticle" aria-hidden="true"></div><div class="wt-drive-status" role="status">移动鼠标瞄准 · 双击锁定鼠标 · Shift 切换炮镜</div><div class="wt-drive-bottom"><div class="wt-drive-readout"></div><div class="wt-drive-note">WASD 移动 · 移动鼠标转动炮塔 · 按住 C 自由观察<br>空格开火 · Shift 炮镜 · R 重置 · Esc 暂停<br>游戏参数参考 Wiki RB 完全体 · 转向/加速为网页调参<br>原创合成声音，非游戏原声 · 炮镜为游戏视觉</div></div>`;
-  const scopeMask = document.createElement('div'); scopeMask.className = 'wt-drive-scope'; scopeMask.setAttribute('aria-hidden','true');scopeMask.innerHTML='<div class="wt-drive-optic"><i></i><b></b><span>OPTIC · GAME VIEW</span></div>';
+  hud.innerHTML = `<div class="wt-drive-top"><div class="wt-drive-title"><small>ARCADE · TEST DRIVE</small>T-80UD / 试驾场</div><div class="wt-drive-actions"><button data-action="scope" aria-pressed="false">炮镜 Shift</button><button data-action="zoom" aria-pressed="false" disabled>变焦</button><button data-action="sound" aria-pressed="false">声音：关</button><button data-action="reset">重置 R</button><button data-action="pause">暂停 Esc</button><button data-action="exit">退出</button></div></div><div class="wt-drive-reticle" aria-hidden="true"></div><div class="wt-drive-status" role="status">移动鼠标瞄准 · 双击锁定鼠标 · Shift 切换炮镜</div><div class="wt-drive-bottom"><div class="wt-drive-readout"></div><div class="wt-drive-note">WASD 移动 · 移动鼠标转动炮塔 · 按住 C 自由观察<br>空格开火 · Shift 炮镜 · R 重置 · Esc 暂停<br>游戏参数参考 Wiki RB 完全体 · 转向/加速为网页调参<br>原创合成声音，非游戏原声</div></div>`;
+  const scopeMask = document.createElement('div'); scopeMask.className = 'wt-drive-scope'; scopeMask.setAttribute('aria-hidden','true');scopeMask.innerHTML='<div class="wt-drive-optic"><i></i></div>';
   const touch = document.createElement('div'); touch.className = 'wt-drive-touch';
   touch.innerHTML = '<div class="wt-drive-pad" role="group" aria-label="拖动摇杆移动"></div><button class="wt-drive-fire" aria-label="游戏开火">开火</button><button class="wt-drive-touch-scope">炮镜</button>';
   shell.append(scopeMask,hud,touch);
@@ -148,16 +148,35 @@ function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollbac
   const flash = mesh(new THREE.SphereGeometry(.16,8,6),new THREE.MeshBasicMaterial({color:0xffdd83,transparent:true})); flash.visible=false;
   const state = createDriveState(), keys = new Set(), pointers = new Map();
   const readout = hud.querySelector('.wt-drive-readout'), status = hud.querySelector('.wt-drive-status');
-  const scopeButton = hud.querySelector('[data-action=scope]'), soundButton = hud.querySelector('[data-action=sound]'), pauseButton = hud.querySelector('[data-action=pause]');
+  const scopeButton = hud.querySelector('[data-action=scope]'), zoomButton = hud.querySelector('[data-action=zoom]'), soundButton = hud.querySelector('[data-action=sound]'), pauseButton = hud.querySelector('[data-action=pause]');
   const abort = new AbortController();rollback.push(()=>abort.abort());const listen = (target,event,fn,options={}) => target.addEventListener(event,fn,{...options,signal:abort.signal});
-  let disposed=false, requestFrame=true, frame=0, last=performance.now(), freeYaw=0, freePitch=0, flashTime=0, hudTime=0, audio=null, muted=true, pad=null, wasLocked=false;
+  let disposed=false, requestFrame=true, snapCamera=true, frame=0, last=performance.now(), freeYaw=0, freePitch=0, flashTime=0, hudTime=0, audio=null, muted=true, pad=null, wasLocked=false;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const direction = new THREE.Vector3(), desired = new THREE.Vector3(), focus = new THREE.Vector3(), ray = new THREE.Raycaster();
+  const direction = new THREE.Vector3(), desired = new THREE.Vector3(), focus = new THREE.Vector3(), viewTarget = new THREE.Vector3(), ray = new THREE.Raycaster();
+  // The client config does not label the FOV axis; use its values as browser vertical framing.
+  const { wideFov = 26, zoomFov = 14 } = tuning?.scope ?? {};
   function note(text) { status.textContent=text; }
   function clearInput() { keys.clear(); for(const id of pointers.keys()){try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);}catch{}} pointers.clear(); if(pad){try{padElement.releasePointerCapture(pad.id);}catch{}} pad=null; freeYaw=0; freePitch=0; }
   function exitLock() { if(document.pointerLockElement===canvas) document.exitPointerLock(); }
   function pause(value=true) { state.paused=value; clearInput(); if(value) exitLock(); pauseButton.textContent=value?'继续':'暂停 Esc'; note(value?'已暂停 · 点击继续':'WASD 移动 · 空格开火 · Shift 炮镜'); audio?.setActive(!value&&!muted); }
-  function setScope() { requestFrame = true; state.scope=!state.scope; shell.dataset.scope=String(state.scope); scopeButton.setAttribute('aria-pressed',String(state.scope)); }
+  function updateScopeControls() {
+    shell.dataset.scope = String(state.scope);
+    scopeButton.setAttribute('aria-pressed', String(state.scope));
+    zoomButton.disabled = !state.scope;
+    zoomButton.setAttribute('aria-pressed', String(state.scope && state.zoomed));
+    zoomButton.textContent = state.scope && state.zoomed ? '缩小视野' : '放大视野';
+  }
+  function setScope() {
+    state.scope = !state.scope;
+    requestFrame = snapCamera = true;
+    updateScopeControls();
+  }
+  function setZoom() {
+    if (!state.scope) return;
+    state.zoomed = !state.zoomed;
+    requestFrame = snapCamera = true;
+    updateScopeControls();
+  }
   function sound() {
     muted=!muted;
     if(!muted&&!audio){try{audio=createDriveAudio();}catch{muted=true;note('合成音频设备暂不可用');}}
@@ -172,11 +191,11 @@ function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollbac
     if(hit && hit.distance<110) { hit.object.userData.hits++; hit.object.userData.flash=.4; state.hits++; note(hit.object.userData.hits>=3?'靶车击毁 · 数秒后重置':'命中靶车'); }
     else note('未命中靶车');
     flash.position.copy(actorRig.actor.position).add(new THREE.Vector3(Math.sin(state.yaw+state.turretYaw)*3.8,1.8,Math.cos(state.yaw+state.turretYaw)*3.8));
-    if(!muted)audio?.shot();
+    if(!muted)audio?.shot(state.scope);
   }
 
-  function reset() { Object.assign(state,createDriveState()); clearInput(); shell.dataset.scope='false'; scopeButton.setAttribute('aria-pressed','false');hud.querySelector('[data-action=zoom]').setAttribute('aria-pressed','false'); targets.forEach(t=>{t.visible=true;t.scale.setScalar(1);t.userData.hits=0;t.userData.flash=0;t.userData.reset=0;}); pause(false); }
-  listen(hud,'click',event=>{const action=event.target.closest('[data-action]')?.dataset.action;if(action==='exit') { dispose(); onExit(); } if(action==='reset') reset(); if(action==='scope') setScope(); if(action==='zoom'){state.zoomed=!state.zoomed;event.target.setAttribute('aria-pressed',String(state.zoomed));requestFrame=true;} if(action==='pause') pause(!state.paused); if(action==='sound') sound(); if(action && action!=='exit' && !state.paused)canvas.focus();});
+  function reset() { Object.assign(state,createDriveState()); clearInput(); updateScopeControls(); requestFrame = snapCamera = true; targets.forEach(t=>{t.visible=true;t.scale.setScalar(1);t.userData.hits=0;t.userData.flash=0;t.userData.reset=0;}); pause(false); }
+  listen(hud,'click',event=>{const action=event.target.closest('[data-action]')?.dataset.action;if(action==='exit') { dispose(); onExit(); } if(action==='reset') reset(); if(action==='scope') setScope(); if(action==='zoom')setZoom(); if(action==='pause') pause(!state.paused); if(action==='sound') sound(); if(action && action!=='exit' && !state.paused)canvas.focus();});
   listen(touch.querySelector('.wt-drive-fire'),'pointerdown',event=>{event.preventDefault();fire();});
   listen(touch.querySelector('.wt-drive-touch-scope'),'click',setScope);
   listen(canvas,'dblclick',()=>{if(!state.paused) {try {canvas.requestPointerLock?.()?.catch(()=>note('鼠标锁定不可用，仍可移动鼠标瞄准'));} catch {note('移动鼠标瞄准');}}});
@@ -224,7 +243,13 @@ function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollbac
     focus.set(state.x,2,state.z);
     if(state.scope) {desired.copy(focus).addScaledVector(direction,3.9);desired.y=Math.max(.7,desired.y);}
     else {desired.copy(focus).addScaledVector(direction,-10);desired.y=Math.max(2,desired.y+3);}
-    const smooth=reduced?1:1-Math.exp(-dt*9);camera.position.lerp(desired,smooth);camera.fov=THREE.MathUtils.lerp(camera.fov,state.scope?(state.zoomed?14:26):58,smooth);camera.updateProjectionMatrix();camera.lookAt(focus.clone().addScaledVector(direction,25));
+    const smooth = reduced || snapCamera ? 1 : 1 - Math.exp(-dt * 9);
+    camera.position.lerp(desired, smooth);
+    const fov = state.scope ? (state.zoomed ? zoomFov : wideFov) : 58;
+    if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
+    viewTarget.copy(state.scope ? camera.position : focus).addScaledVector(direction, 25);
+    camera.lookAt(viewTarget);
+    snapCamera = false;
     if(!state.paused){flashTime=Math.max(0,flashTime-dt);for(const target of targets){target.userData.flash=Math.max(0,target.userData.flash-dt);target.userData.paint.emissive.setHex(target.userData.flash?0x8b4a12:0);if(target.userData.hits>=3){target.userData.reset=(target.userData.reset||0)+dt;target.scale.y=Math.max(.12,target.scale.y-dt*2);if(target.userData.reset>4){target.scale.setScalar(1);target.userData.hits=0;target.userData.reset=0;}}}}
     flash.visible=flashTime>0&&!reduced;
     if(audio&&!muted&&!state.paused)audio.update(state.speed,state.turnRate,now);
@@ -238,7 +263,7 @@ function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollbac
     audio?.dispose();audio=null;
     actorRig.dispose();environment.dispose();new Set(owned).forEach(g=>g.dispose());new Set(materials).forEach(m=>m.dispose());renderer.dispose();renderer.forceContextLoss();shell.close();shell.remove();if(previousFocus instanceof HTMLElement && previousFocus.isConnected)previousFocus.focus();
   }
-  host.append(shell);shell.showModal();
+  updateScopeControls(); host.append(shell);shell.showModal();
   note(actorRig.articulated?`试驾场 · ${actorRig.estimated?'炮塔中心为视觉估计':'已配置视觉炮塔中心'} · 双击锁定鼠标`:'当前模型未识别炮塔节点，暂显示车体驾驶');
   camera.position.set(0,5,-10);canvas.focus();frame=requestAnimationFrame(tick);
   return {dispose,pause,reset,state};
