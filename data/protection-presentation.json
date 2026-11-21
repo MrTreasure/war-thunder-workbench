@@ -10,9 +10,14 @@
   },
   "frontalFenderMasks": {
     "cn_ztz_88a": {
-      "nodes": ["ex_decor_body_l_02", "ex_decor_body_r_02", "ex_armor_body_l_01", "ex_armor_body_r_01"],
+      "nodes": [
+        "ex_decor_body_l_02", "ex_decor_body_r_02", "ex_armor_body_l_01", "ex_armor_body_r_01",
+        "ex_lantern_l_01", "ex_lantern_r_01", "ex_decor_01", "ex_decor_04",
+        "ex_decor_body_l_01", "ex_decor_body_r_01"
+      ],
       "bodyNode": "@root",
-      "bodyLip": { "minX": 2.43, "minY": 0.94, "maxY": 1.35, "minAbsZ": 0.925 }
+      "bodyLip": { "minX": 2.43, "minY": 0.94, "maxY": 1.35, "minAbsZ": 0.925 },
+      "displayCleanup": { "minX": 2.7, "maxY": 0.94, "maxIslandCells": 12, "maxIslandSpan": 7 }
     }
   },
   "materials": {

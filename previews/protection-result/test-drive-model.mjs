@@ -1,21 +1,36 @@
-// Arcade-only movement and animation state; all values are invented game tuning.
+// Game movement and animation state; vehicle caps are supplied separately from browser steering defaults.
 export const DRIVE_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight']);
 export function createDriveState() {
-  return { x: 0, z: 0, yaw: 0, aimYaw: 0, pitch: 0.04, turretYaw: 0, speed: 0, scope: false, paused: false, cooldown: 0, shots: 0, hits: 0 };
+  return { x: 0, z: 0, yaw: 0, aimYaw: 0, pitch: 0.04, turretYaw: 0, speed: 0, turnRate: 0, gunPitch: 0.04, leftTravel: 0, rightTravel: 0, scope: false, zoomed: false, paused: false, cooldown: 0, shots: 0, hits: 0 };
 }
 export function angleDelta(from, to) { return Math.atan2(Math.sin(to - from), Math.cos(to - from)); }
-export function stepDrive(state, input, elapsed) {
+// Fallback values are generic webpage-game tuning. Vehicle-specific caps are supplied with provenance.
+export const DEFAULT_DRIVE_TUNING = Object.freeze({maxForwardKmh:28.8,maxReverseKmh:12,turretHorizontalDegS:30,turretVerticalDegS:10,acceleration:2.4,braking:5,turnRate:0.58,trackSpan:2.7});
+export function stepDrive(state, input, elapsed, tuning = DEFAULT_DRIVE_TUNING) {
   const dt = Math.max(0, Math.min(Number.isFinite(elapsed) ? elapsed : 0, 0.05));
   if (state.paused) return state;
+  const t = {...DEFAULT_DRIVE_TUNING,...tuning};
   const throttle = (input.forward ? 1 : 0) - (input.reverse ? 1 : 0);
   const turn = (input.left ? 1 : 0) - (input.right ? 1 : 0);
-  state.speed += ((throttle * 8) - state.speed) * (1 - Math.exp(-dt * 3));
-  state.yaw += turn * dt * 1.1 * (state.speed < -0.1 ? -1 : 1);
-  state.x = Math.max(-70, Math.min(70, state.x + Math.sin(state.yaw) * state.speed * dt));
-  state.z = Math.max(-70, Math.min(70, state.z + Math.cos(state.yaw) * state.speed * dt));
-  const delta = angleDelta(state.turretYaw, state.aimYaw - state.yaw);
-  state.turretYaw += Math.sign(delta) * Math.min(Math.abs(delta), dt * 1.7);
-  state.cooldown = Math.max(0, state.cooldown - dt);
+  const target = throttle > 0 ? t.maxForwardKmh / 3.6 : throttle < 0 ? -t.maxReverseKmh / 3.6 : 0;
+  const previousSpeed=state.speed;
+  const braking = !throttle || (Math.abs(state.speed)>.01 && Math.sign(target) !== Math.sign(state.speed));
+  const deltaSpeed = target - state.speed;
+  state.speed += Math.sign(deltaSpeed) * Math.min(Math.abs(deltaSpeed), (braking ? t.braking : t.acceleration) * dt);
+  // Arcade steering envelope: heavier at speed; no claim of original game vehicle physics.
+  const desiredTurn = turn * t.turnRate / (1 + Math.abs(state.speed) * .055) * (state.speed < -.1 ? -1 : 1);
+  state.turnRate += (desiredTurn-state.turnRate)*(1-Math.exp(-dt*5));
+  state.yaw += state.turnRate*dt;
+  const distance = (previousSpeed+state.speed)*.5*dt;
+  state.leftTravel += distance - state.turnRate*t.trackSpan*.5*dt;
+  state.rightTravel += distance + state.turnRate*t.trackSpan*.5*dt;
+  state.x = Math.max(-70, Math.min(70, state.x + Math.sin(state.yaw)*distance));
+  state.z = Math.max(-70, Math.min(70, state.z + Math.cos(state.yaw)*distance));
+  const delta = angleDelta(state.turretYaw,state.aimYaw-state.yaw);
+  state.turretYaw += Math.sign(delta)*Math.min(Math.abs(delta),dt*t.turretHorizontalDegS*Math.PI/180);
+  const pitchDelta = state.pitch-state.gunPitch;
+  state.gunPitch += Math.sign(pitchDelta)*Math.min(Math.abs(pitchDelta),dt*t.turretVerticalDegS*Math.PI/180);
+  state.cooldown = Math.max(0,state.cooldown-dt);
   return state;
 }
 export function lookDrive(state, dx, dy, sensitivity = 0.003) {
@@ -51,5 +66,6 @@ export function driveRigFromNodes(nodes) {
   }
   if (classify(nodes[gun].parent) !== turretNodes) throw Error('炮管不是炮塔的子节点');
   for (const [index, node] of nodes.entries()) if (node.name) classify(index)?.add(node.name);
-  return { turretNodes, gunNodes, turretPivot: pivot(turret), gunPivot: pivot(gun) };
+  const locomotion = nodes.filter(node => /(?:^|_)(?:wheel|roller|sprocket|idler|drive_wheel|track)(?:_|$)/i.test(node.name) && Array.isArray(node.pivot)).map(node=>({name:node.name,pivot:node.pivot}));
+  return { turretNodes, gunNodes, turretPivot: pivot(turret), gunPivot: pivot(gun), locomotion };
 }

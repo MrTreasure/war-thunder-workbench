@@ -3,7 +3,7 @@ import { createModelCache, openModelDirectory } from "./model-cache.mjs";
 import { cacheRevision, withResourceLock } from "./resource-storage.mjs";
 import { frontalPaintKind } from "./frontal-map-mask.mjs";
 import { batchExterior } from "./render-models.js";
-import { applyNativeLayers, liveLayerVehicle } from "./native-material-layers.mjs";
+import { applyNativeLayers, usesLiveNativeLayers } from "./native-material-layers.mjs";
 import site from "../../data/protection-site.json" with { type: "json" };
 
 export function createNativeLoader(registry, manifest, base, phase, progress) {
@@ -89,7 +89,7 @@ function geometry(binary, mesh) {
 }
 
 export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null, portraitMaterialLayers = false, frontalMapDisplay = null, articulated = false }) {
-  const liveLayers = decoded.data?.vehicleId === liveLayerVehicle;
+  const liveLayers = usesLiveNativeLayers(decoded.data?.vehicleId);
   const layerMaterials = liveLayers ? new Set([decoded.exterior, decoded.motion]
     .filter(Boolean).flatMap(section => section.metadata.meshes.filter(mesh => mesh.hasUv1).map(mesh => mesh.material))) : null;
   const textures = new WeakMap();

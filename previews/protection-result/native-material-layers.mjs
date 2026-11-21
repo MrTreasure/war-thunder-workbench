@@ -1,13 +1,14 @@
-// The native 88A hull uses a second UV layout for paint and baked occlusion.
-// Keep this scoped until the material/UV conventions are checked for other vehicles.
+// Use the separate native UV layout for paint and occlusion on verified exteriors.
+// The 88A also has its own garage lighting calibration.
 export const liveLayerVehicle = "cn_ztz_88a";
+export const usesLiveNativeLayers = vehicle => vehicle === liveLayerVehicle || vehicle === "ussr_t_80ud";
 
 export function applyNativeLayers(material, camouflage, occlusion) {
   if (!camouflage && !occlusion) return;
   // Keep the textures on the material so model disposal sees them.
   material.nativeCamouflageMap = camouflage;
   material.nativeOcclusionMap = occlusion;
-  material.customProgramCacheKey = () => `wt-88a-layers:${+Boolean(camouflage)}:${+Boolean(occlusion)}`;
+  material.customProgramCacheKey = () => `wt-native-layers:${+Boolean(camouflage)}:${+Boolean(occlusion)}`;
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = `attribute vec2 nativeLayerUv;
       attribute float nativeLayerWeight;

@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { frontalFenderMask } from "./frontal-map-mask.mjs";
+import { cleanFrontalPaint, frontalFenderMask } from "./frontal-map-mask.mjs";
 
 const vertexFields = `attribute float frontalPaint;
 varying vec4 vFrontalSurface;
@@ -92,11 +92,12 @@ export function createFrontalMapDisplay(vehicleId) {
     },
     setVisible(on) { uniforms.frontalMapEnabled.value = on; },
     update(texels, frame) {
+      const display = cleanFrontalPaint(texels, frame, fenderMask?.displayCleanup);
       const map = uniforms.frontalMapTexture;
       if (map.value.image.width !== frame.width || map.value.image.height !== frame.height) {
         if (map.value !== blank) map.value.dispose();
-        map.value = new THREE.DataTexture(texels, frame.width, frame.height);
-      } else map.value.image.data = texels;
+        map.value = new THREE.DataTexture(display, frame.width, frame.height);
+      } else map.value.image.data = display;
       map.value.needsUpdate = true;
       uniforms.frontalMapGrid.value.set(frame.minZ, frame.maxY, frame.width * frame.step, frame.height * frame.step);
       // Separate collision and render meshes can have slightly different surfaces.

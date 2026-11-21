@@ -14,6 +14,7 @@ import { createNativeLoader, nativeExterior, nativeInterior } from "./native-mod
 
 import { createFrontalMapDisplay } from "./frontal-map-render.mjs";
 import { attachLoadingProgress } from "./loading-progress.mjs";
+import driveTuning from "../../data/test-drive-tuning.json" with { type: "json" };
 let loadProgress;
 async function boot() {
 const nativeRegistry = NATIVE_REGISTRY;
@@ -333,14 +334,17 @@ async function openModel() {
   loading.hidden = true;
   document.querySelector("#poster").hidden = true;
   function disposeModel(root) {
-    const mats = new Set(),
-      textures = new Set();
+    const mats = new Set();
     root.traverse((m) => {
       if (m.isMesh) {
         m.geometry.dispose();
         mats.add(m.material);
       }
     });
+    disposeMaterials(mats);
+  }
+  function disposeMaterials(mats) {
+    const textures = new Set();
     for (const m of mats) {
       for (const value of Object.values(m)) if (value?.isTexture) textures.add(value);
       m.dispose();
@@ -372,23 +376,30 @@ async function openModel() {
       driveButton.textContent = "正在准备试驾…";
       status.textContent = "正在准备 T‑80UD 试驾场…";
       let vehicle;
+      const materials = new Set();
       try {
         const { startTestDrive, driveRigFromNodes } = await import("./test-drive.mjs");
         await paint();
-        const rig = driveRigFromNodes(decoded.motion.metadata.nodes);
-        vehicle = nativeExterior(decoded, { ...nativeOptions, motion: true, sharedMaterials: activeModel, articulated: true });
+        const rig = driveRigFromNodes(decoded.exterior.metadata.nodes);
+        vehicle = nativeExterior(decoded, { ...nativeOptions, frontalMapDisplay: null, articulated: true });
+        vehicle.traverse(mesh => { if (mesh.isMesh) materials.add(mesh.material); });
         mainScheduler.cancel();
         effectScheduler.cancel();
-        driveSession = startTestDrive({ host: stage, vehicle, rig, onExit: () => {
+        const session = startTestDrive({ host: stage, vehicle, rig, tuning: driveTuning[targetId], onExit: () => {
+          driveSession.dispose();
           driveSession = null;
           status.textContent = "试驾已结束";
           driveButton.focus();
           draw();
           drawEffects();
         } });
+        driveSession = { dispose() { session.dispose(); disposeMaterials(materials); materials.clear(); } };
         vehicle = null;
       } catch (error) {
         vehicle?.traverse(mesh => { if (mesh.isMesh) mesh.geometry.dispose(); });
+        disposeMaterials(materials);
+        draw();
+        drawEffects();
         status.textContent = `试驾暂不可用：${error.message}`;
       } finally {
         driveButton.disabled = false;

@@ -55,3 +55,28 @@ test('native node ancestry keeps turret attachments and gun descendants apart', 
   assert.deepEqual(rig.gunPivot, [.99, 1.7, -.01]);
   assert.throws(() => driveRigFromNodes(nodes.map((node, i) => i === 2 ? { ...node, parent: 0 } : node)), /子节点/);
 });
+
+test('provided game display caps distinguish reverse and limit turret animation',()=>{
+  const a=createDriveState(),tuning={maxForwardKmh:36,maxReverseKmh:3.6,turretHorizontalDegS:15,turretVerticalDegS:3};
+  for(let i=0;i<1000;i++)stepDrive(a,{reverse:true},.05,tuning);
+  assert.equal(a.speed,-1);a.aimYaw=2;a.pitch=.3;const before=a.turretYaw,oldPitch=a.gunPitch;
+  stepDrive(a,{},.05,tuning);assert.ok(a.turretYaw-before<=15*Math.PI/180*.05+.00001);assert.ok(a.gunPitch-oldPitch<=3*Math.PI/180*.05+.00001);
+});
+
+test('separate wheel and track instances animate without mutating borrowed maps',async()=>{
+  const {inferTrackUvMotion}=await import('../../previews/protection-result/test-drive-tracks.mjs');
+  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,2,0,0,0,0,.04,2,0,.04],3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,0,.02,1,.02],2));geometry.setIndex([0,1,2,1,3,2]);
+  const inferred=inferTrackUvMotion(geometry);assert.equal(inferred.axis,'x');assert.equal(inferred.uvPerMeter,.5);
+  const source=new THREE.Group(),texture=new THREE.Texture(),material=new THREE.MeshStandardMaterial({map:texture});let sourceMapDisposes=0;texture.addEventListener('dispose',()=>sourceMapDisposes++);
+  const track=new THREE.Mesh(geometry,material);track.name='track_l';source.add(track);
+  const wheel=new THREE.Mesh(new THREE.BoxGeometry(.8,.8,.15),material);wheel.geometry.translate(1,.5,-1);wheel.name='wheel_l_01';source.add(wheel);
+  const rig=createTestDriveRig(source,{locomotion:[{name:'wheel_l_01',pivot:[1,.5,-1]}]});assert.deepEqual(rig.runningGear,{wheels:1,belts:1});
+  const state=createDriveState();state.leftTravel=1;state.rightTravel=-1;rig.animate(state);
+  const belt=rig.actor.getObjectByName('track_l');assert.notEqual(belt.material,material);assert.notEqual(belt.material.map,texture);assert.equal(texture.offset.x,0);assert.equal(belt.material.map.offset.x,.5);
+  const pivot=rig.actor.getObjectByName('wheel_l_01').parent;assert.ok(pivot.rotation.z<0);rig.dispose();assert.equal(sourceMapDisposes,0);
+});
+
+test('pivot turning counter-rotates tracks and pause freezes running-gear travel',()=>{
+  const state=createDriveState();stepDrive(state,{left:true},.05);assert.ok(state.leftTravel<0);assert.ok(state.rightTravel>0);
+  const before=[state.leftTravel,state.rightTravel];state.paused=true;stepDrive(state,{forward:true,right:true},.05);assert.deepEqual([state.leftTravel,state.rightTravel],before);
+});

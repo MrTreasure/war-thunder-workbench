@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import styles from './test-drive-style.mjs';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {inferTrackUvMotion} from './test-drive-tracks.mjs';
+import {createDriveAudio} from './test-drive-audio.mjs';
 import { createDriveState, stepDrive, lookDrive, classifyDriveNode, DRIVE_KEYS } from './test-drive-model.mjs';
 export { driveRigFromNodes } from './test-drive-model.mjs';
 
@@ -38,7 +41,24 @@ export function createTestDriveRig(vehicle, rig = {}) {
     else if (group === 'turret') { mesh.geometry.translate(-pivot.x,-pivot.y,-pivot.z); turret.add(mesh); }
     else hull.add(mesh);
   }
-  const geometry = new Set();
+  const moving = [], belts = [], privateMaterials = new Set(), privateTextures = new Set();
+  const nativeNodes = new Map((rig.locomotion ?? []).map(node=>[node.name,node]));
+  for(const {mesh} of entries) {
+    if(mesh.parent!==hull)continue;
+    if(/^track_[lr](?:_|$)/i.test(mesh.name)) {
+      // Clone the complete material/texture set: scrolling never changes the viewer's shared maps.
+      const source=mesh.material, material=source.clone();material.onBeforeCompile=source.onBeforeCompile;material.customProgramCacheKey=source.customProgramCacheKey;
+      for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap'])if(source[key]){const map=source[key].clone();map.wrapS=map.wrapT=THREE.RepeatWrapping;material[key]=map;privateTextures.add(map);}
+      mesh.material=material;privateMaterials.add(material);hull.remove(mesh);root.add(mesh);
+      belts.push({mesh,motion:inferTrackUvMotion(mesh.geometry),side:mesh.name.match(/(?:^|_)l(?:_|$)/i)?'left':'right',maps:[...privateTextures].filter(map=>Object.values(material).includes(map))});
+    } else if(/(?:^|_)(?:wheel|roller|sprocket|idler|drive_wheel)(?:_|$)/i.test(mesh.name) && !/spare|decor/i.test(mesh.name)) {
+      const node=nativeNodes.get(mesh.name);mesh.geometry.computeBoundingBox();const box=mesh.geometry.boundingBox;
+      const pivot=node?.pivot?new THREE.Vector3(...node.pivot):box.getCenter(new THREE.Vector3());
+      const wheel=new THREE.Group();wheel.position.copy(pivot);mesh.geometry.translate(-pivot.x,-pivot.y,-pivot.z);hull.remove(mesh);wheel.add(mesh);root.add(wheel);
+      moving.push({group:wheel,side:pivot.z<0?'left':'right',radius:Math.max(.12,(box.max.y-box.min.y)/2),mesh});
+    }
+  }
+  const geometry = new Set([...moving.map(item=>item.mesh.geometry),...belts.map(item=>item.mesh.geometry)]);
   for (const group of [hull, turret, gun]) {
     const batch = new Map();
     for (const object of [...group.children]) {
@@ -60,33 +80,45 @@ export function createTestDriveRig(vehicle, rig = {}) {
   const visual = new THREE.Group(); visual.rotation.y = rig.forwardYaw ?? -Math.PI / 2;
   visual.add(root); root.position.y = -box.min.y;
   const actor = new THREE.Group(); actor.add(visual);
-  return { actor, turret, gun, articulated: entries.some(entry => entry.group === 'turret'), estimated: !rig.turretPivot,
-    dispose() { geometry.forEach(g => g.dispose()); } };
+  return { actor, turret, gun, runningGear:{wheels:moving.length,belts:belts.length},
+    animate(state) {
+      for(const wheel of moving)wheel.group.rotation.z=-(wheel.side==='left'?state.leftTravel:state.rightTravel)/wheel.radius;
+      for(const belt of belts){const travel=belt.side==='left'?state.leftTravel:state.rightTravel;if(belt.motion)for(const map of belt.maps)map.offset[belt.motion.axis]=(travel*belt.motion.uvPerMeter)%1;}
+    }, articulated: entries.some(entry => entry.group === 'turret'), estimated: !rig.turretPivot,
+    dispose() { geometry.forEach(g => g.dispose());privateMaterials.forEach(m=>m.dispose());privateTextures.forEach(t=>t.dispose()); } };
 }
 
-export function startTestDrive({ host, vehicle, rig, onExit = () => {} }) {
+export function startTestDrive(options) {
+  const rollback=[];
+  try {const session=mountTestDrive({...options,rollback});rollback.length=0;return session;}
+  catch(error){for(const cleanup of rollback.reverse()){try{cleanup();}catch{}}throw error;}
+}
+function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollback }) {
   if (!host || !vehicle) throw Error('试驾需要场景容器和独立外观模型');
   const previousFocus = document.activeElement;
-  const shell = document.createElement('dialog'); shell.className = 'wt-test-drive'; shell.setAttribute('aria-label','T-80UD 娱乐试驾');
+  const shell = document.createElement('dialog'); shell.className = 'wt-test-drive'; shell.setAttribute('aria-label','T-80UD 娱乐试驾');rollback.push(()=>{if(shell.open)shell.close();shell.remove();});
   const style = document.createElement('style'); style.textContent = styles; shell.append(style);
   const hud = document.createElement('div'); hud.className = 'wt-drive-hud';
-  hud.innerHTML = `<div class="wt-drive-top"><div class="wt-drive-title"><small>ARCADE · TEST DRIVE</small>T-80UD / 试驾场</div><div class="wt-drive-actions"><button data-action="scope" aria-pressed="false">炮镜 V</button><button data-action="sound" aria-pressed="false">声音：关</button><button data-action="reset">重置 R</button><button data-action="pause">暂停 Esc</button><button data-action="exit">退出</button></div></div><div class="wt-drive-reticle" aria-hidden="true"></div><div class="wt-drive-status" role="status">点击场景开始 · 拖动鼠标观察 · V 切换炮镜</div><div class="wt-drive-bottom"><div class="wt-drive-readout"></div><div class="wt-drive-note">WASD 移动 · 拖动/锁定鼠标观察 · 按住 Shift 自由观察<br>空格开火 · V 炮镜 · R 重置 · Esc 暂停<br>靶车可重复挑战 · 音效可在右上角开启</div></div>`;
-  const scopeMask = document.createElement('div'); scopeMask.className = 'wt-drive-scope'; scopeMask.setAttribute('aria-hidden','true');
+  hud.innerHTML = `<div class="wt-drive-top"><div class="wt-drive-title"><small>ARCADE · TEST DRIVE</small>T-80UD / 试驾场</div><div class="wt-drive-actions"><button data-action="scope" aria-pressed="false">炮镜 V</button><button data-action="zoom" aria-pressed="false">变焦</button><button data-action="sound" aria-pressed="false">声音：关</button><button data-action="reset">重置 R</button><button data-action="pause">暂停 Esc</button><button data-action="exit">退出</button></div></div><div class="wt-drive-reticle" aria-hidden="true"></div><div class="wt-drive-status" role="status">点击场景开始 · 拖动鼠标观察 · V 切换炮镜</div><div class="wt-drive-bottom"><div class="wt-drive-readout"></div><div class="wt-drive-note">WASD 移动 · 拖动/锁定鼠标观察 · 按住 Shift 自由观察<br>空格开火 · V 炮镜 · R 重置 · Esc 暂停<br>游戏参数参考 Wiki RB 完全体 · 转向/加速为网页调参<br>原创合成声音，非游戏原声 · 炮镜为游戏视觉</div></div>`;
+  const scopeMask = document.createElement('div'); scopeMask.className = 'wt-drive-scope'; scopeMask.setAttribute('aria-hidden','true');scopeMask.innerHTML='<div class="wt-drive-optic"><i></i><b></b><span>OPTIC · GAME VIEW</span></div>';
   const touch = document.createElement('div'); touch.className = 'wt-drive-touch';
   touch.innerHTML = '<div class="wt-drive-pad" role="group" aria-label="拖动摇杆移动"></div><button class="wt-drive-fire" aria-label="游戏开火">开火</button><button class="wt-drive-touch-scope">炮镜</button>';
   shell.append(scopeMask,hud,touch);
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  let actorRig;
-  try { actorRig = createTestDriveRig(vehicle, rig); }
-  catch (error) { renderer.dispose(); renderer.forceContextLoss(); throw error; }
+  const renderer = new THREE.WebGLRenderer({ antialias: true });rollback.push(()=>{renderer.dispose();renderer.forceContextLoss();});
+  const actorRig = createTestDriveRig(vehicle, rig);
+  rollback.push(()=>actorRig.dispose());
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x53665b); renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  const canvas = renderer.domElement; canvas.tabIndex = 0; canvas.setAttribute('aria-label','试驾游戏画面，WASD 移动，空格开火，V 炮镜，Escape 暂停'); shell.prepend(canvas); host.append(shell); shell.showModal();
-  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x53665b,45,150);
+  const canvas = renderer.domElement; canvas.tabIndex = 0; canvas.setAttribute('aria-label','试驾游戏画面，WASD 移动，空格开火，V 炮镜，Escape 暂停'); shell.prepend(canvas);
+  const scene = new THREE.Scene();
+  const room=new RoomEnvironment();let pmrem,environment;
+  try{pmrem=new THREE.PMREMGenerator(renderer);environment=pmrem.fromScene(room,.04);}finally{room.dispose();pmrem?.dispose();}
+  rollback.push(()=>environment.dispose());scene.environment=environment.texture;scene.environmentIntensity=.65;renderer.toneMappingExposure=.92;
+  scene.fog = new THREE.Fog(0x53665b,45,150);
   const camera = new THREE.PerspectiveCamera(58,1,0.1,220);
-  scene.add(new THREE.HemisphereLight(0xe4efdf,0x384834,2.3));
-  const sun = new THREE.DirectionalLight(0xffebc0,2.5); sun.position.set(20,35,-10); scene.add(sun,actorRig.actor);
-  const owned = [], materials = [];
+  scene.add(new THREE.HemisphereLight(0xc9d6df,0x41423c,.65));
+  const sun = new THREE.DirectionalLight(0xffefd8,2.3); sun.position.set(20,35,-10); scene.add(sun,actorRig.actor);
+  const owned = [], materials = [];rollback.push(()=>{new Set(owned).forEach(g=>g.dispose());new Set(materials).forEach(m=>m.dispose());});
   function mesh(geometry, material, parent = scene) { owned.push(geometry); materials.push(material); const object = new THREE.Mesh(geometry,material); parent.add(object); return object; }
   const ground = mesh(new THREE.PlaneGeometry(170,170),new THREE.MeshStandardMaterial({color:0x526047,roughness:1})); ground.rotation.x=-Math.PI/2; ground.position.y=-0.02;
   const grid = new THREE.GridHelper(150,30,0x8b9479,0x647459); scene.add(grid); owned.push(grid.geometry); materials.push(grid.material);
@@ -117,24 +149,20 @@ export function startTestDrive({ host, vehicle, rig, onExit = () => {} }) {
   const state = createDriveState(), keys = new Set(), pointers = new Map();
   const readout = hud.querySelector('.wt-drive-readout'), status = hud.querySelector('.wt-drive-status');
   const scopeButton = hud.querySelector('[data-action=scope]'), soundButton = hud.querySelector('[data-action=sound]'), pauseButton = hud.querySelector('[data-action=pause]');
-  const abort = new AbortController(), listen = (target,event,fn,options={}) => target.addEventListener(event,fn,{...options,signal:abort.signal});
+  const abort = new AbortController();rollback.push(()=>abort.abort());const listen = (target,event,fn,options={}) => target.addEventListener(event,fn,{...options,signal:abort.signal});
   let disposed=false, requestFrame=true, frame=0, last=performance.now(), freeYaw=0, freePitch=0, flashTime=0, hudTime=0, audio=null, muted=true, pad=null, wasLocked=false;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const direction = new THREE.Vector3(), desired = new THREE.Vector3(), focus = new THREE.Vector3(), ray = new THREE.Raycaster();
   function note(text) { status.textContent=text; }
   function clearInput() { keys.clear(); for(const id of pointers.keys()){try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);}catch{}} pointers.clear(); if(pad){try{padElement.releasePointerCapture(pad.id);}catch{}} pad=null; freeYaw=0; freePitch=0; }
   function exitLock() { if(document.pointerLockElement===canvas) document.exitPointerLock(); }
-  function pause(value=true) { state.paused=value; clearInput(); if(value) exitLock(); pauseButton.textContent=value?'继续':'暂停 Esc'; note(value?'已暂停 · 点击继续':'WASD 移动 · 空格开火 · V 炮镜'); if(audio) { if(value) audio.context.suspend().catch(()=>{}); else if(!muted) audio.context.resume().catch(()=>{}); } }
+  function pause(value=true) { state.paused=value; clearInput(); if(value) exitLock(); pauseButton.textContent=value?'继续':'暂停 Esc'; note(value?'已暂停 · 点击继续':'WASD 移动 · 空格开火 · V 炮镜'); audio?.setActive(!value&&!muted); }
   function setScope() { requestFrame = true; state.scope=!state.scope; shell.dataset.scope=String(state.scope); scopeButton.setAttribute('aria-pressed',String(state.scope)); }
   function sound() {
     muted=!muted;
-    if(!muted && !audio) {
-      const Context=window.AudioContext || window.webkitAudioContext;
-      if(!Context) { muted=true; note('此浏览器不支持合成音效'); return; }
-      try { const context = new Context(), oscillator=context.createOscillator(), gain=context.createGain(); oscillator.type='triangle'; oscillator.frequency.value=38; gain.gain.value=.035; oscillator.connect(gain).connect(context.destination); oscillator.start(); audio={context,oscillator,gain,voices:new Set()}; } catch { muted=true; note('音频设备暂不可用'); return; }
-    }
-    if(audio) { if(muted || state.paused) audio.context.suspend().catch(()=>{}); else audio.context.resume().catch(()=>{}); }
-    soundButton.textContent=muted?'声音：关':'声音：开'; soundButton.setAttribute('aria-pressed',String(!muted));
+    if(!muted&&!audio){try{audio=createDriveAudio();}catch{muted=true;note('合成音频设备暂不可用');}}
+    audio?.setActive(!muted&&!state.paused);
+    soundButton.textContent=muted?'声音：关':'合成声音：开';soundButton.setAttribute('aria-pressed',String(!muted));
   }
   function fire() {
     if(state.paused || state.cooldown>0) return;
@@ -144,13 +172,11 @@ export function startTestDrive({ host, vehicle, rig, onExit = () => {} }) {
     if(hit && hit.distance<110) { hit.object.userData.hits++; hit.object.userData.flash=.4; state.hits++; note(hit.object.userData.hits>=3?'靶车击毁 · 数秒后重置':'命中靶车'); }
     else note('未命中靶车');
     flash.position.copy(actorRig.actor.position).add(new THREE.Vector3(Math.sin(state.yaw+state.turretYaw)*3.8,1.8,Math.cos(state.yaw+state.turretYaw)*3.8));
-    if(audio && !muted) {
-      const o=audio.context.createOscillator(), g=audio.context.createGain(), now=audio.context.currentTime;
-      audio.voices.add(o); o.onended=()=>{o.disconnect();g.disconnect();audio?.voices.delete(o);}; o.type='sawtooth'; o.frequency.setValueAtTime(100,now);o.frequency.exponentialRampToValueAtTime(25,now+.15);g.gain.setValueAtTime(.12,now);g.gain.exponentialRampToValueAtTime(.001,now+.18);o.connect(g).connect(audio.context.destination);o.start();o.stop(now+.2);
-    }
+    if(!muted)audio?.shot();
   }
-  function reset() { Object.assign(state,createDriveState()); clearInput(); shell.dataset.scope='false'; scopeButton.setAttribute('aria-pressed','false'); targets.forEach(t=>{t.visible=true;t.scale.setScalar(1);t.userData.hits=0;t.userData.flash=0;t.userData.reset=0;}); pause(false); }
-  listen(hud,'click',event=>{const action=event.target.closest('[data-action]')?.dataset.action;if(action==='exit') { dispose(); onExit(); } if(action==='reset') reset(); if(action==='scope') setScope(); if(action==='pause') pause(!state.paused); if(action==='sound') sound(); if(action && action!=='exit' && !state.paused)canvas.focus();});
+
+  function reset() { Object.assign(state,createDriveState()); clearInput(); shell.dataset.scope='false'; scopeButton.setAttribute('aria-pressed','false');hud.querySelector('[data-action=zoom]').setAttribute('aria-pressed','false'); targets.forEach(t=>{t.visible=true;t.scale.setScalar(1);t.userData.hits=0;t.userData.flash=0;t.userData.reset=0;}); pause(false); }
+  listen(hud,'click',event=>{const action=event.target.closest('[data-action]')?.dataset.action;if(action==='exit') { dispose(); onExit(); } if(action==='reset') reset(); if(action==='scope') setScope(); if(action==='zoom'){state.zoomed=!state.zoomed;event.target.setAttribute('aria-pressed',String(state.zoomed));requestFrame=true;} if(action==='pause') pause(!state.paused); if(action==='sound') sound(); if(action && action!=='exit' && !state.paused)canvas.focus();});
   listen(touch.querySelector('.wt-drive-fire'),'pointerdown',event=>{event.preventDefault();fire();});
   listen(touch.querySelector('.wt-drive-touch-scope'),'click',setScope);
   listen(canvas,'dblclick',()=>{if(!state.paused) {try {canvas.requestPointerLock?.()?.catch(()=>note('鼠标锁定不可用，可拖动画面观察'));} catch {note('可拖动画面观察');}}});
@@ -183,34 +209,36 @@ export function startTestDrive({ host, vehicle, rig, onExit = () => {} }) {
   listen(window,'blur',()=>pause());
   listen(document,'visibilitychange',()=>{if(document.hidden)pause();});
   listen(document,'pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;if(wasLocked&&!locked)pause();wasLocked=locked;});
+  listen(canvas,'wheel',event=>{if(state.scope){event.preventDefault();state.zoomed=event.deltaY<0;requestFrame=true;}},{passive:false});
   listen(canvas,'contextmenu',event=>event.preventDefault());
-  const resize=new ResizeObserver(()=>{const w=Math.max(1,shell.clientWidth),h=Math.max(1,shell.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();requestFrame=true;});resize.observe(shell);
+  const resize=new ResizeObserver(()=>{const w=Math.max(1,shell.clientWidth),h=Math.max(1,shell.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();requestFrame=true;});resize.observe(shell);rollback.push(()=>resize.disconnect());
   function tick(now) {
     if(disposed)return;
     const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
-    stepDrive(state,{forward:keys.has('KeyW')||(pad?.dy<-.2),reverse:keys.has('KeyS')||(pad?.dy>.2),left:keys.has('KeyA')||(pad?.dx<-.2),right:keys.has('KeyD')||(pad?.dx>.2)},dt);
-    actorRig.actor.visible=!state.scope;actorRig.actor.position.set(state.x,0,state.z);actorRig.actor.rotation.y=state.yaw;actorRig.turret.rotation.y=state.turretYaw;actorRig.gun.rotation.z=-state.pitch;
+    stepDrive(state,{forward:keys.has('KeyW')||(pad?.dy<-.2),reverse:keys.has('KeyS')||(pad?.dy>.2),left:keys.has('KeyA')||(pad?.dx<-.2),right:keys.has('KeyD')||(pad?.dx>.2)},dt,tuning);
+    actorRig.actor.visible=!state.scope;actorRig.actor.position.set(state.x,0,state.z);actorRig.actor.rotation.y=state.yaw;actorRig.turret.rotation.y=state.turretYaw;actorRig.gun.rotation.z=-state.gunPitch;actorRig.animate(state);
     if(!(keys.has('ShiftLeft')||keys.has('ShiftRight'))) {const k=1-Math.exp(-dt*7);freeYaw*=1-k;freePitch*=1-k;}
-    const yaw=state.aimYaw+freeYaw,pitch=state.pitch+freePitch;
+    const yaw=state.scope?state.yaw+state.turretYaw:state.aimYaw+freeYaw,pitch=state.scope?state.gunPitch:state.pitch+freePitch;
     direction.set(Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
     focus.set(state.x,2,state.z);
     if(state.scope) {desired.copy(focus).addScaledVector(direction,3.9);desired.y=Math.max(.7,desired.y);}
     else {desired.copy(focus).addScaledVector(direction,-10);desired.y=Math.max(2,desired.y+3);}
-    const smooth=reduced?1:1-Math.exp(-dt*9);camera.position.lerp(desired,smooth);camera.fov=THREE.MathUtils.lerp(camera.fov,state.scope?30:58,smooth);camera.updateProjectionMatrix();camera.lookAt(focus.clone().addScaledVector(direction,25));
+    const smooth=reduced?1:1-Math.exp(-dt*9);camera.position.lerp(desired,smooth);camera.fov=THREE.MathUtils.lerp(camera.fov,state.scope?(state.zoomed?14:26):58,smooth);camera.updateProjectionMatrix();camera.lookAt(focus.clone().addScaledVector(direction,25));
     if(!state.paused){flashTime=Math.max(0,flashTime-dt);for(const target of targets){target.userData.flash=Math.max(0,target.userData.flash-dt);target.userData.paint.emissive.setHex(target.userData.flash?0x8b4a12:0);if(target.userData.hits>=3){target.userData.reset=(target.userData.reset||0)+dt;target.scale.y=Math.max(.12,target.scale.y-dt*2);if(target.userData.reset>4){target.scale.setScalar(1);target.userData.hits=0;target.userData.reset=0;}}}}
     flash.visible=flashTime>0&&!reduced;
-    if(audio&&!muted){audio.oscillator.frequency.value=38+Math.abs(state.speed)*5;audio.gain.gain.value=state.paused?0:.025+Math.abs(state.speed)*.004;}
-    if(now-hudTime>100){hudTime=now;readout.textContent=`${state.scope?'炮镜':'第三人称'} · 游戏速度 ${Math.abs(state.speed).toFixed(1)} / 8\n命中 ${state.hits} · 发射 ${state.shots} · ${state.cooldown>0?'冷却中':'就绪'}`;}
+    if(audio&&!muted&&!state.paused)audio.update(state.speed,state.turnRate,now);
+    if(now-hudTime>100){hudTime=now;readout.textContent=`${state.scope?'炮镜':'第三人称'} · ${state.speed<-.1?'倒车':'前进'} ${Math.abs(state.speed*3.6).toFixed(0)} km/h\n命中 ${state.hits} · 发射 ${state.shots} · ${state.cooldown>0?'冷却中':'就绪'}`;}
     if (!state.paused || requestFrame || camera.position.distanceToSquared(desired) > 0.002) renderer.render(scene,camera);
     requestFrame = false;
     frame=requestAnimationFrame(tick);
   }
   function dispose() {
     if(disposed)return;disposed=true;cancelAnimationFrame(frame);abort.abort();resize.disconnect();exitLock();clearInput();
-    if(audio){for(const voice of audio.voices){try{voice.stop();}catch{}voice.disconnect();}audio.oscillator.stop();audio.oscillator.disconnect();audio.gain.disconnect();audio.context.close().catch(()=>{});audio=null;}
-    actorRig.dispose();new Set(owned).forEach(g=>g.dispose());new Set(materials).forEach(m=>m.dispose());renderer.dispose();renderer.forceContextLoss();shell.close();shell.remove();if(previousFocus instanceof HTMLElement && previousFocus.isConnected)previousFocus.focus();
+    audio?.dispose();audio=null;
+    actorRig.dispose();environment.dispose();new Set(owned).forEach(g=>g.dispose());new Set(materials).forEach(m=>m.dispose());renderer.dispose();renderer.forceContextLoss();shell.close();shell.remove();if(previousFocus instanceof HTMLElement && previousFocus.isConnected)previousFocus.focus();
   }
-  note(actorRig.articulated?`试驾首版 · ${actorRig.estimated?'炮塔中心为视觉估计':'已配置视觉炮塔中心'} · 双击锁定鼠标`:'当前模型未识别炮塔节点，暂显示车体驾驶');
+  host.append(shell);shell.showModal();
+  note(actorRig.articulated?`试驾场 · ${actorRig.estimated?'炮塔中心为视觉估计':'已配置视觉炮塔中心'} · 双击锁定鼠标`:'当前模型未识别炮塔节点，暂显示车体驾驶');
   camera.position.set(0,5,-10);canvas.focus();frame=requestAnimationFrame(tick);
   return {dispose,pause,reset,state};
 }
