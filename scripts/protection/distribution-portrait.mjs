@@ -4,8 +4,8 @@ import { nativeExterior } from "../../previews/protection-result/native-models.j
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.setClearColor(0x242e32);
-const [width, height] = [768, 576];
-renderer.setSize(width, height, false);
+const defaultSize = [768, 576];
+renderer.setSize(...defaultSize, false);
 const scene = new THREE.Scene();
 const key = new THREE.DirectionalLight(0xffedcc, 1.8);
 key.position.set(7, 9, 6);
@@ -71,13 +71,13 @@ function addLayers(shader, camo, ao, opaque) {
       ${opaque ? "diffuseColor.a = 1.0;" : ""}`);
 }
 
-function portraitPixels() {
+function portraitPixels(width, height) {
   const gl = renderer.getContext(), rgba = new Uint8Array(width * height * 4);
   gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
   return rgba;
 }
 
-function auditLower(neutral, painted, lower, sampling, mask) {
+function auditLower(neutral, painted, lower, sampling, mask, width, height) {
   let considered = 0, visiblyGreen = 0, offMaskChanged = 0;
   for (let y = lower.top; y < lower.bottom; y++) for (let x = lower.left; x < lower.right; x++) {
     const opacity = mask[y * sampling.width + x];
@@ -98,6 +98,8 @@ function auditLower(neutral, painted, lower, sampling, mask) {
 
 // Match the sampler's orthographic projection. The exterior decoder mirrors Z.
 window.renderDistribution = async (target, resources, sampling, mask, { precise88A, lower }) => {
+  const [width, height] = sampling.nativeGrid ? [sampling.width, sampling.height] : defaultSize;
+  renderer.setSize(width, height, false);
   const decoded = await exterior(target, resources, precise88A);
   if (!decoded.materials.some(material => material.color)) throw Error("Vehicle does not have decoded textures");
   const detailAudit = precise88A ? {} : null;
@@ -115,7 +117,7 @@ window.renderDistribution = async (target, resources, sampling, mask, { precise8
   camera.position.set(rayStartXMetres, y, z);
   camera.lookAt(rayStartXMetres - 1, y, z);
   const texture = new THREE.DataTexture(new Uint8Array(mask), sampling.width, sampling.height, THREE.RedFormat);
-  texture.magFilter = precise88A ? THREE.NearestFilter : THREE.LinearFilter;
+  texture.magFilter = precise88A || sampling.nativeGrid ? THREE.NearestFilter : THREE.LinearFilter;
   texture.needsUpdate = true;
   const materials = new Set(), textures = new Set();
   const layers = new Map(decoded.materials.map(material => [material.name, material]));
@@ -160,11 +162,11 @@ window.renderDistribution = async (target, resources, sampling, mask, { precise8
   try {
     renderer.render(scene, camera);
     if (lower) {
-      const neutral = portraitPixels();
+      const neutral = portraitPixels(width, height);
       strengths.value = 1;
       for (const material of materials) material.needsUpdate = true;
       renderer.render(scene, camera);
-      detailAudit.lowerHull = auditLower(neutral, portraitPixels(), lower, sampling, mask);
+      detailAudit.lowerHull = auditLower(neutral, portraitPixels(width, height), lower, sampling, mask, width, height);
     }
     return { image: renderer.domElement.toDataURL(precise88A ? "image/png" : "image/webp", 0.91).split(",")[1], box: new THREE.Box3().setFromObject(model), triangles: renderer.info.render.triangles, detailAudit };
   } finally {

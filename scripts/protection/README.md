@@ -83,3 +83,22 @@ jobs finish, merge them with `merge-green-reconstruction.mjs <output> <shard...>
 and run the data checker. The merger rejects overlapping results and incomplete
 shards. `WT_GREEN_WIDTH` / `WT_GREEN_HEIGHT` can explicitly change real sampling;
 the viewer always reports the stored dimensions, rather than display dimensions.
+
+For a repeatable precision check, set `WT_GREEN_TARGETS` to a comma-separated
+selection, `WT_GREEN_MATCH` to the earlier sample manifest, and use
+`WT_NATIVE_RESOURCES` instead of `WT_NATIVE_CLIENT` when the verified native
+packs already exist in a local hashed resource directory. The pinned case is
+rejected if its vehicle data, collision resource, attacker, ammunition or
+range changes. Set `WT_GREEN_NATIVE_GRID=1 WT_GREEN_WIDTH=768 WT_GREEN_HEIGHT=576`
+for a 3× resample of the usual 256×192 viewport; each stored pixel is a ray
+verdict rather than a scaled coarse cell. This is an offline job; keep it to
+one worker when trying a more expensive grid.
+
+Run `node scripts/protection/compare-distribution-rasters.mjs <baseline-dir>
+<detailed-dir> <vehicle-id>` to compare the same physical viewport and ballistics.
+The audit rejects changes at the shared ray centers and counts newly resolved
+subpixel differences separately. A passing audit verifies sampling and
+alignment only; it does not establish equivalence with the game. The optional
+portrait renderer uses the detailed rays directly without a patch budget or a
+vehicle-specific marking window. Native-grid diagnostic portraits are excluded
+from the public shell. Keep diagnostic rasters and their manifest private.

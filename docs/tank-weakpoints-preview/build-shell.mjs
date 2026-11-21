@@ -34,7 +34,7 @@ if (process.env.WT_DISTRIBUTION_PORTRAITS && process.env.WT_GREEN_RECONSTRUCTION
   const manifest = JSON.parse(await readFile(resolve(process.env.WT_GREEN_RECONSTRUCTION, "manifest.json"), "utf8"));
   if (manifest.kind !== "local-reconstruction" || manifest.records.length + manifest.pending.length !== manifest.originalGreenGap) throw Error("Incomplete sampling batch");
   for (const r of manifest.records) {
-    if (Object.hasOwn(nativeCaptureOnly, r.modelId)) continue;
+    if (r.sampling.nativeGrid || Object.hasOwn(nativeCaptureOnly, r.modelId)) continue;
     const portrait = portraits[r.modelId];
     if (!portrait) continue;
     const { width, height } = r.sampling;

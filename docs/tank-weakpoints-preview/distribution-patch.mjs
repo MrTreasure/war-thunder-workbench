@@ -1,10 +1,18 @@
 import { execFileSync } from "node:child_process";
 
-export function readDistribution(bytes, { width, height }, expected) {
-  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 4 || height < 4 || width * height > 262144)
+export function readDistribution(bytes, { width, height, nativeGrid }, expected) {
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 4 || height < 4 || width * height > (nativeGrid ? 1048576 : 262144))
     throw Error("Invalid distribution dimensions");
+  if (nativeGrid) {
+    const metadata = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-f", "webp_pipe", "-i", "pipe:0",
+      "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "json"],
+    { input: bytes, maxBuffer: 4096 }));
+    if (metadata.streams?.[0]?.width !== width || metadata.streams?.[0]?.height !== height)
+      throw Error("Native raster dimensions differ from the sample grid");
+  }
   const rgb = execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-threads", "1", "-f", "webp_pipe", "-i", "pipe:0",
-    "-vf", `scale=${width}:${height}:flags=neighbor`, "-threads", "1", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"],
+    ...(nativeGrid ? [] : ["-vf", `scale=${width}:${height}:flags=neighbor`]),
+    "-threads", "1", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"],
   { input: bytes, maxBuffer: width * height * 3 + 4096 });
   if (rgb.length !== width * height * 3) throw Error("Incomplete distribution raster");
   const colors = [0x12191d, 0x41ff18, 0xff3b28, 0xa9b9c8];
@@ -99,8 +107,18 @@ export function distributionPatch(values, width, height) {
 // Pixels retain their source verdict; the window adds no new simulation results.
 export function distributionPortraitMask(record, values) {
   const { width, height } = record.sampling;
-  const result = distributionPatch(values, width, height);
   const precise88A = record.modelId === "cn_ztz_88a";
+  if (record.sampling.nativeGrid) {
+    let marked = 0;
+    const mask = Uint8Array.from(values, code => {
+      if (code !== 1) return 0;
+      marked++;
+      return 255;
+    });
+    // Exact-sample diagnostic: don't promote unknown/stopped pixels or invent a box around a part.
+    return { mask, marked, precise88A, lower: null };
+  }
+  const result = distributionPatch(values, width, height);
   if (!precise88A || width !== 256 || height !== 192 ||
       record.imageSHA256 !== "b3464255ed27cabd9a8b07cc062276be40ed747b8c65cd8eb4b5245a83889be0") {
     return { ...result, precise88A, lower: null };
