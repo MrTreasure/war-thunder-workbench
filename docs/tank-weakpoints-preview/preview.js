@@ -80,11 +80,12 @@ function localGreen(model) { return typeof LOCAL_GREEN === "object" ? LOCAL_GREE
 function hasDistributionRegion(view) { return view?.kind === "game-capture" || view?.marked > 0; }
 function hasLocalGreen(model) { return hasDistributionRegion(localGreen(model)); }
 function defaultView(model) {
-  if (localGreen(model)?.kind === "game-capture") return distributionView;
+  const capture = localGreen(model);
+  if (hasDistributionRegion(capture)) return distributionView;
   const approved = coverage(model).status === "region" && coverage(model).viewIds?.[0];
   if (approved === "main" && (model.imageUrl || model.rawUrl)) return null;
   if (approved && model.protectionEvidence?.some(item => item.id === approved && item.imageUrl)) return approved;
-  if (localGreen(model)?.marked || (localGreen(model) && !model.imageUrl && !model.rawUrl)) return distributionView;
+  if (["distribution", "neutral-exterior"].includes(capture?.kind) || (capture && !model.imageUrl && !model.rawUrl)) return distributionView;
   return model.defaultEvidenceId || null;
 }
 function hasGreen(model) { return coverage(model).status === "region" || hasLocalGreen(model); }
@@ -211,6 +212,8 @@ function render() {
   const local = localGreen(model);
   const distribution = evidenceId === distributionView && local;
   const gameCapture = distribution && local.kind === "game-capture";
+  const neutralCapture = distribution && local.kind === "neutral-exterior";
+  const recaptured = neutralCapture || (distribution && local.kind === "distribution");
   const region = hasDistributionRegion(distribution);
   const evidence = selectedEvidence(model);
   const exterior = !distribution && !evidence?.imageUrl && !model.imageUrl && !model.rawUrl ? model.vehicleCard.imageFallback : null;
@@ -224,8 +227,8 @@ function render() {
   const protectionPreview = model.mainViewKind === "protection-preview";
   const armorLayout = model.mainViewKind === "armor-layout";
   const imageViews = $("image-views");
-  const views = [{ id: null, label: !model.imageUrl && !model.rawUrl ? "载具外观" : authorDiagram ? "作者防护示意" : protectionPreview ? "单点防护预览" : armorLayout ? "装甲布局" : model.mainViewKind === "protection-analysis" ? "防护分析" : "外观与标注" }, ...(model.protectionEvidence || [])];
-  if (hasDistributionRegion(local) || (local && !model.imageUrl && !model.rawUrl)) views.unshift({ id: distributionView, label: local.kind === "game-capture" ? "防御分布图" : local.marked ? "局部防护" : "正面外观" });
+  const views = [...((model.imageUrl || model.rawUrl || !local?.image) ? [{ id: null, label: !model.imageUrl && !model.rawUrl ? "载具外观" : authorDiagram ? "作者防护示意" : protectionPreview ? "单点防护预览" : armorLayout ? "装甲布局" : model.mainViewKind === "protection-analysis" ? "防护分析" : "外观与标注" }] : []), ...(model.protectionEvidence || [])];
+  if (hasDistributionRegion(local) || ["distribution", "neutral-exterior"].includes(local?.kind) || (local && !model.imageUrl && !model.rawUrl)) views.unshift({ id: distributionView, label: ["game-capture", "distribution"].includes(local.kind) ? "防御分布图" : local.marked ? "局部防护" : "正面外观" });
   imageViews.hidden = views.length < 2;
   imageViews.replaceChildren(...views.map((view) => {
     const button = element("button", view.label);
@@ -331,9 +334,9 @@ function render() {
   $("toggle-original").hidden = !!distribution || analysisExcerpt || !!evidence || !(model.imageUrl && model.rawUrl) || model.imageUrl === model.rawUrl || fullFrameView;
   $("toggle-original").textContent = original ? "返回标注图" : "查看完整高清图";
   $("toggle-original").setAttribute("aria-pressed", String(original));
-  $("evidence-full").hidden = !evidence && !gameCapture;
+  $("evidence-full").hidden = !evidence && !gameCapture && !recaptured;
   $("evidence-full").textContent = analysisExcerpt ? "打开高清节选 ↗" : "打开高清原帧 ↗";
-  if (gameCapture) {
+  if (gameCapture || recaptured) {
     $("evidence-full").textContent = "打开高清图 ↗";
     $("evidence-full").href = local.image;
   } else if (evidence) $("evidence-full").href = evidence.rawUrl || evidence.imageUrl;
@@ -347,7 +350,7 @@ function render() {
       const swatch = element("span", undefined, "distribution-swatch");
       swatch.setAttribute("aria-hidden", "true");
       $("figure-caption").replaceChildren(swatch, element("strong", gameCapture ? "绿色：游戏判为有效的区域" : "绿色：示例可穿区域"), " · ", `${local.attacker.name} / ${local.ammo.name} · ${local.ammo.distanceM} 米 · 正面。未着色区域不表示无法击穿。`);
-    } else $("figure-caption").textContent = "当前条件下未标示局部绿区。";
+    } else $("figure-caption").textContent = neutralCapture ? "正面外观" : "当前条件下未标示局部绿区。";
   } else if (exterior) $("figure-caption").textContent = "载具外观";
   $("pins").hidden = Boolean(exterior || distribution) || showRaw || !imageUrl;
   $("pins").replaceChildren();

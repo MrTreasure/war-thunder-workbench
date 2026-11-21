@@ -300,6 +300,10 @@
   margin-right: 6px;
   color: #b6a78b;
 }
+.wt-game-pack-price.is-availability small {
+  font-size: 12px;
+  margin-right: 0;
+}
 .canvas .node.is-group > .wt-game-card::before {
   content: "";
   position: absolute;
@@ -744,11 +748,8 @@
 /* Read-only vehicle links retain the shared game tile appearance. */
 a.vehicle-card.wt-game-card { color: inherit; text-decoration: none; cursor: pointer; }
 
-/* Optional country identity inside the shared card, used by vehicle comparisons. */
-.vehicle-card.wt-game-card > .wt-game-card-country { position:absolute; left:5px; top:8px; z-index:4; display:flex; align-items:center; gap:4px; max-width:66px; padding:2px 3px; color:var(--wt-ink); background:var(--wt-panel); font:400 10px/1.2 var(--wt-sans); }
-.wt-game-card-country > img { width:20px; height:14px; min-width:20px; max-width:20px; min-height:14px; max-height:14px; object-fit:contain; flex:none; }
-.wt-game-card-country > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.vehicle-card.wt-game-card[data-country] > .unit-name { max-width:calc(100% - 78px); }
+/* Country identity shares the bottom-right caption with rank. */
+
 
 :root { color-scheme: dark; --wt-page:#13191d; --wt-panel:#1a2329; --wt-raised:#222e36; --wt-ink:#f0eee6; --wt-muted:#a9b5bc; --wt-line:#37474f; --wt-strong-line:#59656b; --wt-gold:#e4c477; }
 @font-face {
@@ -1014,6 +1015,15 @@ body[data-embedded="true"] { min-height:0; background:transparent; }
 body[data-embedded="true"] > .shell-header, body[data-embedded="true"] > footer { display:none; }
 body[data-embedded="true"] main { padding-top:20px; }
 
+.protection-analysis-entry{margin-top:10px;width:100%;min-height:40px;border:1px solid #a48b57;background:#332f24;color:#ecd5a1;font:inherit;cursor:pointer}.protection-analysis-entry:enabled:hover{background:#49412e}.protection-analysis-entry:focus-visible{outline:2px solid #e4bd81;outline-offset:3px}
+
+.protection-analysis-entry{display:flex;align-items:center;justify-content:center;gap:8px}
+.protection-analysis-entry:disabled{cursor:wait;opacity:.8}
+.analysis-entry-spinner{display:none;width:1em;height:1em;border:2px solid #a48b5770;border-top-color:currentColor;border-radius:50%;flex:none}
+.protection-analysis-entry[aria-busy="true"] .analysis-entry-spinner{display:block;animation:analysis-entry-spin .75s linear infinite}
+@keyframes analysis-entry-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.protection-analysis-entry[aria-busy="true"] .analysis-entry-spinner{animation:none}}
+
 /* All routes reuse bootAppearance's verified image and crop position. */
 .workbench-layout {
   --wt-workbench-background-image:
@@ -1035,5 +1045,3 @@ body[data-embedded="true"] main { padding-top:20px; }
 .workbench-content .lineup-page {
   background-color: transparent;
 }
-
-.protection-analysis-entry{margin-top:10px;width:100%;min-height:40px;border:1px solid #a48b57;background:#332f24;color:#ecd5a1;font:inherit;cursor:pointer}.protection-analysis-entry:hover{background:#49412e}.protection-analysis-entry:focus-visible{outline:2px solid #e4bd81;outline-offset:3px}
