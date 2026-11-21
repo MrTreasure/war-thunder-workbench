@@ -6,27 +6,22 @@ import presentation from "../../data/protection-presentation.json" with { type: 
 // transform before merging; never apply this to an animated/articulated model.
 export function batchExterior(root) {
   root.updateMatrixWorld(true);
-  const batches = new Map(), tracks = new Map(), originals = [];
+  const batches = new Map(), originals = [];
   root.traverse((mesh) => {
     if (!mesh.isMesh) return;
     if (Array.isArray(mesh.material)) throw Error("Unexpected exterior material array");
     const geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
-    const target = mesh.userData.frontalTrack === true ? tracks : batches;
-    const group = target.get(mesh.material) ?? [];
+    const group = batches.get(mesh.material) ?? [];
     group.push(geometry);
-    target.set(mesh.material, group);
+    batches.set(mesh.material, group);
     originals.push(mesh);
   });
   const result = new THREE.Group();
-  for (const [source, frontalTrack] of [[batches, false], [tracks, true]]) {
-    for (const [material, geometries] of source) {
-      const merged = mergeGeometries(geometries, false);
-      if (!merged) throw Error("Exterior batching failed");
-      const mesh = new THREE.Mesh(merged, material);
-      if (frontalTrack) mesh.userData.frontalTrack = true;
-      result.add(mesh);
-      geometries.forEach((g) => g.dispose());
-    }
+  for (const [material, geometries] of batches) {
+    const merged = mergeGeometries(geometries, false);
+    if (!merged) throw Error("Exterior batching failed");
+    result.add(new THREE.Mesh(merged, material));
+    geometries.forEach((g) => g.dispose());
   }
   originals.forEach((m) => m.geometry.dispose());
   return result;

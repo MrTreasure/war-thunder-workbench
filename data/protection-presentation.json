@@ -8,6 +8,13 @@
     "cannon_breech": { "label": "炮闩", "color": "#a1a9cd" },
     "equipment_body_turret": { "label": "内部设备", "color": "#a4b1b7" }
   },
+  "frontalFenderMasks": {
+    "cn_ztz_88a": {
+      "nodes": ["ex_decor_body_l_02", "ex_decor_body_r_02", "ex_armor_body_l_01", "ex_armor_body_r_01"],
+      "bodyNode": "@root",
+      "bodyLip": { "minX": 2.43, "minY": 0.94, "maxY": 1.35, "minAbsZ": 0.925 }
+    }
+  },
   "materials": {
     "RHA_tank_modern": "现代轧制均质装甲",
     "RHAHH_tank": "高硬度轧制均质装甲",

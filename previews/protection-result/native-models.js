@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { createModelCache, openModelDirectory } from "./model-cache.mjs";
 import { cacheRevision, withResourceLock } from "./resource-storage.mjs";
-import { isRunningTrack, isRunningWheel } from "./frontal-map.mjs";
+import { frontalPaintKind } from "./frontal-map-mask.mjs";
 import { batchExterior } from "./render-models.js";
 import { applyNativeLayers, liveLayerVehicle } from "./native-material-layers.mjs";
 import site from "../../data/protection-site.json" with { type: "json" };
@@ -88,7 +88,7 @@ function geometry(binary, mesh) {
   return result;
 }
 
-export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null, portraitMaterialLayers = false, frontalMapDisplay = null }) {
+export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null, portraitMaterialLayers = false, frontalMapDisplay = null, articulated = false }) {
   const liveLayers = decoded.data?.vehicleId === liveLayerVehicle;
   const layerMaterials = liveLayers ? new Set([decoded.exterior, decoded.motion]
     .filter(Boolean).flatMap(section => section.metadata.meshes.filter(mesh => mesh.hasUv1).map(mesh => mesh.material))) : null;
@@ -132,15 +132,15 @@ export function nativeExterior(decoded, { software, anisotropy, motion = false, 
     }
     if (frontalMapDisplay) {
       const part = decoded.data.parts?.[entry.node] ?? decoded.data.parts?.[`${entry.node}_dm`];
-      mesh.userData.frontalTrack = isRunningTrack(entry.node, part);
-      const weight = mesh.userData.frontalTrack || isRunningWheel(entry.node) ? 0 : 1;
+      const kind = articulated ? 0 : frontalPaintKind(entry.node, part, frontalMapDisplay.fenderMask);
       const count = mesh.geometry.attributes.position.count;
-      mesh.geometry.setAttribute("frontalPaint", new THREE.Uint8BufferAttribute(new Uint8Array(count).fill(weight), 1));
+      mesh.geometry.setAttribute("frontalPaint", new THREE.Uint8BufferAttribute(new Uint8Array(count).fill(kind), 1));
     }
     mesh.name = entry.node;
     mesh.castShadow = mesh.receiveShadow = !software;
     root.add(mesh);
   }
+  if (articulated) return root;
   const batched = batchExterior(root);
   batched.traverse(mesh => { if (mesh.isMesh) { mesh.castShadow = mesh.receiveShadow = !software; if (sharedMaterials) mesh.userData.sharedMaterial = true; } });
   return batched;

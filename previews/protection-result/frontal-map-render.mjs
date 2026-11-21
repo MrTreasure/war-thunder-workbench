@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { frontalFenderMask } from "./frontal-map-mask.mjs";
 
 const vertexFields = `attribute float frontalPaint;
 varying vec4 vFrontalSurface;
@@ -15,6 +16,7 @@ const fragmentFields = `uniform bool frontalMapEnabled;
 uniform sampler2D frontalMapTexture;
 uniform vec4 frontalMapGrid;
 uniform vec3 frontalMapDepth;
+uniform vec4 frontalBodyLip;
 varying vec4 vFrontalSurface;
 varying float vFrontalPaint;
 
@@ -22,43 +24,48 @@ vec3 frontalCell(ivec2 pixel, ivec2 size) {
   if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) return vec3(0.0);
   return floor(texelFetch(frontalMapTexture, pixel, 0).rgb * 255.0 + 0.5);
 }
-float frontalSurfaceCoverage(vec3 cell, float verdict) {
-  if (cell.r != verdict) return 0.0;
+vec2 frontalSurfaceCoverage(vec3 cell) {
+  if (cell.r < 1.0 || cell.r > 2.0) return vec2(0.0);
   float x = frontalMapDepth.x + frontalMapDepth.y * (cell.g * 256.0 + cell.b) / 65535.0;
-  return 1.0 - smoothstep(frontalMapDepth.z * 0.72, frontalMapDepth.z, abs(vFrontalSurface.x - x));
+  float depth = 1.0 - smoothstep(frontalMapDepth.z * 0.72, frontalMapDepth.z, abs(vFrontalSurface.x - x));
+  return cell.r == 1.0 ? vec2(depth, 0.0) : vec2(0.0, depth);
 }
 vec3 applyFrontalTint(vec3 lit) {
-  vec2 uv = vec2(-vFrontalSurface.z - frontalMapGrid.x, frontalMapGrid.y - vFrontalSurface.y) / frontalMapGrid.zw;
+  vec3 pos = vFrontalSurface.xyz;
+  if (vFrontalPaint > 1.5 && pos.x >= frontalBodyLip.x && pos.y >= frontalBodyLip.y && pos.y <= frontalBodyLip.z && abs(pos.z) >= frontalBodyLip.w) return lit;
+  vec2 uv = vec2(-pos.z - frontalMapGrid.x, frontalMapGrid.y - pos.y) / frontalMapGrid.zw;
   if (vFrontalSurface.w <= 0.04 || any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) return lit;
   ivec2 size = textureSize(frontalMapTexture, 0);
-  // Interpolate coverage, never verdicts or depth. An unclassified texel stays
-  // unpainted and neighboring classes cannot bleed across the boundary.
   vec2 pixel = uv * vec2(size) - 0.5;
   ivec2 base = ivec2(floor(pixel));
   vec2 f = fract(pixel);
-  vec3 a = frontalCell(base, size);
-  vec3 b = frontalCell(base + ivec2(1, 0), size);
-  vec3 c = frontalCell(base + ivec2(0, 1), size);
-  vec3 d = frontalCell(base + ivec2(1, 1), size);
-  vec3 center = f.y < 0.5 ? (f.x < 0.5 ? a : b) : (f.x < 0.5 ? c : d);
-  float verdict = center.r;
-  if (verdict < 1.0 || verdict > 2.0) return lit;
-  float depth = frontalSurfaceCoverage(center, verdict);
+  vec2 a = frontalSurfaceCoverage(frontalCell(base, size));
+  vec2 b = frontalSurfaceCoverage(frontalCell(base + ivec2(1, 0), size));
+  vec2 c = frontalSurfaceCoverage(frontalCell(base + ivec2(0, 1), size));
+  vec2 d = frontalSurfaceCoverage(frontalCell(base + ivec2(1, 1), size));
+  vec2 center = f.y < 0.5 ? (f.x < 0.5 ? a : b) : (f.x < 0.5 ? c : d);
+  float depth = center.x + center.y;
   if (depth <= 0.0) return lit;
-  float coverage = mix(mix(frontalSurfaceCoverage(a, verdict), frontalSurfaceCoverage(b, verdict), f.x),
-                       mix(frontalSurfaceCoverage(c, verdict), frontalSurfaceCoverage(d, verdict), f.x), f.y);
-  float alpha = 0.91 * depth * smoothstep(0.37, 0.87, coverage) * smoothstep(0.04, 0.22, vFrontalSurface.w);
-  float shade = smoothstep(0.12, 0.73, dot(lit, vec3(0.2126, 0.7152, 0.0722)));
+  // Blend the display colors over one texel only between depth-matched classes.
+  // Unknown pixels and excluded surfaces do not gain coverage from that blend.
+  vec2 coverage = mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  float totalCoverage = coverage.x + coverage.y;
+  float redShare = smoothstep(0.12, 0.88, coverage.y / max(totalCoverage, 0.0001));
+  float seam = mix(0.78, 1.0, abs(2.0 * redShare - 1.0));
+  float alpha = 0.86 * depth * smoothstep(0.24, 0.89, totalCoverage) * smoothstep(0.04, 0.22, vFrontalSurface.w) * seam;
+  float shade = smoothstep(0.10, 0.56, dot(lit, vec3(0.2126, 0.7152, 0.0722)));
   // Green anchors sampled from the confirmed game capture: #098e00 and #13eb00.
-  vec3 tint = verdict == 1.0 ? mix(vec3(9, 142, 0), vec3(19, 235, 0), shade)
-                            : mix(vec3(133, 28, 19), vec3(239, 49, 37), shade);
-  return mix(lit, tint / 255.0, alpha);
+  vec3 green = mix(vec3(9, 142, 0), vec3(19, 235, 0), shade);
+  vec3 red = mix(vec3(124, 32, 25), vec3(223, 52, 35), shade);
+  return mix(lit, mix(green, red, redShare) / 255.0, alpha);
 }
 `;
 
 // Shared by the still and motion meshes. Tint the lit material so the native
 // texture, normal map and shadows show through without a second geometry pass.
-export function createFrontalMapDisplay() {
+export function createFrontalMapDisplay(vehicleId) {
+  const fenderMask = frontalFenderMask(vehicleId);
+  const lip = fenderMask?.bodyLip;
   const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1);
   blank.needsUpdate = true;
   const uniforms = {
@@ -66,8 +73,10 @@ export function createFrontalMapDisplay() {
     frontalMapTexture: { value: blank },
     frontalMapGrid: { value: new THREE.Vector4() },
     frontalMapDepth: { value: new THREE.Vector3() },
+    frontalBodyLip: { value: lip ? new THREE.Vector4(lip.minX, lip.minY, lip.maxY, lip.minAbsZ) : new THREE.Vector4() },
   };
   return {
+    fenderMask,
     patchMaterial(material) {
       const compile = material.onBeforeCompile.bind(material);
       const key = material.customProgramCacheKey();

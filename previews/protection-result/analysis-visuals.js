@@ -13,7 +13,6 @@ export function createAnalysisVisuals({
   draw,
   drawEffects,
   onPlayback = () => {},
-  onMapGeometryChange = () => {},
 }) {
   const xrays = new THREE.Group();
   const ghost = new THREE.Group();
@@ -105,16 +104,9 @@ export function createAnalysisVisuals({
   ));
   armor.visible = false;
   scene.add(armor);
-  const trackMeshes = [];
-  model.traverse(mesh => { if (mesh.userData.frontalTrack === true) trackMeshes.push(mesh); });
-  let mapVisible = false, mapView = false;
+  let mapVisible = false;
   function syncMapDisplay() {
-    const active = mapView && viewMode === "exterior";
-    frontalMapDisplay.setVisible(mapVisible && active);
-    if (trackMeshes.length && trackMeshes.some(mesh => mesh.visible === active)) {
-      for (const mesh of trackMeshes) mesh.visible = !active;
-      onMapGeometryChange();
-    }
+    frontalMapDisplay.setVisible(mapVisible && viewMode === "exterior");
     draw();
   }
   function setMapVisible(on) {
@@ -329,7 +321,6 @@ export function createAnalysisVisuals({
       setMapVisible(true);
     },
     setMapVisible,
-    setMapView(on) { mapView = on; syncMapDisplay(); },
     disposeMap: frontalMapDisplay.dispose,
     async warmEffects(render) {
       const objects = [pointer, projectile, flash, sparks];

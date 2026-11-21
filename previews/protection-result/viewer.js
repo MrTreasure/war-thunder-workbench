@@ -128,7 +128,7 @@ async function openModel() {
   phase("整理模型…");
   await paint();
   const data = decoded.data;
-  const frontalMapDisplay = createFrontalMapDisplay();
+  const frontalMapDisplay = createFrontalMapDisplay(data.vehicleId);
   const nativeOptions = { software, frontalMapDisplay, anisotropy: software ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy()) };
   const exterior = new THREE.Group();
   const activeModel = nativeExterior(decoded, nativeOptions);
@@ -192,11 +192,11 @@ async function openModel() {
   grid.material.transparent = true;
   grid.material.opacity = 0.25;
   scene.add(grid);
-  let ready = false,
+  let ready = false, driveSession = null,
     interacting = false,
     dynamic = false;
   const mainScheduler = createRenderScheduler(() => {
-    if (!ready) return;
+    if (!ready || driveSession) return;
     const t = performance.now();
     const state = analysis.renderState();
     const enhanced = useEnhancedRendering({ software, detail: quality.value === "detail", moving: dynamic, ...state });
@@ -209,7 +209,7 @@ async function openModel() {
     metrics.height = gl.drawingBufferHeight;
   });
   const effectScheduler = createRenderScheduler(() => {
-    if (!ready) return;
+    if (!ready || driveSession) return;
     const t = performance.now();
     effectRenderer.render(effectScene, camera);
     metrics.effectMs = performance.now() - t;
@@ -296,7 +296,6 @@ async function openModel() {
     canvas: renderer.domElement,
     draw,
     drawEffects,
-    onMapGeometryChange: () => { shadowDirty = true; },
     metrics,
   });
   loadProgress.done(3);
@@ -362,6 +361,41 @@ async function openModel() {
   status.textContent = software
     ? "软件渲染 · 拖动采用轻量模型，停止恢复所选画质"
     : "移动瞄准 / 点击发射 / 拖动旋转 / 滚轮缩放";
+  if (targetId === "ussr_t_80ud") {
+    const driveButton = document.createElement("button");
+    driveButton.type = "button";
+    driveButton.textContent = "试驾";
+    home.after(driveButton);
+    driveButton.onclick = async () => {
+      if (driveSession) return;
+      driveButton.disabled = true;
+      driveButton.textContent = "正在准备试驾…";
+      status.textContent = "正在准备 T‑80UD 试驾场…";
+      let vehicle;
+      try {
+        const { startTestDrive, driveRigFromNodes } = await import("./test-drive.mjs");
+        await paint();
+        const rig = driveRigFromNodes(decoded.motion.metadata.nodes);
+        vehicle = nativeExterior(decoded, { ...nativeOptions, motion: true, sharedMaterials: activeModel, articulated: true });
+        mainScheduler.cancel();
+        effectScheduler.cancel();
+        driveSession = startTestDrive({ host: stage, vehicle, rig, onExit: () => {
+          driveSession = null;
+          status.textContent = "试驾已结束";
+          driveButton.focus();
+          draw();
+          drawEffects();
+        } });
+        vehicle = null;
+      } catch (error) {
+        vehicle?.traverse(mesh => { if (mesh.isMesh) mesh.geometry.dispose(); });
+        status.textContent = `试驾暂不可用：${error.message}`;
+      } finally {
+        driveButton.disabled = false;
+        driveButton.textContent = "试驾";
+      }
+    };
+  }
   const garageStatus = document.createElement("div");
   garageStatus.className = "garage-status";
   garageStatus.setAttribute("role", "status");
@@ -436,6 +470,7 @@ async function openModel() {
     turn.disabled = home.disabled = true;
   });
   window.addEventListener("pagehide", () => {
+    driveSession?.dispose();
     mainScheduler.cancel();
     effectScheduler.cancel();
     qualityRenderer.dispose();

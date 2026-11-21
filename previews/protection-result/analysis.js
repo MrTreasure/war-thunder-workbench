@@ -24,7 +24,6 @@ export function attachAnalysis({
   controls,
   draw,
   drawEffects,
-  onMapGeometryChange,
   metrics,
 }) {
   data = { ...data, shells: [...new Map([...data.shells, ...ammunitionLibrary.shells].map(shell => [shell.id, shell])).values()] };
@@ -153,7 +152,6 @@ export function attachAnalysis({
     effectScene,
     draw,
     drawEffects,
-    onMapGeometryChange,
     onPlayback(state) {
       $("#shot-time").value = String(Math.round(state.progress * 1000));
       $("#pause-shot").textContent = state.playing ? "暂停" : "播放";
@@ -785,7 +783,6 @@ export function attachAnalysis({
   mapButton.onclick = () => {
     mapOn = !mapOn;
     mapButton.setAttribute("aria-pressed", String(mapOn));
-    visuals.setMapView(mapOn);
     if (!mapOn) {
       if (mapHasResult) visuals.setMapVisible(false);
       else clearMap();
