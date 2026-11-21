@@ -15,6 +15,7 @@ export function attachAnalysis({
   data,
   datasetId,
   model,
+  frontalMapDisplay,
   interior,
   scene,
   effectScene,
@@ -145,6 +146,7 @@ export function attachAnalysis({
   const visuals = createAnalysisVisuals({
     data,
     model,
+    frontalMapDisplay,
     interior,
     scene,
     effectScene,
@@ -933,7 +935,6 @@ export function attachAnalysis({
   renderPower();
   return {
     renderState: () => ({ mode: viewMode.value, map: mapOn && viewMode.value === "exterior" }),
-    syncMapVisibility: visuals.syncMapVisibility,
     whenReady,
     activate() {
       host.inert = false;

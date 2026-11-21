@@ -284,5 +284,19 @@ test("frontal distribution ignores camera rays, keeps first-surface depth, and c
   assert.equal(frontal.centerCode, OUTCOME_CODES.penetrated);
   assert.equal((await map(13, "120mm_dm13", 500)).centerCode, OUTCOME_CODES.stopped);
   assert.equal((await map(14, "120mm_dm23", 2000)).centerCode, OUTCOME_CODES.stopped);
+
+  // A track in front must remain unpainted even with paintable armor behind it.
+  const track = { ...nodes[0], name: "running_gear_fixture",
+    positions: nodes[0].positions.map(([_x, y, z]) => [3, y, z / 2]) };
+  const maskedParts = { ...parts, [track.name]: { ...template, group: "tracks" } };
+  await send({ type: "init", data: { ...data, collision: { nodes: [...nodes, track] }, parts: maskedParts } });
+  await send({ type: "map", revision: 15, shell: "120mm_dm23", distance: 500 });
+  const chunks = messages.filter(event => event.type === "map" && event.revision === 15);
+  const { frame } = chunks[0];
+  const mask = chunks.flatMap(chunk => Array.from(chunk.texels));
+  const codeAt = (y, z) => mask[(Math.floor((frame.maxY - y) / frame.step) * frame.width +
+    Math.floor((z - frame.minZ) / frame.step)) * 4];
+  assert.equal(codeAt(0.02, 0.004), 0, "a running track hides paint on itself and the plate behind it");
+  assert.equal(codeAt(0.02, 0.034), OUTCOME_CODES.penetrated, "nearby exposed armor remains painted");
   assert(!messages.some(event => event.type === "error"));
 });

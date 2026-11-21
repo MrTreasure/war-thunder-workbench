@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { createModelCache, openModelDirectory } from "./model-cache.mjs";
 import { cacheRevision, withResourceLock } from "./resource-storage.mjs";
+import { isRunningTrack } from "./frontal-map.mjs";
 import { batchExterior } from "./render-models.js";
 import { applyNativeLayers, liveLayerVehicle } from "./native-material-layers.mjs";
 import site from "../../data/protection-site.json" with { type: "json" };
@@ -87,7 +88,7 @@ function geometry(binary, mesh) {
   return result;
 }
 
-export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null, portraitMaterialLayers = false }) {
+export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null, portraitMaterialLayers = false, frontalMapDisplay = null }) {
   const liveLayers = decoded.data?.vehicleId === liveLayerVehicle;
   const layerMaterials = liveLayers ? new Set([decoded.exterior, decoded.motion]
     .filter(Boolean).flatMap(section => section.metadata.meshes.filter(mesh => mesh.hasUv1).map(mesh => mesh.material))) : null;
@@ -116,6 +117,7 @@ export function nativeExterior(decoded, { software, anisotropy, motion = false, 
       ...common, normalMap: texture(m.normal), roughnessMap: mr, metalnessMap: mr, metalness: mr ? 1 : 0, roughness: mr ? 1 : 0.8,
     });
     if (layerMaterials?.has(index)) applyNativeLayers(material, texture(m.camoLayer, true), texture(m.occlusionLayer));
+    frontalMapDisplay?.patchMaterial(material);
     return material;
   });
   const source = motion ? decoded.motion : decoded.exterior, root = new THREE.Group();
@@ -127,6 +129,11 @@ export function nativeExterior(decoded, { software, anisotropy, motion = false, 
       const coverage = new Float32Array(uv.length / 2).fill(entry.hasUv1 ? 1 : 0);
       mesh.geometry.setAttribute(portraitMaterialLayers ? "portraitUv1" : "nativeLayerUv", new THREE.BufferAttribute(uv, 2));
       mesh.geometry.setAttribute(portraitMaterialLayers ? "portraitHasUv1" : "nativeLayerWeight", new THREE.BufferAttribute(coverage, 1));
+    }
+    if (frontalMapDisplay) {
+      const weight = isRunningTrack(entry.node, decoded.data.parts?.[`${entry.node}_dm`]) ? 0 : 1;
+      const count = mesh.geometry.attributes.position.count;
+      mesh.geometry.setAttribute("frontalPaint", new THREE.Uint8BufferAttribute(new Uint8Array(count).fill(weight), 1));
     }
     mesh.name = entry.node;
     mesh.castShadow = mesh.receiveShadow = !software;

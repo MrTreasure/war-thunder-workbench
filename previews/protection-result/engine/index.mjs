@@ -20,7 +20,7 @@ import { calculatePartHealthReduction } from "./part-health.mjs";
 import { accumulateCrewDamage, entersCrewDeathBranch } from "./crew-state.mjs";
 import { selectDamageEffectRule, drawHitEffects, drawKillEffect } from "./damage-effects.mjs";
 import { createReconstruction } from "./reconstruction.mjs";
-import { frontalDirection, frontalMapFrame, frontalMapOrigin, writeFrontalMapTexel } from "../frontal-map.mjs";
+import { frontalDirection, frontalMapFrame, frontalMapOrigin, isRunningTrack, writeFrontalMapTexel } from "../frontal-map.mjs";
 export { ENGINE_SCHEMA, ENGINE_COORDINATES, EngineError, OUTCOME_CODES } from "./contract.mjs";
 const defaultPause = () => new Promise((resolve) => setTimeout(resolve, 12));
 
@@ -226,7 +226,8 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
         // The existing solver rounds its centre ray before tracing.
         const contacts = traceContacts(nodes, origin.map(Math.fround), frontalDirection);
         const surface = contacts.find(hit => hit.facing === "front" && data.parts[hit.node] && !data.parts[hit.node].internal);
-        if (surface) {
+        // A visible track masks this sample. It still participates in the shot solver.
+        if (surface && !isRunningTrack(surface.node, data.parts[surface.node])) {
           const verdict = classifyProtection(calculate(request, frontalDirection, origin, contacts), "path");
           writeFrontalMapTexel(texels, (row * width + x) * 4, OUTCOME_CODES[verdict], surface.point[0], frame);
         }

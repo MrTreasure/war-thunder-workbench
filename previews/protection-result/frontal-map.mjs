@@ -1,6 +1,12 @@
 // Original vehicle coordinates: +X faces forward, +Y is up. The viewer mirrors Z.
 export const frontalDirection = Object.freeze([-1, 0, 0]);
 
+// Running track meshes have dedicated side names. Keep spare links and
+// plates paintable; those are separate nodes even when they reuse a texture.
+export function isRunningTrack(name, part) {
+  return part?.group === "tracks" || /^tracks?_[lr](?:_(?:dm|[0-9]+))*$/i.test(name);
+}
+
 export function frontalMapFrame(bounds) {
   const [[minX, maxX], [lowY, highY], [lowZ, highZ]] = bounds;
   const spanY = highY - lowY, spanZ = highZ - lowZ;

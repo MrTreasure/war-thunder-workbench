@@ -12,6 +12,7 @@ import { configureLighting, createQualityRenderer, useEnhancedRendering, capture
 import { authorizeProtection, switchLoadedVehicle } from "./protection-access.mjs";
 import { createNativeLoader, nativeExterior, nativeInterior } from "./native-models.js";
 
+import { createFrontalMapDisplay } from "./frontal-map-render.mjs";
 import { attachLoadingProgress } from "./loading-progress.mjs";
 let loadProgress;
 async function boot() {
@@ -127,7 +128,8 @@ async function openModel() {
   phase("整理模型…");
   await paint();
   const data = decoded.data;
-  const nativeOptions = { software, anisotropy: software ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy()) };
+  const frontalMapDisplay = createFrontalMapDisplay();
+  const nativeOptions = { software, frontalMapDisplay, anisotropy: software ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy()) };
   const exterior = new THREE.Group();
   const activeModel = nativeExterior(decoded, nativeOptions);
   exterior.add(activeModel);
@@ -197,7 +199,6 @@ async function openModel() {
     if (!ready) return;
     const t = performance.now();
     const state = analysis.renderState();
-    analysis.syncMapVisibility();
     const enhanced = useEnhancedRendering({ software, detail: quality.value === "detail", moving: dynamic, ...state });
     if (shadowDirty && state.mode !== "internal") { renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
     qualityRenderer.render(enhanced);
@@ -286,6 +287,7 @@ async function openModel() {
     data,
     datasetId: MODEL_ASSETS[selectedTarget.pack].sha256,
     model: exterior,
+    frontalMapDisplay,
     interior,
     scene,
     effectScene,
