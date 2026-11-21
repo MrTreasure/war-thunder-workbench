@@ -112,3 +112,18 @@ directory. Set `WT_GAME_PROTECTION_CAPTURES` to this directory when staging the
 Render preview. The builder verifies both files and exposes only the reviewed
 shot conditions plus the display reference. Current captures take precedence
 over calculated portraits; the original PNG is never published by this step.
+
+To fill gaps where the original round has no validated ricochet curve, run
+with `WT_GREEN_SUPPORTED_ONLY=1` and `WT_GREEN_TARGETS`. This targeted mode
+selects the highest available penetration at the existing range within ±1.0
+Ground RB from US, German and Soviet opponents with both angle and ricochet
+curves in the current engine. Equal penetration favors the nearest rating.
+It keeps the exact chosen case and unknown reasons in the private manifest.
+Unresolved rays never participate in a green patch. Do not use this mode to
+match a game capture; keep the capture's original conditions.
+
+Set `WT_GREEN_DISTRIBUTION_SUPPLEMENT` to a private directory with `samples/`
+and `portraits/` subdirectories to add the targeted batch after the existing
+portraits. This path only fills empty overlays and rejects batches with no
+blocked samples, no marked patch or more than 1% unknown among contacted
+samples. Keep original screenshots and existing passing portraits unchanged.

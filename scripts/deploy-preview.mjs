@@ -1,4 +1,5 @@
 /** Render preview is separate from the independent wt production Worker. */
+import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -6,6 +7,8 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const args = process.argv.slice(2);
 if (args.some((arg) => arg !== "--dry-run"))
   throw Error("Usage: pnpm run deploy:preview [--dry-run]");
+const privateAssets = new URL("../artifacts/private-native-browser/", import.meta.url);
+const localSupplement = fileURLToPath(new URL("distribution-supplement/", privateAssets));
 const priceSource = process.env.VITE_WT_PRICE_SOURCE || "production";
 if (!["production", "preview"].includes(priceSource))
   throw Error("VITE_WT_PRICE_SOURCE must be production or preview");
@@ -13,7 +16,11 @@ const env = {
   ...process.env,
   WT_DEPLOY_TARGET: "preview",
   WT_GAME_PROTECTION_CAPTURES: process.env.WT_GAME_PROTECTION_CAPTURES ||
-    fileURLToPath(new URL("../artifacts/private-native-browser/reviewed-distribution-captures/", import.meta.url)),
+    fileURLToPath(new URL("reviewed-distribution-captures/", privateAssets)),
+  WT_GREEN_RECONSTRUCTION: process.env.WT_GREEN_RECONSTRUCTION || fileURLToPath(new URL("green-reconstruction-expanded/", privateAssets)),
+  WT_DISTRIBUTION_PORTRAITS: process.env.WT_DISTRIBUTION_PORTRAITS || fileURLToPath(new URL("distribution-portraits/", privateAssets)),
+  WT_GREEN_RECONSTRUCTION_PUBLIC_BASE: process.env.WT_GREEN_RECONSTRUCTION_PUBLIC_BASE || "https://render.mrtreasure.cc/war-thunder-trees/",
+  WT_GREEN_DISTRIBUTION_SUPPLEMENT: process.env.WT_GREEN_DISTRIBUTION_SUPPLEMENT || (existsSync(localSupplement) ? localSupplement : ""),
   VITE_WT_CATALOG_SOURCE: "preview",
   VITE_WT_PRICE_SOURCE: priceSource,
   WT_SITE_URL: "https://wt.mrtreasure.cc/",
