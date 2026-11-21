@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as THREE from "three";
+import { createFrontalMapDisplay } from "../../previews/protection-result/frontal-map-render.mjs";
 import { createRenderScheduler } from "../../previews/protection-result/render-scheduler.mjs";
 import { batchExterior, batchInterior } from "../../previews/protection-result/render-models.js";
 
@@ -124,6 +125,7 @@ test("hover pointer updates only the effect layer, not the expensive vehicle sce
   const visuals = createAnalysisVisuals({
     data: { collision: { nodes: [] }, parts: {} },
     model,
+    frontalMapDisplay: createFrontalMapDisplay(),
     interior: {
       mesh: new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial()),
       select() {},
@@ -146,4 +148,5 @@ test("hover pointer updates only the effect layer, not the expensive vehicle sce
   assert.equal(model.visible, false);
   visuals.setMode("exterior");
   assert.equal(model.visible, true);
+  visuals.disposeMap();
 });
