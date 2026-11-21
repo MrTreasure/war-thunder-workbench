@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { createGarageLoader, verifyGarageTextures } from "./garage.mjs";
 
-const horizon = 0xa9babc;
+const horizon = 0xa5bcc9;
 
 export async function decodeGarageEnvironment(files) {
   const bytes = files["environment.glb"];
@@ -27,12 +27,12 @@ export function attachGarageEnvironment(garage, landscape, clouds) {
   aligned.position.copy(near.position);
   aligned.add(landscape);
   garage.add(aligned);
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(370, 24, 12), new THREE.ShaderMaterial({
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(370, 32, 16), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, toneMapped: false,
     uniforms: {
       horizon: { value: new THREE.Color(horizon) },
-      highSky: { value: new THREE.Color(0x648fb0) },
-      cloudWhite: { value: new THREE.Color(0xe9e8df) },
+      highSky: { value: new THREE.Color(0x538db9) },
+      cloudWhite: { value: new THREE.Color(0xf3f2ed) },
       clouds: { value: clouds ? 1 : 0 },
     },
     vertexShader: `varying vec3 skyDirection;
@@ -55,24 +55,28 @@ export function attachGarageEnvironment(garage, landscape, clouds) {
       void main() {
         vec3 dir = normalize(skyDirection);
         float h = max(dir.y, 0.);
-        vec3 colour = mix(horizon, highSky, smoothstep(0., .83, pow(h, .65)));
+        vec3 colour = mix(horizon, highSky, smoothstep(0., .58, h));
         if (clouds == 1 && h > .025) {
-          vec2 plane = dir.xz * 2. / (h + .11) + vec2(10.99, 3.27);
+          vec2 plane = dir.xz * vec2(2.1, 3.0) / (h + .18) + vec2(10.99, 3.27);
           float detail = .56 * noiseAt(plane) + .27 * noiseAt(plane * 2.13) + .13 * noiseAt(plane * 4.51);
-          float cover = smoothstep(.44, .69, detail) * smoothstep(.025, .31, h);
-          colour = mix(colour, cloudWhite, cover * .82);
+          float cover = smoothstep(.49, .73, detail) * smoothstep(.025, .24, h);
+          colour = mix(colour, cloudWhite, cover * .73);
         }
         gl_FragColor = vec4(colour, 1.);
         #include <colorspace_fragment>
       }`,
   }));
   sky.name = "garage-clear-sky";
-  sky.renderOrder = -100;
+  // Render after the opaque scenery, so occluded sky fragments fail the depth test.
+  sky.renderOrder = 1000;
   garage.add(sky);
   const scenery = landscape.getObjectByName("original-distant-scenery");
+  landscape.traverse(mesh => {
+    if (mesh.material?.map) mesh.material.map.anisotropy = clouds ? 4 : 1;
+  });
   return {
     background: new THREE.Color(horizon),
-    fog: new THREE.Fog(horizon, 92, 280),
+    fog: new THREE.Fog(horizon, 76, 290),
     setReduced(reduced) {
       near.visible = !reduced;
       if (scenery) scenery.visible = !reduced;

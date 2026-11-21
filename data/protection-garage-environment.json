@@ -9,19 +9,19 @@
     368,
     -288
   ],
-  "placements": 102,
-  "objectTriangles": 149505,
+  "placements": 100,
+  "objectTriangles": 103068,
   "terrainTriangles": 95424,
-  "primitives": 56,
-  "bytes": 5426296,
-  "sha256": "be36e6a1a97c29f907d39c92f32ab9fb471b2f3ea8063640da003dd78c4c3a3c",
+  "primitives": 44,
+  "bytes": 4989784,
+  "sha256": "523f92d8db97f5fa6da651886c1a3f8d58378effd885b369b84fecb3cc29b42a",
   "sourceGlbSha256": "549c03ba8b0d8dae60a32c17ee33966c3e393907c531d1013529a69097780394",
   "terrainBufferSha256": "a33140cecda1e3aaa864c32d80811caa4f521022257abb1b061600e4b300115c",
-  "groundColourSha256": "e5715341f00ca8d12b2141b72f7092534cb9ff866aca79811cd84f2f8677ffac",
+  "groundColourSha256": "fe0342075d16f7f5289644550b7c7167511faf4c871bd9bc03664c9f5aa0b248",
   "skyPreset": "clear",
   "skySource": "config/hangar.blk and gamedata/environments/weather_types_hangar_field.blk",
   "limitations": [
-    "Original terrain simplified to a regular 2\u20134 m grid; original land-class blend baked to WebP.",
-    "Distant objects sampled from original placements; sky rendered by a lightweight web shader."
+    "Original terrain simplified to a regular 2\u20134 m grid; land-class blend and available detail textures baked to WebP.",
+    "Distant objects sampled from native placements, omitting incompatible foliage and cliff shaders; sky rendered by a web shader."
   ]
 }

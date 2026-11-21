@@ -62,22 +62,3 @@ export function createQualityRenderer(renderer, scene, camera) {
     dispose() { ao?.dispose(); smaa?.dispose(); output?.dispose(); composer?.dispose(); },
   };
 }
-
-export function captureGarageEnvironment(renderer, garage, lights) {
-  const capture = new THREE.Scene();
-  capture.background = new THREE.Color(0x505b60);
-  capture.add(garage.clone(true), ...lights.map(light => light.clone()));
-  const target = new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType });
-  const camera = new THREE.CubeCamera(0.1, 130, target);
-  camera.position.set(0, 1.8, 0);
-  const shadows = renderer.shadowMap.enabled;
-  const generator = new THREE.PMREMGenerator(renderer);
-  try {
-    renderer.shadowMap.enabled = false;
-    camera.update(renderer, capture);
-    return generator.fromCubemap(target.texture);
-  } finally {
-    renderer.shadowMap.enabled = shadows;
-    target.dispose(); generator.dispose();
-  }
-}

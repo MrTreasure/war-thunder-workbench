@@ -9,7 +9,7 @@ import { attachAnalysis } from "./analysis.js";
 import { decodeGarage, garagePlacement } from "./garage.mjs";
 import { attachGarageEnvironment, decodeGarageEnvironment } from "./garage-environment.mjs";
 import { attachResourceManager } from "./resource-manager.mjs";
-import { configureLighting, createQualityRenderer, useEnhancedRendering, captureGarageEnvironment } from "./render-quality.mjs";
+import { configureLighting, createQualityRenderer, useEnhancedRendering } from "./render-quality.mjs";
 import { authorizeProtection, switchLoadedVehicle } from "./protection-access.mjs";
 import { createNativeLoader, nativeExterior, nativeInterior } from "./native-models.js";
 
@@ -109,7 +109,7 @@ async function openModel() {
   controls.enablePan = false;
   // The orbit target is above the vehicle support plane; keep the camera at its height or higher.
   controls.maxPolarAngle = Math.PI / 2;
-  let roomEnvironmentTarget, garageEnvironmentTarget;
+  let roomEnvironmentTarget;
   if (!software) {
     const generator = new THREE.PMREMGenerator(renderer),
       room = new RoomEnvironment();
@@ -118,7 +118,7 @@ async function openModel() {
     room.dispose();
     generator.dispose();
   }
-  const lighting = configureLighting(renderer, scene, software, targetId);
+  configureLighting(renderer, scene, software, targetId);
   const qualityRenderer = createQualityRenderer(renderer, scene, camera);
   let shadowDirty = true;
   const base = new URL(".", document.baseURI),
@@ -435,14 +435,6 @@ async function openModel() {
       const placement = garagePlacement(data.collision.nodes);
       garage = await decodeGarage(files, placement.floorY, placement.points, plannedTarget.garagePlace);
       metrics.garage = `原始车库 · ${garage.children[0].children.length} 个材质批次`;
-      scene.add(garage);
-      if (!software) {
-        garageStatus.textContent = "采集车库反射环境…";
-        try {
-          garageEnvironmentTarget?.dispose();
-          garageEnvironmentTarget = captureGarageEnvironment(renderer, garage, Object.values(lighting));
-        } catch { metrics.environment = "车库环境采集失败，使用基础环境"; }
-      }
       let outdoors;
       try {
         garageStatus.textContent = "正在准备地形与远景…";
@@ -456,18 +448,20 @@ async function openModel() {
         metrics.garage += ` · 远景未载入（${error.message}）`;
         loadProgress.skip([registry.garageEnvironment]);
       }
-      const setGarage = enabled => {
+      scene.add(garage);
+      // Keep the same IBL for the vehicle before/after the scene arrives.
+      // Outdoor scenery only changes the backdrop and distance fog.
+      const setGarage = (enabled, redraw = true) => {
         garage.visible = enabled;
         floor.visible = grid.visible = !enabled;
         scene.background = enabled ? outdoors?.background ?? new THREE.Color(0x66716e) : null;
         scene.fog = enabled ? outdoors?.fog ?? new THREE.Fog(0x66716e, 65, 135) : null;
-        scene.environment = (enabled ? garageEnvironmentTarget?.texture : null) ?? roomEnvironmentTarget?.texture ?? null;
         shadowDirty = true;
         garageButton.textContent = enabled ? "车库：开" : "车库：关";
         garageButton.setAttribute("aria-pressed", String(enabled));
-        draw();
+        if (redraw) draw();
       };
-      setGarage(true);
+      setGarage(true, false);
       garageStatus.textContent = "正在准备车库材质…";
       await renderer.compileAsync(scene, camera);
       garageButton.disabled = false;
@@ -491,7 +485,6 @@ async function openModel() {
       if (garage) { scene.remove(garage); disposeModel(garage); }
       floor.visible = grid.visible = true;
       scene.background = scene.fog = null;
-      scene.environment = roomEnvironmentTarget?.texture ?? null;
       shadowDirty = true;
       draw();
       garageStatus.textContent = `车库加载失败：${error.message}；载具分析仍可使用。`;
@@ -512,7 +505,7 @@ async function openModel() {
     mainScheduler.cancel();
     effectScheduler.cancel();
     qualityRenderer.dispose();
-    roomEnvironmentTarget?.dispose(); garageEnvironmentTarget?.dispose();
+    roomEnvironmentTarget?.dispose();
   });
 }
 openModel().catch((error) => {

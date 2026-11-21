@@ -1,5 +1,5 @@
 """Crop the original exported garage. Repack existing geometry/textures, never synthesize assets."""
-import argparse, copy, hashlib, io, json, math, re, struct
+import argparse, copy, functools, hashlib, io, json, math, re, struct
 from pathlib import Path
 from PIL import Image
 
@@ -82,7 +82,7 @@ def copy_item(kind, index):
     out[kind].append(item)
     return target
 
-def add_terrain():
+def load_terrain():
     terrain = json.loads(args.terrain.read_text())
     terrain_buffer = (args.terrain.parent / terrain['buffers'][0]['uri']).read_bytes()
     position = terrain['meshes'][0]['primitives'][0]['attributes']['POSITION']
@@ -95,6 +95,10 @@ def add_terrain():
         px, y, pz = struct.unpack_from('<fff', terrain_buffer, offset + index * 12)
         assert (px, pz) == (x, -z) and math.isfinite(y)
         return y
+    return height, hashlib.sha256(terrain_buffer).hexdigest()
+
+
+def add_terrain(height):
     def buffer(values, code, kind, component, bounds=False):
         a = {'bufferView': view(b''.join(struct.pack('<' + code, *v) for v in values)),
              'componentType': component, 'count': len(values), 'type': kind}
@@ -138,11 +142,19 @@ def add_terrain():
         'indices': buffer(indices, 'H', 'SCALAR', 5123), 'material': len(out['materials']) - 1}]})
     out['scenes'][0]['nodes'].append(len(out['nodes']))
     out['nodes'].append({'name': 'original-terrain', 'mesh': len(out['meshes']) - 1})
-    return len(indices) // 3, hashlib.sha256(terrain_buffer).hexdigest()
+    return len(indices) // 3
 
 
-def scenery_selection():
-    silhouettes = re.compile(r'^(?:tree_(?:fagus|spruce|asian_pine|populus)|hangar_(?:cliff|arch|field_(?:village_building|building|tower_[bcd]$|fence_a$|lighthouse|searchlight))|power_pole)')
+@functools.lru_cache(maxsize=None)
+def has_cutout(texture_id):
+    image_id = doc['textures'][texture_id]['source']
+    image = Image.open(io.BytesIO(view_bytes(doc['images'][image_id]['bufferView']))).convert('RGBA')
+    alpha = image.getchannel('A').histogram()
+    return sum(alpha[:127]) >= image.width * image.height * 0.08 and sum(alpha[127:]) >= image.width * image.height * 0.08
+
+
+def scenery_selection(height):
+    silhouettes = re.compile(r'^(?:tree_|hangar_(?:arch|field_(?:village_building|building|tower_[bcd]$|fence_a$|lighthouse|searchlight))|power_pole)')
     candidates = []
     for node_id, node in enumerate(doc['nodes'][1:], 1):
         if not silhouettes.search(node['name']):
@@ -150,11 +162,24 @@ def scenery_selection():
         attributes = node.get('extensions', {}).get('EXT_mesh_gpu_instancing', {}).get('attributes')
         points = values(attributes['TRANSLATION']) if attributes else [node.get('translation', [0, 0, 0])]
         mesh = doc['meshes'][node['mesh']]
+        tree = node['name'].startswith('tree_')
+        if tree:
+            materials = [doc['materials'][p['material']] for p in mesh['primitives']]
+            # Some Dagor foliage needs a shader mask that is absent from the export;
+            # keep trees with real cutout textures instead of drawing solid leaf cards.
+            if not any(material.get('alphaMode') == 'MASK' and
+                       (texture := material.get('pbrMetallicRoughness', {}).get('baseColorTexture')) and has_cutout(texture['index'])
+                       for material in materials):
+                continue
         triangles = sum(doc['accessors'][p['indices']]['count'] // 3 for p in mesh['primitives'])
         for i, p in enumerate(points):
             distance = min(math.hypot(p[0] - a[2], p[2] - a[0]) for a, _, _ in places.values())
             if 45 < distance <= 300:
-                candidates.append((distance, node_id, i, p, triangles, node['name'].startswith('tree_')))
+                base_y = height(round(p[2] / 2) * 2, round(p[0] / 2) * 2)
+                # Some assets sit on cliff meshes absent from the simplified
+                # scene. Leave them out rather than letting them hang in midair.
+                if p[1] <= base_y + 2.5:
+                    candidates.append((distance, node_id, i, p, triangles, tree))
     selection, slots, models = {}, set(), set()
     triangles = batches = 0
     for distance, node_id, i, p, count, tree in sorted(candidates):
@@ -174,7 +199,11 @@ def scenery_selection():
         triangles += count
     return selection, triangles
 
-selection, scenery_triangles = scenery_selection() if landscape else ({}, 0)
+if landscape:
+    terrain_height, terrain_sha256 = load_terrain()
+    selection, scenery_triangles = scenery_selection(terrain_height)
+else:
+    selection, scenery_triangles = {}, 0
 placements = 0
 for node_id, node in enumerate(doc['nodes'][1:], 1):
     if any(term in node['name'] for term in ['debris', 'ground_plant', 'wooden_stick', 'grass', 'dandelion']):
@@ -198,7 +227,7 @@ for node_id, node in enumerate(doc['nodes'][1:], 1):
 out['nodes'][0]['children'] = list(range(1, len(out['nodes'])))
 out['nodes'][0]['name'] = 'original-distant-scenery' if landscape else 'original-tank-garage'
 if landscape:
-    terrain_triangles, terrain_sha256 = add_terrain()
+    terrain_triangles = add_terrain(terrain_height)
 for texture in out['textures']:
     texture['extensions'] = {'EXT_texture_webp': {'source': texture.pop('source')}}
 out['extensionsUsed'].append('EXT_texture_webp')
@@ -227,7 +256,7 @@ if landscape:
               'bytes': report['bytes'], 'sha256': report['sha256'], 'sourceGlbSha256': report['sourceGlbSha256'],
               'terrainBufferSha256': terrain_sha256, 'groundColourSha256': hashlib.sha256(args.ground_colour.read_bytes()).hexdigest(),
               'skyPreset': 'clear', 'skySource': 'config/hangar.blk and gamedata/environments/weather_types_hangar_field.blk',
-              'limitations': ['Original terrain simplified to a regular 2–4 m grid; original land-class blend baked to WebP.',
-                              'Distant objects sampled from original placements; sky rendered by a lightweight web shader.']}
+              'limitations': ['Original terrain simplified to a regular 2–4 m grid; land-class blend and available detail textures baked to WebP.',
+                              'Distant objects sampled from native placements, omitting incompatible foliage and cliff shaders; sky rendered by a web shader.']}
 (Path(__file__).resolve().parents[2] / 'data' / config).write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(report))
