@@ -13,6 +13,7 @@ export function createAnalysisVisuals({
   draw,
   drawEffects,
   onPlayback = () => {},
+  onMapGeometryChange = () => {},
 }) {
   const xrays = new THREE.Group();
   const ghost = new THREE.Group();
@@ -104,11 +105,21 @@ export function createAnalysisVisuals({
   ));
   armor.visible = false;
   scene.add(armor);
-  let mapVisible = false;
+  const trackMeshes = [];
+  model.traverse(mesh => { if (mesh.userData.frontalTrack === true) trackMeshes.push(mesh); });
+  let mapVisible = false, mapView = false;
+  function syncMapDisplay() {
+    const active = mapView && viewMode === "exterior";
+    frontalMapDisplay.setVisible(mapVisible && active);
+    if (trackMeshes.length && trackMeshes.some(mesh => mesh.visible === active)) {
+      for (const mesh of trackMeshes) mesh.visible = !active;
+      onMapGeometryChange();
+    }
+    draw();
+  }
   function setMapVisible(on) {
     mapVisible = on;
-    frontalMapDisplay.setVisible(on && viewMode === "exterior");
-    draw();
+    syncMapDisplay();
   }
   const interiorEdges = new THREE.LineSegments(
     new THREE.EdgesGeometry(interior.mesh.geometry, 50),
@@ -184,12 +195,11 @@ export function createAnalysisVisuals({
   function setMode(mode) {
     if (mode === viewMode) return;
     viewMode = mode;
-    if (mode === "internal") refreshGhost();
     xrays.visible = mode === "internal";
     armor.visible = mode === "armor";
     model.visible = mode !== "internal";
-    frontalMapDisplay.setVisible(mapVisible && mode === "exterior");
-    draw();
+    syncMapDisplay();
+    if (mode === "internal") refreshGhost();
   }
   function setXray(on) {
     setMode(on ? "internal" : "exterior");
@@ -319,6 +329,7 @@ export function createAnalysisVisuals({
       setMapVisible(true);
     },
     setMapVisible,
+    setMapView(on) { mapView = on; syncMapDisplay(); },
     disposeMap: frontalMapDisplay.dispose,
     async warmEffects(render) {
       const objects = [pointer, projectile, flash, sparks];

@@ -296,6 +296,7 @@ async function openModel() {
     canvas: renderer.domElement,
     draw,
     drawEffects,
+    onMapGeometryChange: () => { shadowDirty = true; },
     metrics,
   });
   loadProgress.done(3);

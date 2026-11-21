@@ -45,6 +45,43 @@ test("exterior batching preserves the baked rest pose and material identity", ()
   assert.deepEqual(after.max.toArray(), before.max.toArray());
   assert.equal(merged.children[0].geometry.index.count, 72);
 });
+test("distribution hides both track meshes before colors load, leaving shared-material armor alone", async () => {
+  const { createAnalysisVisuals } = await import("../../previews/protection-result/analysis-visuals.js");
+  const model = new THREE.Group(), mat = new THREE.MeshStandardMaterial();
+  for (const _lod of [0, 1]) {
+    const root = new THREE.Group();
+    root.add(new THREE.Mesh(new THREE.BoxGeometry(), mat));
+    const track = new THREE.Mesh(new THREE.BoxGeometry(), mat);
+    track.userData.frontalTrack = true;
+    root.add(track);
+    model.add(batchExterior(root));
+  }
+  const meshes = model.children.flatMap(lod => lod.children);
+  const tracks = meshes.filter(mesh => mesh.userData.frontalTrack);
+  const rest = meshes.filter(mesh => !mesh.userData.frontalTrack);
+  assert.equal(tracks.length, 2);
+  assert.equal(rest.length, 2);
+  const frontalMapDisplay = createFrontalMapDisplay();
+  let shadowChanges = 0;
+  const visuals = createAnalysisVisuals({ data: { collision: { nodes: [] }, parts: {} },
+    model, frontalMapDisplay, scene: new THREE.Scene(), effectScene: new THREE.Scene(),
+    interior: { mesh: new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial()) },
+    draw() {}, drawEffects() {}, onMapGeometryChange: () => shadowChanges++ });
+  visuals.setMapView(true);
+  assert(tracks.every(mesh => !mesh.visible));
+  assert(rest.every(mesh => mesh.visible));
+  visuals.setMapVisible(false);
+  assert(tracks.every(mesh => !mesh.visible), "recalculating does not flash the tracks back on");
+  visuals.setMode("armor");
+  assert(tracks.every(mesh => mesh.visible));
+  visuals.setMode("exterior");
+  assert(tracks.every(mesh => !mesh.visible));
+  visuals.setMapView(false);
+  assert(tracks.every(mesh => mesh.visible));
+  assert.equal(shadowChanges, 4);
+  visuals.disposeMap();
+});
+
 test("batched original interior preserves independent component highlights", () => {
   const root = new THREE.Group();
   for (const name of ["crew", "engine"]) {

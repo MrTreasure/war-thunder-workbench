@@ -7,6 +7,10 @@ export function isRunningTrack(name, part) {
   return part?.group === "tracks" || /^tracks?_[lr](?:_(?:dm|[0-9]+))*$/i.test(name);
 }
 
+export function isRunningWheel(name) {
+  return /^wheel_[lr]_(?:[0-9]+|top(?:_[0-9]+)?|drive|front|back|rear|idler)(?:_dm)?$/i.test(name);
+}
+
 export function frontalMapFrame(bounds) {
   const [[minX, maxX], [lowY, highY], [lowZ, highZ]] = bounds;
   const spanY = highY - lowY, spanZ = highZ - lowZ;

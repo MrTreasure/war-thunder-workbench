@@ -47,10 +47,12 @@ vec3 applyFrontalTint(vec3 lit) {
   if (depth <= 0.0) return lit;
   float coverage = mix(mix(frontalSurfaceCoverage(a, verdict), frontalSurfaceCoverage(b, verdict), f.x),
                        mix(frontalSurfaceCoverage(c, verdict), frontalSurfaceCoverage(d, verdict), f.x), f.y);
-  float alpha = 0.60 * depth * smoothstep(0.37, 0.87, coverage) * smoothstep(0.04, 0.22, vFrontalSurface.w);
-  float value = dot(lit, vec3(0.2126, 0.7152, 0.0722));
-  vec3 tint = verdict == 1.0 ? vec3(0.37, 1.27, 0.17) : vec3(2.35, 0.32, 0.21);
-  return mix(lit, tint * value, alpha);
+  float alpha = 0.91 * depth * smoothstep(0.37, 0.87, coverage) * smoothstep(0.04, 0.22, vFrontalSurface.w);
+  float shade = smoothstep(0.12, 0.73, dot(lit, vec3(0.2126, 0.7152, 0.0722)));
+  // Green anchors sampled from the confirmed game capture: #098e00 and #13eb00.
+  vec3 tint = verdict == 1.0 ? mix(vec3(9, 142, 0), vec3(19, 235, 0), shade)
+                            : mix(vec3(133, 28, 19), vec3(239, 49, 37), shade);
+  return mix(lit, tint / 255.0, alpha);
 }
 `;
 
@@ -74,9 +76,9 @@ export function createFrontalMapDisplay() {
         compile(shader, renderer);
         Object.assign(shader.uniforms, uniforms);
         shader.vertexShader = vertexFields + shader.vertexShader.replace("#include <begin_vertex>", vertexProjection);
-        shader.fragmentShader = fragmentFields + shader.fragmentShader.replace("#include <opaque_fragment>", `
-          if (frontalMapEnabled && vFrontalPaint > 0.5) outgoingLight = applyFrontalTint(outgoingLight);
-          #include <opaque_fragment>`);
+        shader.fragmentShader = fragmentFields + shader.fragmentShader.replace("#include <colorspace_fragment>", `#include <colorspace_fragment>
+          // The distribution view renders straight to the display target.
+          if (frontalMapEnabled && vFrontalPaint > 0.5) gl_FragColor.rgb = applyFrontalTint(gl_FragColor.rgb);`);
       };
     },
     setVisible(on) { uniforms.frontalMapEnabled.value = on; },

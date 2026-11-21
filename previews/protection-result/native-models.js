@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { createModelCache, openModelDirectory } from "./model-cache.mjs";
 import { cacheRevision, withResourceLock } from "./resource-storage.mjs";
-import { isRunningTrack } from "./frontal-map.mjs";
+import { isRunningTrack, isRunningWheel } from "./frontal-map.mjs";
 import { batchExterior } from "./render-models.js";
 import { applyNativeLayers, liveLayerVehicle } from "./native-material-layers.mjs";
 import site from "../../data/protection-site.json" with { type: "json" };
@@ -131,7 +131,9 @@ export function nativeExterior(decoded, { software, anisotropy, motion = false, 
       mesh.geometry.setAttribute(portraitMaterialLayers ? "portraitHasUv1" : "nativeLayerWeight", new THREE.BufferAttribute(coverage, 1));
     }
     if (frontalMapDisplay) {
-      const weight = isRunningTrack(entry.node, decoded.data.parts?.[`${entry.node}_dm`]) ? 0 : 1;
+      const part = decoded.data.parts?.[entry.node] ?? decoded.data.parts?.[`${entry.node}_dm`];
+      mesh.userData.frontalTrack = isRunningTrack(entry.node, part);
+      const weight = mesh.userData.frontalTrack || isRunningWheel(entry.node) ? 0 : 1;
       const count = mesh.geometry.attributes.position.count;
       mesh.geometry.setAttribute("frontalPaint", new THREE.Uint8BufferAttribute(new Uint8Array(count).fill(weight), 1));
     }
