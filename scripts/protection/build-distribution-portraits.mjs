@@ -1,6 +1,7 @@
 // Offline publication input: reuse verified game textures and project the sampled
 // weak region onto the front of the same model. This starts no public service.
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { readFile, mkdir, writeFile, rename } from "node:fs/promises";
 import { resolve, join } from "node:path";
@@ -86,7 +87,12 @@ try {
         const keys = new Set([target.descriptor, target.pack, ...Object.values(target.textures).map(texture => (texture.hq ?? texture.base).key)]);
         const resources = Object.fromEntries([...keys].map(key => [key, true]));
         const base64 = await page.evaluate(args => window.renderDistribution(...args), [{ ...target, data: { rendering: { hiddenNodes } } }, resources, sampling, Array.from(mask), { precise88A, lower }]);
-        const image = Buffer.from(base64.image, "base64");
+        const rendered = Buffer.from(base64.image, "base64");
+        // Keep 88A's narrow overlay precision through WebP encoding.
+        const image = precise88A ? execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-threads", "1",
+          "-f", "png_pipe", "-i", "pipe:0", "-frames:v", "1", "-c:v", "libwebp", "-lossless", "1",
+          "-compression_level", "5", "-threads", "1", "-f", "webp", "pipe:1"],
+        { input: rendered, maxBuffer: 2_000_000 }) : rendered;
         if (image.length < 2500 || image.length > 2_000_000 || image.toString("ascii", 8, 12) !== "WEBP") throw Error(`Invalid vehicle portrait: ${image.length} ${image.toString("ascii", 8, 12)} ${JSON.stringify({ box: base64.box, triangles: base64.triangles })}`);
         const sha256 = hash(image), file = `assets/weakpoints-${id}-distribution.${sha256.slice(0, 16)}.webp`;
         await writeFile(join(destination, file), image);

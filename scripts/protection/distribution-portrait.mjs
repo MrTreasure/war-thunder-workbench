@@ -166,7 +166,7 @@ window.renderDistribution = async (target, resources, sampling, mask, { precise8
       renderer.render(scene, camera);
       detailAudit.lowerHull = auditLower(neutral, portraitPixels(), lower, sampling, mask);
     }
-    return { image: renderer.domElement.toDataURL("image/webp", 0.91).split(",")[1], box: new THREE.Box3().setFromObject(model), triangles: renderer.info.render.triangles, detailAudit };
+    return { image: renderer.domElement.toDataURL(precise88A ? "image/png" : "image/webp", 0.91).split(",")[1], box: new THREE.Box3().setFromObject(model), triangles: renderer.info.render.triangles, detailAudit };
   } finally {
     scene.remove(model);
     if (fill) scene.remove(fill);
