@@ -71,7 +71,7 @@
     "tw-animate-css": "1.3.4"
   },
   "devDependencies": {
-    "@qmuse/qmuse-cli": "1.0.7",
+    "@qmuse/qmuse-cli": "1.0.19",
     "@qmuse/vite-config": "1.0.13",
     "@tailwindcss/vite": "4.3.2",
     "@tanstack/router-cli": "1.167.21",
