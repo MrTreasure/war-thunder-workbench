@@ -132,7 +132,7 @@ try:
 finally:
     injection.unlink(missing_ok=True)
 viewer = asset('viewer', 'js', bundle)
-html = (here / 'index.html').read_text().replace('</style>', (here / 'game-panel.css').read_text() + '</style>')
+html = (here / 'index.html').read_text().replace('</style>', '\n'.join((here / name).read_text() for name in ('game-panel.css', 'resource-panel.css')) + '</style>')
 default_target = native_registry['targets'][native_registry['defaultVehicleId']]
 html = html.replace('豹 2A4', html_utils.escape(default_target['name'])).replace('germ_leopard_2a4', default_target['id'])
 if require_access:

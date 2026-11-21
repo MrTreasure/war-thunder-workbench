@@ -15,12 +15,15 @@
   "materials": 105,
   "primitives": 105,
   "uniqueTriangles": 100562,
-  "bytes": 9779532,
-  "sha256": "a03afe5d42ee0925800238c868426239705259275529032acd2d23e580a5acfa",
+  "bytes": 9826280,
+  "sha256": "81fa1cd4254e7531bc8aed975acccbece2cf3f84f52bd5960157a9cb92089b3a",
   "sourceGlbSha256": "549c03ba8b0d8dae60a32c17ee33966c3e393907c531d1013529a69097780394",
   "basis": "original-local-client-garage-crop",
   "limitations": [
     "Cropped original garage geometry; decorative debris and small plants omitted.",
-    "Original diffuse textures resized and WebP encoded. Native lighting, atmosphere and material shaders are not reproduced."
-  ]
+    "Original diffuse and foliage cutout textures combined and WebP encoded. Native lighting, atmosphere and material shaders are not reproduced."
+  ],
+  "foliageMasks": {
+    "tree_fagus_sylvatica_branch_a_tex_a": "67d9821d372166c79ff6c2a19ca594f8578bfdcd5d61c65afd0327c6be7b57b4"
+  }
 }

@@ -9,12 +9,12 @@
     368,
     -288
   ],
-  "placements": 100,
-  "objectTriangles": 103068,
+  "placements": 105,
+  "objectTriangles": 119982,
   "terrainTriangles": 95424,
-  "primitives": 44,
-  "bytes": 4989784,
-  "sha256": "523f92d8db97f5fa6da651886c1a3f8d58378effd885b369b84fecb3cc29b42a",
+  "primitives": 49,
+  "bytes": 5312680,
+  "sha256": "82060a4d4e66bb6aa1710cee8634785835ffb1ea77deedb23a651d5e13123584",
   "sourceGlbSha256": "549c03ba8b0d8dae60a32c17ee33966c3e393907c531d1013529a69097780394",
   "terrainBufferSha256": "a33140cecda1e3aaa864c32d80811caa4f521022257abb1b061600e4b300115c",
   "groundColourSha256": "fe0342075d16f7f5289644550b7c7167511faf4c871bd9bc03664c9f5aa0b248",
@@ -22,6 +22,12 @@
   "skySource": "config/hangar.blk and gamedata/environments/weather_types_hangar_field.blk",
   "limitations": [
     "Original terrain simplified to a regular 2\u20134 m grid; land-class blend and available detail textures baked to WebP.",
-    "Distant objects sampled from native placements, omitting incompatible foliage and cliff shaders; sky rendered by a web shader."
-  ]
+    "Distant objects sampled from native placements using original foliage masks when available; incompatible cliff meshes omitted."
+  ],
+  "foliageMasks": {
+    "tree_asian_pine_branch_tex_a": "9d4202330102ad0434029d294fbe23a983c0c3386d63e44deb6409111f30e4b7",
+    "tree_fagus_sylvatica_branch_a_tex_a": "67d9821d372166c79ff6c2a19ca594f8578bfdcd5d61c65afd0327c6be7b57b4",
+    "tree_populus_branches_tex_a": "006bec292d8d963967e43b1f8ccc4adf992e98503ef416ded611f5c3e219dbf4",
+    "tree_poplar_branches_tex_a": "7b8ae9745cd976b92e2bc5c9962cfe5fc4290c67bc3ab907d3cc7db1191ac58e"
+  }
 }

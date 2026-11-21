@@ -11,6 +11,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('source', type=Path)
 parser.add_argument('destination', type=Path)
 parser.add_argument('--place', choices=places, default='tank_premium')
+parser.add_argument('--foliage', type=Path, required=True, help='opacity textures from export-garage-foliage.rs')
 parser.add_argument('--terrain', type=Path, help='wt-unpack level --gltf output, for the shared surroundings')
 parser.add_argument('--ground-colour', type=Path, help='original land-class bake from export-garage-ground.rs')
 args = parser.parse_args()
@@ -21,6 +22,8 @@ raw = args.source.read_bytes()
 size = struct.unpack_from('<I', raw, 12)[0]
 doc = json.loads(raw[20:20 + size])
 binary = raw[28 + size:]
+foliage_index = json.loads((args.foliage / 'index.json').read_text())
+foliage_used = {}
 # config/hangar.blk unitPos, original Dagor axes.
 anchor, rotation, config = places[args.place]
 radius = 45
@@ -51,6 +54,28 @@ def values(index):
     start = a.get('byteOffset', 0)
     return list(struct.iter_unpack('<' + 'f' * count, b[start:start + count * a['count'] * 4]))
 
+def read_image(index):
+    return Image.open(io.BytesIO(view_bytes(doc['images'][index]['bufferView']))).convert('RGBA')
+
+
+@functools.lru_cache(maxsize=None)
+def foliage_mask(index):
+    image = read_image(index)
+    key = hashlib.md5(struct.pack('<II', *image.size) + image.tobytes()).hexdigest()
+    return foliage_index.get(key)
+
+
+def merged_foliage(image, entry):
+    mask_path = args.foliage / entry['file']
+    data = mask_path.read_bytes()
+    mask = Image.open(io.BytesIO(data)).convert('L')
+    if mask.size != image.size:
+        mask = mask.resize(image.size, Image.Resampling.LANCZOS)
+    image.putalpha(mask)
+    foliage_used[entry['mask']] = hashlib.sha256(data).hexdigest()
+    return image
+
+
 def copy_item(kind, index):
     if index in maps[kind]:
         return maps[kind][index]
@@ -60,10 +85,13 @@ def copy_item(kind, index):
     if kind == 'accessors':
         item['bufferView'] = copy_item('bufferViews', item['bufferView'])
     elif kind == 'images':
-        image = Image.open(io.BytesIO(view_bytes(item['bufferView'])))
-        image.thumbnail((texture_edge, texture_edge))
+        image = read_image(index)
+        mask = foliage_mask(index)
+        if mask:
+            image = merged_foliage(image, mask)
+        image.thumbnail((texture_edge, texture_edge), Image.Resampling.LANCZOS if mask else Image.Resampling.BICUBIC)
         encoded = io.BytesIO()
-        image.save(encoded, format='WEBP', quality=82, method=4)
+        image.save(encoded, format='WEBP', quality=87 if mask else 82, method=4, exact=bool(mask))
         item = {'bufferView': view(encoded.getvalue()), 'mimeType': 'image/webp'}
     elif kind == 'textures':
         item['source'] = copy_item('images', item['source'])
@@ -71,6 +99,9 @@ def copy_item(kind, index):
     elif kind == 'materials':
         texture = item.get('pbrMetallicRoughness', {}).get('baseColorTexture')
         if texture:
+            masked = foliage_mask(doc['textures'][texture['index']]['source'])
+            if masked:
+                item.update(alphaMode='MASK', alphaCutoff=item.get('alphaCutoff', 0.5), doubleSided=True)
             texture['index'] = copy_item('textures', texture['index'])
     elif kind == 'meshes':
         for p in item['primitives']:
@@ -148,9 +179,10 @@ def add_terrain(height):
 @functools.lru_cache(maxsize=None)
 def has_cutout(texture_id):
     image_id = doc['textures'][texture_id]['source']
-    image = Image.open(io.BytesIO(view_bytes(doc['images'][image_id]['bufferView']))).convert('RGBA')
-    alpha = image.getchannel('A').histogram()
-    return sum(alpha[:127]) >= image.width * image.height * 0.08 and sum(alpha[127:]) >= image.width * image.height * 0.08
+    if foliage_mask(image_id):
+        return True
+    alpha = read_image(image_id).getchannel('A').histogram()
+    return min(sum(alpha[:127]), sum(alpha[127:])) >= sum(alpha) * 0.08
 
 
 def scenery_selection(height):
@@ -165,8 +197,7 @@ def scenery_selection(height):
         tree = node['name'].startswith('tree_')
         if tree:
             materials = [doc['materials'][p['material']] for p in mesh['primitives']]
-            # Some Dagor foliage needs a shader mask that is absent from the export;
-            # keep trees with real cutout textures instead of drawing solid leaf cards.
+            # Include only trees with a verified embedded or original t1 cutout.
             if not any(material.get('alphaMode') == 'MASK' and
                        (texture := material.get('pbrMetallicRoughness', {}).get('baseColorTexture')) and has_cutout(texture['index'])
                        for material in materials):
@@ -247,7 +278,7 @@ report = {'schema': 1, 'level': 'hangar_field_premium', 'place': args.place, 'an
           'sourceGlbSha256': hashlib.sha256(raw).hexdigest(),
           'basis': 'original-local-client-garage-crop',
           'limitations': ['Cropped original garage geometry; decorative debris and small plants omitted.',
-                          'Original diffuse textures resized and WebP encoded. Native lighting, atmosphere and material shaders are not reproduced.']}
+                          'Original diffuse and foliage cutout textures combined and WebP encoded. Native lighting, atmosphere and material shaders are not reproduced.']}
 if landscape:
     config = 'protection-garage-environment.json'
     report = {'schema': 1, 'level': report['level'], 'basis': 'original-HM2-and-landclasses-with-sampled-native-placements',
@@ -257,6 +288,8 @@ if landscape:
               'terrainBufferSha256': terrain_sha256, 'groundColourSha256': hashlib.sha256(args.ground_colour.read_bytes()).hexdigest(),
               'skyPreset': 'clear', 'skySource': 'config/hangar.blk and gamedata/environments/weather_types_hangar_field.blk',
               'limitations': ['Original terrain simplified to a regular 2–4 m grid; land-class blend and available detail textures baked to WebP.',
-                              'Distant objects sampled from native placements, omitting incompatible foliage and cliff shaders; sky rendered by a web shader.']}
+                              'Distant objects sampled from native placements using original foliage masks when available; incompatible cliff meshes omitted.']}
+assert foliage_used, 'no original foliage opacity masks used in this crop'
+report['foliageMasks'] = foliage_used
 (Path(__file__).resolve().parents[2] / 'data' / config).write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(report))

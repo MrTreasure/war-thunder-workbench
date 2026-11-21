@@ -11,9 +11,8 @@ export async function decodeGarageEnvironment(files) {
   await verifyGarageTextures(loaded);
   loaded.scene.traverse(mesh => {
     if (!mesh.isMesh) return;
-    // Far trees remain instanced. Cutouts use mipmaps without blending and do
-    // not participate in the vehicle's shadow pass.
-    if (mesh.material.alphaTest) mesh.material.alphaToCoverage = true;
+    // The cutout uses identical fragment discard in direct and postprocessed
+    // rendering, including targets without multisample coverage.
     if (mesh.name === "original-terrain") mesh.receiveShadow = true;
   });
   return loaded.scene;
