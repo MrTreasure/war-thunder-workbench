@@ -1,4 +1,5 @@
 import { createNativeDecoder } from "./native-decoder.mjs";
+import { liveLayerVehicle } from "./native-material-layers.mjs";
 import { encodeNativeCache, decodeNativeCache } from "./native-cache.mjs";
 
 let sequence = 0;
@@ -19,7 +20,7 @@ const phase = message => postMessage({ type: "phase", message });
 const view = (binary, field, Type = Float32Array) => new Type(binary.buffer, binary.byteOffset + field.offset, field.count);
 
 async function load({ target, resources, detail, wasm, exteriorOnly = false, portraitMaterialLayers = false }) {
-  const layered = exteriorOnly && portraitMaterialLayers === true && target.id === "cn_ztz_88a";
+  const layered = target.id === liveLayerVehicle && (!exteriorOnly || portraitMaterialLayers === true);
   phase("准备 WASM 原始资源解码器…");
   const decode = await createNativeDecoder(wasm);
   const keysToRead = [target.descriptor, target.pack];

@@ -111,7 +111,7 @@ async function openModel() {
     room.dispose();
     generator.dispose();
   }
-  const lighting = configureLighting(renderer, scene, software);
+  const lighting = configureLighting(renderer, scene, software, targetId);
   const qualityRenderer = createQualityRenderer(renderer, scene, camera);
   let shadowDirty = true;
   const base = new URL(".", document.baseURI),

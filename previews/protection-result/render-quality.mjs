@@ -3,18 +3,20 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { SMAAPass } from "three/addons/postprocessing/SMAAPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { N8AOPass } from "n8ao";
+import { liveLayerVehicle } from "./native-material-layers.mjs";
 
 export function useEnhancedRendering({ software, detail, moving, mode, map }) {
   return !software && detail && !moving && mode === "exterior" && !map;
 }
 
-export function configureLighting(renderer, scene, software) {
+export function configureLighting(renderer, scene, software, vehicleId) {
+  const layeredExterior = vehicleId === liveLayerVehicle;
   renderer.toneMappingExposure = 0.92;
   renderer.shadowMap.enabled = !software;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = !software;
-  const ambient = new THREE.HemisphereLight(0xc9d6df, 0x41423c, 0.65);
+  const ambient = new THREE.HemisphereLight(0xc9d6df, layeredExterior ? 0x777b73 : 0x41423c, layeredExterior ? 1.12 : 0.65);
   const key = new THREE.DirectionalLight(0xffefd8, 2.3);
   key.position.set(7, 12, 5);
   key.castShadow = !software;
@@ -23,7 +25,7 @@ export function configureLighting(renderer, scene, software) {
   key.shadow.bias = -0.00015;
   key.shadow.normalBias = 0.025;
   key.shadow.radius = 2;
-  const fill = new THREE.DirectionalLight(0xb5c6dd, 0.4);
+  const fill = new THREE.DirectionalLight(0xb5c6dd, layeredExterior ? 0.78 : 0.4);
   fill.position.set(-6, 4, -4);
   scene.add(ambient, key, key.target, fill);
   scene.environmentIntensity = 0.65;

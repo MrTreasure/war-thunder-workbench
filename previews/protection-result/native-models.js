@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { createModelCache, openModelDirectory } from "./model-cache.mjs";
 import { cacheRevision, withResourceLock } from "./resource-storage.mjs";
 import { batchExterior } from "./render-models.js";
+import { applyNativeLayers, liveLayerVehicle } from "./native-material-layers.mjs";
 import site from "../../data/protection-site.json" with { type: "json" };
 
 export function createNativeLoader(registry, manifest, base, phase, progress) {
@@ -87,6 +88,9 @@ function geometry(binary, mesh) {
 }
 
 export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null, portraitMaterialLayers = false }) {
+  const liveLayers = decoded.data?.vehicleId === liveLayerVehicle;
+  const layerMaterials = liveLayers ? new Set([decoded.exterior, decoded.motion]
+    .filter(Boolean).flatMap(section => section.metadata.meshes.filter(mesh => mesh.hasUv1).map(mesh => mesh.material))) : null;
   const textures = new WeakMap();
   const texture = (image, color = false) => {
     if (!image) return null;
@@ -101,24 +105,28 @@ export function nativeExterior(decoded, { software, anisotropy, motion = false, 
   };
   const shared = new Map();
   sharedMaterials?.traverse(mesh => { if (mesh.isMesh) shared.set(mesh.material.name, mesh.material); });
-  const materials = decoded.materials.map(m => {
+  const materials = decoded.materials.map((m, index) => {
     if (sharedMaterials) {
       if (!shared.has(m.name)) return null;
       return shared.get(m.name);
     }
     const common = { name: m.name, map: texture(m.color, true), side: m.doubleSided ? THREE.DoubleSide : THREE.FrontSide, transparent: m.blend, alphaTest: m.cutoff ?? 0 };
-    if (software) return new THREE.MeshLambertMaterial(common);
-    const mr = texture(m.roughMetal);
-    return new THREE.MeshStandardMaterial({ ...common, normalMap: texture(m.normal), roughnessMap: mr, metalnessMap: mr, metalness: mr ? 1 : 0, roughness: mr ? 1 : 0.8 });
+    const mr = software ? null : texture(m.roughMetal);
+    const material = software ? new THREE.MeshLambertMaterial(common) : new THREE.MeshStandardMaterial({
+      ...common, normalMap: texture(m.normal), roughnessMap: mr, metalnessMap: mr, metalness: mr ? 1 : 0, roughness: mr ? 1 : 0.8,
+    });
+    if (layerMaterials?.has(index)) applyNativeLayers(material, texture(m.camoLayer, true), texture(m.occlusionLayer));
+    return material;
   });
   const source = motion ? decoded.motion : decoded.exterior, root = new THREE.Group();
   for (const entry of source.metadata.meshes) {
     if (!materials[entry.material]) continue;
     const mesh = new THREE.Mesh(geometry(source.binary, entry), materials[entry.material]);
-    if (portraitMaterialLayers) {
-      mesh.geometry.setAttribute("portraitUv1", new THREE.BufferAttribute(new Float32Array(source.binary.buffer, source.binary.byteOffset + entry.uv1.offset, entry.uv1.count), 2));
-      const coverage = new Float32Array(entry.uv1.count / 2).fill(entry.hasUv1 ? 1 : 0);
-      mesh.geometry.setAttribute("portraitHasUv1", new THREE.BufferAttribute(coverage, 1));
+    if (portraitMaterialLayers || (liveLayers && (mesh.material.nativeCamouflageMap || mesh.material.nativeOcclusionMap))) {
+      const uv = new Float32Array(source.binary.buffer, source.binary.byteOffset + entry.uv1.offset, entry.uv1.count);
+      const coverage = new Float32Array(uv.length / 2).fill(entry.hasUv1 ? 1 : 0);
+      mesh.geometry.setAttribute(portraitMaterialLayers ? "portraitUv1" : "nativeLayerUv", new THREE.BufferAttribute(uv, 2));
+      mesh.geometry.setAttribute(portraitMaterialLayers ? "portraitHasUv1" : "nativeLayerWeight", new THREE.BufferAttribute(coverage, 1));
     }
     mesh.name = entry.node;
     mesh.castShadow = mesh.receiveShadow = !software;
