@@ -23,6 +23,8 @@ const { apiBaseUrl } = JSON.parse(await readFile(resolve(project, "src/config/pl
 const backgroundCss = await readFile(resolve(project, "src/workbench-background.css"), "utf8");
 const backgroundDefaults = `:root{--wt-loading-background-image:url(${JSON.stringify(appearance.backgroundUrl)});--wt-loading-background-position:${appearance.positionX}% ${appearance.positionY}%}`;
 const css = Buffer.from(backgroundDefaults + "\n" + cardCss + "\n" + (await readFile(new URL("preview.css", import.meta.url), "utf8")).replaceAll("__SYMBOL_FONT__", fontFile) + "\n" + backgroundCss);
+// These vehicles keep official artwork and verified evidence views, but never fall back to a sampled portrait.
+const { nativeCaptureOnly } = JSON.parse(await readFile(resolve(project, "data/weakpoint-portrait-policy.json"), "utf8"));
 const localGreen = {};
 if (process.env.WT_DISTRIBUTION_PORTRAITS && process.env.WT_GREEN_RECONSTRUCTION && process.env.WT_GREEN_RECONSTRUCTION_PUBLIC_BASE) {
   const directory = resolve(process.env.WT_DISTRIBUTION_PORTRAITS);
@@ -32,6 +34,7 @@ if (process.env.WT_DISTRIBUTION_PORTRAITS && process.env.WT_GREEN_RECONSTRUCTION
   const manifest = JSON.parse(await readFile(resolve(process.env.WT_GREEN_RECONSTRUCTION, "manifest.json"), "utf8"));
   if (manifest.kind !== "local-reconstruction" || manifest.records.length + manifest.pending.length !== manifest.originalGreenGap) throw Error("Incomplete sampling batch");
   for (const r of manifest.records) {
+    if (Object.hasOwn(nativeCaptureOnly, r.modelId)) continue;
     const portrait = portraits[r.modelId];
     if (!portrait) continue;
     const { width, height } = r.sampling;
