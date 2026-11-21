@@ -7,6 +7,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createModelCache } from "./model-cache.mjs";
 import { attachAnalysis } from "./analysis.js";
 import { decodeGarage, garagePlacement } from "./garage.mjs";
+import { attachGarageEnvironment, decodeGarageEnvironment } from "./garage-environment.mjs";
 import { attachResourceManager } from "./resource-manager.mjs";
 import { configureLighting, createQualityRenderer, useEnhancedRendering, captureGarageEnvironment } from "./render-quality.mjs";
 import { authorizeProtection, switchLoadedVehicle } from "./protection-access.mjs";
@@ -18,12 +19,13 @@ import driveTuning from "../../data/test-drive-tuning.json" with { type: "json" 
 let loadProgress;
 async function boot() {
 const nativeRegistry = NATIVE_REGISTRY;
-const registry = { ...nativeRegistry, targets: { ...nativeRegistry.targets }, wasm: NATIVE_WASM_FILE };
+const registry = { ...nativeRegistry, targets: { ...nativeRegistry.targets }, wasm: NATIVE_WASM_FILE,
+  garageArchives: GARAGE_ARCHIVES, garageEnvironment: GARAGE_ENVIRONMENT_FILE };
 const requestedTarget = new URL(location.href).searchParams.get("vehicle");
 const targetId = Object.hasOwn(registry.targets, requestedTarget) ? requestedTarget : registry.defaultVehicleId;
 const plannedTarget = registry.targets[targetId];
 const garageArchive = GARAGE_ARCHIVES[plannedTarget.garagePlace];
-loadProgress = attachLoadingProgress(MODEL_ASSETS, [plannedTarget.parameterResource, plannedTarget.pack, plannedTarget.collisionPack, plannedTarget.interiorPack, plannedTarget.descriptor, registry.wasm, garageArchive, ...Object.values(plannedTarget.textures).map(t => (t.hq ?? t.base).key)]);
+loadProgress = attachLoadingProgress(MODEL_ASSETS, [plannedTarget.parameterResource, plannedTarget.pack, plannedTarget.collisionPack, plannedTarget.interiorPack, plannedTarget.descriptor, registry.wasm, garageArchive, registry.garageEnvironment, ...Object.values(plannedTarget.textures).map(t => (t.hq ?? t.base).key)]);
 if (PROTECTION_ACCESS_REQUIRED) {
   const data = await authorizeProtection(targetId, document.querySelector("#loading-text"), registry.targets[targetId], MODEL_ASSETS, loadProgress.event);
   registry.targets[targetId] = { ...registry.targets[targetId], data };
@@ -102,7 +104,7 @@ async function openModel() {
   };
   const scene = new THREE.Scene(),
     effectScene = new THREE.Scene(),
-    camera = new THREE.PerspectiveCamera(36, 1, 0.05, 180);
+    camera = new THREE.PerspectiveCamera(36, 1, 0.05, 420);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = false;
   // The orbit target is above the vehicle support plane; keep the camera at its height or higher.
@@ -125,7 +127,9 @@ async function openModel() {
   quality.value = "detail";
   quality.hidden = true;
   const garageCache = createModelCache(MODEL_ASSETS, base, undefined, undefined, { onProgress: loadProgress.event });
-  let garageDownload = garageCache.read(garageArchive).then(bytes => ({ bytes }), error => ({ error }));
+  const downloadGarage = () => garageCache.read(garageArchive).then(bytes => ({ bytes }), error => ({ error }));
+  const downloadLandscape = () => garageCache.read(registry.garageEnvironment).then(bytes => ({ bytes }), error => ({ error }));
+  let garageDownload = downloadGarage(), landscapeDownload = downloadLandscape();
   const loadNative = createNativeLoader(registry, MODEL_ASSETS, base, phase, loadProgress);
   const decoded = await loadNative(targetId, initialDetail);
   metrics.quality = initialDetail ? "LOD 0 / 原始贴图 2048" : "LOD 1 / 基础贴图";
@@ -439,11 +443,24 @@ async function openModel() {
           garageEnvironmentTarget = captureGarageEnvironment(renderer, garage, Object.values(lighting));
         } catch { metrics.environment = "车库环境采集失败，使用基础环境"; }
       }
+      let outdoors;
+      try {
+        garageStatus.textContent = "正在准备地形与远景…";
+        loadProgress.phase(garageStatus.textContent);
+        const landscapeResource = await landscapeDownload;
+        if (landscapeResource.error) throw landscapeResource.error;
+        const landscape = await decodeGarageEnvironment(await unpack(landscapeResource.bytes, () => {}));
+        outdoors = attachGarageEnvironment(garage, landscape, !software);
+        metrics.garage += " · 原始地形与远景";
+      } catch (error) {
+        metrics.garage += ` · 远景未载入（${error.message}）`;
+        loadProgress.skip([registry.garageEnvironment]);
+      }
       const setGarage = enabled => {
         garage.visible = enabled;
         floor.visible = grid.visible = !enabled;
-        scene.background = enabled ? new THREE.Color(0x66716e) : null;
-        scene.fog = enabled ? new THREE.Fog(0x66716e, 65, 135) : null;
+        scene.background = enabled ? outdoors?.background ?? new THREE.Color(0x66716e) : null;
+        scene.fog = enabled ? outdoors?.fog ?? new THREE.Fog(0x66716e, 65, 135) : null;
         scene.environment = (enabled ? garageEnvironmentTarget?.texture : null) ?? roomEnvironmentTarget?.texture ?? null;
         shadowDirty = true;
         garageButton.textContent = enabled ? "车库：开" : "车库：关";
@@ -456,11 +473,18 @@ async function openModel() {
       garageButton.disabled = false;
       garageButton.onclick = () => setGarage(!garage.visible);
       if (software) {
-        controls.addEventListener("start", () => { garage.visible = false; draw(); });
-        controls.addEventListener("end", () => { garage.visible = garageButton.getAttribute("aria-pressed") === "true"; draw(); });
+        controls.addEventListener("start", () => {
+          if (outdoors) outdoors.setReduced(true); else garage.visible = false;
+          draw();
+        });
+        controls.addEventListener("end", () => {
+          outdoors?.setReduced(false);
+          garage.visible = garageButton.getAttribute("aria-pressed") === "true";
+          draw();
+        });
       }
       loadProgress.done(6);
-      loadProgress.phase("全部资源已就绪");
+      loadProgress.phase(outdoors ? "全部资源已就绪" : "展位已就绪，远景未载入");
       garageStatus.hidden = true;
       draw();
     } catch (error) {
@@ -474,7 +498,7 @@ async function openModel() {
       loadProgress.fail(garageStatus.textContent);
       garageButton.textContent = "重试车库";
       garageButton.disabled = false;
-      garageButton.onclick = () => { garageButton.disabled = true; garageDownload = garageCache.read(garageArchive).then(bytes => ({ bytes }), error => ({ error })); void loadGarageBackground(); };
+      garageButton.onclick = () => { garageButton.disabled = true; garageDownload = downloadGarage(); landscapeDownload = downloadLandscape(); void loadGarageBackground(); };
     }
   }
   void loadGarageBackground();

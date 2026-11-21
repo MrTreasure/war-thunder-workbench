@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "level": "hangar_field_premium",
+  "basis": "original-HM2-and-landclasses-with-sampled-native-placements",
+  "platform": "PC",
+  "boundsDagorXZ": [
+    -416,
+    -1024,
+    368,
+    -288
+  ],
+  "placements": 102,
+  "objectTriangles": 149505,
+  "terrainTriangles": 95424,
+  "primitives": 56,
+  "bytes": 5426296,
+  "sha256": "be36e6a1a97c29f907d39c92f32ab9fb471b2f3ea8063640da003dd78c4c3a3c",
+  "sourceGlbSha256": "549c03ba8b0d8dae60a32c17ee33966c3e393907c531d1013529a69097780394",
+  "terrainBufferSha256": "a33140cecda1e3aaa864c32d80811caa4f521022257abb1b061600e4b300115c",
+  "groundColourSha256": "e5715341f00ca8d12b2141b72f7092534cb9ff866aca79811cd84f2f8677ffac",
+  "skyPreset": "clear",
+  "skySource": "config/hangar.blk and gamedata/environments/weather_types_hangar_field.blk",
+  "limitations": [
+    "Original terrain simplified to a regular 2\u20134 m grid; original land-class blend baked to WebP.",
+    "Distant objects sampled from original placements; sky rendered by a lightweight web shader."
+  ]
+}

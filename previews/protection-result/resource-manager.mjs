@@ -1,7 +1,7 @@
 import { openModelDirectory } from "./model-cache.mjs";
 import { invalidateCacheWrites, withResourceLock } from "./resource-storage.mjs";
 import { vehicleResourceGroups, loadedVehicleIds } from "./vehicle-resources.mjs";
-const owned = name => /^(?:leopard-2a4(?:-hd)?|garage)\.[a-f0-9]{16}\.zip$/.test(name) || /^native-[a-z0-9_-]+\.[a-f0-9]{16}\.(?:bin|wasm)$/.test(name);
+const owned = name => /^(?:leopard-2a4(?:-hd)?|garage(?:-environment)?)\.[a-f0-9]{16}\.zip$/.test(name) || /^native-[a-z0-9_-]+\.[a-f0-9]{16}\.(?:bin|wasm)$/.test(name);
 const prefix = name => name.replace(/\.[a-f0-9]{16}\.(?:zip|bin|wasm)$/, "");
 export function createResourceManager(manifest, openDirectory = openModelDirectory) {
   const labels = new Map(Object.entries(manifest).map(([name, value]) => [prefix(name), value.label ?? prefix(name)]));

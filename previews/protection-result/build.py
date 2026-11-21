@@ -23,22 +23,29 @@ def asset(prefix, ext, data):
 manifest = {}
 data_root = here.parent.parent / 'data'
 garage_archives = {}
+
+def pack_garage(config_name, glb_path, prefix, entry, label, contents):
+    config = json.loads((data_root / config_name).read_text())
+    glb = glb_path.read_bytes()
+    assert len(glb) == config['bytes']
+    assert hashlib.sha256(glb).hexdigest() == config['sha256']
+    packed = io.BytesIO()
+    with zipfile.ZipFile(packed, 'w', zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(zipfile.ZipInfo(entry, (1980,1,1,0,0,0)), glb, compress_type=zipfile.ZIP_DEFLATED)
+    data = packed.getvalue()
+    assert len(data) < 25 * 1024 * 1024
+    name = asset(prefix, 'zip', data)
+    manifest[name] = {'size': len(data), 'sha256': hashlib.sha256(data).hexdigest(), 'label': label, 'contents': contents}
+    return config, name
+
 for config_name, glb_path, label in (
     ('protection-garage.json', Path(sys.argv[7]), '原始车库 · 高级载具展位'),
     ('protection-garage-regular.json', Path(sys.argv[9]), '原始车库 · 普通载具展位'),
 ):
-    garage_settings = json.loads((data_root / config_name).read_text())
-    garage_glb = glb_path.read_bytes()
-    assert len(garage_glb) == garage_settings['bytes']
-    assert hashlib.sha256(garage_glb).hexdigest() == garage_settings['sha256']
-    garage_packed = io.BytesIO()
-    with zipfile.ZipFile(garage_packed, 'w', zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr(zipfile.ZipInfo('garage.glb', (1980,1,1,0,0,0)), garage_glb, compress_type=zipfile.ZIP_DEFLATED)
-    garage_bytes = garage_packed.getvalue()
-    assert len(garage_bytes) < 25 * 1024 * 1024
-    garage_name = asset('garage', 'zip', garage_bytes)
-    garage_archives[garage_settings['place']] = garage_name
-    manifest[garage_name] = {'size': len(garage_bytes), 'sha256': hashlib.sha256(garage_bytes).hexdigest(), 'label': label, 'contents': '车库模型与贴图'}
+    settings, name = pack_garage(config_name, glb_path, 'garage', 'garage.glb', label, '车库展位模型与贴图')
+    garage_archives[settings['place']] = name
+_, garage_environment = pack_garage('protection-garage-environment.json', Path(sys.argv[10]), 'garage-environment', 'environment.glb',
+                                    '原始车库 · 地形与远景', '地形、地表材质与远景模型')
 
 worker_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'analysis-worker.js'), '--bundle', '--minify', '--format=iife'])
 worker_name = asset('analysis-worker', 'js', worker_bundle)
@@ -121,7 +128,7 @@ native_name = asset('native-worker', 'js', ('/*! WASM decoder includes wt-unpack
 injection = output / 'build-inputs.mjs'
 injection.write_text('export const MODEL_ASSETS=' + json.dumps(manifest, separators=(',', ':')) + ';\nexport const NATIVE_REGISTRY=' + json.dumps(public_registry, separators=(',', ':')) + ';\n')
 try:
-    bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--inject:' + str(injection), '--define:PROTECTION_ACCESS_REQUIRED=' + ('true' if require_access else 'false'), '--define:PROTECTION_API_PREFIX=' + json.dumps(os.environ.get('WT_PROTECTION_API_PREFIX', site_settings['apiPrefix'])), '--define:NATIVE_WORKER_FILE=' + json.dumps('./' + native_name), '--define:NATIVE_WASM_FILE=' + json.dumps(wasm_name), '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:GARAGE_ARCHIVES=' + json.dumps(garage_archives)])
+    bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--inject:' + str(injection), '--define:PROTECTION_ACCESS_REQUIRED=' + ('true' if require_access else 'false'), '--define:PROTECTION_API_PREFIX=' + json.dumps(os.environ.get('WT_PROTECTION_API_PREFIX', site_settings['apiPrefix'])), '--define:NATIVE_WORKER_FILE=' + json.dumps('./' + native_name), '--define:NATIVE_WASM_FILE=' + json.dumps(wasm_name), '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:GARAGE_ARCHIVES=' + json.dumps(garage_archives), '--define:GARAGE_ENVIRONMENT_FILE=' + json.dumps(garage_environment)])
 finally:
     injection.unlink(missing_ok=True)
 viewer = asset('viewer', 'js', bundle)
@@ -149,4 +156,4 @@ report = {'schema': 1, 'git': subprocess.check_output(['git', 'rev-parse', 'HEAD
     for name in emitted
 ]}
 (output.parent / (output.name + '-manifest.json')).write_text(json.dumps(report, indent=2) + '\n')
-print(json.dumps({'targets': list(native_registry['targets']), 'nativeResources': len(native_registry['resources']), 'wasmBytes': len(wasm_bytes), 'garageBytes': len(garage_bytes)}))
+print(json.dumps({'targets': list(native_registry['targets']), 'nativeResources': len(native_registry['resources']), 'wasmBytes': len(wasm_bytes), 'garageEnvironmentBytes': manifest[garage_environment]['size']}))

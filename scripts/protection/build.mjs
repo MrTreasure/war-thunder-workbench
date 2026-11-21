@@ -22,6 +22,7 @@ const result = spawnSync(
     args[5] ?? resolve(dirname(source), "private-protection-garage/garage.glb"),
     resolve(dirname(source), "private-native-browser/decoder.wasm"),
     args[6] ?? resolve(dirname(source), "private-protection-garage/regular.glb"),
+    args[7] ?? resolve(dirname(source), "private-protection-garage/environment.glb"),
   ],
   { cwd: root, stdio: "inherit", env: { ...process.env, ESBUILD: esbuild } },
 );
