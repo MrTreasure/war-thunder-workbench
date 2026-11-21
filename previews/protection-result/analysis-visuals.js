@@ -104,30 +104,45 @@ export function createAnalysisVisuals({
   armor.visible = false;
   scene.add(armor);
   const mapMaterial = new THREE.ShaderMaterial({
-    uniforms: { distribution: { value: null } },
-    vertexShader: `varying vec4 projectedPosition;
+    uniforms: { distribution: { value: null }, grid: { value: new THREE.Vector4() }, depthSpan: { value: new THREE.Vector3() } },
+    vertexShader: `varying vec3 surface;
+      varying float frontNormal;
       void main() {
-        projectedPosition = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        gl_Position = projectedPosition;
+        surface = (modelMatrix * vec4(position, 1.0)).xyz;
+        frontNormal = (modelMatrix * vec4(normal, 0.0)).x;
+        gl_Position = projectionMatrix * viewMatrix * vec4(surface, 1.0);
       }`,
     fragmentShader: `uniform sampler2D distribution;
-      varying vec4 projectedPosition;
+      uniform vec4 grid;
+      uniform vec3 depthSpan;
+      varying vec3 surface;
+      varying float frontNormal;
       void main() {
-        vec2 uv = projectedPosition.xy / projectedPosition.w * 0.5 + 0.5;
-        vec4 sampleColor = texture2D(distribution, uv);
-        if (sampleColor.a < 0.01) discard;
-        gl_FragColor = sampleColor;
+        vec2 uv = vec2((-surface.z - grid.x) / grid.z, (grid.y - surface.y) / grid.w);
+        if (frontNormal <= 0.04 || any(lessThan(uv, vec2(0.0))) || any(greaterThanEqual(uv, vec2(1.0)))) discard;
+        vec3 cell = floor(texture2D(distribution, uv).rgb * 255.0 + 0.5);
+        float surfaceX = depthSpan.x + depthSpan.y * (cell.g * 256.0 + cell.b) / 65535.0;
+        if (cell.r < 0.5 || abs(surface.x - surfaceX) > depthSpan.z) discard;
+        if (cell.r < 1.5) gl_FragColor = vec4(0.25, 1.0, 0.094, 0.60);
+        else if (cell.r < 2.5) gl_FragColor = vec4(1.0, 0.23, 0.16, 0.54);
+        else gl_FragColor = vec4(0.66, 0.73, 0.78, 0.38);
       }`,
     transparent: true, depthWrite: false,
     polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
   });
-  const distributionModel = model.clone(true);
-  distributionModel.traverse((object) => {
-    if (object.isMesh) { object.material = mapMaterial; object.renderOrder = 3; }
-  });
+  const distributionModel = new THREE.Group();
   distributionModel.visible = false;
   scene.add(distributionModel);
   let mapTexture = null, mapVisible = false;
+  function setMapVisible(on) {
+    mapVisible = on;
+    distributionModel.visible = on && viewMode === "exterior";
+    draw();
+  }
+  function syncMapVisibility() {
+    if (!distributionModel.visible) return;
+    distributionModel.children.forEach((copy, index) => { copy.visible = model.children[index].visible; });
+  }
   const interiorEdges = new THREE.LineSegments(
     new THREE.EdgesGeometry(interior.mesh.geometry, 50),
     new THREE.LineBasicMaterial({ color: 0xc8dae1, transparent: true, opacity: 0.18, depthWrite: false }),
@@ -332,24 +347,32 @@ export function createAnalysisVisuals({
       if (interior.hover?.(name)) draw();
     },
     damage(state) { interior.damage?.(state); draw(); },
-    updateMap(canvas) {
-      mapVisible = !!canvas;
-      if (canvas) {
-        distributionModel.clear();
+    updateMap(texels, frame) {
+      if (!distributionModel.children.length) {
         for (const child of model.children) distributionModel.add(child.clone(true));
-        distributionModel.traverse((object) => {
-          if (object.isMesh) { object.material = mapMaterial; object.renderOrder = 3; }
+        distributionModel.traverse(object => {
+          if (!object.isMesh) return;
+          object.material = mapMaterial;
+          object.renderOrder = 3;
+          object.castShadow = object.receiveShadow = false;
         });
-        if (!mapTexture) {
-          mapTexture = new THREE.CanvasTexture(canvas);
-          mapTexture.minFilter = mapTexture.magFilter = THREE.LinearFilter;
-          mapTexture.generateMipmaps = false;
-          mapMaterial.uniforms.distribution.value = mapTexture;
-        }
-        mapTexture.needsUpdate = true;
       }
-      distributionModel.visible = mapVisible && viewMode === "exterior";
-      draw();
+      if (!mapTexture) {
+        mapTexture = new THREE.DataTexture(texels, frame.width, frame.height);
+        mapMaterial.uniforms.distribution.value = mapTexture;
+      } else mapTexture.image.data = texels;
+      mapTexture.needsUpdate = true;
+      mapMaterial.uniforms.grid.value.set(frame.minZ, frame.maxY, frame.width * frame.step, frame.height * frame.step);
+      // The render mesh and collision mesh are distinct native assets. Allow
+      // a small mismatch in the front layer, never project through the hull.
+      mapMaterial.uniforms.depthSpan.value.set(frame.minX, frame.maxX - frame.minX, Math.max(0.12, frame.step * 5));
+      setMapVisible(true);
+    },
+    setMapVisible,
+    syncMapVisibility,
+    disposeMap() {
+      mapTexture?.dispose();
+      mapMaterial.dispose();
     },
     async warmEffects(render) {
       const objects = [pointer, projectile, flash, sparks];

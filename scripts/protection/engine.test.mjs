@@ -247,3 +247,42 @@ test("Worker adapter isolates map cancellation, cancels old shots and invalidate
   );
   assert(!messages.some((m) => m.type === "error"));
 });
+
+test("frontal distribution ignores camera rays, keeps first-surface depth, and changes with the selected ammunition and range", async (t) => {
+  const previous = globalThis.self, messages = [];
+  globalThis.self = { postMessage: message => messages.push(message) };
+  t.after(() => { globalThis.self = previous; });
+  // Two small parallel plates, with thickness chosen to straddle the range
+  // and ammunition thresholds of the test rounds in the existing fixture.
+  const template = data.parts.body_shield_dm;
+  const nodes = [2, 1].map((x, index) => ({ name: `plate${index}`, kind: "Mesh", behavior: 1,
+    transform: [[1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 0]],
+    positions: [[x, 0, 0], [x, 0.04, 0], [x, 0, 0.04], [x, 0.04, 0.04]], indices: [0, 1, 2, 2, 1, 3] }));
+  const parts = Object.fromEntries(nodes.map((node, index) => [node.name, {
+    ...template, kinetic: { ...template.kinetic, thickness: index ? 0.1 : 390 },
+  }]));
+  // Rebind the cached module's adapter to this test's message sink.
+  await import("../../previews/protection-result/analysis-worker.js?frontal-regression");
+  const send = message => self.onmessage({ data: message });
+  await send({ type: "init", data: { ...data, collision: { nodes }, parts } });
+  async function map(revision, shell, distance, cameraFields = {}) {
+    await send({ type: "map", revision, shell, distance, ...cameraFields });
+    const chunks = messages.filter(event => event.type === "map" && event.revision === revision);
+    assert(chunks.length > 0);
+    const { frame } = chunks[0];
+    assert.equal(chunks.at(-1).completed, frame.height);
+    const result = chunks.flatMap(chunk => Array.from(chunk.texels));
+    const marked = result.filter((_byte, index) => index % 4 === 0 && result[index]).length;
+    const center = (((frame.height - 1) / 2) * frame.width + (frame.width - 1) / 2) * 4;
+    assert.equal(marked, 25, "the background around the plates must remain uncolored");
+    assert.deepEqual(result.slice(center + 1, center + 3), [255, 255], "front depth must be the first plate at +X, never the rear one");
+    return { frame, result, centerCode: result[center] };
+  }
+  const frontal = await map(11, "120mm_dm23", 500);
+  const rearView = await map(12, "120mm_dm23", 500, { origin: [-100, 8, 2], corner: [1, 0, 0], dx: [0, 1, 0], width: 1, height: 1 });
+  assert.deepEqual(rearView, frontal);
+  assert.equal(frontal.centerCode, OUTCOME_CODES.penetrated);
+  assert.equal((await map(13, "120mm_dm13", 500)).centerCode, OUTCOME_CODES.stopped);
+  assert.equal((await map(14, "120mm_dm23", 2000)).centerCode, OUTCOME_CODES.stopped);
+  assert(!messages.some(event => event.type === "error"));
+});

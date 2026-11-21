@@ -20,6 +20,7 @@ import { calculatePartHealthReduction } from "./part-health.mjs";
 import { accumulateCrewDamage, entersCrewDeathBranch } from "./crew-state.mjs";
 import { selectDamageEffectRule, drawHitEffects, drawKillEffect } from "./damage-effects.mjs";
 import { createReconstruction } from "./reconstruction.mjs";
+import { frontalDirection, frontalMapFrame, frontalMapOrigin, writeFrontalMapTexel } from "../frontal-map.mjs";
 export { ENGINE_SCHEMA, ENGINE_COORDINATES, EngineError, OUTCOME_CODES } from "./contract.mjs";
 const defaultPause = () => new Promise((resolve) => setTimeout(resolve, 12));
 
@@ -52,6 +53,12 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
     "Duplicate ammunition identity",
   );
   const nodes = compileCollision(data.collision.nodes);
+  const exteriorNodes = nodes.filter(node => node.enabled && (node.behavior & 1) &&
+    data.parts[node.name] && !data.parts[node.name].internal);
+  const exteriorBounds = exteriorNodes.length ? [0, 1, 2].map(axis => [
+    Math.min(...exteriorNodes.map(node => node.bounds[axis][0])),
+    Math.max(...exteriorNodes.map(node => node.bounds[axis][1])),
+  ]) : null;
   const reconstruction = createReconstruction(data, nodes);
   const capabilities = Object.freeze({
     schemaVersion: ENGINE_SCHEMA,
@@ -78,15 +85,16 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
   function resolve(input) {
     return normalizeRequest(input, data.vehicleId, ammunition);
   }
-  function calculate(request, direction = request.ray.direction) {
+  function calculate(request, direction = request.ray.direction, origin = request.ray.origin, centerContacts) {
     return analyzeKineticPath({
       nodes,
       parts: data.parts,
       shell: ammunition.get(request.ammoId),
       rules: data.rules,
       distance: request.distanceM,
-      origin: request.ray.origin,
+      origin,
       direction,
+      centerContacts,
     });
   }
   function evaluate(input) {
@@ -202,6 +210,37 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
       await pause();
     }
   }
+  async function* sampleFrontalMap({ ammoId, distanceM }, { cancelled = () => false, pause = defaultPause } = {}) {
+    requireCondition(exteriorBounds?.every(([min, max]) => Number.isFinite(min) && Number.isFinite(max) && max > min),
+      "INVALID_GRID", "Missing frontal collision bounds");
+    const frame = frontalMapFrame(exteriorBounds), { width, height } = frame;
+    const request = resolve({ schemaVersion: ENGINE_SCHEMA, coordinateSystem: ENGINE_COORDINATES,
+      vehicleId: data.vehicleId, ammoId, distanceM, targetState: "fresh",
+      ray: { origin: frontalMapOrigin(frame, 0, 0), direction: frontalDirection } });
+    let sliceStart = performance.now();
+    for (let y = 0; y < height; y += 4) {
+      if (cancelled()) return;
+      const rows = Math.min(4, height - y), texels = new Uint8Array(width * rows * 4);
+      for (let row = 0; row < rows; row++) for (let x = 0; x < width; x++) {
+        const origin = frontalMapOrigin(frame, x, y + row);
+        // The existing solver rounds its centre ray before tracing.
+        const contacts = traceContacts(nodes, origin.map(Math.fround), frontalDirection);
+        const surface = contacts.find(hit => hit.facing === "front" && data.parts[hit.node] && !data.parts[hit.node].internal);
+        if (surface) {
+          const verdict = classifyProtection(calculate(request, frontalDirection, origin, contacts), "path");
+          writeFrontalMapTexel(texels, (row * width + x) * 4, OUTCOME_CODES[verdict], surface.point[0], frame);
+        }
+        if (performance.now() - sliceStart > 8) {
+          await pause();
+          if (cancelled()) return;
+          sliceStart = performance.now();
+        }
+      }
+      if (cancelled()) return;
+      yield { row: y, completed: y + rows, frame, texels };
+      await pause();
+    }
+  }
   function ballistics({ ammoId, distanceM }) {
     const shell = ammunition.get(ammoId);
     validateDistance(shell, distanceM);
@@ -261,6 +300,6 @@ export function createProtectionEngine(dataset, { datasetId = null } = {}) {
     result.verification = { ...result.verification, hpDamage: "local-reconstruction", targetState: "persistent-local-reconstruction" };
     return result;
   }
-  return Object.freeze({ capabilities, evaluate, simulate, sampleGrid, ballistics, inspect, advanceResolvedDamage, resolveCompiledEffects,
+  return Object.freeze({ capabilities, evaluate, simulate, sampleGrid, sampleFrontalMap, ballistics, inspect, advanceResolvedDamage, resolveCompiledEffects,
     fire, resetDamage: reconstruction.reset, damageState: reconstruction.snapshot });
 }

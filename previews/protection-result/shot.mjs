@@ -13,7 +13,7 @@ const f = Math.fround;
 
 // Computes the fresh, straight, non-ricocheting kinetic branch. Contact-mode
 // authorization is explicit: the caller cannot silently infer it from a mesh.
-export function analyzeKineticPath({ nodes, parts, shell, rules, distance, origin, direction }) {
+export function analyzeKineticPath({ nodes, parts, shell, rules, distance, origin, direction, centerContacts }) {
   const initial = shellPenetration(shell, distance);
   if (initial === null) return { status: "unsupported", reason: "missing-penetration", layers: [] };
   const unitDirection = direction.map((v) => v / Math.hypot(...direction));
@@ -38,7 +38,7 @@ export function analyzeKineticPath({ nodes, parts, shell, rules, distance, origi
   let shift = 0,
     firstDistance = null;
   origins.forEach((rayOrigin, ray) => {
-    const contacts = traceContacts(nodes, rayOrigin, unitDirection);
+    const contacts = ray === 0 && centerContacts ? centerContacts : traceContacts(nodes, rayOrigin, unitDirection);
     for (const interval of contactIntervals(contacts)) {
       const part = parts[interval.node];
       if (!part) {

@@ -197,6 +197,7 @@ async function openModel() {
     if (!ready) return;
     const t = performance.now();
     const state = analysis.renderState();
+    analysis.syncMapVisibility();
     const enhanced = useEnhancedRendering({ software, detail: quality.value === "detail", moving: dynamic, ...state });
     if (shadowDirty && state.mode !== "internal") { renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
     qualityRenderer.render(enhanced);

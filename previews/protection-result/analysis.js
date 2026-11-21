@@ -65,11 +65,6 @@ export function attachAnalysis({
     if (note.textContent.includes("使用原始破片分区")) note.textContent = "实射包含本地重建破片伤害；橙线显示破片路径。";
     if (note.textContent.includes("红色仅表示")) note.textContent = "内构颜色：黄为受损，红为重损，深灰为损毁／失能。火花和弹道时间为慢放示意。";
   }
-  const overlay = document.createElement("canvas");
-  overlay.className = "protection-overlay";
-  overlay.setAttribute("aria-hidden", "true");
-  stage.append(overlay);
-  const mapContext = overlay.getContext("2d");
   const armorLegend = document.createElement("div");
   armorLegend.hidden = true;
   armorLegend.className = "armor-thickness-legend";
@@ -180,7 +175,10 @@ export function attachAnalysis({
     hoverPoint = null,
     mapTimer,
     mapOn = false,
-    cameraMoved = false,
+    mapRevision = 0,
+    mapConditionKey = null,
+    mapHasResult = false,
+    mapBuffer = null,
     gesture = null,
     requests = new Map();
   const pointers = new Set();
@@ -242,12 +240,10 @@ export function attachAnalysis({
     selectionNote.textContent += info.length ? ` · ${info.join(" · ")}` : "";
     $("#simulate-shot").disabled = !supported;
     $("#analysis-center").disabled = !supported || !simulation;
-    mapButton.disabled = !supported;
+    mapButton.disabled = !supported && !mapOn;
     if (!supported) {
       simulation = false;
       $("#simulate-shot").setAttribute("aria-pressed", "false");
-      mapOn = false;
-      mapButton.setAttribute("aria-pressed", "false");
     }
   }
   function fillShells() {
@@ -296,7 +292,7 @@ export function attachAnalysis({
   }
   viewMode.parentElement.after(viewTabs);
   function conditions() {
-    return { shell: select.value, distance: distance.valueAsNumber, criterion: "path", fragments: $("#fragment-preview").checked };
+    return { shell: select.value, distance: distance.valueAsNumber, fragments: $("#fragment-preview").checked };
   }
   function valid() {
     return distance.checkValidity() && Number.isFinite(distance.valueAsNumber)
@@ -314,13 +310,6 @@ export function attachAnalysis({
     armorLegend.hidden = mode !== "armor";
     internalLegend.hidden = mode !== "internal";
     tip.hidden = true;
-    if (mode === "armor" && mapOn) {
-      mapOn = false;
-      clearTimeout(mapTimer);
-      worker?.postMessage({ type: "cancel", scope: "map" });
-      mapButton.setAttribute("aria-pressed", "false");
-      clearMap();
-    }
     stage.classList.toggle("xray-active", mode === "internal");
     $("#view-description").textContent =
       mode === "armor"
@@ -339,11 +328,16 @@ export function attachAnalysis({
       `计算引擎：v${metrics.engine?.schemaVersion ?? "—"} / ${metrics.engine?.backend ?? "加载中"} / Worker\n渲染器：${metrics.renderer}\n${metrics.software ? "软件渲染 / 简化光照" : "WebGL 渲染路径"}\n效果：${metrics.shading ?? "准备中"}\n资源：${metrics.quality}\n背景：${metrics.garage ?? "准备车库中"}\n外观面数：${metrics.triangles} / 贴图：${metrics.textureEdge} px\n画布：${metrics.width} × ${metrics.height}\n计算 Worker：${metrics.workerMs.toFixed(2)} ms\n消息往返：${metrics.roundTripMs.toFixed(2)} ms\n界面更新：${metrics.uiMs.toFixed(2)} ms\n主场景提交：${metrics.baseMs.toFixed(2)} ms\n特效提交：${metrics.effectMs.toFixed(2)} ms\n主场景帧：${metrics.baseFrames} / 特效帧：${metrics.effectFrames}`;
   }
   performancePanel.ontoggle = updateMetrics;
+  const mapIdle = "固定正面 · 按弹药与距离计算";
   function clearMap() {
-    overlay.hidden = true;
-    mapContext?.clearRect(0, 0, overlay.width, overlay.height);
-    visuals.updateMap(null);
+    clearTimeout(mapTimer);
+    mapRevision++;
+    mapBuffer = null;
+    mapHasResult = false;
+    worker?.postMessage({ type: "cancel", scope: "map" });
+    visuals.setMapVisible(false);
   }
+  function mapSummary() { return `正面防御分布 · ${distance.valueAsNumber} 米 · 完整路径`; }
   function hideAim() {
     tip.hidden = reticle.hidden = true;
     visuals.aim(null);
@@ -356,10 +350,9 @@ export function attachAnalysis({
     clearTimeout(hoverTimer);
     hoverTimer = null;
     hoverPoint = null;
-    worker?.postMessage({ type: "cancel" });
+    worker?.postMessage({ type: "cancel", scope: "shot" });
     if (requests.has(latestShot)) result.textContent = "视角或条件已改变，请重新发射。";
     requests.clear();
-    clearMap();
     hideAim();
   }
   function renderPower() {
@@ -368,35 +361,20 @@ export function attachAnalysis({
     if (ready && worker && valid())
       worker.postMessage({ type: "power", id: latestPower, shell: select.value, distance: distance.valueAsNumber });
   }
-  function frame() {
-    const origin = camera.position.toArray();
-    const vector = (x, y) =>
-      mirrorZ(new THREE.Vector3(x, y, 0.5).unproject(camera).sub(camera.position).toArray());
-    const corner = vector(-1, 1),
-      right = vector(1, 1),
-      bottom = vector(-1, -1);
-    return {
-      origin: mirrorZ(origin),
-      corner,
-      dx: right.map((v, i) => v - corner[i]),
-      dy: bottom.map((v, i) => v - corner[i]),
-    };
-  }
   function generateMap() {
     clearTimeout(mapTimer);
     if (!mapOn || !ready || !valid()) return;
-    const aspect = Math.max(0.1, canvas.clientWidth / Math.max(1, canvas.clientHeight));
-    const width = Math.max(1, Math.min(240, Math.floor(Math.sqrt(20000 * aspect)))),
-      height = Math.max(1, Math.min(Math.floor(20000 / width), Math.round(width / aspect)));
-    overlay.width = width;
-    overlay.height = height;
-    overlay.hidden = true;
-    progress.textContent = "防御分布计算中 · 0%";
-    worker.postMessage({ type: "map", revision, width, height, ...frame(), ...conditions() });
+    progress.textContent = "正面防御分布计算中 · 0%";
+    worker.postMessage({ type: "map", revision: mapRevision, shell: select.value, distance: distance.valueAsNumber });
   }
-  function scheduleMap() {
-    clearTimeout(mapTimer);
-    if (mapOn) mapTimer = setTimeout(generateMap, 300);
+  function syncMapConditions() {
+    const key = valid() ? JSON.stringify([select.value, distance.valueAsNumber]) : null;
+    if (key === mapConditionKey) return;
+    mapConditionKey = key;
+    clearMap();
+    if (!mapOn) return;
+    progress.textContent = key ? "射击条件已更新，等待计算…" : "请选择可计算的弹药和有效距离";
+    if (key) mapTimer = setTimeout(generateMap, 250);
   }
   function request(x, y, shot = false) {
     if (shot && !simulation) return;
@@ -689,7 +667,7 @@ export function attachAnalysis({
         ready = true;
         settleEngine(true);
         renderPower();
-        scheduleMap();
+        generateMap();
         return;
       }
       if (payload.type === "error" && payload.request === "init") {
@@ -704,32 +682,34 @@ export function attachAnalysis({
           $("#analysis-penetration").textContent = payload.penetrationMm === null ? "—" : `${payload.penetrationMm.toFixed(0)} mm`;
         return;
       }
+      if (payload.type === "map") {
+        if (!mapOn || payload.revision !== mapRevision) return;
+        const { frame } = payload;
+        if (payload.row === 0) mapBuffer = new Uint8Array(frame.width * frame.height * 4);
+        if (!mapBuffer) return;
+        mapBuffer.set(payload.texels, payload.row * frame.width * 4);
+        const done = payload.completed === frame.height;
+        progress.textContent = done
+          ? mapSummary()
+          : `正面防御分布计算中 · ${Math.round((payload.completed / frame.height) * 100)}%`;
+        if (done) { visuals.updateMap(mapBuffer, frame); mapBuffer = null; mapHasResult = true; }
+        return;
+      }
+      if (payload.type === "error" && payload.request === "map") {
+        if (payload.revision !== mapRevision) return;
+        progress.textContent = "分布计算失败，可关闭后重试";
+        clearMap();
+        return;
+      }
       if (payload.revision !== revision) return;
       if (payload.type === "fragment-progress") {
         if (payload.id === latestShot) result.textContent = `破片范围推演 ${payload.completed} / ${payload.total}`;
         return;
       }
-      if (payload.type === "map") {
-        if (!mapOn) return;
-        mapContext?.putImageData(
-          new ImageData(payload.pixels, payload.width, payload.count),
-          0,
-          payload.y,
-        );
-        progress.textContent =
-          payload.completed === payload.height
-            ? "当前条件的采样分布 · 视角改变后重算"
-            : `防御分布计算中 · ${Math.round((payload.completed / payload.height) * 100)}%`;
-        if (payload.completed === payload.height) visuals.updateMap(overlay);
-        return;
-      }
       if (payload.type === "error") {
         if (payload.id === latestShot) shotBusy = false;
         requests.delete(payload.id);
-        if (payload.request === "map") {
-          progress.textContent = "分布计算失败，可关闭后重试";
-          clearMap();
-        } else result.textContent = "命中分析失败，请重新选择位置。";
+        result.textContent = "命中分析失败，请重新选择位置。";
         return;
       }
       if (payload.type === "hit") {
@@ -773,10 +753,8 @@ export function attachAnalysis({
     result.textContent = valid()
       ? simulation ? "模拟发射：点击载具开炮。" : "查看模式：拖动旋转，悬停查看部件。"
       : !distance.checkValidity() ? "请输入 10～2000 米内的距离。" : "所选攻击弹药尚未接入计算。";
-    if (mapOn)
-      progress.textContent = valid() ? "条件已改变，等待重新采样…" : "请输入有效距离后计算分布";
     renderPower();
-    scheduleMap();
+    syncMapConditions();
   }
   $("#fragment-source").onchange = () => {
     if (!lastShotRay || !ready || !valid()) return;
@@ -801,15 +779,20 @@ export function attachAnalysis({
     changed();
   };
   mapButton.onclick = () => {
-    if (!mapOn && viewMode.value === "armor") setMode("exterior");
     mapOn = !mapOn;
     mapButton.setAttribute("aria-pressed", String(mapOn));
-    worker?.postMessage({ type: "cancel", scope: "map" });
-    if (mapOn) generateMap();
-    else {
-      clearMap();
-      progress.textContent = "按当前视角、炮弹与距离计算";
+    if (!mapOn) {
+      if (mapHasResult) visuals.setMapVisible(false);
+      else clearMap();
+      mapButton.disabled = !data.shells.some(shell => shell.id === select.value && shell.penetrationTable.length);
+      progress.textContent = mapIdle;
+      return;
     }
+    setMode("exterior");
+    mapConditionKey = valid() ? JSON.stringify([select.value, distance.valueAsNumber]) : null;
+    if (mapHasResult) { visuals.setMapVisible(true); progress.textContent = mapSummary(); }
+    else if (mapConditionKey) generateMap();
+    else progress.textContent = "请选择可计算的弹药和有效距离";
   };
   viewMode.onchange = () => setMode(viewMode.value);
   $("#view-shot").onclick = () => {
@@ -841,7 +824,6 @@ export function attachAnalysis({
     parts.textContent = "尚未发射";
     componentPanel.hidden = true;
     result.textContent = "移动指针瞄准，点击发射。";
-    scheduleMap();
   };
   $("#reset-damage").onclick = () => {
     invalidate(); visuals.clear(); visuals.damage({}); destroyed = false;
@@ -856,7 +838,6 @@ export function attachAnalysis({
     $("#simulate-shot").setAttribute("aria-pressed", String(simulation));
     $("#analysis-center").disabled = !simulation;
     invalidate();
-    scheduleMap();
     result.textContent = simulation ? "模拟发射：点击载具开炮，拖动旋转。" : "查看模式：拖动旋转，悬停查看部件。";
   };
   $("#analysis-center").onclick = () => request(0.5, 0.5, true);
@@ -865,17 +846,7 @@ export function attachAnalysis({
     $("#panel-fold").setAttribute("aria-expanded", String(!collapsed));
     $("#panel-fold").textContent = collapsed ? "+" : "−";
   };
-  controls.addEventListener("change", () => {
-    cameraMoved = true;
-    invalidate();
-    scheduleMap();
-  });
-  controls.addEventListener("end", () => {
-    if (cameraMoved) {
-      cameraMoved = false;
-      scheduleMap();
-    }
-  });
+  controls.addEventListener("change", invalidate);
   function position(e) {
     const b = canvas.getBoundingClientRect();
     return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height];
@@ -948,19 +919,21 @@ export function attachAnalysis({
       request(0.5, 0.5, true);
     }
   });
-  new ResizeObserver(() => {
-    invalidate();
-    scheduleMap();
-  }).observe(stage);
+  const resizeObserver = new ResizeObserver(invalidate);
+  resizeObserver.observe(stage);
   window.addEventListener("pagehide", () => {
     worker?.terminate();
+    clearTimeout(mapTimer);
+    resizeObserver.disconnect();
+    visuals.disposeMap();
     settleEngine(false);
     visuals.clear();
     $(".shot-playback").hidden = true;
   });
   renderPower();
   return {
-    renderState: () => ({ mode: viewMode.value, map: mapOn }),
+    renderState: () => ({ mode: viewMode.value, map: mapOn && viewMode.value === "exterior" }),
+    syncMapVisibility: visuals.syncMapVisibility,
     whenReady,
     activate() {
       host.inert = false;

@@ -21,12 +21,6 @@ function request(message, active) {
     },
   };
 }
-const colors = [
-  [0, 0, 0, 0],
-  [65, 255, 24, 155],
-  [255, 59, 40, 145],
-  [169, 185, 200, 125],
-];
 self.onmessage = async ({ data: message }) => {
   try {
     if (message.type === "init") {
@@ -100,25 +94,11 @@ self.onmessage = async ({ data: message }) => {
     }
     if (message.type === "map") {
       const token = ++generation;
-      for await (const chunk of active.sampleGrid(request(message, active), message, {
+      for await (const chunk of active.sampleFrontalMap({ ammoId: message.shell, distanceM: message.distance }, {
         cancelled: () => token !== generation || active !== engine,
       })) {
         if (token !== generation || active !== engine) return;
-        const pixels = new Uint8ClampedArray(chunk.values.length * 4);
-        chunk.values.forEach((code, i) => pixels.set(colors[code], i * 4));
-        self.postMessage(
-          {
-            type: "map",
-            revision: message.revision,
-            y: chunk.row,
-            count: chunk.rows,
-            width: chunk.width,
-            height: chunk.height,
-            completed: chunk.completed,
-            pixels,
-          },
-          [pixels.buffer],
-        );
+        self.postMessage({ type: "map", revision: message.revision, ...chunk }, [chunk.texels.buffer]);
       }
       return;
     }

@@ -10,7 +10,7 @@ export const analysisPanelMarkup = `
     <label class="range-field">射击距离<div class="distance-row"><input id="distance-slider" aria-label="射击距离滑块" type="range" min="10" max="2000" step="10" value="500"><input id="analysis-distance" aria-label="射击距离，米" type="number" min="10" max="2000" step="10" value="500"><span>米</span></div></label>
     <div class="penetration-row"><span>法向穿甲威力</span><strong id="analysis-penetration">—</strong></div>
   </details>
-  <section class="protection-map-controls"><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><p id="map-progress" role="status">当前视角 · 完整路径 · 不含跳弹</p><div class="map-legend"><span class="green">路径通过</span><span class="red">被阻挡</span><span class="gray">未知</span></div></section>
+  <section class="protection-map-controls"><button class="map-button" id="protection-map" aria-pressed="false">防御分布图</button><p id="map-progress" role="status">固定正面 · 按弹药与距离计算</p><div class="map-legend"><span class="green">路径通过</span><span class="red">被阻挡</span><span class="gray">未知</span></div></section>
   <section class="firing-controls"><button id="simulate-shot" aria-pressed="false">模拟发射</button><button id="analysis-center" disabled>向画面中心发射</button><output id="analysis-status" aria-live="polite">拖动旋转，悬停查看；开启模拟发射后点击开炮。</output></section>
   <details class="replay-settings"><summary>回放与显示</summary>
     <label class="check-row"><input id="auto-xray" type="checkbox" checked>命中后显示内部路径</label>
