@@ -18,7 +18,8 @@ function requestResource(key) {
 const phase = message => postMessage({ type: "phase", message });
 const view = (binary, field, Type = Float32Array) => new Type(binary.buffer, binary.byteOffset + field.offset, field.count);
 
-async function load({ target, resources, detail, wasm, exteriorOnly = false }) {
+async function load({ target, resources, detail, wasm, exteriorOnly = false, portraitMaterialLayers = false }) {
+  const layered = exteriorOnly && portraitMaterialLayers === true && target.id === "cn_ztz_88a";
   phase("准备 WASM 原始资源解码器…");
   const decode = await createNativeDecoder(wasm);
   const keysToRead = [target.descriptor, target.pack];
@@ -40,7 +41,7 @@ async function load({ target, resources, detail, wasm, exteriorOnly = false }) {
   exterior.metadata.meshes = exterior.metadata.meshes.filter(m => !hidden.has(m.node));
   if (motion) motion.metadata.meshes = motion.metadata.meshes.filter(m => !hidden.has(m.node));
   const images = new Map();
-  const keys = [...new Set(descriptor.materials.flatMap(m => [m.color, exteriorOnly ? null : m.normal, m.camo, m.occlusion]).filter(Boolean))];
+  const keys = [...new Set(descriptor.materials.flatMap(m => [m.color, exteriorOnly && !layered ? null : m.normal, m.camo, m.occlusion]).filter(Boolean))];
   let cursor = 0, decodedTextures = 0;
   // Four compressed downloads overlap; CPU decoding stays in this Worker.
   await Promise.all(Array.from({ length: Math.min(4, keys.length) }, async () => {
@@ -50,7 +51,7 @@ async function load({ target, resources, detail, wasm, exteriorOnly = false }) {
       const entry = detail ? candidates?.hq ?? candidates?.base : candidates?.base ?? candidates?.hq;
       if (!entry || !resources[entry.key]) throw Error(`缺少已验证贴图：${name}`);
       const raw = await read(entry.key);
-      images.set(name, decode(3, raw, { header: entry.header, maxEdge: exteriorOnly ? 512 : detail ? 2048 : 1024 }));
+      images.set(name, decode(3, raw, { header: entry.header, maxEdge: exteriorOnly && !layered ? 512 : detail ? 2048 : 1024 }));
       phase(`WASM 解码贴图 ${++decodedTextures} / ${keys.length}`);
     }
   }));
@@ -61,7 +62,7 @@ async function load({ target, resources, detail, wasm, exteriorOnly = false }) {
     const color = images.get(material.color), camo = images.get(material.camo), ao = images.get(material.occlusion);
     const key = combination(material);
     let baked = bakedImages.get(key) ?? color;
-    if (!bakedImages.has(key) && color && (camo || ao)) {
+    if (!layered && !bakedImages.has(key) && color && (camo || ao)) {
       const meshes = exterior.metadata.meshes.filter(m => combination(descriptor.materials[m.material]) === key && m.hasUv1);
       const triangles = new Float32Array(meshes.reduce((sum, m) => sum + m.indices.count * 4, 0));
       let offset = 0;
@@ -100,7 +101,9 @@ async function load({ target, resources, detail, wasm, exteriorOnly = false }) {
       roughMetal = { metadata: packed.metadata, binary: mr };
       normalImages.set(material.normal, { normal, roughMetal });
     }
-    materials.push({ ...material, color: baked ?? null, normal, roughMetal });
+    materials.push({ ...material, color: baked ?? null, normal, roughMetal,
+      ...(layered ? { camoLayer: camo ?? null, occlusionLayer: ao ?? null } : {}),
+    });
   }
   if (exteriorOnly) { complete({ exterior, materials }); return; }
   const data = structuredClone(target.data);
@@ -114,7 +117,7 @@ async function load({ target, resources, detail, wasm, exteriorOnly = false }) {
 function complete(result, cached = null) {
   const transfers = new Set([result.exterior, result.motion, result.interior].filter(Boolean).map(section => section.binary.buffer));
   for (const material of result.materials)
-    for (const image of [material.color, material.normal, material.roughMetal]) if (image) transfers.add(image.binary.buffer);
+    for (const image of [material.color, material.normal, material.roughMetal, material.camoLayer, material.occlusionLayer]) if (image) transfers.add(image.binary.buffer);
   if (cached) transfers.add(cached.buffer);
   postMessage({ type: "complete", result, cached }, [...transfers]);
 }

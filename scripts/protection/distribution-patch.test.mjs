@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { distributionPatch } from "../../docs/tank-weakpoints-preview/distribution-patch.mjs";
+import { distributionPatch, distributionPortraitMask } from "../../docs/tank-weakpoints-preview/distribution-patch.mjs";
 
 test("local tint follows connected passing samples without filling the tank", () => {
   const width = 100, height = 80;
@@ -41,4 +41,28 @@ test("a small lower patch remains visible beside a dominant upper area", () => {
   assert.equal(mask[noise], 0);
   assert.equal(mask.filter(Boolean).length, marked);
   assert.ok(marked <= Math.floor(84 * 104 * 0.19));
+});
+
+
+test("88A lower-front emphasis is scoped to the verified raster and never colors stopped or unknown samples", () => {
+  const width = 256, height = 192;
+  const values = new Uint8Array(width * height).fill(2);
+  for (let y = 134; y < 150; y++) for (let x = 95; x < 160; x++) values[y * width + x] = 1;
+  const stopped = 141 * width + 126, unknown = 141 * width + 127;
+  values[stopped] = 2;
+  values[unknown] = 3;
+  const record = { modelId: "cn_ztz_88a", sampling: { width, height }, counts: { miss: 0 },
+    imageSHA256: "b3464255ed27cabd9a8b07cc062276be40ed747b8c65cd8eb4b5245a83889be0" };
+  const baseline = distributionPatch(values, width, height);
+  const a = distributionPortraitMask(record, values);
+  assert.ok(a.marked > baseline.marked);
+  assert.equal(a.marked, a.mask.filter(Boolean).length);
+  assert.equal(a.mask[stopped], 0);
+  assert.equal(a.mask[unknown], 0);
+  assert.ok(a.mask.every((opacity, index) => !opacity || values[index] === 1));
+  for (const other of [{ ...record, modelId: "cn_ztz_88b" }, { ...record, imageSHA256: "0".repeat(64) }]) {
+    const unchanged = distributionPortraitMask(other, values);
+    assert.equal(unchanged.lower, null);
+    assert.deepEqual(unchanged.mask, baseline.mask);
+  }
 });

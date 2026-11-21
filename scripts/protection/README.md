@@ -65,6 +65,10 @@ The selection favors coverage across the visible silhouette and caps the marked
 area; untinted surfaces carry no verdict. A verified game screenshot remains
 available when one exists. Sampling is used only for display and does not
 change the underlying protection analysis results.
+ZTZ88A has a portrait-only path using its separate native HD material layers.
+Its lower hull emphasis is limited to passing samples from the matching raster
+hash. The offline render checks material resolution and verifies the tint
+reaches that visible surface, rather than relying on sample counts alone.
 
 For the isolated Render preview, set `WT_DISTRIBUTION_PORTRAITS` to the portrait
 directory, `WT_GREEN_RECONSTRUCTION` to the sample directory, and

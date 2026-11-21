@@ -94,3 +94,31 @@ export function distributionPatch(values, width, height) {
   }
   return { mask, marked, patches: seeds.length };
 }
+
+// This window was checked against the visible hull of the exact 88A source raster.
+// Pixels retain their source verdict; the window adds no new simulation results.
+export function distributionPortraitMask(record, values) {
+  const { width, height } = record.sampling;
+  const result = distributionPatch(values, width, height);
+  const precise88A = record.modelId === "cn_ztz_88a";
+  if (!precise88A || width !== 256 || height !== 192 ||
+      record.imageSHA256 !== "b3464255ed27cabd9a8b07cc062276be40ed747b8c65cd8eb4b5245a83889be0") {
+    return { ...result, precise88A, lower: null };
+  }
+  const lower = { left: 94, right: 161, top: 133, bottom: 150 };
+  const budget = Math.floor((values.length - record.counts.miss) * 0.19);
+  const updates = [];
+  let additions = 0;
+  for (let y = lower.top; y < lower.bottom; y++) {
+    for (let x = lower.left; x < lower.right; x++) {
+      const index = y * width + x;
+      if (values[index] !== 1) continue;
+      const edge = Math.min((x + 1 - lower.left) / 9, (lower.right - x) / 9, (y + 1 - lower.top) / 4, 1);
+      updates.push([index, Math.round(edge * 255)]);
+      additions += Number(!result.mask[index]);
+    }
+  }
+  if (updates.length < 12 || result.marked + additions > budget) throw Error("88A front hull overlay does not match its source");
+  for (const [index, opacity] of updates) result.mask[index] = Math.max(opacity, result.mask[index]);
+  return { ...result, marked: result.marked + additions, precise88A, lower };
+}

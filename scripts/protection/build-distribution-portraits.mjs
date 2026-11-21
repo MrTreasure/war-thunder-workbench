@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import { readFile, mkdir, writeFile, rename } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { chromium } from "playwright";
-import { distributionPatch, readDistribution } from "../../docs/tank-weakpoints-preview/distribution-patch.mjs";
+import { distributionPortraitMask, readDistribution } from "../../docs/tank-weakpoints-preview/distribution-patch.mjs";
 
 const [source, resources, destination, ...ids] = process.argv.slice(2);
 if (!destination) throw Error("Usage: build-distribution-portraits.mjs <sample dir> <native assets> <output dir> [vehicle IDs]");
@@ -79,18 +79,18 @@ try {
         const samples = await readFile(join(source, record.image));
         if (hash(samples) !== record.imageSHA256) throw Error("Sample integrity failure");
         const { sampling, counts } = record;
-        const { mask, marked } = distributionPatch(readDistribution(samples, sampling, counts), sampling.width, sampling.height);
+        const { mask, marked, precise88A, lower } = distributionPortraitMask(record, readDistribution(samples, sampling, counts));
         const targetBytes = await readFile(join(root, "data/generated/protection-targets", `${id}.json`));
         if (targetBytes.length !== target.dataBytes || hash(targetBytes) !== target.dataSha256) throw Error("Target identity mismatch");
         const { rendering: { hiddenNodes } } = JSON.parse(targetBytes);
         const keys = new Set([target.descriptor, target.pack, ...Object.values(target.textures).map(texture => (texture.hq ?? texture.base).key)]);
         const resources = Object.fromEntries([...keys].map(key => [key, true]));
-        const base64 = await page.evaluate(args => window.renderDistribution(...args), [{ ...target, data: { rendering: { hiddenNodes } } }, resources, sampling, Array.from(mask)]);
+        const base64 = await page.evaluate(args => window.renderDistribution(...args), [{ ...target, data: { rendering: { hiddenNodes } } }, resources, sampling, Array.from(mask), { precise88A, lower }]);
         const image = Buffer.from(base64.image, "base64");
         if (image.length < 2500 || image.length > 2_000_000 || image.toString("ascii", 8, 12) !== "WEBP") throw Error(`Invalid vehicle portrait: ${image.length} ${image.toString("ascii", 8, 12)} ${JSON.stringify({ box: base64.box, triangles: base64.triangles })}`);
         const sha256 = hash(image), file = `assets/weakpoints-${id}-distribution.${sha256.slice(0, 16)}.webp`;
         await writeFile(join(destination, file), image);
-        portraits[id] = { image: file, bytes: image.length, sha256, samplesSha256: record.imageSHA256, signature, marked };
+        portraits[id] = { image: file, bytes: image.length, sha256, samplesSha256: record.imageSHA256, signature, marked, ...(base64.detailAudit ? { detailAudit: base64.detailAudit } : {}) };
         console.log(++completed, id, marked, image.length);
       } catch (error) { delete portraits[id]; failures[id] = error.message.split("\n")[0]; console.error(id, failures[id]); }
     }

@@ -86,7 +86,7 @@ function geometry(binary, mesh) {
   return result;
 }
 
-export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null }) {
+export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null, portraitMaterialLayers = false }) {
   const textures = new WeakMap();
   const texture = (image, color = false) => {
     if (!image) return null;
@@ -115,6 +115,11 @@ export function nativeExterior(decoded, { software, anisotropy, motion = false, 
   for (const entry of source.metadata.meshes) {
     if (!materials[entry.material]) continue;
     const mesh = new THREE.Mesh(geometry(source.binary, entry), materials[entry.material]);
+    if (portraitMaterialLayers) {
+      mesh.geometry.setAttribute("portraitUv1", new THREE.BufferAttribute(new Float32Array(source.binary.buffer, source.binary.byteOffset + entry.uv1.offset, entry.uv1.count), 2));
+      const coverage = new Float32Array(entry.uv1.count / 2).fill(entry.hasUv1 ? 1 : 0);
+      mesh.geometry.setAttribute("portraitHasUv1", new THREE.BufferAttribute(coverage, 1));
+    }
     mesh.name = entry.node;
     mesh.castShadow = mesh.receiveShadow = !software;
     root.add(mesh);
