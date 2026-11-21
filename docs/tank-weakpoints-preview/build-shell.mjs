@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { stageGameCaptures } from "./game-captures.mjs";
+import { siteCaptureViews } from "./site-captures.mjs";
 import { bootAppearance } from "../../src/boot-appearance.mjs";
 export async function buildWeakpointShell(project, out) {
 const assets = resolve(out, "assets");
@@ -72,8 +73,12 @@ if (process.env.WT_GAME_PROTECTION_CAPTURES) {
   Object.assign(localGreen, captures.views);
   supportFiles.push(...captures.supportFiles);
 }
+const publishedCaptures = await siteCaptureViews(project);
+const previewOnlyCaptures = Object.fromEntries(Object.entries(localGreen).filter(([id]) => !Object.hasOwn(publishedCaptures, id)));
 const loader = `(async () => {
-  const LOCAL_GREEN = (document.documentElement.dataset.wtParentOrigin || location.origin) === "https://render.mrtreasure.cc" ? ${JSON.stringify(localGreen)} : {};
+  const appOrigin = document.documentElement.dataset.wtParentOrigin || location.origin;
+  const LOCAL_GREEN = ["https://render.mrtreasure.cc", "https://wt.app.qmuse.pub", "https://wt.mrtreasure.cc"].includes(appOrigin) ? ${JSON.stringify(publishedCaptures)} : {};
+  if (appOrigin === "https://render.mrtreasure.cc") Object.assign(LOCAL_GREEN, ${JSON.stringify(previewOnlyCaptures)});
   if (window.parent === window || new URLSearchParams(location.search).get("embedded") !== "1" && document.documentElement.dataset.wtEmbedded !== "true") {
     const root = new URL("./", location.href);
     const vehicle = new URLSearchParams(location.hash.slice(1)).get("vehicle");

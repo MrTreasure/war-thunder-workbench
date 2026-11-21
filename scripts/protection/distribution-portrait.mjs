@@ -1,15 +1,14 @@
 import * as THREE from "three";
+import { configureLighting } from "../../previews/protection-result/render-quality.mjs";
 import { nativeExterior } from "../../previews/protection-result/native-models.js";
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.setClearColor(0x242e32);
-const defaultSize = [768, 576];
+const defaultSize = [1536, 1152];
 renderer.setSize(...defaultSize, false);
 const scene = new THREE.Scene();
-const key = new THREE.DirectionalLight(0xffedcc, 1.8);
-key.position.set(7, 9, 6);
-scene.add(new THREE.HemisphereLight(0xcbd9e4, 0x6b6a56, 1.8), key);
+
 
 async function exterior(target, resources, precise88A) {
   const wasm = await fetch("/decoder.wasm").then(checked).then(response => response.arrayBuffer());
@@ -33,19 +32,6 @@ async function exterior(target, resources, precise88A) {
 function checked(response) {
   if (!response.ok) throw Error(`${response.status} ${new URL(response.url).pathname}`);
   return response;
-}
-
-function makeLayer(image, color) {
-  if (!image) return null;
-  const map = new THREE.DataTexture(image.binary, image.metadata.width, image.metadata.height);
-  map.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-  map.wrapS = map.wrapT = THREE.RepeatWrapping;
-  map.minFilter = THREE.LinearMipmapLinearFilter;
-  map.magFilter = THREE.LinearFilter;
-  map.generateMipmaps = true;
-  map.anisotropy = 4;
-  map.needsUpdate = true;
-  return map;
 }
 
 function addLayers(shader, camo, ao, opaque) {
@@ -98,7 +84,8 @@ function auditLower(neutral, painted, lower, sampling, mask, width, height) {
 
 // Match the sampler's orthographic projection. The exterior decoder mirrors Z.
 window.renderDistribution = async (target, resources, sampling, mask, { precise88A, lower }) => {
-  const [width, height] = sampling.nativeGrid ? [sampling.width, sampling.height] : defaultSize;
+  configureLighting(renderer, scene, true, target.id);
+  const [width, height] = sampling?.nativeGrid ? [sampling.width, sampling.height] : defaultSize;
   renderer.setSize(width, height, false);
   const decoded = await exterior(target, resources, precise88A);
   if (!decoded.materials.some(material => material.color)) throw Error("Vehicle does not have decoded textures");
@@ -109,7 +96,13 @@ window.renderDistribution = async (target, resources, sampling, mask, { precise8
     if (!hull || names.some(name => !hull[name]) || hull.color.metadata.width !== 2048 || hull.normal.metadata.width !== 2048) throw Error("88A is missing its native HD hull layers");
     detailAudit.hullLayers = Object.fromEntries(names.map(name => [name, [hull[name].metadata.width, hull[name].metadata.height]]));
   }
-  const model = nativeExterior(decoded, { software: !precise88A, anisotropy: 4, portraitMaterialLayers: precise88A });
+  const model = nativeExterior(decoded, { software: true, anisotropy: 4, portraitMaterialLayers: precise88A });
+  if (!sampling) {
+    const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3());
+    const scale = Math.max(size.z / (width * .85), size.y / (height * .8));
+    sampling = { width, height, bounds: [[box.min.x, box.max.x], [box.min.y, box.max.y], [-box.max.z, -box.min.z]], scaleMetresPerSample: scale, rayStartXMetres: box.max.x + 10 };
+    mask = new Uint8Array(width * height);
+  }
   const { bounds, scaleMetresPerSample: scale, rayStartXMetres } = sampling;
   const halfW = sampling.width * scale / 2, halfH = sampling.height * scale / 2;
   const y = (bounds[1][0] + bounds[1][1]) / 2, z = -(bounds[2][0] + bounds[2][1]) / 2;
@@ -117,12 +110,12 @@ window.renderDistribution = async (target, resources, sampling, mask, { precise8
   camera.position.set(rayStartXMetres, y, z);
   camera.lookAt(rayStartXMetres - 1, y, z);
   const texture = new THREE.DataTexture(new Uint8Array(mask), sampling.width, sampling.height, THREE.RedFormat);
-  texture.magFilter = precise88A || sampling.nativeGrid ? THREE.NearestFilter : THREE.LinearFilter;
+  texture.magFilter = precise88A || sampling?.nativeGrid ? THREE.NearestFilter : THREE.LinearFilter;
   texture.needsUpdate = true;
   const materials = new Set(), textures = new Set();
   const layers = new Map(decoded.materials.map(material => [material.name, material]));
   const strengths = { value: lower ? 0 : 1 };
-  const fill = precise88A ? new THREE.DirectionalLight(0xe3ecfa, .8) : null;
+  const fill = null;
   if (fill) fill.position.set(6, 1, -3);
   model.traverse(mesh => {
     if (mesh.isMesh) materials.add(mesh.material);
@@ -131,11 +124,13 @@ window.renderDistribution = async (target, resources, sampling, mask, { precise8
   for (const material of materials) {
     for (const map of [material.map, material.normalMap, material.roughnessMap, material.metalnessMap]) if (map) textures.add(map);
     const source = layers.get(material.name);
-    const camo = makeLayer(source.camoLayer, true), ao = makeLayer(source.occlusionLayer, false);
+    const camo = null, ao = null; // Native renderer owns the current paint/AO material hook.
     if (camo) textures.add(camo);
     if (ao) textures.add(ao);
     material.customProgramCacheKey = () => `${precise88A}:${Boolean(camo)}:${Boolean(ao)}:${source.cutoff}:${source.blend}`;
+    const nativeCompile = material.onBeforeCompile.bind(material);
     material.onBeforeCompile = shader => {
+      nativeCompile(shader);
       shader.uniforms.weakPatch = { value: texture };
       shader.uniforms.patchTint = { value: new THREE.Color(precise88A ? 0x71ee3b : 0x68db3e) };
       shader.uniforms.patchOpacity = strengths;

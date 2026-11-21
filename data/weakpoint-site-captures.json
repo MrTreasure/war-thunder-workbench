@@ -1,0 +1,3749 @@
+{
+  "schema": 1,
+  "encoding": {
+    "encoder": "browser-webp",
+    "quality": 0.91
+  },
+  "portraits": {
+    "cn_al_khalid_1": {
+      "role": "distribution",
+      "file": "weakpoints-cn_al_khalid_1-distribution.c5030806d2cd8b4f.webp",
+      "sha256": "c5030806d2cd8b4f487d9e862da60ff1a88cfb4534e375f221105669c80b4ed4",
+      "bytes": 106356,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "b36ec30eb471746bb8f9fbf008bd6a367410d1bba1b9ea29c8cb92a95a3677eb",
+      "marked": 2782,
+      "attacker": "IPM1",
+      "ammo": {
+        "name": "M900",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 514
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1_ip_abrams"
+    },
+    "cn_cm11": {
+      "role": "distribution",
+      "file": "weakpoints-cn_cm11-distribution.a22b289da6807952.webp",
+      "sha256": "a22b289da68079520a5efa0b96bcda7806fa5138f45566e23cbb04ed6a112e30",
+      "bytes": 86658,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "222300362d252e87c6bc3e46720244587032d0b138aa7dee92cdb667aaae2ece",
+      "marked": 1852,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "cn_m1a2t": {
+      "role": "distribution",
+      "file": "weakpoints-cn_m1a2t-distribution.10dc1b67a19d34a9.webp",
+      "sha256": "10dc1b67a19d34a9624cfe3cd568c53567a7ff0c5393998a6880cf8dddcac422",
+      "bytes": 81406,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "5b277883b526ba17db2b0aa48c833570b18a99b9c10b890f549db5acd5d24f92",
+      "marked": 1606,
+      "attacker": "Leopard 2A6",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a6"
+    },
+    "cn_m60a3_tts": {
+      "role": "distribution",
+      "file": "weakpoints-cn_m60a3_tts-distribution.fb9b74478b7b5809.webp",
+      "sha256": "fb9b74478b7b580972ee5216940bb686a7af6c31f519ed9c86684259e074db5b",
+      "bytes": 76900,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "6be6c052596397b210b8f31e4f8f850a06e9725096cac9b61f38534a3bea9e24",
+      "marked": 2269,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "cn_mbt2000": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-cn_mbt2000-exterior.40a9a54d7cd2220c.webp",
+      "sha256": "40a9a54d7cd2220c0d4a325054d2470d3e65f256c4b18a27865357770c09088c",
+      "bytes": 34218,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "cn_mbt2000_sm": {
+      "role": "distribution",
+      "file": "weakpoints-cn_mbt2000_sm-distribution.5782225df05d4eba.webp",
+      "sha256": "5782225df05d4eba75f37784f533fc61f432ea97ec3fa627a1129310102557c5",
+      "bytes": 110592,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "688b57c04ba565a4f426086ccacd1ddd88a5a0a9dbf95f0e1340780622cee3d2",
+      "marked": 3546,
+      "attacker": "IPM1",
+      "ammo": {
+        "name": "M900",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 514
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1_ip_abrams"
+    },
+    "cn_object_122tm": {
+      "role": "distribution",
+      "file": "weakpoints-cn_object_122tm-distribution.6e928cbde7c4bb87.webp",
+      "sha256": "6e928cbde7c4bb876eb615c1f2bf7339bebe64443ea837ed3da449b2355aaa0e",
+      "bytes": 75528,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "b0cc015a29163799a91be1fd7aa2112c8a04d6de2a159059860ce9e4d001c1e3",
+      "marked": 2322,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "cn_oplot_t": {
+      "role": "distribution",
+      "file": "weakpoints-cn_oplot_t-distribution.5fabc814703d9e3c.webp",
+      "sha256": "5fabc814703d9e3c91bad200b1ec6d807fd64b55e5cf8c8146ec499944699c71",
+      "bytes": 111072,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "c44361ff1f5d93f1cc9b13962c2d42aa184e8257b485b5704058d29b7d28394b",
+      "marked": 2506,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "cn_t_62": {
+      "role": "distribution",
+      "file": "weakpoints-cn_t_62-distribution.7e90c8897b4a9941.webp",
+      "sha256": "7e90c8897b4a99414ee2548fe01722fd8e4bc3a50bb0e800f51e3cc44dd896f6",
+      "bytes": 72398,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "a4fa44a7349ac6321f529243a80cf891a3f9a64d7c850f39d52afc3fa5a5e67f",
+      "marked": 2183,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "cn_t_80ud_478be": {
+      "role": "distribution",
+      "file": "weakpoints-cn_t_80ud_478be-distribution.bcbb658cfb50d222.webp",
+      "sha256": "bcbb658cfb50d22243f12f3338c48647e78caea7e8a8f18111db4c11123c2962",
+      "bytes": 123050,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "7aa9cae9ef815dd0890acd84a4d677f8176170b4f3018e2be2e9f0ebbbe236f6",
+      "marked": 2168,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "cn_type_59d": {
+      "role": "distribution",
+      "file": "weakpoints-cn_type_59d-distribution.e6531026127155e0.webp",
+      "sha256": "e6531026127155e0eb0ba31d7ecb7cab7593598b12a60c8669718ba7b4a8a964",
+      "bytes": 104490,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "06000a8afc96dabd5fe8f628d4d42ba10c6f638a5135d02ec30b0356023c42ab",
+      "marked": 3121,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "cn_type_69_2g": {
+      "role": "distribution",
+      "file": "weakpoints-cn_type_69_2g-distribution.17fad0602882ca25.webp",
+      "sha256": "17fad0602882ca25f083b22af300fc776e1259f5d6731fcf530a82fd0890a51f",
+      "bytes": 96954,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "758d1a62a3c67a4273960f6a4bbefbbfa0e5807b8df943b9805d94037f998c63",
+      "marked": 2761,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "cn_vt_4": {
+      "role": "distribution",
+      "file": "weakpoints-cn_vt_4-distribution.bcccae925432bdf1.webp",
+      "sha256": "bcccae925432bdf1daab269c7a042eb5baf0f9c1ef8e22eeb0b1ba44c091a85d",
+      "bytes": 82226,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "a57ca06b359d48f88d151c3cfbe27fdb52c81ba4c945182ddb35919cd063ce8a",
+      "marked": 3542,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "cn_vt_4b": {
+      "role": "distribution",
+      "file": "weakpoints-cn_vt_4b-distribution.b6c511f87c519104.webp",
+      "sha256": "b6c511f87c519104de669c4b36615484261a6beadd56a2520055ee92f778b66e",
+      "bytes": 98624,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "0b85b22bc33354e91c74c358f4e28b0660ad04f37ae814a0f90bb3d754437a23",
+      "marked": 2440,
+      "attacker": "Leopard 2A6",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a6"
+    },
+    "cn_wz_1001": {
+      "role": "distribution",
+      "file": "weakpoints-cn_wz_1001-distribution.260ec1656443e4df.webp",
+      "sha256": "260ec1656443e4df801549f6a4ace8321314a4208a9e8da68b6c7a88f3df6e10",
+      "bytes": 103070,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "672eb7f1757c18cd8473ac890f080b7601b9cfca0cea6883358b7a40a72fa0d0",
+      "marked": 3858,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "cn_ztz_88b": {
+      "role": "distribution",
+      "file": "weakpoints-cn_ztz_88b-distribution.9ee0d2a051d7970a.webp",
+      "sha256": "9ee0d2a051d7970a4abb7c09d1b03da8de381ea7e2f13c24fec8205c6da0fb10",
+      "bytes": 92012,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "37e2c723892af227722f921c07f8652e202d2f186cf2836eec91fc8febeed072",
+      "marked": 1771,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "cn_ztz_96": {
+      "role": "distribution",
+      "file": "weakpoints-cn_ztz_96-distribution.ffb15d81662cbc07.webp",
+      "sha256": "ffb15d81662cbc0763009371f14e8392fba1d71e685349d254436f5551d83740",
+      "bytes": 92528,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "4e70203e659ad5e3b4bdb0e75cca4e5eeb775899402168111cdca87980a6f9f6",
+      "marked": 2591,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "cn_ztz_96a": {
+      "role": "distribution",
+      "file": "weakpoints-cn_ztz_96a-distribution.34304a0a25297952.webp",
+      "sha256": "34304a0a25297952c5f0d9e8354f2ff31d915e49ea6e895ed5df073681f8bce9",
+      "bytes": 92144,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "af725042cb40c0b033541b82ed6362b13b22521970327ec202bda89f96053251",
+      "marked": 4840,
+      "attacker": "120S",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "cn_ztz_96a_prot": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-cn_ztz_96a_prot-exterior.fb22e52daf0a5c83.webp",
+      "sha256": "fb22e52daf0a5c835d34d1ed18bf5870a2c06969a6e9cfd05733abb0bd43b325",
+      "bytes": 37454,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "cn_ztz_96b": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-cn_ztz_96b-exterior.fe4dff1a8b43b727.webp",
+      "sha256": "fe4dff1a8b43b727ec2b33492f7b57b4edf2bb6ff404f3f20a56084406546bed",
+      "bytes": 38934,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "cn_ztz_99": {
+      "role": "distribution",
+      "file": "weakpoints-cn_ztz_99-distribution.cd7f1ba987f8d344.webp",
+      "sha256": "cd7f1ba987f8d344847df5cc141abcac21119bcc4a62590afbd4e2023b82af70",
+      "bytes": 88732,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "f1b7cfecdbcd86c83f723b2d1a23b611f39ea6769bd32cc01f9d976219d3ec77",
+      "marked": 2172,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "cn_ztz_99_w": {
+      "role": "distribution",
+      "file": "weakpoints-cn_ztz_99_w-distribution.31bac48a44cc6e5b.webp",
+      "sha256": "31bac48a44cc6e5b6cc3af2d59b1ac920da30d1cfa4bf3bb39612987c0021c58",
+      "bytes": 86800,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "95bfb43d69df8abafbbee3d36f4419829fc390cf2239ab035542308bf788c4fd",
+      "marked": 2294,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "cn_ztz_99a": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-cn_ztz_99a-exterior.e21cb32a3f5c088a.webp",
+      "sha256": "e21cb32a3f5c088aa2e542ed0257e76b42229e408adcb4aedd55ab0506891efc",
+      "bytes": 38304,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "fr_amx_30_acra": {
+      "role": "distribution",
+      "file": "weakpoints-fr_amx_30_acra-distribution.a944fd732c8933e0.webp",
+      "sha256": "a944fd732c8933e0a1cea01bed7e1c396c5cbb4790f8bfb22fdf32ea55a1bf35",
+      "bytes": 75286,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "b663df4fe6d6cb1c9532ad2e5734ffaa5458598c7b6044afb8490b39535d76ce",
+      "marked": 2572,
+      "attacker": "M48A2 G A2",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "fr_amx_30_b2": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-fr_amx_30_b2-exterior.e1353bc8390789ba.webp",
+      "sha256": "e1353bc8390789baec402c2cc67ddf30315e446edb51233f0492f226e7c643f9",
+      "bytes": 35356,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "fr_amx_30_b2_brenus": {
+      "role": "distribution",
+      "file": "weakpoints-fr_amx_30_b2_brenus-distribution.26aef73c9e965141.webp",
+      "sha256": "26aef73c9e965141ecf960b52370075c055557bb3b86eb4d007055201bfabad3",
+      "bytes": 104294,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "d6d6fe9a726408231609e9905b840383e4866977ae977820b107cfd0587aff89",
+      "marked": 2352,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "fr_amx_30_super": {
+      "role": "distribution",
+      "file": "weakpoints-fr_amx_30_super-distribution.167d270636379f3f.webp",
+      "sha256": "167d270636379f3f3fe0e51e526ca6490af590a7297b29d89a6dba7b441ba421",
+      "bytes": 70880,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "7eb45db65bd2fba6f8b62eaefcd9ed8745669dcff0fedc2657c23681e5b7754a",
+      "marked": 2612,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "fr_amx_32": {
+      "role": "distribution",
+      "file": "weakpoints-fr_amx_32-distribution.b0dd557b80f6753e.webp",
+      "sha256": "b0dd557b80f6753e030f7b694c4db1c94d1adef4ebc51ef4d3e1e60c5747ca1d",
+      "bytes": 80456,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "106e5e457706331604423b5f6e186a654ab77fa5f45cb886fc456f98cd8f2810",
+      "marked": 2030,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "fr_amx_32_105": {
+      "role": "distribution",
+      "file": "weakpoints-fr_amx_32_105-distribution.a955f420a71f5c25.webp",
+      "sha256": "a955f420a71f5c25c4e0774e585c5334402af2db270b526cd502ff77203adff1",
+      "bytes": 70480,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "6f9052c443afdfa30689c1055ff26c3403401df7e4387973b76dd4f848798809",
+      "marked": 2150,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "fr_amx_40": {
+      "role": "distribution",
+      "file": "weakpoints-fr_amx_40-distribution.cf15390deeb61b26.webp",
+      "sha256": "cf15390deeb61b26028afbc9f8ef3722e7c5a11522efaf9e6502b1c6c6c47383",
+      "bytes": 81894,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "8bc11db501418883b3fc88e7e309537de7f071105c1e1fd2dbf2e72109fe8183",
+      "marked": 3074,
+      "attacker": "120S",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "fr_embt": {
+      "role": "distribution",
+      "file": "weakpoints-fr_embt-distribution.431300c67fde5058.webp",
+      "sha256": "431300c67fde5058674ddbde85e6ac8a2eed3bf3bd0c36b62bae771449125429",
+      "bytes": 75788,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "204ecdd85c9dfa2a05f7ae7583cd543efca4931af5e61ec2d6d6fcdbd833d696",
+      "marked": 2703,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "fr_leclerc_azur": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-fr_leclerc_azur-exterior.efd7bd35f8ba1357.webp",
+      "sha256": "efd7bd35f8ba13571eb0d4414ed16a879e5fb7e12695ef36edc4dab0f573e14e",
+      "bytes": 28870,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "fr_leclerc_s1": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-fr_leclerc_s1-exterior.044f8cd739f82908.webp",
+      "sha256": "044f8cd739f829089b0e35b5c2ef49d3bd6b937471ebb2b9ac234baf92167271",
+      "bytes": 26572,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "fr_leclerc_s2": {
+      "role": "distribution",
+      "file": "weakpoints-fr_leclerc_s2-distribution.cd114655472e7c3c.webp",
+      "sha256": "cd114655472e7c3cc02100642cbae24f421adf91d76597441d5d09c9fab15213",
+      "bytes": 63630,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "17b4776fe7c6cdfff2b77c34b4cfe1af37eb062c69051c001e4b23c1ca67f8f1",
+      "marked": 2127,
+      "attacker": "Leopard 2A6",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a6"
+    },
+    "fr_leclerc_sxxi": {
+      "role": "distribution",
+      "file": "weakpoints-fr_leclerc_sxxi-distribution.e9f8cfeb9809d564.webp",
+      "sha256": "e9f8cfeb9809d56464650cfed302c802514858dbc4713e25e9d4a5f663614efe",
+      "bytes": 66896,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "18bc08364d3749770ab90cb0a47c94960ce51f3fa0b2e412acb16e37ae814995",
+      "marked": 2918,
+      "attacker": "Leopard 2A6",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a6"
+    },
+    "fr_leopard_1a5be": {
+      "role": "distribution",
+      "file": "weakpoints-fr_leopard_1a5be-distribution.ef041d56972eba68.webp",
+      "sha256": "ef041d56972eba683c4e328cff254f5ff59ebf5f61610d09f8682edece12511c",
+      "bytes": 85394,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "c141b90f941407283088535ccd8885bbbca93a583c9332766a98424433986865",
+      "marked": 2013,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "fr_leopard_2a4nl": {
+      "role": "distribution",
+      "file": "weakpoints-fr_leopard_2a4nl-distribution.25cfedca3e1649aa.webp",
+      "sha256": "25cfedca3e1649aa7458220d7f3f891048c86109e3cd8090f3dbc34cdc6bf4f0",
+      "bytes": 82300,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "c954d56dde9a5f552aab1202792a18ea2d6f632e399d9586a24e8fd2cb2ab459",
+      "marked": 2320,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "fr_leopard_2a4nl_les": {
+      "role": "distribution",
+      "file": "weakpoints-fr_leopard_2a4nl_les-distribution.dc5f4fe20ef3a6f7.webp",
+      "sha256": "dc5f4fe20ef3a6f78010b1b9a305502c275be548a869d3d63c11f87df03c7b09",
+      "bytes": 143494,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "8100877678e14bfc1a06c563ef192b1c6b16fc4e73515c920fa8da280f5c8f64",
+      "marked": 2320,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "fr_leopard_2a5nl": {
+      "role": "distribution",
+      "file": "weakpoints-fr_leopard_2a5nl-distribution.4eb31ec623971a28.webp",
+      "sha256": "4eb31ec623971a28f4dd9fc2fea4c31bcdd6f2eb97766e5e66521c4b59ba6b32",
+      "bytes": 94180,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "282856bf211d58822c79816c6f54b9be630b797274c4d12fb46fa7e3adc9c700",
+      "marked": 4144,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "fr_leopard_2a6nl": {
+      "role": "distribution",
+      "file": "weakpoints-fr_leopard_2a6nl-distribution.8d07419a6ad5e685.webp",
+      "sha256": "8d07419a6ad5e6850878ad2590123435a86e82b028f93339373b259c001eae5a",
+      "bytes": 88964,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "c6e23e8fea89a6e7c5b070b49fb03dc4f5fb776497f855deb44f5c7142ab655b",
+      "marked": 2521,
+      "attacker": "Leopard 2A6",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a6"
+    },
+    "fr_msc": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-fr_msc-exterior.95bc0d34b8befa04.webp",
+      "sha256": "95bc0d34b8befa04ebeb3cd4b1be3380cad21f29f838c4bc5893ac6c55530de6",
+      "bytes": 33290,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "germ_embt": {
+      "role": "distribution",
+      "file": "weakpoints-germ_embt-distribution.431300c67fde5058.webp",
+      "sha256": "431300c67fde5058674ddbde85e6ac8a2eed3bf3bd0c36b62bae771449125429",
+      "bytes": 75788,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "204ecdd85c9dfa2a05f7ae7583cd543efca4931af5e61ec2d6d6fcdbd833d696",
+      "marked": 2703,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "germ_kpz_70": {
+      "role": "distribution",
+      "file": "weakpoints-germ_kpz_70-distribution.3eb866e4899f71e0.webp",
+      "sha256": "3eb866e4899f71e09da53007a2c1979d85a6d27c6bfad8252b03d903bdaa8e84",
+      "bytes": 194178,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "6ba284aa54423e84dd14f8c96ba41ad8331d0a3a97d2bef8c28d2edf682336bc",
+      "marked": 2643,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "germ_kpz_t72m1": {
+      "role": "distribution",
+      "file": "weakpoints-germ_kpz_t72m1-distribution.5ff5abece96313a3.webp",
+      "sha256": "5ff5abece96313a3ec83bdc1681f6fc5173ef36223219bf729530beecc8d6e7d",
+      "bytes": 104480,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "49bd535917c7403850174835eada146f1c9a9f8f718430f6c8446dc38b43adcd",
+      "marked": 2815,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "germ_leopard_1a5": {
+      "role": "distribution",
+      "file": "weakpoints-germ_leopard_1a5-distribution.a151a636016caa76.webp",
+      "sha256": "a151a636016caa769aba6b8b112c4526ac50ab815747d3b311156d01ae19cf7a",
+      "bytes": 86490,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "78591b56e9dcad40e9cb24032196698ad7cde4e268ba37a9b2e4da492b626da2",
+      "marked": 2416,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "germ_leopard_2_pt14": {
+      "role": "distribution",
+      "file": "weakpoints-germ_leopard_2_pt14-distribution.d759b00d8575a909.webp",
+      "sha256": "d759b00d8575a909e29aba4deabbd3556d42846e1a9cc81e2bc2de992c83ae77",
+      "bytes": 70216,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "b38078a4c7c36f19f4872960250a0c5d7f19ca610bcd4f5cf30d7e7ef8670eed",
+      "marked": 3312,
+      "attacker": "T-72B3",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_2011"
+    },
+    "germ_leopard_2a4": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-germ_leopard_2a4-exterior.b04654959fe1224c.webp",
+      "sha256": "b04654959fe1224c9d4ce97e002eec8e014271fe255faca4e26ecb7dcb04d150",
+      "bytes": 35232,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "germ_leopard_2a4_pzbtl_123": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-germ_leopard_2a4_pzbtl_123-exterior.4493baa59aed638e.webp",
+      "sha256": "4493baa59aed638e8cfbfe63a40fde5a59ef876c4c40d1aa347227c9ea0929ba",
+      "bytes": 54984,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "germ_leopard_2a4m_can": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-germ_leopard_2a4m_can-exterior.5f47d788b6997489.webp",
+      "sha256": "5f47d788b6997489c3280e8bf24fa0ddcc25581a1a2bbc3f188b26d0af1f309d",
+      "bytes": 28582,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "germ_leopard_2a4m_can_sm": {
+      "role": "distribution",
+      "file": "weakpoints-germ_leopard_2a4m_can_sm-distribution.b1cd3d5ebfd824c4.webp",
+      "sha256": "b1cd3d5ebfd824c4819b14f2ab9df82fe940f7904e75c5a947688d69e492a872",
+      "bytes": 104054,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "99987a22d5b0e6f733ab15c236f80414ddedbd6d403c26a9ca5937b79826ef2d",
+      "marked": 1951,
+      "attacker": "Leopard 2A4M",
+      "ammo": {
+        "name": "KE-W",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 570.0914916992188
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a4m_can"
+    },
+    "germ_leopard_2a5": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-germ_leopard_2a5-exterior.e33e493c7a8c2d5a.webp",
+      "sha256": "e33e493c7a8c2d5a0c4d1b12915f613dac905e2a5dc2c1b70add79262c4e3a94",
+      "bytes": 45686,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "germ_leopard_2a5_pso": {
+      "role": "distribution",
+      "file": "weakpoints-germ_leopard_2a5_pso-distribution.f6447cc4e3cf8fc7.webp",
+      "sha256": "f6447cc4e3cf8fc71206e9e94a873cd20561d198ab838014244934e3e3b0297c",
+      "bytes": 83436,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "8f9f685c15d217b4e0626531132afdc186afb1f6f7c363129a355ae31fb128da",
+      "marked": 1798,
+      "attacker": "Leopard 2A6",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a6"
+    },
+    "germ_leopard_2a5_yt_cup_2019": {
+      "role": "distribution",
+      "file": "weakpoints-germ_leopard_2a5_yt_cup_2019-distribution.8a5a95eb65d5cdde.webp",
+      "sha256": "8a5a95eb65d5cdde8e49980d48de41364dcc8c618c4bf580925e1ecc6850313c",
+      "bytes": 87588,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "285bbf0a1208361001795d849c4b5a08fd021abc47a3d262453ca9a28a8a5ccc",
+      "marked": 2964,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "germ_leopard_2a6": {
+      "role": "distribution",
+      "file": "weakpoints-germ_leopard_2a6-distribution.edd1872f5128593d.webp",
+      "sha256": "edd1872f5128593dcf3caae080a02d6c8784e478bb85e2288170c038e310db53",
+      "bytes": 87232,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "2e0ea763d530aa500a8f7dcc6836d9d952de9188af5db1ed903b2f6d3bd4ec04",
+      "marked": 2504,
+      "attacker": "Leopard 2A6",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a6"
+    },
+    "germ_leopard_2a7v": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-germ_leopard_2a7v-exterior.f4ac92e4844a6b8f.webp",
+      "sha256": "f4ac92e4844a6b8f1a8338d89f47d5ffe5b70b04296f82260a96d0198753c675",
+      "bytes": 35244,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "germ_leopard_2av": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-germ_leopard_2av-exterior.d6dda30e38597db5.webp",
+      "sha256": "d6dda30e38597db5cac364d61c58988f0455208c306d03fa3c120d0b729e11df",
+      "bytes": 31908,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "germ_leopard_2k": {
+      "role": "distribution",
+      "file": "weakpoints-germ_leopard_2k-distribution.eb03b9799f64dbae.webp",
+      "sha256": "eb03b9799f64dbaeaf250cdb82e7a2f907500fbdfb2a963cc9f3e3468951bf43",
+      "bytes": 70378,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "0b9e4f3f063c42508080bcbd1926acd1be91a2abe2526ad565ee6c9ae8a9e8ea",
+      "marked": 4065,
+      "attacker": "120S",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "germ_leopard_2pl": {
+      "role": "distribution",
+      "file": "weakpoints-germ_leopard_2pl-distribution.18587012f154e828.webp",
+      "sha256": "18587012f154e828299394eb19731aed2094795ecfff4bd553f6bfacdd23d965",
+      "bytes": 90432,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "f11bdf2a5fb36645152a927ef154e6847f9716213860ef302db08be1940c4e1b",
+      "marked": 3478,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "germ_leopard_a1a1_120": {
+      "role": "distribution",
+      "file": "weakpoints-germ_leopard_a1a1_120-distribution.b0d0175578f9f4f8.webp",
+      "sha256": "b0d0175578f9f4f865cfb2adf994e6091537aed834c8f8dabd01e1a69078f1a1",
+      "bytes": 83672,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "ae69e09cc92631c0bbf023746c2f9cb64eca3f9697cd8cf872f4d848ac8d1d81",
+      "marked": 3055,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "germ_leopard_c2_mexas": {
+      "role": "distribution",
+      "file": "weakpoints-germ_leopard_c2_mexas-distribution.e1f1bb4ade651ecd.webp",
+      "sha256": "e1f1bb4ade651ecd35463732dcb1add59695827cbf10848a189e77569d7f0b94",
+      "bytes": 81626,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "8e8cd28b7aa0d51e3417635eeb786b59a4f29b6f367618b7917d73ed04073030",
+      "marked": 1800,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "germ_leopard_i_a1": {
+      "role": "distribution",
+      "file": "weakpoints-germ_leopard_i_a1-distribution.bbe2d94f9217ad85.webp",
+      "sha256": "bbe2d94f9217ad852d4d54a398b785060731faaf84d6a969a0b1aad2a9113ce8",
+      "bytes": 90890,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "bb41b8cc08a23e95f260c725cc499473cb96c31391f2a327149cca25f3c73b4f",
+      "marked": 2603,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "germ_mkpz_m48a2ga2": {
+      "role": "distribution",
+      "file": "weakpoints-germ_mkpz_m48a2ga2-distribution.20dea439e5c0a740.webp",
+      "sha256": "20dea439e5c0a740cf38dcd290d3c1c84f39366c46d9fd5fc3c182420adb982c",
+      "bytes": 63152,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "89a888eb9437234b3630d7557cac9f579c58931b86fc6b0daf57f5e30aadb358",
+      "marked": 2101,
+      "attacker": "M48A2 G A2",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "germ_mkpz_super_m48": {
+      "role": "distribution",
+      "file": "weakpoints-germ_mkpz_super_m48-distribution.ff8030f61ce5b831.webp",
+      "sha256": "ff8030f61ce5b83144e340076a0e1894205ab8ecfc79862747c1e76d596793ee",
+      "bytes": 56870,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "a78e484b71927839a49c3f98596c0569096485bc37a05f3ae4251af1b690c746",
+      "marked": 2031,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "germ_pzkpfw_vi_ausf_b_tiger_iih": {
+      "role": "distribution",
+      "file": "weakpoints-germ_pzkpfw_vi_ausf_b_tiger_iih-distribution.4f3efbbf6830e837.webp",
+      "sha256": "4f3efbbf6830e837be3b6e25ce8cd31b12ac81d05420d0963d46a60642064e9c",
+      "bytes": 120242,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "3f875d94332e70cf73ae055502d5a30e5ce6cc9e6407d52dd4b3d45647b18bfa",
+      "marked": 1714,
+      "attacker": "T-54（1947）",
+      "ammo": {
+        "name": "BR-412P",
+        "type": "硬芯穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 186
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_54_1947"
+    },
+    "germ_pzkpfw_vi_ausf_b_tiger_iih_kwk46": {
+      "role": "distribution",
+      "file": "weakpoints-germ_pzkpfw_vi_ausf_b_tiger_iih_kwk46-distribution.ee74366e66eecb14.webp",
+      "sha256": "ee74366e66eecb1422b0679ca1afe5a42d20a7fd9a84fade5c0a63e513b8d13d",
+      "bytes": 95384,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "6abea43f74caeb726c682301d9c8e80b9833b67942a09419913dc6d60ab78373",
+      "marked": 1707,
+      "attacker": "T-54（1947）",
+      "ammo": {
+        "name": "BR-412P",
+        "type": "硬芯穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 186
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_54_1947"
+    },
+    "germ_pzkpfw_vi_ausf_b_tiger_iih_sla": {
+      "role": "distribution",
+      "file": "weakpoints-germ_pzkpfw_vi_ausf_b_tiger_iih_sla-distribution.7e02debd1cbe8483.webp",
+      "sha256": "7e02debd1cbe84830b77d9fe1888cabd2c867db5048311b4c53f712fc7015388",
+      "bytes": 135728,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "b8cb52c8b77ed89d2785b1cf4820a5bd1e5bacd927bf9d19ae5615eab6d792ad",
+      "marked": 1837,
+      "attacker": "T-54（1947）",
+      "ammo": {
+        "name": "BR-412P",
+        "type": "硬芯穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 186
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_54_1947"
+    },
+    "germ_pzkpfw_vi_ausf_b_tiger_iip": {
+      "role": "distribution",
+      "file": "weakpoints-germ_pzkpfw_vi_ausf_b_tiger_iip-distribution.47da55c232cf1355.webp",
+      "sha256": "47da55c232cf135519e85bf6ee728a2494e50a47068db7f30dc83da50408c528",
+      "bytes": 134358,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "f29bcea262441c3a930589dedf0692671f4126d1a3a36d7094aab206327714e4",
+      "marked": 1308,
+      "attacker": "IS-1",
+      "ammo": {
+        "name": "BR-365P",
+        "type": "硬芯穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 154
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_is_1_kit_3rank"
+    },
+    "il_centurion_shot_kal_d": {
+      "role": "distribution",
+      "file": "weakpoints-il_centurion_shot_kal_d-distribution.641caa7752fb8f12.webp",
+      "sha256": "641caa7752fb8f12735ebc885b4cfa5dfa6a5e9fd5a8ad4d582e5d89ae3abaea",
+      "bytes": 81456,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "f2e12785cb922bdc8469af8f4fa15c0c496a59a9b08e1299762d6598fd50b739",
+      "marked": 2255,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "il_centurion_shot_kal_gimel": {
+      "role": "distribution",
+      "file": "weakpoints-il_centurion_shot_kal_gimel-distribution.f7657309f093d255.webp",
+      "sha256": "f7657309f093d255d78e7da3175c3f4b77c72bcadda521bd90f1aac91fbe7042",
+      "bytes": 93982,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "995d43f157f20b8d6cd370582a918d9fe5e2a6f4e1c6d8425bfc6a17ee390a35",
+      "marked": 2195,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "il_leopard_2a6_hel": {
+      "role": "distribution",
+      "file": "weakpoints-il_leopard_2a6_hel-distribution.ba19731da02dd147.webp",
+      "sha256": "ba19731da02dd1473f7b92938282ba54c9be3f5769ecac769e31f89786a62c49",
+      "bytes": 201572,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "40179ab25ce5b46c916f5959297f7724dee72a52dd0bd93ae3d3eb30242a9728",
+      "marked": 2729,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "il_magach_6_rocket": {
+      "role": "distribution",
+      "file": "weakpoints-il_magach_6_rocket-distribution.56e8ce4862116b69.webp",
+      "sha256": "56e8ce4862116b69907bc3abe97b686dae56edb2477aa30ccd9fd34e641d237c",
+      "bytes": 83110,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "3a765119c519df9e8a48ab6ae7cab22dbcc8e548b9710f86e6205204d31b0583",
+      "marked": 1758,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "il_magach_6b": {
+      "role": "distribution",
+      "file": "weakpoints-il_magach_6b-distribution.10383c927f2c5af4.webp",
+      "sha256": "10383c927f2c5af4395dc2889b8128db96f626d3d48c71e2b2bb56c61a5a57dd",
+      "bytes": 99174,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "beca27acd4cfe91e26aac9c8323acffb7ed51d0eae6772209362e1f2df846832",
+      "marked": 1606,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "il_magach_6b_gal": {
+      "role": "distribution",
+      "file": "weakpoints-il_magach_6b_gal-distribution.52c3f64e7dafdd7e.webp",
+      "sha256": "52c3f64e7dafdd7e238a44e80e64bb3160c77a6ef6684fd158659444180d6476",
+      "bytes": 91560,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "54f706a3111d03e025ce94685fd8936b5ad833701ea1549260a9f12f3523814f",
+      "marked": 1897,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "il_magach_6b_gal_batash": {
+      "role": "distribution",
+      "file": "weakpoints-il_magach_6b_gal_batash-distribution.3283574b11c54412.webp",
+      "sha256": "3283574b11c544128e9ee6f783d6ae2b9780d8b9649b9908d3c7665e4fc382c4",
+      "bytes": 111654,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "196465e03aea51737505474aadf7451cd5b24935c99d0781ef64cf0d3392cafe",
+      "marked": 1593,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "il_magach_6c": {
+      "role": "distribution",
+      "file": "weakpoints-il_magach_6c-distribution.9cbb10f32013a618.webp",
+      "sha256": "9cbb10f32013a618030aaec104c52760b10a7f4cb2a3b6cdd4ebfa1dfc8b7099",
+      "bytes": 98362,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "7322835bd0a39b5a590033d1d1d3b686834a05a0fb124d5694967b6f4256d6ee",
+      "marked": 2328,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "il_magach_6m": {
+      "role": "distribution",
+      "file": "weakpoints-il_magach_6m-distribution.f38a52f46c548a26.webp",
+      "sha256": "f38a52f46c548a26f55e0f157d83e02554af5ef8d8297cc2bb61fbd753a96a17",
+      "bytes": 99154,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "57e2e6dde7151a9504556b7e5cf9d0e0f0079b24b8bf5e1100c72f4c519275ea",
+      "marked": 1718,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "il_magach_6r": {
+      "role": "distribution",
+      "file": "weakpoints-il_magach_6r-distribution.99519751b2660ec6.webp",
+      "sha256": "99519751b2660ec61da167d279fbb10f4473bb33d655f6cb836d6281db5f5919",
+      "bytes": 102396,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "921b8d445bcc86902aab47c22e6affd1c5c1276dce1d4d97448d82d7402e5524",
+      "marked": 1792,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "il_magach_7c": {
+      "role": "distribution",
+      "file": "weakpoints-il_magach_7c-distribution.333b4519bbae8310.webp",
+      "sha256": "333b4519bbae831032294842de6d2c939857802acba36ffb0e0ec59cb36a1ffd",
+      "bytes": 102288,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "56040e076f89b9b65f9e665ab053f5f267e29535f83574bee42b6faf98a87e8f",
+      "marked": 2542,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "il_merkava_mk_1": {
+      "role": "distribution",
+      "file": "weakpoints-il_merkava_mk_1-distribution.cf366e3fbc20ec30.webp",
+      "sha256": "cf366e3fbc20ec307fa283730edb7891ae85cc1fec061aa7c9cba39eb0b50590",
+      "bytes": 107014,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "bda94d2fa2486c1088a37ece53cf63df1c71c41050678def18323370e2fed406",
+      "marked": 1547,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "il_merkava_mk_1b": {
+      "role": "distribution",
+      "file": "weakpoints-il_merkava_mk_1b-distribution.bae8d960c5f226f8.webp",
+      "sha256": "bae8d960c5f226f8c7da0d05e2cd2f3a539b17f9514866e91c4fabe9594fb9e1",
+      "bytes": 123640,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "3a2a7f3583693bc3ea0ed412eac4e8bff4cdc32d275aee55a0a663f958029ccb",
+      "marked": 1265,
+      "attacker": "Merkava Mk.2B (USA)",
+      "ammo": {
+        "name": "M111",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 330.3004455566406
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_merkava_mk_2b_late"
+    },
+    "il_merkava_mk_2b_early": {
+      "role": "distribution",
+      "file": "weakpoints-il_merkava_mk_2b_early-distribution.b2d0c57d365909c3.webp",
+      "sha256": "b2d0c57d365909c3192905484797eb312bd34defff011585b5f9e1984d3e3aa3",
+      "bytes": 126340,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "f515dccddd2fd957c7e0dd3bb88c6985a93064d60b5f172d74ad5ae452926a7e",
+      "marked": 1463,
+      "attacker": "Merkava Mk.2B (USA)",
+      "ammo": {
+        "name": "M111",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 330.3004455566406
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_merkava_mk_2b_late"
+    },
+    "il_merkava_mk_2d": {
+      "role": "distribution",
+      "file": "weakpoints-il_merkava_mk_2d-distribution.9e9d4eb350864625.webp",
+      "sha256": "9e9d4eb350864625d9c240844b6d67cb83c3a03e6ba0bc801ea30fbbd8260eca",
+      "bytes": 147926,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "610a5b2add918b7d41da11997f33c6cbd74c0b48c49c894f331753bfac9c06f2",
+      "marked": 3996,
+      "attacker": "120S",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "il_merkava_mk_3_raam_segol": {
+      "role": "distribution",
+      "file": "weakpoints-il_merkava_mk_3_raam_segol-distribution.83a7145b18bd9be8.webp",
+      "sha256": "83a7145b18bd9be8d1fab1811ff9f942d091ec74210e1602b154aba567fc58aa",
+      "bytes": 120536,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "3acae1eaa8d20c646c65a7f605fac9a4bb908f75585ed639df0e1949a53faf35",
+      "marked": 3248,
+      "attacker": "IPM1",
+      "ammo": {
+        "name": "M900",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 514
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1_ip_abrams"
+    },
+    "il_merkava_mk_3b": {
+      "role": "distribution",
+      "file": "weakpoints-il_merkava_mk_3b-distribution.d8d8735ff2ec1f41.webp",
+      "sha256": "d8d8735ff2ec1f41a1c90682966a721371aea2241585926da72f14d38e9e1232",
+      "bytes": 111750,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "ac2a26af11f075bf888a0cac1a68008ae3d9e5b834ad02b2307641605c21c1ce",
+      "marked": 3732,
+      "attacker": "IPM1",
+      "ammo": {
+        "name": "M900",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 514
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1_ip_abrams"
+    },
+    "il_merkava_mk_3c": {
+      "role": "distribution",
+      "file": "weakpoints-il_merkava_mk_3c-distribution.c308372c260bdc82.webp",
+      "sha256": "c308372c260bdc8211a21e219d330d088c948db9515bfee152771b7fb6bc5d76",
+      "bytes": 112278,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "901e4875ce28b2e67f84c576a881e65f3ac165ccab27cd5e04cf750b6bc5b46c",
+      "marked": 3448,
+      "attacker": "IPM1",
+      "ammo": {
+        "name": "M900",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 514
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1_ip_abrams"
+    },
+    "il_merkava_mk_4_lic": {
+      "role": "distribution",
+      "file": "weakpoints-il_merkava_mk_4_lic-distribution.4c9d674b3182d3a3.webp",
+      "sha256": "4c9d674b3182d3a3730a734a73e23ec7fa31376556ebe8ee26645fb2bbefe302",
+      "bytes": 109614,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "aa34d31521568261950f96d7bc2294b628924e01b3643b42896d3e608a416e6f",
+      "marked": 3580,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "il_merkava_mk_4b": {
+      "role": "distribution",
+      "file": "weakpoints-il_merkava_mk_4b-distribution.dd692004604bb23e.webp",
+      "sha256": "dd692004604bb23e480ca5d875f059d6764b54453feda3ab5d3496ae109f654e",
+      "bytes": 97272,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "dcc021b07c88a36c407c6a58adedae1fa1d9f7ce7972a35eb453c7f5b1fcfc09",
+      "marked": 3029,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "il_merkava_mk_4m": {
+      "role": "distribution",
+      "file": "weakpoints-il_merkava_mk_4m-distribution.5032b2551536c451.webp",
+      "sha256": "5032b2551536c45147354c00185fbf93a4b9da48701c9dd002b5ad1d15969681",
+      "bytes": 107702,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "27a4e6d2a834297ac04c87e0b7fb32d3527ee66e7c9f7f77198f8e7466f76ebf",
+      "marked": 2721,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "il_sabra_mk1": {
+      "role": "distribution",
+      "file": "weakpoints-il_sabra_mk1-distribution.07a68fd2ae145a43.webp",
+      "sha256": "07a68fd2ae145a43633ea9c6762170ab397f056543f50922fbc0355d4b3a193f",
+      "bytes": 107430,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "0a2c94a2bfec6171888f8f21d9a458353b589abc538fff60f081c9c77ce359b4",
+      "marked": 2479,
+      "attacker": "120S",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "il_tiran_6": {
+      "role": "distribution",
+      "file": "weakpoints-il_tiran_6-distribution.2b2d1c1898bf5efd.webp",
+      "sha256": "2b2d1c1898bf5efd79043ab8101de26efce78a3ff48cb1bef9b313597f7d39e8",
+      "bytes": 105600,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "4d5872a05de65aa294d31af0d1cb509ab46c4e15e9bf48e819d6b13feaa8005a",
+      "marked": 2754,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "it_ariete_amv_pt1": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-it_ariete_amv_pt1-exterior.73ed725b379d7ab0.webp",
+      "sha256": "73ed725b379d7ab0bdeea259fc15d8a2f8395a1017d0c2d53ba176cf4cff7119",
+      "bytes": 41416,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "it_c1_ariete": {
+      "role": "distribution",
+      "file": "weakpoints-it_c1_ariete-distribution.e3ca396cdc7da3e0.webp",
+      "sha256": "e3ca396cdc7da3e092d321393b7051b0f98a74248c8cf2516b1134027041e6f0",
+      "bytes": 96004,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "ee80c90ceb2ae090f0fd566693d28a7fd68debb842f685ba9b167f1820e5a0b9",
+      "marked": 2287,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "it_c1_ariete_certezza": {
+      "role": "distribution",
+      "file": "weakpoints-it_c1_ariete_certezza-distribution.6b99c5570afee9d8.webp",
+      "sha256": "6b99c5570afee9d84e378aa689380599a284ab3c90e55f02c865c3c7bb3861fa",
+      "bytes": 106178,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "80c3191c76a019b8f1feadb12fed43f624309eeeb5bf0e918e2148ce236928c9",
+      "marked": 2297,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "it_c1_ariete_preserie": {
+      "role": "distribution",
+      "file": "weakpoints-it_c1_ariete_preserie-distribution.7e4edd49726247f9.webp",
+      "sha256": "7e4edd49726247f9201d23613a4b8be477dd8b21f886a16f0f30375d248ffc06",
+      "bytes": 68580,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "14ce71b4c12e0bf1a7dce3f98c88ff1a27151f7e7102e0d9738ad63fe27901bc",
+      "marked": 1984,
+      "attacker": "T-72M2 Moderna",
+      "ammo": {
+        "name": "TAPNA",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 500.0301513671875
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72m2_moderna"
+    },
+    "it_c1_ariete_pso": {
+      "role": "distribution",
+      "file": "weakpoints-it_c1_ariete_pso-distribution.91b7fa9043c9d8ad.webp",
+      "sha256": "91b7fa9043c9d8ad34322c66b5104f8fa685f0637e12fc9a43ce3cea1f169412",
+      "bytes": 92060,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "cf1c8d211d14942b937361a367ebcfd5f714fed3037700b8bbe37580365f2306",
+      "marked": 2052,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "it_leopard_1a5": {
+      "role": "distribution",
+      "file": "weakpoints-it_leopard_1a5-distribution.83f2ddda9ccf0b58.webp",
+      "sha256": "83f2ddda9ccf0b5890a2315b7e6d1d7cf4f9b70f28ae323250955eeab5df8249",
+      "bytes": 86814,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "be2b68c465fff7e2c7ccbc72c3c0869e1443c3ebd9e0c02a7e4d3b5d8ac592ea",
+      "marked": 2445,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "it_leopard_2a4": {
+      "role": "distribution",
+      "file": "weakpoints-it_leopard_2a4-distribution.e622c88500c80f7f.webp",
+      "sha256": "e622c88500c80f7f08017cd857aaff161b7411ebd86aba9b56769d7a09d0398e",
+      "bytes": 83316,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "07374e00c73d8f83cd836afa2efbde6ea697c8071f325948e249999c67336a2f",
+      "marked": 2702,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "it_leopard_2a7_hungary": {
+      "role": "distribution",
+      "file": "weakpoints-it_leopard_2a7_hungary-distribution.59eb477a9c067ff2.webp",
+      "sha256": "59eb477a9c067ff2b9ad92a65553f2fbb50c1f07e9d8d623e1621c17ccb755cb",
+      "bytes": 86564,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "7d5fb9671f81fc2cad09a273ab63973501d23b2c9b22dda6e0b491fab87d34b3",
+      "marked": 2076,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "it_of_40_mk_2a": {
+      "role": "distribution",
+      "file": "weakpoints-it_of_40_mk_2a-distribution.a871b5229c3f9241.webp",
+      "sha256": "a871b5229c3f9241eab8e77f268e2c84227a6a75677d1bc2700698414bf02152",
+      "bytes": 75978,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "5d4cdc5eaa8ee761ac26307c17a364c8a9289b9423cc7ca377d20522d8a6acc1",
+      "marked": 1515,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "it_of_40_mtca": {
+      "role": "distribution",
+      "file": "weakpoints-it_of_40_mtca-distribution.3e5774679a982c5c.webp",
+      "sha256": "3e5774679a982c5c4c1d2061072d9f12070263a4daa919f5df3de915d93e4c70",
+      "bytes": 73406,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "ed71670ba90d3426e2bf3094b82af6995bc404728c15349dde441a79776d5511",
+      "marked": 1929,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "it_t_72m1": {
+      "role": "distribution",
+      "file": "weakpoints-it_t_72m1-distribution.5ff5abece96313a3.webp",
+      "sha256": "5ff5abece96313a3ec83bdc1681f6fc5173ef36223219bf729530beecc8d6e7d",
+      "bytes": 104480,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "49bd535917c7403850174835eada146f1c9a9f8f718430f6c8446dc38b43adcd",
+      "marked": 2815,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "jp_leopard_2ri": {
+      "role": "distribution",
+      "file": "weakpoints-jp_leopard_2ri-distribution.4b2f4113a4e7732b.webp",
+      "sha256": "4b2f4113a4e7732b880df1b19ebb35472129c70bad7e685355b60624388f9df1",
+      "bytes": 80870,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "3b4d50e0313206acc39e210ca0d55b9a938be46e94d208e5895ea839bb633fad",
+      "marked": 2451,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "jp_m60a3_tts": {
+      "role": "distribution",
+      "file": "weakpoints-jp_m60a3_tts-distribution.fb9b74478b7b5809.webp",
+      "sha256": "fb9b74478b7b580972ee5216940bb686a7af6c31f519ed9c86684259e074db5b",
+      "bytes": 76900,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "6be6c052596397b210b8f31e4f8f850a06e9725096cac9b61f38534a3bea9e24",
+      "marked": 2269,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "jp_oplot_t": {
+      "role": "distribution",
+      "file": "weakpoints-jp_oplot_t-distribution.5fabc814703d9e3c.webp",
+      "sha256": "5fabc814703d9e3c91bad200b1ec6d807fd64b55e5cf8c8146ec499944699c71",
+      "bytes": 111072,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "c44361ff1f5d93f1cc9b13962c2d42aa184e8257b485b5704058d29b7d28394b",
+      "marked": 2506,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "jp_tkx_prot": {
+      "role": "distribution",
+      "file": "weakpoints-jp_tkx_prot-distribution.d2ee7b5e934988c5.webp",
+      "sha256": "d2ee7b5e934988c51dc31a371fbffef9e416ca5a923c515c1d091946da922db8",
+      "bytes": 82062,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "abb6e432cd92b1f37f2bd237b7a63c51e22ffff2a09b6e833c18943536ab5759",
+      "marked": 1699,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "jp_type_10": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-jp_type_10-exterior.9a903040d0cc79af.webp",
+      "sha256": "9a903040d0cc79afa6c9e27980cae93504e69a3d6f535f5c7cc6d8f6e6fce1a0",
+      "bytes": 42718,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "jp_type_10_prototype": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-jp_type_10_prototype-exterior.36f0bc5857263e46.webp",
+      "sha256": "36f0bc5857263e465aa843c38397749dfa86b3eb373b736f538c137587d8f462",
+      "bytes": 37304,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "jp_type_74": {
+      "role": "distribution",
+      "file": "weakpoints-jp_type_74-distribution.07fd7f7611ef38df.webp",
+      "sha256": "07fd7f7611ef38df906d990e6f15f3b37c3bc21039ba07ef1d6582e3bb408dcb",
+      "bytes": 78208,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "23890285f1f9ec61af7d85aec2693f44f55c252ec6896f5ec0e724e62c23b4e7",
+      "marked": 2108,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "jp_type_74_f": {
+      "role": "distribution",
+      "file": "weakpoints-jp_type_74_f-distribution.72faf93fdcdf5eed.webp",
+      "sha256": "72faf93fdcdf5eeda19e30894bebbece81ea5d18686738d917c40d628b762624",
+      "bytes": 87824,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "927144b1088cb2661645e1411600a785d2716fc493f29a6e1f81885fb2e2cdd4",
+      "marked": 1983,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "jp_type_74_mod_g_kai": {
+      "role": "distribution",
+      "file": "weakpoints-jp_type_74_mod_g_kai-distribution.2b94175add4e72ab.webp",
+      "sha256": "2b94175add4e72abecac1bea9d4bd23035e60fcf7f7cd6adeb54bbc7279ca6f6",
+      "bytes": 88504,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "92b24d857ecef8a9ed710c4cd8636869a673f38cd153e0a96d4108f53ab101f7",
+      "marked": 2351,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "jp_type_90": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-jp_type_90-exterior.9a8102be257a2f7b.webp",
+      "sha256": "9a8102be257a2f7b15751ea10b516323c2afc7630a4b52d16c1c99b574d51a77",
+      "bytes": 31850,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "jp_type_90b": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-jp_type_90b-exterior.fa9dd7c473ad7e06.webp",
+      "sha256": "fa9dd7c473ad7e06eea3309a9def428f9d5253a6c8bfe996f363ff6b136362a8",
+      "bytes": 36084,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "jp_type_90b_camo": {
+      "role": "distribution",
+      "file": "weakpoints-jp_type_90b_camo-distribution.0554dc971cc55cc5.webp",
+      "sha256": "0554dc971cc55cc5c76e88cc3a77d48904d9089d47a0199dbd073864da07ea03",
+      "bytes": 96286,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "6e1924eb4e6f0d8d1cb1976fc2d3758ad8aa906b5f10c70c1ae2aa3ca3d78f92",
+      "marked": 4240,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "jp_type_90b_sm": {
+      "role": "distribution",
+      "file": "weakpoints-jp_type_90b_sm-distribution.68a7e2e537b45f6f.webp",
+      "sha256": "68a7e2e537b45f6fce3a76808e4ce3336a05e6973e46bfacb3f67f1f4e7787c7",
+      "bytes": 85054,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "6fcce785494c13b9a35179835403d1ad6d2be35c8abdff5a0d50e024eb6a56e0",
+      "marked": 4245,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "sw_leopard_1a5no": {
+      "role": "distribution",
+      "file": "weakpoints-sw_leopard_1a5no-distribution.ca42d560cfac391f.webp",
+      "sha256": "ca42d560cfac391fb71ecc7088aaf408cd8aa294438dc383e24a77653e0598b9",
+      "bytes": 81558,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "ba8bfef360d372f2f10eabca7a3b0962e839b08ea75cfea0b8ea05490aaa4f1e",
+      "marked": 2083,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "sw_leopard_2a4_fin": {
+      "role": "distribution",
+      "file": "weakpoints-sw_leopard_2a4_fin-distribution.3d7a22617b048115.webp",
+      "sha256": "3d7a22617b048115a752a1941071c6f0e3aede51eed4f273a4aa2c261cf9d245",
+      "bytes": 84710,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "45bece7a3b9129cee4915970d92ee2fc6480cc18ee557dc9e9dfb4172ebf5282",
+      "marked": 2718,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "sw_leopard_2a6nl": {
+      "role": "distribution",
+      "file": "weakpoints-sw_leopard_2a6nl-distribution.996d44aff05c7bed.webp",
+      "sha256": "996d44aff05c7bed3d6a94098a0e2de41dcdf3dc83004033f5cf9d7534db801d",
+      "bytes": 91322,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "36c7cff2248620720cd142506e7c866fa6a757eef1a240b54b9f93ca67873888",
+      "marked": 2931,
+      "attacker": "Leopard 2A6",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a6"
+    },
+    "sw_strv121b_christian2": {
+      "role": "distribution",
+      "file": "weakpoints-sw_strv121b_christian2-distribution.fa1f7e3f5452696d.webp",
+      "sha256": "fa1f7e3f5452696d9047b677d6f491287ad8c5b48653c28b0c8ffda9877e3ed5",
+      "bytes": 101816,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "ebeed2f11437b7334335f857310ce12b0e83710f1bda0b17a859a17e196e81bc",
+      "marked": 3340,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "sw_strv_103c": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-sw_strv_103c-exterior.b9b75750eb8ea6d8.webp",
+      "sha256": "b9b75750eb8ea6d89b316e6909f563c76a772c8f23f03dd489dfb6ca334cf4fb",
+      "bytes": 46562,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "sw_strv_104": {
+      "role": "distribution",
+      "file": "weakpoints-sw_strv_104-distribution.665639bf1ad7696b.webp",
+      "sha256": "665639bf1ad7696b1ba2dc67059d6bdfa4cb5da5e13857503b064eb5034f8dc6",
+      "bytes": 92878,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "1637a5e5c6a00543ea959c2477bb8933a63245b7c00d0290d78f7851b0bbc87a",
+      "marked": 2370,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "sw_strv_105": {
+      "role": "distribution",
+      "file": "weakpoints-sw_strv_105-distribution.e5e6a479e1a8dd13.webp",
+      "sha256": "e5e6a479e1a8dd135556e890f42e3143c5665748b04c07c748b3695abd1019a8",
+      "bytes": 94300,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "7fc5abffe237620eb06531ef678bf164281a73ddf03901ed96ac6f9845cdbb21",
+      "marked": 2670,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "sw_strv_121": {
+      "role": "distribution",
+      "file": "weakpoints-sw_strv_121-distribution.1f2a56b76ad755f3.webp",
+      "sha256": "1f2a56b76ad755f3039863138eb9295ac19d9c17aa3a3722757df24232e57d71",
+      "bytes": 84466,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "35cc7b3f1a0055cbf0abceeabc17d9f4d62189b170668cbe0bf34b26a4961a25",
+      "marked": 2401,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "sw_strv_122": {
+      "role": "distribution",
+      "file": "weakpoints-sw_strv_122-distribution.aeddc8f603bdb828.webp",
+      "sha256": "aeddc8f603bdb828dcdb7688a951da271cfdaa22b056c3b2985bf0f0b49a3c84",
+      "bytes": 104870,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "f05f0287f110506b4dc907b9871b7f893ce1f7c4d2a7ec0e32782df49a3c47fc",
+      "marked": 2968,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "sw_strv_122b_plss": {
+      "role": "distribution",
+      "file": "weakpoints-sw_strv_122b_plss-distribution.deb43ff922148ea0.webp",
+      "sha256": "deb43ff922148ea075e3e5af4c4924fa8f88c6918c0c6547832157b2017529d5",
+      "bytes": 89824,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "6853beeb35b4532acd95bbfd91c96a7bb144536b4e92593820ec8995c9fba7f1",
+      "marked": 2015,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "sw_strv_122b_plus": {
+      "role": "distribution",
+      "file": "weakpoints-sw_strv_122b_plus-distribution.25efbebdfef24970.webp",
+      "sha256": "25efbebdfef249705dd67cdf604f1238c9e239d10261bf8b8fb343065107b15a",
+      "bytes": 102526,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "f51096364f249da42999f623cb830eeb16f754793708279463335e9a2aa4afb8",
+      "marked": 3169,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "sw_t_55m": {
+      "role": "distribution",
+      "file": "weakpoints-sw_t_55m-distribution.c69e6e4ce3696d27.webp",
+      "sha256": "c69e6e4ce3696d2704685c4d1a3b1d6c308b6e3aeb01f93a945d84ef040ddd10",
+      "bytes": 108264,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "6a62d9d1b10d7a30ff53e4f0bb3d36a4765a209a4a3142695b41ddb3247e2c2a",
+      "marked": 911,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "sw_t_72m1": {
+      "role": "distribution",
+      "file": "weakpoints-sw_t_72m1-distribution.1fd10660aee46507.webp",
+      "sha256": "1fd10660aee465072019481ea354c3c2e09248a436d20de91933825b6108e164",
+      "bytes": 109952,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "4836dcc74c5e3fc97a893c592dbdd2e44357477d8dabc570939b9b3d0060c05f",
+      "marked": 2870,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "sw_t_80u": {
+      "role": "distribution",
+      "file": "weakpoints-sw_t_80u-distribution.89839e05aef46e31.webp",
+      "sha256": "89839e05aef46e3190f57e0d62b1a1d76ad01bb59a800423813fa23c156230e8",
+      "bytes": 126560,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "486c21f504aa9a764ca2f205e9c8a954dd1dc1a00914478cf74c9908aac88c4f",
+      "marked": 3495,
+      "attacker": "IPM1",
+      "ammo": {
+        "name": "M900",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 514
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1_ip_abrams"
+    },
+    "uk_arjun_mk1": {
+      "role": "distribution",
+      "file": "weakpoints-uk_arjun_mk1-distribution.5d27ec136bf74e08.webp",
+      "sha256": "5d27ec136bf74e089a2933d2fbb1adb561302313e7206466911f6e699f3b73ab",
+      "bytes": 86882,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "db0adac7d00586fb75283917fa5e8fa9f5e9c410881fdd87931898139a8cdb90",
+      "marked": 2698,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "uk_centurion_shot_kal_d": {
+      "role": "distribution",
+      "file": "weakpoints-uk_centurion_shot_kal_d-distribution.641caa7752fb8f12.webp",
+      "sha256": "641caa7752fb8f12735ebc885b4cfa5dfa6a5e9fd5a8ad4d582e5d89ae3abaea",
+      "bytes": 81456,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "f2e12785cb922bdc8469af8f4fa15c0c496a59a9b08e1299762d6598fd50b739",
+      "marked": 2255,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "uk_challenger_1": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-uk_challenger_1-exterior.61b1c7de1baf665c.webp",
+      "sha256": "61b1c7de1baf665c9f628fe54388511474d5005bc815cd109832b6c849784c44",
+      "bytes": 29378,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "uk_challenger_1_mk_3_gulf": {
+      "role": "distribution",
+      "file": "weakpoints-uk_challenger_1_mk_3_gulf-distribution.1583cf3e82386f7d.webp",
+      "sha256": "1583cf3e82386f7da96d734e0350e78d2b6f9d10979e444e773c06c9d7c8affb",
+      "bytes": 89862,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "1af66032151bd04dcb90b310e14f29d1845e14e53e5e14130594fb679071f415",
+      "marked": 1749,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "uk_challenger_2_bn": {
+      "role": "distribution",
+      "file": "weakpoints-uk_challenger_2_bn-distribution.66399912be66e025.webp",
+      "sha256": "66399912be66e025e42fd99b7aec910afafb506aac791827441081386389c797",
+      "bytes": 92782,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "1669e10196a1a562f6fa0f4f6ca17437d8a5e3f729c301006d2095b7d179f7b0",
+      "marked": 1712,
+      "attacker": "Leopard 2A6",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a6"
+    },
+    "uk_challenger_2_dorchester": {
+      "role": "distribution",
+      "file": "weakpoints-uk_challenger_2_dorchester-distribution.c33acb894dc3a5e8.webp",
+      "sha256": "c33acb894dc3a5e84b155a22ab84b840682336085c03ec34afcbc2080c588675",
+      "bytes": 158850,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "2b40a52f21c7c0536aa4f1b11aeff89baeb4a966a6d9ab2742feb548c9af396c",
+      "marked": 1723,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "uk_challenger_2_lep": {
+      "role": "distribution",
+      "file": "weakpoints-uk_challenger_2_lep-distribution.21e7757176c87b6e.webp",
+      "sha256": "21e7757176c87b6ee8d56717f7e927f01ede66dfdf07454710fd0a44f41f148e",
+      "bytes": 78498,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "628b3e4bffb466c463ded4549097ae0f0c298c8a670fadd662bb9a8db93ff4ac",
+      "marked": 1502,
+      "attacker": "Leopard 2A4M",
+      "ammo": {
+        "name": "KE-W",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 570.0914916992188
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a4m_can"
+    },
+    "uk_challenger_2_megatron": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-uk_challenger_2_megatron-exterior.8b643719376ab11f.webp",
+      "sha256": "8b643719376ab11fa27adaad766810262c96a901d6d38ba7562af091e5882917",
+      "bytes": 65768,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "uk_challenger_2_megatron_sm": {
+      "role": "distribution",
+      "file": "weakpoints-uk_challenger_2_megatron_sm-distribution.67d496f6a8b84ecb.webp",
+      "sha256": "67d496f6a8b84ecbc13f5805bd76d5f25e21cd1a773ea82d61d6d1bd00c61c45",
+      "bytes": 97996,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "54e89a5e3822816efae6e66adb467f7e400d973704489e31f81c8f80063e75a5",
+      "marked": 2088,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "uk_challenger_2_tes": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-uk_challenger_2_tes-exterior.a9c0fba60d80bef0.webp",
+      "sha256": "a9c0fba60d80bef0305fea698d3d72ede401e0943e9717f55c8875d3854b1594",
+      "bytes": 67352,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "uk_challenger_2e": {
+      "role": "distribution",
+      "file": "weakpoints-uk_challenger_2e-distribution.0a6e512eeea39190.webp",
+      "sha256": "0a6e512eeea39190752774ee05e93e6f268251fd96128a6f862a64b3467c85f0",
+      "bytes": 80484,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "1af7af2747c4665c8d2528771daf9038762d344657c7367c7699517a36c97066",
+      "marked": 2071,
+      "attacker": "Leopard 2A6",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a6"
+    },
+    "uk_challenger_ii": {
+      "role": "distribution",
+      "file": "weakpoints-uk_challenger_ii-distribution.9bb4e90f3b693c03.webp",
+      "sha256": "9bb4e90f3b693c03475537881955b17188d4a7bd41590b7ca25a87fc8d2473cb",
+      "bytes": 93450,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "022525562eb272fb37704be3a2da66ac67d304f3f03b4eb36f4e9e1b913039f1",
+      "marked": 1885,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "uk_challenger_ii_yt_cup_2019": {
+      "role": "distribution",
+      "file": "weakpoints-uk_challenger_ii_yt_cup_2019-distribution.9bb4e90f3b693c03.webp",
+      "sha256": "9bb4e90f3b693c03475537881955b17188d4a7bd41590b7ca25a87fc8d2473cb",
+      "bytes": 93450,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "022525562eb272fb37704be3a2da66ac67d304f3f03b4eb36f4e9e1b913039f1",
+      "marked": 1885,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "uk_challenger_mk_3": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-uk_challenger_mk_3-exterior.c0fab42a34b1bcf7.webp",
+      "sha256": "c0fab42a34b1bcf72b84ca911c9e09cbf5b9e1a9b24667f605bafd7cf14446b6",
+      "bytes": 40564,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "uk_chieftain_900": {
+      "role": "distribution",
+      "file": "weakpoints-uk_chieftain_900-distribution.07333eaeb6db69f4.webp",
+      "sha256": "07333eaeb6db69f413cdd0a27f44088c8d3a4c235fa1eb82b8bfbb849d97a4c5",
+      "bytes": 80158,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "25b3f0defcf2d1eaf4d559677762ae1152081a6d74f7d84746f2c5fbc1833fc2",
+      "marked": 2080,
+      "attacker": "Leopard 1A5",
+      "ammo": {
+        "name": "DM33",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 410.9580993652344
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_1a5"
+    },
+    "uk_chieftain_mk_10": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-uk_chieftain_mk_10-exterior.f3adb7adbb06935e.webp",
+      "sha256": "f3adb7adbb06935e2eceaf718b0a3cf438ddf2c8e3b16eb1ea91525b188d2ca7",
+      "bytes": 32872,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "uk_chieftain_mk_3": {
+      "role": "distribution",
+      "file": "weakpoints-uk_chieftain_mk_3-distribution.f4fb390af0adb9d7.webp",
+      "sha256": "f4fb390af0adb9d70e737e49bf246d50bd223e4dc22209cc5c6bf66a2502330d",
+      "bytes": 69436,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "401ca0e9885a26aa1eb785448e4568dd5e8a1b2855c6efa03c3da2cc0c49840e",
+      "marked": 2672,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "uk_chieftain_mk_5": {
+      "role": "distribution",
+      "file": "weakpoints-uk_chieftain_mk_5-distribution.5dacc54021f4c9fe.webp",
+      "sha256": "5dacc54021f4c9fe9b32d987a34a1f05aa3bd153b5ff7b327be7a1b933b0d003",
+      "bytes": 74790,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "3fdec1369eaf2b83e192c123bd4b8fe7e265b5d10e54b748a339ec73881c34d8",
+      "marked": 2782,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "uk_khalid": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-uk_khalid-exterior.240152b4b772f245.webp",
+      "sha256": "240152b4b772f245889609d06ad2c37ae43ca43654e309f9c18c98331b8b87dd",
+      "bytes": 43452,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "uk_m1a1_aim_abrams": {
+      "role": "distribution",
+      "file": "weakpoints-uk_m1a1_aim_abrams-distribution.ecbb800d458c2784.webp",
+      "sha256": "ecbb800d458c27846332a0f1c126292ef47904fe05c21faa7312c8cc3b891d6a",
+      "bytes": 156042,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "a96b487cdbacac7a6a46784b86d8725ad5f8150173264747a466a568efdb974f",
+      "marked": 2882,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "uk_m1a2_sep3_abrams": {
+      "role": "distribution",
+      "file": "weakpoints-uk_m1a2_sep3_abrams-distribution.26b5696ffde0cd0a.webp",
+      "sha256": "26b5696ffde0cd0a2abb0e9aa7fa130e68a61a09764afed444b44d3d7c4715c1",
+      "bytes": 235094,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "e28397d5aa3fa3133d72a586e719bd8aeb1881ccddabd4a97dc288e22898d6f7",
+      "marked": 2462,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "uk_olifant_mk_1a": {
+      "role": "distribution",
+      "file": "weakpoints-uk_olifant_mk_1a-distribution.e66e3b6fc0fa8d25.webp",
+      "sha256": "e66e3b6fc0fa8d25d9c7142d55ead5c4b916b0f16aa634bfb7a3b076c04fa1c5",
+      "bytes": 88486,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "b8eab6fee67423f258ee1e9232c88a47ca4fa8612cc39546dffe282980687547",
+      "marked": 2703,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "uk_olifant_mk_2": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-uk_olifant_mk_2-exterior.ce8b982192600001.webp",
+      "sha256": "ce8b98219260000116cc0cd88ff032937936caca1b1ebfc03c3d3ea58bbc0beb",
+      "bytes": 40864,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "uk_shir_2": {
+      "role": "distribution",
+      "file": "weakpoints-uk_shir_2-distribution.c0ec45f84fea584b.webp",
+      "sha256": "c0ec45f84fea584b6cf919b022c1e3c81543ac417c595eec63eba3d0c00df6b4",
+      "bytes": 77328,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "e0a5b0b92f669002aff361e23a579736581bab9e4f0739f15998c5f00e635a59",
+      "marked": 2666,
+      "attacker": "120S",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "uk_t_90s_bheeshma": {
+      "role": "distribution",
+      "file": "weakpoints-uk_t_90s_bheeshma-distribution.93598cc6d5ae5ee3.webp",
+      "sha256": "93598cc6d5ae5ee333d78307c8f603f7790c4ed9308e720b3e82339f4a27bded",
+      "bytes": 115118,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "4d6d13908a44b1e97b417a956bd2c8fc70449c9c19d764c18e8f48b157c0dec8",
+      "marked": 2048,
+      "attacker": "T-72M2 Moderna",
+      "ammo": {
+        "name": "TAPNA",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 500.0301513671875
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72m2_moderna"
+    },
+    "uk_ttd": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-uk_ttd-exterior.24d9ad7b6a7f26b1.webp",
+      "sha256": "24d9ad7b6a7f26b1fde70436dd0368556c0c645d01b0b6be7dc32b504989997c",
+      "bytes": 36266,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "uk_vickers_mbt_mk_3": {
+      "role": "distribution",
+      "file": "weakpoints-uk_vickers_mbt_mk_3-distribution.7c6bac46e5440fdb.webp",
+      "sha256": "7c6bac46e5440fdbcf67bb0c54923ff044d5c8a798b32dfd719d2067964eadef",
+      "bytes": 76562,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "58b934cd4b1e53efc32717c6a6baafc8d540b9ca7c4e788bef0e5e0ca1a5155b",
+      "marked": 2027,
+      "attacker": "M48A2 G A2",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "uk_vickers_mk7": {
+      "role": "distribution",
+      "file": "weakpoints-uk_vickers_mk7-distribution.f8c9f0a51b093206.webp",
+      "sha256": "f8c9f0a51b0932064eb24cf90918352ea8a96a68b106bcf0fc7ef2f36d97f128",
+      "bytes": 71718,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "1c4e2ff24f06b450bd46ef8d9b785d61cf5f255fe8f451aa3fc7f466a6dba129",
+      "marked": 2392,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "uk_vijayanta": {
+      "role": "distribution",
+      "file": "weakpoints-uk_vijayanta-distribution.b5f72fbd30c82590.webp",
+      "sha256": "b5f72fbd30c825907658a8b7f063693220a174e012c356a74e5038ab5f95a760",
+      "bytes": 65804,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "d01fcadc537a0885e4b12ee6e2d76fcf6df4d3a0dd4edd0cadaeac016780d64b",
+      "marked": 1987,
+      "attacker": "M48A2 G A2",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "us_m1_abrams": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-us_m1_abrams-exterior.fb980972a440050e.webp",
+      "sha256": "fb980972a440050e88e28d54f7cae2538d1120ec2bbe17dd284e67bc9e5956c1",
+      "bytes": 22096,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "us_m1_abrams_kvt": {
+      "role": "distribution",
+      "file": "weakpoints-us_m1_abrams_kvt-distribution.990798011dd0376c.webp",
+      "sha256": "990798011dd0376c5f530e68dfb6b7b8cee2ab38d3abc82cc93ea8cfed7a282b",
+      "bytes": 92106,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "448b14e5ade0049b8502b45eb70243f1a189891ddd885c7c153bdb617e863aa2",
+      "marked": 1808,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "us_m1_ip_abrams": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-us_m1_ip_abrams-exterior.5dcf797c5409322f.webp",
+      "sha256": "5dcf797c5409322ff9250e205aad621418a6fb586f6479ce0793f901ce9fae52",
+      "bytes": 20516,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "us_m1a1_abrams": {
+      "role": "distribution",
+      "file": "weakpoints-us_m1a1_abrams-distribution.36fdb38d0f9ce4b6.webp",
+      "sha256": "36fdb38d0f9ce4b6d5a75bf02c7a958088c0d69043374d4be5442aef25dcc740",
+      "bytes": 102674,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "713d68a51f673055aa7fe9cb9bc922fe6283be389d4b9e5d63687102b31bc31b",
+      "marked": 3088,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "us_m1a1_abrams_yt_cup_2019": {
+      "role": "distribution",
+      "file": "weakpoints-us_m1a1_abrams_yt_cup_2019-distribution.36fdb38d0f9ce4b6.webp",
+      "sha256": "36fdb38d0f9ce4b6d5a75bf02c7a958088c0d69043374d4be5442aef25dcc740",
+      "bytes": 102674,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "713d68a51f673055aa7fe9cb9bc922fe6283be389d4b9e5d63687102b31bc31b",
+      "marked": 3088,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "us_m1a1_aim_abrams": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-us_m1a1_aim_abrams-exterior.5b292ba38e3275fd.webp",
+      "sha256": "5b292ba38e3275fd12bc3b12e4ed342bf30e8f88e584b63eec389900099107e2",
+      "bytes": 25980,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "us_m1a1_hc_abrams": {
+      "role": "distribution",
+      "file": "weakpoints-us_m1a1_hc_abrams-distribution.2296c4ef12b88ea2.webp",
+      "sha256": "2296c4ef12b88ea2c7b32dcf9bfad585913e8db5e0fb62e0abeff68763d2dfd5",
+      "bytes": 102156,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "49bd668b6969e6974232920779d2250fca9a5bc56c92dcd5e5a04ce680b5d319",
+      "marked": 3131,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "us_m1a1_hc_usmc": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-us_m1a1_hc_usmc-exterior.ae04bcfab270b760.webp",
+      "sha256": "ae04bcfab270b760451cd9d10c839e0ba8c1b2be216ed8b812ccfe471f9e3897",
+      "bytes": 34926,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "us_m1a1_hc_usmc_sm": {
+      "role": "distribution",
+      "file": "weakpoints-us_m1a1_hc_usmc_sm-distribution.bc8e7247ff1de0ff.webp",
+      "sha256": "bc8e7247ff1de0ffae9fa4afc34c613a4ff5d9ea4bdf6fc52af10c46913a2df5",
+      "bytes": 117122,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "3337ae68b9e2995a4b1329ce32c84c5cf6ecd8a3e3d58e3b3b4c2b98d9fe58ec",
+      "marked": 2988,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "us_m1a2_abrams": {
+      "role": "distribution",
+      "file": "weakpoints-us_m1a2_abrams-distribution.a6f3f7416e7f4bd0.webp",
+      "sha256": "a6f3f7416e7f4bd0edd8400ece82fc2a6cc62c11631164ccbc74d940b660bd88",
+      "bytes": 85894,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "b04b6b94990793f98feb630ae4ef842a6f66ab9d150b8c63f57d95ff4fb8014d",
+      "marked": 2807,
+      "attacker": "M1A1 HC",
+      "ammo": {
+        "name": "M829A2",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 621
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a2_abrams"
+    },
+    "us_m1a2_sep2_abrams": {
+      "role": "distribution",
+      "file": "weakpoints-us_m1a2_sep2_abrams-distribution.54861af6d2b6ea3c.webp",
+      "sha256": "54861af6d2b6ea3c8bfe73214072ce2cb91db19ba8e5db73998a6a6291641234",
+      "bytes": 87810,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "25cf7eabbfd751ed4a33ab2c929fc6e5f94942e9db190980fe82657d154d1ab7",
+      "marked": 1758,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "us_m1a2_sep2_abrams_trophy": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-us_m1a2_sep2_abrams_trophy-exterior.db5f22537ce2d3c7.webp",
+      "sha256": "db5f22537ce2d3c7f0dd951fa5eb1846cf980f90d16edf7b99f8cc7e879d66b9",
+      "bytes": 43952,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "us_m1a2_sep3_abrams": {
+      "role": "distribution",
+      "file": "weakpoints-us_m1a2_sep3_abrams-distribution.26b5696ffde0cd0a.webp",
+      "sha256": "26b5696ffde0cd0a2abb0e9aa7fa130e68a61a09764afed444b44d3d7c4715c1",
+      "bytes": 235094,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "e28397d5aa3fa3133d72a586e719bd8aeb1881ccddabd4a97dc288e22898d6f7",
+      "marked": 2462,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "us_m1a2_sep_abrams": {
+      "role": "distribution",
+      "file": "weakpoints-us_m1a2_sep_abrams-distribution.ed56e064e96ae7df.webp",
+      "sha256": "ed56e064e96ae7df78ac2db321e0a8aacd65e0d0e66cc2873da093b9d04d745a",
+      "bytes": 82902,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "719e2fce8d5315e4351fd53f239dcfd9ee2d64d2aea5c1b3601477e752f8e239",
+      "marked": 1628,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    },
+    "us_m60_120s": {
+      "role": "distribution",
+      "file": "weakpoints-us_m60_120s-distribution.1360b1c26625333f.webp",
+      "sha256": "1360b1c26625333f2b226726af29b4574add1854e6397dc022e3a914928bf9d1",
+      "bytes": 95912,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "2bf787ee99dfcdaf2de413d6eff2abc4abaedfbd503c85fae56d739579ef8003",
+      "marked": 3127,
+      "attacker": "120S",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "us_m60a1": {
+      "role": "distribution",
+      "file": "weakpoints-us_m60a1-distribution.0dbd6a935c9dbe7f.webp",
+      "sha256": "0dbd6a935c9dbe7f56aba31e0fc072e3bd1a6eacd656ff5bd63acf444e67f56d",
+      "bytes": 73818,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "5d473ef0e4268793da484d7fb8b13988ed2c16b14b3d905f1d629e871a568422",
+      "marked": 2398,
+      "attacker": "M48A2 G A2",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "us_m60a1_rise_mod": {
+      "role": "distribution",
+      "file": "weakpoints-us_m60a1_rise_mod-distribution.6b4c4f6160eaf3f2.webp",
+      "sha256": "6b4c4f6160eaf3f20eafff3f49956d750740655957f236b8c274cd0028a4c8fc",
+      "bytes": 117454,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "820dce9a92093a7e237aad5b979373358c4cc8d8cd9168db99d0bf9fa2ed7227",
+      "marked": 2049,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "us_m60a1_rise_passive_era": {
+      "role": "distribution",
+      "file": "weakpoints-us_m60a1_rise_passive_era-distribution.38f7995b421783ab.webp",
+      "sha256": "38f7995b421783ab99bbaa01c10060b93807ea52634d057090159562e9be520a",
+      "bytes": 96178,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "bde496862fd5ee1b61b4554bf723157bddc45faaa05bf50f21d7052915bef194",
+      "marked": 2282,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "us_m60a2": {
+      "role": "distribution",
+      "file": "weakpoints-us_m60a2-distribution.6715db54a855f25c.webp",
+      "sha256": "6715db54a855f25c01505f920ea7d17916b015b3a251c3a1fdc68b563e31a815",
+      "bytes": 64524,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "b38213e81acf51f1f632c74e7523fbcf74d6dd492b947eecad1280376952db30",
+      "marked": 2509,
+      "attacker": "M48A2 G A2",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "us_m60a3_slep": {
+      "role": "distribution",
+      "file": "weakpoints-us_m60a3_slep-distribution.7e56b979f3eb4338.webp",
+      "sha256": "7e56b979f3eb43381a84bb8c43d2eb0c86abf59c7abeb6654427ab726a089625",
+      "bytes": 100954,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "8740486c670412bf759444f816910928e568710776855a168977902bb577a69e",
+      "marked": 2966,
+      "attacker": "120S",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "us_m60a3_tts": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-us_m60a3_tts-exterior.5ee7debd293a2770.webp",
+      "sha256": "5ee7debd293a2770ae3b3a7780e2305cd013d6adf4008d7128b05edfefd7779c",
+      "bytes": 65330,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "us_mbt_70": {
+      "role": "distribution",
+      "file": "weakpoints-us_mbt_70-distribution.48fcba08f4a4a732.webp",
+      "sha256": "48fcba08f4a4a7323162fc5700d3bbb32088692629421b040a3605478a6fb114",
+      "bytes": 73208,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "9ae40b301d6e5267f6cfa88cd0800e6130980fb9b4eb4e2e28a46acf07791e0d",
+      "marked": 2359,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "us_merkava_mk_1": {
+      "role": "distribution",
+      "file": "weakpoints-us_merkava_mk_1-distribution.cf366e3fbc20ec30.webp",
+      "sha256": "cf366e3fbc20ec307fa283730edb7891ae85cc1fec061aa7c9cba39eb0b50590",
+      "bytes": 107014,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "bda94d2fa2486c1088a37ece53cf63df1c71c41050678def18323370e2fed406",
+      "marked": 1547,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "us_merkava_mk_2b_late": {
+      "role": "distribution",
+      "file": "weakpoints-us_merkava_mk_2b_late-distribution.8380c033001f568a.webp",
+      "sha256": "8380c033001f568a3013a462d3b74f565c86de79a3af316ed68f86e6c7f200c0",
+      "bytes": 129756,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "3a778187f4a9622d812b1e3fd99f6cd1dc984d9c0cfe3e4afb60c568cccb8068",
+      "marked": 1977,
+      "attacker": "Merkava Mk.2B (USA)",
+      "ammo": {
+        "name": "M111",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 330.3004455566406
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_merkava_mk_2b_late"
+    },
+    "us_merkava_mk_3d": {
+      "role": "distribution",
+      "file": "weakpoints-us_merkava_mk_3d-distribution.4014d17dbe2c1fa9.webp",
+      "sha256": "4014d17dbe2c1fa93de5e852ca5de9b652015dc02903b184736607c8882772e2",
+      "bytes": 134750,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "ecdea1218dedc86a9946ec62e637e24a7fd80537321d2d80a159add40631dfc0",
+      "marked": 3831,
+      "attacker": "IPM1",
+      "ammo": {
+        "name": "M900",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 514
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1_ip_abrams"
+    },
+    "us_t95e1": {
+      "role": "distribution",
+      "file": "weakpoints-us_t95e1-distribution.e8235248c4eee54d.webp",
+      "sha256": "e8235248c4eee54d009fbfc219e2898ef41a5e7f128e3941ca67236519438597",
+      "bytes": 73648,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "d67ad2e9a3bd33af64a52b858f07e2418bcece1446f4184465f48cce2a73ac11",
+      "marked": 1478,
+      "attacker": "M48A2 G A2",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "us_xm1_chrysler": {
+      "role": "distribution",
+      "file": "weakpoints-us_xm1_chrysler-distribution.e269ab965897b4b5.webp",
+      "sha256": "e269ab965897b4b5ae8cb45942ed66c3efc093194ead342e827055be3946c642",
+      "bytes": 60056,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "e88729f46387dd7b81c69cbbd40dea6d27a3dd08bc8e04e1fc10289cdf3984ee",
+      "marked": 2295,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "us_xm1_gm": {
+      "role": "distribution",
+      "file": "weakpoints-us_xm1_gm-distribution.3428ed78f03bec1f.webp",
+      "sha256": "3428ed78f03bec1f2a22bbd4718e668f8b083d95aa068ca16ebce79078a85136",
+      "bytes": 75202,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "405aa63609381e470eb493a2760dd6540dbe82c4217e06e016355174b71d7665",
+      "marked": 2414,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "us_xm_803": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-us_xm_803-exterior.21fb41fc1aad01ff.webp",
+      "sha256": "21fb41fc1aad01ff8a2f0a1c4279904e164c0595187da1b21535555e94b45960",
+      "bytes": 30206,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_is_1": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_is_1-exterior.fd7de3f80e966c2c.webp",
+      "sha256": "fd7de3f80e966c2c86c009cc3996cd8ebfa2561a95587164116ec99a609bf6ec",
+      "bytes": 50732,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_is_1_kit_3rank": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_is_1_kit_3rank-distribution.855c4e91c410dad6.webp",
+      "sha256": "855c4e91c410dad60eb3cfb289519d65743418525ca5bea562e945dfc3a9256a",
+      "bytes": 168302,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "ab6e02c3e00c808f68706c3aaa139e6d3977f13b12508ffb0ec6a4933c180dd4",
+      "marked": 1957,
+      "attacker": "IS-1",
+      "ammo": {
+        "name": "BR-365P",
+        "type": "硬芯穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 154
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_is_1_kit_3rank"
+    },
+    "ussr_is_2_1943": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_is_2_1943-exterior.b43fe6ee8bb8292e.webp",
+      "sha256": "b43fe6ee8bb8292ea7428dba005d7b9176d16b6427e6e66131e1ec7f8c670bb0",
+      "bytes": 44402,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_is_2_1944": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_is_2_1944-distribution.52e8ce6c46580fb7.webp",
+      "sha256": "52e8ce6c46580fb784d7a945c849cef5f5528b06c9080ebc4854ae17740760a2",
+      "bytes": 99864,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "fb80a6438001ae4e1acdf05e7754984072214061fc4f54f899860a256be6d4dc",
+      "marked": 2605,
+      "attacker": "IS-1",
+      "ammo": {
+        "name": "BR-365P",
+        "type": "硬芯穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 154
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_is_1_kit_3rank"
+    },
+    "ussr_is_2_1944_321": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_is_2_1944_321-distribution.6f1e1fcc21347c12.webp",
+      "sha256": "6f1e1fcc21347c125f4d248fd9d19dc00335c4c9ca9f46b804d512acaaf89e72",
+      "bytes": 77394,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "3e6328acfaf7bb9e5e290d4d2b123328907369b269573790b525ba354e9ff9a6",
+      "marked": 1372,
+      "attacker": "IS-1",
+      "ammo": {
+        "name": "BR-365P",
+        "type": "硬芯穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 154
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_is_1_kit_3rank"
+    },
+    "ussr_is_2_1944_revenge": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_is_2_1944_revenge-distribution.79ea7ed23c08930d.webp",
+      "sha256": "79ea7ed23c08930dfa3f6e031c34f9c197d1656bdb758177ab06c65adfc14510",
+      "bytes": 71048,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "f71311eea83b1ebe2c2036cff40d06ebb3a240f5b6ca4c6bb67ab7136596b8c2",
+      "marked": 1750,
+      "attacker": "IS-1",
+      "ammo": {
+        "name": "BR-365P",
+        "type": "硬芯穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 154
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_is_1_kit_3rank"
+    },
+    "ussr_is_2m_kit_4rank": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_is_2m_kit_4rank-distribution.410008516f9f63e6.webp",
+      "sha256": "410008516f9f63e6aeb25f980badae2e67d889f71f4e69695a6d8d417476b997",
+      "bytes": 84204,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "a6ebd00b7ae1ecf122859902c09d96391e2473f0b7118a782c426e25e1c8fe43",
+      "marked": 1617,
+      "attacker": "IS-1",
+      "ammo": {
+        "name": "BR-365P",
+        "type": "硬芯穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 154
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_is_1_kit_3rank"
+    },
+    "ussr_is_3": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_is_3-distribution.6d21a6cd9abd85f8.webp",
+      "sha256": "6d21a6cd9abd85f8bb252738e9545dbf90e2e74bf3feb942bf81f66006d6a843",
+      "bytes": 59318,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "ed146825fd54a5ab50a6c4fc66c14e67c3a24ef15a9d6ee9a01c7681f9823d3c",
+      "marked": 2168,
+      "attacker": "M48A2 G A2",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "ussr_is_4m": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_is_4m-exterior.8a19d6385969d977.webp",
+      "sha256": "8a19d6385969d9779157cce3cb232773535093472ddb6d46072e3298f77daef1",
+      "bytes": 69456,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_is_6": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_is_6-distribution.ee567417367ce81b.webp",
+      "sha256": "ee567417367ce81b6d010cb77d05ab9268932b7cd8949dd7e4509f65429e3702",
+      "bytes": 97726,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "680174ed89d43692e6763c5316a8958b414d499133205fa9602b6d632c1b58e2",
+      "marked": 2399,
+      "attacker": "M48A2 G A2",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "ussr_is_7": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_is_7-exterior.2c3cf9a8b6c29c34.webp",
+      "sha256": "2c3cf9a8b6c29c34a231f2454641a11e26755eeacf4c9a8a9c76955495c42cb0",
+      "bytes": 62790,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_object_140": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_object_140-distribution.5e9bd86ee468a90b.webp",
+      "sha256": "5e9bd86ee468a90ba7e9110906a55c1fe741489a1769c3fc9d1f2d0accb7f749",
+      "bytes": 98054,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "8fd2600e662e3177aea17a7874c1da7802a72265ece3fcacbd3060a08733ad8d",
+      "marked": 2904,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "ussr_object_279": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_object_279-exterior.9fc9bdeb9ea17544.webp",
+      "sha256": "9fc9bdeb9ea17544da6a0637ddb2d905eac72c21ed89e1265d3f0b70ccf76d16",
+      "bytes": 62572,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_object_292": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_object_292-distribution.cf67f0e68ec4e5fc.webp",
+      "sha256": "cf67f0e68ec4e5fc90b183fbd35ceda7f32d01ec74678085a4ae467128cdaf02",
+      "bytes": 99906,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "e65d4e6a337f6a354f34501b1fce5f32d1ecca4577db60704906ee7aebbaf086",
+      "marked": 2752,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "ussr_object_435": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_object_435-distribution.f034bf125faac163.webp",
+      "sha256": "f034bf125faac163ee27af371d9e1aec125562e46e5cfb46be3b073b781b9efe",
+      "bytes": 85994,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "b4bc0ed764ced01a734bf2b688fd434ed1c6c11da3744103bc595e6aef5bf03f",
+      "marked": 1967,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "ussr_t_10m": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_10m-distribution.92a50c290aa39b24.webp",
+      "sha256": "92a50c290aa39b24b8c8efd16aea1c7832e82f6007d7e5395fbffbec85796ff9",
+      "bytes": 75906,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "29fe560d9946ecb04aa3caa02bc91e1641a4367b5e7b23f3aced3a772dd3bd77",
+      "marked": 2616,
+      "attacker": "M48A2 G A2",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "ussr_t_54_1947": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_t_54_1947-exterior.ebb0b2f61c5ec107.webp",
+      "sha256": "ebb0b2f61c5ec107c3ab77e064116b269126a58e4ef7d035956e0ebab7bef556",
+      "bytes": 37880,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_t_55_am": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_55_am-distribution.dd5d0b3e490d2daa.webp",
+      "sha256": "dd5d0b3e490d2daaec1c9d88becde7baf986bc2eae48d38365f9b8b13bf50c5a",
+      "bytes": 82256,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "50092795c946af41a9e83813e8af83c5eda0e3c1cc0ed8e7bf6529f56591fb55",
+      "marked": 1953,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "ussr_t_55_amd_1": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_55_amd_1-distribution.ba34090f82de760d.webp",
+      "sha256": "ba34090f82de760dadebc5b1485997ec700bb90e49071d7d4dad0a18dcc3b121",
+      "bytes": 99840,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "7675ad284d13f810c5bbb8f1ee7900b1f526e68037ad18da5c57c76a355762cd",
+      "marked": 1664,
+      "attacker": "T-62M-1",
+      "ammo": {
+        "name": "3BM21",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 405
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_62m1"
+    },
+    "ussr_t_55a": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_55a-distribution.bdc28174d526f604.webp",
+      "sha256": "bdc28174d526f6049a8b5439e400f44c7fa63c3fca9fa4aabeed4eca4c38c249",
+      "bytes": 104302,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "e1678b0207c133bd2ec507790e17afc0b7e1244bea8a1f44a017f2b1b318343a",
+      "marked": 1965,
+      "attacker": "Leopard A1A1",
+      "ammo": {
+        "name": "DM13",
+        "type": "脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 333
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_mkpz_m48a2ga2"
+    },
+    "ussr_t_62": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_t_62-exterior.b57e7e80ba7e9676.webp",
+      "sha256": "b57e7e80ba7e9676a6e7dd3d589528a318183ad13c95eba6989692bf58713fd5",
+      "bytes": 39072,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_t_62m1": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_t_62m1-exterior.de7b374e563bee7a.webp",
+      "sha256": "de7b374e563bee7a09796fb6bd16b057530e57b3637109d13fa50885ae232787",
+      "bytes": 65092,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_t_64_b_1984": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_64_b_1984-distribution.f4c9a9dc890cbe47.webp",
+      "sha256": "f4c9a9dc890cbe472a8cc65d3af05601f3d2d630f6f919877218ec407e3b35d6",
+      "bytes": 120952,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "2eca35da94b5b11981ee1ba4cc8b5fa3de34a5dbfbeeff5ee652583d9b8a19e8",
+      "marked": 2078,
+      "attacker": "120S",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "ussr_t_64a_1971": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_64a_1971-distribution.4aac7f963f4cdc6d.webp",
+      "sha256": "4aac7f963f4cdc6d5906ba76b53ed179e8293d3897a94aef5a71b8575a6cb245",
+      "bytes": 85224,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "6faeaa2b1beec234a38b7746c4b0c500b3b7525709536f65393e09908f4f0e40",
+      "marked": 1563,
+      "attacker": "◊T-72M1",
+      "ammo": {
+        "name": "3BM15",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 420
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_kpz_t72m1"
+    },
+    "ussr_t_72a": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_t_72a-exterior.6d05e06a67ed281d.webp",
+      "sha256": "6d05e06a67ed281dfde957cccb710e2ef9dd9f97fc06f3daba57a7c86678b8b0",
+      "bytes": 33920,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_t_72av_turms": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_72av_turms-distribution.e45ed262d445f6dc.webp",
+      "sha256": "e45ed262d445f6dc118e5bfb6f1586b6049f0fbb3cecab4b39918756da775ac3",
+      "bytes": 147118,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "b23bc93bd89c70e7644c6f89054918d4ec0f728ac5370049f0ceb7d7333f856a",
+      "marked": 2224,
+      "attacker": "120S",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "ussr_t_72b": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_t_72b-exterior.e7ffa2e4438363a2.webp",
+      "sha256": "e7ffa2e4438363a2f282355e50a7e8f91c080cc5f9e254e88355cae42ff5c042",
+      "bytes": 46132,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_t_72b3_2011": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_72b3_2011-distribution.800f0e3ee23fa25d.webp",
+      "sha256": "800f0e3ee23fa25d46acd82da8bbda8fe5c4ffd1a9b093b4d0796ac3869ed361",
+      "bytes": 116844,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "e2e515617ebcc8564b5647a4cae6bb889840b67f9f9c40161ad046c29ec81174",
+      "marked": 2049,
+      "attacker": "T-72B3",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_2011"
+    },
+    "ussr_t_72b3_arena": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_72b3_arena-distribution.613ba08cace41ffc.webp",
+      "sha256": "613ba08cace41ffcde5f2c7a23046b211b84cc8dda1750c41ac52cf42bfe3efc",
+      "bytes": 110208,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "c8f9c082409df16114eff38a53dd5fa23edd453b8b1f6805cab070a2d2c4eec0",
+      "marked": 1385,
+      "attacker": "T-72B3 \"Arena\"",
+      "ammo": {
+        "name": "3BM60",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 568.6842041015625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72b3_arena"
+    },
+    "ussr_t_72b3_arena_m": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_72b3_arena_m-distribution.570693c7775b04d6.webp",
+      "sha256": "570693c7775b04d6367f5cd663e9c182ddbaaee468295c408d6f903a33ef1fb9",
+      "bytes": 106778,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "3f4f22acdd9cd99215a95f1af25e949ef991dce4347c92d068bc02acfe585dbf",
+      "marked": 2479,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "ussr_t_72b_1989": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_72b_1989-distribution.cfee59974efc464a.webp",
+      "sha256": "cfee59974efc464a6ae6db35151022aa15884a9b060913399d3215d357202670",
+      "bytes": 109416,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "77c990c1f97ae9c6470a22bb632366871964b3f5cbcbf9019c4d4e516e961649",
+      "marked": 2311,
+      "attacker": "120S",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "ussr_t_72m2_moderna": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_72m2_moderna-distribution.c6421d57bae4e12c.webp",
+      "sha256": "c6421d57bae4e12c46a996ae78489bd0aef5ef7487da4a52ffefbbed7087759a",
+      "bytes": 118006,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "e1d0d74556c52c9b8b377111bc3fcbb6ef388c4f6eddbdcf497dd2e5f6735851",
+      "marked": 3258,
+      "attacker": "T-72M2 Moderna",
+      "ammo": {
+        "name": "TAPNA",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 500.0301513671875
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72m2_moderna"
+    },
+    "ussr_t_80b": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_t_80b-exterior.e5439bb5e93c7078.webp",
+      "sha256": "e5439bb5e93c7078b33ab4a9c2f831eab87d52217bd94e8a566ab59c73c531dc",
+      "bytes": 35400,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_t_80bvm": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_t_80bvm-exterior.7d7219826c7f19aa.webp",
+      "sha256": "7d7219826c7f19aa084d5aa9ac8a085f869b716dcfa78f910f52c50a37b98b3c",
+      "bytes": 32620,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_t_80u": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_80u-distribution.04f3771704f1f588.webp",
+      "sha256": "04f3771704f1f588959fcc283107100926a570e617a60c196a90eb814919f88b",
+      "bytes": 125762,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "ce9569ad45de891013b6bada35a5300a1fed62f13277dbb0f8830c2ef7930767",
+      "marked": 3491,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "ussr_t_80u_yt_cup_2019": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_80u_yt_cup_2019-distribution.04f3771704f1f588.webp",
+      "sha256": "04f3771704f1f588959fcc283107100926a570e617a60c196a90eb814919f88b",
+      "bytes": 125762,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "ce9569ad45de891013b6bada35a5300a1fed62f13277dbb0f8830c2ef7930767",
+      "marked": 3491,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "ussr_t_80ud": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_80ud-distribution.b953514d58debe3a.webp",
+      "sha256": "b953514d58debe3a8a93f63adcfdf92f62039e57890da0b55e052ac4a9e56fbf",
+      "bytes": 123342,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "9f3019ae2f1179ea88edb7841a5f33a4ed7580db2e361c469ed004e28309f134",
+      "marked": 2429,
+      "attacker": "T-72M2 Moderna",
+      "ammo": {
+        "name": "TAPNA",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 500.0301513671875
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/ussr_t_72m2_moderna"
+    },
+    "ussr_t_80ue1": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_t_80ue1-exterior.259ef8da50e26871.webp",
+      "sha256": "259ef8da50e268716ba465ac22a6e763b7857c41f69d384288ac30452a703a21",
+      "bytes": 96860,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_t_80ue1_sm": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_80ue1_sm-distribution.45f933a15f5811ee.webp",
+      "sha256": "45f933a15f5811ee0007953b4783321d00e0cc2b51e803512ded9a480fa7c49d",
+      "bytes": 131472,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "b5a4144084bdbcd9ae75eb84d6a53b63cdb1b32fc994b65acfeec0a1db2dbf92",
+      "marked": 2494,
+      "attacker": "Leopard 2A4M",
+      "ammo": {
+        "name": "KE-W",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 570.0914916992188
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a4m_can"
+    },
+    "ussr_t_80uk": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_80uk-distribution.99fb1532dac640a6.webp",
+      "sha256": "99fb1532dac640a65cfe673325c3fd9af35091b514ba169d535fc2d837f98f84",
+      "bytes": 134472,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "22093bbed1f8d7adbcda2a2a9bf3ea9393f71f117d7382071e394ab504345e55",
+      "marked": 3351,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "ussr_t_80um2": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_80um2-distribution.ec43aaece162ba7d.webp",
+      "sha256": "ec43aaece162ba7da8c1a91a99c8f89c1e0032d0eb5db4a05c41f85de631c55e",
+      "bytes": 111876,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "17c7bda6d32625c6585f720d30b1c6261c537c17b0ac5b5c230d30306325741c",
+      "marked": 2719,
+      "attacker": "M1A1",
+      "ammo": {
+        "name": "M829A1",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 590
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/us_m1a1_abrams_yt_cup_2019"
+    },
+    "ussr_t_90a": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_t_90a-exterior.1854a499dd259ccd.webp",
+      "sha256": "1854a499dd259ccdaeeb33c10c1ae62cbe91beb10ba7e859717140a3529a0479",
+      "bytes": 60438,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_t_90m_2020": {
+      "role": "neutral-exterior",
+      "file": "weakpoints-ussr_t_90m_2020-exterior.42616b0c01245c6a.webp",
+      "sha256": "42616b0c01245c6ac4bbfd481273684b820a0ac3f2dd3e8c36425daf04134bc0",
+      "bytes": 43170,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": null,
+      "marked": 0
+    },
+    "ussr_t_90m_arena_m": {
+      "role": "distribution",
+      "file": "weakpoints-ussr_t_90m_arena_m-distribution.c41e17661e026d0f.webp",
+      "sha256": "c41e17661e026d0f537f16dfef483fc6342f5886047af46976c57c5aa4af047c",
+      "bytes": 109132,
+      "width": 1536,
+      "height": 1152,
+      "samplesSha256": "9d9a1899d2a7f2547f6634b490e9a79f1e004832ccf1ede653eabd6be2ef599f",
+      "marked": 2348,
+      "attacker": "Leopard 2A7V",
+      "ammo": {
+        "name": "DM53",
+        "type": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "penetrationMm": 641.2008056640625
+      },
+      "wikiUrl": "https://wiki.warthunder.com/unit/germ_leopard_2a7v"
+    }
+  }
+}

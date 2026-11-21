@@ -236,3 +236,15 @@ T-90M新增2026-06-10官方论坛原生正面防护图与炮根、首下两处�
 IPM1、MBT2000、M60A3 TTS、酋长Mk.10和XM803再补11处条件性外表参考。IPM1右脸负向提示与另一时间的车体比较分别保留；MBT2000只标提示框以外区域；M60A3 TTS不移用其他国别或车族ERA说法；酋长未将暗色Stillbrew颊部当成绿色；XM803只依据两侧可见炮塔区域及原片段建议，不将负向首下建议改成推荐。原试射条件与Wiki保持，未新增独立成功实射或完整状态。
 
 Olifant Mk.2、TTD、T-80B及豹2AV新增8处本帧绿色外表参考。TTD仅标连续车体区域，不称独立弱板；T-80B的车族首上应急建议保留条件；豹2AV前油箱吸收后效和准星处“无法造成致命伤害”不推广到全部标点。各车原案例、截图和完整状态保持，文字与主图时间分开。
+
+For a complete gallery refresh, build the local capture batch first, then run
+`node scripts/stage-weakpoint-recaptures.mjs --prepare <capture-dir> <verified-game-dir>`.
+This writes the release registry only after checking the roster, image dimensions,
+byte size, hashes, source conditions and separately retained game capture. Use
+`buildWeakpointShell(project, out)` to regenerate the tracked embedded shell from
+that registry. Both production sites use the same content-addressed WebPs at the
+existing Render asset origin. Stage the checked batch with the same command's
+`--stage` mode and the existing Render asset directory; publish the assets before
+releasing either site. Older asset hashes remain available to open tabs. A plain
+exterior is a separate view and cannot satisfy green-region coverage. The
+source screenshot and video views remain available beside each new capture.
