@@ -30,7 +30,7 @@ if (PROTECTION_ACCESS_REQUIRED) {
 }
 loadProgress.done(0);
 const selectedTarget = registry.targets[targetId];
-document.querySelector("header h1").textContent = `防护分析 — ${selectedTarget.name}`;
+document.querySelector("#target-name").textContent = selectedTarget.name;
 document.querySelector("header p").remove();
 document.title = `${selectedTarget.name} · 防护分析`;
 document.querySelector("footer > a").href = selectedTarget.data.display.wikiUrl;

@@ -20,15 +20,19 @@ uniform vec4 frontalBodyLip;
 varying vec4 vFrontalSurface;
 varying float vFrontalPaint;
 
-vec3 frontalCell(ivec2 pixel, ivec2 size) {
-  if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) return vec3(0.0);
-  return floor(texelFetch(frontalMapTexture, pixel, 0).rgb * 255.0 + 0.5);
+vec4 frontalCell(ivec2 pixel, ivec2 size) {
+  if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) return vec4(0.0);
+  return floor(texelFetch(frontalMapTexture, pixel, 0) * 255.0 + 0.5);
 }
-vec2 frontalSurfaceCoverage(vec3 cell) {
+vec2 frontalSurfaceCoverage(vec4 cell) {
   if (cell.r < 1.0 || cell.r > 2.0) return vec2(0.0);
   float x = frontalMapDepth.x + frontalMapDepth.y * (cell.g * 256.0 + cell.b) / 65535.0;
   float depth = 1.0 - smoothstep(frontalMapDepth.z * 0.72, frontalMapDepth.z, abs(vFrontalSurface.x - x));
-  return cell.r == 1.0 ? vec2(depth, 0.0) : vec2(0.0, depth);
+  // Enclosed specks carry a lighter tint from the surrounding class. R still
+  // contains the original verdict, and depth matching applies to both classes.
+  bool smoothed = cell.a < 255.0;
+  float weight = depth * cell.a / 255.0;
+  return (cell.r == 1.0) != smoothed ? vec2(weight, 0.0) : vec2(0.0, weight);
 }
 vec3 applyFrontalTint(vec3 lit) {
   vec3 pos = vFrontalSurface.xyz;
@@ -39,20 +43,26 @@ vec3 applyFrontalTint(vec3 lit) {
   vec2 pixel = uv * vec2(size) - 0.5;
   ivec2 base = ivec2(floor(pixel));
   vec2 f = fract(pixel);
-  vec2 a = frontalSurfaceCoverage(frontalCell(base, size));
-  vec2 b = frontalSurfaceCoverage(frontalCell(base + ivec2(1, 0), size));
-  vec2 c = frontalSurfaceCoverage(frontalCell(base + ivec2(0, 1), size));
-  vec2 d = frontalSurfaceCoverage(frontalCell(base + ivec2(1, 1), size));
-  vec2 center = f.y < 0.5 ? (f.x < 0.5 ? a : b) : (f.x < 0.5 ? c : d);
-  float depth = center.x + center.y;
-  if (depth <= 0.0) return lit;
-  // Blend the display colors over one texel only between depth-matched classes.
-  // Unknown pixels and excluded surfaces do not gain coverage from that blend.
+  vec4 ca = frontalCell(base, size);
+  vec4 cb = frontalCell(base + ivec2(1, 0), size);
+  vec4 cc = frontalCell(base + ivec2(0, 1), size);
+  vec4 cd = frontalCell(base + ivec2(1, 1), size);
+  vec4 center = f.y < 0.5 ? (f.x < 0.5 ? ca : cb) : (f.x < 0.5 ? cc : cd);
+  // Never grow paint into unknowns, including masked tracks or unverified cells.
+  if (center.r < 1.0 || center.r > 2.0) return lit;
+  vec2 a = frontalSurfaceCoverage(ca);
+  vec2 b = frontalSurfaceCoverage(cb);
+  vec2 c = frontalSurfaceCoverage(cc);
+  vec2 d = frontalSurfaceCoverage(cd);
+  vec2 nearest = f.y < 0.5 ? (f.x < 0.5 ? a : b) : (f.x < 0.5 ? c : d);
   vec2 coverage = mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
-  float totalCoverage = coverage.x + coverage.y;
-  float redShare = smoothstep(0.12, 0.88, coverage.y / max(totalCoverage, 0.0001));
-  float seam = mix(0.78, 1.0, abs(2.0 * redShare - 1.0));
-  float alpha = 0.86 * depth * smoothstep(0.24, 0.89, totalCoverage) * smoothstep(0.04, 0.22, vFrontalSurface.w) * seam;
+  float weight = coverage.x + coverage.y;
+  float redShare = smoothstep(0.10, 0.90, coverage.y / max(weight, 0.0001));
+  // Let agreeing, depth-matched neighbors carry the tint across render-mesh seams.
+  // Lower opacity on a smoothed island leaves more of the base material visible.
+  float centerWeight = dot(nearest, vec2(1.0));
+  float opacity = max(smoothstep(0.12, 0.72, weight), centerWeight * 0.80);
+  float alpha = 0.86 * opacity * smoothstep(0.04, 0.22, vFrontalSurface.w);
   float shade = smoothstep(0.10, 0.56, dot(lit, vec3(0.2126, 0.7152, 0.0722)));
   // Green anchors sampled from the confirmed game capture: #098e00 and #13eb00.
   vec3 green = mix(vec3(9, 142, 0), vec3(19, 235, 0), shade);

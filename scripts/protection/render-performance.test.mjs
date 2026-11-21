@@ -70,24 +70,31 @@ test("the frontal paint mask excludes 88A accessories but preserves the exterior
   assert.deepEqual([...new Set(batch.geometry.attributes.frontalPaint.array)], [0, 1, 2]);
 });
 
-test("88A display cleanup only smooths tiny enclosed islands on the same lower surface", () => {
-  const frame = { width: 21, height: 14, step: 0.02, minX: -3, maxX: 4, maxY: 1.07 };
+test("frontal display feathers enclosed specks without changing verdict or crossing surfaces", () => {
+  const frame = { width: 28, height: 20, step: 0.02, minX: -3, maxX: 4, maxY: 1.12 };
   const texels = new Uint8Array(frame.width * frame.height * 4);
   const offset = (x, y) => (y * frame.width + x) * 4;
   const set = (x, y, verdict, depth = 2.9 + x * 0.001) => writeFrontalMapTexel(texels, offset(x, y), verdict, depth, frame);
   for (let y = 0; y < frame.height; y++) for (let x = 0; x < frame.width; x++) set(x, y, 1);
-  for (const [x, y] of [[3, 8], [4, 8], [4, 9], [3, 4], [2, 11], [6, 10], [0, 10]]) set(x, y, 2);
-  set(6, 10, 2, 3.13);
-  set(2, 12, 3);
-  for (let y = 8; y < 12; y++) for (let x = 12; x < 17; x++) set(x, y, 2);
+  const isolated = [[3, 4], [6, 7], [7, 8]];
+  const unchanged = [[11, 4], [16, 4], [0, 6], [18, 11], [25, 1]];
+  for (const [x, y] of [...isolated, ...unchanged]) set(x, y, 2);
+  set(11, 4, 2, 3.13); // different front surface
+  set(17, 5, 3);       // the diagonal edge of an unknown patch
+  texels.fill(0, offset(26, 0), offset(26, 0) + 4); // a transparent silhouette boundary
+  for (let y = 11; y < 16; y++) for (let x = 17; x < 23; x++) set(x, y, 2);
+  for (let x = 3; x < 9; x++) set(x, 15, 2); // elongated first-lower-plate speck on the 88A
   const raw = texels.slice();
+  const generic = cleanFrontalPaint(texels, frame);
   const display = cleanFrontalPaint(texels, frame, frontalFenderMask("cn_ztz_88a").displayCleanup);
   assert.deepEqual(texels, raw);
-  assert.deepEqual(display.filter((_, i) => i % 4), texels.filter((_, i) => i % 4));
-  for (const [x, y] of [[3, 8], [4, 8], [4, 9]]) assert.equal(display[offset(x, y)], 1);
-  for (const [x, y] of [[3, 4], [2, 11], [6, 10], [0, 10], [13, 10]]) assert.equal(display[offset(x, y)], 2);
-  assert.equal(display[offset(2, 12)], 3);
-  assert.equal(cleanFrontalPaint(texels, frame, frontalFenderMask("ussr_t_80ud")?.displayCleanup), texels);
+  assert.deepEqual(display.filter((_, i) => i % 4 !== 3), texels.filter((_, i) => i % 4 !== 3));
+  for (const [x, y] of isolated) assert.ok(generic[offset(x, y) + 3] < 255);
+  for (const [x, y] of unchanged) assert.equal(display[offset(x, y) + 3], 255);
+  assert.equal(display[offset(17, 5) + 3], 255);
+  assert.equal(display[offset(26, 0) + 3], 0);
+  assert.equal(generic[offset(4, 15) + 3], 255);
+  assert.ok(display[offset(4, 15) + 3] < 255);
 });
 
 test("batched original interior preserves independent component highlights", () => {

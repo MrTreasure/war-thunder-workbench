@@ -222,9 +222,14 @@ export function attachAnalysis({
   shellIcon.width = shellIcon.height = 44;
   shellIcon.alt = "";
   select.before(shellIcon);
+  const shellDetails = document.createElement("details");
+  shellDetails.className = "shell-details";
+  const shellDetailsLabel = document.createElement("summary");
+  shellDetailsLabel.textContent = "弹药资料";
   const selectionNote = document.createElement("p");
   selectionNote.className = "analysis-note";
-  select.parentElement.after(selectionNote);
+  shellDetails.append(shellDetailsLabel, selectionNote);
+  select.parentElement.after(shellDetails);
   function updateSelection() {
     const shell = attackerCatalog.vehicles.find((vehicle) => vehicle.id === attacker.value)
       ?.shells.find((entry) => (entry.engineId ?? entry.id) === select.value);
@@ -249,6 +254,7 @@ export function attachAnalysis({
     mapButton.disabled = !supported && !mapOn;
     if (!supported) {
       simulation = false;
+      host.classList.remove("simulation-active");
       $("#simulate-shot").setAttribute("aria-pressed", "false");
     }
   }
@@ -806,6 +812,7 @@ export function attachAnalysis({
   mapButton.onclick = () => {
     mapOn = !mapOn;
     mapButton.setAttribute("aria-pressed", String(mapOn));
+    host.classList.toggle("map-open", mapOn);
     if (mapOn) {
       setMode("exterior");
       if (mapFailed) clearMap();
@@ -859,16 +866,43 @@ export function attachAnalysis({
   $("#simulate-shot").onclick = () => {
     simulation = !simulation;
     $("#simulate-shot").setAttribute("aria-pressed", String(simulation));
+    host.classList.toggle("simulation-active", simulation);
+    if (simulation && narrowScreen.matches) setPanelCollapsed(true);
     $("#analysis-center").disabled = !simulation;
     invalidate();
     result.textContent = simulation ? "模拟发射：点击载具开炮，拖动旋转。" : "查看模式：拖动旋转，悬停查看部件。";
   };
   $("#analysis-center").onclick = () => request(0.5, 0.5, true);
-  $("#panel-fold").onclick = () => {
-    const collapsed = host.classList.toggle("collapsed");
-    $("#panel-fold").setAttribute("aria-expanded", String(!collapsed));
-    $("#panel-fold").textContent = collapsed ? "+" : "−";
-  };
+  const narrowScreen = matchMedia("(max-width: 800px)");
+  const desktopFold = $("#panel-fold"), mobileFold = $(".mobile-panel-fold");
+  const mapArea = $(".protection-map-controls");
+  const mapFeedback = $(".map-feedback"), dockActions = $(".mobile-dock-controls");
+  const drawer = $(".panel-body");
+  function setPanelCollapsed(collapsed) {
+    if (collapsed && drawer.contains(document.activeElement)) {
+      (narrowScreen.matches ? mobileFold : desktopFold).focus();
+    }
+    host.classList.toggle("collapsed", collapsed);
+    for (const button of [desktopFold, mobileFold]) button.setAttribute("aria-expanded", String(!collapsed));
+    desktopFold.textContent = collapsed ? "+" : "−";
+    desktopFold.setAttribute("aria-label", collapsed ? "展开分析面板" : "折叠分析面板");
+    mobileFold.textContent = collapsed ? "条件" : "收起";
+  }
+  function positionPanel() {
+    mapButton.textContent = narrowScreen.matches ? "分布图" : "防御分布图";
+    if (narrowScreen.matches) {
+      mobileFold.before(viewTabs, mapButton);
+      dockActions.before(mapFeedback);
+      setPanelCollapsed(true);
+    } else {
+      viewMode.parentElement.after(viewTabs);
+      mapArea.append(mapButton, mapFeedback);
+      setPanelCollapsed(false);
+    }
+  }
+  for (const button of [desktopFold, mobileFold]) button.onclick = () => setPanelCollapsed(!host.classList.contains("collapsed"));
+  positionPanel();
+  narrowScreen.addEventListener("change", positionPanel);
   controls.addEventListener("change", invalidate);
   function position(e) {
     const b = canvas.getBoundingClientRect();
@@ -947,6 +981,7 @@ export function attachAnalysis({
   window.addEventListener("pagehide", () => {
     worker?.terminate();
     clearTimeout(mapTimer);
+    narrowScreen.removeEventListener("change", positionPanel);
     resizeObserver.disconnect();
     visuals.disposeMap();
     settleEngine(false);

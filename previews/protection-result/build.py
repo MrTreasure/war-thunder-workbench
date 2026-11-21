@@ -129,7 +129,7 @@ html = (here / 'index.html').read_text().replace('</style>', (here / 'game-panel
 default_target = native_registry['targets'][native_registry['defaultVehicleId']]
 html = html.replace('豹 2A4', html_utils.escape(default_target['name'])).replace('germ_leopard_2a4', default_target['id'])
 if require_access:
-    html = html.replace('href="../"', 'href="' + html_utils.escape(site_settings['workbenchUrl'] + '#/weakpoints', quote=True) + '"').replace('防护分析 —', '击毁分析 —')
+    html = html.replace('href="../"', 'href="' + html_utils.escape(site_settings['workbenchUrl'] + '#/weakpoints', quote=True) + '"').replace('防护分析 — ', '击毁分析 — ')
 font = asset('font', 'ttf', (here.parent.parent / 'src/assets/FiraSansCondensed-Regular.ttf').read_bytes())
 html = html.replace('<style>', '<style>@font-face{font-family:"Fira Sans Condensed";src:url("./' + font + '") format("truetype");font-display:swap}')
 html = re.sub(r'<style>(.*?)</style>', lambda match: '<link rel="stylesheet" href="./' + asset('panel','css',match[1].encode()) + '">', html, flags=re.S)
