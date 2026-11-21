@@ -62,7 +62,6 @@ export function GoldAcquisitionDialog({ close }: { close: () => void }) {
       {!identity ? <button type="button" onClick={() => void account.login().catch(failure => setError(failure instanceof Error ? failure.message : "登录失败"))}>登录后提报</button> : <button type="submit" disabled={busy || !identifiers.trim()}>{busy ? "正在提报…" : "提交人工审核"}</button>}
       {message && <output>{message}</output>}{error && <p role="alert">{error}</p>}
     </form>
-    {account.user?.isSuperAdmin && <p><a href={`https://orbit.mrtreasure.cc/wt-stats-api/admin/${endpoint}/ui`} target="_blank" rel="noopener noreferrer">审核提报（管理台） ↗</a></p>}
     {identity && <section className="wt-gold-claim-records"><div className="wt-gold-records-heading"><h3>我的提报</h3><button type="button" disabled={busy} onClick={() => { setRevision(value => value + 1); void account.refreshSession().catch(() => {}); }}>刷新记录与余额</button></div>
       {records?.identity !== identity ? <p>正在读取…</p> : !records.rows.length ? <p className="calc-note">暂无提报记录。</p> : <ul>{records.rows.map(item => <li key={item.id}><div><strong>{rules.find(value => value.id === item.kind)?.title ?? "作品发布"}</strong><span>{labels[item.status]}{item.status === "approved" ? ` · ${item.amount} 查询点` : ""}</span></div><code>{item.external_id}</code>{item.review_note && <p>{item.review_note}</p>}</li>)}</ul>}
     </section>}
