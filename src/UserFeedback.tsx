@@ -20,9 +20,9 @@ export function UserFeedback({
       </button>
       {open && (
         <Modal title="我要反馈" close={() => setOpen(false)} className="wt-feedback-dialog">
-          {account.session?.user ? (
+          {account.user ? (
             <FeedbackForm
-              key={`${account.session.user.id}:${account.identityVersion}`}
+              key={`${account.user.id}:${account.identityVersion}`}
               path={path}
             />
           ) : (

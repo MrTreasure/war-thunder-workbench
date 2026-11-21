@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearch } from "@tanstack/react-router";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
+import { LoadingStatus } from "./components/LoadingStatus";
 import { statsRequest } from "./player-stats-api";
 import "./tank-weakpoints.css";
 import { weakpointShellDocument, weakpointDisplayResources } from "./weakpoint-shell";
@@ -10,10 +11,11 @@ import { ProtectionAnalysisEntry } from "./ProtectionAnalysisEntry";
 type Payload = { schema: number; models: { id: string }[] };
 export function TankWeakpoints() {
   const account = useWorkbenchAccount();
-  const allowed = Boolean(account.session?.user?.id);
+  const identity = account.user?.id;
+  const allowed = Boolean(identity);
   const manager =
-    account.session?.user?.isSuperAdmin === true ||
-    account.session?.user?.applicationRole === "admin";
+    account.user?.isSuperAdmin === true ||
+    account.user?.applicationRole === "admin";
   const { vehicle, video } = useSearch({ from: "/_workbench/weakpoints" });
   const [loaded, setLoaded] = useState<{
     key: string;
@@ -22,14 +24,14 @@ export function TankWeakpoints() {
   } | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [height, setHeight] = useState(1000);
-  const [analysisVehicle, setAnalysisVehicle] = useState<string | null>(null);
+  const [entry, setEntry] = useState<{ key: string; vehicleId: string } | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
-  const identity = account.session?.user?.id;
   const requestKey = `${identity || "guest"}:${account.identityVersion}:${attempt}`;
+  const analysisVehicle = entry?.key === requestKey ? entry.vehicleId : null;
   const payload = loaded?.key === requestKey ? loaded.payload : null;
   const error = loaded?.key === requestKey ? loaded.error : "";
   useEffect(() => {
-    if (!allowed || account.initializing) return;
+    if (!allowed) return;
     const controller = new AbortController();
     void statsRequest<Payload>(
       import.meta.env.VITE_WT_CATALOG_SOURCE === "preview"
@@ -53,12 +55,12 @@ export function TankWeakpoints() {
           });
       });
     return () => controller.abort();
-  }, [allowed, account.initializing, requestKey]);
+  }, [allowed, requestKey]);
   useEffect(() => {
     const listener = (event: MessageEvent) => {
       if (event.origin !== location.origin || event.source !== frame.current?.contentWindow) return;
       if (event.data?.type === "wt-protection-request" && payload?.models.some(model => model.id === event.data.vehicleId))
-        setAnalysisVehicle(event.data.vehicleId);
+        setEntry({ key: requestKey, vehicleId: event.data.vehicleId });
       if (event.data?.type === "wt-weakpoints-ready" && payload)
         frame.current?.contentWindow?.postMessage(
           { type: "wt-weakpoints-data", payload },
@@ -69,18 +71,16 @@ export function TankWeakpoints() {
     };
     window.addEventListener("message", listener);
     return () => window.removeEventListener("message", listener);
-  }, [payload]);
-  if (account.initializing) return <output className="weakpoints-access">正在检查访问权限…</output>;
+  }, [payload, requestKey]);
+  if (!allowed && account.initializing) return <LoadingStatus label="正在检查访问权限…" />;
   if (!allowed)
     return (
       <section className="weakpoints-access">
         <h2>坦克弱点</h2>
         <p>登录账号后查看坦克弱点资料。</p>
-        {!account.session?.user && (
-          <button type="button" disabled={account.busy} onClick={() => void account.login()}>
-            登录账号
-          </button>
-        )}
+        <button type="button" disabled={account.busy} onClick={() => void account.login()}>
+          登录账号
+        </button>
       </section>
     );
   const library = manager && (
@@ -101,17 +101,11 @@ export function TankWeakpoints() {
         </section>
       </>
     );
-  if (!payload)
-    return (
-      <>
-        {library}
-        <output className="weakpoints-access">正在加载弱点资料…</output>
-      </>
-    );
+  if (!payload) return <LoadingStatus label="正在加载资料…" />;
   return (
     <>
       {library}
-      {analysisVehicle && <ProtectionAnalysisEntry key={`${identity}:${analysisVehicle}`} vehicleId={analysisVehicle} close={() => setAnalysisVehicle(null)} />}
+      {analysisVehicle && <ProtectionAnalysisEntry key={`${identity}:${analysisVehicle}`} vehicleId={analysisVehicle} close={() => setEntry(null)} />}
       <iframe
         key={requestKey}
         className="tank-weakpoints-frame"

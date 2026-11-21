@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { LoadingStatus } from "./components/LoadingStatus";
 import { GoldAcquisitionDialog } from "./GoldAcquisitionDialog";
 import { Modal } from "./Modal";
 import { statsRequest, StatsError } from "./player-stats-api";
@@ -55,7 +56,7 @@ async function enterAnalysis(vehicleId: string, identity: string | undefined, ro
 
 export function ProtectionAnalysisEntry({ vehicleId, close }: { vehicleId: string; close: () => void }) {
   const account = useWorkbenchAccount();
-  const identity = account.session?.user?.id;
+  const identity = account.user?.id;
   const route = import.meta.env.VITE_WT_GOLD_PREVIEW === "1" ? site.previewApiPrefix : site.apiPrefix;
   const [attempt, setAttempt] = useState(0);
   const [acquisitionOpen, setAcquisitionOpen] = useState(false);
@@ -77,7 +78,7 @@ export function ProtectionAnalysisEntry({ vehicleId, close }: { vehicleId: strin
     });
     return () => { active = false; };
   }, [identity, vehicleId, route, attempt]);
-  if (!failure || failure.attempt !== attempt) return <output className="weakpoints-access">正在进入击毁分析…</output>;
+  if (!failure || failure.attempt !== attempt) return <LoadingStatus label="正在检查该载具的今日权限…" inline />;
   if (acquisitionOpen) return <GoldAcquisitionDialog close={() => setAcquisitionOpen(false)} />;
   return <Modal title={failure.insufficient ? "查询点不足" : "暂时无法进入分析"} close={close} className="wt-query-credit-dialog">
     <p role="alert">{failure.message}</p>

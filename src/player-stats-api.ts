@@ -322,59 +322,85 @@ export async function loginChallenge() {
     state: base64url(crypto.getRandomValues(new Uint8Array(24))),
   };
 }
-export async function prepareStatsDevice(signal?: AbortSignal) {
-  async function create() {
-    const canvas = document.createElement("canvas");
-    canvas.width = 240;
-    canvas.height = 40;
-    const context = canvas.getContext("2d");
-    if (context) {
-      context.font = "18px sans-serif";
-      context.fillText("War Thunder 0123456789", 4, 25);
-    }
-    const material = [
-      navigator.userAgent,
-      navigator.language,
-      navigator.hardwareConcurrency,
-      Math.max(screen.width, screen.height),
-      Math.min(screen.width, screen.height),
-      Intl.DateTimeFormat().resolvedOptions().timeZone,
-      canvas.toDataURL(),
-    ].join("|");
-    const fingerprint = Array.from(
-      new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(material))),
-    )
-      .map((n) => n.toString(16).padStart(2, "0"))
-      .join("");
-    const result = await statsRequest<{ ticket: string }>("device", { fingerprint }, signal);
-    localStorage.setItem(DEVICE, result.ticket);
+export type StatsUser = NonNullable<StatsSession["user"]>;
+export type StatsLogin = { token: string; user: StatsUser };
+export const statsAccountHint = () => Boolean(stored("wt-account-known-v1"));
+
+export async function ensureStatsDevice(signal?: AbortSignal, replace = false) {
+  if (!replace && stored(DEVICE)) return;
+  const canvas = document.createElement("canvas");
+  canvas.width = 240;
+  canvas.height = 40;
+  const context = canvas.getContext("2d");
+  if (context) {
+    context.font = "18px sans-serif";
+    context.fillText("War Thunder 0123456789", 4, 25);
   }
-  if (!stored(DEVICE)) await create();
-  if (!hasStatsToken() && stored("wt-account-known-v1")) {
+  const material = [
+    navigator.userAgent,
+    navigator.language,
+    navigator.hardwareConcurrency,
+    Math.max(screen.width, screen.height),
+    Math.min(screen.width, screen.height),
+    Intl.DateTimeFormat().resolvedOptions().timeZone,
+    canvas.toDataURL(),
+  ].join("|");
+  const fingerprint = Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(material))),
+  )
+    .map((n) => n.toString(16).padStart(2, "0"))
+    .join("");
+  const result = await statsRequest<{ ticket: string }>("device", { fingerprint }, signal);
+  signal?.throwIfAborted();
+  localStorage.setItem(DEVICE, result.ticket);
+}
+export async function resumeStatsIdentity(signal?: AbortSignal): Promise<StatsLogin | null> {
+  if (!statsAccountHint()) return null;
+  const bounded = AbortSignal.timeout(12000);
+  const requestSignal = signal ? AbortSignal.any([signal, bounded]) : bounded;
+  await ensureStatsDevice(requestSignal);
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const result = await statsRequest<{ token: string }>(
-        "auth/resume",
-        {},
-        signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000),
-      );
-      setStatsToken(result.token);
-    } catch {
-      if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+      const result = await statsRequest<StatsLogin>("auth/resume", {}, requestSignal);
+      requestSignal.throwIfAborted();
+      if (typeof result?.token !== "string" || !result.token || typeof result.user?.id !== "string" || !result.user.id)
+        throw Error("账号服务返回的登录信息不完整，请重试。");
+      return result;
+    } catch (error) {
+      if (error instanceof StatsError && ["LOGIN_REQUIRED", "LOGIN_EXPIRED"].includes(error.code)) return null;
+      if (!(error instanceof StatsError && error.code === "INVALID_TICKET" && attempt === 0)) throw error;
+      await ensureStatsDevice(requestSignal, true);
     }
   }
+  return null;
+}
+export async function readStatsSession(signal?: AbortSignal) {
+  await ensureStatsDevice(signal);
   try {
     return await statsRequest<StatsSession>("session", undefined, signal);
   } catch (error) {
     if (error instanceof StatsError && error.code === "LOGIN_EXPIRED") {
+      signal?.throwIfAborted();
       setStatsToken("");
       return statsRequest<StatsSession>("session", undefined, signal);
     }
     if (error instanceof StatsError && error.code === "INVALID_TICKET") {
-      await create();
+      await ensureStatsDevice(signal, true);
       return statsRequest<StatsSession>("session", undefined, signal);
     }
     throw error;
   }
+}
+export async function prepareStatsDevice(signal?: AbortSignal) {
+  if (!hasStatsToken()) {
+    const restored = await resumeStatsIdentity(signal).catch((failure: unknown) => {
+      if (signal?.aborted) throw failure;
+      return null;
+    });
+    signal?.throwIfAborted();
+    if (restored && !hasStatsToken()) setStatsToken(restored.token);
+  }
+  return readStatsSession(signal);
 }
 export async function reportImage(kind: string, key: string, signal: AbortSignal) {
   let sources: string[] = [];

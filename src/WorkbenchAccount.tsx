@@ -5,64 +5,114 @@ import {
   hasStatsToken,
   forgetStatsAccount,
   notifyStatsAccountLogin,
-  prepareStatsDevice,
+  ensureStatsDevice,
+  readStatsSession,
+  resumeStatsIdentity,
+  statsAccountHint,
   setStatsToken,
   statsRequest,
 } from "./player-stats-api";
-import type { StatsSession } from "./player-stats-api";
+import type { StatsLogin, StatsSession, StatsUser } from "./player-stats-api";
 
 type Account = {
   session: StatsSession | null;
+  user: StatsUser | null;
   busy: boolean;
   initializing: boolean;
   error: string;
   identityVersion: number;
   clearError: () => void;
+  updateUser: (user: StatsUser) => void;
   refreshSession: () => Promise<StatsSession>;
   login: () => Promise<void>;
   logout: () => Promise<void>;
-  acceptLogin: (token: string) => Promise<void>;
+  acceptLogin: (token: string, user: StatsUser) => Promise<void>;
 };
 const AccountContext = createContext<Account | null>(null);
-export function WorkbenchAccountProvider({ children }: { children: ReactNode }) {
+export function WorkbenchAccountProvider({ children, identityOnly }: { children: ReactNode; identityOnly: boolean }) {
   const [session, setSession] = useState<StatsSession | null>(null);
+  const [user, setUser] = useState<StatsUser | null>(null);
   const [busy, setBusy] = useState(false);
   const [initializing, setInitializing] = useState(true);
   const [error, setError] = useState("");
   const [identityVersion, setIdentityVersion] = useState(0);
-  const acceptedIdentity = useRef<string | null | undefined>(undefined);
-  const pending = useRef<{ verifier: string; state: string; popup: Window } | null>(null);
+  const acceptedUser = useRef<StatsUser | null>(null);
+  const identityKnown = useRef(false);
+  const identityOnlyRef = useRef(identityOnly);
+  const pending = useRef<{ verifier: string; state: string; popup: Window; device: Promise<boolean> } | null>(null);
   const restoring = useRef(false);
-  const flight = useRef<{ controller: AbortController; promise: Promise<StatsSession> } | null>(
-    null,
-  );
-  const refreshSession = useCallback(() => {
-    if (flight.current) return flight.current.promise;
+  const identityFlight = useRef<{ controller: AbortController; promise: Promise<StatsUser | null> } | null>(null);
+  const sessionFlight = useRef<{ controller: AbortController; promise: Promise<StatsSession> } | null>(null);
+  const applyIdentity = useCallback((next: StatsUser | null) => {
+    if (identityKnown.current && acceptedUser.current?.id !== next?.id)
+      setIdentityVersion((version) => version + 1);
+    acceptedUser.current = next;
+    identityKnown.current = true;
+    setUser(next);
+  }, []);
+  const refreshIdentity = useCallback(() => {
+    if (identityKnown.current && (!acceptedUser.current || hasStatsToken()))
+      return Promise.resolve(acceptedUser.current);
+    if (identityFlight.current) return identityFlight.current.promise;
     const controller = new AbortController();
-    const promise = prepareStatsDevice(controller.signal)
+    const promise = resumeStatsIdentity(controller.signal)
       .then((value) => {
-        if (!controller.signal.aborted) {
-          const nextIdentity = value.user?.id || null;
-          if (acceptedIdentity.current !== undefined && acceptedIdentity.current !== nextIdentity)
-            setIdentityVersion((version) => version + 1);
-          acceptedIdentity.current = nextIdentity;
-          setSession(value);
-        }
+        controller.signal.throwIfAborted();
+        if (value) setStatsToken(value.token);
+        applyIdentity(value?.user ?? null);
+        return value?.user ?? null;
+      })
+      .finally(() => {
+        if (identityFlight.current?.controller === controller) identityFlight.current = null;
+      });
+    identityFlight.current = { controller, promise };
+    return promise;
+  }, [applyIdentity]);
+  const refreshSession = useCallback(() => {
+    if (sessionFlight.current) return sessionFlight.current.promise;
+    const controller = new AbortController();
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]);
+    const promise = refreshIdentity()
+      .then(() => readStatsSession(signal))
+      .then((value) => {
+        signal.throwIfAborted();
+        applyIdentity(value.user);
+        setSession(value);
         return value;
       })
       .finally(() => {
-        if (flight.current?.controller === controller) flight.current = null;
+        if (sessionFlight.current?.controller === controller) sessionFlight.current = null;
       });
-    flight.current = { controller, promise };
+    sessionFlight.current = { controller, promise };
     return promise;
-  }, []);
+  }, [applyIdentity, refreshIdentity]);
   const resetIdentity = useCallback(() => {
-    flight.current?.controller.abort();
-    flight.current = null;
-    acceptedIdentity.current = undefined;
+    identityFlight.current?.controller.abort();
+    sessionFlight.current?.controller.abort();
+    identityFlight.current = null;
+    sessionFlight.current = null;
+    acceptedUser.current = null;
+    identityKnown.current = false;
+    setUser(null);
     setSession(null);
     setIdentityVersion((value) => value + 1);
   }, []);
+  useEffect(() => {
+    const previous = identityOnlyRef.current;
+    identityOnlyRef.current = identityOnly;
+    if (previous && !identityOnly && !initializing) void refreshSession().catch(() => {});
+  }, [identityOnly, initializing, refreshSession]);
+  const acceptLogin = useCallback(async (token: string, identity: StatsUser) => {
+    if (typeof token !== "string" || !token || typeof identity?.id !== "string" || !identity.id)
+      throw Error("账号服务返回的登录信息不完整，请重试。");
+    resetIdentity();
+    setStatsToken(token);
+    applyIdentity(identity);
+    setInitializing(false);
+    notifyStatsAccountLogin();
+    setError("");
+    if (!identityOnlyRef.current) await refreshSession();
+  }, [applyIdentity, refreshSession, resetIdentity]);
   useEffect(() => {
     async function restore() {
       const url = new URL(window.location.href);
@@ -103,27 +153,29 @@ export function WorkbenchAccountProvider({ children }: { children: ReactNode }) 
         if (original.origin !== location.origin || original.pathname !== location.pathname)
           throw new Error("登录返回地址无效。");
         history.replaceState(history.state, "", original);
-        const result = await statsRequest<{ token: string }>("auth/exchange", {
+        await ensureStatsDevice(AbortSignal.timeout(12000));
+        const result = await statsRequest<StatsLogin>("auth/exchange", {
           code,
           verifier: intent.verifier,
-        });
-        resetIdentity();
-        setStatsToken(result.token);
-        notifyStatsAccountLogin();
+        }, AbortSignal.timeout(12000));
+        await acceptLogin(result.token, result.user);
+        return true;
       }
-      const current = await refreshSession();
+      if (silentMiss) applyIdentity(null);
+      const current = await refreshIdentity();
       // One automatic, non-interactive redirect migrates legacy first-party login cookies.
       if (
-        !current.user &&
+        !current &&
         !code &&
         !silentMiss &&
-        localStorage.getItem("wt-account-known-v1") &&
-        Date.now() - Number(sessionStorage.getItem("wt-auth-silent-attempt-v1") || "0") > 600000
+        statsAccountHint() &&
+        !sessionStorage.getItem("wt-auth-silent-attempt-v1")
       ) {
         sessionStorage.setItem("wt-auth-silent-attempt-v1", String(Date.now()));
         await redirectLogin(true);
         return false;
       }
+      if (!identityOnlyRef.current) await refreshSession();
       return true;
     }
     if (!restoring.current) {
@@ -132,12 +184,17 @@ export function WorkbenchAccountProvider({ children }: { children: ReactNode }) 
         .then((ready) => {
           if (ready) setInitializing(false);
         })
-        .catch(async (failure: unknown) => {
-          setError(failure instanceof Error ? failure.message : "无法恢复登录，请重试。");
-          await refreshSession().catch(() => {});
+        .catch((failure: unknown) => {
+          setError(failure instanceof DOMException && failure.name === "TimeoutError"
+            ? "账号服务响应较慢，请重试。"
+            : failure instanceof Error ? failure.message : "无法恢复登录，请重试。");
           setInitializing(false);
         });
     }
+    const syncAccount = () => {
+      const request = identityOnlyRef.current ? refreshIdentity() : refreshSession();
+      void request.catch(() => {});
+    };
     const storage = (event: StorageEvent) => {
       if (
         event.key !== "wt-account-change-v1" &&
@@ -149,7 +206,7 @@ export function WorkbenchAccountProvider({ children }: { children: ReactNode }) 
       setStatsToken("");
       if (event.newValue?.startsWith("login:")) setError("");
       resetIdentity();
-      void refreshSession().catch(() => {});
+      syncAccount();
     };
     const listener = async (event: MessageEvent) => {
       const intent = pending.current;
@@ -164,15 +221,12 @@ export function WorkbenchAccountProvider({ children }: { children: ReactNode }) 
         return;
       pending.current = null;
       try {
-        const result = await statsRequest<{ token: string }>("auth/exchange", {
+        if (!(await intent.device)) await ensureStatsDevice(AbortSignal.timeout(12000));
+        const result = await statsRequest<StatsLogin>("auth/exchange", {
           code: event.data.code,
           verifier: intent.verifier,
-        });
-        resetIdentity();
-        setStatsToken(result.token);
-        notifyStatsAccountLogin();
-        await refreshSession();
-        setError("");
+        }, AbortSignal.timeout(12000));
+        await acceptLogin(result.token, result.user);
       } catch (failure) {
         setError(failure instanceof Error ? failure.message : "登录未完成，请重试。");
       } finally {
@@ -181,9 +235,12 @@ export function WorkbenchAccountProvider({ children }: { children: ReactNode }) 
     };
     const renew = setInterval(
       () => {
+        const identity = acceptedUser.current;
         if (hasStatsToken())
           void statsRequest<{ token: string }>("auth/refresh", {})
-            .then((result) => setStatsToken(result.token))
+            .then((result) => {
+              if (acceptedUser.current === identity && hasStatsToken()) setStatsToken(result.token);
+            })
             .catch(() => {});
       },
       10 * 60 * 1000,
@@ -196,10 +253,10 @@ export function WorkbenchAccountProvider({ children }: { children: ReactNode }) 
     }, 1000);
     const expired = () => {
       resetIdentity();
-      void refreshSession().catch(() => {});
+      syncAccount();
     };
     const visible = () => {
-      if (document.visibilityState === "visible") void refreshSession().catch(() => {});
+      if (document.visibilityState === "visible" && !pending.current) syncAccount();
     };
     window.addEventListener("wt-account-expired", expired);
     document.addEventListener("visibilitychange", visible);
@@ -213,7 +270,7 @@ export function WorkbenchAccountProvider({ children }: { children: ReactNode }) 
       window.removeEventListener("message", listener);
       window.removeEventListener("storage", storage);
     };
-  }, [refreshSession, resetIdentity]);
+  }, [acceptLogin, applyIdentity, refreshIdentity, refreshSession, resetIdentity]);
   async function redirectLogin(silent = false) {
     const challenge = await loginChallenge();
     const returnUrl = window.location.origin + window.location.pathname;
@@ -228,7 +285,7 @@ export function WorkbenchAccountProvider({ children }: { children: ReactNode }) 
       challenge: challenge.challenge,
       state: challenge.state,
       returnUrl,
-    });
+    }, AbortSignal.timeout(12000));
     const destination = new URL(start.authorizeUrl);
     if (silent) destination.pathname = destination.pathname.replace(/\/authorize$/, "/silent");
     window.location.assign(destination.href);
@@ -249,13 +306,13 @@ export function WorkbenchAccountProvider({ children }: { children: ReactNode }) 
     setBusy(true);
     setError("");
     try {
-      await refreshSession();
       const challenge = await loginChallenge();
-      pending.current = { verifier: challenge.verifier, state: challenge.state, popup };
+      const device = ensureStatsDevice(AbortSignal.timeout(12000)).then(() => true, () => false);
+      pending.current = { verifier: challenge.verifier, state: challenge.state, popup, device };
       const start = await statsRequest<{ authorizeUrl: string }>("auth/start", {
         challenge: challenge.challenge,
         state: challenge.state,
-      });
+      }, AbortSignal.timeout(12000));
       if (popup.closed) {
         pending.current = null;
         setBusy(false);
@@ -269,29 +326,28 @@ export function WorkbenchAccountProvider({ children }: { children: ReactNode }) 
       setError(failure instanceof Error ? failure.message : "无法打开登录，请重试。");
     }
   }
-  async function acceptLogin(token: string) {
-    resetIdentity();
-    setStatsToken(token);
-    notifyStatsAccountLogin();
-    await refreshSession();
-    setError("");
-  }
   async function logout() {
     await statsRequest("auth/logout", {});
     resetIdentity();
     forgetStatsAccount();
-    await refreshSession();
+    if (!identityOnlyRef.current) await refreshSession();
     setError("");
   }
   return (
     <AccountContext.Provider
       value={{
         session,
+        user,
         busy,
         initializing,
         error,
         identityVersion,
         clearError: () => setError(""),
+        updateUser: (next) => {
+          if (!next?.id || next.id !== acceptedUser.current?.id) return;
+          applyIdentity(next);
+          setSession((current) => current?.user?.id === next.id ? { ...current, user: next } : current);
+        },
         refreshSession,
         login,
         logout,

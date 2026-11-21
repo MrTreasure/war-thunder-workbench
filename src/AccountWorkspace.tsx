@@ -54,8 +54,8 @@ type Snapshot = {
 };
 const message = (e: unknown) => (e instanceof Error ? e.message : "云端同步失败，请重试。");
 export function AccountWorkspaceProvider({ children }: { children: ReactNode }) {
-  const { session } = useWorkbenchAccount();
-  const userId = session?.user?.id || "";
+  const { user } = useWorkbenchAccount();
+  const userId = user?.id || "";
   const store = useMemo(() => createWorkspaceStore(userId), [userId]);
   const workspace = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
   return (

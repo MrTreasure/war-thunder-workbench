@@ -68,8 +68,8 @@ export function useWorkbenchPage(page: "tree" | "lineups") {
 }
 export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const workspace = useAccountWorkspace();
-  const { session } = useWorkbenchAccount();
-  const accountId = session?.user?.id || "";
+  const { user } = useWorkbenchAccount();
+  const accountId = user?.id || "";
   const bootstrap = bootstrapData as CatalogIndex;
   const [initial] = useState(() =>
     initialSelection(bootstrap.countries, bootstrap.categories, location.search),
