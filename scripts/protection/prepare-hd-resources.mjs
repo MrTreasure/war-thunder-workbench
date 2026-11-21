@@ -1,0 +1,19 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+const root=process.env.WT_NATIVE_CLIENT_ROOT;if(!root)throw Error('WT_NATIVE_CLIENT_ROOT required');
+const out=process.env.WT_NATIVE_RESOURCE_OUTPUT;if(!out)throw Error('WT_NATIVE_RESOURCE_OUTPUT required');
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const cap=read('artifacts/private-protection-capacity/native-all-vehicles-capacity.json');
+const inv=read('artifacts/private-protection-capacity/inventory.json');
+const evidence=read('artifacts/private-protection-capacity/native-descriptor-evidence.json');
+const cdn=read('artifacts/private-native-browser/cdn-files.json');
+const official=new Map(cdn.files.map(x=>[x.path,x]));
+const selected=new Map();for(const t of cap.textureRanges){if(!selected.has(t.textureName)||t.tier==='hq')selected.set(t.textureName,t);}
+const packs={};const resources={};const byPath=new Map();const textures={};fs.mkdirSync(out,{recursive:true});
+async function verify(p){if(packs[p])return packs[p];const h=createHash('sha1');let bytes=0;for await(const b of fs.createReadStream(path.join(root,p))){h.update(b);bytes+=b.length;}const sha1=h.digest('hex'),o=official.get(p);return packs[p]={sha1,bytes,officialMatch:!!o&&o.sha1===sha1&&o.size===bytes,sourceVersion:o&&o.sha1===sha1&&o.size===bytes?cdn.version:null};}
+async function add(p,offset,size,kind){await verify(p);const fd=fs.openSync(path.join(root,p),'r');const b=Buffer.alloc(size);try{if(fs.readSync(fd,b,0,size,offset)!==size)throw Error('short read '+p);}finally{fs.closeSync(fd);}const sha256=createHash('sha256').update(b).digest('hex');const name=`native-hd-${kind}.${sha256.slice(0,16)}.bin`;if(resources[sha256]&&resources[sha256].bytes!==size)throw Error('hash conflict');if(!fs.existsSync(path.join(out,name)))fs.writeFileSync(path.join(out,name),b);else if(createHash('sha256').update(fs.readFileSync(path.join(out,name))).digest('hex')!==sha256)throw Error('existing mismatch');resources[sha256]??={name,sha256,bytes:size,kind,sources:[],decodeStatus:'not-validated',uploadStatus:'staged',url:`https://render.mrtreasure.cc/war-thunder-trees/protection-resources/${name}`};resources[sha256].sources.push({packPath:p,offset,size});return sha256;}
+for(const p of [...cap.grpFiles,...cap.descriptorFiles])byPath.set(p.packPath,await add(p.packPath,0,p.size,p.packPath.endsWith('.grp')?'grp':'descriptor'));
+for(const [name,t] of selected){textures[name]={resource:await add(t.packPath,t.offset,t.size,'ddsx'),quality:t.tier==='hq'?'hq':'base-fallback-no-hq',header32Hex:t.header32Hex,width:t.width,height:t.height};}
+const vehicles=inv.vehicles.map(v=>({id:v.id,model:v.model,geometry:Object.fromEntries(Object.entries(v.resources).map(([k,items])=>[k,items.map(x=>{const p=path.relative(root,x.pack);if(!byPath.has(p))throw Error('missing geometry '+p);return {resource:byPath.get(p),classId:x.classId,resourceBytes:x.resourceBytes};})])),descriptors:evidence.records.filter(x=>x.model===v.model||x.model===v.model+'_xray').map(x=>({model:x.model,resource:byPath.get(x.source),materials:x.materials,textures:x.textureNames.map(n=>{if(!textures[n])throw Error('missing texture '+n);return n;})}))}));
+const catalog={schema:1,createdAt:new Date().toISOString(),qualityPolicy:'hq-preferred-base-only-when-hq-absent',physicalValidation:'not-performed',officialManifest:{version:cdn.version,bundle:cdn.bundle,sha256:cdn.manifestSha256},packs,resources,textures,vehicles};fs.writeFileSync('data/protection-hd-resource-catalog.json',JSON.stringify(catalog,null,2)+'\n');console.log(JSON.stringify({vehicles:vehicles.length,resources:Object.keys(resources).length,bytes:Object.values(resources).reduce((s,r)=>s+r.bytes,0),packs:Object.keys(packs).length,officialMatches:Object.values(packs).filter(p=>p.officialMatch).length}));

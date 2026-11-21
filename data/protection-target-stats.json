@@ -1,0 +1,66 @@
+{
+  "vehicleId": "germ_leopard_2a4",
+  "source": "https://wiki.warthunder.com/unit/germ_leopard_2a4",
+  "checkedAt": "2026-10-24T15:04:32.646085Z",
+  "mode": "陆战历史 · 完全体 · 基础乘员",
+  "metrics": [
+    {
+      "id": "max-speed-forward",
+      "label": "最大速度 · 前进",
+      "unit": "千米/时",
+      "value": 68
+    },
+    {
+      "id": "max-speed-backward",
+      "label": "最大速度 · 后退",
+      "unit": "千米/时",
+      "value": 31
+    },
+    {
+      "id": "power-to-weight",
+      "label": "功重比",
+      "unit": "马力/吨",
+      "value": 25.8
+    },
+    {
+      "id": "engine-power",
+      "label": "发动机功率",
+      "unit": "马力",
+      "value": 1500
+    },
+    {
+      "id": "weight",
+      "label": "重量",
+      "unit": "吨",
+      "value": 58.1
+    },
+    {
+      "id": "reload",
+      "label": "装填时间",
+      "unit": "秒",
+      "value": 7.8
+    },
+    {
+      "id": "turret-rotation-horizontal",
+      "label": "炮塔转速 · 水平",
+      "unit": "度/秒",
+      "value": 28
+    }
+  ],
+  "armor": [
+    {
+      "id": "hull",
+      "label": "车体",
+      "front": "80",
+      "side": "65",
+      "rear": "25"
+    },
+    {
+      "id": "turret",
+      "label": "炮塔",
+      "front": "80",
+      "side": "80",
+      "rear": "25"
+    }
+  ]
+}

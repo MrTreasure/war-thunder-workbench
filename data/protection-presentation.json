@@ -1,0 +1,45 @@
+{
+  "source": "data/vehicle-details.json: Leopard 2A4 main gun ammunition",
+  "internalGroups": {
+    "crew": { "label": "乘员", "color": "#9bc3dc" },
+    "ammo": { "label": "弹药", "color": "#d4b56d" },
+    "power_block": { "label": "发动机与传动", "color": "#9bbca2" },
+    "fuel_tanks": { "label": "油箱", "color": "#bc9272" },
+    "cannon_breech": { "label": "炮闩", "color": "#a1a9cd" },
+    "equipment_body_turret": { "label": "内部设备", "color": "#a4b1b7" }
+  },
+  "frontalFenderMasks": {
+    "cn_ztz_88a": {
+      "nodes": [
+        "ex_decor_body_l_02", "ex_decor_body_r_02", "ex_armor_body_l_01", "ex_armor_body_r_01",
+        "ex_lantern_l_01", "ex_lantern_r_01", "ex_decor_01", "ex_decor_04",
+        "ex_decor_body_l_01", "ex_decor_body_r_01"
+      ],
+      "bodyNode": "@root",
+      "bodyLip": { "minX": 2.43, "minY": 0.94, "maxY": 1.35, "minAbsZ": 0.925 },
+      "displayCleanup": { "minX": 2.7, "maxY": 0.94, "maxIslandCells": 12, "maxIslandSpan": 7 }
+    }
+  },
+  "materials": {
+    "RHA_tank_modern": "现代轧制均质装甲",
+    "RHAHH_tank": "高硬度轧制均质装甲",
+    "CHA_tank_modern": "现代铸造均质装甲",
+    "tank_traks": "履带钢",
+    "tank_steel_wheels": "钢制负重轮",
+    "tank_barrel": "炮管钢",
+    "tank_structural_steel": "结构钢",
+    "leopard_2a5_turret_nera": "炮塔非爆炸反应式复合装甲",
+    "ship_wood": "木材",
+    "armor_tank_engine": "发动机部件",
+    "steel_tankman": "乘员碰撞体",
+    "rubber_metal_screens": "橡胶金属侧裙",
+    "spaced_armor_air": "间隔装甲空腔",
+    "optics_tank": "光学器材",
+    "hull_side_special_armor": "车体侧面特殊装甲"
+  },
+  "shells": {
+    "120mm_dm12": { "name": "DM12", "type": "HEATFS", "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/heat_fs_tank.png" },
+    "120mm_dm13": { "name": "DM13", "type": "APFSDS", "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/apdsfs_tank.png" },
+    "120mm_dm23": { "name": "DM23", "type": "APFSDS", "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/apdsfs_tank.png" }
+  }
+}

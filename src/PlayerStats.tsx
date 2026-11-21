@@ -1133,7 +1133,7 @@ export function PlayerStats() {
                     profile.stale
                       ? t("正在展示此前资料")
                       : profile.cached
-                        ? t("已命中缓存，本次不扣查询次数")
+                        ? t("已命中缓存，本次不扣金鹰")
                         : t("官方助手资料"),
                   )}
                 </span>

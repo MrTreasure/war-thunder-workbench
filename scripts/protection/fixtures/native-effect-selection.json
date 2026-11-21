@@ -1,0 +1,1681 @@
+{
+  "scope": "isolated native compiled-effect selector; synthetic records; no effect probability execution or config compiler parity",
+  "binarySha256": "e0ee2777618c4c4ffec7b264fa2b9bedd1150b23a0067568bdc086d2928f1bd6",
+  "selectorRva": "0x3ff0ae0",
+  "sortRva": [
+    "0x3ff0734",
+    "0x3ff078b"
+  ],
+  "rules": [
+    {
+      "kind": 0,
+      "state": 0,
+      "threshold": 200,
+      "bits": 64,
+      "words": [
+        2,
+        0
+      ]
+    },
+    {
+      "kind": 0,
+      "state": 0,
+      "threshold": 70,
+      "bits": 64,
+      "words": [
+        2,
+        0
+      ]
+    },
+    {
+      "kind": 0,
+      "state": 2,
+      "threshold": 50,
+      "bits": 64,
+      "words": [
+        4,
+        0
+      ]
+    },
+    {
+      "kind": 0,
+      "state": 0,
+      "threshold": 0,
+      "bits": 0,
+      "words": []
+    },
+    {
+      "kind": 1,
+      "state": 0,
+      "threshold": 0,
+      "bits": 64,
+      "words": [
+        2,
+        0
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 1,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 1,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 1,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 1,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 2,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 2,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 2,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 2,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 40,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 40,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 40,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 40,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 64,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 64,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 64,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 64,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 65535,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 65535,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 65535,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 65535,
+        "damage": 0.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 1,
+        "damage": 1.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 1,
+        "damage": 1.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 1,
+        "damage": 1.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 1,
+        "damage": 1.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 2,
+        "damage": 1.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 2,
+        "damage": 1.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 2,
+        "damage": 1.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 2,
+        "damage": 1.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 40,
+        "damage": 1.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 40,
+        "damage": 1.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 40,
+        "damage": 1.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 40,
+        "damage": 1.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 64,
+        "damage": 1.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 64,
+        "damage": 1.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 64,
+        "damage": 1.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 64,
+        "damage": 1.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 65535,
+        "damage": 1.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 65535,
+        "damage": 1.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 65535,
+        "damage": 1.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 65535,
+        "damage": 1.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 1,
+        "damage": 50.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 1,
+        "damage": 50.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 1,
+        "damage": 50.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 1,
+        "damage": 50.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 2,
+        "damage": 50.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 2,
+        "damage": 50.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 2,
+        "damage": 50.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 2,
+        "damage": 50.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 40,
+        "damage": 50.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 40,
+        "damage": 50.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 40,
+        "damage": 50.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 40,
+        "damage": 50.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 64,
+        "damage": 50.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 64,
+        "damage": 50.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 64,
+        "damage": 50.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 64,
+        "damage": 50.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 65535,
+        "damage": 50.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 65535,
+        "damage": 50.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 65535,
+        "damage": 50.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 65535,
+        "damage": 50.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 1,
+        "damage": 50.000999450683594
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 1,
+        "damage": 50.000999450683594
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 1,
+        "damage": 50.000999450683594
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 1,
+        "damage": 50.000999450683594
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 2,
+        "damage": 50.000999450683594
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 2,
+        "damage": 50.000999450683594
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 2,
+        "damage": 50.000999450683594
+      },
+      "selected": 2
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 2,
+        "damage": 50.000999450683594
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 40,
+        "damage": 50.000999450683594
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 40,
+        "damage": 50.000999450683594
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 40,
+        "damage": 50.000999450683594
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 40,
+        "damage": 50.000999450683594
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 64,
+        "damage": 50.000999450683594
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 64,
+        "damage": 50.000999450683594
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 64,
+        "damage": 50.000999450683594
+      },
+      "selected": 2
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 64,
+        "damage": 50.000999450683594
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 65535,
+        "damage": 50.000999450683594
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 65535,
+        "damage": 50.000999450683594
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 65535,
+        "damage": 50.000999450683594
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 65535,
+        "damage": 50.000999450683594
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 1,
+        "damage": 70.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 1,
+        "damage": 70.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 1,
+        "damage": 70.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 1,
+        "damage": 70.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 2,
+        "damage": 70.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 2,
+        "damage": 70.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 2,
+        "damage": 70.0
+      },
+      "selected": 2
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 2,
+        "damage": 70.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 40,
+        "damage": 70.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 40,
+        "damage": 70.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 40,
+        "damage": 70.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 40,
+        "damage": 70.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 64,
+        "damage": 70.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 64,
+        "damage": 70.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 64,
+        "damage": 70.0
+      },
+      "selected": 2
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 64,
+        "damage": 70.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 65535,
+        "damage": 70.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 65535,
+        "damage": 70.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 65535,
+        "damage": 70.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 65535,
+        "damage": 70.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 1,
+        "damage": 70.0009994506836
+      },
+      "selected": 1
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 1,
+        "damage": 70.0009994506836
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 1,
+        "damage": 70.0009994506836
+      },
+      "selected": 1
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 1,
+        "damage": 70.0009994506836
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 2,
+        "damage": 70.0009994506836
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 2,
+        "damage": 70.0009994506836
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 2,
+        "damage": 70.0009994506836
+      },
+      "selected": 2
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 2,
+        "damage": 70.0009994506836
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 40,
+        "damage": 70.0009994506836
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 40,
+        "damage": 70.0009994506836
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 40,
+        "damage": 70.0009994506836
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 40,
+        "damage": 70.0009994506836
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 64,
+        "damage": 70.0009994506836
+      },
+      "selected": 1
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 64,
+        "damage": 70.0009994506836
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 64,
+        "damage": 70.0009994506836
+      },
+      "selected": 1
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 64,
+        "damage": 70.0009994506836
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 65535,
+        "damage": 70.0009994506836
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 65535,
+        "damage": 70.0009994506836
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 65535,
+        "damage": 70.0009994506836
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 65535,
+        "damage": 70.0009994506836
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 1,
+        "damage": 200.0
+      },
+      "selected": 1
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 1,
+        "damage": 200.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 1,
+        "damage": 200.0
+      },
+      "selected": 1
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 1,
+        "damage": 200.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 2,
+        "damage": 200.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 2,
+        "damage": 200.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 2,
+        "damage": 200.0
+      },
+      "selected": 2
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 2,
+        "damage": 200.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 40,
+        "damage": 200.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 40,
+        "damage": 200.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 40,
+        "damage": 200.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 40,
+        "damage": 200.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 64,
+        "damage": 200.0
+      },
+      "selected": 1
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 64,
+        "damage": 200.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 64,
+        "damage": 200.0
+      },
+      "selected": 1
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 64,
+        "damage": 200.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 65535,
+        "damage": 200.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 65535,
+        "damage": 200.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 65535,
+        "damage": 200.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 65535,
+        "damage": 200.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 1,
+        "damage": 200.00100708007812
+      },
+      "selected": 0
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 1,
+        "damage": 200.00100708007812
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 1,
+        "damage": 200.00100708007812
+      },
+      "selected": 0
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 1,
+        "damage": 200.00100708007812
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 2,
+        "damage": 200.00100708007812
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 2,
+        "damage": 200.00100708007812
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 2,
+        "damage": 200.00100708007812
+      },
+      "selected": 2
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 2,
+        "damage": 200.00100708007812
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 40,
+        "damage": 200.00100708007812
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 40,
+        "damage": 200.00100708007812
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 40,
+        "damage": 200.00100708007812
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 40,
+        "damage": 200.00100708007812
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 64,
+        "damage": 200.00100708007812
+      },
+      "selected": 0
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 64,
+        "damage": 200.00100708007812
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 64,
+        "damage": 200.00100708007812
+      },
+      "selected": 0
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 64,
+        "damage": 200.00100708007812
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 65535,
+        "damage": 200.00100708007812
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 65535,
+        "damage": 200.00100708007812
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 65535,
+        "damage": 200.00100708007812
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 65535,
+        "damage": 200.00100708007812
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 1,
+        "damage": 400.0
+      },
+      "selected": 0
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 1,
+        "damage": 400.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 1,
+        "damage": 400.0
+      },
+      "selected": 0
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 1,
+        "damage": 400.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 2,
+        "damage": 400.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 2,
+        "damage": 400.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 2,
+        "damage": 400.0
+      },
+      "selected": 2
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 2,
+        "damage": 400.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 40,
+        "damage": 400.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 40,
+        "damage": 400.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 40,
+        "damage": 400.0
+      },
+      "selected": 3
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 40,
+        "damage": 400.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 64,
+        "damage": 400.0
+      },
+      "selected": 0
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 64,
+        "damage": 400.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 64,
+        "damage": 400.0
+      },
+      "selected": 0
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 64,
+        "damage": 400.0
+      },
+      "selected": 4
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 0,
+        "type": 65535,
+        "damage": 400.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 0,
+        "type": 65535,
+        "damage": 400.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 0,
+        "state": 2,
+        "type": 65535,
+        "damage": 400.0
+      },
+      "selected": null
+    },
+    {
+      "event": {
+        "kind": 1,
+        "state": 2,
+        "type": 65535,
+        "damage": 400.0
+      },
+      "selected": null
+    }
+  ],
+  "passed": 180
+}

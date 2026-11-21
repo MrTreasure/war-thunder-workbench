@@ -1,0 +1,2762 @@
+{
+  "rva": "0x3ff1cb0",
+  "binarySha256": "e0ee2777618c4c4ffec7b264fa2b9bedd1150b23a0067568bdc086d2928f1bd6",
+  "scope": "synthetic cumulative intervals; optional module branch disabled; not full destruction parity",
+  "cases": [
+    {
+      "seed": 0,
+      "entries": [],
+      "expected": {
+        "seed": 2654435769,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 0,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435769,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 0,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435769,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 0,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435769,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 0,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435769,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 1,
+      "entries": [],
+      "expected": {
+        "seed": 2654435770,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 1,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435770,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 1,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435770,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 1,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435770,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 1,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435770,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 2,
+      "entries": [],
+      "expected": {
+        "seed": 2654435771,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 2,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435771,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 2,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435771,
+        "mask": 1,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 2,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435771,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 2,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435771,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 3,
+      "entries": [],
+      "expected": {
+        "seed": 2654435772,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 3,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435772,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 3,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435772,
+        "mask": 1,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 3,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435772,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 3,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435772,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 4,
+      "entries": [],
+      "expected": {
+        "seed": 2654435773,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 4,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435773,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 4,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435773,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 4,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435773,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 4,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435773,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 5,
+      "entries": [],
+      "expected": {
+        "seed": 2654435774,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 5,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435774,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 5,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435774,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 5,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435774,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 5,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435774,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 6,
+      "entries": [],
+      "expected": {
+        "seed": 2654435775,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 6,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435775,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 6,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435775,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 6,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435775,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 6,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435775,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 7,
+      "entries": [],
+      "expected": {
+        "seed": 2654435776,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 7,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435776,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 7,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435776,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 7,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435776,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 7,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435776,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 8,
+      "entries": [],
+      "expected": {
+        "seed": 2654435777,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 8,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435777,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 8,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435777,
+        "mask": 1,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 8,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435777,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 8,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435777,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 9,
+      "entries": [],
+      "expected": {
+        "seed": 2654435778,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 9,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435778,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 9,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435778,
+        "mask": 1,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 9,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435778,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 9,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435778,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 10,
+      "entries": [],
+      "expected": {
+        "seed": 2654435779,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 10,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435779,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 10,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435779,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 10,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435779,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 10,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435779,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 11,
+      "entries": [],
+      "expected": {
+        "seed": 2654435780,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 11,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435780,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 11,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435780,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 11,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435780,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 11,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435780,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 12,
+      "entries": [],
+      "expected": {
+        "seed": 2654435781,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 12,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435781,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 12,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435781,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 12,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435781,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 12,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435781,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 13,
+      "entries": [],
+      "expected": {
+        "seed": 2654435782,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 13,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435782,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 13,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435782,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 13,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435782,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 13,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435782,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 14,
+      "entries": [],
+      "expected": {
+        "seed": 2654435783,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 14,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435783,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 14,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435783,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 14,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435783,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 14,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435783,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 15,
+      "entries": [],
+      "expected": {
+        "seed": 2654435784,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 15,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435784,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 15,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435784,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 15,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435784,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 15,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435784,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 16,
+      "entries": [],
+      "expected": {
+        "seed": 2654435785,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 16,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435785,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 16,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435785,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 16,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435785,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 16,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435785,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 17,
+      "entries": [],
+      "expected": {
+        "seed": 2654435786,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 17,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435786,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 17,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435786,
+        "mask": 1,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 17,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435786,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 17,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435786,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 18,
+      "entries": [],
+      "expected": {
+        "seed": 2654435787,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 18,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435787,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 18,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435787,
+        "mask": 1,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 18,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435787,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 18,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435787,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 19,
+      "entries": [],
+      "expected": {
+        "seed": 2654435788,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 19,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435788,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 19,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435788,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 19,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435788,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 19,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435788,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 20,
+      "entries": [],
+      "expected": {
+        "seed": 2654435789,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 20,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435789,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 20,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435789,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 20,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435789,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 20,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435789,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 21,
+      "entries": [],
+      "expected": {
+        "seed": 2654435790,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 21,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435790,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 21,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435790,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 21,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435790,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 21,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435790,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 22,
+      "entries": [],
+      "expected": {
+        "seed": 2654435791,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 22,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435791,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 22,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435791,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 22,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435791,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 22,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435791,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 23,
+      "entries": [],
+      "expected": {
+        "seed": 2654435792,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 23,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435792,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 23,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435792,
+        "mask": 1,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 23,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435792,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 23,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435792,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 24,
+      "entries": [],
+      "expected": {
+        "seed": 2654435793,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 24,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435793,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 24,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435793,
+        "mask": 1,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 24,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435793,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 24,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435793,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 25,
+      "entries": [],
+      "expected": {
+        "seed": 2654435794,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 25,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435794,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 25,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435794,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 25,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435794,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 25,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435794,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 26,
+      "entries": [],
+      "expected": {
+        "seed": 2654435795,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 26,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435795,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 26,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435795,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 26,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435795,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 26,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435795,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 27,
+      "entries": [],
+      "expected": {
+        "seed": 2654435796,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 27,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435796,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 27,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435796,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 27,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435796,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 27,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435796,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 28,
+      "entries": [],
+      "expected": {
+        "seed": 2654435797,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 28,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435797,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 28,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435797,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 28,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435797,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 28,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435797,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 29,
+      "entries": [],
+      "expected": {
+        "seed": 2654435798,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 29,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435798,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 29,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435798,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 29,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435798,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 29,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435798,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 30,
+      "entries": [],
+      "expected": {
+        "seed": 2654435799,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 30,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435799,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 30,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435799,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 30,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435799,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 30,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435799,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 31,
+      "entries": [],
+      "expected": {
+        "seed": 2654435800,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 31,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435800,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 31,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435800,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 31,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435800,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 31,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435800,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 4294967295,
+      "entries": [],
+      "expected": {
+        "seed": 2654435768,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 4294967295,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435768,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 4294967295,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435768,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 4294967295,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 2654435768,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 4294967295,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 2654435768,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 2147483647,
+      "entries": [],
+      "expected": {
+        "seed": 506952120,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 2147483647,
+      "entries": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 506952120,
+        "mask": 0,
+        "flag": 0
+      }
+    },
+    {
+      "seed": 2147483647,
+      "entries": [
+        [
+          0,
+          0.25
+        ],
+        [
+          1,
+          0.75
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 506952120,
+        "mask": 2,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 2147483647,
+      "entries": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "expected": {
+        "seed": 506952120,
+        "mask": 32768,
+        "flag": 3
+      }
+    },
+    {
+      "seed": 2147483647,
+      "entries": [
+        [
+          1,
+          0.5
+        ]
+      ],
+      "expected": {
+        "seed": 506952120,
+        "mask": 0,
+        "flag": 0
+      }
+    }
+  ],
+  "passed": 170
+}

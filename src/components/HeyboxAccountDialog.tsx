@@ -16,11 +16,9 @@ import "../heybox-account.css";
 type Props = { purpose: "bind"; close: () => void };
 export function HeyboxAccountDialog({ purpose, close }: Props) {
   useLocale();
-  const { session, acceptLogin } = useWorkbenchAccount();
-  const currentUserId = session?.user?.id || "";
-  const linkedIdentity = session?.user?.linkedAccounts?.find(
-    (identity) => identity.provider === "heybox",
-  );
+  const { user, acceptLogin } = useWorkbenchAccount();
+  const currentUserId = user?.id || "";
+  const linkedIdentity = user?.linkedAccounts?.find((identity) => identity.provider === "heybox");
   const owner = useRef(currentUserId);
   useEffect(() => {
     owner.current = currentUserId;
@@ -119,7 +117,7 @@ export function HeyboxAccountDialog({ purpose, close }: Props) {
         if (result.status === "authenticated") {
           if (purpose === "bind" && result.user.id !== initialOwner.current)
             throw Error(t("绑定账号不一致，请重新开始"));
-          await acceptLogin(result.token);
+          await acceptLogin(result.token, result.user);
           setPair(null);
           setPhase("success");
           return;
@@ -183,7 +181,7 @@ export function HeyboxAccountDialog({ purpose, close }: Props) {
               <>
                 <p>
                   {t("将小黑盒身份关联到「{0}」，保留此账号原有数据。", [
-                    session?.user?.displayName || t("当前工作台账号"),
+                    user?.displayName || t("当前工作台账号"),
                   ])}
                 </p>
                 <p className="wt-heybox-identity-notice">

@@ -1,0 +1,17 @@
+{
+  "ussr_t_80ud": {
+    "source": "https://wiki.warthunder.com/unit/ussr_t_80ud",
+    "checkedAt": "2026-10-24T14:41:47.973757Z",
+    "mode": "rb",
+    "condition": "spaded",
+    "maxForwardKmh": 60,
+    "maxReverseKmh": 4,
+    "turretHorizontalDegS": 16.8,
+    "turretVerticalDegS": 3.1,
+    "scope": {
+      "source": "aces.vromfs.bin:gamedata/units/tankmodels/ussr_t_80ud.blk#cockpit",
+      "wideFov": 27.540000915527344,
+      "zoomFov": 6.139999866485596
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import { useLocale } from "./i18n/react";
 import { t, localize } from "./i18n/core";
 import { notifyGameTagAccess } from "./game-tag-access";
-import { statsAvailableRequests } from "./player-stats-api";
+import { statsGoldBalanceLabel } from "./player-stats-api";
 import { useEffect, useRef, useState } from "react";
 import { useAccountWorkspace } from "./workspace-context";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
@@ -73,14 +73,7 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
         {t("已绑定")}
       </output>
     ) : null;
-  const available = session ? statsAvailableRequests(session, "valuation") : 0;
-  const remaining = !session
-    ? "—"
-    : available === null
-      ? t("不限次")
-      : available === 0
-        ? t("今日额度已达上限")
-        : t("{0} 次", [localize(available)]);
+  const remaining = statsGoldBalanceLabel(session);
   return (
     <>
       <button
@@ -163,11 +156,9 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
                 )}
               </p>
               <p>
-                {t(
-                  "本次导入优先使用每日免费次数，用完后扣额外点数；同一请求重试不会重复扣次。可用次数：",
-                )}
+                {t("本次导入按估值规则消耗金鹰；同一请求重试不重复扣减。可用查询点：")}
                 {localize(remaining)}
-                {t("。读取保存的关联车库不重复扣次。")}
+                {t("。读取保存的关联车库不重复扣金鹰。")}
               </p>
               <label>
                 {t("请重新输入当前玩家 UID 以确认")}

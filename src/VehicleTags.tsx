@@ -48,7 +48,6 @@ function VehicleTagDialog({
   const requestId = useRef(crypto.randomUUID());
   const { quota } = page;
   const credits = quota.credits;
-  const hasPoints = credits?.enabled && (credits.remaining === null || credits.remaining > 0);
   const canUsePoints =
     credits?.enabled && (credits.remaining === null || credits.remaining >= quota.pointCost);
   const exhausted = quota.remaining !== null && quota.remaining <= 0 && !canUsePoints;
@@ -80,30 +79,24 @@ function VehicleTagDialog({
     >
       <div className="wt-vehicle-tag-dialog-body">
         <p className="calc-note">
-          {t("选择一个文案和样式。同一载具可重复打标，每次消耗 1 次打标额度。")}
+          {t("选择一个文案和样式。同一载具可重复打标，每次消耗 {0} 站内金鹰。", [quota.pointCost])}
         </p>
         <p>
-          {t("今日免费剩余")}
-          {quota.remaining === null ? t("不限") : quota.remaining} {t("次")}
-          {hasPoints
-            ? t(" · 额外点数 {0}", credits.remaining === null ? t("不限") : credits.remaining)
-            : ""}
+          {t("可用查询点 {0}", [
+            credits?.enabled ? (credits.remaining === null ? t("不限") : credits.remaining) : 0,
+          ])}
         </p>
         <details className="calc-note">
-          <summary>{t("额度与展示规则")}</summary>
+          <summary>{t("金鹰与展示规则")}</summary>
           <p>
-            {t("当前身份每日免费")}
-            {quota.limit === null ? t("不限") : quota.limit}{" "}
-            {t("次，按北京时间自然日恢复。免费次数优先使用")}
-            {hasPoints ? t("，用完后每次消耗 {0} 点额外查询点", quota.pointCost) : ""}
             {t(
-              t(
-                "。同文案累计次数；普通样式采用最后一次，材质样式采用最高档。标签按游戏大版本分别统计。",
-              ),
+              "金鹰为站内查询权益，与战争雷霆官方金鹰无关。同文案累计次数；普通样式采用最后一次，材质样式采用最高档。标签按游戏大版本分别统计。",
             )}
           </p>
         </details>
-        {quota.preview && <p className="calc-note">{t("预览额度独立记录，不扣正式账号点数。")}</p>}
+        {quota.preview && (
+          <p className="calc-note">{t("预览金鹰独立记录，不影响正式账号余额。")}</p>
+        )}
         {access.error && (
           <p role="alert">
             {access.error}

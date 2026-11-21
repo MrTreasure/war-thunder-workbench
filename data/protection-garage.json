@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "level": "hangar_field_premium",
+  "place": "tank_premium",
+  "anchor": [
+    -56.84109878540039,
+    46.65599822998047,
+    -712.030029296875
+  ],
+  "rotationDegrees": 45,
+  "radiusMetres": 45,
+  "textureMaxEdge": 512,
+  "placements": 1394,
+  "meshes": 213,
+  "materials": 380,
+  "primitives": 380,
+  "uniqueTriangles": 130504,
+  "bytes": 14801536,
+  "sha256": "291f17ce877201c288a4d79d650b4908c8857820f3448002b4ecb14a9f2dda20",
+  "sourceGlbSha256": "549c03ba8b0d8dae60a32c17ee33966c3e393907c531d1013529a69097780394",
+  "basis": "original-local-client-garage-crop",
+  "limitations": [
+    "Cropped original garage geometry; decorative debris and small plants omitted.",
+    "Original diffuse and foliage cutout textures combined and WebP encoded. Native lighting, atmosphere and material shaders are not reproduced."
+  ],
+  "foliageMasks": {
+    "tree_fagus_sylvatica_branch_a_tex_a": "67d9821d372166c79ff6c2a19ca594f8578bfdcd5d61c65afd0327c6be7b57b4",
+    "tree_populus_branches_tex_a": "006bec292d8d963967e43b1f8ccc4adf992e98503ef416ded611f5c3e219dbf4",
+    "tree_branches_picea_engelmannii_a_tex_a": "443315c46fcc07e92e006d62e885677f9813fc93df4aff92666dab5df2b281ae"
+  }
+}

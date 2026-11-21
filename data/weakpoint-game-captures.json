@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "captures": [
+    {
+      "vehicleId": "cn_ztz_88a",
+      "source": {
+        "kind": "user-confirmed-game-capture",
+        "reviewedOn": "2026-11-21",
+        "sha256": "c8b2e29fba1f458f18e8fb29a10d9c8e30057fa35ea4960a5ff6efa1ca2a14dd",
+        "bytes": 4084883,
+        "conditionEvidence": "User confirmed the selected target, attacker, round and distance in the 88A frontal screenshot discussion."
+      },
+      "conditions": {
+        "attackerId": "ussr_t_62m1",
+        "attacker": "T‑62M‑1",
+        "shell": "3BM21",
+        "shellType": "尾翼稳定脱壳穿甲弹",
+        "distanceM": 500,
+        "angle": "frontal"
+      },
+      "display": {
+        "file": "weakpoints-cn_ztz_88a-game-frontal.ebcecd7cf460e7f1.webp",
+        "sha256": "ebcecd7cf460e7f1ea3b0a686a43733d16e6ccec215dd4caebe0724917c3b970",
+        "bytes": 928028,
+        "width": 1641,
+        "height": 1377,
+        "lossless": false,
+        "encoder": "ffmpeg-libwebp-compression6",
+        "quality": 98
+      }
+    }
+  ]
+}

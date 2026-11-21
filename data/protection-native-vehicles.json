@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "defaultVehicleId": "ussr_t_80ud",
+  "vehicles": [
+    { "id": "ussr_t_80ud", "model": "t_80ud", "name": "T-80UD", "country": "ussr" },
+    { "id": "ussr_t_80ue1", "model": "t_80ue1", "name": "T-80U-E1", "country": "ussr" },
+    { "id": "cn_ztz_96b", "model": "ztz_96b", "name": "ZTZ96B", "country": "china" }
+  ]
+}

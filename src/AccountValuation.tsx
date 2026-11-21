@@ -5,7 +5,7 @@ import { useLocale } from "./i18n/react";
 import { visibleValuation } from "./valuation-visibility";
 import { RelativeTime } from "./RelativeTime";
 import { RefreshTextAction } from "./RefreshTextAction";
-import { statsAvailableRequests } from "./player-stats-api";
+import { statsGoldBalanceLabel } from "./player-stats-api";
 import { useVehicleCatalog } from "./vehicle-catalog";
 import { VehicleTile } from "./VehicleTile";
 import type { VehicleTileUnit } from "./VehicleTile";
@@ -584,21 +584,14 @@ export function AccountValuation({
   const [scenarioKey, setScenarioKey] = useState<ScenarioKey>("normal");
   const request = useRef<AbortController | null>(null);
   useEffect(() => () => request.current?.abort(), []);
-  const available = session ? statsAvailableRequests(session, "valuation") : 0;
-  const remaining = !session
-    ? "—"
-    : available === null
-      ? "不限次"
-      : available === 0
-        ? "今日额度已达上限"
-        : `${available} 次`;
+  const remaining = statsGoldBalanceLabel(session);
   async function openCached() {
     if (!value || checking) return;
     const c = new AbortController();
     request.current = c;
     setChecking(true);
     setOpen(true);
-    setCacheNotice("正在校验最新估值规则，本次校验不扣次。");
+    setCacheNotice("正在校验最新估值规则，本次校验不扣金鹰。");
     setError("");
     try {
       const current = await statsRequest<Valuation>(
@@ -642,7 +635,7 @@ export function AccountValuation({
         setError(
           failure instanceof Error
             ? failure.message
-            : "估值缓存暂不可用，请显式重新计算。本次校验不扣次。",
+            : "估值缓存暂不可用，请显式重新计算。本次校验不扣金鹰。",
         );
       }
     } finally {
@@ -809,7 +802,7 @@ export function AccountValuation({
       {localize(
         !value && (
           <small>
-            {t("可用次数 ·")}
+            {t("站内余额 ·")}
             {localize(session ? remaining : "—")}
           </small>
         ),
@@ -1630,7 +1623,7 @@ export function AccountValuation({
               >
                 {localize(busy ? "正在重新估值…" : "重新估值")}
               </button>
-              <p>{t("结果仅供参考，不代表实际投入或成交价格。未知价格不按零处理。")}</p>
+              <p>{localize(valuationRules.notice)}</p>
               <small>
                 {t("资料采集")}
                 <RelativeTime value={value.fetchedAt} />
@@ -1639,8 +1632,8 @@ export function AccountValuation({
                 <RelativeTime value={value.calculatedAt} />
                 {localize(
                   value.localCached
-                    ? " · 浏览器估值缓存，本次不扣次"
-                    : value.cached && " · 已命中估值缓存，本次不扣次",
+                    ? " · 浏览器估值缓存，本次不扣金鹰"
+                    : value.cached && " · 已命中估值缓存，本次不扣金鹰",
                 )}
               </small>
             </footer>

@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createLoadingProgress } from "../../previews/protection-result/loading-progress.mjs";
+test("aggregate progress deduplicates resources and separates network bytes from cache", () => {
+  let time = 0;
+  const p = createLoadingProgress({ a: { size: 100 }, b: { size: 300 }, c: { size: 200 } }, ["a", "b", "a", "c"], () => time);
+  p.event({ name: "a", stage: "cached", loaded: 100 });
+  p.event({ name: "b", stage: "download", loaded: 0 });
+  time = 1000;
+  p.event({ name: "b", stage: "download", loaded: 150 });
+  p.event({ name: "b", stage: "download", loaded: 150 });
+  assert.equal(p.snapshot().count, 3);
+  assert.equal(p.snapshot().transferred, 150);
+  assert.equal(p.snapshot().speed, 150);
+  assert.equal(p.snapshot().cached, 1);
+  p.skip(["c"]);
+  p.event({ name: "b", stage: "ready", loaded: 300 });
+  assert.equal(p.snapshot().resourcePercent, 100);
+  assert(p.snapshot().percent < 100, "download completion is not scene readiness");
+  for (const i of [0, 2, 3, 4, 5, 6]) p.done(i);
+  assert.equal(p.snapshot().percent, 100);
+  time = 10000;
+  assert.equal(p.snapshot().speed, 0);
+});
+test("unavailable OPFS is visible without fabricating successful persistence", () => {
+  const p = createLoadingProgress({ a: { size: 100 } }, ["a"]);
+  p.event({ name: "a", stage: "storage-unavailable", loaded: 0 });
+  p.event({ name: "a", stage: "ready", loaded: 100 });
+  assert.equal(p.snapshot().cacheUnavailable, true);
+  assert.equal(p.snapshot().cached, 0);
+});

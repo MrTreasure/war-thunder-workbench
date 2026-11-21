@@ -3,7 +3,7 @@ import { useLocale } from "../i18n/react";
 import { Chevron } from "./Chevron";
 import { useAccountWorkspace } from "../workspace-context";
 import { UnlinkGameAccount } from "../GameAccountBinding";
-import { statsRequest, notifyStatsAccountLogin } from "../player-stats-api";
+import { statsRequest, notifyStatsAccountLogin, type StatsUser } from "../player-stats-api";
 import { useWorkbenchAccount } from "../WorkbenchAccount";
 import { Modal } from "../Modal";
 import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
@@ -22,10 +22,8 @@ export function StatsAccountMenu({
   useLocale();
   const workspace = useAccountWorkspace();
   const [unlinking, setUnlinking] = useState(false);
-  const { session, refreshSession } = useWorkbenchAccount();
-  const heyboxIdentity = session?.user?.linkedAccounts?.find(
-    (identity) => identity.provider === "heybox",
-  );
+  const { session, user, updateUser } = useWorkbenchAccount();
+  const heyboxIdentity = user?.linkedAccounts?.find((identity) => identity.provider === "heybox");
   const [avatarEditor, setAvatarEditor] = useState(false),
     [linkedAvatars, setLinkedAvatars] = useState<AvatarOption[]>([]),
     [avatarError, setAvatarError] = useState("");
@@ -80,7 +78,7 @@ export function StatsAccountMenu({
           }
         }}
       >
-        <AccountAvatar user={session?.user} />
+        <AccountAvatar user={user} />
         <span className="wt-account-name">{name}</span>
         <Chevron className="wt-account-chevron" />
       </button>
@@ -93,7 +91,7 @@ export function StatsAccountMenu({
       >
         <p className="wt-account-identity">
           <span>{name}</span>
-          {(session?.role === "superadmin" || session?.user?.isSuperAdmin) && (
+          {(session?.role === "superadmin" || user?.isSuperAdmin) && (
             <span className="wt-account-role">{t("超级管理员")}</span>
           )}
         </p>
@@ -179,12 +177,12 @@ export function StatsAccountMenu({
           {avatarError && <p role="alert">{localize(avatarError)}</p>}
           <Suspense fallback={<p>{t("正在准备头像…")}</p>}>
             <AccountAvatarPicker
-              currentId={session?.user?.avatarId}
+              currentId={user?.avatarId}
               linked={linkedAvatars}
-              authenticated={!!session?.user?.id}
+              authenticated={!!user?.id}
               onSelect={async (avatarId) => {
-                await statsRequest("auth/avatar", { avatarId });
-                await refreshSession();
+                const result = await statsRequest<{ user: StatsUser }>("auth/avatar", { avatarId });
+                updateUser(result.user);
                 notifyStatsAccountLogin();
                 setAvatarEditor(false);
               }}
@@ -202,8 +200,10 @@ export function StatsAccountMenu({
               setSaving(true);
               setError("");
               try {
-                await statsRequest("auth/profile", { displayName: draft.trim() });
-                await refreshSession();
+                const result = await statsRequest<{ user: StatsUser }>("auth/profile", {
+                  displayName: draft.trim(),
+                });
+                updateUser(result.user);
                 notifyStatsAccountLogin();
                 closeEditor();
               } catch (reason) {
