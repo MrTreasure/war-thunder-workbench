@@ -110,6 +110,7 @@ export function createAnalysisVisuals({
     draw();
   }
   function setMapVisible(on) {
+    if (mapVisible === on) return;
     mapVisible = on;
     syncMapDisplay();
   }
@@ -318,7 +319,6 @@ export function createAnalysisVisuals({
     damage(state) { interior.damage?.(state); draw(); },
     updateMap(texels, frame) {
       frontalMapDisplay.update(texels, frame);
-      setMapVisible(true);
     },
     setMapVisible,
     disposeMap: frontalMapDisplay.dispose,

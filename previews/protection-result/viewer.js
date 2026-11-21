@@ -22,7 +22,8 @@ const registry = { ...nativeRegistry, targets: { ...nativeRegistry.targets }, wa
 const requestedTarget = new URL(location.href).searchParams.get("vehicle");
 const targetId = Object.hasOwn(registry.targets, requestedTarget) ? requestedTarget : registry.defaultVehicleId;
 const plannedTarget = registry.targets[targetId];
-loadProgress = attachLoadingProgress(MODEL_ASSETS, [plannedTarget.parameterResource, plannedTarget.pack, plannedTarget.collisionPack, plannedTarget.interiorPack, plannedTarget.descriptor, registry.wasm, GARAGE_ARCHIVE, ...Object.values(plannedTarget.textures).map(t => (t.hq ?? t.base).key)]);
+const garageArchive = GARAGE_ARCHIVES[plannedTarget.garagePlace];
+loadProgress = attachLoadingProgress(MODEL_ASSETS, [plannedTarget.parameterResource, plannedTarget.pack, plannedTarget.collisionPack, plannedTarget.interiorPack, plannedTarget.descriptor, registry.wasm, garageArchive, ...Object.values(plannedTarget.textures).map(t => (t.hq ?? t.base).key)]);
 if (PROTECTION_ACCESS_REQUIRED) {
   const data = await authorizeProtection(targetId, document.querySelector("#loading-text"), registry.targets[targetId], MODEL_ASSETS, loadProgress.event);
   registry.targets[targetId] = { ...registry.targets[targetId], data };
@@ -104,6 +105,8 @@ async function openModel() {
     camera = new THREE.PerspectiveCamera(36, 1, 0.05, 180);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = false;
+  // The orbit target is above the vehicle support plane; keep the camera at its height or higher.
+  controls.maxPolarAngle = Math.PI / 2;
   let roomEnvironmentTarget, garageEnvironmentTarget;
   if (!software) {
     const generator = new THREE.PMREMGenerator(renderer),
@@ -122,7 +125,7 @@ async function openModel() {
   quality.value = "detail";
   quality.hidden = true;
   const garageCache = createModelCache(MODEL_ASSETS, base, undefined, undefined, { onProgress: loadProgress.event });
-  let garageDownload = garageCache.read(GARAGE_ARCHIVE).then(bytes => ({ bytes }), error => ({ error }));
+  let garageDownload = garageCache.read(garageArchive).then(bytes => ({ bytes }), error => ({ error }));
   const loadNative = createNativeLoader(registry, MODEL_ASSETS, base, phase, loadProgress);
   const decoded = await loadNative(targetId, initialDetail);
   metrics.quality = initialDetail ? "LOD 0 / 原始贴图 2048" : "LOD 1 / 基础贴图";
@@ -426,7 +429,7 @@ async function openModel() {
       const files = await unpack(downloaded.bytes, text => { garageStatus.textContent = text; loadProgress.phase(text); });
       garageStatus.textContent = "正在解析车库模型与贴图…";
       const placement = garagePlacement(data.collision.nodes);
-      garage = await decodeGarage(files, placement.floorY, placement.points);
+      garage = await decodeGarage(files, placement.floorY, placement.points, plannedTarget.garagePlace);
       metrics.garage = `原始车库 · ${garage.children[0].children.length} 个材质批次`;
       scene.add(garage);
       if (!software) {
@@ -471,7 +474,7 @@ async function openModel() {
       loadProgress.fail(garageStatus.textContent);
       garageButton.textContent = "重试车库";
       garageButton.disabled = false;
-      garageButton.onclick = () => { garageButton.disabled = true; garageDownload = garageCache.read(GARAGE_ARCHIVE).then(bytes => ({ bytes }), error => ({ error })); void loadGarageBackground(); };
+      garageButton.onclick = () => { garageButton.disabled = true; garageDownload = garageCache.read(garageArchive).then(bytes => ({ bytes }), error => ({ error })); void loadGarageBackground(); };
     }
   }
   void loadGarageBackground();

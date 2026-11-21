@@ -1,15 +1,23 @@
 """Crop the original exported garage. Repack existing geometry/textures, never synthesize assets."""
-import copy, hashlib, io, json, math, struct, sys
+import argparse, copy, hashlib, io, json, math, struct
 from pathlib import Path
 from PIL import Image
 
-source, destination = map(Path, sys.argv[1:3])
-raw = source.read_bytes()
+places = {
+    'tank': ([13.899999618530273, 45, -640.2999877929688], -102, 'protection-garage-regular.json'),
+    'tank_premium': ([-56.84109878540039, 46.65599822998047, -712.030029296875], 45, 'protection-garage.json'),
+}
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('source', type=Path)
+parser.add_argument('destination', type=Path)
+parser.add_argument('--place', choices=places, default='tank_premium')
+args = parser.parse_args()
+raw = args.source.read_bytes()
 size = struct.unpack_from('<I', raw, 12)[0]
 doc = json.loads(raw[20:20 + size])
 binary = raw[28 + size:]
-# config/hangar.blk unitPos[tank_premium], original Dagor axes.
-anchor = [-56.84109878540039, 46.65599822998047, -712.030029296875]
+# config/hangar.blk unitPos, original Dagor axes.
+anchor, rotation, config = places[args.place]
 radius = 45
 out = {'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': [0]}],
        'nodes': [copy.deepcopy(doc['nodes'][0])], 'meshes': [], 'materials': [], 'textures': [],
@@ -99,10 +107,10 @@ out['buffers'] = [{'byteLength': len(blob)}]
 header = json.dumps(out, separators=(',', ':')).encode()
 header += b' ' * (-len(header) % 4)
 glb = struct.pack('<4sIII4s', b'glTF', 2, 28 + len(header) + len(blob), len(header), b'JSON') + header + struct.pack('<I4s', len(blob), b'BIN\0') + blob
-destination.write_bytes(glb)
+args.destination.write_bytes(glb)
 triangles = sum(out['accessors'][p['indices']]['count'] // 3 for m in out['meshes'] for p in m['primitives'])
-report = {'schema': 1, 'level': 'hangar_field_premium', 'place': 'tank_premium', 'anchor': anchor,
-          'rotationDegrees': 45, 'radiusMetres': radius, 'textureMaxEdge': 512,
+report = {'schema': 1, 'level': 'hangar_field_premium', 'place': args.place, 'anchor': anchor,
+          'rotationDegrees': rotation, 'radiusMetres': radius, 'textureMaxEdge': 512,
           'placements': placements, 'meshes': len(out['meshes']), 'materials': len(out['materials']),
           'primitives': sum(len(m['primitives']) for m in out['meshes']), 'uniqueTriangles': triangles,
           'bytes': len(glb), 'sha256': hashlib.sha256(glb).hexdigest(),
@@ -110,5 +118,5 @@ report = {'schema': 1, 'level': 'hangar_field_premium', 'place': 'tank_premium',
           'basis': 'original-local-client-garage-crop',
           'limitations': ['Cropped original garage geometry; decorative debris and small plants omitted.',
                           'Original diffuse textures resized and WebP encoded. Native lighting, atmosphere and material shaders are not reproduced.']}
-Path('data/protection-garage.json').write_text(json.dumps(report, indent=2) + '\n')
+(Path(__file__).resolve().parents[2] / 'data' / config).write_text(json.dumps(report, indent=2) + '\n')
 print(json.dumps(report))

@@ -21,17 +21,24 @@ def asset(prefix, ext, data):
     return name
 
 manifest = {}
-garage_settings = json.loads((here.parent.parent / 'data/protection-garage.json').read_text())
-garage_glb = Path(sys.argv[7]).read_bytes()
-assert len(garage_glb) == garage_settings['bytes']
-assert hashlib.sha256(garage_glb).hexdigest() == garage_settings['sha256']
-garage_packed = io.BytesIO()
-with zipfile.ZipFile(garage_packed, 'w', zipfile.ZIP_DEFLATED) as archive:
-    archive.writestr(zipfile.ZipInfo('garage.glb', (1980,1,1,0,0,0)), garage_glb, compress_type=zipfile.ZIP_DEFLATED)
-garage_bytes = garage_packed.getvalue()
-assert len(garage_bytes) < 25 * 1024 * 1024
-garage_name = asset('garage', 'zip', garage_bytes)
-manifest[garage_name] = {'size':len(garage_bytes),'sha256':hashlib.sha256(garage_bytes).hexdigest(), 'label': '原始车库 · 坦克展示区', 'contents': '车库模型与贴图'}
+data_root = here.parent.parent / 'data'
+garage_archives = {}
+for config_name, glb_path, label in (
+    ('protection-garage.json', Path(sys.argv[7]), '原始车库 · 高级载具展位'),
+    ('protection-garage-regular.json', Path(sys.argv[9]), '原始车库 · 普通载具展位'),
+):
+    garage_settings = json.loads((data_root / config_name).read_text())
+    garage_glb = glb_path.read_bytes()
+    assert len(garage_glb) == garage_settings['bytes']
+    assert hashlib.sha256(garage_glb).hexdigest() == garage_settings['sha256']
+    garage_packed = io.BytesIO()
+    with zipfile.ZipFile(garage_packed, 'w', zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(zipfile.ZipInfo('garage.glb', (1980,1,1,0,0,0)), garage_glb, compress_type=zipfile.ZIP_DEFLATED)
+    garage_bytes = garage_packed.getvalue()
+    assert len(garage_bytes) < 25 * 1024 * 1024
+    garage_name = asset('garage', 'zip', garage_bytes)
+    garage_archives[garage_settings['place']] = garage_name
+    manifest[garage_name] = {'size': len(garage_bytes), 'sha256': hashlib.sha256(garage_bytes).hexdigest(), 'label': label, 'contents': '车库模型与贴图'}
 
 worker_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'analysis-worker.js'), '--bundle', '--minify', '--format=iife'])
 worker_name = asset('analysis-worker', 'js', worker_bundle)
@@ -42,6 +49,22 @@ native_registry = json.loads(native_registry_bytes)
 site_settings = json.loads((here.parent.parent / 'data/protection-site.json').read_text())
 require_access = True
 public_registry = json.loads(native_registry_bytes)
+def walk_records(value):
+    if isinstance(value, dict):
+        if isinstance(value.get('id'), str) and isinstance(value.get('premium'), bool):
+            yield value
+        for child in value.values():
+            yield from walk_records(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from walk_records(child)
+
+ground = json.loads((data_root / 'trees.json').read_text())['trees']['ground']
+vehicle_places = {(country, unit['id']): 'tank_premium' if unit['premium'] else 'tank'
+                  for country, tree in ground.items() for unit in walk_records(tree)}
+for vehicle_id, target in public_registry['targets'].items():
+    target['garagePlace'] = vehicle_places[(target['country'], vehicle_id)]
+
 private_targets = {}
 if require_access:
     for vehicle_id, target in public_registry['targets'].items():
@@ -54,7 +77,7 @@ if require_access:
         metadata = json.loads(body)
         assert metadata['plaintextSha256'] == target['dataSha256'] and metadata['resource']['name'] == target['parameterResource'], 'Stale parameter access metadata'
         (private_output / (vehicle_id + '.json')).write_bytes(body)
-wasm_path = Path(sys.argv[8]) if len(sys.argv) > 8 else source.parent / 'private-native-browser/decoder.wasm'
+wasm_path = Path(sys.argv[8])
 wasm_bytes = wasm_path.read_bytes()
 wasm_build = json.loads(wasm_path.with_name('decoder-build.json').read_text())
 wasm_sources = here.parent.parent / 'tools/protection-wasm'
@@ -98,7 +121,7 @@ native_name = asset('native-worker', 'js', ('/*! WASM decoder includes wt-unpack
 injection = output / 'build-inputs.mjs'
 injection.write_text('export const MODEL_ASSETS=' + json.dumps(manifest, separators=(',', ':')) + ';\nexport const NATIVE_REGISTRY=' + json.dumps(public_registry, separators=(',', ':')) + ';\n')
 try:
-    bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--inject:' + str(injection), '--define:PROTECTION_ACCESS_REQUIRED=' + ('true' if require_access else 'false'), '--define:PROTECTION_API_PREFIX=' + json.dumps(os.environ.get('WT_PROTECTION_API_PREFIX', site_settings['apiPrefix'])), '--define:NATIVE_WORKER_FILE=' + json.dumps('./' + native_name), '--define:NATIVE_WASM_FILE=' + json.dumps(wasm_name), '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:GARAGE_ARCHIVE=' + json.dumps(garage_name)])
+    bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--inject:' + str(injection), '--define:PROTECTION_ACCESS_REQUIRED=' + ('true' if require_access else 'false'), '--define:PROTECTION_API_PREFIX=' + json.dumps(os.environ.get('WT_PROTECTION_API_PREFIX', site_settings['apiPrefix'])), '--define:NATIVE_WORKER_FILE=' + json.dumps('./' + native_name), '--define:NATIVE_WASM_FILE=' + json.dumps(wasm_name), '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:GARAGE_ARCHIVES=' + json.dumps(garage_archives)])
 finally:
     injection.unlink(missing_ok=True)
 viewer = asset('viewer', 'js', bundle)

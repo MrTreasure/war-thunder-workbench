@@ -1,5 +1,5 @@
 // Game movement and animation state; vehicle caps are supplied separately from browser steering defaults.
-export const DRIVE_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight']);
+export const DRIVE_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyC']);
 export function createDriveState() {
   return { x: 0, z: 0, yaw: 0, aimYaw: 0, pitch: 0.04, turretYaw: 0, speed: 0, turnRate: 0, gunPitch: 0.04, leftTravel: 0, rightTravel: 0, scope: false, zoomed: false, paused: false, cooldown: 0, shots: 0, hits: 0 };
 }
@@ -68,4 +68,12 @@ export function driveRigFromNodes(nodes) {
   for (const [index, node] of nodes.entries()) if (node.name) classify(index)?.add(node.name);
   const locomotion = nodes.filter(node => /(?:^|_)(?:wheel|roller|sprocket|idler|drive_wheel|track)(?:_|$)/i.test(node.name) && Array.isArray(node.pivot)).map(node=>({name:node.name,pivot:node.pivot}));
   return { turretNodes, gunNodes, turretPivot: pivot(turret), gunPivot: pivot(gun), locomotion };
+}
+
+export function scopeToggleForKey(code, repeat, held) {
+  if (!['ShiftLeft','ShiftRight','KeyV'].includes(code)) return false;
+  if (repeat || held.has(code)) return false;
+  const otherShiftHeld = held.has('ShiftLeft') || held.has('ShiftRight');
+  held.add(code);
+  return code === 'KeyV' || !otherShiftHeld;
 }

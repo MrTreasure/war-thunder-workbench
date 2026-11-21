@@ -1,7 +1,9 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import configuration from "../../data/protection-garage.json" with { type: "json" };
+import premiumGarage from "../../data/protection-garage.json" with { type: "json" };
+import regularGarage from "../../data/protection-garage-regular.json" with { type: "json" };
+const positions = { [regularGarage.place]: regularGarage, [premiumGarage.place]: premiumGarage };
 import { mirrorZ, transformPoint } from "./geometry.mjs";
 
 export function garagePlacement(nodes) {
@@ -40,16 +42,17 @@ export async function verifyGarageTextures(loaded) {
   }
 }
 
-export async function decodeGarage(files, floorY, supportPoints) {
+export async function decodeGarage(files, floorY, supportPoints, place) {
   const bytes = files["garage.glb"];
   if (!bytes) throw Error("车库资源不完整");
   const loaded = await createGarageLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), "");
   await verifyGarageTextures(loaded);
   const root = loaded.scene;
-  return positionGarage(root, floorY, supportPoints);
+  return positionGarage(root, floorY, supportPoints, place);
 }
 
-export async function positionGarage(root, floorY, supportPoints = [[0, 0, 0]]) {
+export async function positionGarage(root, floorY, supportPoints = [[0, 0, 0]], place = premiumGarage.place) {
+  const configuration = positions[place];
   root.updateMatrixWorld(true);
   const [x, y, z] = configuration.anchor;
   const supports = supportPoints.map(point => {

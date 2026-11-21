@@ -80,3 +80,10 @@ test('pivot turning counter-rotates tracks and pause freezes running-gear travel
   const state=createDriveState();stepDrive(state,{left:true},.05);assert.ok(state.leftTravel<0);assert.ok(state.rightTravel>0);
   const before=[state.leftTravel,state.rightTravel];state.paused=true;stepDrive(state,{forward:true,right:true},.05);assert.deepEqual([state.leftTravel,state.rightTravel],before);
 });
+
+test('Shift scope is a single toggle per press and dual-Shift chord does not bounce',async()=>{
+  const {scopeToggleForKey}=await import('../../previews/protection-result/test-drive-model.mjs');const held=new Set();
+  assert.equal(scopeToggleForKey('ShiftLeft',false,held),true);assert.equal(scopeToggleForKey('ShiftLeft',true,held),false);assert.equal(scopeToggleForKey('ShiftLeft',false,held),false);
+  assert.equal(scopeToggleForKey('ShiftRight',false,held),false);held.delete('ShiftLeft');held.delete('ShiftRight');assert.equal(scopeToggleForKey('ShiftRight',false,held),true);
+  held.clear();assert.equal(scopeToggleForKey('ShiftLeft',false,held),true);assert.equal(scopeToggleForKey('KeyC',false,held),false);
+});

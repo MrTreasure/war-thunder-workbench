@@ -4,7 +4,7 @@ import styles from './test-drive-style.mjs';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {inferTrackUvMotion} from './test-drive-tracks.mjs';
 import {createDriveAudio} from './test-drive-audio.mjs';
-import { createDriveState, stepDrive, lookDrive, classifyDriveNode, DRIVE_KEYS } from './test-drive-model.mjs';
+import { createDriveState, stepDrive, lookDrive, classifyDriveNode, DRIVE_KEYS, scopeToggleForKey } from './test-drive-model.mjs';
 export { driveRigFromNodes } from './test-drive-model.mjs';
 
 /** Consumes a dedicated unbatched vehicle root and its geometries; materials/textures remain borrowed.
@@ -99,7 +99,7 @@ function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollbac
   const shell = document.createElement('dialog'); shell.className = 'wt-test-drive'; shell.setAttribute('aria-label','T-80UD 娱乐试驾');rollback.push(()=>{if(shell.open)shell.close();shell.remove();});
   const style = document.createElement('style'); style.textContent = styles; shell.append(style);
   const hud = document.createElement('div'); hud.className = 'wt-drive-hud';
-  hud.innerHTML = `<div class="wt-drive-top"><div class="wt-drive-title"><small>ARCADE · TEST DRIVE</small>T-80UD / 试驾场</div><div class="wt-drive-actions"><button data-action="scope" aria-pressed="false">炮镜 V</button><button data-action="zoom" aria-pressed="false">变焦</button><button data-action="sound" aria-pressed="false">声音：关</button><button data-action="reset">重置 R</button><button data-action="pause">暂停 Esc</button><button data-action="exit">退出</button></div></div><div class="wt-drive-reticle" aria-hidden="true"></div><div class="wt-drive-status" role="status">点击场景开始 · 拖动鼠标观察 · V 切换炮镜</div><div class="wt-drive-bottom"><div class="wt-drive-readout"></div><div class="wt-drive-note">WASD 移动 · 拖动/锁定鼠标观察 · 按住 Shift 自由观察<br>空格开火 · V 炮镜 · R 重置 · Esc 暂停<br>游戏参数参考 Wiki RB 完全体 · 转向/加速为网页调参<br>原创合成声音，非游戏原声 · 炮镜为游戏视觉</div></div>`;
+  hud.innerHTML = `<div class="wt-drive-top"><div class="wt-drive-title"><small>ARCADE · TEST DRIVE</small>T-80UD / 试驾场</div><div class="wt-drive-actions"><button data-action="scope" aria-pressed="false">炮镜 Shift</button><button data-action="zoom" aria-pressed="false">变焦</button><button data-action="sound" aria-pressed="false">声音：关</button><button data-action="reset">重置 R</button><button data-action="pause">暂停 Esc</button><button data-action="exit">退出</button></div></div><div class="wt-drive-reticle" aria-hidden="true"></div><div class="wt-drive-status" role="status">移动鼠标瞄准 · 双击锁定鼠标 · Shift 切换炮镜</div><div class="wt-drive-bottom"><div class="wt-drive-readout"></div><div class="wt-drive-note">WASD 移动 · 移动鼠标转动炮塔 · 按住 C 自由观察<br>空格开火 · Shift 炮镜 · R 重置 · Esc 暂停<br>游戏参数参考 Wiki RB 完全体 · 转向/加速为网页调参<br>原创合成声音，非游戏原声 · 炮镜为游戏视觉</div></div>`;
   const scopeMask = document.createElement('div'); scopeMask.className = 'wt-drive-scope'; scopeMask.setAttribute('aria-hidden','true');scopeMask.innerHTML='<div class="wt-drive-optic"><i></i><b></b><span>OPTIC · GAME VIEW</span></div>';
   const touch = document.createElement('div'); touch.className = 'wt-drive-touch';
   touch.innerHTML = '<div class="wt-drive-pad" role="group" aria-label="拖动摇杆移动"></div><button class="wt-drive-fire" aria-label="游戏开火">开火</button><button class="wt-drive-touch-scope">炮镜</button>';
@@ -109,7 +109,7 @@ function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollbac
   rollback.push(()=>actorRig.dispose());
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x53665b); renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  const canvas = renderer.domElement; canvas.tabIndex = 0; canvas.setAttribute('aria-label','试驾游戏画面，WASD 移动，空格开火，V 炮镜，Escape 暂停'); shell.prepend(canvas);
+  const canvas = renderer.domElement; canvas.tabIndex = 0; canvas.setAttribute('aria-label','试驾游戏画面，WASD 移动，空格开火，Shift 炮镜，Escape 暂停'); shell.prepend(canvas);
   const scene = new THREE.Scene();
   const room=new RoomEnvironment();let pmrem,environment;
   try{pmrem=new THREE.PMREMGenerator(renderer);environment=pmrem.fromScene(room,.04);}finally{room.dispose();pmrem?.dispose();}
@@ -156,7 +156,7 @@ function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollbac
   function note(text) { status.textContent=text; }
   function clearInput() { keys.clear(); for(const id of pointers.keys()){try{if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);}catch{}} pointers.clear(); if(pad){try{padElement.releasePointerCapture(pad.id);}catch{}} pad=null; freeYaw=0; freePitch=0; }
   function exitLock() { if(document.pointerLockElement===canvas) document.exitPointerLock(); }
-  function pause(value=true) { state.paused=value; clearInput(); if(value) exitLock(); pauseButton.textContent=value?'继续':'暂停 Esc'; note(value?'已暂停 · 点击继续':'WASD 移动 · 空格开火 · V 炮镜'); audio?.setActive(!value&&!muted); }
+  function pause(value=true) { state.paused=value; clearInput(); if(value) exitLock(); pauseButton.textContent=value?'继续':'暂停 Esc'; note(value?'已暂停 · 点击继续':'WASD 移动 · 空格开火 · Shift 炮镜'); audio?.setActive(!value&&!muted); }
   function setScope() { requestFrame = true; state.scope=!state.scope; shell.dataset.scope=String(state.scope); scopeButton.setAttribute('aria-pressed',String(state.scope)); }
   function sound() {
     muted=!muted;
@@ -179,15 +179,15 @@ function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollbac
   listen(hud,'click',event=>{const action=event.target.closest('[data-action]')?.dataset.action;if(action==='exit') { dispose(); onExit(); } if(action==='reset') reset(); if(action==='scope') setScope(); if(action==='zoom'){state.zoomed=!state.zoomed;event.target.setAttribute('aria-pressed',String(state.zoomed));requestFrame=true;} if(action==='pause') pause(!state.paused); if(action==='sound') sound(); if(action && action!=='exit' && !state.paused)canvas.focus();});
   listen(touch.querySelector('.wt-drive-fire'),'pointerdown',event=>{event.preventDefault();fire();});
   listen(touch.querySelector('.wt-drive-touch-scope'),'click',setScope);
-  listen(canvas,'dblclick',()=>{if(!state.paused) {try {canvas.requestPointerLock?.()?.catch(()=>note('鼠标锁定不可用，可拖动画面观察'));} catch {note('可拖动画面观察');}}});
+  listen(canvas,'dblclick',()=>{if(!state.paused) {try {canvas.requestPointerLock?.()?.catch(()=>note('鼠标锁定不可用，仍可移动鼠标瞄准'));} catch {note('移动鼠标瞄准');}}});
   listen(canvas,'pointerdown',event=>{ if(event.button!==0)return; if(state.paused) {pause(false);return;} canvas.focus(); if(document.pointerLockElement===canvas){fire();return;} canvas.setPointerCapture(event.pointerId); pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY}); });
   listen(canvas,'pointermove',event=>{
     if(state.paused)return;
     const point=pointers.get(event.pointerId), locked=document.pointerLockElement===canvas;
-    if(!locked && !point)return;
-    const dx=locked?event.movementX:event.clientX-point.x, dy=locked?event.movementY:event.clientY-point.y;
+    if(!locked && !point && event.pointerType!=='mouse')return;
+    const dx=locked||!point?event.movementX:event.clientX-point.x, dy=locked||!point?event.movementY:event.clientY-point.y;
     if(point){point.x=event.clientX;point.y=event.clientY;}
-    if(keys.has('ShiftLeft')||keys.has('ShiftRight')) {freeYaw-=dx*.003;freePitch=Math.max(-.3,Math.min(.8,freePitch+dy*.003));}
+    if(keys.has('KeyC')) {freeYaw-=dx*.003;freePitch=Math.max(-.3,Math.min(.8,freePitch+dy*.003));}
     else lookDrive(state,dx,dy,state.scope?.0012:.003);
   });
   listen(canvas,'pointerup',event=>{const point=pointers.get(event.pointerId);pointers.delete(event.pointerId);if(point && event.pointerType==='mouse' && Math.hypot(event.clientX-point.startX,event.clientY-point.startY)<5)fire();});
@@ -199,10 +199,11 @@ function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollbac
   listen(window,'keydown',event=>{
     if(event.target instanceof Element && event.target.closest('button,input,select,textarea'))return;
     if(!shell.contains(document.activeElement) && document.pointerLockElement!==canvas)return;
+    if(['ShiftLeft','ShiftRight','KeyV'].includes(event.code)){event.preventDefault();if(scopeToggleForKey(event.code,event.repeat,keys))setScope();return;}
     if(DRIVE_KEYS.has(event.code)){event.preventDefault();keys.add(event.code);return;}
     if(event.repeat)return;
     if(['Space','KeyV','KeyR','Escape'].includes(event.code))event.preventDefault();
-    if(event.code==='Space')fire();if(event.code==='KeyV')setScope();if(event.code==='KeyR')reset();if(event.code==='Escape')pause(!state.paused);
+    if(event.code==='Space')fire();if(event.code==='KeyR')reset();if(event.code==='Escape')pause(!state.paused);
   });
   listen(shell, 'cancel', event => { event.preventDefault(); pause(!state.paused); });
   listen(window,'keyup',event=>keys.delete(event.code));
@@ -217,7 +218,7 @@ function mountTestDrive({ host, vehicle, rig, tuning, onExit = () => {}, rollbac
     const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
     stepDrive(state,{forward:keys.has('KeyW')||(pad?.dy<-.2),reverse:keys.has('KeyS')||(pad?.dy>.2),left:keys.has('KeyA')||(pad?.dx<-.2),right:keys.has('KeyD')||(pad?.dx>.2)},dt,tuning);
     actorRig.actor.visible=!state.scope;actorRig.actor.position.set(state.x,0,state.z);actorRig.actor.rotation.y=state.yaw;actorRig.turret.rotation.y=state.turretYaw;actorRig.gun.rotation.z=-state.gunPitch;actorRig.animate(state);
-    if(!(keys.has('ShiftLeft')||keys.has('ShiftRight'))) {const k=1-Math.exp(-dt*7);freeYaw*=1-k;freePitch*=1-k;}
+    if(!(keys.has('KeyC'))) {const k=1-Math.exp(-dt*7);freeYaw*=1-k;freePitch*=1-k;}
     const yaw=state.scope?state.yaw+state.turretYaw:state.aimYaw+freeYaw,pitch=state.scope?state.gunPitch:state.pitch+freePitch;
     direction.set(Math.sin(yaw)*Math.cos(pitch),-Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
     focus.set(state.x,2,state.z);

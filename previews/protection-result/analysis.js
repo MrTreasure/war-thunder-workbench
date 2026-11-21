@@ -179,8 +179,12 @@ export function attachAnalysis({
     mapOn = false,
     mapRevision = 0,
     mapConditionKey = null,
-    mapHasResult = false,
+    mapPending = false,
+    mapPercent = 0,
+    mapFailed = false,
+    mapResult = null,
     mapBuffer = null,
+    mapActive = false,
     gesture = null,
     requests = new Map();
   const pointers = new Set();
@@ -334,8 +338,9 @@ export function attachAnalysis({
   function clearMap() {
     clearTimeout(mapTimer);
     mapRevision++;
-    mapBuffer = null;
-    mapHasResult = false;
+    mapPending = mapFailed = false;
+    mapPercent = 0;
+    mapResult = mapBuffer = null;
     worker?.postMessage({ type: "cancel", scope: "map" });
     visuals.setMapVisible(false);
   }
@@ -363,20 +368,33 @@ export function attachAnalysis({
     if (ready && worker && valid())
       worker.postMessage({ type: "power", id: latestPower, shell: select.value, distance: distance.valueAsNumber });
   }
+  function updateMapStatus() {
+    progress.textContent = !mapOn ? mapIdle : !mapConditionKey ? "请选择可计算的弹药和有效距离"
+      : mapResult ? mapSummary() : mapFailed ? "分布计算失败，重新打开可重试"
+      : mapPending ? `正面防御分布计算中 · ${mapPercent}%` : "等待计算正面防御分布…";
+  }
   function generateMap() {
     clearTimeout(mapTimer);
-    if (!mapOn || !ready || !valid()) return;
-    progress.textContent = "正面防御分布计算中 · 0%";
+    if (!mapActive || !ready || !mapConditionKey || mapPending || mapResult || mapFailed) return;
+    mapPending = true;
+    updateMapStatus();
     worker.postMessage({ type: "map", revision: mapRevision, shell: select.value, distance: distance.valueAsNumber });
+  }
+  function displayMap() {
+    if (!mapOn || !mapResult) return;
+    if (!mapResult.uploaded) {
+      visuals.updateMap(mapResult.texels, mapResult.frame);
+      mapResult.uploaded = true;
+    }
+    visuals.setMapVisible(true);
   }
   function syncMapConditions() {
     const key = valid() ? JSON.stringify([select.value, distance.valueAsNumber]) : null;
     if (key === mapConditionKey) return;
     mapConditionKey = key;
     clearMap();
-    if (!mapOn) return;
-    progress.textContent = key ? "射击条件已更新，等待计算…" : "请选择可计算的弹药和有效距离";
-    if (key) mapTimer = setTimeout(generateMap, 250);
+    updateMapStatus();
+    if (key && mapActive) mapTimer = setTimeout(generateMap, 250);
   }
   function request(x, y, shot = false) {
     if (shot && !simulation) return;
@@ -685,22 +703,27 @@ export function attachAnalysis({
         return;
       }
       if (payload.type === "map") {
-        if (!mapOn || payload.revision !== mapRevision) return;
+        if (!mapPending || payload.revision !== mapRevision) return;
         const { frame } = payload;
         if (payload.row === 0) mapBuffer = new Uint8Array(frame.width * frame.height * 4);
         if (!mapBuffer) return;
         mapBuffer.set(payload.texels, payload.row * frame.width * 4);
-        const done = payload.completed === frame.height;
-        progress.textContent = done
-          ? mapSummary()
-          : `正面防御分布计算中 · ${Math.round((payload.completed / frame.height) * 100)}%`;
-        if (done) { visuals.updateMap(mapBuffer, frame); mapBuffer = null; mapHasResult = true; }
+        mapPercent = Math.round((payload.completed / frame.height) * 100);
+        if (payload.completed === frame.height) {
+          mapResult = { texels: mapBuffer, frame, uploaded: false };
+          mapBuffer = null;
+          mapPending = false;
+          displayMap();
+        }
+        if (mapOn) updateMapStatus();
         return;
       }
       if (payload.type === "error" && payload.request === "map") {
         if (payload.revision !== mapRevision) return;
-        progress.textContent = "分布计算失败，可关闭后重试";
-        clearMap();
+        mapBuffer = null;
+        mapPending = false;
+        mapFailed = true;
+        if (mapOn) updateMapStatus();
         return;
       }
       if (payload.revision !== revision) return;
@@ -783,18 +806,16 @@ export function attachAnalysis({
   mapButton.onclick = () => {
     mapOn = !mapOn;
     mapButton.setAttribute("aria-pressed", String(mapOn));
-    if (!mapOn) {
-      if (mapHasResult) visuals.setMapVisible(false);
-      else clearMap();
+    if (mapOn) {
+      setMode("exterior");
+      if (mapFailed) clearMap();
+      displayMap();
+      generateMap();
+    } else {
+      visuals.setMapVisible(false);
       mapButton.disabled = !data.shells.some(shell => shell.id === select.value && shell.penetrationTable.length);
-      progress.textContent = mapIdle;
-      return;
     }
-    setMode("exterior");
-    mapConditionKey = valid() ? JSON.stringify([select.value, distance.valueAsNumber]) : null;
-    if (mapHasResult) { visuals.setMapVisible(true); progress.textContent = mapSummary(); }
-    else if (mapConditionKey) generateMap();
-    else progress.textContent = "请选择可计算的弹药和有效距离";
+    updateMapStatus();
   };
   viewMode.onchange = () => setMode(viewMode.value);
   $("#view-shot").onclick = () => {
@@ -934,10 +955,13 @@ export function attachAnalysis({
   });
   renderPower();
   return {
-    renderState: () => ({ mode: viewMode.value, map: mapOn && viewMode.value === "exterior" }),
+    renderState: () => ({ mode: viewMode.value, map: mapOn && Boolean(mapResult) && viewMode.value === "exterior" }),
     whenReady,
     activate() {
       host.inert = false;
+      mapActive = true;
+      syncMapConditions();
+      generateMap();
     },
     async warmup(render, renderEffects) {
       for (const mode of ["armor", "internal", "exterior"]) {
