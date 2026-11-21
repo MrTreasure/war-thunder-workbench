@@ -67,24 +67,18 @@ test("analysis worker serves real model hits and cancellable map requests in a s
   assert(hit.first);
   assert(hit.analysis.layers.length);
   assert.equal(hit.revision, 1);
-  pending = wait((m) => m.type === "map");
+  pending = wait((m) => m.type === "map" && m.texels.some((v, index) => index % 4 === 0 && v > 0));
   worker.postMessage({
     type: "map",
     revision: 2,
-    width: 16,
-    height: 20,
     shell: "120mm_dm23",
     distance: 500,
-    criterion: "entry",
-    origin: [15, 1, 0],
-    corner: [-1, 0.1, -0.1],
-    dx: [0, 0, 0.2],
-    dy: [0, -0.2, 0],
   });
   const map = await pending;
-  assert.equal(map.pixels.length, map.width * map.count * 4);
-  assert(map.pixels.some((v) => v > 0));
-  worker.postMessage({ type: "cancel" });
+  assert.equal(map.texels.length, map.frame.width * (map.completed - map.row) * 4);
+  assert(map.frame.width * map.frame.height <= 20000);
+  assert(map.completed < map.frame.height);
+  worker.postMessage({ type: "cancel", scope: "map" });
   pending = wait((m) => m.type === "hit" && m.id === 3);
   worker.postMessage({
     type: "hit",
@@ -98,4 +92,5 @@ test("analysis worker serves real model hits and cancellable map requests in a s
   });
   await pending;
   assert(!messages.some((m) => m.type === "error"));
+  assert(!messages.some((m) => m.type === "map" && m.completed === m.frame.height));
 });
