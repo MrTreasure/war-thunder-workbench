@@ -52,7 +52,9 @@ export function attachLoadingProgress(manifest, names) {
     const s = model.snapshot();
     element("title").textContent = `整体任务进度 ${s.percent}% · 资源就绪 ${s.ready} / ${s.count}`;
     panel.querySelector("progress").value = s.percent;
-    const meter = document.querySelector("#loading-meter"); meter.max = 100; meter.value = s.percent;
+    const meter = document.querySelector("#loading-meter"); meter.max = 100;
+    if (s.percent || s.warning) meter.value = s.percent;
+    else meter.removeAttribute("value");
     element("stage").textContent = s.warning || s.current;
     element("bytes").textContent = `资源进度 ${s.resourcePercent}% · ${mib(s.loaded)} / ${mib(s.total)}（含缓存与跳过）`;
     element("speed").textContent = `已下载 ${mib(s.transferred)} · ${s.speed > 1024 ? mib(s.speed) + "/s" : "0 MiB/s"} · 缓存 ${s.cached} 项${s.skipped ? ` · 免下载 ${s.skipped} 项` : ""}`;

@@ -24,7 +24,7 @@ export function TankWeakpoints() {
   } | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [height, setHeight] = useState(1000);
-  const [entry, setEntry] = useState<{ key: string; vehicleId: string } | null>(null);
+  const [entry, setEntry] = useState<{ key: string; vehicleId: string; requestId: string } | null>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const requestKey = `${identity || "guest"}:${account.identityVersion}:${attempt}`;
   const analysisVehicle = entry?.key === requestKey ? entry.vehicleId : null;
@@ -59,8 +59,13 @@ export function TankWeakpoints() {
   useEffect(() => {
     const listener = (event: MessageEvent) => {
       if (event.origin !== location.origin || event.source !== frame.current?.contentWindow) return;
-      if (event.data?.type === "wt-protection-request" && payload?.models.some(model => model.id === event.data.vehicleId))
-        setEntry({ key: requestKey, vehicleId: event.data.vehicleId });
+      if (event.data?.type === "wt-protection-request") {
+        const { vehicleId, requestId } = event.data;
+        if (typeof requestId !== "string" || !/^[a-f0-9-]{36}$/.test(requestId)) return;
+        if (payload?.models.some((model) => model.id === vehicleId))
+          setEntry((current) => current?.key === requestKey ? current : { key: requestKey, vehicleId, requestId });
+        else frame.current?.contentWindow?.postMessage({ type: "wt-protection-settled", requestId }, location.origin);
+      }
       if (event.data?.type === "wt-weakpoints-ready" && payload)
         frame.current?.contentWindow?.postMessage(
           { type: "wt-weakpoints-data", payload },
@@ -69,8 +74,13 @@ export function TankWeakpoints() {
       if (event.data?.type === "wt-weakpoints-height" && Number.isFinite(event.data.height))
         setHeight(Math.max(500, Math.min(24000, event.data.height)));
     };
+    const restore = (event: PageTransitionEvent) => { if (event.persisted) setEntry(null); };
     window.addEventListener("message", listener);
-    return () => window.removeEventListener("message", listener);
+    window.addEventListener("pageshow", restore);
+    return () => {
+      window.removeEventListener("message", listener);
+      window.removeEventListener("pageshow", restore);
+    };
   }, [payload, requestKey]);
   if (!allowed && account.initializing) return <LoadingStatus label="正在检查访问权限…" />;
   if (!allowed)
@@ -105,7 +115,16 @@ export function TankWeakpoints() {
   return (
     <>
       {library}
-      {analysisVehicle && <ProtectionAnalysisEntry key={`${identity}:${analysisVehicle}`} vehicleId={analysisVehicle} close={() => setEntry(null)} />}
+      {analysisVehicle && entry && (
+        <ProtectionAnalysisEntry
+          key={`${identity}:${entry.requestId}`}
+          vehicleId={analysisVehicle}
+          close={() => {
+            frame.current?.contentWindow?.postMessage({ type: "wt-protection-settled", requestId: entry.requestId }, location.origin);
+            setEntry(null);
+          }}
+        />
+      )}
       <iframe
         key={requestKey}
         className="tank-weakpoints-frame"

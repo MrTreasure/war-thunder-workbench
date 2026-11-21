@@ -15,6 +15,28 @@ let searchQuery = "";
 let composing = false;
 let imageLoadTimer;
 let imageLoadGeneration = 0;
+let analysisRequest;
+const analysisParentOrigin = document.documentElement.dataset.wtParentOrigin || location.origin;
+function updateAnalysisButton() {
+  const button = $("protection-analysis-entry"), model = SAMPLE.models[selected];
+  if (!button || !model) return;
+  const checking = analysisRequest?.vehicleId === model.id;
+  button.disabled = Boolean(analysisRequest);
+  button.setAttribute("aria-busy", String(checking));
+  button.querySelector(".analysis-entry-label").textContent = checking ? "正在打开击毁分析…" : "击毁分析 →";
+  button.setAttribute("aria-label", checking ? `正在打开${model.name}击毁分析` : `进入${model.name}击毁分析`);
+}
+window.addEventListener("message", (event) => {
+  if (event.origin !== analysisParentOrigin || event.source !== window.parent ||
+      event.data?.type !== "wt-protection-settled" || event.data.requestId !== analysisRequest?.requestId) return;
+  analysisRequest = undefined;
+  updateAnalysisButton();
+});
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted) return;
+  analysisRequest = undefined;
+  updateAnalysisButton();
+});
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -150,13 +172,21 @@ function render() {
   if (!model) return;
   let analysisButton = document.getElementById("protection-analysis-entry");
   if (!analysisButton) {
-    analysisButton = element("button", "击毁分析 →", "protection-analysis-entry");
+    analysisButton = element("button", undefined, "protection-analysis-entry");
+    const spinner = element("span", undefined, "analysis-entry-spinner");
+    spinner.setAttribute("aria-hidden", "true");
+    analysisButton.append(spinner, element("span", undefined, "analysis-entry-label"));
     analysisButton.id = "protection-analysis-entry";
     analysisButton.type = "button";
     $("current-vehicle-card").after(analysisButton);
   }
-  analysisButton.onclick = () => window.parent.postMessage({ type: "wt-protection-request", vehicleId: model.id }, document.documentElement.dataset.wtParentOrigin || location.origin);
-  analysisButton.setAttribute("aria-label", `进入${model.name}击毁分析`);
+  analysisButton.onclick = () => {
+    if (analysisRequest || window.parent === window) return;
+    analysisRequest = { vehicleId: model.id, requestId: crypto.randomUUID() };
+    updateAnalysisButton();
+    window.parent.postMessage({ type: "wt-protection-request", ...analysisRequest }, analysisParentOrigin);
+  };
+  updateAnalysisButton();
   const cardHost = $("current-vehicle-card");
   if (cardHost.dataset.vehicle !== model.id) {
     // This markup is produced by the shared VehicleTile from canonical data at build time.

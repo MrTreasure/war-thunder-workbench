@@ -30,8 +30,6 @@ const selectedTarget = registry.targets[targetId];
 document.querySelector("header h1").textContent = `防护分析 — ${selectedTarget.name}`;
 document.querySelector("header p").remove();
 document.title = `${selectedTarget.name} · 防护分析`;
-document.querySelector("#poster").src = `https://static.encyclopedia.warthunder.com/images/${targetId}.png`;
-document.querySelector("#poster").alt = `${selectedTarget.name}，正在载入交互模型`;
 document.querySelector("footer > a").href = selectedTarget.data.display.wikiUrl;
 
 const stage = document.querySelector("#stage");
@@ -454,5 +452,4 @@ boot().catch(error => {
   link.href = "https://render.mrtreasure.cc/war-thunder-trees/#/weakpoints"; link.className = "analysis-login-link";
   document.querySelector("#model-loading").append(link);
   document.querySelector("#loading-meter").hidden = true;
-  document.querySelector("#poster").hidden = true;
 });

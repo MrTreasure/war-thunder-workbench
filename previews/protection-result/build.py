@@ -70,11 +70,16 @@ wasm_name = asset('native-decoder', 'wasm', wasm_bytes)
 manifest[wasm_name] = {'size': len(wasm_bytes), 'sha256': hashlib.sha256(wasm_bytes).hexdigest(), 'label': '原始资源 WASM 解码器', 'contents': 'GRP、DDSx、碰撞与材质解析'}
 manifest.update(native_registry['resources'])
 native_client = os.environ.get('WT_NATIVE_CLIENT')
-if not native_client:
-    raise RuntimeError('WT_NATIVE_CLIENT is required to publish verified raw resource slices')
+existing_resources = os.environ.get('WT_NATIVE_RESOURCES')
+if bool(native_client) == bool(existing_resources):
+    raise RuntimeError('Specify WT_NATIVE_CLIENT or WT_NATIVE_RESOURCES for verified resource slices')
 (output / 'resources').mkdir(exist_ok=True)
 for name, resource in native_registry['resources'].items():
-    if resource.get('kind') == 'parameters':
+    destination = output / 'resources' / name
+    if existing_resources:
+        existing = Path(existing_resources) / name
+        payload = existing.read_bytes()
+    elif resource.get('kind') == 'parameters':
         payload = (here.parent.parent / 'artifacts/private-native-browser/encrypted-parameters' / name).read_bytes()
     else:
         with (Path(native_client) / resource['path']).open('rb') as raw:
@@ -82,7 +87,10 @@ for name, resource in native_registry['resources'].items():
             payload = raw.read(resource['size'])
     assert len(payload) == resource['size'] and hashlib.sha256(payload).hexdigest() == resource['sha256'], 'Original resource changed: ' + name
     assert len(payload) <= 25 * 1024 * 1024
-    (output / 'resources' / name).write_bytes(payload)
+    if existing_resources and not destination.exists() and existing.stat().st_dev == destination.parent.stat().st_dev:
+        destination.hardlink_to(existing)
+    elif not destination.exists() or not existing_resources or not destination.samefile(existing):
+        destination.write_bytes(payload)
     emitted.append('resources/' + name)
 license_text = (here.parent.parent / 'tools/protection-wasm/vendor/LICENSE-MIT').read_text()
 native_bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'native-worker.js'), '--bundle', '--minify', '--format=iife'])
@@ -102,6 +110,9 @@ if require_access:
 font = asset('font', 'ttf', (here.parent.parent / 'src/assets/FiraSansCondensed-Regular.ttf').read_bytes())
 html = html.replace('<style>', '<style>@font-face{font-family:"Fira Sans Condensed";src:url("./' + font + '") format("truetype");font-display:swap}')
 html = re.sub(r'<style>(.*?)</style>', lambda match: '<link rel="stylesheet" href="./' + asset('panel','css',match[1].encode()) + '">', html, flags=re.S)
+poster_script = (here / 'loading-poster.js').read_text().replace('__TARGET_IDS__', json.dumps(list(native_registry['targets']), separators=(',', ':'))).replace('__DEFAULT_TARGET_ID__', json.dumps(default_target['id']))
+poster_asset = asset('loading-poster', 'js', poster_script.encode())
+html = html.replace('</head>', f'<script defer src="./{poster_asset}"></script></head>')
 html = re.sub(r'<script(?: id="logic")?>(.*?)</script>', lambda match: '<script defer src="./' + asset('panel','js',match[1].encode()) + '"></script>', html, flags=re.S)
 (output / 'index.html').write_text(html.replace('</html>', f'<script defer src="./{viewer}"></script></html>'))
 emitted.append('index.html')

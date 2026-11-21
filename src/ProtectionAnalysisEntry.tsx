@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { LoadingStatus } from "./components/LoadingStatus";
 import { GoldAcquisitionDialog } from "./GoldAcquisitionDialog";
 import { Modal } from "./Modal";
 import { statsRequest, StatsError } from "./player-stats-api";
@@ -78,7 +77,7 @@ export function ProtectionAnalysisEntry({ vehicleId, close }: { vehicleId: strin
     });
     return () => { active = false; };
   }, [identity, vehicleId, route, attempt]);
-  if (!failure || failure.attempt !== attempt) return <LoadingStatus label="正在检查该载具的今日权限…" inline />;
+  if (!failure || failure.attempt !== attempt) return null;
   if (acquisitionOpen) return <GoldAcquisitionDialog close={() => setAcquisitionOpen(false)} />;
   return <Modal title={failure.insufficient ? "查询点不足" : "暂时无法进入分析"} close={close} className="wt-query-credit-dialog">
     <p role="alert">{failure.message}</p>
