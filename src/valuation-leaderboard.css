@@ -19,24 +19,6 @@
   line-height: 1.5;
   text-align: right;
 }
-.wt-valuation-own-position {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  padding: 14px 16px;
-  margin-bottom: 18px;
-  border: 1px solid var(--wt-line);
-  background: var(--wt-panel);
-  font-variant-numeric: tabular-nums;
-}
-.wt-valuation-own-position > strong {
-  color: var(--wt-gold);
-  font-size: 20px;
-}
-.wt-valuation-own-position > button {
-  margin-left: auto;
-}
 .wt-valuation-tabs-row {
   display: flex;
   align-items: center;
@@ -50,73 +32,17 @@
   border-bottom: 0;
   margin-bottom: 0;
 }
-.wt-valuation-board-dialog {
-  width: min(1080px, calc(100vw - 24px));
-}
-.wt-valuation-board-summary {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  margin: 0 0 18px;
-}
-.wt-valuation-board-summary > strong {
-  color: var(--wt-gold);
-  font-size: 28px;
-}
-.wt-valuation-board-summary > button {
-  margin-left: auto;
-}
-.wt-valuation-board-scroll {
-  overflow: auto;
-  max-width: 100%;
-}
-.wt-valuation-board-scroll table {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-.wt-valuation-board-scroll :is(td, th) {
-  padding: 14px 12px;
-  border-bottom: 1px solid var(--wt-line);
-  text-align: left;
-}
-.wt-valuation-board-scroll th {
-  color: var(--wt-muted);
-  font-weight: 500;
-}
-.wt-valuation-board-scroll th[scope="row"] {
-  color: var(--wt-ink);
-  overflow-wrap: anywhere;
-  min-width: 100px;
-}
-.wt-valuation-board-filters,
-.wt-valuation-board-actions {
-  display: flex;
-  gap: 12px;
+.wt-valuation-entry-link,
+.wt-record-account > .wt-valuation-entry-link {
+  display: inline-flex;
+  min-height: 44px;
   align-items: center;
-  flex-wrap: wrap;
-  margin: 16px 0;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--wt-gold);
 }
-.wt-valuation-board-filters > input {
-  min-width: 0;
-  flex: 1;
-}
-.wt-valuation-board-vehicles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
-  gap: 16px;
-}
-.wt-valuation-board-vehicles > div {
-  min-width: 0;
-}
-.wt-valuation-board-vehicles .vehicle {
-  width: 100%;
-}
-.wt-valuation-board-vehicles small {
-  display: block;
-  margin-top: 5px;
-  color: var(--wt-muted);
+.wt-valuation-entry-link:hover {
+  text-decoration: underline;
 }
 /* finesse · component: leaderboard consent · register=product · tokens: inherited */
 .calculator.wt-valuation-join-dialog {
@@ -257,133 +183,4 @@
   .wt-valuation-join {
     padding-bottom: 8px;
   }
-  .wt-valuation-board-filters {
-    align-items: stretch;
-  }
-  .wt-valuation-board-filters > input {
-    flex-basis: 100%;
-    font-size: 16px;
-  }
-  .wt-valuation-board-scroll :is(td, th) {
-    padding: 12px 8px;
-    white-space: nowrap;
-  }
-  .wt-valuation-board-actions button {
-    min-height: 44px;
-  }
-}
-
-/* Content-sized ranking surfaces and explicit vehicle groups. */
-.calculator.wt-valuation-board-dialog,
-.calculator.wt-valuation-dialog.is-showing-ranking {
-  height: fit-content;
-  max-height: calc(100dvh - 32px);
-  overflow-y: auto;
-}
-.calculator.wt-valuation-board-dialog[open] {
-  display: block;
-}
-.calculator.wt-valuation-board-dialog > .calc-header,
-.calculator.wt-valuation-dialog.is-showing-ranking > .calc-header {
-  position: sticky;
-  top: 0;
-  z-index: 4;
-}
-.wt-valuation-board-dialog > .wt-valuation-board-content {
-  padding: 20px 24px;
-}
-.wt-valuation-dialog [id$="-leaderboard-panel"] {
-  padding: 0 22px 20px;
-}
-.wt-valuation-board-content .wt-valuation-own-position {
-  gap: 10px 16px;
-  padding: 10px 0 14px;
-  margin: 0 0 18px;
-  border: 0;
-  border-bottom: 1px solid var(--wt-line);
-  background: transparent;
-  font-size: 13px;
-}
-.wt-valuation-board-content .wt-valuation-own-position > strong {
-  font-size: 18px;
-}
-.wt-valuation-rank-heading,
-.wt-valuation-rank-list > li {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 150px 72px;
-  gap: 18px;
-  align-items: center;
-}
-.wt-valuation-rank-heading {
-  padding: 0 0 10px;
-  color: var(--wt-muted);
-  font-size: 12px;
-  border-bottom: 1px solid var(--wt-line);
-}
-.wt-valuation-rank-heading > span:nth-child(3) {
-  text-align: right;
-}
-.wt-valuation-rank-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.wt-valuation-rank-list > li {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--wt-line);
-}
-.wt-valuation-place {
-  font-size: 18px;
-  font-variant-numeric: tabular-nums;
-  color: var(--wt-muted);
-}
-.wt-valuation-rank-list > li[data-podium="true"] .wt-valuation-place {
-  color: var(--wt-gold);
-}
-.wt-valuation-rank-player {
-  min-width: 0;
-}
-.wt-valuation-rank-player > strong {
-  font-size: 15px;
-  overflow-wrap: anywhere;
-}
-.wt-valuation-rank-inventory {
-  display: flex;
-  gap: 4px 14px;
-  flex-wrap: wrap;
-  margin: 6px 0 0;
-  font-size: 11px;
-  color: var(--wt-muted);
-}
-.wt-valuation-rank-inventory > div {
-  display: inline-flex;
-  gap: 5px;
-}
-.wt-valuation-rank-inventory dd {
-  margin: 0;
-  color: var(--wt-body);
-}
-.wt-valuation-rank-score {
-  text-align: right;
-  color: var(--wt-gold);
-  font-size: 17px;
-  font-variant-numeric: tabular-nums;
-}
-.wt-valuation-rank-list button {
-  white-space: nowrap;
-}
-.wt-valuation-board-empty {
-  padding: 28px 16px 32px;
-  text-align: center;
-  color: var(--wt-muted);
-}
-.wt-valuation-board-empty > strong {
-  display: block;
-  color: var(--wt-ink);
-  font-size: 16px;
-  font-weight: 500;
-}
-.wt-valuation-board-empty > p {
-  margin: 8px 0 0;
-  font-size: 12px;
 }

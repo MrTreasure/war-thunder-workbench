@@ -4,6 +4,9 @@ export function MoreFunctions() {
     <section className="wt-more-page">
       <h2>更多功能</h2>
       <div>
+        <Link to="/valuation-leaderboard">
+          估值排行榜<span>查看玩家排名与公开载具收藏 →</span>
+        </Link>
         <Link to="/lineups/lobby">
           出击队列<span>管理编队与浏览大厅 →</span>
         </Link>

@@ -1,5 +1,11 @@
 import { statsRequest } from "./player-stats-api";
 import type { VehicleTileUnit } from "./VehicleTile";
+import { parseValuationPreviewTotal, valuationPageSize } from "./valuation-leaderboard-navigation";
+
+export const isValuationBoardPreview = import.meta.env.VITE_WT_CATALOG_SOURCE === "preview";
+export const valuationBoardPreviewTotal = isValuationBoardPreview
+  ? parseValuationPreviewTotal(import.meta.env.VITE_WT_VALUATION_PREVIEW_TOTAL)
+  : null;
 export type InventoryGroup = "gold" | "pack" | "gjn" | "special";
 export const inventoryGroups: Record<InventoryGroup, string> = {
   gold: "金鹰载具",
@@ -8,20 +14,32 @@ export const inventoryGroups: Record<InventoryGroup, string> = {
   special: "特殊载具",
 };
 export type NicknameMode = "masked" | "full";
+type PublicationVehicle = VehicleTileUnit & {
+  group: InventoryGroup;
+  country?: string | null;
+  category?: string | null;
+};
 export type ValuationPublication = {
   schemaVersion: 1;
   id: string;
   nickname: string;
   nicknameMode: NicknameMode;
+  avatarKey?: string;
+  avatarFrameKey?: string;
   scoreCents: number;
   normalCount: number;
   calculatedAt: string;
   fetchedAt: string;
   counts: Record<InventoryGroup, number>;
-  vehicles?: (VehicleTileUnit & { group: InventoryGroup; country?: string; category?: string })[];
+  vehicles?: PublicationVehicle[];
 };
 export type RankedValuation = { rank: number; publication: ValuationPublication };
-export type ValuationBoard = { items: RankedValuation[]; hasMore: boolean; nextOffset: number };
+export type ValuationBoard = {
+  items: RankedValuation[];
+  hasMore: boolean;
+  nextOffset: number;
+  total?: number;
+};
 const publicationID = /^vpub_[A-Za-z0-9_-]{20}$/;
 export function isValuationPublication(value: unknown): value is ValuationPublication {
   if (!value || typeof value !== "object") return false;
@@ -51,8 +69,19 @@ export function isValuationPublication(value: unknown): value is ValuationPublic
 }
 export function valuationBoardAmount(cents: number) {
   if (!Number.isSafeInteger(cents) || cents < 0) return "—";
-  const n = BigInt(cents);
-  return `${(n / 100n).toLocaleString("zh-CN")}${n % 100n ? `.${String(n % 100n).padStart(2, "0")}` : ""}`;
+  return (BigInt(cents) / 100n).toLocaleString("zh-CN");
+}
+export function valuationBoardAvatar(publication: ValuationPublication) {
+  const { avatarKey } = publication;
+  return typeof avatarKey === "string" && /^cardicon_[A-Za-z0-9_]{1,100}$/u.test(avatarKey)
+    ? `https://avatars.warthunder.com/img/${avatarKey}.png`
+    : null;
+}
+export function valuationBoardAvatarFrame(publication: ValuationPublication) {
+  const { avatarFrameKey } = publication;
+  return typeof avatarFrameKey === "string" && /^frame_[a-z0-9_]{1,100}$/u.test(avatarFrameKey)
+    ? `https://avatars.warthunder.com/frame/${avatarFrameKey}.png`
+    : null;
 }
 export async function readValuationBoard(offset: number, signal: AbortSignal) {
   const data = await statsRequest<ValuationBoard>(
@@ -62,14 +91,21 @@ export async function readValuationBoard(offset: number, signal: AbortSignal) {
   );
   if (
     !Array.isArray(data.items) ||
-    data.items.length > 20 ||
+    data.items.length > valuationPageSize ||
     typeof data.hasMore !== "boolean" ||
+    (data.hasMore && data.items.length !== valuationPageSize) ||
     data.nextOffset !== offset + data.items.length ||
+    (data.total !== undefined &&
+      (!Number.isSafeInteger(data.total) ||
+        data.total < 0 ||
+        data.items.length !== Math.min(valuationPageSize, Math.max(data.total - offset, 0)) ||
+        data.hasMore !== (data.nextOffset < data.total))) ||
     data.items.some((r, i) => r.rank !== offset + i + 1 || !isValuationPublication(r.publication))
   )
     throw Error("排行榜资料不完整，请重试。");
   return data;
 }
+
 export async function readValuationPublication(id: string, signal: AbortSignal) {
   if (!publicationID.test(id)) throw Error("榜单资料编号无效。");
   const data = await statsRequest<unknown>(
@@ -96,6 +132,30 @@ export async function readValuationMembership(signal: AbortSignal) {
   )
     throw Error("个人排行资料不完整，请重试。");
   return data;
+}
+
+export async function observeValuationRank(entry: RankedValuation, signal: AbortSignal) {
+  signal.throwIfAborted();
+  if (isValuationBoardPreview) {
+    const key = `wt-valuation-rank-preview-v1:${entry.publication.id}`;
+    let previousRank: number | null = null;
+    try {
+      const savedRank = localStorage.getItem(key);
+      localStorage.setItem(key, String(entry.rank));
+      previousRank = savedRank === null ? null : Number(savedRank);
+    } catch {
+      return null;
+    }
+    return { rank: entry.rank, previousRank };
+  }
+  const observation = await statsRequest<{ rank: number | null; previousRank: number | null }>(
+    "valuation-leaderboard/observation",
+    {},
+    signal,
+  );
+  return typeof observation.rank === "number" && Number.isSafeInteger(observation.rank) && observation.rank > 0
+    ? { rank: observation.rank, previousRank: observation.previousRank }
+    : null;
 }
 export async function joinValuationBoard(
   valuationId: string,

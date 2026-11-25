@@ -1,5 +1,4 @@
 import { PlayerDataAnalysis } from "./PlayerDataAnalysis";
-import { ValuationLeaderboard } from "./ValuationLeaderboard";
 import { PlayerRecentMatches } from "./PlayerRecentMatches";
 import { PlayerAvatar as Avatar } from "./PlayerAvatar";
 import { GameTip } from "./components/GameTip";
@@ -49,7 +48,7 @@ import {
   localReportImage,
 } from "./player-report-design";
 import type { ReportTheme } from "./player-report-design";
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import catalogSettings from "../data/catalog-settings.json";
 import valuationRules from "../data/account-valuation-rules.json";
 import {
@@ -181,7 +180,6 @@ export function PlayerStats() {
     ...detailVehicles.get(`${v.mode}:${v.id}`),
   }));
   const displayProfile = profile ? { ...profile, vehicles: effectiveVehicles } : null;
-  const [valuationBoardOpen, setValuationBoardOpen] = useState(false);
   const [selectedVehicle, setSelectedVehicle] = useState<PlayerVehicle | null>(null);
   const [vehicleShare, setVehicleShare] = useState<{
     profile: PlayerProfile;
@@ -801,7 +799,6 @@ export function PlayerStats() {
     busyAction === "report" || !!(report && ["queued", "running"].includes(report.status));
   return (
     <div className="wt-record-page">
-      {valuationBoardOpen && <ValuationLeaderboard close={() => setValuationBoardOpen(false)} />}
       <header className="wt-record-page-title">
         <div>
           <h1>
@@ -830,13 +827,9 @@ export function PlayerStats() {
           <p>查看生涯表现和官方排位，生成你的个人战报。</p>
         </div>
         <div className="wt-record-account">
-          <button
-            type="button"
-            className="wt-record-link"
-            onClick={() => setValuationBoardOpen(true)}
-          >
-            估值排行
-          </button>
+          <Link className="wt-record-link wt-valuation-entry-link" to="/valuation-leaderboard">
+            估值排行榜
+          </Link>
           {session ? (
             <ExtraQueryCredits session={session} refresh={refreshAccountSession} config={config} />
           ) : (
