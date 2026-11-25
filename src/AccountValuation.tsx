@@ -1,5 +1,6 @@
 import { GameTabs } from "./components/GameTabs";
-import { ValuationLeaderboardJoin, ValuationLeaderboardContent } from "./ValuationLeaderboard";
+import { ValuationLeaderboardJoin } from "./ValuationLeaderboard";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { t, getLocale, localize } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 import { visibleValuation } from "./valuation-visibility";
@@ -536,6 +537,7 @@ export function AccountValuation({
   onSessionChange: () => Promise<void>;
 }) {
   useLocale();
+  const navigate = useNavigate();
   const cacheScope = valuationCacheScope(session);
   const [storedValue, setValue] = useState<Valuation | null>(() =>
     cachedValuation(cacheScope, profile),
@@ -575,11 +577,8 @@ export function AccountValuation({
   const [unpricedPage, setUnpricedPage] = useState(1);
   const [showResearch, setShowResearch] = useState(false);
   const [showUnpriced, setShowUnpriced] = useState(false);
-  const [valuationTab, setValuationTab] = useState<"overview" | "details" | "leaderboard">(
-    "overview",
-  );
+  const [valuationTab, setValuationTab] = useState<"overview" | "details">("overview");
   const tabId = useId();
-  const [boardVersion, setBoardVersion] = useState(0);
   const [detailKind, setDetailKind] = useState("all");
   const [scenarioKey, setScenarioKey] = useState<ScenarioKey>("normal");
   const request = useRef<AbortController | null>(null);
@@ -853,7 +852,7 @@ export function AccountValuation({
               setResearchPage(1);
               setShowUnpriced(false);
             }}
-            className={`wt-valuation-dialog${valuationTab === "leaderboard" ? " is-showing-ranking" : ""}`}
+            className="wt-valuation-dialog"
           >
             <div className="wt-valuation-coverage">
               <span className="wt-valuation-verified">
@@ -894,10 +893,12 @@ export function AccountValuation({
                 items={[
                   { value: "overview", label: t("估值总览") },
                   { value: "details", label: t("载具明细") },
-                  { value: "leaderboard", label: t("排行榜") },
                 ]}
                 onValueChange={setValuationTab}
               />
+              <Link className="wt-valuation-entry-link" to="/valuation-leaderboard">
+                {t("查看排行榜")} <span aria-hidden="true">↗</span>
+              </Link>
               <ValuationLeaderboardJoin
                 key={session?.user?.id || "guest"}
                 valuation={value}
@@ -912,22 +913,11 @@ export function AccountValuation({
                         : ""
                 }
                 openBoard={() => {
-                  setBoardVersion((n) => n + 1);
-                  setValuationTab("leaderboard");
+                  setOpen(false);
+                  void navigate({ to: "/valuation-leaderboard" });
                 }}
               />
             </div>
-            {valuationTab === "leaderboard" && (
-              <div
-                role="tabpanel"
-                id={`${tabId}-leaderboard-panel`}
-                aria-labelledby={`${tabId}-leaderboard-tab`}
-              >
-                <ValuationLeaderboardContent
-                  key={`${session?.user?.id || "guest"}:${boardVersion}`}
-                />
-              </div>
-            )}
             {localize(
               valuationTab === "overview" && (
                 <div

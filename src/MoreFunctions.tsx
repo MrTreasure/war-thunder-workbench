@@ -7,6 +7,10 @@ export function MoreFunctions() {
     <section className="wt-more-page">
       <h2>{t("更多功能")}</h2>
       <div>
+        <Link to="/valuation-leaderboard">
+          {t("估值排行榜")}
+          <span>{t("查看公开账号估值与排名 →")}</span>
+        </Link>
         <Link to="/lineups/lobby">
           {t("出击队列")}
           <span>{t("管理编队与浏览大厅 →")}</span>

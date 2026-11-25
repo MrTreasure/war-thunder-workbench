@@ -167,7 +167,7 @@ export function ValuationLeaderboardJoin({
         >
           <div className="wt-valuation-join-content" aria-busy={busy}>
             <section className="wt-valuation-join-preview" aria-label={t("入榜预览")}>
-              <span>{t("正常价值")}</span>
+              <span>{t("入榜估值")}</span>
               <strong>{valuationBoardAmount(valuation.scenarios.normal.knownCents)}</strong>
               <p>
                 {mode === "masked"
@@ -204,7 +204,9 @@ export function ValuationLeaderboardJoin({
               {t("确认后公开估值、普通载具数量，以及金鹰、礼包、GJN 和特殊载具清单。")}
             </p>
             <p className="wt-valuation-join-note">
-              {t("保留历史最高估值；昵称设置同步应用于历史入榜记录。")}
+              {t(
+                "保留历史最高估值；昵称设置同步应用于历史入榜记录。前五名展示游戏头像和头像框，即使昵称已打码。",
+              )}
             </p>
             {error && (
               <p role="alert" className="wt-record-error">
