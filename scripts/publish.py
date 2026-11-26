@@ -6,7 +6,7 @@ import shutil,os,json,hashlib,gzip,subprocess
 root=Path(__file__).resolve().parents[1]
 dist=root/'dist'
 destination=Path('/vol1/1000/appdata/nginx/public/resume/muse/war-thunder-trees')
-workspace=Path('/home/Treasure/.picoclaw/workspace/war-thunder-tree')
+workspace=None if os.environ.get('WT_DEPLOY_TARGET')=='preview' else Path('/home/Treasure/.picoclaw/workspace/war-thunder-tree')
 subprocess.run(['node','scripts/check-data.mjs'],cwd=root,check=True)
 content=(dist/'index.html').read_bytes()
 if b'/assets/' not in content or b'id="root"' not in content:raise RuntimeError('Run pnpm run build before publishing')
@@ -22,12 +22,11 @@ for file in sorted(dist.rglob('*'),key=lambda path:(path.suffix.lower()=='.html'
  if not file.is_file() or file==dist/'index.html':continue
  target=destination/file.relative_to(dist)
  atomic(target,file.read_bytes());atomic(target.with_name(target.name+'.gz'),gzip.compress(file.read_bytes(),mtime=0))
- atomic(workspace/file.relative_to(dist),file.read_bytes())
+ if workspace:atomic(workspace/file.relative_to(dist),file.read_bytes())
 # The new data format retires old vehicle payloads; other hashed app assets remain.
-subprocess.run(['node','scripts/clean-retired-vehicle-assets.mjs',str(destination),str(workspace)],cwd=root,check=True)
+subprocess.run(['node','scripts/clean-retired-vehicle-assets.mjs',str(destination),*([str(workspace)] if workspace else [])],cwd=root,check=True)
 atomic(destination/'index.html.gz',gzip.compress(content,mtime=0));atomic(destination/'index.html',content)
 # Keep Muse's compatibility entry pointed at the new canonical React project.
-workspace.mkdir(parents=True,exist_ok=True)
 compat=f'''#!/usr/bin/env python3
 """Muse compatibility entry. Canonical React project: {root}"""
 from pathlib import Path
@@ -40,7 +39,9 @@ for file in (root/'dist').rglob('*'):
   target=Path(__file__).parent/file.relative_to(root/'dist');target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,target)
 print('Built React static assets. Publish with pnpm run publish from the canonical project.')
 '''
-atomic(workspace/'build.py',compat.encode(),0o755)
-atomic(workspace/'index.html',content)
+if workspace:
+ workspace.mkdir(parents=True,exist_ok=True)
+ atomic(workspace/'build.py',compat.encode(),0o755)
+ atomic(workspace/'index.html',content)
 record={'project':str(root),'destination':str(destination),'sha256':hashlib.sha256(content).hexdigest(),'assets':sum(p.is_file() for p in dist.rglob('*'))}
 print(json.dumps(record))

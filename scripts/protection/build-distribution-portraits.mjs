@@ -15,6 +15,8 @@ const workers = Number(process.env.WT_DISTRIBUTION_WORKERS ?? 1);
 if (!Number.isInteger(workers) || workers < 1 || workers > 3) throw Error("Expected 1–3 distribution workers");
 const root = resolve(import.meta.dirname, "../..");
 const wasm = join(root, "artifacts/private-native-browser/decoder.wasm");
+const garage = join(root, "artifacts/private-protection-garage/regular.glb");
+const garageMetadata = join(root, "data/protection-garage-regular.json");
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const json = async path => JSON.parse(await readFile(path));
 const registry = await json(join(root, "data/protection-native-registry.json"));
@@ -28,9 +30,9 @@ if (supplementSource) {
 }
 const previous = await json(join(destination, "manifest.json")).catch(() => ({ portraits: {} }));
 const version = hash(Buffer.concat(await Promise.all([
-  import.meta.filename, join(import.meta.dirname, "distribution-portrait.mjs"), wasm,
+  import.meta.filename, join(import.meta.dirname, "distribution-portrait.mjs"), wasm, garageMetadata,
   join(root, "docs/tank-weakpoints-preview/distribution-patch.mjs"),
-  ...["native-worker.js", "native-models.js", "render-models.js", "native-material-layers.mjs", "render-quality.mjs"].map(file => join(root, "previews/protection-result", file)),
+  ...["native-worker.js", "native-models.js", "render-models.js", "native-material-layers.mjs", "render-quality.mjs", "garage.mjs"].map(file => join(root, "previews/protection-result", file)),
 ].map(path => readFile(path)))));
 const portraits = { ...previous.portraits };
 const catalog = await json(join(root, "data/tank-weakpoints-samples.json"));
@@ -54,6 +56,13 @@ const server = createServer(async (req, res) => {
     if (url.pathname === "/") { res.writeHead(200, { "Content-Type": "text/html" }).end(entry); return; }
     if (url.pathname === "/scripts/protection/distribution-portrait.mjs") { res.writeHead(200, { "Content-Type": "text/javascript" }).end(bundled.outputFiles[0].contents); return; }
     if (url.pathname === "/decoder.wasm") { res.writeHead(200, { "Content-Type": "application/wasm" }).end(await readFile(wasm)); return; }
+    if (url.pathname === "/portrait-garage.glb") {
+      const bytes = await readFile(garage);
+      const expected = await json(garageMetadata);
+      if (bytes.length !== expected.bytes || hash(bytes) !== expected.sha256) throw Error("Garage backdrop integrity failure");
+      res.writeHead(200, { "Content-Type": "model/gltf-binary" }).end(bytes);
+      return;
+    }
     const key = url.pathname.slice("/resource/".length), resource = url.pathname.startsWith("/resource/") && /^[a-z0-9.-]+\.bin$/.test(key) && registry.resources[key];
     if (resource) {
       const bytes = await readFile(join(resources, key));
@@ -106,13 +115,13 @@ try {
         if (samples && hash(samples) !== record.imageSHA256) throw Error("Sample integrity failure");
         const { counts } = record;
         const sampling = record.sampling ?? null;
-        const { mask, marked, precise88A, lower } = record.neutral ? { mask: [], marked: 0, precise88A: false, lower: null } : distributionPortraitMask(record, readDistribution(samples, sampling, counts));
+        const { mask, marked, precise88A, lower, lighting } = record.neutral ? { mask: [], marked: 0, precise88A: false, lower: null } : distributionPortraitMask(record, readDistribution(samples, sampling, counts));
         const targetBytes = await readFile(join(root, "data/generated/protection-targets", `${id}.json`));
         if (targetBytes.length !== target.dataBytes || hash(targetBytes) !== target.dataSha256) throw Error("Target identity mismatch");
         const { rendering: { hiddenNodes } } = JSON.parse(targetBytes);
         const keys = new Set([target.descriptor, target.pack, ...Object.values(target.textures).map(texture => (texture.hq ?? texture.base).key)]);
         const resources = Object.fromEntries([...keys].map(key => [key, true]));
-        const base64 = await page.evaluate(args => window.renderDistribution(...args), [{ ...target, data: { vehicleId: id, rendering: { hiddenNodes } } }, resources, sampling, Array.from(mask), { precise88A, lower, neutral: Boolean(record.neutral) }]);
+        const base64 = await page.evaluate(args => window.renderDistribution(...args), [{ ...target, data: { vehicleId: id, rendering: { hiddenNodes } } }, resources, sampling, Array.from(mask), { precise88A, lower, lighting, neutral: Boolean(record.neutral) }]);
         const rendered = Buffer.from(base64.image, "base64");
         // Keep 88A's narrow overlay precision through WebP encoding.
         const image = precise88A ? execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-threads", "1",

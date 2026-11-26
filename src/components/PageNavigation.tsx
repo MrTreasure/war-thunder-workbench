@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { GameSelect } from "./GameSelect";
 import { useEffect, useRef, useState, useId } from "react";
 import { createPortal } from "react-dom";
@@ -45,7 +45,8 @@ export function PageNavigation({
     | "disclaimer"
     | "loadouts"
     | "weakpoints"
-    | "more";
+    | "more"
+    | "buying";
 }) {
   const navigate = useNavigate();
   const [support, setSupport] = useState(false);
@@ -54,12 +55,27 @@ export function PageNavigation({
   const source = useRef<HTMLElement | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const menuId = useId();
-  const secondary = ["lineups", "maps", "loadouts", "weakpoints", "more"].includes(page);
+  const isValuationBoard = useLocation({
+    select: ({ pathname }) =>
+      pathname === "/valuation-leaderboard" || pathname.startsWith("/valuation-leaderboard/"),
+  });
+  const activePage = isValuationBoard ? "valuation-leaderboard" : page;
+  const secondary = [
+    "lineups",
+    "maps",
+    "loadouts",
+    "weakpoints",
+    "more",
+    "buying",
+    "valuation-leaderboard",
+  ].includes(activePage);
   const tools = [
+    { to: "/valuation-leaderboard", label: "估值排行榜", id: "valuation-leaderboard" },
     { to: "/lineups/lobby", label: "出击队列", id: "lineups" },
     { to: "/maps", label: "陆战地图", id: "maps" },
     { to: "/loadouts", label: "模拟挂载", id: "loadouts" },
     { to: "/weakpoints", label: "坦克弱点", id: "weakpoints" },
+    { to: "/buying", label: "什么值得买", id: "buying" },
   ] as const;
   function toggleMenu(element: HTMLElement) {
     source.current = element;
@@ -105,7 +121,11 @@ export function PageNavigation({
         <Link to="/tree" preload={false} aria-current={page === "tree" ? "page" : undefined}>
           科技树
         </Link>
-        <Link to="/stats" preload={false} aria-current={page === "stats" ? "page" : undefined}>
+        <Link
+          to="/stats"
+          preload={false}
+          aria-current={activePage === "stats" ? "page" : undefined}
+        >
           战绩查询
         </Link>
         <Link to="/sales" preload={false} aria-current={page === "sales" ? "page" : undefined}>
@@ -178,7 +198,7 @@ export function PageNavigation({
                 key={tool.id}
                 to={tool.to}
                 preload={false}
-                aria-current={page === tool.id ? "page" : undefined}
+                aria-current={activePage === tool.id ? "page" : undefined}
                 onClick={() => setMenu(null)}
               >
                 {tool.label}

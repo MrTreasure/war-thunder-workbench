@@ -1,11 +1,17 @@
 # War Thunder Workbench
 
+## 本地资料生命周期（2026-11-06）
+
+- 用户明确不要过程数据、备份和已分析完的本地资料。完成分析及入库核验后直接清理原始采集副本、分析中间件、临时脚本、缓存和旧打包文件，不另建归档或备份。
+- 保留当前构建实际读取的输入与校验证据、正式数据、待发布成品、私有API文档、登录凭据和正在进行的任务。来源链接、时间、哈希与分析结论继续保存在数据库；续采先查视频索引，再核对原件是否仍在，不能只凭历史路径声称可离线复用。
+
 ## 视频分析登记与查重（2026-11-05）
 
 - 用户新增 B 站视频时，先运行 `node scripts/video-analysis-lookup.mjs '<BV或完整链接>'` 查询本机私有索引，再决定是否浏览；BV 大小写敏感，忽略链接追踪参数。同一视频复用原件与已分析时间段，只补明确缺口，不重复整片采集。
 - 本机索引在被忽略的 `artifacts/private-video-analysis/`，与数据库中的版本化视频记录同步；前端弱点页提供同一份受现有测试用户权限保护的清单、章节、缺口和链接查重。
 - 仅登记来源、采集字幕、整片文字分析、图片核对及车型关联分别记录。家族身份不得冒充精确改型；未完成防护分布、单点预测与实射结果分开保存，文字完成不等于全部车型已有完整图解。
 - 新分析结束后先按 BV 更新来源、原始分析时间、实际覆盖范围及私有证据哈希，验证并入库后同步本机索引。页面仅返回已核对的展示摘要，不公开原始字幕、私有路径、会话或服务端实现；新增记录不自动发布地图或弱点图稿。
+- 2026-11-05 用户明确：新旧视频均可采集用于弱点说明及来源引流的截图，不得仅因页面标注“禁止转载”而跳过截图或将截图自动排除。保留作者、原视频链接、截图时间点及原始提示作为来源记录；画面质量、目标身份、弱点证据完整性仍分别核对，不把用途说明记录成已获作者授权或法律结论。
 
 ## 子 Agent 图片上下文（2026-11-03）
 
@@ -124,8 +130,10 @@
 - Publish only the existing QMuse application or independent international Worker according to user authorization. For Cloudflare deployment, follow asset-before-HTML ordering, preserve old hashed assets for open sessions and back up entry files. Shared deployment documentation must not override the site restrictions above.
 
 - Sortie lineups use country-scoped `wt-lineups-v1:*` storage. Never evict these
-  with data caches. Share codes are case-sensitive, 24 characters: two country
-  characters plus eleven two-character vehicle slots, with `00` for empties.
+  with data caches. Share codes are case-sensitive. Compact codes keep the
+  country prefix and vehicle pairs, omit trailing empties, and encode other
+  gaps as `.` or `-2` through `-A` (ten). Continue accepting 24-character legacy
+  codes with `00` per empty slot; send that legacy format to the community API.
 - `data/lineup-codebook.json` is append-only. Never sort IDs and regenerate codes,
   renumber existing entries, reuse retired entries, or change established prefixes.
   Publish each country's registry inside its existing country module only.

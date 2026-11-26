@@ -3,6 +3,8 @@ import { Modal } from "./Modal";
 import { PlayerAvatar } from "./PlayerAvatar";
 import { GameTabs } from "./components/GameTabs";
 import { RelativeTime } from "./RelativeTime";
+import { ReplayRoster, replayRelationsEnabled } from "./RecentReplayRelations";
+import { PaidReplayEncounters } from "./PaidReplayEncounters";
 import { StatsError, statsModeNames, statsNumber, type PlayerProfile } from "./player-stats-api";
 import {
   readRecentMatches,
@@ -27,7 +29,7 @@ const matchTime = (value: string | null) =>
     : "未知";
 function errorText(error: unknown) {
   if (error instanceof StatsError && error.code === "REPLAY_AUTH_REQUIRED")
-    return "官方录像服务暂不可用，请稍后重试。现有生涯战绩仍可查看。";
+    return "录像暂不可用，请稍后重试。";
   if (error instanceof TypeError) return "对局服务连接失败，请稍后重试。";
   if (error instanceof DOMException && error.name === "TimeoutError")
     return "读取对局超时，请稍后重试。";
@@ -132,15 +134,18 @@ export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
           刷新列表
         </button>
       </div>
-      <p className="wt-recent-note">
-        来自官方普通对局录像目录，按页读取可用记录；不代表完整生涯历史。时间为北京时间，胜负及研发收益暂未提供。
-      </p>
-      {data && (
+      {data && (data.total !== null || data.status === "stale") && (
         <p className="wt-recent-note">
-          核对于 <RelativeTime value={data.fetchedAt} />
-          {data.status === "stale" ? " · 正在展示此前记录" : ""}
-          {data.total === null ? "" : ` · 共 ${data.total} 场`}
+          {data.total === null ? "" : `共 ${data.total} 场`}
+          {data.status === "stale" ? `${data.total === null ? "" : " · "}缓存记录` : ""}
         </p>
+      )}
+      {replayRelationsEnabled && (
+        <PaidReplayEncounters
+          key={profile.snapshotId}
+          snapshot={profile.snapshotId}
+          timeLabel={matchTime}
+        />
       )}
       <div
         id="recent-match-data"
@@ -173,7 +178,6 @@ export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
                     {matchTime(item.startAt)} · {statsModeNames[item.mode] || "模式待核验"} ·{" "}
                     {item.isCompleted ? "已结束" : "尚未结束"}
                   </span>
-                  <span>对局 ID {item.roomId}</span>
                 </div>
                 <button
                   type="button"
@@ -186,7 +190,7 @@ export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
             ))}
           </ul>
         ) : (
-          <p className="wt-record-empty">官方录像目录暂未返回该玩家在此模式下的对局。</p>
+          <p className="wt-record-empty">此模式暂无对局。</p>
         )}
         <nav className="wt-recent-pages" aria-label="最近战绩分页">
           <button
@@ -272,6 +276,9 @@ function RecentMatchDetailsDialog({
             {matchTime(match.startAt)}—{matchTime(match.endAt)}（北京时间）
           </time>
         </div>
+        {replayRelationsEnabled && match.isCompleted && (
+          <ReplayRoster snapshot={profile.snapshotId} room={match.roomId} />
+        )}
         <div className="wt-recent-player-heading">
           <PlayerAvatar
             url={profile.avatar}
@@ -332,7 +339,6 @@ function RecentMatchDetailsDialog({
             </dl>
           </>
         )}
-        <p className="wt-recent-earnings">官方录像未提供胜负、银狮及研发收益。</p>
       </div>
       <footer className="wt-recent-details-footer">
         <div>

@@ -1,6 +1,7 @@
 import { PlayerDataAnalysis } from "./PlayerDataAnalysis";
 import { PlayerRecentMatches } from "./PlayerRecentMatches";
 import { PlayerAvatar as Avatar } from "./PlayerAvatar";
+import { PlayerProfileBackdrop } from "./PlayerProfileBackdrop";
 import { GameTip } from "./components/GameTip";
 import { buildReportRequest } from "./player-report-request";
 import { ExtraQueryCredits } from "./ExtraQueryCredits";
@@ -833,7 +834,7 @@ export function PlayerStats() {
           {session ? (
             <ExtraQueryCredits session={session} refresh={refreshAccountSession} config={config} />
           ) : (
-            <span>额度加载中…</span>
+            <span>正在读取红票余额…</span>
           )}
         </div>
       </header>
@@ -920,6 +921,7 @@ export function PlayerStats() {
                         void openSavedProfile(p);
                       }}
                     >
+                      <PlayerProfileBackdrop backgroundKey={p.profileBackgroundKey} />
                       <Avatar url={p.avatar} name={p.nickname} frameKey={p.avatarFrameKey} />
                       <span>
                         <b>{p.nickname}</b>
@@ -941,7 +943,7 @@ export function PlayerStats() {
               <h2>
                 官方排行榜
                 <GameTip label="官方排行榜">
-                  按官方累计击毁数整理，点击后按已核验 UID 查询；缓存命中免费，新查询遵守上方额度。
+                  按官方累计击毁数整理，点击后按已核验 UID 查询；缓存命中不扣红票，新查询按红票规则扣费。
                   {board && (
                     <p>
                       榜单快照采集于 <RelativeTime value={board.fetchedAt} /> ·
@@ -1011,6 +1013,7 @@ export function PlayerStats() {
       {profile && (
         <>
           <section className="wt-record-player">
+            <PlayerProfileBackdrop backgroundKey={profile.profileBackgroundKey} />
             <div className="wt-record-player-avatar">
               <Avatar
                 url={profile.avatar}
@@ -1057,7 +1060,7 @@ export function PlayerStats() {
                 {profile.stale
                   ? "正在展示此前资料"
                   : profile.cached
-                    ? "已命中缓存，本次不扣金鹰"
+                    ? "已命中缓存，本次不扣红票"
                     : "官方助手资料"}
               </span>
               <PlayerRefreshAction
@@ -1389,8 +1392,8 @@ export function PlayerStats() {
                   <h2>
                     定制你的战报
                     <GameTip label="定制你的战报">
-                      <p>筛选和选图不扣次数。点击生成时使用一次战报额度，生成失败会退回。</p>
-                      <p>更换背景和重复保存不扣次；更换分析风格或自定义内容会生成新战报。</p>
+                      <p>筛选和选图不扣红票。生成新战报时如有扣费，失败会退回红票。</p>
+                      <p>更换背景和重复保存不扣红票；更换分析风格或自定义内容会生成新战报。</p>
                       {viewingHistory && <p>正在查看已存战报。调整筛选可为当前玩家配置新战报。</p>}
                     </GameTip>
                   </h2>
@@ -1650,7 +1653,7 @@ export function PlayerStats() {
                   {report?.status === "failed" && (
                     <div className="wt-report-idle">
                       <h2>这份战报还没完成</h2>
-                      <p>本次生成额度已退回，请稍后重新生成。</p>
+                      <p>本次生成未消耗红票，请稍后重试。</p>
                     </div>
                   )}
                   {report?.status === "ready" && (

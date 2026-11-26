@@ -518,7 +518,7 @@ openModel().catch((error) => {
 boot().catch(error => {
   loadProgress?.fail(error.message);
   document.querySelector("#loading-text").textContent = error.message || "无法进入击毁分析，请从弱点页重试。";
-  const link = document.createElement("a"); link.textContent = "返回工作台登录 / 获取查询点";
+  const link = document.createElement("a"); link.textContent = "返回工作台（登录或获取红票）";
   link.href = "https://render.mrtreasure.cc/war-thunder-trees/#/weakpoints"; link.className = "analysis-login-link";
   document.querySelector("#model-loading").append(link);
   document.querySelector("#loading-meter").hidden = true;

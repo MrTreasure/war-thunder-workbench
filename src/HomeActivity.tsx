@@ -6,8 +6,7 @@ import { homeQueryQuota, homeRecentQueries } from "./home-activity-model";
 import { GameIcon } from "./components/GameIcon";
 import goldenEagles from "../data/site-golden-eagles.json";
 import { PlayerAvatar } from "./PlayerAvatar";
-import { QueryPointsBalance } from "./QueryPointsBalance";
-import { GoldAcquisitionDialog } from "./GoldAcquisitionDialog";
+import { QueryPointsBalance, RedTicketAmount } from "./QueryPointsBalance";
 import { Modal } from "./Modal";
 import "./home-activity.css";
 
@@ -25,7 +24,6 @@ function HomeActivityContent({ initializing }: { initializing: boolean }) {
   const { session } = useWorkbenchAccount();
   const [history, setHistory] = useState(statsQueryHistory);
   const [quotaOpen, setQuotaOpen] = useState(false);
-  const [acquisitionOpen, setAcquisitionOpen] = useState(false);
   useEffect(() => {
     const read = () => setHistory(statsQueryHistory());
     window.addEventListener("storage", read);
@@ -88,7 +86,7 @@ function HomeActivityContent({ initializing }: { initializing: boolean }) {
         <header>
           <h3 id="wt-home-quota-title">
             <GameIcon name="crew" />
-            站内金鹰
+            红票
           </h3>
         </header>
         <div className="wt-home-activity-balances">
@@ -104,25 +102,25 @@ function HomeActivityContent({ initializing }: { initializing: boolean }) {
         <p className="wt-home-activity-note">
           {goldenEagles.notice}
         </p>
-        {session?.gold?.preview && <p className="wt-home-activity-note">预览查询点独立记录，不影响正式账号余额。</p>}
-        <button type="button" onClick={() => setAcquisitionOpen(true)}>获取更多查询金鹰</button>
+        {session?.gold?.enabled && <p className="wt-home-activity-note">每日首次登录访问赠送 <RedTicketAmount value={goldenEagles.dailyVisitGrant} />，未用完可累计。</p>}
+        {session?.gold?.preview && <p className="wt-home-activity-note">预览红票独立记录，不影响正式账号余额。</p>}
+        <Link className="wt-red-tickets-cta" to="/red-tickets" preload={false}>获取更多红票 →</Link>
       </section>
-      {acquisitionOpen && <GoldAcquisitionDialog close={() => setAcquisitionOpen(false)} />}
       {quotaOpen && quota && session && (
-        <Modal title="站内金鹰说明" close={() => setQuotaOpen(false)}>
+        <Modal title="红票说明" close={() => setQuotaOpen(false)}>
           <div className="wt-home-activity-explanation">
             <p>{goldenEagles.notice}</p>
             {quota && (
               <>
-                <h3>可用查询点</h3>
+                <h3>可用红票</h3>
                 <p>
                   {quota.creditRemaining === null
-                    ? "当前账号金鹰不限。"
-                    : `可用查询点 ${quota.creditRemaining}，已用 ${session.credits?.used ?? 0} 金鹰，处理中预占 ${session.credits?.reserved ?? 0} 金鹰。`}
+                    ? "当前账号红票不限。"
+                    : <>可用 <RedTicketAmount value={quota.creditRemaining} />，已用 <RedTicketAmount value={session.credits?.used ?? 0} />，处理中预占 <RedTicketAmount value={session.credits?.reserved ?? 0} />。</>}
                 </p>
-                {quota.queryCost != null && quota.queryCost > 0 && (
+                {quota.creditRemaining !== null && quota.queryCost != null && quota.queryCost > 0 && (
                   <p>
-                    每次新查询消耗 {quota.queryCost} 金鹰。战报、估值等功能共用金鹰余额；缓存命中不扣金鹰。
+                    每次新查询消耗 <RedTicketAmount value={quota.queryCost} />。战报、估值等功能共用红票余额；缓存命中不扣红票。
                   </p>
                 )}
               </>

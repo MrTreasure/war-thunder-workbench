@@ -160,7 +160,7 @@ export function Lineups({
           <Modal
             className="lineup-import-dialog"
             title="导入出击队列"
-            subtitle="粘贴分享码后预览，确认后保存为新队列。区分大小写。"
+            subtitle="支持紧凑分享码和 24 位旧码，区分大小写。预览后可保存为新队列。"
             close={() => setImportOpen(false)}
           >
             <form
@@ -192,7 +192,7 @@ export function Lineups({
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
-                  placeholder={`${2 + catalog.lineup.maxSlots * 2} 位分享码，含空槽位`}
+                  placeholder="粘贴完整分享码"
                   aria-invalid={Boolean(importError)}
                   aria-describedby={importError ? "lineup-import-error" : undefined}
                 />
@@ -585,7 +585,7 @@ function CountryLineups({
         <Modal
           className="lineup-import-dialog wt-community-dialog"
           title={`分享队列 · ${selected.name}`}
-          subtitle="24 位分享码，区分大小写；保留空槽位与顺序。"
+          subtitle="紧凑分享码区分大小写；导入时还原原有槽位与顺序。"
           close={() => setShareOpen(false)}
         >
           <div className="lineup-share">
@@ -1054,7 +1054,7 @@ function CountryLineups({
             <section className="lineup-share" aria-label="分享码导出">
               <div className="lineup-section-heading">
                 <h3>
-                  分享码 <small>{2 + rules.maxSlots * 2} 位 · 区分大小写</small>
+                  分享码 <small>区分大小写</small>
                 </h3>
               </div>
               <div className="lineup-share-row">
@@ -1070,8 +1070,7 @@ function CountryLineups({
                 </button>
               </div>
               <p className="calc-note">
-                {rules.countryCodes[country]} 为国家码；其后每两位为一个槽位，{rules.emptyCode}{" "}
-                为空位。保持原始大小写。分享码不包含队列名称、战斗类型和 RB 出击选择。
+                尾部空槽不写入分享码，导入时会还原所有槽位。分享码不包含队列名称、战斗类型和 RB 出击选择。
               </p>
               <p
                 className={`lineup-feedback ${share.error ? "is-error" : ""}`}

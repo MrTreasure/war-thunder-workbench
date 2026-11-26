@@ -19,6 +19,9 @@ export function MoreFunctions() {
         <Link to="/weakpoints">
           坦克弱点<span>查看已整理的载具弱点 →</span>
         </Link>
+        <Link to="/buying">
+          什么值得买<span>查看载具榜单与智能推荐 →</span>
+        </Link>
       </div>
     </section>
   );

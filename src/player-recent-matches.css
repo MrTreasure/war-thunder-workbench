@@ -1,4 +1,26 @@
 .wt-recent-matches { margin-top: 20px; }
+.wt-replay-relations { border: 1px solid var(--wt-line); padding: 14px; margin-block: 16px; }
+.wt-replay-status { display: block; margin-block: 12px; }
+.wt-replay-relation-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.wt-replay-relations h3, .wt-replay-relations h4 { margin: 0; color: var(--wt-ink); font-weight: 600; }
+.wt-replay-relations h4 > span, .wt-replay-encounters summary > span { color: var(--wt-muted); font-size: 12px; }
+.wt-replay-relations button, .wt-replay-encounters summary { min-height: 44px; }
+.wt-replay-roster-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 18px; margin-top: 14px; }
+.wt-replay-roster-grid ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 0; list-style: none; }
+.wt-replay-roster-grid li { border: 1px solid var(--wt-line); padding: 4px 8px; font-size: 13px; overflow-wrap: anywhere; }
+.wt-replay-match-roster .wt-replay-roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.wt-replay-match-roster .wt-replay-roster-grid ul { display: grid; gap: 0; }
+.wt-replay-match-roster .wt-replay-roster-grid li { border: 0; border-top: 1px solid var(--wt-line); padding: 6px 0; }
+.wt-replay-query-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.wt-replay-query-controls select { min-height: 44px; color: var(--wt-ink); }
+.wt-replay-rank-list { display: grid; gap: 4px; padding-inline-start: 22px; }
+.wt-replay-rank-list span { display: block; color: var(--wt-muted); font-size: 12px; }
+.wt-replay-encounters, .wt-replay-encounters ul { margin: 0; padding: 0; list-style: none; }
+.wt-replay-encounters > li { border-top: 1px solid var(--wt-line); }
+.wt-replay-encounters summary { padding: 10px 0; cursor: pointer; overflow-wrap: anywhere; }
+.wt-replay-encounters summary > span { margin-inline-start: 10px; }
+.wt-replay-encounters details > ul { padding-inline-start: 16px; }
+.wt-replay-kills { margin: 8px 0; padding-inline-start: 20px; }
 .wt-recent-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .wt-recent-note { color: var(--wt-muted); font-size: 12px; line-height: 1.7; }
 .wt-recent-list { list-style: none; margin: 0; padding: 0; }
@@ -37,7 +59,6 @@
 .wt-recent-extra-metrics > div { display: flex; gap: 10px; align-items: baseline; font-size: 12px; }
 .wt-recent-extra-metrics dt { color: var(--wt-muted); }
 .wt-recent-extra-metrics dd { margin: 0; color: var(--wt-ink); font-variant-numeric: tabular-nums; }
-.wt-recent-details-body .wt-recent-earnings { margin: 24px 0 0; color: var(--wt-muted); font-size: 12px; }
 .wt-recent-details-footer { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 12px 20px; padding: 14px 24px; border-top: 1px solid var(--wt-line); }
 .wt-recent-details-footer > div { display: grid; gap: 4px; color: var(--wt-muted); font-size: 11px; overflow-wrap: anywhere; }
 .wt-recent-details-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--wt-gold); font-size: 13px; white-space: nowrap; }

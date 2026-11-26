@@ -19,6 +19,7 @@ import {
 } from "./lineup-community-api";
 import type { CommunityPost } from "./lineup-community-api";
 import { lineupCardRating, lineupRatings, lineupMatchmakingWindow } from "./lineups";
+import { compactLineupCode, legacyLineupCode } from "./lineup-share-code";
 import type { Lineup, LineupVehicle } from "./lineups";
 import type { Mode } from "./models";
 
@@ -31,6 +32,7 @@ export function LineupShareImage({
   units: Map<string, LineupVehicle>;
   text?: string;
 }) {
+  const code = compactLineupCode(post.code, bootstrap.lineup);
   const lineup: Lineup = {
     id: post.id,
     name: "",
@@ -99,9 +101,11 @@ export function LineupShareImage({
       )}
       <footer className="wt-share-footer">
         <div className="wt-share-attribution">
-          <span className="wt-share-code">
-            分享码 <code>{post.code}</code>
-          </span>
+          {code && (
+            <span className="wt-share-code">
+              分享码 <code>{code}</code>
+            </span>
+          )}
           <span className="wt-share-owner">
             分享者 <strong>{post.author}</strong>
           </span>
@@ -345,7 +349,7 @@ export function LineupShareTools({
     setError("");
     try {
       const value = await communityRequest<CommunityPost>("posts", {
-        code,
+        code: legacyLineupCode(code, bootstrap.lineup),
         battle: lineup.battleType,
         mode,
         activeAircraft: lineup.activeAircraft || "",

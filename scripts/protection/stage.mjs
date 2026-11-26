@@ -17,10 +17,14 @@ if (
 )
   throw Error("Stage from a clean Git version");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+const site = JSON.parse(await readFile(join(root, "data/protection-site.json"), "utf8"));
+const isolated = manifest.apiPrefix === site.previewApiPrefix;
+const entryName = isolated ? "analysis-preview.html" : "index.html";
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 if (
   manifest.schema !== 1 ||
   manifest.accessRequired !== true ||
+  (!isolated && manifest.apiPrefix !== site.apiPrefix) ||
   manifest.git !== git ||
   manifest.sourceDataSha256 !== sha(await readFile(join(root, "data/protection-analysis.json"))) ||
   manifest.nativeRegistrySha256 !== sha(await readFile(join(root, "data/protection-native-registry.json")))
@@ -70,7 +74,7 @@ try {
     (a, b) => Number(a.name === "index.html") - Number(b.name === "index.html"),
   )) {
     const destination = entry.name.startsWith("resources/")
-      ? join(parent, "protection-resources", entry.name.slice("resources/".length)) : join(target, entry.name);
+      ? join(parent, "protection-resources", entry.name.slice("resources/".length)) : join(target, entry.name === "index.html" ? entryName : entry.name);
     await mkdir(dirname(destination), { recursive: true });
     if (entry.name !== "index.html") {
       try {
@@ -94,7 +98,7 @@ try {
       {
         git,
         parentHash,
-        preview: "https://render.mrtreasure.cc/war-thunder-analysis/",
+        preview: isolated ? site.previewUrl : site.url,
         files: manifest.files,
         status: "staged-not-yet-published",
       },

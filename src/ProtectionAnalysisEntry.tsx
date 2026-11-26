@@ -1,5 +1,5 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { GoldAcquisitionDialog } from "./GoldAcquisitionDialog";
 import { Modal } from "./Modal";
 import { statsRequest, StatsError } from "./player-stats-api";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
@@ -11,9 +11,14 @@ type Quote = { vehicleId: string; cost: number;
 type EntryResult = { destination: string } | { insufficient: true };
 type PendingEntry = { requestId: string; entryKey: string };
 
-async function enterAnalysis(vehicleId: string, identity: string | undefined, route: string): Promise<EntryResult> {
+const preview = import.meta.env.VITE_WT_PROTECTION_PREVIEW === "1" || import.meta.env.VITE_WT_GOLD_PREVIEW === "1";
+const route = preview ? site.previewApiPrefix : site.apiPrefix;
+const pendingStorageKey = (identity: string, vehicleId: string) =>
+  `wt-protection-pending-v1:${preview ? "preview:" : ""}${identity}:${vehicleId}`;
+
+async function enterAnalysis(vehicleId: string, identity: string | undefined): Promise<EntryResult> {
   if (!identity) throw Error("请登录后进入击毁分析。");
-  const storageKey = `wt-protection-pending-v1:${identity}:${vehicleId}`;
+  const storageKey = pendingStorageKey(identity, vehicleId);
   let pending: PendingEntry | null = null;
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey) || "null");
@@ -35,7 +40,7 @@ async function enterAnalysis(vehicleId: string, identity: string | undefined, ro
         ...pending, vehicleId, expectedCost: quote.cost,
       });
       if (entry.vehicleId !== vehicleId) throw Error("分析载具不匹配，请重试。");
-      const destination = new URL(site.url);
+      const destination = new URL(preview ? site.previewUrl : site.url);
       destination.searchParams.set("vehicle", vehicleId);
       destination.hash = new URLSearchParams({ entry: pending.entryKey }).toString();
       // Keep the request receipt until navigation, so an unmount cannot lose it.
@@ -56,33 +61,30 @@ async function enterAnalysis(vehicleId: string, identity: string | undefined, ro
 export function ProtectionAnalysisEntry({ vehicleId, close }: { vehicleId: string; close: () => void }) {
   const account = useWorkbenchAccount();
   const identity = account.user?.id;
-  const route = import.meta.env.VITE_WT_GOLD_PREVIEW === "1" ? site.previewApiPrefix : site.apiPrefix;
   const [attempt, setAttempt] = useState(0);
-  const [acquisitionOpen, setAcquisitionOpen] = useState(false);
   const [failure, setFailure] = useState<{ attempt: number; message: string; insufficient: boolean } | null>(null);
   const operation = useRef<{ key: string; promise: Promise<EntryResult> } | null>(null);
   useEffect(() => {
     let active = true;
-    const key = `${identity}:${vehicleId}:${route}:${attempt}`;
+    const key = `${identity}:${vehicleId}:${attempt}`;
     // Reuse the operation during React effect replay; never create a second debit.
-    if (operation.current?.key !== key) operation.current = { key, promise: enterAnalysis(vehicleId, identity, route) };
+    if (operation.current?.key !== key) operation.current = { key, promise: enterAnalysis(vehicleId, identity) };
     void operation.current.promise.then(result => {
       if (!active) return;
       if ("destination" in result) {
-        try { sessionStorage.removeItem(`wt-protection-pending-v1:${identity}:${vehicleId}`); } catch {}
+        try { if (identity) sessionStorage.removeItem(pendingStorageKey(identity, vehicleId)); } catch {}
         location.assign(result.destination);
-      } else setFailure({ attempt, message: "可用查询点不足，本次未扣费。", insufficient: true });
+      } else setFailure({ attempt, message: "可用红票不足，本次未扣费。", insufficient: true });
     }).catch(error => {
       if (active) setFailure({ attempt, message: error instanceof Error ? error.message : "进入分析失败，请重试。", insufficient: false });
     });
     return () => { active = false; };
-  }, [identity, vehicleId, route, attempt]);
+  }, [identity, vehicleId, attempt]);
   if (!failure || failure.attempt !== attempt) return null;
-  if (acquisitionOpen) return <GoldAcquisitionDialog close={() => setAcquisitionOpen(false)} />;
-  return <Modal title={failure.insufficient ? "查询点不足" : "暂时无法进入分析"} close={close} className="wt-query-credit-dialog">
+  return <Modal title={failure.insufficient ? "红票不足" : "暂时无法进入分析"} close={close} className="wt-query-credit-dialog">
     <p role="alert">{failure.message}</p>
     <div className="modal-actions">
-      {failure.insufficient && <button type="button" onClick={() => setAcquisitionOpen(true)}>获取更多查询金鹰</button>}
+      {failure.insufficient && <Link className="wt-red-tickets-cta" to="/red-tickets" preload={false} onClick={close}>获取更多红票 →</Link>}
       <button type="button" onClick={() => setAttempt(value => value + 1)}>重新检查</button>
       <button type="button" onClick={close}>关闭</button>
     </div>

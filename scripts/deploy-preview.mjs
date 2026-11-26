@@ -12,6 +12,18 @@ const localSupplement = fileURLToPath(new URL("distribution-supplement/", privat
 const priceSource = process.env.VITE_WT_PRICE_SOURCE || "production";
 if (!["production", "preview"].includes(priceSource))
   throw Error("VITE_WT_PRICE_SOURCE must be production or preview");
+function readValuationPreviewTotal() {
+  const result = spawnSync("docker", [
+    "exec", "postgres", "psql", "-XqAtw", "-U", "wt_stats", "-d", "war_thunder_stats",
+    "-v", "ON_ERROR_STOP=1", "-c", "BEGIN READ ONLY",
+    "-c", "SELECT count(*) FROM wt_valuation_board_candidates e JOIN wt_valuation_publications p ON p.id=e.publication_id AND p.actor=e.actor",
+    "-c", "ROLLBACK",
+  ], { encoding: "utf8", timeout: 5000 });
+  const total = result.stdout?.trim();
+  if (result.status === 0 && total && /^\d+$/.test(total)) return total;
+  console.warn("Valuation preview count not available; the page will use the board API.");
+  return "";
+}
 const env = {
   ...process.env,
   WT_DEPLOY_TARGET: "preview",
@@ -22,6 +34,8 @@ const env = {
   WT_GREEN_RECONSTRUCTION_PUBLIC_BASE: process.env.WT_GREEN_RECONSTRUCTION_PUBLIC_BASE || "https://render.mrtreasure.cc/war-thunder-trees/",
   WT_GREEN_DISTRIBUTION_SUPPLEMENT: process.env.WT_GREEN_DISTRIBUTION_SUPPLEMENT || (existsSync(localSupplement) ? localSupplement : ""),
   VITE_WT_CATALOG_SOURCE: "preview",
+  VITE_WT_VALUATION_PREVIEW_TOTAL: readValuationPreviewTotal(),
+  VITE_WT_PROTECTION_PREVIEW: "1",
   VITE_WT_PRICE_SOURCE: priceSource,
   WT_SITE_URL: "https://wt.mrtreasure.cc/",
 };

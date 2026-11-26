@@ -7,7 +7,7 @@ import { validMapRoute } from "./map-route-validation";
 import { isMapGuideSourceURL } from "./map-route-sources";
 import { relatedMapGuides } from "./map-related-guides";
 
-export type MapGuideSource = { title: string; source: string; edition: string };
+export type MapGuideSource = { title: string; source: string; edition: string; author?: string };
 export type FeaturedMapGuide = MapGuideSource & { id: string; mapId: string; author: string };
 export type MapGuideIndex = { routes: MapRoute[]; featuredGuides: FeaturedMapGuide[] };
 type BundledGroundMap = (typeof bundledAtlas)["maps"][number];
@@ -212,6 +212,7 @@ export function validateMapSnapshot(v: unknown): v is MapSnapshot {
             record(g) &&
             typeof g.title === "string" &&
             typeof g.edition === "string" &&
+            (g.author === undefined || typeof g.author === "string") &&
             isMapGuideSourceURL(g.source),
         ))
     )

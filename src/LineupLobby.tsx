@@ -19,6 +19,7 @@ import type { CommunityPost, CommunityPage } from "./lineup-community-api";
 import bootstrap from "./generated/bootstrap.json";
 import { useVehicleCatalog } from "./vehicle-catalog";
 import { lineupCardRating, validLineups } from "./lineups";
+import { compactLineupCode } from "./lineup-share-code";
 import type { Lineup, LineupVehicle } from "./lineups";
 import { useStored } from "./storage";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
@@ -428,7 +429,7 @@ function LineupLobbyView() {
         {report && (
           <Modal
             title="举报队列"
-            subtitle="请选择原因。举报不会扣除查询额度。"
+            subtitle="请选择原因。举报不会消耗红票。"
             close={() => setReport(null)}
             className="wt-community-dialog"
           >
@@ -489,6 +490,7 @@ function CommunityCard({
 }) {
   const workspace = useAccountWorkspace();
   const currentSearch = Route.useSearch();
+  const code = compactLineupCode(post.code, bootstrap.lineup);
   const ids = post.slots.filter((id): id is string => !!id);
   const owned = ids.filter((id) => workspace?.ownedVehicleIds.has(id)).length;
   const ready = ids.every((id) => units.has(id));
@@ -568,9 +570,11 @@ function CommunityCard({
           <button className="quiet-button" onClick={onSave}>
             保存到我的队列
           </button>
-          <button className="quiet-button" onClick={() => onCopy(post.code)}>
-            复制分享码
-          </button>
+          {code && (
+            <button className="quiet-button" onClick={() => onCopy(code)}>
+              复制分享码
+            </button>
+          )}
           <button
             className="quiet-button"
             disabled={!ready || post.mode === "sb"}
@@ -589,7 +593,7 @@ function CommunityCard({
               )}
               <div className="wt-community-code">
                 <span>{post.id}</span>
-                <code>{post.code}</code>
+                {code && <code>{code}</code>}
               </div>
             </div>
           </details>

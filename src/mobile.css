@@ -4520,17 +4520,6 @@
   .wt-analysis-pages button { min-height:44px; }
 }
 
-@media(max-width:800px) {
-  .wt-valuation-board-dialog>.wt-valuation-board-content { padding:16px; }
-  .wt-valuation-dialog [id$="-leaderboard-panel"] { padding:0 16px 16px; }
-  .wt-valuation-rank-heading { display:none; }
-  .wt-valuation-rank-list>li { grid-template-columns:28px minmax(0,1fr) auto; gap:8px 12px; }
-  .wt-valuation-rank-player { grid-column:2; }
-  .wt-valuation-rank-score { grid-column:3; font-size:15px; }
-  .wt-valuation-rank-list>li>button { grid-column:3; justify-self:end; min-height:44px; }
-  .wt-valuation-rank-inventory { gap:4px 10px; }
-}
-
 @media (max-width: 800px) {
   .calculator.wt-valuation-join-dialog {
     height: fit-content;

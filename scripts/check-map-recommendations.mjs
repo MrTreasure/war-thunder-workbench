@@ -74,7 +74,9 @@ const publicAtlas = {
     map === alaska
       ? {
           ...map,
-          guideSources: [{ title: "阿拉斯加城市攻略", source: alaskaSource, edition: "2025" }],
+          guideSources: [
+            { title: "阿拉斯加城市攻略", source: alaskaSource, edition: "2025", author: "攻略作者" },
+          ],
         }
       : map,
   ),
@@ -85,6 +87,22 @@ assert.equal(
   "Public source metadata must work without requesting protected route files",
 );
 assert.equal(relatedMapGuides(publicAtlas, alaska.id, alaskaRoutes).length, 1);
+assert.equal(relatedMapGuides(publicAtlas, alaska.id, alaskaRoutes)[0].author, "攻略作者");
+const duplicateGuideAtlas = {
+  ...publicAtlas,
+  maps: publicAtlas.maps.map((map) =>
+    map.id === alaska.id
+      ? {
+          ...map,
+          guides: [{ title: "已有攻略", source: alaskaSource.slice(0, -1), edition: "2025" }],
+        }
+      : map,
+  ),
+};
+const combinedGuides = relatedMapGuides(duplicateGuideAtlas, alaska.id);
+assert.equal(combinedGuides.length, 1);
+assert.equal(combinedGuides[0].source, alaskaSource.slice(0, -1));
+assert.equal(combinedGuides[0].author, "攻略作者");
 const featuredGuide = {
   id: "featured-bilibili-test", mapId: alaska.id, title: "作者视频标题",
   source: alaskaSource, edition: "", author: "作者",

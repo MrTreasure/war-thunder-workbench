@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkbenchRouteImport } from './routes/_workbench'
+import { Route as WorkbenchBuyingRouteImport } from './routes/_workbench.buying'
 import { Route as WorkbenchDecalsRouteImport } from './routes/_workbench.decals'
 import { Route as WorkbenchDisclaimerRouteImport } from './routes/_workbench.disclaimer'
 import { Route as WorkbenchHomeRouteImport } from './routes/_workbench.home'
@@ -18,6 +19,7 @@ import { Route as WorkbenchLineupsRouteImport } from './routes/_workbench.lineup
 import { Route as WorkbenchLoadoutsRouteImport } from './routes/_workbench.loadouts'
 import { Route as WorkbenchMapsRouteImport } from './routes/_workbench.maps'
 import { Route as WorkbenchMoreRouteImport } from './routes/_workbench.more'
+import { Route as WorkbenchRedTicketsRouteImport } from './routes/_workbench.red-tickets'
 import { Route as WorkbenchSalesRouteImport } from './routes/_workbench.sales'
 import { Route as WorkbenchStatsRouteImport } from './routes/_workbench.stats'
 import { Route as WorkbenchTagPreviewRouteImport } from './routes/_workbench.tag-preview'
@@ -38,6 +40,11 @@ const IndexRoute = IndexRouteImport.update({
 const WorkbenchRoute = WorkbenchRouteImport.update({
   id: '/_workbench',
   getParentRoute: () => rootRouteImport,
+} as any)
+const WorkbenchBuyingRoute = WorkbenchBuyingRouteImport.update({
+  id: '/buying',
+  path: '/buying',
+  getParentRoute: () => WorkbenchRoute,
 } as any)
 const WorkbenchDecalsRoute = WorkbenchDecalsRouteImport.update({
   id: '/decals',
@@ -72,6 +79,11 @@ const WorkbenchMapsRoute = WorkbenchMapsRouteImport.update({
 const WorkbenchMoreRoute = WorkbenchMoreRouteImport.update({
   id: '/more',
   path: '/more',
+  getParentRoute: () => WorkbenchRoute,
+} as any)
+const WorkbenchRedTicketsRoute = WorkbenchRedTicketsRouteImport.update({
+  id: '/red-tickets',
+  path: '/red-tickets',
   getParentRoute: () => WorkbenchRoute,
 } as any)
 const WorkbenchSalesRoute = WorkbenchSalesRouteImport.update({
@@ -134,6 +146,7 @@ const WorkbenchValuationLeaderboardPublicationIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/buying': typeof WorkbenchBuyingRoute
   '/decals': typeof WorkbenchDecalsRoute
   '/disclaimer': typeof WorkbenchDisclaimerRoute
   '/home': typeof WorkbenchHomeRoute
@@ -141,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/loadouts': typeof WorkbenchLoadoutsRoute
   '/maps': typeof WorkbenchMapsRoute
   '/more': typeof WorkbenchMoreRoute
+  '/red-tickets': typeof WorkbenchRedTicketsRoute
   '/sales': typeof WorkbenchSalesRoute
   '/stats': typeof WorkbenchStatsRoute
   '/tag-preview': typeof WorkbenchTagPreviewRoute
@@ -155,6 +169,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/buying': typeof WorkbenchBuyingRoute
   '/decals': typeof WorkbenchDecalsRoute
   '/disclaimer': typeof WorkbenchDisclaimerRoute
   '/home': typeof WorkbenchHomeRoute
@@ -162,6 +177,7 @@ export interface FileRoutesByTo {
   '/loadouts': typeof WorkbenchLoadoutsRoute
   '/maps': typeof WorkbenchMapsRoute
   '/more': typeof WorkbenchMoreRoute
+  '/red-tickets': typeof WorkbenchRedTicketsRoute
   '/sales': typeof WorkbenchSalesRoute
   '/stats': typeof WorkbenchStatsRoute
   '/tag-preview': typeof WorkbenchTagPreviewRoute
@@ -178,6 +194,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_workbench': typeof WorkbenchRouteWithChildren
+  '/_workbench/buying': typeof WorkbenchBuyingRoute
   '/_workbench/decals': typeof WorkbenchDecalsRoute
   '/_workbench/disclaimer': typeof WorkbenchDisclaimerRoute
   '/_workbench/home': typeof WorkbenchHomeRoute
@@ -185,6 +202,7 @@ export interface FileRoutesById {
   '/_workbench/loadouts': typeof WorkbenchLoadoutsRoute
   '/_workbench/maps': typeof WorkbenchMapsRoute
   '/_workbench/more': typeof WorkbenchMoreRoute
+  '/_workbench/red-tickets': typeof WorkbenchRedTicketsRoute
   '/_workbench/sales': typeof WorkbenchSalesRoute
   '/_workbench/stats': typeof WorkbenchStatsRoute
   '/_workbench/tag-preview': typeof WorkbenchTagPreviewRoute
@@ -201,6 +219,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/buying'
     | '/decals'
     | '/disclaimer'
     | '/home'
@@ -208,6 +227,7 @@ export interface FileRouteTypes {
     | '/loadouts'
     | '/maps'
     | '/more'
+    | '/red-tickets'
     | '/sales'
     | '/stats'
     | '/tag-preview'
@@ -222,6 +242,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/buying'
     | '/decals'
     | '/disclaimer'
     | '/home'
@@ -229,6 +250,7 @@ export interface FileRouteTypes {
     | '/loadouts'
     | '/maps'
     | '/more'
+    | '/red-tickets'
     | '/sales'
     | '/stats'
     | '/tag-preview'
@@ -244,6 +266,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_workbench'
+    | '/_workbench/buying'
     | '/_workbench/decals'
     | '/_workbench/disclaimer'
     | '/_workbench/home'
@@ -251,6 +274,7 @@ export interface FileRouteTypes {
     | '/_workbench/loadouts'
     | '/_workbench/maps'
     | '/_workbench/more'
+    | '/_workbench/red-tickets'
     | '/_workbench/sales'
     | '/_workbench/stats'
     | '/_workbench/tag-preview'
@@ -284,6 +308,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof WorkbenchRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_workbench/buying': {
+      id: '/_workbench/buying'
+      path: '/buying'
+      fullPath: '/buying'
+      preLoaderRoute: typeof WorkbenchBuyingRouteImport
+      parentRoute: typeof WorkbenchRoute
     }
     '/_workbench/decals': {
       id: '/_workbench/decals'
@@ -332,6 +363,13 @@ declare module '@tanstack/react-router' {
       path: '/more'
       fullPath: '/more'
       preLoaderRoute: typeof WorkbenchMoreRouteImport
+      parentRoute: typeof WorkbenchRoute
+    }
+    '/_workbench/red-tickets': {
+      id: '/_workbench/red-tickets'
+      path: '/red-tickets'
+      fullPath: '/red-tickets'
+      preLoaderRoute: typeof WorkbenchRedTicketsRouteImport
       parentRoute: typeof WorkbenchRoute
     }
     '/_workbench/sales': {
@@ -415,6 +453,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface WorkbenchRouteChildren {
+  WorkbenchBuyingRoute: typeof WorkbenchBuyingRoute
   WorkbenchDecalsRoute: typeof WorkbenchDecalsRoute
   WorkbenchDisclaimerRoute: typeof WorkbenchDisclaimerRoute
   WorkbenchHomeRoute: typeof WorkbenchHomeRoute
@@ -422,6 +461,7 @@ interface WorkbenchRouteChildren {
   WorkbenchLoadoutsRoute: typeof WorkbenchLoadoutsRoute
   WorkbenchMapsRoute: typeof WorkbenchMapsRoute
   WorkbenchMoreRoute: typeof WorkbenchMoreRoute
+  WorkbenchRedTicketsRoute: typeof WorkbenchRedTicketsRoute
   WorkbenchSalesRoute: typeof WorkbenchSalesRoute
   WorkbenchStatsRoute: typeof WorkbenchStatsRoute
   WorkbenchTagPreviewRoute: typeof WorkbenchTagPreviewRoute
@@ -436,6 +476,7 @@ interface WorkbenchRouteChildren {
 }
 
 const WorkbenchRouteChildren: WorkbenchRouteChildren = {
+  WorkbenchBuyingRoute: WorkbenchBuyingRoute,
   WorkbenchDecalsRoute: WorkbenchDecalsRoute,
   WorkbenchDisclaimerRoute: WorkbenchDisclaimerRoute,
   WorkbenchHomeRoute: WorkbenchHomeRoute,
@@ -443,6 +484,7 @@ const WorkbenchRouteChildren: WorkbenchRouteChildren = {
   WorkbenchLoadoutsRoute: WorkbenchLoadoutsRoute,
   WorkbenchMapsRoute: WorkbenchMapsRoute,
   WorkbenchMoreRoute: WorkbenchMoreRoute,
+  WorkbenchRedTicketsRoute: WorkbenchRedTicketsRoute,
   WorkbenchSalesRoute: WorkbenchSalesRoute,
   WorkbenchStatsRoute: WorkbenchStatsRoute,
   WorkbenchTagPreviewRoute: WorkbenchTagPreviewRoute,

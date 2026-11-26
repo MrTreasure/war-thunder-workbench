@@ -1,3 +1,4 @@
+import { RedTicketAmount } from "./QueryPointsBalance";
 import { notifyGameTagAccess } from "./game-tag-access";
 import { statsGoldBalanceLabel } from "./player-stats-api";
 import { useEffect, useRef, useState } from "react";
@@ -149,9 +150,9 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
               请勿绑定他人游戏账号。绑定后将使用该账号的车库数据标记已拥有载具，并影响你的研发路线及研发点计算。此操作用于防止误绑，不代表官方身份认证。
             </p>
             <p>
-              本次导入按估值规则消耗金鹰；同一请求重试不重复扣减。可用查询点：
-              {remaining}
-              。读取保存的关联车库不重复扣次。
+              本次导入按估值规则消耗红票；同一请求重试不重复扣减。可用红票：
+              <RedTicketAmount value={remaining} />
+              。读取保存的关联车库不重复扣红票。
             </p>
             <label>
               请重新输入当前玩家 UID 以确认

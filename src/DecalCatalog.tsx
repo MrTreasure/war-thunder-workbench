@@ -163,7 +163,7 @@ export function DecalCatalog() {
           <div>
             <span className="wt-decal-label">CUSTOMIZATION ARCHIVE</span>
             <h2>贴花查询</h2>
-            <p>登录后可查询贴花背景、分类与解锁条件，不消耗战绩查询额度。</p>
+            <p>登录后可查询贴花背景、分类与解锁条件，不消耗红票。</p>
           </div>
         </header>
         <section className="wt-decal-login">

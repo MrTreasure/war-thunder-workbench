@@ -557,6 +557,16 @@
   color: var(--wt-muted);
   font-size: 12px;
 }
+.ground-related .ground-related-source {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.ground-related-source small {
+  white-space: normal;
+}
 .ground-page :focus-visible,
 .ground-detail-page :focus-visible {
   outline: 2px solid var(--wt-gold);

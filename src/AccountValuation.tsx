@@ -1,3 +1,4 @@
+import { RedTicketAmount } from "./QueryPointsBalance";
 import { GameTabs } from "./components/GameTabs";
 import { ValuationLeaderboardJoin } from "./ValuationLeaderboard";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -551,7 +552,7 @@ export function AccountValuation({
     request.current = c;
     setChecking(true);
     setOpen(true);
-    setCacheNotice("正在校验最新估值规则，本次校验不扣金鹰。");
+    setCacheNotice("正在校验最新估值规则，本次校验不扣红票。");
     setError("");
     try {
       const current = await statsRequest<Valuation>(
@@ -595,7 +596,7 @@ export function AccountValuation({
         setError(
           failure instanceof Error
             ? failure.message
-            : "估值缓存暂不可用，请显式重新计算。本次校验不扣金鹰。",
+            : "估值缓存暂不可用，请显式重新计算。本次校验不扣红票。",
         );
       }
     } finally {
@@ -757,7 +758,7 @@ export function AccountValuation({
           "账号估值"
         )}
       </button>
-      {!value && <small>站内余额 · {session ? remaining : "—"}</small>}
+      {!value && <small>站内余额 · <RedTicketAmount value={session ? remaining : "—"} /></small>}
       {value && (
         <small className="wt-valuation-updated">
           <span>
@@ -1375,7 +1376,7 @@ export function AccountValuation({
               type="button"
               className="wt-record-link"
               disabled={!session || busy || checking || profile.localOnly}
-              title={cacheNotice || "重新估值使用估值额度，失败时保留此前估值"}
+              title={cacheNotice || "重新估值按红票规则扣费，失败时保留此前估值"}
               onClick={() => void calculate()}
             >
               {busy ? "正在重新估值…" : "重新估值"}
@@ -1385,8 +1386,8 @@ export function AccountValuation({
               资料采集 <RelativeTime value={value.fetchedAt} /> · 估值计算{" "}
               <RelativeTime value={value.calculatedAt} />
               {value.localCached
-                ? " · 浏览器估值缓存，本次不扣金鹰"
-                : value.cached && " · 已命中估值缓存，本次不扣金鹰"}
+                ? " · 浏览器估值缓存，本次不扣红票"
+                : value.cached && " · 已命中估值缓存，本次不扣红票"}
             </small>
           </footer>
         </Modal>

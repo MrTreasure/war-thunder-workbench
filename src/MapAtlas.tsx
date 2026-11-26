@@ -1033,10 +1033,18 @@ function GroundDetail({
               <p>同一地图的不同布局、季节及更新版本可能有差异，以原帖为准。</p>
               <div>
                 {guides.map((g) => (
-                  <a key={g.source} href={g.source} target="_blank" rel="noopener noreferrer">
+                  <a
+                    className="ground-related-source"
+                    key={g.source}
+                    href={g.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <span>{g.title}</span>
                     <small>
-                      {g.edition} · {mapGuideSourceLabel(g.source)} · 原帖 ↗
+                      {[g.author?.trim(), g.edition, mapGuideSourceLabel(g.source), "原帖 ↗"]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </small>
                   </a>
                 ))}
