@@ -192,6 +192,8 @@ for (const [key, expected] of Object.entries({
   const rule = valuationRules.scenarios[key];
   assert.equal(rule.rpCents.ground, expected[0]);
   assert.equal(rule.rpCents.helicopters, expected[0]);
+  assert.equal(rule.rpCents.ships, expected[0]);
+  assert.equal(rule.rpCents.boats, expected[0]);
   assert.equal(rule.rpCents.aviation, expected[1]);
   assert.equal(rule.purchasePercent, expected[2]);
 }

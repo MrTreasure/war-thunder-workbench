@@ -1,8 +1,153 @@
 {
   "schemaVersion": 1,
-  "version": "vehicle-policies-v2-low-threshold-zero",
-  "checkedAt": "2026-10-22T05:50:32.083Z",
+  "version": "vehicle-policies-v3-historical-starters-and-basic-gifts",
+  "checkedAt": "2026-11-26T06:59:30Z",
   "vehicles": [
+    {
+      "id": "gladiator_mk2_france",
+      "name": "斗士 Mk IIF",
+      "country": "britain",
+      "category": "aviation",
+      "rank": "I",
+      "side": "research",
+      "classification": "initial_free",
+      "defaultMode": "exclude",
+      "reason": "曾是英国空军的免费初始预备机，后由狂怒和猎手替代。",
+      "rp": 0,
+      "source": "https://wiki.warthunder.com/unit/gladiator_mk2_france",
+      "checkedAt": "2026-11-26T06:58:26Z",
+      "sha256": "a034414a934ba9e64aff6bf311f55cad02486badfab629e03b1a7340475bd46e",
+      "evidence": "曾属英国初始预备机序列，和 Mk IIS 一起被狂怒和猎手取代。免费研发和购买标记描述旧预备机时期。",
+      "freeResearch": true,
+      "freePurchase": true,
+      "curated": true
+    },
+    {
+      "id": "gladiator_mk2_silver",
+      "name": "斗士 Mk IIS",
+      "country": "britain",
+      "category": "aviation",
+      "rank": "I",
+      "side": "research",
+      "classification": "initial_free",
+      "defaultMode": "exclude",
+      "reason": "曾是英国空军的免费初始预备机，移出后于2015年斗士活动返场。",
+      "rp": 0,
+      "source": "https://wiki.warthunder.com/unit/gladiator_mk2_silver",
+      "checkedAt": "2026-11-26T06:58:33Z",
+      "sha256": "5e4e9883263182a8fd3eb1380197fb048dfcd87273df9873cff35e56156ae293",
+      "evidence": "曾属英国初始预备机序列，后于2015年2月返场。免费研发和购买标记描述旧预备机时期。",
+      "freeResearch": true,
+      "freePurchase": true,
+      "curated": true
+    },
+    {
+      "id": "fiat_cr42_marcolin",
+      "name": "▀CR.42CN (马考林座机)",
+      "country": "germany",
+      "category": "aviation",
+      "rank": "I",
+      "side": "special",
+      "classification": "conditional_gift",
+      "defaultMode": "exclude",
+      "reason": "德国版 CR.42CN 曾作为德国空军新手赠机；1.69 由弗莱格尔的 Bf 109 A 替代；与意大利版是不同载具。",
+      "source": "https://wiki.warthunder.com/unit/fiat_cr42_marcolin",
+      "checkedAt": "2026-11-06T09:35:24Z",
+      "sha256": "97745020a1cd6ccc12cd9cb68d7aed34adfa2162eb6604897a31b56729128b97",
+      "evidence": "1.31 加入，1.69 被弗莱格尔座机替代为德国树的新手赠品。",
+      "freeResearch": null,
+      "freePurchase": null,
+      "curated": true,
+      "zeroValueBasis": {
+        "referenceCents": 0,
+        "checkedAt": "2026-11-26T06:59:30Z",
+        "sources": [
+          "https://wiki.warthunder.com/unit/fiat_cr42_marcolin",
+          "https://wiki.warthunder.com/unit/bf-109a_1"
+        ],
+        "basis": "low-threshold-acquisition-policy"
+      }
+    },
+    {
+      "id": "p-36c_rb",
+      "name": "○P-36C",
+      "country": "usa",
+      "category": "aviation",
+      "rank": "I",
+      "side": "special",
+      "classification": "promotion",
+      "defaultMode": "exclude",
+      "reason": "TheRussianBadger 官方合作推广礼包免费领取的海豹涂装 P-36C；不要求购买礼包或完成赛事。",
+      "source": "https://warthunder.com/en/play4free?r=utb_TheRussianBadger_2023",
+      "checkedAt": "2026-11-26T06:56:35Z",
+      "sha256": "0440c39658f62e077f5279db4da772b85dfd09d8df8c59a1bcbc3b52a78d3267",
+      "evidence": "官方合作礼包以一次性奖励列出海豹涂装 P-36C 和 LVT(A)(1)。",
+      "freeResearch": null,
+      "freePurchase": null,
+      "curated": true,
+      "zeroValueBasis": {
+        "referenceCents": 0,
+        "checkedAt": "2026-11-26T06:56:35Z",
+        "sources": [
+          "https://warthunder.com/en/play4free?r=utb_TheRussianBadger_2023",
+          "https://wiki.warthunder.com/unit/p-36c_rb"
+        ],
+        "basis": "low-threshold-acquisition-policy"
+      }
+    },
+    {
+      "id": "us_lvt_a_1_trb",
+      "name": "○LVT(A)-1",
+      "country": "usa",
+      "category": "ground",
+      "rank": "I",
+      "side": "special",
+      "classification": "promotion",
+      "defaultMode": "exclude",
+      "reason": "TheRussianBadger 官方合作推广礼包免费领取的海豹涂装 LVT(A)-1；不要求购买礼包或完成赛事。",
+      "source": "https://warthunder.com/en/play4free?r=utb_TheRussianBadger_2023",
+      "checkedAt": "2026-11-26T06:56:35Z",
+      "sha256": "0440c39658f62e077f5279db4da772b85dfd09d8df8c59a1bcbc3b52a78d3267",
+      "evidence": "官方合作礼包以一次性奖励列出海豹涂装 P-36C 和 LVT(A)(1)。",
+      "freeResearch": null,
+      "freePurchase": null,
+      "curated": true,
+      "zeroValueBasis": {
+        "referenceCents": 0,
+        "checkedAt": "2026-11-26T06:56:35Z",
+        "sources": [
+          "https://warthunder.com/en/play4free?r=utb_TheRussianBadger_2023",
+          "https://wiki.warthunder.com/unit/us_lvt_a_1_trb"
+        ],
+        "basis": "low-threshold-acquisition-policy"
+      }
+    },
+    {
+      "id": "ussr_ya_5m",
+      "name": "雅-5M",
+      "country": "ussr",
+      "category": "boats",
+      "rank": "I",
+      "side": "special",
+      "classification": "conditional_gift",
+      "defaultMode": "exclude",
+      "reason": "2018年六周年免费基础艇奖励；海战获胜5场且活跃度至少50%，按要求使用舰艇获胜即可领取，无排名或抽签。",
+      "source": "https://warthunder.com/en/news/5852-special-news-war-thunder-s-birthday-discounts-and-gifts-en",
+      "checkedAt": "2026-11-26T06:49:22Z",
+      "sha256": "1ebb3a9703c78f51760d6bed02fe9734bde88b2c35fdd96bb130cf8ab96e5721",
+      "evidence": "周年公告面向所有玩家列出5场海战胜利的免费领取条件。",
+      "freeResearch": null,
+      "freePurchase": null,
+      "curated": true,
+      "zeroValueBasis": {
+        "referenceCents": 0,
+        "checkedAt": "2026-11-26T06:49:22Z",
+        "sources": [
+          "https://warthunder.com/en/news/5852-special-news-war-thunder-s-birthday-discounts-and-gifts-en"
+        ],
+        "basis": "low-threshold-acquisition-policy"
+      }
+    },
     {
       "id": "us_m4_sherman_promo",
       "name": "M4",

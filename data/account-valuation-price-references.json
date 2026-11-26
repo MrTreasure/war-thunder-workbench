@@ -1,7 +1,126 @@
 {
   "schemaVersion": 1,
-  "notice": "官方来源价格参考；明确促销折扣可精确推导常规金鹰参考价，并保留历史活动价。现行官方人民币礼包优先，礼包按商品ID去重。历史渠道状态不等于当前所有渠道状态。",
+  "notice": "曾参与促销联包的载具优先采用已核实的官方单卖价格；联包总价不拆分、不作为单车报价。仅整包出售的商品保留已核实的官方人民币整包报价并按商品ID去重。明确促销折扣可精确推导常规金鹰参考价，并保留历史活动价。历史渠道状态不等于当前所有渠道状态。",
   "vehicles": [
+    {
+      "id": "cn_pt_76",
+      "channel": "research",
+      "rp": 40000,
+      "source": "https://warthunder.com/en/game/changelog/current/1503",
+      "sha256": "0706dd884c2cdc722bf4bc48d1f75dd7bed42932889e375ab9ef13278b70b08f",
+      "checkedAt": "2026-11-26T08:12:19Z",
+      "priceBasis": "verified_research_price_before_removal",
+      "researchConfig": {
+        "version": "2.27.0.62",
+        "date": "2023-06-26",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/b389d70e25c1c92ba50b7b82c2cd8acfe6d03dd2/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "8a454285333e8beb86acc022108846bcaa7f7a060a8ab8b698adf3c2cf50fc29",
+        "field": "cn_pt_76.reqExp"
+      }
+    },
+    {
+      "id": "p-61a_1",
+      "channel": "ge",
+      "ge": 2500,
+      "source": "https://warthunder.com/en/news/4355-shop-black-friday-thanksgiving-en",
+      "sha256": "4d44b242fb7e5e668b62d81c649a030c91059733eece1f6354c52d4fda7e1a76",
+      "checkedAt": "2026-11-26T07:59:05Z",
+      "priceBasis": "derived_from_explicit_discount",
+      "historicalSaleGe": 1250,
+      "promotionPercent": 50,
+      "salePeriod": {
+        "start": "2016-11-25T10:00:00Z",
+        "end": "2016-11-28T09:00:00Z"
+      }
+    },
+    {
+      "id": "germ_pz_iv_l70_a",
+      "channel": "ge",
+      "ge": 2980,
+      "source": "https://warthunder.com/en/news/10329-shop-special-a-decal-trophy-and-discounts-for-bundeswehr-foundation-day-en",
+      "sha256": "e9d8765640f3bbee64118b9e6213330ae3471140d7c9f06787fef3d11bbe6e4e",
+      "checkedAt": "2026-11-26T07:37:11Z",
+      "priceBasis": "derived_from_explicit_discount",
+      "historicalSaleGe": 2086,
+      "promotionPercent": 30,
+      "salePeriod": {
+        "start": "2026-11-12T10:00:00Z",
+        "end": "2026-11-16T10:00:00Z"
+      }
+    },
+    {
+      "id": "hudson_mk_v",
+      "channel": "ge",
+      "ge": 700,
+      "source": "https://warthunder.com/en/news/9846",
+      "sha256": "33eb9d26c010004f079cc2ba9cb0cb1ff7d074ffc8b3c7c5c1c2ec9fcdfd14ba",
+      "checkedAt": "2026-11-26T07:35:32Z",
+      "priceBasis": "historical_return_price_no_discount_stated",
+      "promotionPercent": null,
+      "salePeriod": {
+        "start": "2025-12-10T11:00:00Z",
+        "end": "2025-12-15T11:00:00Z"
+      }
+    },
+    {
+      "id": "hunter_f9_rhodesia",
+      "channel": "ge",
+      "ge": 8910,
+      "source": "https://warthunder.com/en/news/9605",
+      "sha256": "f1e109a89da21c2e2d089028048f6a335d31744ab371c14b63880760bd2f6780",
+      "checkedAt": "2026-11-26T07:35:29Z",
+      "priceBasis": "derived_from_explicit_discount",
+      "historicalSaleGe": 6237,
+      "promotionPercent": 30,
+      "salePeriod": {
+        "start": "2025-07-18T12:00:00Z",
+        "end": "2025-07-21T12:00:00Z"
+      }
+    },
+    {
+      "id": "intruder_mk_1",
+      "channel": "ge",
+      "ge": 700,
+      "source": "https://warthunder.com/en/news/10281",
+      "sha256": "e6cb00fb17c49cfbd2ca8fc4afb2d8120e663437ec245dc21be9e75b27d5ca8b",
+      "checkedAt": "2026-11-26T07:35:35Z",
+      "priceBasis": "derived_from_explicit_discount",
+      "historicalSaleGe": 490,
+      "promotionPercent": 30,
+      "salePeriod": {
+        "start": "2026-10-26T09:00:00Z",
+        "end": "2026-10-29T09:00:00Z"
+      }
+    },
+    {
+      "id": "saab_j29d",
+      "channel": "ge",
+      "ge": 8910,
+      "source": "https://warthunder.com/en/news/9590",
+      "sha256": "6c46e7b2cfcf2f8cf680a3ada319be014f6d59bdb03b0eef237e25809e066ed7",
+      "checkedAt": "2026-11-26T07:35:27Z",
+      "priceBasis": "derived_from_explicit_discount",
+      "historicalSaleGe": 6237,
+      "promotionPercent": 30,
+      "salePeriod": {
+        "start": "2025-07-01T11:00:00Z",
+        "end": "2025-07-04T11:00:00Z"
+      }
+    },
+    {
+      "id": "yak-9m",
+      "channel": "ge",
+      "ge": 1780,
+      "source": "https://warthunder.com/en/news/9439-shop-golovachevs-yak-9m-is-temporarily-available-for-golden-eagles-en",
+      "sha256": "1453c962cbd1e2c1b963dccfdf43f3c832c355932105546bf7d5145ed43d53c4",
+      "checkedAt": "2026-11-26T07:45:01Z",
+      "priceBasis": "historical_return_price_no_discount_stated",
+      "promotionPercent": null,
+      "salePeriod": {
+        "start": "2025-04-04T11:00:00Z",
+        "end": "2025-04-07T11:00:00Z"
+      }
+    },
     {
       "id": "a6m5ko",
       "channel": "ge",
