@@ -2,31 +2,35 @@
 /* oxlint-disable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */
 import { canUseTestFeatures } from "./application-access";
 import { GameSelect } from "./components/GameSelect";
-import { MapLayerMenu } from "./components/MapLayerMenu";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { GroundThumbnail, GroundSvgImage, rotateAsset } from "./map-assets";
 import { MapEditor, editorIconAssets } from "./MapEditor";
 import type { MapEditorHandle } from "./MapEditor";
-import type { EditorContext, MapProject } from "./map-editor-model";
+import type { EditorContext, MapCamera, MapPoint, MapProject } from "./map-editor-model";
 import { renderMapPng } from "./map-editor-export";
-import { mapView } from "./map-editor-model";
+import { mapView, zoomMapCamera } from "./map-editor-model";
 import { CONTOUR_IMAGE_TRANSFORM, referenceGrid } from "./ground-map-projection";
 import { displayMapMarks } from "./ground-map-marks";
 import { Link, Navigate, useNavigate } from "@tanstack/react-router";
-import { routeIdentity } from "./map-data-api";
+import { fetchMapHeatmap, routeIdentity } from "./map-data-api";
+import { isRegisteredMapPreview } from "./map-preview-location";
 import type { GroundAtlas, GroundMap, MapSnapshot, MapRoute } from "./map-data-api";
 import { useMapCatalog, useMapRouteCoverage, useMapRoute } from "./map-data-store";
 import { availableRouteLayouts, routesForContext, selectedMapRoute } from "./map-route-selection";
-import {
-  relatedMapGuides,
-  featuredMapGuides,
-  mapGuideSourceLabel,
-  mapRouteSourceTitle,
-} from "./map-related-guides";
+import { relatedMapGuides, featuredMapGuides, mapRouteSourceTitle } from "./map-related-guides";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
+import { statsHeaders } from "./player-stats-api";
+import type { StatsSession } from "./player-stats-api";
 import { Route } from "./routes/_workbench.maps";
 import { Route as DetailRoute } from "./routes/_workbench.maps_.$mapId";
+
+const fullMapCrop = [0, 0, 1, 1];
+const heatmapIds = new Set<string>((import.meta.env.VITE_WT_MAP_HEATMAP_IDS || "").split(","));
+
+function canReadMapRoutes(session: StatsSession | null) {
+  return canUseTestFeatures(session) || (isRegisteredMapPreview() && !!session?.user?.id);
+}
 
 function MapDataStatus({ error, retry }: { error: string; retry: () => void }) {
   return (
@@ -34,63 +38,6 @@ function MapDataStatus({ error, retry }: { error: string; retry: () => void }) {
       {error || "正在读取地图资料…"} <button onClick={retry}>重试</button>
     </output>
   );
-}
-function RouteText({ markdown }: { markdown: string }) {
-  return (
-    <div className="ground-route-text">
-      {markdown
-        .split(/\n\s*\n/)
-        .filter(Boolean)
-        .map((block, index) => {
-          const content = block.trim();
-          if (content.startsWith("### ")) return <h5 key={index}>{content.slice(4)}</h5>;
-          if (content.startsWith("## ")) return <h4 key={index}>{content.slice(3)}</h4>;
-          if (content.startsWith("# ")) return <h4 key={index}>{content.slice(2)}</h4>;
-          if (content.startsWith("|")) {
-            const rows = content.split("\n").map((line) =>
-              line
-                .trim()
-                .replace(/^\||\|$/g, "")
-                .split("|"),
-            );
-            const headings = rows[0];
-            return (
-              <div className="ground-route-table" key={index}>
-                <table>
-                  <thead>
-                    <tr>
-                      {headings.map((heading, i) => (
-                        <th key={i}>{heading.trim()}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rows.slice(2).map((cells, row) => (
-                      <tr key={row}>
-                        {cells.map((cell, i) => (
-                          <td key={i}>{cell.trim()}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            );
-          }
-          return <p key={index}>{content.replace(/^[-*] /gm, "• ")}</p>;
-        })}
-    </div>
-  );
-}
-function routeEvidenceLabel(route: MapRoute) {
-  return route.evidenceStatus === "observed-friendly-route-with-inferred-enemy-branches"
-    ? "己方走法有来源演示；敌方分支含地形推演"
-    : route.evidenceStatus || "依据待核对";
-}
-function routeSpawnLabel(route: MapRoute) {
-  if (route.spawnSide?.startsWith("blue")) return "原作者蓝方出生侧";
-  if (route.spawnSide?.startsWith("red")) return "原作者红方出生侧";
-  return route.spawnSide || `队伍 ${route.team} 出生侧`;
 }
 export function MapAtlas() {
   const data = useMapCatalog();
@@ -123,8 +70,8 @@ const normalize = (s: string) =>
 function MapAtlasContent({ snapshot }: { snapshot: MapSnapshot }) {
   const atlas = snapshot.atlas;
   const { session } = useWorkbenchAccount();
-  const hasTestAccess = canUseTestFeatures(session);
-  const coverage = useMapRouteCoverage(snapshot.releaseId, hasTestAccess);
+  const hasRouteAccess = canReadMapRoutes(session);
+  const coverage = useMapRouteCoverage(snapshot.releaseId, hasRouteAccess);
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/maps" });
   const routeQuery = search.q || "";
@@ -187,7 +134,7 @@ function MapAtlasContent({ snapshot }: { snapshot: MapSnapshot }) {
         (!onlyGuides ||
           guides.length ||
           featured.length ||
-          (hasTestAccess && hasRoute(atlas, coverage.routes, map.id, thumb.layoutId))),
+          (hasRouteAccess && hasRoute(atlas, coverage.routes, map.id, thumb.layoutId))),
     );
   if (selected)
     return (
@@ -253,7 +200,7 @@ function MapAtlasContent({ snapshot }: { snapshot: MapSnapshot }) {
               />
               {featured.length > 0 ? (
                 <span className="ground-guide-badge">精品攻略 {featured.length}</span>
-              ) : hasTestAccess && hasRoute(atlas, coverage.routes, map.id, thumb.layoutId) ? (
+              ) : hasRouteAccess && hasRoute(atlas, coverage.routes, map.id, thumb.layoutId) ? (
                 <span className="ground-guide-badge">推荐走线</span>
               ) : guides.length > 0 ? (
                 <span className="ground-guide-badge">攻略 {guides.length}</span>
@@ -387,7 +334,8 @@ function GroundDetail({
   choose: (id: string) => void;
 }) {
   const { session } = useWorkbenchAccount();
-  const hasTestAccess = canUseTestFeatures(session);
+  const hasRouteAccess = canReadMapRoutes(session);
+  const registeredPreview = isRegisteredMapPreview();
   const layout = map.layouts.find((l) => l.id === layoutId) || map.layouts[0];
   const marks = displayMapMarks(layout.marks);
   const routeContext = routeIdentity(atlas, map.id, layout.id);
@@ -395,15 +343,41 @@ function GroundDetail({
     [points, setPoints] = useState(true),
     [grid, setGrid] = useState(false),
     [cropped, setCropped] = useState(true);
-  const [recommendations, setRecommendations] = useState(true);
+  const hasHeatmap = registeredPreview && heatmapIds.has(map.id);
+  const heatmapAuthorization = hasHeatmap && session?.user?.id ? statsHeaders().Authorization : "";
+  const [heatmapOwner, setHeatmapOwner] = useState("");
+  const [heatmapStatus, setHeatmapStatus] = useState<"off" | "loading" | "loaded" | "error">("off");
+  const [heatmapUrl, setHeatmapUrl] = useState("");
+  const [heatmapError, setHeatmapError] = useState("");
+  const showHeatmap =
+    !!heatmapAuthorization && heatmapOwner === heatmapAuthorization && heatmapStatus !== "off";
+  useEffect(() => {
+    if (!showHeatmap) return;
+    const controller = new AbortController();
+    let objectUrl = "";
+    void fetchMapHeatmap(map.id, controller.signal)
+      .then((image) => {
+        if (controller.signal.aborted) return;
+        objectUrl = URL.createObjectURL(image);
+        setHeatmapUrl(objectUrl);
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        setHeatmapError(error instanceof Error ? error.message : "热力图暂时无法读取");
+        setHeatmapStatus("error");
+      });
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [heatmapAuthorization, map.id, showHeatmap]);
+  const [recommendations, setRecommendations] = useState(false);
   const [routeChoice, setRouteChoice] = useState({ context: "", id: "" });
   const [routeState, setRouteState] = useState({ id: "", status: "loading" });
   const [routeRetry, setRouteRetry] = useState(0);
   const routeContextKey = `${releaseId}:${map.id}:${layout.id}:${team}`;
-  const coverage = useMapRouteCoverage(releaseId, hasTestAccess);
+  const coverage = useMapRouteCoverage(releaseId, hasRouteAccess);
   const guideLayouts = availableRouteLayouts(atlas, map, coverage.routes, team);
-  const guides = relatedMapGuides(atlas, map.id, coverage.routes);
-  const featured = featuredMapGuides(atlas, map.id, coverage.featuredGuides);
   const routeOptions = routesForContext(coverage.routes, map.id, layout.id, team, routeContext);
   const selectedRoute = selectedMapRoute(
     routeOptions,
@@ -414,10 +388,10 @@ function GroundDetail({
   const routeData = useMapRoute(
     releaseId,
     selectedRoute?.id || "",
-    hasTestAccess && recommendations,
+    hasRouteAccess && recommendations,
     routeRetry,
   );
-  const route = hasTestAccess ? routeData.route : undefined;
+  const route = hasRouteAccess ? routeData.route : undefined;
   const routeKey = `${route?.url || "none"}:${routeRetry}`;
   const routeStatus =
     coverage.status === "loading" || coverage.status === "error"
@@ -427,8 +401,8 @@ function GroundDetail({
           ? routeState.status
           : "loading"
         : routeData.status;
-  const [zoom, setZoom] = useState(1),
-    [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [camera, setCamera] = useState<MapCamera>({ zoom: 1, offset: { x: 0, y: 0 } });
+  const { zoom, offset } = camera;
   const [failed, setFailed] = useState(false),
     [loaded, setLoaded] = useState(false);
   const [retryVersion, setRetryVersion] = useState(0);
@@ -463,11 +437,60 @@ function GroundDetail({
     drag.current = { x: e.clientX, y: e.clientY, ox: x - originX, oy: y - originY };
   };
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
-  const reset = () => {
-    setZoom(1);
-    setOffset({ x: 0, y: 0 });
-  };
-  const crop = cropped && layout.crop ? layout.crop : [0, 0, 1, 1];
+  const reset = () => setCamera({ zoom: 1, offset: { x: 0, y: 0 } });
+  const panMap = (next: MapPoint | ((offset: MapPoint) => MapPoint)) =>
+    setCamera((previous) => ({
+      ...previous,
+      offset: typeof next === "function" ? next(previous.offset) : next,
+    }));
+  const crop = cropped && layout.crop ? layout.crop : fullMapCrop;
+  const zoomMap = (factor: number) =>
+    setCamera((previous) => zoomMapCamera(crop, previous, aspect, factor));
+  useEffect(() => {
+    if (!svg) return;
+    const rectAnchor = (clientX: number, clientY: number, rect: DOMRect) => {
+      const height = Math.min(rect.height, rect.width / aspect);
+      const width = height * aspect;
+      return {
+        x: (clientX - rect.left - (rect.width - width) / 2) / width,
+        y: (clientY - rect.top - (rect.height - height) / 2) / height,
+      };
+    };
+    const update = (event: MouseEvent, factor: number, rect: DOMRect) => {
+      event.preventDefault();
+      if (event.buttons || drag.current || !rect.width || !rect.height) return;
+      const anchor = rectAnchor(event.clientX, event.clientY, rect);
+      setCamera((previous) => zoomMapCamera(crop, previous, aspect, factor, anchor));
+    };
+    const onWheel = (event: WheelEvent) => {
+      const mode = event.deltaMode;
+      if (!event.deltaY || (Math.abs(event.deltaX) > Math.abs(event.deltaY) && !event.ctrlKey))
+        return;
+      const rect = svg.getBoundingClientRect();
+      const unit = mode === 1 ? 16 : mode === 2 ? rect.height : 1;
+      const exponent = -event.deltaY * unit * (event.ctrlKey ? 0.01 : 0.003);
+      update(event, Math.exp(Math.min(1, Math.max(-1, exponent))), rect);
+    };
+    let pinchScale = 1;
+    const onPinchStart = (event: Event) => {
+      event.preventDefault();
+      pinchScale = 1;
+    };
+    const onPinchChange = (event: Event) => {
+      const gesture = event as MouseEvent & { scale: number };
+      if (!(gesture.scale > 0) || !Number.isFinite(gesture.scale)) return;
+      update(gesture, gesture.scale / pinchScale, svg.getBoundingClientRect());
+      pinchScale = gesture.scale;
+    };
+    svg.addEventListener("wheel", onWheel, { passive: false });
+    svg.addEventListener("gesturestart", onPinchStart, { passive: false });
+    svg.addEventListener("gesturechange", onPinchChange, { passive: false });
+    return () => {
+      svg.removeEventListener("wheel", onWheel);
+      svg.removeEventListener("gesturestart", onPinchStart);
+      svg.removeEventListener("gesturechange", onPinchChange);
+    };
+  }, [aspect, crop, svg]);
   const { x, y, w, h, originX, originY } = mapView(crop, zoom, offset, aspect);
   const mapFrame = {
     x: crop[0] * 1000,
@@ -537,7 +560,7 @@ function GroundDetail({
         </GameSelect>
       </label>
       <div className="ground-layer-toggles">
-        {hasTestAccess &&
+        {hasRouteAccess &&
           coverage.status === "loaded" &&
           routeOptions.length === 0 &&
           guideLayouts.length > 0 && (
@@ -551,7 +574,7 @@ function GroundDetail({
               当前布局暂无走线，查看已收录布局：{guideLayouts[0].name}
             </button>
           )}
-        {hasTestAccess && routeOptions.length > 0 && (
+        {hasRouteAccess && routeOptions.length > 0 && (
           <label className="ground-guide-choice">
             <span>攻略方案</span>
             <GameSelect
@@ -572,7 +595,7 @@ function GroundDetail({
             </GameSelect>
           </label>
         )}
-        {hasTestAccess && sourceRoutes.length > 1 && (
+        {hasRouteAccess && sourceRoutes.length > 1 && (
           <label className="ground-route-choice">
             <span>走法</span>
             <GameSelect
@@ -588,78 +611,82 @@ function GroundDetail({
             </GameSelect>
           </label>
         )}
-        {hasTestAccess && (
+      </div>
+      <fieldset className="ground-layer-checks">
+        <legend className="sr-only">图层</legend>
+        {[
+          { label: "点位", checked: points, available: marks.length > 0, set: setPoints },
+          {
+            label: "布局范围",
+            checked: cropped,
+            available: true,
+            set: (checked: boolean) => {
+              reset();
+              setCropped(checked);
+            },
+          },
+          { label: "等高线", checked: contours, available: !!map.contourImage, set: setContours },
+          { label: "参考网格", checked: grid, available: !!map.grid, set: setGrid },
+        ]
+          .filter((layer) => layer.available)
+          .map((layer) => (
+            <label key={layer.label}>
+              <input
+                type="checkbox"
+                checked={layer.checked}
+                onChange={(event) => layer.set(event.currentTarget.checked)}
+              />
+              {layer.label}
+            </label>
+          ))}
+        {hasRouteAccess && (
+          <label>
+            <input
+              type="checkbox"
+              checked={recommendations}
+              onChange={(event) => setRecommendations(event.currentTarget.checked)}
+            />
+            推荐走线
+          </label>
+        )}
+        {!!heatmapAuthorization && (
+          <label>
+            <input
+              type="checkbox"
+              checked={showHeatmap}
+              onChange={(event) => {
+                const checked = event.currentTarget.checked;
+                setHeatmapOwner(checked ? heatmapAuthorization : "");
+                setHeatmapUrl("");
+                setHeatmapError("");
+                setHeatmapStatus(checked ? "loading" : "off");
+              }}
+            />
+            热力图
+          </label>
+        )}
+        {hasRouteAccess && recommendations && routeStatus === "error" && (
           <button
-            aria-pressed={recommendations && !!route}
-            aria-busy={recommendations && routeStatus === "loading"}
-            title={
-              recommendations && routeStatus === "error"
-                ? coverage.error || routeData.error || "推荐走线加载失败，点击重试"
-                : recommendations && routeStatus === "loading"
-                  ? "正在读取推荐走线"
-                  : routeStatus === "empty" && recommendations
-                    ? "当前布局与出生侧暂无匹配的推荐走线"
-                    : "显示或隐藏推荐走线"
-            }
+            type="button"
+            title={coverage.error || routeData.error || "推荐走线加载失败"}
             onClick={() => {
-              if (recommendations && routeStatus === "error") {
-                if (coverage.status === "error") coverage.retry();
-                else setRouteRetry((v) => v + 1);
-              } else setRecommendations((v) => !v);
+              if (coverage.status === "error") coverage.retry();
+              else setRouteRetry((version) => version + 1);
             }}
           >
-            {routeStatus === "loading" && recommendations
-              ? "读取走线…"
-              : recommendations && routeStatus === "error"
-                ? "走线重试"
-                : routeStatus === "empty" && recommendations
-                  ? "暂无走线"
-                  : "推荐走线"}
+            重试走线
           </button>
         )}
-        <MapLayerMenu
-          label="图层"
-          layers={[
-            {
-              label: "等高线",
-              checked: contours,
-              toggle: () => {
-                reset();
-                setContours(!contours);
-              },
-            },
-            {
-              label: "点位",
-              checked: points,
-              toggle: () => {
-                reset();
-                setPoints(!points);
-              },
-            },
-            {
-              label: "参考网格",
-              checked: grid,
-              toggle: () => {
-                reset();
-                setGrid(!grid);
-              },
-            },
-            {
-              label: "布局范围",
-              checked: cropped,
-              toggle: () => {
-                reset();
-                setCropped(!cropped);
-              },
-            },
-          ].filter(
-            (layer) =>
-              (layer.label !== "等高线" || !!map.contourImage) &&
-              (layer.label !== "参考网格" || !!map.grid) &&
-              (layer.label !== "点位" || marks.length > 0),
-          )}
-        />
-      </div>
+        {hasRouteAccess && recommendations && (
+          <output className="ground-layer-status">
+            {routeStatus === "loading"
+              ? "正在读取走线…"
+              : routeStatus === "empty"
+                ? "暂无走线"
+                : ""}
+          </output>
+        )}
+      </fieldset>
     </div>
   );
   return (
@@ -675,27 +702,45 @@ function GroundDetail({
               </h1>
             </div>
             {mapControls}
-            <button
-              className="ground-edit-toggle"
-              aria-pressed={editing}
-              onClick={() => {
-                if (editing) editorRef.current?.finish();
-                setEditing((v) => !v);
-              }}
-            >
-              {editing ? "完成编辑" : "编辑走线"}
-            </button>
-            {!hasTestAccess && (
-              <output>推荐走线仅向测试员及管理员开放，请登录有测试权限的账号。</output>
+            <div className="ground-map-actions">
+              <a
+                className="ground-original"
+                href={map.base.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                原图 ↗
+              </a>
+              {hasHeatmap && (
+                <a
+                  className="ground-original"
+                  href="https://thunder.nanachi.party/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  热力图原站 ↗
+                </a>
+              )}
+              <button
+                className="ground-edit-toggle"
+                aria-pressed={editing}
+                onClick={() => {
+                  if (editing) editorRef.current?.finish();
+                  setEditing((v) => !v);
+                }}
+              >
+                {editing ? "完成编辑" : "编辑走线"}
+              </button>
+            </div>
+            {!hasRouteAccess && (
+              <p className="ground-map-access-note">
+                {registeredPreview
+                  ? hasHeatmap
+                    ? "登录后可查看推荐走线和热力图。"
+                    : "登录后可查看推荐走线。"
+                  : "推荐走线仅向测试员及管理员开放。"}
+              </p>
             )}
-            <a
-              className="ground-original"
-              href={map.base.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              原图 ↗
-            </a>
           </div>
           <div className="ground-stage" data-zoomed={zoom > 1} data-editing={editing}>
             <svg
@@ -707,7 +752,7 @@ function GroundDetail({
                 const delta = 40 / zoom;
                 if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
                   e.preventDefault();
-                  setOffset((o) => ({
+                  panMap((o) => ({
                     x: o.x + (e.key === "ArrowLeft" ? -delta : e.key === "ArrowRight" ? delta : 0),
                     y: o.y + (e.key === "ArrowUp" ? -delta : e.key === "ArrowDown" ? delta : 0),
                   }));
@@ -718,7 +763,7 @@ function GroundDetail({
                 }
               }}
               viewBox={`${x} ${y} ${w} ${h}`}
-              aria-label={`${map.name} ${layout.name}，可拖动查看，使用下方按钮缩放`}
+              aria-label={`${map.name} ${layout.name}，可拖动查看，使用滚轮、触控板或下方按钮缩放`}
               preserveAspectRatio="xMidYMid meet"
               onPointerDown={(e) => {
                 if (e.button !== 0) return;
@@ -729,7 +774,7 @@ function GroundDetail({
                 if (!d) return;
                 const rect = svg!.getBoundingClientRect();
                 const scale = Math.min(rect.width / w, rect.height / h);
-                setOffset({
+                panMap({
                   x: d.ox - (e.clientX - d.x) / scale,
                   y: d.oy - (e.clientY - d.y) / scale,
                 });
@@ -758,6 +803,18 @@ function GroundDetail({
                   onLoad={() => setLoaded(true)}
                   onFailure={() => setFailed(true)}
                 />
+                {showHeatmap && heatmapUrl && (
+                  <image
+                    href={heatmapUrl}
+                    width={1000}
+                    height={1000}
+                    preserveAspectRatio="none"
+                    pointerEvents="none"
+                    aria-label={`${map.name}击杀／死亡热力图`}
+                    onLoad={() => setHeatmapStatus("loaded")}
+                    onError={() => setHeatmapStatus("error")}
+                  />
+                )}
                 {contours && map.contourImage && (
                   <GroundSvgImage
                     key={`contours-${retryVersion}`}
@@ -845,6 +902,21 @@ function GroundDetail({
               </g>
               <g ref={setEditorHost} />
             </svg>
+            {hasHeatmap && (
+              <output className="ground-heatmap-status">
+                {showHeatmap && (
+                  <>
+                    <strong>{map.id === "avg_vietnam_hills" ? "叠图已核对" : "配准待确认"}</strong>
+                    <span>击杀／死亡热力图 · MaX（FlexCoral）</span>
+                    <span>按整图试叠；统计时段与 BR 分组未知</span>
+                    {heatmapStatus === "loading" && <span>正在加载热力图…</span>}
+                    {heatmapStatus === "error" && (
+                      <span>{heatmapError || "热力图显示失败"}，请重开图层。</span>
+                    )}
+                  </>
+                )}
+              </output>
+            )}
             {(!loaded || (contours && map.contourImage && !contourLoaded)) && !failed && (
               <p className="ground-map-status">
                 {loaded ? "正在加载地形图层…" : "正在加载高清地图…"}
@@ -936,19 +1008,11 @@ function GroundDetail({
               }
             />
             <div className="ground-zoom">
-              <button
-                aria-label="缩小地图"
-                disabled={zoom <= 1}
-                onClick={() => setZoom((z) => Math.max(1, z / 1.5))}
-              >
+              <button aria-label="缩小地图" disabled={zoom <= 1} onClick={() => zoomMap(1 / 1.5)}>
                 −
               </button>
               <span>{Math.round(zoom * 100)}%</span>
-              <button
-                aria-label="放大地图"
-                disabled={zoom >= 8}
-                onClick={() => setZoom((z) => Math.min(8, z * 1.5))}
-              >
+              <button aria-label="放大地图" disabled={zoom >= 8} onClick={() => zoomMap(1.5)}>
                 ＋
               </button>
               <button onClick={reset}>复位</button>
@@ -967,93 +1031,6 @@ function GroundDetail({
           <span>◇ 占领点</span>
           {map.contours && <span>等高距 5 m · 主等高距 25 m</span>}
         </div>
-        {map.contours ? (
-          <details className="ground-notes">
-            <summary>地形与坐标说明</summary>
-            <p>
-              地形高度 {map.contours.height_range_m.map((n) => n.toFixed(1)).join(" ~ ")}{" "}
-              m，为世界坐标
-              Y，并非已校准海拔。等高线仅表示地形，不包含建筑、桥梁或通行性判断。点位为任务简报参考位置，并非精确出生范围。
-            </p>
-            <p>
-              参考网格使用地图文件中的间距，字母自上向下、数字自左向右；未与实际对局校准，切换布局不会重置编号。原始地形采样间距{" "}
-              {map.contours.native_sample_m} m。
-            </p>
-          </details>
-        ) : (
-          <p className="ground-notes">
-            原图出生点颜色固定；所选走线仍以绿线表示己方。原图未提供比例尺与等高线。
-          </p>
-        )}
-        {hasTestAccess && selectedRoute && (
-          <section className="ground-route-guide" aria-label="所选推荐走线文字攻略">
-            <h3>{selectedRoute.title}</h3>
-            <p className="ground-route-source">
-              {routeSpawnLabel(selectedRoute)} · {layout.name}
-              {selectedRoute.sourceVersion ? ` · ${selectedRoute.sourceVersion}` : ""}
-              {!selectedRoute.sourceVersion && selectedRoute.guideVersion
-                ? ` · 攻略版本 ${selectedRoute.guideVersion}`
-                : ""}
-              {selectedRoute.sourceDate ? ` · 来源 ${selectedRoute.sourceDate}` : ""}
-            </p>
-            {selectedRoute.evidenceStatus && <p>{routeEvidenceLabel(selectedRoute)}</p>}
-            {selectedRoute.sourceSummary && <p>{selectedRoute.sourceSummary}</p>}
-            {selectedRoute.tacticsMarkdown ? (
-              <RouteText markdown={selectedRoute.tacticsMarkdown} />
-            ) : (
-              <p>这条走线暂未附带文字说明，请对照来源查看。</p>
-            )}
-          </section>
-        )}
-        {hasTestAccess && featured.length > 0 && (
-          <section className="ground-related" aria-label="精品攻略">
-            <h3>
-              精品攻略 <span>{featured.length}</span>
-            </h3>
-            <p>按地图收录的原作者视频；具体布局、出生侧及版本请对照视频。</p>
-            <div>
-              {featured.map((guide) => (
-                <a key={guide.id} href={guide.source} target="_blank" rel="noopener noreferrer">
-                  <span>{guide.title}</span>
-                  <small>
-                    {guide.author}
-                    {guide.edition ? ` · ${guide.edition}` : ""} · B站 ↗
-                  </small>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
-        <section className="ground-related">
-          <h3>
-            关联攻略 <span>{guides.length}</span>
-          </h3>
-          {guides.length ? (
-            <>
-              <p>同一地图的不同布局、季节及更新版本可能有差异，以原帖为准。</p>
-              <div>
-                {guides.map((g) => (
-                  <a
-                    className="ground-related-source"
-                    key={g.source}
-                    href={g.source}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>{g.title}</span>
-                    <small>
-                      {[g.author?.trim(), g.edition, mapGuideSourceLabel(g.source), "原帖 ↗"]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </small>
-                  </a>
-                ))}
-              </div>
-            </>
-          ) : (
-            <p>暂未收录这张地图的关联攻略。</p>
-          )}
-        </section>
       </div>
     </section>
   );

@@ -13,6 +13,7 @@ import {
   statsRequest,
 } from "./player-stats-api";
 import type { StatsLogin, StatsSession, StatsUser } from "./player-stats-api";
+import { isRegisteredMapPreview } from "./map-preview-location";
 
 type Account = {
   session: StatsSession | null;
@@ -273,7 +274,8 @@ export function WorkbenchAccountProvider({ children, identityOnly }: { children:
   }, [acceptLogin, applyIdentity, refreshIdentity, refreshSession, resetIdentity]);
   async function redirectLogin(silent = false) {
     const challenge = await loginChallenge();
-    const returnUrl = window.location.origin + window.location.pathname;
+    const returnUrl = new URL(window.location.pathname, window.location.origin);
+    if (isRegisteredMapPreview()) returnUrl.searchParams.set("mapLayers", "1");
     const intent = {
       verifier: challenge.verifier,
       state: challenge.state,
@@ -284,7 +286,7 @@ export function WorkbenchAccountProvider({ children, identityOnly }: { children:
     const start = await statsRequest<{ authorizeUrl: string }>("auth/start", {
       challenge: challenge.challenge,
       state: challenge.state,
-      returnUrl,
+      returnUrl: returnUrl.href,
     }, AbortSignal.timeout(12000));
     const destination = new URL(start.authorizeUrl);
     if (silent) destination.pathname = destination.pathname.replace(/\/authorize$/, "/silent");

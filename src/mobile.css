@@ -1070,8 +1070,6 @@
   }
   .ground-original {
     font-size: 12px;
-    grid-column: 2;
-    grid-row: 1;
   }
   .ground-controls {
     grid-column: 1/-1;
@@ -1088,8 +1086,11 @@
     width: 100%;
     padding: 8px;
   }
-  .ground-layer-toggles {
+  .ground-layer-toggles,
+  .ground-layer-checks {
     grid-column: 1/-1;
+  }
+  .ground-layer-toggles {
     margin: 0;
     gap: 6px;
   }
@@ -1103,10 +1104,9 @@
     max-width: none;
     width: 100%;
   }
-  .ground-detail-toolbar > .ground-edit-toggle {
+  .ground-detail-toolbar > .ground-map-actions {
     grid-row: 3;
     grid-column: 1 / -1;
-    justify-self: start;
   }
   .ground-stage {
     height: min(76dvh, calc(100vw - 18px));
@@ -1119,18 +1119,9 @@
   .ground-zoom button {
     padding-inline: 10px;
   }
-  .ground-related > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ground-related a {
-    font-size: 13px;
-  }
   .ground-map-meta {
     gap: 10px;
     font-size: 11px;
-  }
-  .ground-related a span {
-    overflow-wrap: anywhere;
   }
 }
 @media (prefers-reduced-motion: reduce) {
