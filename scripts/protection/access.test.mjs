@@ -46,7 +46,7 @@ test("parameter access requires current login and validates decrypted resource i
       return Response.json({ token: "fixture-account-token" });
     }
     if (url.endsWith("/gold-preview/session")) { assert.equal(options.headers.Authorization, "Bearer fixture-account-token"); return Response.json({ user: { id: "fixture-user" } }); }
-    if (url.endsWith("/protection/access")) {
+    if (url.endsWith("/gold-preview/protection/access")) {
       assert.equal(options.headers.Authorization, "Bearer fixture-account-token");
       assert.equal(JSON.parse(options.body).entryKey, "1".repeat(64));
       return Response.json({ vehicleId: "fixture", geometrySha256: "geometry", plaintextSha256: dataHash, plaintextBytes: plain.length, compression: "gzip", resource, expiresAt: "2099-01-01T00:00:00Z" });
@@ -56,5 +56,5 @@ test("parameter access requires current login and validates decrypted resource i
   const data = await env.authorize("fixture", {}, { pack: "pack", parameterResource: name, dataSha256: dataHash, dataBytes: plain.length }, { pack: { sha256: "geometry" }, [name]: resource });
   assert.equal(data.vehicleId, "fixture");
   assert.equal(calls.length, 4);
-  assert.equal(env.values.get("wt-protection-access-v1:fixture"), "1".repeat(64));
+  assert.equal(env.values.get("wt-protection-access-v1:preview:fixture"), "1".repeat(64));
 });

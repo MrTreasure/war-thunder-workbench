@@ -54,6 +54,9 @@ load_name = asset('load-worker', 'js', load_bundle)
 native_registry_bytes = (here.parent.parent / 'data/protection-native-registry.json').read_bytes()
 native_registry = json.loads(native_registry_bytes)
 site_settings = json.loads((here.parent.parent / 'data/protection-site.json').read_text())
+api_prefix = os.environ.get('WT_PROTECTION_API_PREFIX', site_settings['apiPrefix'])
+if api_prefix not in (site_settings['apiPrefix'], site_settings['previewApiPrefix']):
+    raise ValueError('Unsupported protection API prefix')
 require_access = True
 public_registry = json.loads(native_registry_bytes)
 def walk_records(value):
@@ -106,20 +109,22 @@ if bool(native_client) == bool(existing_resources):
 (output / 'resources').mkdir(exist_ok=True)
 for name, resource in native_registry['resources'].items():
     destination = output / 'resources' / name
-    if existing_resources:
+    existing = None
+    if resource.get('kind') == 'parameters':
+        existing = here.parent.parent / 'artifacts/private-native-browser/encrypted-parameters' / name
+        payload = existing.read_bytes()
+    elif existing_resources:
         existing = Path(existing_resources) / name
         payload = existing.read_bytes()
-    elif resource.get('kind') == 'parameters':
-        payload = (here.parent.parent / 'artifacts/private-native-browser/encrypted-parameters' / name).read_bytes()
     else:
         with (Path(native_client) / resource['path']).open('rb') as raw:
             raw.seek(resource['offset'])
             payload = raw.read(resource['size'])
     assert len(payload) == resource['size'] and hashlib.sha256(payload).hexdigest() == resource['sha256'], 'Original resource changed: ' + name
     assert len(payload) <= 25 * 1024 * 1024
-    if existing_resources and not destination.exists() and existing.stat().st_dev == destination.parent.stat().st_dev:
+    if existing and not destination.exists() and existing.stat().st_dev == destination.parent.stat().st_dev:
         destination.hardlink_to(existing)
-    elif not destination.exists() or not existing_resources or not destination.samefile(existing):
+    elif not destination.exists() or not existing or not destination.samefile(existing):
         destination.write_bytes(payload)
     emitted.append('resources/' + name)
 license_text = (here.parent.parent / 'tools/protection-wasm/vendor/LICENSE-MIT').read_text()
@@ -128,7 +133,7 @@ native_name = asset('native-worker', 'js', ('/*! WASM decoder includes wt-unpack
 injection = output / 'build-inputs.mjs'
 injection.write_text('export const MODEL_ASSETS=' + json.dumps(manifest, separators=(',', ':')) + ';\nexport const NATIVE_REGISTRY=' + json.dumps(public_registry, separators=(',', ':')) + ';\n')
 try:
-    bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--inject:' + str(injection), '--define:PROTECTION_ACCESS_REQUIRED=' + ('true' if require_access else 'false'), '--define:PROTECTION_API_PREFIX=' + json.dumps(os.environ.get('WT_PROTECTION_API_PREFIX', site_settings['apiPrefix'])), '--define:NATIVE_WORKER_FILE=' + json.dumps('./' + native_name), '--define:NATIVE_WASM_FILE=' + json.dumps(wasm_name), '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:GARAGE_ARCHIVES=' + json.dumps(garage_archives), '--define:GARAGE_ENVIRONMENT_FILE=' + json.dumps(garage_environment)])
+    bundle = subprocess.check_output([os.environ['ESBUILD'], str(here / 'viewer.js'), '--bundle', '--minify', '--format=iife', '--legal-comments=inline', '--inject:' + str(injection), '--define:PROTECTION_ACCESS_REQUIRED=' + ('true' if require_access else 'false'), '--define:PROTECTION_API_PREFIX=' + json.dumps(api_prefix), '--define:NATIVE_WORKER_FILE=' + json.dumps('./' + native_name), '--define:NATIVE_WASM_FILE=' + json.dumps(wasm_name), '--define:LOAD_WORKER_FILE=' + json.dumps('./' + load_name), '--define:ANALYSIS_WORKER_FILE=' + json.dumps('./' + worker_name), '--define:GARAGE_ARCHIVES=' + json.dumps(garage_archives), '--define:GARAGE_ENVIRONMENT_FILE=' + json.dumps(garage_environment)])
 finally:
     injection.unlink(missing_ok=True)
 viewer = asset('viewer', 'js', bundle)
@@ -147,7 +152,7 @@ html = re.sub(r'<script(?: id="logic")?>(.*?)</script>', lambda match: '<script 
 (output / 'index.html').write_text(html.replace('</html>', f'<script defer src="./{viewer}"></script></html>'))
 emitted.append('index.html')
 report = {'schema': 1, 'git': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=here, text=True).strip(),
-          'accessRequired': require_access,
+          'accessRequired': require_access, 'apiPrefix': api_prefix,
           'sourceDataSha256': hashlib.sha256(Path(sys.argv[3]).read_bytes()).hexdigest() if len(sys.argv) > 3 else None,
           'nativeRegistrySha256': hashlib.sha256(native_registry_bytes).hexdigest(),
           'files': [

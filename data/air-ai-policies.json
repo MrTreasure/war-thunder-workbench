@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "module": "air",
+  "basis": "Design initial values, not inferred missile launch thresholds or fitted human probabilities.",
+  "clockSeconds": 1,
+  "playerAbsentGraceSeconds": 5,
+  "aiSkill": "NORMAL",
+  "profiles": {
+    "introduction": {
+      "label": "教学",
+      "enemyCount": 1,
+      "releaseSeconds": [
+        25
+      ],
+      "survivalSeconds": 180
+    },
+    "standard": {
+      "label": "标准",
+      "enemyCount": 1,
+      "releaseSeconds": [
+        5
+      ],
+      "survivalSeconds": 180
+    },
+    "pressure": {
+      "label": "压力",
+      "enemyCount": 2,
+      "releaseSeconds": [
+        5,
+        28
+      ],
+      "survivalSeconds": 210
+    }
+  },
+  "safety": "All enemies exist from start; release changes engagement permission only, never adds or teleports aircraft. No scripted reload, repair, invulnerability or performance multiplier.",
+  "enemyInitialSpeedKmh": 900,
+  "initialSpeedBasis": "Training initial condition applied once to each enemy only; not a flight performance multiplier or locked speed."
+}

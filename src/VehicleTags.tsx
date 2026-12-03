@@ -1,5 +1,6 @@
-import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { t } from "./i18n/core";
+import { RedTicketAmount } from "./QueryPointsBalance";
 /* oxlint-disable react/set-state-in-effect */
 import { useEffect, useRef, useState } from "react";
 import { communityRequest } from "./lineup-community-api";
@@ -39,7 +40,6 @@ function VehicleTagDialog({
   close: () => void;
   applied: (page: VehicleTagPage) => void;
 }) {
-  useLocale();
   const access = useGameTagAccess();
   const tagCatalog = useTagCatalog("vehicle");
   const [value, setValue] = useState<TagChoice[]>([]);
@@ -63,7 +63,7 @@ function VehicleTagDialog({
       applied(result);
       close();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : t("打标未完成，请重试。"));
+      setError(cause instanceof Error ? cause.message : "打标未完成，请重试。");
     } finally {
       setBusy(false);
     }
@@ -79,23 +79,30 @@ function VehicleTagDialog({
     >
       <div className="wt-vehicle-tag-dialog-body">
         <p className="calc-note">
-          {t("选择一个文案和样式。同一载具可重复打标，每次消耗 {0} 站内金鹰。", [quota.pointCost])}
+          {t("选择一个文案和样式。同一载具可重复打标。")}
+          {quota.pointCost === 0 ? (
+            t("打标不扣红票。")
+          ) : (
+            <>
+              {t("每次消耗")}
+              <RedTicketAmount value={quota.pointCost} />。
+            </>
+          )}
         </p>
         <p>
-          {t("可用查询点 {0}", [
-            credits?.enabled ? (credits.remaining === null ? t("不限") : credits.remaining) : 0,
-          ])}
+          {t("可用红票")}
+          <RedTicketAmount value={credits?.enabled ? (credits.remaining ?? t("不限")) : 0} />
         </p>
         <details className="calc-note">
-          <summary>{t("金鹰与展示规则")}</summary>
+          <summary>{t("红票与展示规则")}</summary>
           <p>
             {t(
-              "金鹰为站内查询权益，与战争雷霆官方金鹰无关。同文案累计次数；普通样式采用最后一次，材质样式采用最高档。标签按游戏大版本分别统计。",
+              "红票为本站查询权益，不可在游戏内使用。同文案累计次数；普通样式采用最后一次，材质样式采用最高档。标签按游戏大版本分别统计。",
             )}
           </p>
         </details>
         {quota.preview && (
-          <p className="calc-note">{t("预览金鹰独立记录，不影响正式账号余额。")}</p>
+          <p className="calc-note">{t("预览红票独立记录，不影响正式账号余额。")}</p>
         )}
         {access.error && (
           <p role="alert">
@@ -126,7 +133,9 @@ function VehicleTagDialog({
             {error}
           </p>
         )}
-        {exhausted && <p role="alert">{t("今日打标额度已达上限")}</p>}
+        {exhausted && (
+          <p role="alert">{credits?.enabled ? t("红票不足") : t("当前账号暂不可打标。")}</p>
+        )}
         <div className="wt-vehicle-tag-dialog-actions">
           <button type="button" className="quiet-button" disabled={busy} onClick={close}>
             {t("取消")}
@@ -181,7 +190,7 @@ export function VehicleTags({
       .catch((cause) => {
         if (!abort.signal.aborted) {
           setPage(null);
-          setError(cause instanceof Error ? cause.message : t("标签读取失败"));
+          setError(cause instanceof Error ? cause.message : "标签读取失败");
         }
       })
       .finally(() => {
@@ -251,7 +260,7 @@ export function VehicleTags({
                   <GameTag tagId={tag.id} tone={tag.tone}>
                     {tagLabel(tag.id, tagCatalog.items) || t("标签加载中")}
                   </GameTag>
-                  <b aria-label={t("累计 {0} 次", [tag.count])}>×{tag.count}</b>
+                  <b aria-label={`累计 ${tag.count} 次`}>×{tag.count}</b>
                 </span>
               ))
             : null}

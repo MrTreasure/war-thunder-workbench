@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { countryBody, encodeCsv } from "../src/country-csv.mjs";
 import { validateTreeRows } from "./tree-row-layout.mjs";
+import { applyTreePlacementOverrides } from "./tree-placement-overrides.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 await prepareAppearance(root);
 const json = async (name) => JSON.parse(await readFile(resolve(root, "data", name), "utf8"));
@@ -20,6 +21,7 @@ const [trees, research, purchases, planning, flags, taxonomy] = await Promise.al
   ].map(json),
 );
 const modificationPresentation = await json("modification-presentation.json");
+applyTreePlacementOverrides(trees.trees, (await json("tree-placement-overrides.json")).moves);
 for (const [category, countries] of Object.entries(trees.trees))
   for (const [country, tree] of Object.entries(countries))
     validateTreeRows(tree, `${country}/${category}`);

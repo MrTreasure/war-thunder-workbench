@@ -14,6 +14,7 @@
 .analysis-controls input[type=range]{accent-color:#b5c2c7;min-width:0}.analysis-controls .penetration-row{margin:8px 0 0;padding:7px 0 0;font-size:11px;color:#a8b6bc}.analysis-controls .penetration-row strong{font-size:13px;color:#e6e4d9}
 .analysis-controls .analysis-note{font-size:10px;line-height:1.55;margin:6px 0;color:#98a8b0}.analysis-controls .map-button{margin:0;width:100%;min-height:36px;background:#52636c55;border:1px solid #9aacb077;font-size:13px}
 .analysis-controls #map-progress{font-size:10px;margin:7px 0;color:#a9b7bd;line-height:1.4}.analysis-controls .map-legend{font-size:10px;margin:6px 0 0;gap:12px}
+.analysis-controls .map-legend .yellow{color:#ffe800}
 .analysis-controls #simulate-shot{width:100%;min-height:42px;margin:0;background:#723b35;border:1px solid #ae746b;font-size:15px;text-shadow:0 1px 2px #0006}
 .analysis-controls #simulate-shot[aria-pressed=true]{background:#914a3e;border-color:#dfa286}.analysis-controls #analysis-center{width:100%;min-height:30px;font-size:11px;margin-top:6px;background:#34465066;border:1px solid #7d8e9666}
 .analysis-controls #analysis-status{font-size:11px;line-height:1.5;padding:0;margin:9px 0 0;color:#b6c4cb}

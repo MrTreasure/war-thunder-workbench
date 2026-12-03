@@ -1,8 +1,10 @@
+import { localize } from "./i18n/core";
+import { useLocale } from "./i18n/react";
+import { t } from "./i18n/core";
 import { PlayerDataAnalysis } from "./PlayerDataAnalysis";
 import { PlayerRecentMatches } from "./PlayerRecentMatches";
-import { useLocale } from "./i18n/react";
-import { t, localize } from "./i18n/core";
 import { PlayerAvatar as Avatar } from "./PlayerAvatar";
+import { PlayerProfileBackdrop } from "./PlayerProfileBackdrop";
 import { GameTip } from "./components/GameTip";
 import { buildReportRequest } from "./player-report-request";
 import { ExtraQueryCredits } from "./ExtraQueryCredits";
@@ -100,7 +102,6 @@ function VehicleRow({
   showNaval: boolean;
   select: () => void;
 }) {
-  useLocale();
   return (
     <tr>
       <td aria-label={vehicleDisplayName(v.name)}>
@@ -109,14 +110,14 @@ function VehicleRow({
           href={"https://wiki.warthunder.com/unit/" + encodeURIComponent(v.id)}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={t("{0} 官方 Wiki（新标签页打开）", [localize(vehicleDisplayName(v.name))])}
+          aria-label={`${vehicleDisplayName(v.name)} 官方 Wiki（新标签页打开）`}
           title={t("在新标签页打开官方 Wiki")}
         >
           <img src={v.thumbnail} alt="" loading="lazy" />
           <span>
-            <b>{localize(vehicleDisplayName(v.name))}</b>
+            <b>{vehicleDisplayName(v.name)}</b>
             <small>
-              {localize(v.rank && t("{0} 级 · ", [localize(v.rank)]))}
+              {v.rank && `${v.rank} 级 · `}
               {localize(countryName)}
             </small>
           </span>
@@ -125,21 +126,21 @@ function VehicleRow({
           {t("战绩详情")}
         </button>
       </td>
-      <td>{localize(num(v.battles))}</td>
-      <td>{localize(v.winRate == null ? "—" : v.winRate.toFixed(2) + "%")}</td>
-      <td>{localize(ratio(v.airKd))}</td>
-      <td>{localize(ratio(v.groundKd))}</td>
-      {localize(showNaval && <td>{localize(v.category === "ground" ? "—" : ratio(v.navalKd))}</td>)}
-      <td>{localize(ratio(v.kd))}</td>
+      <td>{num(v.battles)}</td>
+      <td>{v.winRate == null ? "—" : v.winRate.toFixed(2) + "%"}</td>
+      <td>{ratio(v.airKd)}</td>
+      <td>{ratio(v.groundKd)}</td>
+      {showNaval && <td>{v.category === "ground" ? "—" : ratio(v.navalKd)}</td>}
+      <td>{ratio(v.kd)}</td>
       <td>
-        <b className="wt-gold">{localize(num(v.efficiency))}</b>
-        {localize(v.smallSample && <small className="wt-record-small">{t("场次不足")}</small>)}
+        <b className="wt-gold">{num(v.efficiency)}</b>
+        {v.smallSample && <small className="wt-record-small">{t("场次不足")}</small>}
       </td>
       <td className="wt-silver">
         <span className="wt-silver-amount">
           <img src={statsSilverIcon} alt={t("银狮")} />
-          <span title={t("累计银狮：{0}", [localize(statsSilver(v.silverLions))])}>
-            {localize(compactSilver(v.silverLions))}
+          <span title={`累计银狮：${statsSilver(v.silverLions)}`}>
+            {compactSilver(v.silverLions)}
           </span>
         </span>
       </td>
@@ -271,7 +272,7 @@ export function PlayerStats() {
     } catch (failure) {
       if (version === uploadState.current.version)
         setBackgroundError(
-          failure instanceof Error ? failure.message : t("图片读取失败，请重新选择。"),
+          failure instanceof Error ? failure.message : "图片读取失败，请重新选择。",
         );
     } finally {
       if (version === uploadState.current.version) setUploadBusy(false);
@@ -339,13 +340,13 @@ export function PlayerStats() {
           setQueryId(value.result.queryId);
           setCandidates(value.result.items);
           if (value.result.stale)
-            setQueryFeedback(value.result.staleReason || t("正在展示已保存的搜索结果。"));
+            setQueryFeedback(value.result.staleReason || "正在展示已保存的搜索结果。");
         } else loadProfile(value.result);
         void refreshSession();
       })
       .catch((error) => {
         if (!c.signal.aborted)
-          setError(error instanceof Error ? error.message : t("暂时无法恢复查询。"));
+          setError(error instanceof Error ? error.message : "暂时无法恢复查询。");
       })
       .finally(() => {
         requests.current.delete(c);
@@ -368,14 +369,12 @@ export function PlayerStats() {
         c.signal,
       );
       if (c.signal.aborted || id !== generation.current) return;
-      if (restored.uid !== p.uid) throw new Error(t("保存的玩家身份不一致，请重新查询。"));
+      if (restored.uid !== p.uid) throw new Error("保存的玩家身份不一致，请重新查询。");
       loadProfile(restored);
     } catch (failure) {
       if (c.signal.aborted || id !== generation.current) return;
       setError(
-        failure instanceof Error
-          ? failure.message
-          : t("暂时无法完成安全审核，请稍后重新打开记录。"),
+        failure instanceof Error ? failure.message : "暂时无法完成安全审核，请稍后重新打开记录。",
       );
     } finally {
       requests.current.delete(c);
@@ -417,13 +416,13 @@ export function PlayerStats() {
       if (c.signal.aborted || id !== generation.current) return;
       setQueryId(result.queryId);
       setCandidates(result.items);
-      if (!result.items.length) setQueryFeedback(t("没有找到玩家，请检查昵称与平台后缀。"));
+      if (!result.items.length) setQueryFeedback("没有找到玩家，请检查昵称与平台后缀。");
       else if (result.stale)
-        setQueryFeedback(result.staleReason || t("正在展示已保存的搜索结果，请核对玩家 UID。"));
+        setQueryFeedback(result.staleReason || "正在展示已保存的搜索结果，请核对玩家 UID。");
       setProfile(null);
     } catch (failure) {
       if (!c.signal.aborted && id === generation.current)
-        setError(failure instanceof Error ? failure.message : t("查询失败，请稍后重试。"));
+        setError(failure instanceof Error ? failure.message : "查询失败，请稍后重试。");
     } finally {
       requests.current.delete(c);
       if (!c.signal.aborted && id === generation.current) {
@@ -472,7 +471,7 @@ export function PlayerStats() {
       }
     } catch (failure) {
       if (!c.signal.aborted && id === generation.current) {
-        setError(failure instanceof Error ? failure.message : t("榜单玩家查询失败。"));
+        setError(failure instanceof Error ? failure.message : "榜单玩家查询失败。");
         if (failure instanceof StatsError && failure.code === "BOARD_CHANGED") {
           const current = await statsRequest<LeaderboardData>(
             "leaderboards?revision=" + Date.now(),
@@ -502,7 +501,7 @@ export function PlayerStats() {
       const value = await queryTask<PlayerProfile>("select", { queryId, uid: p.uid }, c.signal);
       if (!c.signal.aborted && id === generation.current) loadProfile(value);
     } catch (failure) {
-      if (!c.signal.aborted) setError(failure instanceof Error ? failure.message : t("查询失败。"));
+      if (!c.signal.aborted) setError(failure instanceof Error ? failure.message : "查询失败。");
     } finally {
       requests.current.delete(c);
       if (!c.signal.aborted) {
@@ -537,7 +536,7 @@ export function PlayerStats() {
       setViewingHistory(false);
     } catch (failure) {
       if (!c.signal.aborted && id === generation.current)
-        setError(failure instanceof Error ? failure.message : t("刷新失败，原资料仍可查看。"));
+        setError(failure instanceof Error ? failure.message : "刷新失败，原资料仍可查看。");
     } finally {
       requests.current.delete(c);
       if (!c.signal.aborted && id === generation.current) {
@@ -603,7 +602,7 @@ export function PlayerStats() {
       })
       .catch((failure) => {
         if (!c.signal.aborted)
-          setError(failure instanceof Error ? failure.message : t("服务暂时不可用。"));
+          setError(failure instanceof Error ? failure.message : "服务暂时不可用。");
       })
       .finally(() => {
         if (openingPlayer && !c.signal.aborted) setBusyAction(null);
@@ -628,7 +627,7 @@ export function PlayerStats() {
         })
         .catch((failure) => {
           if (!c.signal.aborted)
-            setError(failure instanceof Error ? failure.message : t("暂时无法读取战报状态。"));
+            setError(failure instanceof Error ? failure.message : "暂时无法读取战报状态。");
         });
     }, 1800);
     return () => {
@@ -653,7 +652,7 @@ export function PlayerStats() {
     setReport(null);
     setHistory(null);
     setQueryId("");
-    setQueryFeedback(t("账号状态已更新，请重新选择玩家。"));
+    setQueryFeedback("账号状态已更新，请重新选择玩家。");
   }, [identityVersion]);
   async function generate() {
     if (!profile || viewingHistory || !eligible.length) return;
@@ -676,7 +675,7 @@ export function PlayerStats() {
       if (!c.signal.aborted) setReport(value);
     } catch (failure) {
       if (!c.signal.aborted)
-        setError(failure instanceof Error ? failure.message : t("战报暂时无法生成。"));
+        setError(failure instanceof Error ? failure.message : "战报暂时无法生成。");
     } finally {
       requests.current.delete(c);
       if (!c.signal.aborted) {
@@ -698,7 +697,7 @@ export function PlayerStats() {
       await downloadStatsReport(report, selected, reportTheme, c.signal);
     } catch (failure) {
       if (!c.signal.aborted)
-        setError(failure instanceof Error ? failure.message : t("保存失败，请重试。"));
+        setError(failure instanceof Error ? failure.message : "保存失败，请重试。");
     } finally {
       setExportBusy(false);
       exportController.current = null;
@@ -706,14 +705,14 @@ export function PlayerStats() {
   }
   const active = profile?.modes.find((m) => m.id === mode);
   const vehicleColumns: [VehicleSortKey, string][] = [
-    ["battles", t("场次")],
-    ["winRate", t("胜率")],
-    ["airKd", t("对空 K/D")],
-    ["groundKd", t("对地 K/D")],
-    ...(category === "ground" ? [] : ([["navalKd", t("对海 K/D")]] as [VehicleSortKey, string][])),
-    ["kd", t("综合 K/D")],
-    ["efficiency", t("效率评分")],
-    ["silverLions", t("累计获得银狮")],
+    ["battles", "场次"],
+    ["winRate", "胜率"],
+    ["airKd", "对空 K/D"],
+    ["groundKd", "对地 K/D"],
+    ...(category === "ground" ? [] : ([["navalKd", "对海 K/D"]] as [VehicleSortKey, string][])),
+    ["kd", "综合 K/D"],
+    ["efficiency", "效率评分"],
+    ["silverLions", "累计获得银狮"],
   ];
   function sortVehicles(key: VehicleSortKey | "none", toggle = false) {
     setVehicleSort((current) =>
@@ -791,7 +790,7 @@ export function PlayerStats() {
       .catch(() => {
         if (!c.signal.aborted) {
           setReportTheme(defaultReportTheme);
-          setBackgroundError(t("暂时无法提取这张背景的颜色，可重选背景后再试。"));
+          setBackgroundError("暂时无法提取这张背景的颜色，可重选背景后再试。");
         }
       })
       .finally(() => {
@@ -836,16 +835,10 @@ export function PlayerStats() {
           <Link className="wt-record-link wt-valuation-entry-link" to="/valuation-leaderboard">
             {t("估值排行榜")}
           </Link>
-          {localize(
-            session ? (
-              <ExtraQueryCredits
-                session={session}
-                refresh={refreshAccountSession}
-                config={config}
-              />
-            ) : (
-              <span>{t("额度加载中…")}</span>
-            ),
+          {session ? (
+            <ExtraQueryCredits session={session} refresh={refreshAccountSession} config={config} />
+          ) : (
+            <span>{t("正在读取红票余额…")}</span>
           )}
         </div>
       </header>
@@ -873,1081 +866,935 @@ export function PlayerStats() {
           aria-busy={queryLoading}
           disabled={accountInitializing || busy || !session || nickname.trim().length < 2}
         >
-          {localize(queryLoading && <span className="wt-control-spinner" aria-hidden="true" />)}
+          {queryLoading && <span className="wt-control-spinner" aria-hidden="true" />}
           <span aria-live="polite">
-            {localize(
-              accountInitializing
-                ? t("账号加载中…")
-                : queryLoading
-                  ? t("正在查询…")
-                  : t("搜索玩家"),
-            )}
+            {accountInitializing ? t("账号加载中…") : queryLoading ? t("正在查询…") : t("搜索玩家")}
           </span>
         </button>
-        {localize(
-          (profile || candidates.length > 0 || busy || route.player) && (
-            <button type="button" className="wt-record-back" onClick={returnToSearch}>
-              {t("← 返回战绩首页")}
-            </button>
-          ),
+        {(profile || candidates.length > 0 || busy || route.player) && (
+          <button type="button" className="wt-record-back" onClick={returnToSearch}>
+            {t("← 返回战绩首页")}
+          </button>
         )}
       </form>
-      {localize(
-        error && (
-          <p className="wt-record-error" role="alert">
-            {localize(error)}
-          </p>
-        ),
+      {error && (
+        <p className="wt-record-error" role="alert">
+          {localize(error)}
+        </p>
       )}
-      {localize(
-        queryFeedback && (
-          <output className="wt-record-query-feedback">{localize(queryFeedback)}</output>
-        ),
+      {queryFeedback && (
+        <output className="wt-record-query-feedback">{localize(queryFeedback)}</output>
       )}
-      {localize(
-        !!candidates.length && (
-          <section className="wt-record-candidates">
-            <h2>{t("确认玩家")}</h2>
-            {localize(
-              candidates.map((p) => (
-                <button key={p.uid} disabled={busy} onClick={() => void choose(p)}>
-                  <Avatar url={p.avatar} name={p.nickname} />
-                  <span>
-                    <b>{localize(p.nickname)}</b>
-                    <small>UID {localize(p.uid)}</small>
-                  </span>
-                  <span>{t("查看 ↗")}</span>
+      {!!candidates.length && (
+        <section className="wt-record-candidates">
+          <h2>{t("确认玩家")}</h2>
+          {candidates.map((p) => (
+            <button key={p.uid} disabled={busy} onClick={() => void choose(p)}>
+              <Avatar url={p.avatar} name={localize(p.nickname)} />
+              <span>
+                <b>{localize(p.nickname)}</b>
+                <small>UID {localize(p.uid)}</small>
+              </span>
+              <span>{t("查看 ↗")}</span>
+            </button>
+          ))}
+        </section>
+      )}
+      {!profile && !candidates.length && (
+        <div className="wt-record-home">
+          <section className="wt-record-panel">
+            <div className="wt-record-heading">
+              <h2>
+                {t("最近查询")}
+                <GameTip label={t("最近查询")}>
+                  {t(
+                    "本机保留最近 16 位玩家的已查资料，点击直接查看，不发起新查询；需要最新资料时使用强制刷新。",
+                  )}
+                </GameTip>
+                <span>{localize(recentPlayers.length)}</span>
+              </h2>
+              {!!recentPlayers.length && (
+                <button onClick={() => setRecentPlayers(clearStatsQueryHistory())}>
+                  {t("清空记录")}
                 </button>
-              )),
-            )}
-          </section>
-        ),
-      )}
-      {localize(
-        !profile && !candidates.length && (
-          <div className="wt-record-home">
-            <section className="wt-record-panel">
-              <div className="wt-record-heading">
-                <h2>
-                  {t("最近查询")}
-                  <GameTip label={t("最近查询")}>
-                    {t(
-                      "本机保留最近 16 位玩家的已查资料，点击直接查看，不发起新查询；需要最新资料时使用强制刷新。",
-                    )}
-                  </GameTip>
-                  <span>{localize(recentPlayers.length)}</span>
-                </h2>
-                {localize(
-                  !!recentPlayers.length && (
-                    <button onClick={() => setRecentPlayers(clearStatsQueryHistory())}>
-                      {t("清空记录")}
-                    </button>
-                  ),
-                )}
-              </div>
-
-              {localize(
-                recentPlayers.length ? (
-                  <div className="wt-record-recent">
-                    {localize(
-                      recentPlayers.map((p) => (
-                        <div key={p.uid} className="wt-record-recent-entry">
-                          <button
-                            disabled={busy}
-                            onClick={() => {
-                              void openSavedProfile(p);
-                            }}
-                          >
-                            <Avatar url={p.avatar} name={p.nickname} frameKey={p.avatarFrameKey} />
-                            <span>
-                              <b>{localize(p.nickname)}</b>
-                              <span className="wt-record-recent-time-space" aria-hidden="true" />
-                            </span>
-                          </button>
-                          <small>
-                            <RelativeTime value={p.fetchedAt} />
-                          </small>
-                        </div>
-                      )),
-                    )}
-                  </div>
-                ) : (
-                  <p className="wt-record-empty">
-                    {t("还没有查询记录，输入昵称或从下方排行榜选择玩家。")}
-                  </p>
-                ),
-              )}
-            </section>
-            <section className="wt-record-panel">
-              <div className="wt-record-heading">
-                <h2>
-                  {t("官方排行榜")}
-                  <GameTip label={t("官方排行榜")}>
-                    {t(
-                      "按官方累计击毁数整理，点击后按已核验 UID 查询；缓存命中免费，新查询遵守上方额度。",
-                    )}
-                    {localize(
-                      board && (
-                        <p>
-                          {t("榜单快照采集于")}
-                          {localize(" ")}
-                          <RelativeTime value={board.fetchedAt} />
-                          {t("· 官方累计榜，非实时更新。")}
-                        </p>
-                      ),
-                    )}
-                  </GameTip>
-                  <span>TOP 30</span>
-                </h2>
-                {localize(
-                  board && (
-                    <a href={board.sources[0]} target="_blank" rel="noopener noreferrer">
-                      {t("查看官方榜单 ↗")}
-                    </a>
-                  ),
-                )}
-              </div>
-              <div className="wt-record-leader-filters">
-                <fieldset aria-label={t("排行榜战斗模式")}>
-                  {localize(
-                    Object.entries(statsModeNames).map(([id, label]) => (
-                      <button
-                        key={id}
-                        aria-pressed={leaderMode === id}
-                        onClick={() => setLeaderMode(id)}
-                      >
-                        {localize(label)}
-                      </button>
-                    )),
-                  )}
-                </fieldset>
-                <fieldset aria-label={t("排行榜军种")}>
-                  {localize(
-                    [
-                      ["ground", t("陆战")],
-                      ["air", t("空战")],
-                    ].map(([id, label]) => (
-                      <button
-                        key={id}
-                        aria-pressed={leaderBranch === id}
-                        onClick={() => setLeaderBranch(id)}
-                      >
-                        {localize(label)}
-                      </button>
-                    )),
-                  )}
-                </fieldset>
-              </div>
-
-              {localize(
-                board ? (
-                  <>
-                    <ol className="wt-record-leaders">
-                      {localize(
-                        board.players.map((p) => (
-                          <li key={p.rank}>
-                            <button
-                              disabled={accountInitializing || !session || busy}
-                              onClick={() => void chooseLeader(p)}
-                            >
-                              <span className="wt-record-rank">
-                                {localize(String(p.rank).padStart(2, "0"))}
-                              </span>
-                              <b>{localize(p.nickname)}</b>
-                              <span aria-hidden="true">→</span>
-                            </button>
-                          </li>
-                        )),
-                      )}
-                    </ol>
-                  </>
-                ) : (
-                  <p className="wt-record-empty">
-                    {t("该榜单暂未获取，请稍后再试或直接输入昵称。")}
-                  </p>
-                ),
-              )}
-            </section>
-          </div>
-        ),
-      )}
-      {localize(
-        profile && (
-          <>
-            <section className="wt-record-player">
-              <div className="wt-record-player-avatar">
-                <Avatar
-                  url={profile.avatar}
-                  name={profile.nickname}
-                  frameKey={profile.avatarFrameKey}
-                />
-                <GameAccountBinding
-                  key={`binding:${profile.snapshotId}:${session?.user?.id || "guest"}`}
-                  profile={profile}
-                />
-              </div>
-              <div className="wt-record-player-identity">
-                <h2>
-                  {localize(profile.clanTag && <small>{localize(profile.clanTag)} </small>)}
-                  {localize(profile.nickname)}
-                </h2>
-                <p>
-                  {t("等级")}
-                  {localize(" ")}
-                  {localize(num(profile.level))} · UID {localize(profile.uid)}
-                </p>
-                <PlayerAccountFacts
-                  key={profile.uid}
-                  details={publicDetails.data}
-                  loading={publicDetails.busy}
-                />
-              </div>
-              <PlayerMedals
-                key={`medals:${profile.snapshotId}`}
-                medals={publicDetails.data?.medals}
-                busy={publicDetails.busy}
-                error={publicDetails.error}
-                retry={publicDetails.retry}
-              />
-              <div className="wt-record-player-actions" aria-label={t("玩家资料操作")}>
-                <AccountValuation
-                  key={`valuation:${profile.snapshotId}:${session?.user?.id || "guest"}`}
-                  profile={profile}
-                  session={session}
-                  onSessionChange={refreshSession}
-                />
-              </div>
-              <div className="wt-record-source">
-                <span>
-                  {t("采集于")}
-                  {localize(" ")}
-                  <RelativeTime value={profile.fetchedAt} /> ·{localize(" ")}
-                  {localize(
-                    profile.stale
-                      ? t("正在展示此前资料")
-                      : profile.cached
-                        ? t("已命中缓存，本次不扣金鹰")
-                        : t("官方助手资料"),
-                  )}
-                </span>
-                <PlayerRefreshAction
-                  key={`refresh:${profile.snapshotId}`}
-                  profile={profile}
-                  busy={busyAction === "refresh"}
-                  disabled={
-                    !!profile.localOnly ||
-                    busy ||
-                    exportBusy ||
-                    (!!report && ["queued", "running"].includes(report.status))
-                  }
-                  refresh={() => void forceRefresh()}
-                />
-              </div>
-            </section>
-            <div className="wt-record-tabs">
-              <GameTabs
-                id="stats-view"
-                panelId="stats-results"
-                className="wt-record-main-tabs"
-                label={t("战绩视图")}
-                value={tab}
-                items={[
-                  { value: "overview", label: t("生涯总览") },
-                  { value: "rankings", label: t("排位数据") },
-                  {
-                    value: "report",
-                    label: (
-                      <>
-                        {t("个人战报")}
-                        {localize(" ")}
-                        <small>TOP 5</small>
-                      </>
-                    ),
-                  },
-                  { value: "recent", label: t("最近战绩") },
-                  { value: "analysis", label: t("数据分析") },
-                ]}
-                onValueChange={changeTab}
-              />
-              {tab !== "recent" && (
-                <GameTabs
-                  id="stats-mode"
-                  panelId="stats-results"
-                  className="wt-record-modes"
-                  label={t("战斗模式")}
-                  value={mode}
-                  items={profile.modes.map((m) => ({
-                    value: m.id,
-                    label: statsModeNames[m.id],
-                    disabled:
-                      tab === "report" &&
-                      (busy ||
-                        exportBusy ||
-                        (!!report && ["queued", "running"].includes(report.status))),
-                  }))}
-                  onValueChange={(value) => {
-                    setMode(value);
-                    setViewingHistory(false);
-                    setVehiclePage(1);
-                    setReport(null);
-                  }}
-                />
               )}
             </div>
-            <div
-              className="wt-record-results"
-              id="stats-results"
-              role="tabpanel"
-              aria-labelledby={`stats-view-${tab}-tab`}
-            >
-              <PlayerCareerOverview
-                key={`career:${profile.snapshotId}`}
-                profile={profile}
-                mode={mode}
-                base={active}
-                active={tab === "overview"}
-                armyBase={config?.assets.armyBase || ""}
+
+            {recentPlayers.length ? (
+              <div className="wt-record-recent">
+                {recentPlayers.map((p) => (
+                  <div key={p.uid} className="wt-record-recent-entry">
+                    <button
+                      disabled={busy}
+                      onClick={() => {
+                        void openSavedProfile(p);
+                      }}
+                    >
+                      <PlayerProfileBackdrop backgroundKey={p.profileBackgroundKey} />
+                      <Avatar
+                        url={p.avatar}
+                        name={localize(p.nickname)}
+                        frameKey={p.avatarFrameKey}
+                      />
+                      <span>
+                        <b>{localize(p.nickname)}</b>
+                        <span className="wt-record-recent-time-space" aria-hidden="true" />
+                      </span>
+                    </button>
+                    <small>
+                      <RelativeTime value={p.fetchedAt} />
+                    </small>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="wt-record-empty">
+                {t("还没有查询记录，输入昵称或从下方排行榜选择玩家。")}
+              </p>
+            )}
+          </section>
+          <section className="wt-record-panel">
+            <div className="wt-record-heading">
+              <h2>
+                {t("官方排行榜")}
+                <GameTip label={t("官方排行榜")}>
+                  {t(
+                    "按官方累计击毁数整理，点击后按已核验 UID 查询；缓存命中不扣红票，新查询按红票规则扣费。",
+                  )}
+                  {board && (
+                    <p>
+                      {t("榜单快照采集于")}
+                      <RelativeTime value={board.fetchedAt} /> {t("· 官方累计榜，非实时更新。")}
+                    </p>
+                  )}
+                </GameTip>
+                <span>TOP 30</span>
+              </h2>
+              {board && (
+                <a href={board.sources[0]} target="_blank" rel="noopener noreferrer">
+                  {t("查看官方榜单 ↗")}
+                </a>
+              )}
+            </div>
+            <div className="wt-record-leader-filters">
+              <fieldset aria-label={t("排行榜战斗模式")}>
+                {Object.entries(statsModeNames).map(([id, label]) => (
+                  <button
+                    key={id}
+                    aria-pressed={leaderMode === id}
+                    onClick={() => setLeaderMode(id)}
+                  >
+                    {localize(label)}
+                  </button>
+                ))}
+              </fieldset>
+              <fieldset aria-label={t("排行榜军种")}>
+                {[
+                  ["ground", t("陆战")],
+                  ["air", t("空战")],
+                ].map(([id, label]) => (
+                  <button
+                    key={id}
+                    aria-pressed={leaderBranch === id}
+                    onClick={() => setLeaderBranch(id)}
+                  >
+                    {localize(label)}
+                  </button>
+                ))}
+              </fieldset>
+            </div>
+
+            {board ? (
+              <>
+                <ol className="wt-record-leaders">
+                  {board.players.map((p) => (
+                    <li key={p.rank}>
+                      <button
+                        disabled={accountInitializing || !session || busy}
+                        onClick={() => void chooseLeader(p)}
+                      >
+                        <span className="wt-record-rank">{String(p.rank).padStart(2, "0")}</span>
+                        <b>{localize(p.nickname)}</b>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            ) : (
+              <p className="wt-record-empty">{t("该榜单暂未获取，请稍后再试或直接输入昵称。")}</p>
+            )}
+          </section>
+        </div>
+      )}
+      {profile && (
+        <>
+          <section className="wt-record-player">
+            <PlayerProfileBackdrop backgroundKey={profile.profileBackgroundKey} />
+            <div className="wt-record-player-avatar">
+              <Avatar
+                url={profile.avatar}
+                name={localize(profile.nickname)}
+                frameKey={profile.avatarFrameKey}
               />
-              <PlayerRankings
-                key={`rankings:${profile.snapshotId}`}
+              <GameAccountBinding
+                key={`binding:${profile.snapshotId}:${session?.user?.id || "guest"}`}
+                profile={profile}
+              />
+            </div>
+            <div className="wt-record-player-identity">
+              <h2>
+                {profile.clanTag && <small>{localize(profile.clanTag)} </small>}
+                {localize(profile.nickname)}
+              </h2>
+              <p>
+                {t("等级")}
+                {num(profile.level)} · UID {localize(profile.uid)}
+              </p>
+              <PlayerAccountFacts
+                key={profile.uid}
+                details={publicDetails.data}
+                loading={publicDetails.busy}
+              />
+            </div>
+            <PlayerMedals
+              key={`medals:${profile.snapshotId}`}
+              medals={publicDetails.data?.medals}
+              busy={publicDetails.busy}
+              error={publicDetails.error}
+              retry={publicDetails.retry}
+            />
+            <div className="wt-record-player-actions" aria-label={t("玩家资料操作")}>
+              <AccountValuation
+                key={`valuation:${profile.snapshotId}:${session?.user?.id || "guest"}`}
+                profile={profile}
+                session={session}
+                onSessionChange={refreshSession}
+              />
+            </div>
+            <div className="wt-record-source">
+              <span>
+                {t("采集于")}
+                <RelativeTime value={profile.fetchedAt} /> ·{" "}
+                {profile.stale
+                  ? t("正在展示此前资料")
+                  : profile.cached
+                    ? t("已命中缓存，本次不扣红票")
+                    : t("官方助手资料")}
+              </span>
+              <PlayerRefreshAction
+                key={`refresh:${profile.snapshotId}`}
+                profile={profile}
+                busy={busyAction === "refresh"}
+                disabled={
+                  !!profile.localOnly ||
+                  busy ||
+                  exportBusy ||
+                  (!!report && ["queued", "running"].includes(report.status))
+                }
+                refresh={() => void forceRefresh()}
+              />
+            </div>
+          </section>
+          <div className="wt-record-tabs">
+            <GameTabs
+              id="stats-view"
+              panelId="stats-results"
+              className="wt-record-main-tabs"
+              label={t("战绩视图")}
+              value={tab}
+              items={[
+                { value: "overview", label: t("生涯总览") },
+                { value: "rankings", label: t("排位数据") },
+                {
+                  value: "report",
+                  label: (
+                    <>
+                      {t("个人战报")}
+                      <small>TOP 5</small>
+                    </>
+                  ),
+                },
+                { value: "recent", label: t("最近战绩") },
+                { value: "analysis", label: t("数据分析") },
+              ]}
+              onValueChange={changeTab}
+            />
+            {tab !== "recent" && (
+              <GameTabs
+                id="stats-mode"
+                panelId="stats-results"
+                className="wt-record-modes"
+                label={t("战斗模式")}
+                value={mode}
+                items={profile.modes.map((m) => ({
+                  value: m.id,
+                  label: statsModeNames[m.id],
+                  disabled:
+                    tab === "report" &&
+                    (busy ||
+                      exportBusy ||
+                      (!!report && ["queued", "running"].includes(report.status))),
+                }))}
+                onValueChange={(value) => {
+                  setMode(value);
+                  setViewingHistory(false);
+                  setVehiclePage(1);
+                  setReport(null);
+                }}
+              />
+            )}
+          </div>
+          <div
+            className="wt-record-results"
+            id="stats-results"
+            role="tabpanel"
+            aria-labelledby={`stats-view-${tab}-tab`}
+          >
+            <PlayerCareerOverview
+              key={`career:${profile.snapshotId}`}
+              profile={profile}
+              mode={mode}
+              base={active}
+              active={tab === "overview"}
+              armyBase={config?.assets.armyBase || ""}
+            />
+            <PlayerRankings
+              key={`rankings:${profile.snapshotId}`}
+              profile={displayProfile!}
+              mode={mode}
+              active={tab === "rankings"}
+            />
+            {tab === "analysis" ? (
+              <PlayerDataAnalysis
+                key={`analysis:${profile.uid}`}
                 profile={displayProfile!}
                 mode={mode}
-                active={tab === "rankings"}
               />
-              {localize(
-                tab === "analysis" ? (
-                  <PlayerDataAnalysis
-                    key={`analysis:${profile.uid}`}
-                    profile={displayProfile!}
-                    mode={mode}
-                  />
-                ) : tab === "recent" ? (
-                  <PlayerRecentMatches
-                    key={`${identityVersion}:${profile.snapshotId}:${profile.uid}`}
-                    profile={profile}
-                  />
-                ) : tab === "rankings" ? null : !active ? (
-                  <p className="wt-record-empty">{t("这位玩家还没有可展示的出击记录。")}</p>
-                ) : tab === "overview" ? (
-                  <>
-                    <section className="wt-record-panel wt-record-table-panel">
-                      <div className="wt-record-heading">
-                        <h2>
-                          {t("载具战绩")}
-                          {localize(" ")}
-                          <GameTip label={t("载具战绩")}>
-                            {t(
-                              "单车对空、对地、对海 K/D 分别使用该车死亡次数。银狮为助手累计获得统计，不是当前余额或扣除维修补给后的净收入，数据取自助手统计，建议以游戏内记录为准。“—”代表未返回。",
-                            )}
-                          </GameTip>
-                          <span>
-                            {localize(filtered.length)}
-                            {t("辆")}
-                          </span>
-                        </h2>
-                        <span>
-                          {localize(statsModeNames[mode])}
-                          {t("· 仅展示已出击载具")}
-                          {localize(
-                            freshVehicleDetails && (
-                              <>
-                                {localize(" ")}
-                                {t("· 采集于")}
-                                {localize(" ")}
-                                <RelativeTime value={freshVehicleDetails.fetchedAt} />
-                              </>
-                            ),
-                          )}
-                        </span>
-                      </div>
-                      <div className="wt-record-filters">
-                        <input
-                          type="search"
-                          value={search}
-                          onChange={(event) => {
-                            setSearch(event.target.value);
-                            setVehiclePage(1);
-                          }}
-                          placeholder={t("搜索载具名称或型号")}
-                          aria-label={t("筛选载具")}
-                        />
-                        <GameSelect
-                          aria-label={t("载具国家筛选")}
-                          value={vehicleCountry}
-                          onValueChange={(value) => {
-                            setVehicleCountry(value);
-                            setVehiclePage(1);
-                          }}
-                        >
-                          <option value="all">{t("全部国家")}</option>
-                          {localize(
-                            Object.keys(catalogSettings.countries).map((id) => (
-                              <option key={id} value={id}>
-                                {localize(statsCountryLabel(id))}
-                              </option>
-                            )),
-                          )}
-                          {localize(
-                            profile.vehicles.some((v) => !v.country) && (
-                              <option value="unknown">{t("国家待核验")}</option>
-                            ),
-                          )}
-                        </GameSelect>
-                        <GameSelect
-                          value={category}
-                          onValueChange={(value) => {
-                            setCategory(value);
-                            if (value === "ground")
-                              setVehicleSort((current) =>
-                                current?.key === "navalKd"
-                                  ? { key: "battles", direction: "desc" }
-                                  : current,
-                              );
-                            setVehiclePage(1);
-                          }}
-                          aria-label={t("军种筛选")}
-                        >
-                          <option value="all">{t("全部军种")}</option>
-                          {localize(
-                            Object.entries(statsCategoryNames).map(([id, name]) => (
-                              <option key={id} value={id}>
-                                {localize(name)}
-                              </option>
-                            )),
-                          )}
-                        </GameSelect>
-                        <GameSelect
-                          aria-label={t("载具等级筛选")}
-                          value={vehicleRank}
-                          onValueChange={(value) => {
-                            setVehicleRank(value);
-                            setVehiclePage(1);
-                          }}
-                        >
-                          <option value="all">{t("全部等级")}</option>
-                          {localize(
-                            valuationRules.researchRanks.map((rank) => (
-                              <option key={rank} value={rank}>
-                                Rank {localize(rank)}
-                              </option>
-                            )),
-                          )}
-                          {localize(
-                            profile.vehicles.some((v) => !v.rank) && (
-                              <option value="unknown">{t("等级待核验")}</option>
-                            ),
-                          )}
-                        </GameSelect>
-                        <GameSelect
-                          className="wt-record-sort-field"
-                          aria-label={t("载具战绩排序字段")}
-                          value={vehicleSort?.key || "none"}
-                          onValueChange={(value) => sortVehicles(value as VehicleSortKey | "none")}
-                        >
-                          <option value="none">{t("不排序")}</option>
-                          {localize(
-                            vehicleColumns.map(([key, label]) => (
-                              <option key={key} value={key}>
-                                {t("按")}
-                                {localize(label)}
-                                {t("排序")}
-                              </option>
-                            )),
-                          )}
-                        </GameSelect>
+            ) : tab === "recent" ? (
+              <PlayerRecentMatches
+                key={`${identityVersion}:${profile.snapshotId}:${profile.uid}`}
+                profile={profile}
+              />
+            ) : tab === "rankings" ? null : !active ? (
+              <p className="wt-record-empty">{t("这位玩家还没有可展示的出击记录。")}</p>
+            ) : tab === "overview" ? (
+              <>
+                <section className="wt-record-panel wt-record-table-panel">
+                  <div className="wt-record-heading">
+                    <h2>
+                      {t("载具战绩")}{" "}
+                      <GameTip label={t("载具战绩")}>
+                        {t(
+                          "单车对空、对地、对海 K/D 分别使用该车死亡次数。银狮为助手累计获得统计，不是当前余额或扣除维修补给后的净收入，数据取自助手统计，建议以游戏内记录为准。“—”代表未返回。",
+                        )}
+                      </GameTip>
+                      <span>
+                        {localize(filtered.length)} {t("辆")}
+                      </span>
+                    </h2>
+                    <span>
+                      {statsModeNames[mode]} {t("· 仅展示已出击载具")}
+                      {freshVehicleDetails && (
+                        <>
+                          {" "}
+                          {t("· 采集于")}
+                          <RelativeTime value={freshVehicleDetails.fetchedAt} />
+                        </>
+                      )}
+                    </span>
+                  </div>
+                  <div className="wt-record-filters">
+                    <input
+                      type="search"
+                      value={search}
+                      onChange={(event) => {
+                        setSearch(event.target.value);
+                        setVehiclePage(1);
+                      }}
+                      placeholder={t("搜索载具名称或型号")}
+                      aria-label={t("筛选载具")}
+                    />
+                    <GameSelect
+                      aria-label={t("载具国家筛选")}
+                      value={vehicleCountry}
+                      onValueChange={(value) => {
+                        setVehicleCountry(value);
+                        setVehiclePage(1);
+                      }}
+                    >
+                      <option value="all">{t("全部国家")}</option>
+                      {Object.keys(catalogSettings.countries).map((id) => (
+                        <option key={id} value={id}>
+                          {statsCountryLabel(id)}
+                        </option>
+                      ))}
+                      {profile.vehicles.some((v) => !v.country) && (
+                        <option value="unknown">{t("国家待核验")}</option>
+                      )}
+                    </GameSelect>
+                    <GameSelect
+                      value={category}
+                      onValueChange={(value) => {
+                        setCategory(value);
+                        if (value === "ground")
+                          setVehicleSort((current) =>
+                            current?.key === "navalKd"
+                              ? { key: "battles", direction: "desc" }
+                              : current,
+                          );
+                        setVehiclePage(1);
+                      }}
+                      aria-label={t("军种筛选")}
+                    >
+                      <option value="all">{t("全部军种")}</option>
+                      {Object.entries(statsCategoryNames).map(([id, name]) => (
+                        <option key={id} value={id}>
+                          {localize(name)}
+                        </option>
+                      ))}
+                    </GameSelect>
+                    <GameSelect
+                      aria-label={t("载具等级筛选")}
+                      value={vehicleRank}
+                      onValueChange={(value) => {
+                        setVehicleRank(value);
+                        setVehiclePage(1);
+                      }}
+                    >
+                      <option value="all">{t("全部等级")}</option>
+                      {valuationRules.researchRanks.map((rank) => (
+                        <option key={rank} value={rank}>
+                          Rank {localize(rank)}
+                        </option>
+                      ))}
+                      {profile.vehicles.some((v) => !v.rank) && (
+                        <option value="unknown">{t("等级待核验")}</option>
+                      )}
+                    </GameSelect>
+                    <GameSelect
+                      className="wt-record-sort-field"
+                      aria-label={t("载具战绩排序字段")}
+                      value={vehicleSort?.key || "none"}
+                      onValueChange={(value) => sortVehicles(value as VehicleSortKey | "none")}
+                    >
+                      <option value="none">{t("不排序")}</option>
+                      {vehicleColumns.map(([key, label]) => (
+                        <option key={key} value={key}>
+                          {t("按")}
+                          {localize(label)}
+                          {t("排序")}
+                        </option>
+                      ))}
+                    </GameSelect>
+                    <button
+                      type="button"
+                      className="wt-record-sort-direction"
+                      disabled={!vehicleSort}
+                      onClick={() => {
+                        if (vehicleSort) sortVehicles(vehicleSort.key, true);
+                      }}
+                      aria-label={`切换为${vehicleSort?.direction === "desc" ? t("升序") : t("降序")}排列载具战绩`}
+                    >
+                      {!vehicleSort
+                        ? t("升降序")
+                        : vehicleSort.direction === "desc"
+                          ? t("降序 ↓")
+                          : t("升序 ↑")}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!vehicleSort}
+                      onClick={() => sortVehicles("none")}
+                    >
+                      {t("清除排序")}
+                    </button>
+                  </div>
+                  <div className="wt-vehicle-display-toolbar">
+                    <div className="wt-vehicle-view-switch" aria-label={t("载具战绩展示形式")}>
+                      {(["table", "cards"] as VehiclePresentation[]).map((view) => (
                         <button
-                          type="button"
-                          className="wt-record-sort-direction"
-                          disabled={!vehicleSort}
+                          key={view}
+                          aria-pressed={vehicleView === view}
                           onClick={() => {
-                            if (vehicleSort) sortVehicles(vehicleSort.key, true);
+                            setVehicleView(view);
+                            saveVehiclePresentation(view);
                           }}
-                          aria-label={t("切换为{0}排列载具战绩", [
-                            localize(vehicleSort?.direction === "desc" ? t("升序") : t("降序")),
-                          ])}
                         >
-                          {localize(
-                            !vehicleSort
-                              ? t("升降序")
-                              : vehicleSort.direction === "desc"
-                                ? t("降序 ↓")
-                                : t("升序 ↑"),
-                          )}
+                          {view === "table" ? t("表格") : t("卡片")}
                         </button>
-                        <button
-                          type="button"
-                          disabled={!vehicleSort}
-                          onClick={() => sortVehicles("none")}
-                        >
-                          {t("清除排序")}
-                        </button>
-                      </div>
-                      <div className="wt-vehicle-display-toolbar">
-                        <div className="wt-vehicle-view-switch" aria-label={t("载具战绩展示形式")}>
-                          {localize(
-                            (["table", "cards"] as VehiclePresentation[]).map((view) => (
-                              <button
-                                key={view}
-                                aria-pressed={vehicleView === view}
-                                onClick={() => {
-                                  setVehicleView(view);
-                                  saveVehiclePresentation(view);
-                                }}
+                      ))}
+                    </div>
+                    <span>{t("展示形式保存在本机")}</span>
+                  </div>
+                  {vehicleView === "cards" ? (
+                    <PlayerVehicleCards
+                      vehicles={pagedVehicles}
+                      select={setSelectedVehicle}
+                      generate={(vehicle) => {
+                        if (displayProfile)
+                          setVehicleShare({
+                            profile: displayProfile,
+                            vehicle,
+                            job: startVehicleShare(displayProfile, vehicle),
+                          });
+                      }}
+                      showNaval={category !== "ground"}
+                    />
+                  ) : (
+                    <div className="wt-record-table-scroll">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th scope="col">{t("载具")}</th>
+                            {vehicleColumns.map(([key, label]) => (
+                              <th
+                                key={key}
+                                scope="col"
+                                aria-sort={
+                                  vehicleSort?.key === key
+                                    ? vehicleSort?.direction === "asc"
+                                      ? "ascending"
+                                      : "descending"
+                                    : "none"
+                                }
                               >
-                                {localize(view === "table" ? t("表格") : t("卡片"))}
-                              </button>
-                            )),
-                          )}
-                        </div>
-                        <span>{t("展示形式保存在本机")}</span>
-                      </div>
-                      {localize(
-                        vehicleView === "cards" ? (
-                          <PlayerVehicleCards
-                            vehicles={pagedVehicles}
-                            select={setSelectedVehicle}
-                            generate={(vehicle) => {
-                              if (displayProfile)
-                                setVehicleShare({
-                                  profile: displayProfile,
-                                  vehicle,
-                                  job: startVehicleShare(displayProfile, vehicle),
-                                });
-                            }}
-                            showNaval={category !== "ground"}
-                          />
-                        ) : (
-                          <div className="wt-record-table-scroll">
-                            <table>
-                              <thead>
-                                <tr>
-                                  <th scope="col">{t("载具")}</th>
-                                  {localize(
-                                    vehicleColumns.map(([key, label]) => (
-                                      <th
-                                        key={key}
-                                        scope="col"
-                                        aria-sort={
-                                          vehicleSort?.key === key
-                                            ? vehicleSort?.direction === "asc"
-                                              ? "ascending"
-                                              : "descending"
-                                            : "none"
-                                        }
-                                      >
-                                        <button
-                                          type="button"
-                                          className="wt-record-sort"
-                                          onClick={() => sortVehicles(key, true)}
-                                          title={t("按{0}排序，点击切换升序或降序", [
-                                            localize(label),
-                                          ])}
-                                        >
-                                          {localize(label)}
-                                          <span aria-hidden="true">
-                                            {localize(
-                                              vehicleSort?.key === key
-                                                ? vehicleSort?.direction === "desc"
-                                                  ? "↓"
-                                                  : "↑"
-                                                : "↕",
-                                            )}
-                                          </span>
-                                        </button>
-                                      </th>
-                                    )),
-                                  )}
-                                </tr>
-                              </thead>
-                              <tbody>
-                                {localize(
-                                  pagedVehicles.map((v) => (
-                                    <VehicleRow
-                                      key={v.id}
-                                      vehicle={v}
-                                      select={() => setSelectedVehicle(v)}
-                                      showNaval={category !== "ground"}
-                                      countryName={
-                                        profile.countries.find((c) => c.id === v.country)?.name ||
-                                        statsCategoryNames[v.category || ""] ||
-                                        ""
-                                      }
-                                    />
-                                  )),
-                                )}
-                              </tbody>
-                            </table>
-                          </div>
-                        ),
+                                <button
+                                  type="button"
+                                  className="wt-record-sort"
+                                  onClick={() => sortVehicles(key, true)}
+                                  title={`按${label}排序，点击切换升序或降序`}
+                                >
+                                  {localize(label)}
+                                  <span aria-hidden="true">
+                                    {vehicleSort?.key === key
+                                      ? vehicleSort?.direction === "desc"
+                                        ? "↓"
+                                        : "↑"
+                                      : "↕"}
+                                  </span>
+                                </button>
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {pagedVehicles.map((v) => (
+                            <VehicleRow
+                              key={v.id}
+                              vehicle={v}
+                              select={() => setSelectedVehicle(v)}
+                              showNaval={category !== "ground"}
+                              countryName={
+                                profile.countries.find((c) => c.id === v.country)?.name ||
+                                statsCategoryNames[v.category || ""] ||
+                                ""
+                              }
+                            />
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                  {!filtered.length && (
+                    <p className="wt-record-empty">{t("没有符合筛选条件的载具。")}</p>
+                  )}
+                  <PlayerVehiclePagination
+                    page={currentVehiclePage}
+                    pages={vehiclePages}
+                    total={localize(filtered.length)}
+                    pageSize={vehiclePageSize}
+                    changePage={setVehiclePage}
+                    changeSize={(size) => {
+                      setVehiclePageSize(size);
+                      setVehiclePage(1);
+                      saveVehiclePageSize(size);
+                    }}
+                  />
+                </section>
+                <PlayerTypeUsage profile={profile} mode={mode} active={tab === "overview"} />
+              </>
+            ) : (
+              <div className="wt-record-report-layout">
+                <aside className="wt-record-panel wt-report-controls">
+                  <h2>
+                    {t("定制你的战报")}
+                    <GameTip label={t("定制你的战报")}>
+                      <p>{t("筛选和选图不扣红票。生成新战报时如有扣费，失败会退回红票。")}</p>
+                      <p>
+                        {t("更换背景和重复保存不扣红票；更换分析风格或自定义内容会生成新战报。")}
+                      </p>
+                      {viewingHistory && (
+                        <p>{t("正在查看已存战报。调整筛选可为当前玩家配置新战报。")}</p>
                       )}
-                      {localize(
-                        !filtered.length && (
-                          <p className="wt-record-empty">{t("没有符合筛选条件的载具。")}</p>
-                        ),
-                      )}
-                      <PlayerVehiclePagination
-                        page={currentVehiclePage}
-                        pages={vehiclePages}
-                        total={filtered.length}
-                        pageSize={vehiclePageSize}
-                        changePage={setVehiclePage}
-                        changeSize={(size) => {
-                          setVehiclePageSize(size);
-                          setVehiclePage(1);
-                          saveVehiclePageSize(size);
-                        }}
-                      />
-                    </section>
-                    <PlayerTypeUsage profile={profile} mode={mode} active={tab === "overview"} />
-                  </>
-                ) : (
-                  <div className="wt-record-report-layout">
-                    <aside className="wt-record-panel wt-report-controls">
-                      <h2>
-                        {t("定制你的战报")}
-                        <GameTip label={t("定制你的战报")}>
-                          <p>
-                            {t("筛选和选图不扣次数。点击生成时使用一次战报额度，生成失败会退回。")}
-                          </p>
-                          <p>
-                            {t("更换背景和重复保存不扣次；更换分析风格或自定义内容会生成新战报。")}
-                          </p>
-                          {localize(
-                            viewingHistory && (
-                              <p>{t("正在查看已存战报。调整筛选可为当前玩家配置新战报。")}</p>
-                            ),
-                          )}
-                        </GameTip>
-                      </h2>
-                      <p>{t("选好范围、点评风格与背景，再一起生成。")}</p>
-                      <div className="wt-report-filters" aria-label={t("战报载具筛选")}>
-                        <label>
-                          <span>{t("国家")}</span>
-                          <GameSelect
-                            aria-label={t("战报国家")}
-                            value={reportCountry}
-                            onValueChange={(value) => changeReportFilter(value, "country")}
-                            disabled={
-                              busy ||
-                              exportBusy ||
-                              (!!report && ["queued", "running"].includes(report.status))
-                            }
-                          >
-                            <option value="all">{t("全部国家")}</option>
-                            {localize(
-                              profile.countries.map((country) => (
-                                <option key={country.id} value={country.id}>
-                                  {localize(country.name)}
-                                </option>
-                              )),
-                            )}
-                          </GameSelect>
-                        </label>
-                        <label>
-                          <span>{t("兵种")}</span>
-                          <GameSelect
-                            aria-label={t("战报兵种")}
-                            value={reportCategory}
-                            onValueChange={(value) => changeReportFilter(value, "category")}
-                            disabled={
-                              busy ||
-                              exportBusy ||
-                              (!!report && ["queued", "running"].includes(report.status))
-                            }
-                          >
-                            <option value="all">{t("全部兵种")}</option>
-                            {localize(
-                              Object.entries(statsCategoryNames).map(([id, name]) => (
-                                <option key={id} value={id}>
-                                  {localize(name)}
-                                </option>
-                              )),
-                            )}
-                          </GameSelect>
-                        </label>
-                      </div>
-                      <div className="wt-report-voice">
-                        <label htmlFor="report-style">{t("AI 点评风格")}</label>
-                        <GameSelect
-                          id="report-style"
-                          value={analysisStyle}
+                    </GameTip>
+                  </h2>
+                  <p>{t("选好范围、点评风格与背景，再一起生成。")}</p>
+                  <div className="wt-report-filters" aria-label={t("战报载具筛选")}>
+                    <label>
+                      <span>{t("国家")}</span>
+                      <GameSelect
+                        aria-label={t("战报国家")}
+                        value={reportCountry}
+                        onValueChange={(value) => changeReportFilter(value, "country")}
+                        disabled={
+                          busy ||
+                          exportBusy ||
+                          (!!report && ["queued", "running"].includes(report.status))
+                        }
+                      >
+                        <option value="all">{t("全部国家")}</option>
+                        {profile.countries.map((country) => (
+                          <option key={country.id} value={country.id}>
+                            {localize(country.name)}
+                          </option>
+                        ))}
+                      </GameSelect>
+                    </label>
+                    <label>
+                      <span>{t("兵种")}</span>
+                      <GameSelect
+                        aria-label={t("战报兵种")}
+                        value={reportCategory}
+                        onValueChange={(value) => changeReportFilter(value, "category")}
+                        disabled={
+                          busy ||
+                          exportBusy ||
+                          (!!report && ["queued", "running"].includes(report.status))
+                        }
+                      >
+                        <option value="all">{t("全部兵种")}</option>
+                        {Object.entries(statsCategoryNames).map(([id, name]) => (
+                          <option key={id} value={id}>
+                            {localize(name)}
+                          </option>
+                        ))}
+                      </GameSelect>
+                    </label>
+                  </div>
+                  <div className="wt-report-voice">
+                    <label htmlFor="report-style">{t("AI 点评风格")}</label>
+                    <GameSelect
+                      id="report-style"
+                      value={analysisStyle}
+                      disabled={
+                        busy ||
+                        exportBusy ||
+                        (!!report && ["queued", "running"].includes(report.status))
+                      }
+                      onValueChange={(value) => changeStyle(value as ReportStyle)}
+                    >
+                      {reportStyles.map((style) => (
+                        <option value={style.id} key={style.id}>
+                          {localize(style.label)}
+                        </option>
+                      ))}
+                    </GameSelect>
+                    <p>{localize(reportStyle(analysisStyle).description)}</p>
+                    {analysisStyle === "custom" && (
+                      <div className="wt-report-custom-style">
+                        <label htmlFor="report-style-preference">{t("想怎么说")}</label>
+                        <textarea
+                          id="report-style-preference"
+                          maxLength={160}
+                          rows={3}
+                          value={customStyle}
                           disabled={
                             busy ||
                             exportBusy ||
                             (!!report && ["queued", "running"].includes(report.status))
                           }
-                          onValueChange={(value) => changeStyle(value as ReportStyle)}
-                        >
-                          {localize(
-                            reportStyles.map((style) => (
-                              <option value={style.id} key={style.id}>
-                                {localize(style.label)}
-                              </option>
-                            )),
+                          aria-describedby="report-style-hint"
+                          placeholder={t(
+                            "例如：像战雷老玩家闲聊，先讲强项，再用一句冷幽默提醒短板。",
                           )}
-                        </GameSelect>
-                        <p>{localize(reportStyle(analysisStyle).description)}</p>
-                        {localize(
-                          analysisStyle === "custom" && (
-                            <div className="wt-report-custom-style">
-                              <label htmlFor="report-style-preference">{t("想怎么说")}</label>
-                              <textarea
-                                id="report-style-preference"
-                                maxLength={160}
-                                rows={3}
-                                value={customStyle}
-                                disabled={
-                                  busy ||
-                                  exportBusy ||
-                                  (!!report && ["queued", "running"].includes(report.status))
-                                }
-                                aria-describedby="report-style-hint"
-                                placeholder={t(
-                                  "例如：像战雷老玩家闲聊，先讲强项，再用一句冷幽默提醒短板。",
-                                )}
-                                onChange={(event) => changeStyle("custom", event.target.value)}
-                              />
-                              <small id="report-style-hint">
-                                {t("只描述语气和分析角度，请勿填写隐私。")}
-                                <span>{localize(customStyle.length)}/160</span>
-                              </small>
-                            </div>
-                          ),
-                        )}
-                      </div>
-                      <div className="wt-record-heading">
-                        <h3>{t("战雷官方背景")}</h3>
-                        <span>
-                          {localize(config?.assets.backgrounds.length || 0)}
-                          {t("张")}
-                        </span>
-                      </div>
-                      <button
-                        disabled={exportBusy}
-                        aria-pressed={background === "auto"}
-                        onClick={() => setBackground("auto")}
-                      >
-                        {t("自动匹配军种与年代")}
-                      </button>
-                      <GameSelect
-                        aria-label={t("背景类别")}
-                        value={bgFilter}
-                        onValueChange={setBgFilter}
-                      >
-                        <option value="all">{t("全部背景")}</option>
-                        <option value="ground">{t("装甲战场")}</option>
-                        <option value="aviation">{t("航空战场")}</option>
-                        <option value="ships">{t("海上战场")}</option>
-                        <option value="mixed">{t("综合场景")}</option>
-                      </GameSelect>
-                      <div className="wt-report-backgrounds">
-                        {localize(
-                          config?.assets.backgrounds
-                            .filter((b) => bgFilter === "all" || b.category === bgFilter)
-                            .map((b) => (
-                              <button
-                                key={b.id}
-                                disabled={exportBusy}
-                                aria-pressed={bg?.id === b.id && background !== "auto"}
-                                onClick={() => setBackground(b.id)}
-                              >
-                                <img src={b.thumbnail} alt="" loading="lazy" />
-                                <span>{localize(b.title)}</span>
-                              </button>
-                            )),
-                        )}
-                      </div>
-                      {localize(
-                        bg && !bg.local && (
-                          <a href={bg.sourcePage} target="_blank" rel="noreferrer">
-                            {t("查看此背景的官方来源 ↗")}
-                          </a>
-                        ),
-                      )}
-                      <div className="wt-custom-background">
-                        <input
-                          ref={uploadInput}
-                          disabled={exportBusy || uploadBusy}
-                          type="file"
-                          accept="image/jpeg,image/png,image/webp"
-                          className="sr-only"
-                          aria-label={t("上传自己的战报背景")}
-                          onChange={(event) => {
-                            const file = event.currentTarget.files?.[0];
-                            event.currentTarget.value = "";
-                            if (file) void uploadBackground(file);
-                          }}
+                          onChange={(event) => changeStyle("custom", event.target.value)}
                         />
-                        <button
-                          disabled={uploadBusy || exportBusy}
-                          onClick={() => uploadInput.current?.click()}
-                        >
-                          {localize(uploadBusy ? t("正在读取图片…") : t("上传自己的背景"))}
-                        </button>
-                        {localize(
-                          customBackground && (
-                            <button
-                              className="wt-custom-background-choice"
-                              disabled={exportBusy}
-                              aria-pressed={background === "custom"}
-                              onClick={() => setBackground("custom")}
-                            >
-                              <img src={customBackground.source} alt={t("自选背景缩略图")} />
-                              <span>{localize(customBackground.title)}</span>
-                            </button>
-                          ),
-                        )}
-                        <small>
-                          {t("JPG / PNG / WebP，最大 12 MB。只在本次页面使用，不上传服务器。")}
+                        <small id="report-style-hint">
+                          {t("只描述语气和分析角度，请勿填写隐私。")}
+                          <span>{localize(customStyle.length)}/160</span>
                         </small>
-                        <div className="wt-report-palette" aria-label={t("从背景提取的战报配色")}>
-                          {localize(
-                            [
-                              reportTheme.base,
-                              reportTheme.accent,
-                              reportTheme.secondary,
-                              reportTheme.ink,
-                            ].map((color, i) => <i key={i} style={{ backgroundColor: color }} />),
-                          )}
-                          <span>
-                            {localize(colorBusy ? t("正在读取背景颜色…") : t("随背景自动配色"))}
-                          </span>
-                        </div>
-                        {localize(
-                          backgroundError && (
-                            <p className="wt-record-fine" role="alert">
-                              {localize(backgroundError)}
-                            </p>
-                          ),
-                        )}
                       </div>
-                      <button
-                        className="wt-record-primary wt-record-button-loading"
-                        aria-busy={reportLoading}
-                        disabled={
-                          busy ||
-                          viewingHistory ||
-                          !eligible.length ||
-                          (analysisStyle === "custom" && !customStyle.trim()) ||
-                          (!!report && ["queued", "running"].includes(report.status))
-                        }
-                        onClick={() => void generate()}
-                      >
-                        {localize(
-                          reportLoading && (
-                            <span className="wt-control-spinner" aria-hidden="true" />
-                          ),
-                        )}
-                        {localize(
-                          reportLoading
-                            ? t("正在生成战报与点评…")
-                            : report?.status === "ready"
-                              ? t("取用相同配置战报")
-                              : t("生成我的战报"),
-                        )}
-                      </button>
-                      <button
-                        disabled={!report || exportBusy || colorBusy || report.status !== "ready"}
-                        onClick={() => void save()}
-                      >
-                        {localize(exportBusy ? t("正在保存图片…") : t("保存战报图片"))}
-                      </button>
-                      {localize(
-                        exportBusy && (
-                          <button onClick={() => exportController.current?.abort()}>
-                            {t("取消保存")}
-                          </button>
-                        ),
-                      )}
-                      <button
-                        onClick={() => {
-                          void statsRequest<{ items: StatsReport[] }>("reports")
-                            .then((value) => setHistory(value.items))
-                            .catch((failure) => setError(failure.message));
-                        }}
-                      >
-                        {t("我的战报")}
-                      </button>
-                    </aside>
-                    <div className="wt-report-stage">
-                      <div className="wt-report-caption">
-                        <span>
-                          {localize(
-                            report?.status === "ready"
-                              ? t("已生成")
-                              : report?.status === "running"
-                                ? t("正在生成")
-                                : t("待生成"),
-                          )}
-                        </span>
-                        <span>{localize(bg?.title)}</span>
-                      </div>
-                      {localize(
-                        !report && (
-                          <div className="wt-report-idle">
-                            <span>{t("你的战地档案")}</span>
-                            <h2>{t("选好，再签发。")}</h2>
-                            <p>
-                              {localize(statsModeNames[mode])} ·{localize(" ")}
-                              {localize(
-                                reportCountry === "all"
-                                  ? t("全部国家")
-                                  : profile.countries.find((c) => c.id === reportCountry)?.name,
-                              )}
-                              {localize(" ")}·{localize(" ")}
-                              {localize(
-                                reportCategory === "all"
-                                  ? t("全部兵种")
-                                  : statsCategoryNames[reportCategory],
-                              )}
-                            </p>
-                            <strong>
-                              {localize(eligible.length)}
-                              {t("辆有出击记录的载具")}
-                            </strong>
-                            <p>
-                              {localize(
-                                eligible.length
-                                  ? t("生成后展示生涯总览与该范围最常用的五辆载具。")
-                                  : t("这个范围暂时没有出击记录，请调整筛选。"),
-                              )}
-                            </p>
-                            <small>
-                              {localize(reportStyle(analysisStyle).label)}
-                              {t("· 点击生成后，数据与点评一起完成。")}
-                            </small>
-                          </div>
-                        ),
-                      )}
-                      {localize(
-                        report && ["queued", "running"].includes(report.status) && (
-                          <div className="wt-report-idle" aria-live="polite">
-                            <span>{t("正在制作")}</span>
-                            <h2>
-                              {t("正在写你的")}
-                              {localize(reportStyle(report.payload.analysis?.style).label)}
-                            </h2>
-                            <p>{t("结合真实生涯与常用载具完成点评，请稍候。")}</p>
-                            <progress aria-label={t("正在制作战报")} />
-                            <small>{t("完成后，整份战报会一起出现。")}</small>
-                          </div>
-                        ),
-                      )}
-                      {localize(
-                        report?.status === "failed" && (
-                          <div className="wt-report-idle">
-                            <h2>{t("这份战报还没完成")}</h2>
-                            <p>{t("本次生成额度已退回，请稍后重新生成。")}</p>
-                          </div>
-                        ),
-                      )}
-                      {localize(
-                        report?.status === "ready" && (
-                          <PlayerReport
-                            report={report}
-                            background={bg}
-                            armyBase={config?.assets.armyBase || ""}
-                            theme={reportTheme}
-                          />
-                        ),
-                      )}
-                    </div>
+                    )}
                   </div>
-                ),
-              )}
-            </div>
-          </>
-        ),
-      )}
-      {localize(
-        displayProfile && selectedVehicle && (
-          <PlayerVehicleDetails
-            profile={displayProfile}
-            vehicle={
-              effectiveVehicles.find(
-                (v) => v.id === selectedVehicle.id && v.mode === selectedVehicle.mode,
-              ) || selectedVehicle
-            }
-            close={() => setSelectedVehicle(null)}
-          />
-        ),
-      )}
-      {localize(
-        vehicleShare && (
-          <PlayerVehicleShare
-            profile={vehicleShare.profile}
-            vehicle={vehicleShare.vehicle}
-            job={vehicleShare.job}
-            close={() => setVehicleShare(null)}
-            back={() => {
-              setSelectedVehicle(vehicleShare.vehicle);
-              setVehicleShare(null);
-            }}
-          />
-        ),
-      )}
-      {localize(
-        showRules && (
-          <Modal
-            title={t("读懂你的战绩")}
-            subtitle={t("先看统计范围，再看数字。")}
-            close={() => setShowRules(false)}
-            className="wt-record-rules wt-data-notes-dialog"
-          >
-            {localize(profile?.notice && <p>{localize(profile.notice)}</p>)}
-            <StatsDataNotes />
-          </Modal>
-        ),
-      )}
-      {localize(
-        history && (
-          <Modal title={t("我的战报")} close={() => setHistory(null)} className="wt-record-rules">
-            {localize(
-              history.length ? (
-                history.map((item) => (
+                  <div className="wt-record-heading">
+                    <h3>{t("战雷官方背景")}</h3>
+                    <span>
+                      {config?.assets.backgrounds.length || 0} {t("张")}
+                    </span>
+                  </div>
                   <button
-                    key={item.id}
-                    className="wt-report-history"
+                    disabled={exportBusy}
+                    aria-pressed={background === "auto"}
+                    onClick={() => setBackground("auto")}
+                  >
+                    {t("自动匹配军种与年代")}
+                  </button>
+                  <GameSelect
+                    aria-label={t("背景类别")}
+                    value={bgFilter}
+                    onValueChange={setBgFilter}
+                  >
+                    <option value="all">{t("全部背景")}</option>
+                    <option value="ground">{t("装甲战场")}</option>
+                    <option value="aviation">{t("航空战场")}</option>
+                    <option value="ships">{t("海上战场")}</option>
+                    <option value="mixed">{t("综合场景")}</option>
+                  </GameSelect>
+                  <div className="wt-report-backgrounds">
+                    {config?.assets.backgrounds
+                      .filter((b) => bgFilter === "all" || b.category === bgFilter)
+                      .map((b) => (
+                        <button
+                          key={b.id}
+                          disabled={exportBusy}
+                          aria-pressed={bg?.id === b.id && background !== "auto"}
+                          onClick={() => setBackground(b.id)}
+                        >
+                          <img src={b.thumbnail} alt="" loading="lazy" />
+                          <span>{localize(b.title)}</span>
+                        </button>
+                      ))}
+                  </div>
+                  {bg && !bg.local && (
+                    <a href={bg.sourcePage} target="_blank" rel="noreferrer">
+                      {t("查看此背景的官方来源 ↗")}
+                    </a>
+                  )}
+                  <div className="wt-custom-background">
+                    <input
+                      ref={uploadInput}
+                      disabled={exportBusy || uploadBusy}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      className="sr-only"
+                      aria-label={t("上传自己的战报背景")}
+                      onChange={(event) => {
+                        const file = event.currentTarget.files?.[0];
+                        event.currentTarget.value = "";
+                        if (file) void uploadBackground(file);
+                      }}
+                    />
+                    <button
+                      disabled={uploadBusy || exportBusy}
+                      onClick={() => uploadInput.current?.click()}
+                    >
+                      {uploadBusy ? t("正在读取图片…") : t("上传自己的背景")}
+                    </button>
+                    {customBackground && (
+                      <button
+                        className="wt-custom-background-choice"
+                        disabled={exportBusy}
+                        aria-pressed={background === "custom"}
+                        onClick={() => setBackground("custom")}
+                      >
+                        <img src={customBackground.source} alt={t("自选背景缩略图")} />
+                        <span>{localize(customBackground.title)}</span>
+                      </button>
+                    )}
+                    <small>
+                      {t("JPG / PNG / WebP，最大 12 MB。只在本次页面使用，不上传服务器。")}
+                    </small>
+                    <div className="wt-report-palette" aria-label={t("从背景提取的战报配色")}>
+                      {[
+                        reportTheme.base,
+                        reportTheme.accent,
+                        reportTheme.secondary,
+                        reportTheme.ink,
+                      ].map((color, i) => (
+                        <i key={i} style={{ backgroundColor: color }} />
+                      ))}
+                      <span>{colorBusy ? t("正在读取背景颜色…") : t("随背景自动配色")}</span>
+                    </div>
+                    {backgroundError && (
+                      <p className="wt-record-fine" role="alert">
+                        {localize(backgroundError)}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    className="wt-record-primary wt-record-button-loading"
+                    aria-busy={reportLoading}
+                    disabled={
+                      busy ||
+                      viewingHistory ||
+                      !eligible.length ||
+                      (analysisStyle === "custom" && !customStyle.trim()) ||
+                      (!!report && ["queued", "running"].includes(report.status))
+                    }
+                    onClick={() => void generate()}
+                  >
+                    {reportLoading && <span className="wt-control-spinner" aria-hidden="true" />}
+                    {reportLoading
+                      ? t("正在生成战报与点评…")
+                      : report?.status === "ready"
+                        ? t("取用相同配置战报")
+                        : t("生成我的战报")}
+                  </button>
+                  <button
+                    disabled={!report || exportBusy || colorBusy || report.status !== "ready"}
+                    onClick={() => void save()}
+                  >
+                    {exportBusy ? t("正在保存图片…") : t("保存战报图片")}
+                  </button>
+                  {exportBusy && (
+                    <button onClick={() => exportController.current?.abort()}>
+                      {t("取消保存")}
+                    </button>
+                  )}
+                  <button
                     onClick={() => {
-                      setViewingHistory(true);
-                      setReportCountry(item.payload.scope?.country || "all");
-                      setReportCategory(item.payload.scope?.category || "all");
-                      setAnalysisStyle(item.payload.analysis?.style || "commander");
-                      setCustomStyle(item.payload.analysis?.customStyle || "");
-                      setReport(item);
-                      changeTab("report");
-                      setBackground("auto");
-                      setHistory(null);
+                      void statsRequest<{ items: StatsReport[] }>("reports")
+                        .then((value) => setHistory(value.items))
+                        .catch((failure) => setError(failure.message));
                     }}
                   >
-                    <b>{localize(item.payload.player.nickname)}</b>
-                    <span>
-                      {localize(statsModeNames[item.payload.mode])} ·{" "}
-                      {localize(statsReportScopeLabel(item.payload))} ·{localize(" ")}
-                      {localize(reportStyle(item.payload.analysis?.style).label)} ·{localize(" ")}
-                      {localize(
-                        item.status === "ready"
-                          ? t("已生成")
-                          : item.status === "failed"
-                            ? t("未生成")
-                            : t("处理中"),
-                      )}
-                    </span>
-                    <small>
-                      {localize(
-                        item.createdAt && (
-                          <RelativeTime value={item.createdAt} interactive={false} />
-                        ),
-                      )}
-                    </small>
+                    {t("我的战报")}
                   </button>
-                ))
-              ) : (
-                <p>{t("还没有生成过战报。")}</p>
-              ),
+                </aside>
+                <div className="wt-report-stage">
+                  <div className="wt-report-caption">
+                    <span>
+                      {report?.status === "ready"
+                        ? t("已生成")
+                        : report?.status === "running"
+                          ? t("正在生成")
+                          : t("待生成")}
+                    </span>
+                    <span>{localize(bg?.title)}</span>
+                  </div>
+                  {!report && (
+                    <div className="wt-report-idle">
+                      <span>{t("你的战地档案")}</span>
+                      <h2>{t("选好，再签发。")}</h2>
+                      <p>
+                        {statsModeNames[mode]} ·{" "}
+                        {reportCountry === "all"
+                          ? t("全部国家")
+                          : profile.countries.find((c) => c.id === reportCountry)?.name}{" "}
+                        ·{" "}
+                        {reportCategory === "all"
+                          ? t("全部兵种")
+                          : statsCategoryNames[reportCategory]}
+                      </p>
+                      <strong>
+                        {localize(eligible.length)} {t("辆有出击记录的载具")}
+                      </strong>
+                      <p>
+                        {eligible.length
+                          ? t("生成后展示生涯总览与该范围最常用的五辆载具。")
+                          : t("这个范围暂时没有出击记录，请调整筛选。")}
+                      </p>
+                      <small>
+                        {localize(reportStyle(analysisStyle).label)}{" "}
+                        {t("· 点击生成后，数据与点评一起完成。")}
+                      </small>
+                    </div>
+                  )}
+                  {report && ["queued", "running"].includes(report.status) && (
+                    <div className="wt-report-idle" aria-live="polite">
+                      <span>{t("正在制作")}</span>
+                      <h2>
+                        {t("正在写你的")}
+                        {localize(reportStyle(report.payload.analysis?.style).label)}
+                      </h2>
+                      <p>{t("结合真实生涯与常用载具完成点评，请稍候。")}</p>
+                      <progress aria-label={t("正在制作战报")} />
+                      <small>{t("完成后，整份战报会一起出现。")}</small>
+                    </div>
+                  )}
+                  {report?.status === "failed" && (
+                    <div className="wt-report-idle">
+                      <h2>{t("这份战报还没完成")}</h2>
+                      <p>{t("本次生成未消耗红票，请稍后重试。")}</p>
+                    </div>
+                  )}
+                  {report?.status === "ready" && (
+                    <PlayerReport
+                      report={report}
+                      background={bg}
+                      armyBase={config?.assets.armyBase || ""}
+                      theme={reportTheme}
+                    />
+                  )}
+                </div>
+              </div>
             )}
-          </Modal>
-        ),
+          </div>
+        </>
+      )}
+      {displayProfile && selectedVehicle && (
+        <PlayerVehicleDetails
+          profile={displayProfile}
+          vehicle={
+            effectiveVehicles.find(
+              (v) => v.id === selectedVehicle.id && v.mode === selectedVehicle.mode,
+            ) || selectedVehicle
+          }
+          close={() => setSelectedVehicle(null)}
+        />
+      )}
+      {vehicleShare && (
+        <PlayerVehicleShare
+          profile={vehicleShare.profile}
+          vehicle={vehicleShare.vehicle}
+          job={vehicleShare.job}
+          close={() => setVehicleShare(null)}
+          back={() => {
+            setSelectedVehicle(vehicleShare.vehicle);
+            setVehicleShare(null);
+          }}
+        />
+      )}
+      {showRules && (
+        <Modal
+          title={t("读懂你的战绩")}
+          subtitle="先看统计范围，再看数字。"
+          close={() => setShowRules(false)}
+          className="wt-record-rules wt-data-notes-dialog"
+        >
+          {profile?.notice && <p>{localize(profile.notice)}</p>}
+          <StatsDataNotes />
+        </Modal>
+      )}
+      {history && (
+        <Modal title={t("我的战报")} close={() => setHistory(null)} className="wt-record-rules">
+          {history.length ? (
+            history.map((item) => (
+              <button
+                key={item.id}
+                className="wt-report-history"
+                onClick={() => {
+                  setViewingHistory(true);
+                  setReportCountry(item.payload.scope?.country || "all");
+                  setReportCategory(item.payload.scope?.category || "all");
+                  setAnalysisStyle(item.payload.analysis?.style || "commander");
+                  setCustomStyle(item.payload.analysis?.customStyle || "");
+                  setReport(item);
+                  changeTab("report");
+                  setBackground("auto");
+                  setHistory(null);
+                }}
+              >
+                <b>{localize(item.payload.player.nickname)}</b>
+                <span>
+                  {statsModeNames[item.payload.mode]} · {statsReportScopeLabel(item.payload)} ·{" "}
+                  {localize(reportStyle(item.payload.analysis?.style).label)} ·{" "}
+                  {item.status === "ready"
+                    ? t("已生成")
+                    : item.status === "failed"
+                      ? t("未生成")
+                      : t("处理中")}
+                </span>
+                <small>
+                  {item.createdAt && <RelativeTime value={item.createdAt} interactive={false} />}
+                </small>
+              </button>
+            ))
+          ) : (
+            <p>{t("还没有生成过战报。")}</p>
+          )}
+        </Modal>
       )}
     </div>
   );

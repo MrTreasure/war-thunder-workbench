@@ -65,7 +65,7 @@ export function MapImageViewer({
     <Modal
       className="atlas-image-dialog"
       title={localize(`${localize(vehicleName(image))} · ${localize(side)}`)}
-      subtitle={image.kind === "原图" ? "地图底图，走线标注请对照原帖" : "作者走线标注图"}
+      subtitle={image.kind === "原图" ? t("地图底图，走线标注请对照原帖") : t("作者走线标注图")}
       close={close}
     >
       <div className="atlas-viewer-toolbar">

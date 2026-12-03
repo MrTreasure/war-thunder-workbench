@@ -32,7 +32,7 @@ Compare personal values and ranks with official lifetime or recent leaderboards.
 
 ### Complete vehicle collection: including vehicles never used in battle
 
-Sign in and open **Lineups → My hangar** to view the linked game account’s public collection on a dedicated page, including unused vehicles. The hangar shares the stats cards, filters, sorting and pagination. Filters and sorting stay on one horizontally scrollable row. Cards without records show **“No sorties recorded”** and retain the official Wiki link. Viewing the list does not consume valuation allowance.
+Sign in and open **Lineups → My hangar** to view the linked game account’s public collection on a dedicated page, including unused vehicles. The hangar shares the stats cards, filters, sorting and pagination. Filters and sorting stay on one horizontally scrollable row. Cards without records show **“No sorties recorded”** and retain the official Wiki link. Viewing the saved list does not cost Red Tickets.
 
 The initial link requires re-entering the game UID. Later queries and force refreshes update that account’s hangar automatically. A spade marks owned vehicles in the research tree, and research calculations skip them.
 
@@ -46,7 +46,7 @@ Each vehicle and each pack is counted only once; packs use the full pack price. 
 
 ![Account valuation, valuation methods and price breakdown](screenshots/player-account-valuation.png)
 
-**These are reference amounts calculated under the tool's rules, not official prices, actual spending or account transaction prices.** Valuation has a separate allowance, shown at its entry point.
+**These are reference amounts calculated under the tool's rules, not official prices, actual spending or account transaction prices.** The page shows the current valuation cost in Red Tickets.
 
 ### Vehicle stats: tables, cards and shareable images
 
@@ -89,15 +89,15 @@ The report includes **career battles, K/D, efficiency and win rate** for the cur
 
 ![Generated Ground Realistic Battles Top 5 report](screenshots/player-report.png)
 
-Save the image once generation is complete. Saving again or changing the background does not consume another use; new commentary counts against the allowance shown on the page. AI analyzes only retrieved records and does not invent recent battle-by-battle results.
+Save the image once generation is complete. Saving again or changing the background does not cost Red Tickets. Generating a new report follows the Red Ticket rules shown on the page. AI analyzes only retrieved records and does not invent recent battle-by-battle results.
 
 ![Career overview on mobile](screenshots/player-stats-mobile.png)
 
-### Data, ratings and allowances
+### Data, ratings and Red Tickets
 
-- Player queries use adaptive caching. A valid cache hit does not consume a new-query use; expiry depends on the active configuration and record status. Use **Force refresh** when you need current data; a successful refresh counts as one new query.
+- Player lookups use adaptive caching. A valid cache hit does not cost Red Tickets; expiry depends on the active configuration and record status. Use **Force refresh** for current data; a successful refresh follows the Red Ticket rules for new lookups.
 - The current browser retains recent lookup names and up to 16 previously viewed players. Reopening a saved record first restores its snapshot rather than forcing a refresh of official data. Records do not automatically sync across devices.
-- Query, report and valuation allowances depend on the current identity. The page shows actual remaining uses; this document does not promise unlimited access.
+- Lookups, new reports, and valuations use the same Red Ticket balance. See the page for your balance and current charges.
 - Workbench efficiency ranges from **0–2000**, with fewer than 50 battles scored as 0. It is not an official rating, official rank or player percentile. The page only explains the factors that affect it.
 - Official recent statistics are API aggregates, not recent replays or a battle-by-battle log. Performance charts and AI commentary do not replace official records.
 
@@ -186,7 +186,7 @@ The share button sits beside the lineup name. It displays a share code and attem
 
 ![Sharing a lineup](screenshots/lineup-share.png)
 
-Share codes are **case-sensitive and 24 characters long**; empty slots are preserved. After importing, check the lineup name, battle type and aircraft selection.
+Share codes are **case-sensitive**. New codes omit trailing empty slots, but importing restores all original positions. Legacy 24-character codes still work. After importing, check the lineup name, battle type and aircraft selection.
 
 ### 5. Research list: calculate multiple items together
 

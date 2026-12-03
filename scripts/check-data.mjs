@@ -18,6 +18,39 @@ const gameUpdate = await read("data/game-update-eagles-shadow.json");
 const manifest = await read("src/generated/manifest.json");
 const catalog = await read("data/generated/catalog.json"),
   mods = await read("data/modifications.json");
+const sourceTrees = await read("data/trees.json");
+for (const { category, country, rank, folder, vehicles } of (
+  await read("data/tree-placement-overrides.json")
+).moves) {
+  const original = sourceTrees.trees[category][country];
+  const tree = catalog.trees[category][country];
+  const originalRank = original.ranks.find((entry) => entry.rank === rank);
+  const publishedRank = tree.ranks.find((entry) => entry.rank === rank);
+  const originalFolder = originalRank.research.find((entry) => entry.id === folder);
+  const publishedFolder = publishedRank.research.find((entry) => entry.id === folder);
+  const retained = originalFolder.members.filter(({ id }) => !vehicles.includes(id));
+  assert.deepEqual(
+    publishedFolder.members.map(({ id, req }) => ({ id, req })),
+    retained.map(({ id, req }) => ({ id, req })),
+  );
+  assert.equal(publishedFolder.group, retained.length > 1);
+  assert.equal(publishedFolder.req, originalFolder.req);
+  assert.equal(publishedFolder.row, originalFolder.row);
+  assert.equal(publishedFolder.column, originalFolder.column);
+  const cells = publishedRank.special.map(({ row, column }) => `${row}/${column}`);
+  assert.equal(new Set(cells).size, cells.length);
+  assert.deepEqual(tree.edges, original.edges);
+  assert.equal(tree.counts.total, original.counts.total);
+  const treeIndex = indexTree(tree);
+  assert.equal(treeIndex.aliases.get(folder), retained[0].id);
+  for (const id of vehicles) {
+    const unit = treeIndex.units.get(id);
+    assert.equal(unit.side, "special");
+    assert.equal(unit.node.id, id);
+    assert(publishedRank.special.includes(unit.node));
+    assert(!treeIndex.parents.has(id));
+  }
+}
 // The BTR-90 insertion must preserve BMPT's following position and research path.
 const sovietGround = catalog.trees.ground.ussr;
 const sovietIndex = indexTree(sovietGround);
@@ -113,6 +146,21 @@ for (const [id, details] of Object.entries(vehicleDetails.vehicles)) {
 const priceReport = await read("data/store-prices-report.json");
 const leaderboards = await read("data/player-leaderboards.json");
 const researchCounts = await read("data/player-research-counts.json");
+const researchExclusions = await read("data/player-research-exclusions.json");
+assert.equal(researchExclusions.schemaVersion, 1);
+assert(Number.isFinite(Date.parse(researchExclusions.checkedAt)));
+const excludedResearchIds = new Set();
+for (const group of researchExclusions.groups) {
+  const source = new URL(group.source);
+  assert.equal(source.protocol, "https:");
+  assert(["warthunder.com", "wiki.warthunder.com"].includes(source.hostname));
+  assert(group.reason && group.vehicleIds.length > 0);
+  for (const id of group.vehicleIds) {
+    assert.match(id, /^[a-z0-9_-]+$/);
+    assert(!excludedResearchIds.has(id), `Duplicate research exclusion: ${id}`);
+    excludedResearchIds.add(id);
+  }
+}
 assert.equal(researchCounts.schemaVersion, 1);
 assert.equal(researchCounts.checkedAt, catalog.checkedAt);
 assert.deepEqual(researchCounts.sources, catalog.sources);
@@ -128,8 +176,10 @@ for (const [country, categories] of Object.entries(researchCounts.countries)) {
     }
     const ids = new Set();
     for (const rank of tree.ranks)
-      for (const node of rank.research)
-        for (const v of node.variant ? node.members.slice(0, 1) : node.members) ids.add(v.id);
+      for (const node of rank.research) {
+        const eligible = node.members.filter((vehicle) => !excludedResearchIds.has(vehicle.id));
+        for (const vehicle of node.variant ? eligible.slice(0, 1) : eligible) ids.add(vehicle.id);
+      }
     assert.equal(total, ids.size, `${country}/${category}: researchable count drift`);
     assert.deepEqual(researchCounts.researchVehicleIds[country][category], [...ids]);
   }
@@ -138,6 +188,7 @@ assert.deepEqual(
   Object.keys(researchCounts.countries).sort(),
   Object.keys(settings.countries).sort(),
 );
+assert(researchCounts.researchVehicleIds.britain.aviation.includes("gladiator_mk2"));
 assert.equal(leaderboards.schemaVersion, 1);
 assert.equal(leaderboards.boards.length, 6);
 assert.equal(new Set(leaderboards.boards.map((b) => `${b.mode}/${b.branch}`)).size, 6);
@@ -192,6 +243,8 @@ for (const [key, expected] of Object.entries({
   const rule = valuationRules.scenarios[key];
   assert.equal(rule.rpCents.ground, expected[0]);
   assert.equal(rule.rpCents.helicopters, expected[0]);
+  assert.equal(rule.rpCents.ships, expected[0]);
+  assert.equal(rule.rpCents.boats, expected[0]);
   assert.equal(rule.rpCents.aviation, expected[1]);
   assert.equal(rule.purchasePercent, expected[2]);
 }

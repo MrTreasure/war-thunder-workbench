@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "map": "日本",
+  "defaultDifficulty": "standard",
+  "tasks": [
+    {
+      "id": "introduction",
+      "label": "入门",
+      "description": "先练投弹和对地攻击，在高炮压力下完成进场与脱离。",
+      "friendlyInitial": 15,
+      "enemyInitial": 15,
+      "friendlyReserve": 0,
+      "enemyReserve": 0,
+      "reserveAfterSeconds": null,
+      "defense": "1辆 ZSU-23-4 高炮",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.10123a1c715d1eff.txt",
+      "friendlyTotal": 16,
+      "enemyTotal": 16,
+      "friendlyDefense": "1辆 M247 高炮",
+      "enemyDefense": "1辆 ZSU-23-4 高炮",
+      "friendlyComposition": "15辆 M1A1 ＋ 1辆 M247",
+      "enemyComposition": "15辆 T-80U ＋ 1辆 ZSU-23-4"
+    },
+    {
+      "id": "standard",
+      "label": "标准",
+      "description": "双方兵力相当，练习发现目标、空地导弹攻击与防空威胁下的进出场。",
+      "friendlyInitial": 15,
+      "enemyInitial": 15,
+      "friendlyReserve": 0,
+      "enemyReserve": 0,
+      "reserveAfterSeconds": null,
+      "defense": "1辆 Tor-M1 导弹防空",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.c2251ae4ee9bda6d.txt",
+      "friendlyTotal": 16,
+      "enemyTotal": 16,
+      "friendlyDefense": "1辆 M247 高炮",
+      "enemyDefense": "1辆 Tor-M1 导弹防空",
+      "friendlyComposition": "15辆 M1A1 ＋ 1辆 M247",
+      "enemyComposition": "15辆 T-80U ＋ 1辆 Tor-M1"
+    },
+    {
+      "id": "pressure",
+      "label": "压力",
+      "description": "双方仍为16辆地面载具，敌方同时部署导弹防空与高炮，练习防空压制与对地进出场。",
+      "friendlyInitial": 14,
+      "enemyInitial": 14,
+      "friendlyReserve": 0,
+      "enemyReserve": 0,
+      "reserveAfterSeconds": null,
+      "defense": "1辆 Tor-M1 导弹防空＋1辆 ZSU-23-4 高炮",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.244cc8c89e211c31.txt",
+      "friendlyTotal": 16,
+      "enemyTotal": 16,
+      "friendlyDefense": "2辆 M247 高炮",
+      "enemyDefense": "1辆 Tor-M1 导弹防空＋1辆 ZSU-23-4 高炮",
+      "friendlyComposition": "14辆 M1A1 ＋ 2辆 M247",
+      "enemyComposition": "14辆 T-80U ＋ 1辆 Tor-M1 ＋ 1辆 ZSU-23-4"
+    }
+  ],
+  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-training.b7acb0a317fde591.zip",
+  "eligibilityURL": "https://wiki.warthunder.com/cdk/launch_custom_mission",
+  "countries": [
+    "苏联/俄罗斯",
+    "美国",
+    "中国",
+    "德国"
+  ],
+  "steps": [
+    "复制所选难度的完整任务URL。游戏内进入「自定义战斗 → 创建房间 → 通过URL加载任务 → 添加任务」。",
+    "选择历史模式、允许空队伍，关闭房间自动添加机器人；任务自带地面AI。",
+    "放开所需国家、等级和飞机类型，加入A队／星形一方，选择空中出生。",
+    "使用自己机库中的飞机与合法挂载出击；结束房间后重新启动任务即可重置，更换难度时加载对应URL。"
+  ],
+  "rules": [
+    "每方同时部署16辆地面载具，防空计入名额，全部开局在场；无额外增援或无限复活。坦克分为先锋、机动、支援组，按任务阶段向B点推进交战。",
+    "一方存活坦克连续独占B点120秒获胜；双方争夺或区域清空都会重置计时。飞机不参与占点。",
+    "一方全部16辆地面载具被击毁也会结束任务。你的对地攻击会改变双方地面兵力。"
+  ],
+  "aircraft": [
+    {
+      "country": "苏联/俄罗斯",
+      "label": "Su-25SM3",
+      "unitClass": "su_25sm3",
+      "weapons": "FAB-500M-62；Kh-38ML/MT（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/su_25sm3",
+      "group": "原实见基础机型",
+      "br": "12.0基础；Kh-38ML/MT至少13.0",
+      "acquisition": "科技树载具",
+      "note": "本批日本地图实见。单项兼容，不代表任意混挂。 陆战权重随挂载分档。"
+    },
+    {
+      "country": "美国",
+      "label": "A-10A Early",
+      "unitClass": "a_10a_early",
+      "weapons": "Mk 82；GBU-8；AGM-65B（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/a_10a_early",
+      "group": "原实见基础机型",
+      "br": "9.7基础；AGM-65B／GBU-8／AIM-9L至少11.0",
+      "acquisition": "礼包",
+      "note": "本批日本地图实见。单项兼容，不代表任意混挂。 陆战权重随挂载分档。"
+    },
+    {
+      "country": "中国",
+      "label": "JH-7A Prototype",
+      "unitClass": "jh_7a_prototype",
+      "weapons": "250-3炸弹；GB500；Kh-29T（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/jh_7a_prototype",
+      "group": "原实见基础机型",
+      "br": 12.3,
+      "acquisition": "礼包",
+      "note": "本批日本地图实见。单项兼容，不代表任意混挂。"
+    },
+    {
+      "country": "德国",
+      "label": "瑞士 F/A-18C",
+      "unitClass": "fa_18c_switzerland",
+      "weapons": "Mk 82；GBU-12；AGM-65E/G（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/fa_18c_switzerland",
+      "group": "原实见基础机型",
+      "br": 12.3,
+      "acquisition": "礼包",
+      "note": "本批日本地图实见。单项兼容，不代表任意混挂。"
+    },
+    {
+      "country": "苏联/俄罗斯",
+      "label": "Su-39",
+      "unitClass": "su_25tm",
+      "weapons": "FAB-500M-62；Kh-25ML/Kh-29TE；9K127 Vikhr；KAB-500Kr（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/su_25tm",
+      "group": "11.x～13.x：Su-39挂载分档",
+      "br": "11.7基础；R-27等至少12.0；R-77至少13.0",
+      "acquisition": "礼包",
+      "note": "用户指定扩展，未在本批同图录像确认；自卫空空弹也影响BR，多触发取最高增量、不相加。"
+    },
+    {
+      "country": "美国",
+      "label": "F/A-18C Early",
+      "unitClass": "fa_18c_early",
+      "weapons": "Mk 82；GBU-12/16；AGM-65E/F（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/fa_18c_early",
+      "group": "12.x：礼包扩展",
+      "br": 12.3,
+      "acquisition": "礼包",
+      "note": "用户要求扩展；未在本批同图录像确认。单项武器兼容，不代表任意混挂。"
+    },
+    {
+      "country": "苏联/俄罗斯",
+      "label": "Su-30MK2 AMV",
+      "unitClass": "su_30mk2v_venezuela",
+      "weapons": "FAB-500M-62；Kh-29L/TD；Kh-59MKE；KAB-500Kr-M（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/su_30mk2v_venezuela",
+      "group": "13.x：用户指定礼包扩展",
+      "br": 13,
+      "acquisition": "礼包",
+      "note": "用户要求扩展；未在本批同图录像确认。单项武器兼容，不代表任意混挂。"
+    },
+    {
+      "country": "中国",
+      "label": "Su-30MKK（中国）",
+      "unitClass": "su_30mkk",
+      "weapons": "FAB-500M-62；Kh-29L/TD；Kh-59ME；KAB-500Kr-M（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/su_30mkk",
+      "group": "13.x：用户指定礼包扩展",
+      "br": 13.3,
+      "acquisition": "礼包",
+      "note": "用户要求扩展；未在本批同图录像确认。单项武器兼容，不代表任意混挂。"
+    },
+    {
+      "country": "美国",
+      "label": "F/A-18D",
+      "unitClass": "fa_18d_late",
+      "weapons": "GBU-12；GBU-54B LJDAM；AGM-65F/AGM-84H（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/fa_18d_late",
+      "group": "13.x：高级载具候选",
+      "br": 13.3,
+      "acquisition": "高级载具；当前商店入口未核",
+      "note": "官方Wiki高级身份已确认；未在本批同图录像确认。"
+    },
+    {
+      "country": "美国",
+      "label": "A-10C",
+      "unitClass": "a_10c",
+      "weapons": "GBU-12/GBU-38；AGM-65D/G/L（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/a_10c",
+      "group": "12.x：科技树／金币替代",
+      "br": 12,
+      "acquisition": "科技树载具",
+      "note": "科技树载具；未在本批同图录像确认。"
+    },
+    {
+      "country": "美国",
+      "label": "AV-8B (NA)",
+      "unitClass": "av_8b_na",
+      "weapons": "GBU-12；AGM-65F/E2；GBU-54B LJDAM（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/av_8b_na",
+      "group": "12.x：科技树／金币替代",
+      "br": 12.3,
+      "acquisition": "金币载具",
+      "note": "金币载具；未在本批同图录像确认。"
+    },
+    {
+      "country": "美国",
+      "label": "F-20A",
+      "unitClass": "f_20a",
+      "weapons": "Mk 82/83/84；AGM-65B（分别练习）",
+      "wikiURL": "https://wiki.warthunder.com/unit/f_20a",
+      "group": "12.x：科技树／金币替代",
+      "br": 12,
+      "acquisition": "金币载具",
+      "note": "金币载具；未在本批同图录像确认。"
+    }
+  ],
+  "module": "cas",
+  "mapId": "japan",
+  "teamSize": 16,
+  "summary": "日本：双方16辆地面载具争夺B点，飞机实施对地攻击。",
+  "listDescription": "CAS训练以投弹、空地导弹和规避防空为目标；选择地图后查看编组、强度和任务链接。",
+  "playerAircraftNote": "玩家飞机从机库自选，不占双方各16辆地面载具的名额。",
+  "aiStrategy": {
+    "overview": "双方坦克按先锋、机动、支援三个组行动。所有载具开局在场；待命组只是在场内延后投入，不是额外增援。",
+    "features": [
+      "分组状态机按小队损失、B点公开独占进度和行动阶段重新决策。",
+      "标准与压力档可经原生A/C区域分散推进；反夺点时机动、支援组可明确改派B。",
+      "移动与攻击由同一调度器按状态下令，避免每5秒重发攻击覆盖正在执行的移动。",
+      "标准与压力档每组可在减员后短停重整一次，并保留当前路段；到B后若持续离区，再返回B。"
+    ],
+    "parameterNote": "这些是参考录像与开源设计制定的初始参数，不是拟合出的真人反应时间。A/C为原生路线终点锚点，仍以B点判胜；寻路、交火、雷达和实际难度尚待游戏实测。",
+    "sources": [
+      {
+        "label": "OpenRA 小队状态机",
+        "url": "https://github.com/OpenRA/OpenRA/blob/b70cab2b43d831039b21528ac88f46180ae02b88/OpenRA.Mods.Common/Traits/BotModules/Squads/StateMachine.cs"
+      },
+      {
+        "label": "libGDX 状态切换",
+        "url": "https://github.com/libgdx/gdx-ai/blob/6726e345248ddcad7cec0737f6ad83e4e028266d/gdx-ai/src/com/badlogic/gdx/ai/fsm/DefaultStateMachine.java"
+      },
+      {
+        "label": "BehaviorTree.CPP 优先级重评估",
+        "url": "https://github.com/BehaviorTree/BehaviorTree.CPP/blob/365b2e499d34ba1220588188a7aa045158909b0f/src/controls/reactive_fallback.cpp"
+      }
+    ]
+  }
+}

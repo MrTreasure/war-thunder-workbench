@@ -55,9 +55,9 @@ export default function PlayerMedalDetails({ medal }: { medal: PlayerMedal }) {
             <dl className="wt-player-medal-multipliers" aria-label={t("模式进度倍率")}>
               {(
                 [
-                  ["ab", "街机"],
-                  ["rb", "历史"],
-                  ["sb", "全真"],
+                  ["ab", t("街机")],
+                  ["rb", t("历史")],
+                  ["sb", t("全真")],
                 ] as const
               ).map(([mode, name]) => {
                 const multiplier = item.multipliers[mode];

@@ -86,12 +86,20 @@ export function batchInterior(root, parts, fallbackNodes = []) {
     }
   });
   const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ vertexColors: true }));
-  const highlight = new THREE.Color(0xff4938),
+  const highlight = new THREE.Color(0xaeeaff),
     base = geometry.attributes.color.array.slice();
-  let selected = [], fragments = [], hovered = null, damageState = {};
+  let selected = [], fragments = [], hovered = null, damageState = {}, displayDamage = null;
   function recolor() {
     const colors = geometry.attributes.color;
     colors.array.set(base);
+    for (const [name, state] of Object.entries(displayDamage ?? damageState)) {
+      if (state.fraction >= 1) continue;
+      const color = new THREE.Color(state.fraction === 0 ? 0x353238 : state.fraction < 0.4 ? 0xec5942 : 0xe8ac43);
+      for (const range of ranges.get(name) ?? [])
+        for (let i = range.start; i < range.start + range.count; i++) colors.setXYZ(i, color.r, color.g, color.b);
+    }
+    // Replay may override display HP; committed cumulative HP stays separate.
+    // Reached contacts from this shot take priority over either HP palette.
     const possible = new THREE.Color(0xffbd59);
     for (const name of fragments)
       for (const range of ranges.get(name) ?? [])
@@ -101,12 +109,6 @@ export function batchInterior(root, parts, fallbackNodes = []) {
       for (const range of ranges.get(name) ?? [])
         for (let i = range.start; i < range.start + range.count; i++)
           colors.setXYZ(i, highlight.r, highlight.g, highlight.b);
-    for (const [name, state] of Object.entries(damageState)) {
-      if (state.fraction >= 1) continue;
-      const color = new THREE.Color(state.fraction === 0 ? 0x353238 : state.fraction < 0.4 ? 0xec5942 : 0xe8ac43);
-      for (const range of ranges.get(name) ?? [])
-        for (let i = range.start; i < range.start + range.count; i++) colors.setXYZ(i, color.r, color.g, color.b);
-    }
     if (hovered) {
       const hoverColor = new THREE.Color(0xd7f5ff);
       for (const range of ranges.get(hovered) ?? [])
@@ -123,5 +125,7 @@ export function batchInterior(root, parts, fallbackNodes = []) {
     return true;
   }
   function damage(state) { damageState = state ?? {}; recolor(); }
-  return { mesh, select, hover, damage, partCount: ranges.size };
+  // null ends replay's display override and reveals the latest committed HP.
+  function damageDisplay(state) { displayDamage = state; recolor(); }
+  return { mesh, select, hover, damage, damageDisplay, partCount: ranges.size };
 }

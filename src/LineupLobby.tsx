@@ -1,5 +1,6 @@
-import { localize, t, getLocale } from "./i18n/core";
+import { localize } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { t } from "./i18n/core";
 // Fetch status and identity reset synchronize the current request/account with the UI.
 /* oxlint-disable react/set-state-in-effect */
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -21,6 +22,7 @@ import type { CommunityPost, CommunityPage } from "./lineup-community-api";
 import bootstrap from "./generated/bootstrap.json";
 import { useVehicleCatalog } from "./vehicle-catalog";
 import { lineupCardRating, validLineups } from "./lineups";
+import { compactLineupCode } from "./lineup-share-code";
 import type { Lineup, LineupVehicle } from "./lineups";
 import { useStored } from "./storage";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
@@ -36,7 +38,6 @@ export function LineupLobby() {
   );
 }
 function LineupLobbyView() {
- useLocale();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const account = useWorkbenchAccount();
@@ -63,23 +64,23 @@ function LineupLobbyView() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const countryLabel = (id: string) => (
     <span className={`lineup-country-option ${id ? "" : "is-all-countries"}`}>
-      {localize(id && (
+      {id && (
         <img
           src={bootstrap.flags[id as keyof typeof bootstrap.flags]}
           alt=""
           width={24}
           height={18}
         />
-      ))}
+      )}
       <span>
-        {localize(id ? localize(bootstrap.countries[id as keyof typeof bootstrap.countries]) : t("全部国家"))}
+        {id ? bootstrap.countries[id as keyof typeof bootstrap.countries] : t("全部国家")}
       </span>
       <small title={t("公开队列数")}>
-        {localize((id
+        {(id
           ? result.countryCounts
             ? (result.countryCounts[id] ?? 0)
             : undefined
-          : result.total) ?? "—")}
+          : result.total) ?? "—"}
       </small>
     </span>
   );
@@ -114,7 +115,7 @@ function LineupLobbyView() {
         });
     void request
       .catch((cause) => {
-        if (!abort.signal.aborted) setError(cause instanceof Error ? cause.message : t("载入失败"));
+        if (!abort.signal.aborted) setError(cause instanceof Error ? cause.message : "载入失败");
       })
       .finally(() => {
         if (!abort.signal.aborted) setBusy(false);
@@ -168,9 +169,9 @@ function LineupLobbyView() {
   async function copy(value: string) {
     try {
       await navigator.clipboard.writeText(value);
-      setMessage(t("已复制。"));
+      setMessage("已复制。");
     } catch {
-      setMessage(t("浏览器未允许复制，请手动选中：{0}", [value]));
+      setMessage(`浏览器未允许复制，请手动选中：${value}`);
     }
   }
   return (
@@ -186,7 +187,7 @@ function LineupLobbyView() {
           </Link>
         </header>
         <h2 className="sr-only">{t("队列大厅")}</h2>
-        {localize(search.post ? (
+        {search.post ? (
           <Link
             className="wt-community-back"
             to="/lineups/lobby"
@@ -204,7 +205,7 @@ function LineupLobbyView() {
               onClick={() => setFiltersOpen((v) => !v)}
             >
               {t("筛选队列")}
-              <span aria-hidden="true">{localize(filtersOpen ? "−" : "+")}</span>
+              <span aria-hidden="true">{filtersOpen ? "−" : "+"}</span>
             </button>
             <div
               id="lineup-lobby-filters"
@@ -222,11 +223,11 @@ function LineupLobbyView() {
                   onValueChange={(value) => filter("country", value)}
                 >
                   <option value="">{t("全部国家")}</option>
-                  {localize(Object.entries(bootstrap.countries).map(([id, label]) => (
+                  {Object.entries(bootstrap.countries).map(([id, label]) => (
                     <option key={id} value={id}>
-                      {t(label)}
+                      {label}
                     </option>
-                  )))}
+                  ))}
                 </GameSelect>
               </label>
               <label className="calc-field">
@@ -259,11 +260,11 @@ function LineupLobbyView() {
                   onValueChange={(value) => filter("step", value)}
                 >
                   <option value="">{t("全部权重")}</option>
-                  {localize(Array.from({ length: 43 }, (_, i) => (
+                  {Array.from({ length: 43 }, (_, i) => (
                     <option key={i} value={String(i)}>
-                      {localize((1 + i / 3).toFixed(1))}
+                      {(1 + i / 3).toFixed(1)}
                     </option>
-                  )))}
+                  ))}
                 </GameSelect>
               </label>
               <label className="calc-field">
@@ -273,11 +274,11 @@ function LineupLobbyView() {
                   onValueChange={(value) => filter("tag", value)}
                 >
                   <option value="">{t("全部标签")}</option>
-                  {localize(communityTags.map((tag) => (
+                  {communityTags.map((tag) => (
                     <option key={tag.id} value={tag.id}>
-                      {t(tag.label)}
+                      {tag.label}
                     </option>
-                  )))}
+                  ))}
                 </GameSelect>
               </label>
               <label className="calc-field">
@@ -301,22 +302,22 @@ function LineupLobbyView() {
               >
                 {t("我的发布")}
               </button>
-              {localize(query && (
+              {query && (
                 <button
                   className="wt-vehicle-text-action"
                   onClick={() => void navigate({ search: {} })}
                 >
                   {t("清除筛选")}
                 </button>
-              ))}
+              )}
             </div>
           </section>
-        ))}
-        {localize(!search.post && search.sort === "quality-v1" && (
+        )}
+        {!search.post && search.sort === "quality-v1" && (
           <p className="wt-community-notice">{localize(qualityExplanation)}</p>
-        ))}
-        {localize(message && <output className="lineup-feedback">{localize(message)}</output>)}
-        {localize(error ? (
+        )}
+        {message && <output className="lineup-feedback">{localize(message)}</output>}
+        {error ? (
           <div className="lineup-empty">
             <h3>{t("暂时无法读取队列")}</h3>
             <p role="alert">{localize(error)}</p>
@@ -328,7 +329,7 @@ function LineupLobbyView() {
           <output className="lineup-feedback">{t("正在读取队列…")}</output>
         ) : posts.length ? (
           <div className={`wt-community-list ${search.post ? "is-detail" : ""}`}>
-            {localize(posts.map((post) => (
+            {posts.map((post) => (
               <CommunityCard
                 key={post.id}
                 post={post}
@@ -344,27 +345,27 @@ function LineupLobbyView() {
                 }}
                 onCopy={(value) => void copy(value)}
               />
-            )))}
+            ))}
           </div>
         ) : (
           <div className="lineup-empty">
             <h3>
-              {localize(search.mine
+              {search.mine
                 ? t("还没有分享过队列")
                 : query
                   ? t("这个组合暂时没有队列")
-                  : t("第一支队列，等你出击"))}
+                  : t("第一支队列，等你出击")}
             </h3>
             <p>
-              {localize(query
+              {query
                 ? t("调整国家、模式或权重，看看其他方案。")
-                : t("在我的队列中选择一个方案，贴上标签后分享。"))}
+                : t("在我的队列中选择一个方案，贴上标签后分享。")}
             </p>
             <Link className="quiet-button" to="/lineups">
               {t("前往我的队列")}
             </Link>
           </div>
-        ))}
+        )}
         <details className="wt-community-rules">
           <summary>{t("权重规则与来源")}</summary>
           <p className="wt-community-notice">
@@ -373,7 +374,7 @@ function LineupLobbyView() {
             )}
           </p>
         </details>
-        {localize(!search.post && !busy && !error && (result.hasMore || (search.page || 1) > 1) && (
+        {!search.post && !busy && !error && (result.hasMore || (search.page || 1) > 1) && (
           <nav className="wt-community-pagination" aria-label={t("队列分页")}>
             <button
               className="quiet-button"
@@ -391,8 +392,7 @@ function LineupLobbyView() {
             </button>
             <span>
               {t("第")}
-              {localize(search.page || 1)}
-              {t("页 · 每页 24 个")}
+              {search.page || 1} {t("页 · 每页 24 个")}
             </span>
             <button
               className="quiet-button"
@@ -409,13 +409,13 @@ function LineupLobbyView() {
               {t("下一页")}
             </button>
           </nav>
-        ))}
-        {localize(save && <SaveCommunityLineup key={save.id} post={save} close={() => setSave(null)} />)}
-        {localize(image && <LineupImageDialog post={image} units={units} close={() => setImage(null)} />)}
-        {localize(withdraw && (
+        )}
+        {save && <SaveCommunityLineup key={save.id} post={save} close={() => setSave(null)} />}
+        {image && <LineupImageDialog post={image} units={units} close={() => setImage(null)} />}
+        {withdraw && (
           <Modal
             title={t("下架队列")}
-            subtitle={t("下架后大厅和公开链接将不再展示。你的私人队列不会删除。")}
+            subtitle="下架后大厅和公开链接将不再展示。你的私人队列不会删除。"
             close={() => setWithdraw(null)}
             className="wt-community-dialog"
           >
@@ -428,10 +428,10 @@ function LineupLobbyView() {
                   await communityRequest(`posts/${withdraw.id}/withdraw`, {});
                   setWithdraw(null);
                   setRevision((v) => v + 1);
-                  setMessage(t("队列已下架。"));
+                  setMessage("队列已下架。");
                   if (search.post) void navigate({ search: { mine: "1" } });
                 } catch (cause) {
-                  setMessage(cause instanceof Error ? cause.message : t("下架失败"));
+                  setMessage(cause instanceof Error ? cause.message : "下架失败");
                 } finally {
                   setWorking("");
                 }
@@ -440,11 +440,11 @@ function LineupLobbyView() {
               {t("确认下架")}
             </button>
           </Modal>
-        ))}
-        {localize(report && (
+        )}
+        {report && (
           <Modal
             title={t("举报队列")}
-            subtitle={t("请选择原因。举报不会扣除查询额度。")}
+            subtitle="请选择原因。举报不会消耗红票。"
             close={() => setReport(null)}
             className="wt-community-dialog"
           >
@@ -464,9 +464,9 @@ function LineupLobbyView() {
                 try {
                   await communityRequest(`posts/${report.id}/report`, { reason });
                   setReport(null);
-                  setMessage(t("已记录举报，感谢反馈。"));
+                  setMessage("已记录举报，感谢反馈。");
                 } catch (cause) {
-                  setMessage(cause instanceof Error ? cause.message : t("提交失败"));
+                  setMessage(cause instanceof Error ? cause.message : "提交失败");
                 } finally {
                   setWorking("");
                 }
@@ -475,7 +475,7 @@ function LineupLobbyView() {
               {t("提交举报")}
             </button>
           </Modal>
-        ))}
+        )}
       </div>
     </main>
   );
@@ -503,9 +503,9 @@ function CommunityCard({
   onReport: () => void;
   onCopy: (value: string) => void;
 }) {
- useLocale();
   const workspace = useAccountWorkspace();
   const currentSearch = Route.useSearch();
+  const code = compactLineupCode(post.code, bootstrap.lineup);
   const ids = post.slots.filter((id): id is string => !!id);
   const owned = ids.filter((id) => workspace?.ownedVehicleIds.has(id)).length;
   const ready = ids.every((id) => units.has(id));
@@ -521,25 +521,25 @@ function CommunityCard({
           />
           <h3>
             <Link to="/lineups/lobby" search={{ ...currentSearch, post: post.id }}>
-              {t(bootstrap.countries[post.country as keyof typeof bootstrap.countries])}{localize(" ")}
-              <b>{localize(post.rating)}</b> <span>{localize(communityMode(post.battle, post.mode))}</span>
+              {bootstrap.countries[post.country as keyof typeof bootstrap.countries]}{" "}
+              <b>{localize(post.rating)}</b> <span>{communityMode(post.battle, post.mode)}</span>
             </Link>
           </h3>
         </div>
         <div className="wt-community-card-tags">
-          {localize(post.tags.map((id) => (
+          {post.tags.map((id) => (
             <LineupTag key={id} id={id} tone={post.tagTones?.[id] || "original"} />
-          )))}
+          ))}
         </div>
         <div className="wt-community-author">
           <strong>{localize(post.author)}</strong>
           <time dateTime={post.createdAt}>
-            {localize(new Date(post.createdAt).toLocaleDateString(getLocale()))}
+            {new Date(post.createdAt).toLocaleDateString("zh-CN")}
           </time>
         </div>
       </header>
       <section className="wt-community-crew" aria-label={t("载具列表，可横向滚动")} tabIndex={0}>
-        {localize(ids.map((id) =>
+        {ids.map((id) =>
           units.has(id) ? (
             <VehicleTile
               key={id}
@@ -554,10 +554,10 @@ function CommunityCard({
               {t("正在读取载具资料…")}
             </span>
           ),
-        ))}
+        )}
       </section>
       <footer>
-        <small>{localize(qualitySummary(post.quality, post.up, post.down))}</small>
+        <small>{qualitySummary(post.quality, post.up, post.down)}</small>
         <div className="wt-community-votes">
           <button
             disabled={working || post.mine}
@@ -578,19 +578,21 @@ function CommunityCard({
             {localize(post.down)}
           </button>
         </div>
-        {localize(workspace?.binding && (
+        {workspace?.binding && (
           <small>
             {t("我的车库")}
             {localize(owned)}/{localize(ids.length)}
           </small>
-        ))}
+        )}
         <div className="wt-community-actions">
           <button className="quiet-button" onClick={onSave}>
             {t("保存到我的队列")}
           </button>
-          <button className="quiet-button" onClick={() => onCopy(post.code)}>
-            {t("复制分享码")}
-          </button>
+          {code && (
+            <button className="quiet-button" onClick={() => onCopy(code)}>
+              {t("复制分享码")}
+            </button>
+          )}
           <button
             className="quiet-button"
             disabled={!ready || post.mode === "sb"}
@@ -602,14 +604,14 @@ function CommunityCard({
             <summary>{t("更多")}</summary>
             <div>
               <button onClick={() => onCopy(communityLink(post.id))}>{t("复制队列链接")}</button>
-              {localize(post.mine ? (
+              {post.mine ? (
                 <button onClick={onWithdraw}>{t("下架队列")}</button>
               ) : (
                 <button onClick={onReport}>{t("举报队列")}</button>
-              ))}
+              )}
               <div className="wt-community-code">
                 <span>{localize(post.id)}</span>
-                <code>{localize(post.code)}</code>
+                {code && <code>{code}</code>}
               </div>
             </div>
           </details>
@@ -619,7 +621,6 @@ function CommunityCard({
   );
 }
 function SaveCommunityLineup({ post, close }: { post: CommunityPost; close: () => void }) {
- useLocale();
   const account = useWorkbenchAccount();
   const workspace = useAccountWorkspace();
   const [saved, save, error] = useStored<Lineup[]>(
@@ -631,21 +632,21 @@ function SaveCommunityLineup({ post, close }: { post: CommunityPost; close: () =
   );
   const [done, setDone] = useState(false);
   const [name, setName] = useState(
-    `${t(bootstrap.countries[post.country as keyof typeof bootstrap.countries])} ${post.rating} ${communityMode(post.battle, post.mode)}`,
+    `${bootstrap.countries[post.country as keyof typeof bootstrap.countries]} ${post.rating} ${communityMode(post.battle, post.mode)}`,
   );
   const blocked = !!account.session?.user && (!workspace?.ready || !workspace?.consented);
   return (
     <Modal
-      title={localize(done ? t("已保存到我的队列") : t("保存队列方案"))}
+      title={done ? t("已保存到我的队列") : t("保存队列方案")}
       subtitle={
-        localize(account.session?.user
+        account.session?.user
           ? t("保存为你账号中的新队列，不会覆盖已有方案。")
-          : t("将保存到当前浏览器；登录后可使用账号云端队列。"))
+          : t("将保存到当前浏览器；登录后可使用账号云端队列。")
       }
       close={close}
       className="wt-community-dialog"
     >
-      {localize(done ? (
+      {done ? (
         <Link className="quiet-button calc-open" to="/lineups" search={{ country: post.country }}>
           {t("打开我的队列 ↗")}
         </Link>
@@ -656,14 +657,12 @@ function SaveCommunityLineup({ post, close }: { post: CommunityPost; close: () =
             <input maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
           </label>
           <p className="calc-note">
-            {localize(post.slots.filter(Boolean).length)}
-            {t("辆 ·")}
-            {localize(communityMode(post.battle, post.mode))}
-            {t("· 原始槽位和出击选择会保留。")}
+            {localize(post.slots.filter(Boolean).length)} {t("辆 ·")}
+            {communityMode(post.battle, post.mode)} {t("· 原始槽位和出击选择会保留。")}
           </p>
-          {localize(blocked && (
+          {blocked && (
             <p className="calc-note">{t("请先在账号菜单中启用云端数据，再保存到账号。")}</p>
-          ))}
+          )}
           <button
             className="quiet-button calc-open"
             disabled={blocked || !name.trim()}
@@ -689,13 +688,13 @@ function SaveCommunityLineup({ post, close }: { post: CommunityPost; close: () =
           >
             {t("确认保存")}
           </button>
-          {localize(error && (
+          {error && (
             <p role="alert" className="lineup-feedback is-error">
               {localize(error)}
             </p>
-          ))}
+          )}
         </>
-      ))}
+      )}
     </Modal>
   );
 }

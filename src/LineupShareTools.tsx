@@ -21,6 +21,7 @@ import {
 } from "./lineup-community-api";
 import type { CommunityPost } from "./lineup-community-api";
 import { lineupCardRating, lineupRatings, lineupMatchmakingWindow } from "./lineups";
+import { compactLineupCode, legacyLineupCode } from "./lineup-share-code";
 import type { Lineup, LineupVehicle } from "./lineups";
 import type { Mode } from "./models";
 
@@ -34,6 +35,7 @@ export function LineupShareImage({
   text?: string;
 }) {
   useLocale();
+  const code = compactLineupCode(post.code, bootstrap.lineup);
   const lineup: Lineup = {
     id: post.id,
     name: "",
@@ -43,10 +45,10 @@ export function LineupShareImage({
   };
   const country = bootstrap.countries[post.country as keyof typeof bootstrap.countries];
   const window = lineupMatchmakingWindow(post.step, post.mode, bootstrap.lineup);
-  const gameMode = t("{0} · {1}", [
-    t({ ground: "陆战", air: "空战", naval: "海战" }[post.battle]),
-    t({ ab: "街机娱乐", rb: "历史性能", sb: "全真模拟" }[post.mode]),
-  ]);
+  const gameMode = communityMode(post.battle, post.mode)
+    .replace(/街机$/, " · 街机娱乐")
+    .replace(/历史$/, " · 历史性能")
+    .replace(/全真$/, " · 全真模拟");
   return (
     <article
       className="wt-share-image"
@@ -58,7 +60,7 @@ export function LineupShareImage({
           <span className="wt-share-heading-label">{t("出击队列")}</span>
           <strong className="wt-share-nation">
             <img src={bootstrap.flags[post.country as keyof typeof bootstrap.flags]} alt="" />
-            {t(country)}
+            {country}
           </strong>
         </p>
         <p>
@@ -66,7 +68,8 @@ export function LineupShareImage({
           <strong>{window ? `${window.minimum} – ${window.maximum}` : post.rating}</strong>
           {window && (
             <small>
-              {t("队列")} {post.rating}
+              {t("队列")}
+              {post.rating}
             </small>
           )}
         </p>
@@ -106,10 +109,12 @@ export function LineupShareImage({
       )}
       <footer className="wt-share-footer">
         <div className="wt-share-attribution">
-          <span className="wt-share-code">
-            {t("分享码")}
-            <code>{post.code}</code>
-          </span>
+          {code && (
+            <span className="wt-share-code">
+              {t("分享码")}
+              <code>{code}</code>
+            </span>
+          )}
           <span className="wt-share-owner">
             {t("分享者")}
             <strong>{post.author}</strong>
@@ -158,7 +163,7 @@ export function LineupImageDialog({
     } catch (cause) {
       if (!signal.signal.aborted) {
         setApprovedText("");
-        setError(cause instanceof Error ? cause.message : t("文字说明检查失败，请重试。"));
+        setError(cause instanceof Error ? cause.message : "文字说明检查失败，请重试。");
       }
     } finally {
       if (!signal.signal.aborted) setReviewing(false);
@@ -181,7 +186,7 @@ export function LineupImageDialog({
       if (signal.signal.aborted) return;
       if (copy) {
         await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-        setError(t("图片已复制。"));
+        setError("图片已复制。");
       } else {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -192,7 +197,7 @@ export function LineupImageDialog({
       }
     } catch (cause) {
       if (!signal.signal.aborted)
-        setError(cause instanceof Error ? cause.message : t("图片导出失败，请重试。"));
+        setError(cause instanceof Error ? cause.message : "图片导出失败，请重试。");
     } finally {
       if (!signal.signal.aborted) setBusy(false);
     }
@@ -200,7 +205,7 @@ export function LineupImageDialog({
   return (
     <Modal
       title={t("生成队列分享图")}
-      subtitle={t("最多 8 辆，按游戏队列排列。文字说明通过安全检查后应用，不保存到大厅。")}
+      subtitle="最多 8 辆，按游戏队列排列。文字说明通过安全检查后应用，不保存到大厅。"
       close={close}
       className="wt-community-dialog wt-image-dialog"
     >
@@ -300,26 +305,26 @@ export function LineupShareTools({
     [choices],
   );
   const [post, setPost] = useState<CommunityPost | null>(null);
-  const [identity, setIdentity] = useState({ author: t("游客"), authorId: "" });
+  const [identity, setIdentity] = useState({ author: "游客", authorId: "" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [image, setImage] = useState(false);
   useEffect(() => {
-    setIdentity({ author: t("游客"), authorId: "" });
+    setIdentity({ author: "游客", authorId: "" });
     setPost(null);
     if (!userId) return;
     const abort = new AbortController();
     void communityRequest<{ author: string; authorId: string }>("identity", undefined, abort.signal)
       .then(setIdentity)
       .catch(() => {
-        if (!abort.signal.aborted) setIdentity({ author: t("玩家"), authorId: "" });
+        if (!abort.signal.aborted) setIdentity({ author: "玩家", authorId: "" });
       });
     return () => abort.abort();
   }, [userId]);
   const preview = useMemo<CommunityPost>(
     () =>
       post || {
-        id: t("本地-{0}", [lineup.id.slice(0, 8)]),
+        id: `本地-${lineup.id.slice(0, 8)}`,
         country,
         code,
         battle: lineup.battleType,
@@ -356,7 +361,7 @@ export function LineupShareTools({
     setError("");
     try {
       const value = await communityRequest<CommunityPost>("posts", {
-        code,
+        code: legacyLineupCode(code, bootstrap.lineup),
         battle: lineup.battleType,
         mode,
         activeAircraft: lineup.activeAircraft || "",
@@ -366,7 +371,7 @@ export function LineupShareTools({
       });
       setPost(value);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : t("发布失败，请重试。"));
+      setError(cause instanceof Error ? cause.message : "发布失败，请重试。");
     } finally {
       setBusy(false);
     }
@@ -406,11 +411,7 @@ export function LineupShareTools({
           : tagAccess.loading
             ? t("正在核验标签资格…")
             : tagAccess.access?.bound
-              ? t(
-                  "绑定账号 {0} 级 · 历史战斗 {1} 次",
-                  tagAccess.access.level ?? "未知",
-                  tagAccess.access.rbBattles ?? "未知",
-                )
+              ? `绑定账号 ${tagAccess.access.level ?? t("未知")} 级 · 历史战斗 ${tagAccess.access.rbBattles ?? t("未知")} 次`
               : t("官方原版与基本颜色默认可选；绑定游戏账号可解锁材质。")}
       </p>
       {tagAccess.error && (

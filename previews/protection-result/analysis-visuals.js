@@ -1,12 +1,14 @@
 import * as THREE from "three";
 import { transformPoint, mirrorZ } from "./geometry.mjs";
 import { playbackState } from "./playback.mjs";
+import { createShotTimeline } from "./shot-timeline.mjs";
 import { verdictColors } from "./presentation.mjs";
 import { armorThicknessStyle } from "./armor-palette.mjs";
 export function createAnalysisVisuals({
   data,
   model,
   frontalMapDisplay,
+  distributionSurface,
   interior,
   scene,
   effectScene,
@@ -104,9 +106,16 @@ export function createAnalysisVisuals({
   ));
   armor.visible = false;
   scene.add(armor);
+  if (distributionSurface) {
+    distributionSurface.group.visible = false;
+    scene.add(distributionSurface.group);
+  }
   let mapVisible = false;
   function syncMapDisplay() {
-    frontalMapDisplay.setVisible(mapVisible && viewMode === "exterior");
+    const distribution = mapVisible && viewMode === "exterior";
+    frontalMapDisplay.setVisible(distribution);
+    if (distributionSurface) distributionSurface.group.visible = distribution;
+    model.visible = viewMode !== "internal" && !(distribution && distributionSurface);
     draw();
   }
   function setMapVisible(on) {
@@ -132,10 +141,12 @@ export function createAnalysisVisuals({
   pointer.visible = false;
   effectScene.add(pointer);
   const trailGeometry = new THREE.BufferGeometry();
+  const trailPositions = new Float32Array(12);
+  trailGeometry.setAttribute("position", new THREE.BufferAttribute(trailPositions, 3));
   const trail = new THREE.Line(
     trailGeometry,
     new THREE.LineBasicMaterial({
-      color: 0xffc367,
+      color: 0xaeeaff,
       transparent: true,
       opacity: 0.95,
       depthTest: false,
@@ -147,7 +158,7 @@ export function createAnalysisVisuals({
   effectScene.add(trail);
   const projectile = new THREE.Mesh(
     new THREE.ConeGeometry(0.018, 0.22, 8),
-    new THREE.MeshBasicMaterial({ color: 0xffdf86, depthTest: false }),
+    new THREE.MeshBasicMaterial({ color: 0xe8faff, depthTest: false }),
   );
   projectile.renderOrder = 10;
   projectile.visible = false;
@@ -170,7 +181,7 @@ export function createAnalysisVisuals({
   sparksGeometry.setAttribute("position", new THREE.BufferAttribute(sparkPositions, 3));
   const sparks = new THREE.LineSegments(
     sparksGeometry,
-    new THREE.LineBasicMaterial({ color: 0xff9a37, transparent: true, depthTest: false }),
+    new THREE.LineBasicMaterial({ color: 0xbda98d, transparent: true, opacity: 0.45, depthTest: false }),
   );
   sparks.frustumCulled = false;
   sparks.visible = false;
@@ -182,6 +193,30 @@ export function createAnalysisVisuals({
   fragmentLines.frustumCulled = false;
   fragmentLines.visible = false;
   effectScene.add(fragmentLines);
+  // Buffer capacity grows only when needed; seek/replay reuse the same storage.
+  let fragmentPositions = new Float32Array(0);
+  const effectKinds = [[trail, "primary"], [projectile, "primary"],
+    [fragmentLines, "secondary-fragments"], [sparks, "decorative-impact"], [flash, "decorative-impact"]];
+  for (const [object, kind] of effectKinds) {
+    object.userData.shotEffect = kind;
+    object.material.depthWrite = false;
+  }
+  // Small reusable event pool: one-shot symbols, no simulated ongoing burning.
+  const eventMeshes = [];
+  const flameGeometry = new THREE.ConeGeometry(0.07, 0.3, 5);
+  const burstGeometry = new THREE.IcosahedronGeometry(0.12, 1);
+  function eventMesh(index) {
+    if (!eventMeshes[index]) {
+      const mesh = new THREE.Mesh(flameGeometry, new THREE.MeshBasicMaterial({
+        color: 0xff9b42, transparent: true, depthTest: false, depthWrite: false,
+      }));
+      mesh.renderOrder = 10;
+      mesh.visible = false;
+      eventMeshes.push(mesh);
+      effectScene.add(mesh);
+    }
+    return eventMeshes[index];
+  }
   let frame = 0, latest = null, renderPlayback = null, resumePlayback = null,
     playing = false, currentProgress = 0;
   let viewMode = "exterior";
@@ -210,7 +245,8 @@ export function createAnalysisVisuals({
     drawEffects();
   }
   function clear() {
-    cancelAnimationFrame(frame);
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
     latest = renderPlayback = resumePlayback = null;
     playing = false;
     currentProgress = 0;
@@ -218,6 +254,8 @@ export function createAnalysisVisuals({
     onPlayback({ progress: 0, playing: false, reached: [] });
     trail.visible = projectile.visible = sparks.visible = flash.visible = false;
     interior.select([]);
+    interior.damageDisplay?.(null);
+    eventMeshes.forEach((mesh) => { mesh.visible = false; });
     draw();
     drawEffects();
   }
@@ -228,9 +266,11 @@ export function createAnalysisVisuals({
     const first = new THREE.Vector3().fromArray(mirrorZ(payload.first.point));
     const d = new THREE.Vector3().fromArray(mirrorZ(direction)).normalize();
     const start = first.clone().addScaledVector(d, -2.2);
-    const end = payload.trajectory.end ? new THREE.Vector3().fromArray(mirrorZ(payload.trajectory.end)) : first.clone();
-    const trailPositions = new Float32Array(9);
-    trailGeometry.setAttribute("position", new THREE.BufferAttribute(trailPositions, 3));
+    const reflection = payload.damage?.reflection;
+    const endPoint = reflection?.start ?? payload.trajectory.end;
+    const end = endPoint ? new THREE.Vector3().fromArray(mirrorZ(endPoint)) : first.clone();
+    const reflectionEnd = reflection ? new THREE.Vector3().fromArray(mirrorZ(reflection.end)) : null;
+    const reflectedDirection = reflection ? new THREE.Vector3().fromArray(mirrorZ(reflection.direction)).normalize() : null;
     trail.visible = true;
     projectile.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
     flash.position.copy(first);
@@ -244,35 +284,75 @@ export function createAnalysisVisuals({
         .addScaledVector(vertical, Math.sin(angle)*spread).normalize().toArray();
     });
     const fragmentRays = payload.fragments?.rays ?? [];
-    fragmentGeometry.setAttribute("position", new THREE.Float32BufferAttribute(
-      fragmentRays.flatMap((r) => [...mirrorZ(r.start), ...mirrorZ(r.end)]), 3));
+    const timeline = createShotTimeline(payload);
+    const displayedEffects = timeline.effects.map((effect, index) => {
+      const mesh = eventMesh(index), fire = effect.type === "fire";
+      mesh.geometry = fire ? flameGeometry : burstGeometry;
+      mesh.material.wireframe = !fire;
+      mesh.material.color.setHex(fire ? 0xff9b42 : 0xffdf91);
+      mesh.userData.shotEffect = effect.type;
+      mesh.position.fromArray(mirrorZ(effect.position));
+      return mesh;
+    });
+    if (fragmentPositions.length < fragmentRays.length * 6) {
+      // Replacing an attribute does not release its previous WebGL buffer.
+      fragmentGeometry.dispose();
+      fragmentPositions = new Float32Array(fragmentRays.length * 6);
+      fragmentGeometry.setAttribute("position", new THREE.BufferAttribute(fragmentPositions, 3));
+    }
+    fragmentGeometry.setDrawRange(0, fragmentRays.length * 2);
+    const displayedRays = fragmentRays.map((ray) => ({ start: mirrorZ(ray.start), end: mirrorZ(ray.end) }));
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let previousSelection = "", began = 0;
+    let previousSelection = "", previousDamage = -1, began = 0;
     const duration = 2200;
     renderPlayback = (progress) => {
-      currentProgress = Math.max(0, Math.min(1, progress));
-      const state = playbackState(payload, currentProgress);
+      const state = playbackState(payload, progress, timeline);
+      currentProgress = state.progress;
       const impact = Math.max(0, (currentProgress - 0.2) * duration / 1000);
       const fade = Math.max(0, 1 - impact / 0.7);
-      projectile.visible = !reduced && currentProgress < 0.85;
+      const reflecting = reflection && currentProgress >= timeline.reflection.startTime;
+      projectile.visible = !reduced && currentProgress < (timeline.reflection?.endTime ?? timeline.primaryEnd);
       if (currentProgress < 0.2) projectile.position.copy(start).lerp(first, currentProgress / 0.2);
+      else if (reflecting) projectile.position.copy(end).lerp(reflectionEnd, state.reflectionProgress);
       else projectile.position.copy(first).lerp(end, state.pathProgress);
+      projectile.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), reflecting ? reflectedDirection : d);
       trailPositions.set(start.toArray(), 0);
       trailPositions.set((currentProgress < 0.2 ? projectile.position : first).toArray(), 3);
-      trailPositions.set(projectile.position.toArray(), 6);
+      trailPositions.set((reflecting ? end : projectile.position).toArray(), 6);
+      trailPositions.set(projectile.position.toArray(), 9);
+      trailGeometry.setDrawRange(0, reflection ? 4 : 3);
       trailGeometry.attributes.position.needsUpdate = true;
-      flash.visible = currentProgress >= 0.2 && fade > 0;
+      for (let i = 0; i < displayedEffects.length; i++) {
+        const effect = state.effects[i], mesh = displayedEffects[i];
+        mesh.visible = !reduced && effect.active;
+        mesh.scale.setScalar(effect.type === "fire" ? 0.7 + effect.progress : 1 + effect.progress * 5);
+        mesh.material.opacity = (1 - effect.progress) * 0.8;
+      }
+      flash.visible = !reduced && currentProgress >= 0.2 && fade > 0;
       flash.scale.setScalar(1 + impact * 9);
       flash.material.opacity = fade;
       sparks.visible = !reduced && flash.visible;
-      sparks.material.opacity = fade;
+      sparks.material.opacity = fade * 0.45;
       for (let i = 0; i < 20; i++)
         for (let e = 0; e < 2; e++)
           for (let j = 0; j < 3; j++)
             sparkPositions[i*6+e*3+j] = first.getComponent(j) + axes[i][j]*impact*(0.8+(i%3)*0.3)*(e?0.95:0.5);
       sparksGeometry.attributes.position.needsUpdate = true;
-      fragmentLines.visible = fragmentRays.length > 0 && currentProgress >= 0.85;
-      const fragmentContacts = fragmentLines.visible ? payload.fragments.contacts : [];
+      fragmentLines.visible = state.fragmentProgress.some((amount) => amount > 0);
+      for (let i = 0; i < displayedRays.length; i++) {
+        const ray = displayedRays[i], amount = state.fragmentProgress[i];
+        for (let j = 0; j < 3; j++) {
+          fragmentPositions[i * 6 + j] = ray.start[j];
+          fragmentPositions[i * 6 + 3 + j] = ray.start[j] + (ray.end[j] - ray.start[j]) * amount;
+        }
+      }
+      if (fragmentGeometry.attributes.position) fragmentGeometry.attributes.position.needsUpdate = true;
+      const fragmentContacts = state.fragmentContacts;
+      if (state.damageFrame !== previousDamage) {
+        previousDamage = state.damageFrame;
+        interior.damageDisplay?.(state.displayDamageParts);
+        draw();
+      }
       const key = JSON.stringify([state.internals, fragmentContacts]);
       if (key !== previousSelection) {
         previousSelection = key;
@@ -289,13 +369,39 @@ export function createAnalysisVisuals({
       if (playing) frame = requestAnimationFrame(tick);
     }
     resumePlayback = () => {
+      if (reduced) { playing = false; renderPlayback(1); return; }
+      cancelAnimationFrame(frame);
       if (currentProgress === 1) currentProgress = 0;
       playing = true;
       began = performance.now() - currentProgress * duration;
+      renderPlayback(currentProgress);
       frame = requestAnimationFrame(tick);
     };
     if (reduced) renderPlayback(1);
     else resumePlayback();
+  }
+  let disposed = false;
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+    clear();
+    frontalMapDisplay.dispose();
+    distributionSurface?.dispose();
+    // Ghost clones borrow the exterior geometry; dispose only their materials.
+    ghost.traverse((object) => { if (object.isMesh) object.material.dispose(); });
+    ghost.clear();
+    const geometries = new Set([flameGeometry, burstGeometry]), materials = new Set();
+    for (const object of [armor, shell, edges, interiorEdges, pointer, trail, projectile, flash, sparks, fragmentLines, ...eventMeshes]) {
+      object.traverse((child) => {
+        if (child.geometry) geometries.add(child.geometry);
+        if (child.material) materials.add(child.material);
+      });
+      object.removeFromParent();
+    }
+    // shellGeometry is shared with shell; exterior/interior geometry is borrowed.
+    geometries.forEach((geometry) => geometry.dispose());
+    materials.forEach((material) => material.dispose());
+    xrays.removeFromParent();
   }
   return {
     aim,
@@ -317,11 +423,14 @@ export function createAnalysisVisuals({
       if (interior.hover?.(name)) draw();
     },
     damage(state) { interior.damage?.(state); draw(); },
-    updateMap(texels, frame) {
-      frontalMapDisplay.update(texels, frame);
+    setBlockedVisible(on) { frontalMapDisplay.setBlockedVisible(on); draw(); },
+    updateMap(texels, frame, surfaceTexels, margins) {
+      frontalMapDisplay.update(texels, frame, surfaceTexels, margins);
     },
     setMapVisible,
-    disposeMap: frontalMapDisplay.dispose,
+    // Existing page lifecycle calls disposeMap on teardown; keep that entry.
+    disposeMap: dispose,
+    dispose,
     async warmEffects(render) {
       const objects = [pointer, projectile, flash, sparks];
       const visible = objects.map((o) => o.visible);

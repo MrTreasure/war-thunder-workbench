@@ -1,3 +1,5 @@
+import { useLocale } from "./i18n/react";
+import { t } from "./i18n/core";
 import { useState } from "react";
 import "./account-avatar.css";
 export type AccountAvatarUser = {
@@ -12,6 +14,7 @@ export function AccountAvatar({
   user?: AccountAvatarUser | null;
   className?: string;
 }) {
+  useLocale();
   const key = JSON.stringify([user?.avatarUrl, user?.avatarFallbackUrl]);
   const [failure, setFailure] = useState({ key: "", count: 0 });
   const failed = failure.key === key ? failure.count : 0;
@@ -26,7 +29,7 @@ export function AccountAvatar({
           onError={() => setFailure({ key, count: failed + 1 })}
         />
       ) : (
-        Array.from(user?.displayName || "玩家")[0]
+        Array.from(user?.displayName || t("玩家"))[0]
       )}
     </span>
   );

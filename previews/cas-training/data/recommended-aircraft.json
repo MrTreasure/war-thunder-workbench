@@ -1,0 +1,134 @@
+[
+  {
+    "country": "苏联/俄罗斯",
+    "label": "Su-25SM3",
+    "unitClass": "su_25sm3",
+    "weapons": "FAB-500M-62；Kh-38ML/MT（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/su_25sm3",
+    "group": "原实见基础机型",
+    "br": "12.0基础；Kh-38ML/MT至少13.0",
+    "acquisition": "科技树载具",
+    "note": "本批日本地图实见。单项兼容，不代表任意混挂。 陆战权重随挂载分档。"
+  },
+  {
+    "country": "美国",
+    "label": "A-10A Early",
+    "unitClass": "a_10a_early",
+    "weapons": "Mk 82；GBU-8；AGM-65B（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/a_10a_early",
+    "group": "原实见基础机型",
+    "br": "9.7基础；AGM-65B／GBU-8／AIM-9L至少11.0",
+    "acquisition": "礼包",
+    "note": "本批日本地图实见。单项兼容，不代表任意混挂。 陆战权重随挂载分档。"
+  },
+  {
+    "country": "中国",
+    "label": "JH-7A Prototype",
+    "unitClass": "jh_7a_prototype",
+    "weapons": "250-3炸弹；GB500；Kh-29T（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/jh_7a_prototype",
+    "group": "原实见基础机型",
+    "br": 12.3,
+    "acquisition": "礼包",
+    "note": "本批日本地图实见。单项兼容，不代表任意混挂。"
+  },
+  {
+    "country": "德国",
+    "label": "瑞士 F/A-18C",
+    "unitClass": "fa_18c_switzerland",
+    "weapons": "Mk 82；GBU-12；AGM-65E/G（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/fa_18c_switzerland",
+    "group": "原实见基础机型",
+    "br": 12.3,
+    "acquisition": "礼包",
+    "note": "本批日本地图实见。单项兼容，不代表任意混挂。"
+  },
+  {
+    "country": "苏联/俄罗斯",
+    "label": "Su-39",
+    "unitClass": "su_25tm",
+    "weapons": "FAB-500M-62；Kh-25ML/Kh-29TE；9K127 Vikhr；KAB-500Kr（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/su_25tm",
+    "group": "11.x～13.x：Su-39挂载分档",
+    "br": "11.7基础；R-27等至少12.0；R-77至少13.0",
+    "acquisition": "礼包",
+    "note": "用户指定扩展，未在本批同图录像确认；自卫空空弹也影响BR，多触发取最高增量、不相加。"
+  },
+  {
+    "country": "美国",
+    "label": "F/A-18C Early",
+    "unitClass": "fa_18c_early",
+    "weapons": "Mk 82；GBU-12/16；AGM-65E/F（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/fa_18c_early",
+    "group": "12.x：礼包扩展",
+    "br": 12.3,
+    "acquisition": "礼包",
+    "note": "用户要求扩展；未在本批同图录像确认。单项武器兼容，不代表任意混挂。"
+  },
+  {
+    "country": "苏联/俄罗斯",
+    "label": "Su-30MK2 AMV",
+    "unitClass": "su_30mk2v_venezuela",
+    "weapons": "FAB-500M-62；Kh-29L/TD；Kh-59MKE；KAB-500Kr-M（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/su_30mk2v_venezuela",
+    "group": "13.x：用户指定礼包扩展",
+    "br": 13,
+    "acquisition": "礼包",
+    "note": "用户要求扩展；未在本批同图录像确认。单项武器兼容，不代表任意混挂。"
+  },
+  {
+    "country": "中国",
+    "label": "Su-30MKK（中国）",
+    "unitClass": "su_30mkk",
+    "weapons": "FAB-500M-62；Kh-29L/TD；Kh-59ME；KAB-500Kr-M（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/su_30mkk",
+    "group": "13.x：用户指定礼包扩展",
+    "br": 13.3,
+    "acquisition": "礼包",
+    "note": "用户要求扩展；未在本批同图录像确认。单项武器兼容，不代表任意混挂。"
+  },
+  {
+    "country": "美国",
+    "label": "F/A-18D",
+    "unitClass": "fa_18d_late",
+    "weapons": "GBU-12；GBU-54B LJDAM；AGM-65F/AGM-84H（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/fa_18d_late",
+    "group": "13.x：高级载具候选",
+    "br": 13.3,
+    "acquisition": "高级载具；当前商店入口未核",
+    "note": "官方Wiki高级身份已确认；未在本批同图录像确认。"
+  },
+  {
+    "country": "美国",
+    "label": "A-10C",
+    "unitClass": "a_10c",
+    "weapons": "GBU-12/GBU-38；AGM-65D/G/L（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/a_10c",
+    "group": "12.x：科技树／金币替代",
+    "br": 12,
+    "acquisition": "科技树载具",
+    "note": "科技树载具；未在本批同图录像确认。"
+  },
+  {
+    "country": "美国",
+    "label": "AV-8B (NA)",
+    "unitClass": "av_8b_na",
+    "weapons": "GBU-12；AGM-65F/E2；GBU-54B LJDAM（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/av_8b_na",
+    "group": "12.x：科技树／金币替代",
+    "br": 12.3,
+    "acquisition": "金币载具",
+    "note": "金币载具；未在本批同图录像确认。"
+  },
+  {
+    "country": "美国",
+    "label": "F-20A",
+    "unitClass": "f_20a",
+    "weapons": "Mk 82/83/84；AGM-65B（分别练习）",
+    "wikiURL": "https://wiki.warthunder.com/unit/f_20a",
+    "group": "12.x：科技树／金币替代",
+    "br": 12,
+    "acquisition": "金币载具",
+    "note": "金币载具；未在本批同图录像确认。"
+  }
+]

@@ -39,12 +39,17 @@ export function relatedMapGuides(
     if (!isMapGuideSourceURL(guide.source)) continue;
     const url = new URL(guide.source);
     const key = url.origin + url.pathname.replace(/\/$/, "") + url.search;
-    if (!unique.has(key)) {
-      const capturedTitle = (collectedTitles as Record<string, string>)[
-        `${url.origin}${url.pathname.replace(/\/$/, "")}/`
-      ];
-      unique.set(key, capturedTitle ? { ...guide, title: capturedTitle } : guide);
+    const existing = unique.get(key);
+    if (existing) {
+      if (!existing.author?.trim() && guide.author?.trim()) {
+        unique.set(key, { ...existing, author: guide.author });
+      }
+      continue;
     }
+    const capturedTitle = (collectedTitles as Record<string, string>)[
+      `${url.origin}${url.pathname.replace(/\/$/, "")}/`
+    ];
+    unique.set(key, capturedTitle ? { ...guide, title: capturedTitle } : guide);
   }
   return [...unique.values()];
 }

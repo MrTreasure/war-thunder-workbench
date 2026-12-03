@@ -1,10 +1,12 @@
 import { useLocale } from "./i18n/react";
-import { getLocale, t } from "./i18n/core";
+import { t } from "./i18n/core";
 import { useEffect, useState } from "react";
 import { Modal } from "./Modal";
 import { PlayerAvatar } from "./PlayerAvatar";
 import { GameTabs } from "./components/GameTabs";
 import { RelativeTime } from "./RelativeTime";
+import { ReplayRoster, replayRelationsEnabled } from "./RecentReplayRelations";
+import { PaidReplayEncounters } from "./PaidReplayEncounters";
 import { StatsError, statsModeNames, statsNumber, type PlayerProfile } from "./player-stats-api";
 import {
   readRecentMatches,
@@ -19,21 +21,21 @@ import "./player-recent-matches.css";
 
 const matchTime = (value: string | null) =>
   value && Number.isFinite(Date.parse(value))
-    ? new Date(value).toLocaleString(getLocale(), {
+    ? new Date(value).toLocaleString("zh-CN", {
         timeZone: "Asia/Shanghai",
         month: "2-digit",
         day: "2-digit",
         hour: "2-digit",
         minute: "2-digit",
       })
-    : t("未知");
+    : "未知";
 function errorText(error: unknown) {
   if (error instanceof StatsError && error.code === "REPLAY_AUTH_REQUIRED")
-    return t("官方录像服务暂不可用，请稍后重试。现有生涯战绩仍可查看。");
-  if (error instanceof TypeError) return t("对局服务连接失败，请稍后重试。");
+    return "录像暂不可用，请稍后重试。";
+  if (error instanceof TypeError) return "对局服务连接失败，请稍后重试。";
   if (error instanceof DOMException && error.name === "TimeoutError")
-    return t("读取对局超时，请稍后重试。");
-  return error instanceof Error ? error.message : t("最近战绩读取失败，请重试。");
+    return "读取对局超时，请稍后重试。";
+  return error instanceof Error ? error.message : "最近战绩读取失败，请重试。";
 }
 function RecentMatchesLoading({ details = false }: { details?: boolean }) {
   return (
@@ -134,21 +136,21 @@ export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
           disabled={loading}
           onClick={() => setQuery((q) => ({ ...q, retry: q.retry + 1 }))}
         >
-          {t(" 刷新列表 ")}
+          {t("刷新列表")}
         </button>
       </div>
-      <p className="wt-recent-note">
-        {t(
-          " 来自官方普通对局录像目录，按页读取可用记录；不代表完整生涯历史。时间为北京时间，胜负及研发收益暂未提供。 ",
-        )}
-      </p>
-      {data && (
+      {data && (data.total !== null || data.status === "stale") && (
         <p className="wt-recent-note">
-          {t(" 核对于 ")}
-          <RelativeTime value={data.fetchedAt} />
-          {data.status === "stale" ? t(" · 正在展示此前记录") : ""}
-          {data.total === null ? "" : t(" · 共 {0} 场", [data.total])}
+          {data.total === null ? "" : `共 ${data.total} 场`}
+          {data.status === "stale" ? `${data.total === null ? "" : " · "}缓存记录` : ""}
         </p>
+      )}
+      {replayRelationsEnabled && (
+        <PaidReplayEncounters
+          key={profile.snapshotId}
+          snapshot={profile.snapshotId}
+          timeLabel={matchTime}
+        />
       )}
       <div
         id="recent-match-data"
@@ -166,7 +168,7 @@ export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
               className="quiet-button"
               onClick={() => setQuery((q) => ({ ...q, retry: q.retry + 1 }))}
             >
-              {t(" 重试 ")}
+              {t("重试")}
             </button>
           </div>
         ) : data?.items.length ? (
@@ -181,23 +183,19 @@ export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
                     {matchTime(item.startAt)} · {statsModeNames[item.mode] || t("模式待核验")} ·{" "}
                     {item.isCompleted ? t("已结束") : t("尚未结束")}
                   </span>
-                  <span>
-                    {t("对局 ID ")}
-                    {item.roomId}
-                  </span>
                 </div>
                 <button
                   type="button"
                   className="wt-recent-text-button"
                   onClick={() => setSelected(item)}
                 >
-                  {t(" 查看详情 ")}
+                  {t("查看详情")}
                 </button>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="wt-record-empty">{t("官方录像目录暂未返回该玩家在此模式下的对局。")}</p>
+          <p className="wt-record-empty">{t("此模式暂无对局。")}</p>
         )}
         <nav className="wt-recent-pages" aria-label={t("最近战绩分页")}>
           <button
@@ -206,16 +204,19 @@ export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
             disabled={loading || query.page <= 1}
             onClick={() => setQuery((q) => ({ ...q, page: q.page - 1 }))}
           >
-            {t(" 上一页 ")}
+            {t("上一页")}
           </button>
-          <span>{t("第 {0} 页", [query.page])}</span>
+          <span>
+            {t("第")}
+            {query.page} {t("页")}
+          </span>
           <button
             type="button"
             className="quiet-button"
             disabled={loading || !data?.hasMore}
             onClick={() => setQuery((q) => ({ ...q, page: q.page + 1 }))}
           >
-            {t(" 下一页 ")}
+            {t("下一页")}
           </button>
         </nav>
       </div>
@@ -261,18 +262,18 @@ function RecentMatchDetailsDialog({
   const stats = current?.data?.stats;
   const url = recentReplayUrl(match.replayUrl);
   const metrics = [
-    [t("得分"), stats?.score],
-    [t("空中击毁"), stats?.kills],
-    [t("地面击毁"), stats?.groundKills],
-    [t("舰艇击毁"), stats?.navalKills],
-    [t("助攻"), stats?.assists],
-    [t("死亡"), stats?.deaths],
-    [t("占点"), stats?.captureZone],
+    ["得分", stats?.score],
+    ["空中击毁", stats?.kills],
+    ["地面击毁", stats?.groundKills],
+    ["舰艇击毁", stats?.navalKills],
+    ["助攻", stats?.assists],
+    ["死亡", stats?.deaths],
+    ["占点", stats?.captureZone],
   ] as const;
   const extraMetrics = [
-    [t("伤害"), stats?.awardDamage],
-    [t("规避导弹"), stats?.missileEvades],
-    [t("拦截弹药"), stats?.shellInterceptions],
+    ["伤害", stats?.awardDamage],
+    ["规避导弹", stats?.missileEvades],
+    ["拦截弹药", stats?.shellInterceptions],
   ] as const;
   return (
     <Modal title={match.title || t("对局详情")} close={close} className="wt-recent-details-modal">
@@ -281,9 +282,12 @@ function RecentMatchDetailsDialog({
           <span>{statsModeNames[match.mode] || t("模式待核验")}</span>
           <time>
             {matchTime(match.startAt)}—{matchTime(match.endAt)}
-            {t("（北京时间） ")}
+            {t("（北京时间）")}
           </time>
         </div>
+        {replayRelationsEnabled && match.isCompleted && (
+          <ReplayRoster snapshot={profile.snapshotId} room={match.roomId} />
+        )}
         <div className="wt-recent-player-heading">
           <PlayerAvatar
             url={profile.avatar}
@@ -296,7 +300,7 @@ function RecentMatchDetailsDialog({
           </div>
           {stats?.team != null && (
             <span className="wt-recent-team">
-              {t("队伍 ")}
+              {t("队伍")}
               {stats.team}
             </span>
           )}
@@ -309,7 +313,7 @@ function RecentMatchDetailsDialog({
           <div className="wt-recent-error" role="alert">
             <p>{current.error}</p>
             <button type="button" className="quiet-button" onClick={() => setRetry((v) => v + 1)}>
-              {t(" 重试 ")}
+              {t("重试")}
             </button>
           </div>
         ) : (
@@ -349,24 +353,23 @@ function RecentMatchDetailsDialog({
             </dl>
           </>
         )}
-        <p className="wt-recent-earnings">{t("官方录像未提供胜负、银狮及研发收益。")}</p>
       </div>
       <footer className="wt-recent-details-footer">
         <div>
           <span>
-            {t("战局 ID ")}
+            {t("战局 ID")}
             {match.roomId}
           </span>
           {current?.data && (
             <span>
-              {t(" 更新于 ")}
+              {t("更新于")}
               <RelativeTime value={current.data.fetchedAt} />
             </span>
           )}
         </div>
         {url && (
           <a href={url} target="_blank" rel="noreferrer">
-            {t(" 查看官方录像 ↗ ")}
+            {t("查看官方录像 ↗")}
           </a>
         )}
       </footer>

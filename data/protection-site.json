@@ -4,5 +4,6 @@
   "resourceBaseUrl": "https://render.mrtreasure.cc/war-thunder-trees/protection-resources/",
   "workbenchUrl": "https://render.mrtreasure.cc/war-thunder-trees/",
   "apiPrefix": "protection",
-  "previewApiPrefix": "gold-preview/protection"
+  "previewApiPrefix": "gold-preview/protection",
+  "previewUrl": "https://render.mrtreasure.cc/war-thunder-analysis/analysis-preview.html"
 }

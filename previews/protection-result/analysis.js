@@ -9,13 +9,17 @@ import legacyTargetStats from "../../data/protection-target-stats.json";
 import reconstructionProfile from "../../data/protection-reconstruction.json";
 import { analysisPanelMarkup } from "./analysis-panel.mjs";
 import { summarizeDamage } from "./damage-summary.mjs";
+import { ammunitionSupport, capabilityReasons, acceptsDamageSnapshot, damageCoverage, fragmentProgressText, fragmentSummaryText } from "./protection-capabilities.mjs";
+import { initialAttackConditions } from "./protection-initial-conditions.mjs";
 import { inspectionThickness } from "./armor-inspection.mjs";
+import { penetrationReadout } from "./penetration-readout.mjs";
 
 export function attachAnalysis({
   data,
   datasetId,
   model,
   frontalMapDisplay,
+  distributionSurface,
   interior,
   scene,
   effectScene,
@@ -46,8 +50,10 @@ export function attachAnalysis({
     result = $("#analysis-status"),
     parts = $("#analysis-parts"),
     mapButton = $("#protection-map"),
+    refreshMap = $("#refresh-protection-map"),
     progress = $("#map-progress"),
-    viewMode = $("#view-mode");
+    viewMode = $("#view-mode"),
+    mapCriterion = $("#map-criterion");
   const performancePanel = $("#performance-details"), performanceInfo = $("#performance-info");
   stage.append(performancePanel);
   const damageBox = document.createElement("details");
@@ -147,6 +153,7 @@ export function attachAnalysis({
     data,
     model,
     frontalMapDisplay,
+    distributionSurface,
     interior,
     scene,
     effectScene,
@@ -165,6 +172,10 @@ export function attachAnalysis({
     simpleReport = true,
     shotBusy = false,
     destroyed = false,
+    damageEpoch = 0,
+    damageShots = -1,
+    resetPending = null,
+    engineCapabilities = null,
     simulation = false,
     revision = 0,
     sequence = 0,
@@ -175,7 +186,6 @@ export function attachAnalysis({
     lastShotRay = null,
     hoverTimer,
     hoverPoint = null,
-    mapTimer,
     mapOn = false,
     mapRevision = 0,
     mapConditionKey = null,
@@ -185,6 +195,7 @@ export function attachAnalysis({
     mapResult = null,
     mapBuffer = null,
     mapActive = false,
+    mapSnapshot = null,
     gesture = null,
     requests = new Map();
   const pointers = new Set();
@@ -235,22 +246,30 @@ export function attachAnalysis({
       ?.shells.find((entry) => (entry.engineId ?? entry.id) === select.value);
     shellIcon.hidden = !shell?.imageUrl;
     if (shell?.imageUrl) shellIcon.src = shell.imageUrl;
-    const supported = !!shell?.engineId;
+    const support = ammunitionSupport(engineCapabilities, select.value);
+    const supported = support.path.supported;
+    const coverage = damageCoverage({ support });
     const computed = data.shells.find(s => s.id === shell?.engineId);
     if (computed) {
       distance.max = slider.max = String(computed.maxDistance);
       distance.value = slider.value = String(Math.min(Number(distance.value), computed.maxDistance));
     }
-    selectionNote.textContent = supported ? `目标：${data.display.name} · 当前弹种已接入动能穿透路径（爆炸、引信后效未核对）`
-      : `目标：${data.display.name} · 所选攻击弹药尚未接入计算，仅展示已有资料`;
+    selectionNote.textContent = supported
+      ? `目标：${data.display.name} · ${support.damage.supported ? `${coverage.label}${coverage.detail ? `：${coverage.detail}` : ""}` : `仅路径演示，不计算 HP：${capabilityReasons(support.damage) || "损伤条件未核对"}`}`
+      : `目标：${data.display.name} · 路径不可用：${capabilityReasons(support.path)}`;
+    $("#ammo-support-status").textContent = !supported ? `路径不可用：${capabilityReasons(support.path)}`
+      : support.damage.supported ? `${coverage.label}，可累计已计算的 HP。${coverage.detail}` : `仅路径演示，不计算 HP／击毁。${capabilityReasons(support.damage)}`;
+    $("#simulate-shot").textContent = simulation ? "结束模拟发射" : support.damage.supported ? "模拟发射" : "路径演示";
+    $("#analysis-center").textContent = support.damage.supported ? "向画面中心发射" : "演示画面中心路径";
     const info = [shell?.caliberMm != null ? `口径 ${shell.caliberMm} 毫米` : null,
       shell?.velocityMps != null ? `初速 ${shell.velocityMps} 米/秒` : null,
       shell?.massKg != null ? `弹重 ${shell.massKg} 千克` : null,
       ...(shell?.parameters ?? []).filter(p => /fuze|explosive|tnt/.test(p.id)).map(p => `${p.label} ${p.value}`),
       shell?.penetration?.length ? `垂直穿深：${shell.penetration.filter(p => p.mm != null).map(p => `${p.distanceM}米 ${p.mm}毫米`).join("；")}` : null].filter(Boolean);
     selectionNote.textContent += info.length ? ` · ${info.join(" · ")}` : "";
-    $("#simulate-shot").disabled = !supported;
-    $("#analysis-center").disabled = !supported || !simulation;
+    $("#simulate-shot").disabled = !supported || resetPending !== null;
+    $("#analysis-center").disabled = !supported || !simulation || resetPending !== null;
+    resetDamage.disabled = !ready || resetPending !== null;
     mapButton.disabled = !supported && !mapOn;
     if (!supported) {
       simulation = false;
@@ -276,6 +295,17 @@ export function attachAnalysis({
     fillShells();
   }
   fillAttackers();
+  const initialConditions = initialAttackConditions({ search: window.location.search, catalog: attackerCatalog, shells: data.shells,
+    current: { attacker: attacker.value, ammo: select.value }, minDistance: Number(distance.min), maxDistance: Number(distance.max), distanceStep: Number(distance.step) });
+  if (initialConditions.attacker && initialConditions.attacker !== attacker.value) {
+    country.value = initialConditions.country;
+    fillAttackers();
+    attacker.value = initialConditions.attacker;
+    fillShells();
+  }
+  if (initialConditions.ammo && [...select.options].some(option => option.value === initialConditions.ammo)) select.value = initialConditions.ammo;
+  updateSelection();
+  if (initialConditions.distance !== undefined) distance.value = slider.value = String(initialConditions.distance);
   country.onchange = () => { fillAttackers(); changed(); };
   attacker.onchange = () => { fillShells(); changed(); };
   select.addEventListener("change", updateSelection);
@@ -308,7 +338,7 @@ export function attachAnalysis({
   }
   function valid() {
     return distance.checkValidity() && Number.isFinite(distance.valueAsNumber)
-      && data.shells.some((shell) => shell.id === select.value && shell.penetrationTable.length);
+      && ammunitionSupport(engineCapabilities, select.value).path.supported;
   }
   function setMode(mode) {
     viewMode.value = mode;
@@ -340,17 +370,26 @@ export function attachAnalysis({
       `计算引擎：v${metrics.engine?.schemaVersion ?? "—"} / ${metrics.engine?.backend ?? "加载中"} / Worker\n渲染器：${metrics.renderer}\n${metrics.software ? "软件渲染 / 简化光照" : "WebGL 渲染路径"}\n效果：${metrics.shading ?? "准备中"}\n资源：${metrics.quality}\n背景：${metrics.garage ?? "准备车库中"}\n外观面数：${metrics.triangles} / 贴图：${metrics.textureEdge} px\n画布：${metrics.width} × ${metrics.height}\n计算 Worker：${metrics.workerMs.toFixed(2)} ms\n消息往返：${metrics.roundTripMs.toFixed(2)} ms\n界面更新：${metrics.uiMs.toFixed(2)} ms\n主场景提交：${metrics.baseMs.toFixed(2)} ms\n特效提交：${metrics.effectMs.toFixed(2)} ms\n主场景帧：${metrics.baseFrames} / 特效帧：${metrics.effectFrames}`;
   }
   performancePanel.ontoggle = updateMetrics;
-  const mapIdle = "固定正面 · 按弹药与距离计算";
+  const mapIdle = "固定正面入射，旋转缩放仅用于观察";
   function clearMap() {
-    clearTimeout(mapTimer);
     mapRevision++;
     mapPending = mapFailed = false;
     mapPercent = 0;
-    mapResult = mapBuffer = null;
+    mapResult = mapBuffer = mapSnapshot = null;
     worker?.postMessage({ type: "cancel", scope: "map" });
     visuals.setMapVisible(false);
   }
-  function mapSummary() { return `正面防御分布 · ${distance.valueAsNumber} 米 · 完整路径`; }
+  function mapSummary() {
+    const snapshot = mapSnapshot ?? { distance: distance.valueAsNumber, criterion: mapCriterion.value };
+    return `固定正面入射 · ${snapshot.distance} 米 · ${snapshot.criterion === "armor" ? "入口装甲路径" : "完整穿行路径（含内构）"}`;
+  }
+  function cameraChanged() {
+    invalidate();
+    if (ready && viewMode.value === "exterior" && valid()) {
+      hoverPoint = [0.5, 0.5];
+      hoverTimer = setTimeout(flushHover, 120);
+    }
+  }
   function hideAim() {
     tip.hidden = reticle.hidden = true;
     visuals.aim(null);
@@ -375,38 +414,42 @@ export function attachAnalysis({
       worker.postMessage({ type: "power", id: latestPower, shell: select.value, distance: distance.valueAsNumber });
   }
   function updateMapStatus() {
+    refreshMap.hidden = !mapOn;
+    refreshMap.disabled = !mapActive || !ready || !mapConditionKey || mapPending;
     progress.textContent = !mapOn ? mapIdle : !mapConditionKey ? "请选择可计算的弹药和有效距离"
-      : mapResult ? mapSummary() : mapFailed ? "分布计算失败，重新打开可重试"
-      : mapPending ? `正面防御分布计算中 · ${mapPercent}%` : "等待计算正面防御分布…";
+      : mapFailed ? "分析失败，请点击重新分析"
+      : mapPending ? `${mapSummary()} · ${mapPercent}% · 正在计算`
+      : mapResult ? `${mapSummary()} · 结果已固定` : "条件已改变，请点击重新分析";
+    progress.setAttribute("aria-busy", String(mapPending));
   }
   function generateMap() {
-    clearTimeout(mapTimer);
-    if (!mapActive || !ready || !mapConditionKey || mapPending || mapResult || mapFailed) return;
+    if (!mapOn || !mapActive || !ready || !mapConditionKey || mapPending || mapResult || mapFailed) return;
+    mapSnapshot = { criterion: mapCriterion.value, shell: select.value, distance: distance.valueAsNumber };
     mapPending = true;
     updateMapStatus();
-    worker.postMessage({ type: "map", revision: mapRevision, shell: select.value, distance: distance.valueAsNumber });
+    worker.postMessage({ type: "map", revision: mapRevision, criterion: mapSnapshot.criterion, shell: mapSnapshot.shell, distance: mapSnapshot.distance });
   }
   function displayMap() {
-    if (!mapOn || !mapResult) return;
+    if (!mapOn || !mapResult || mapPending) return;
     if (!mapResult.uploaded) {
-      visuals.updateMap(mapResult.texels, mapResult.frame);
+      visuals.updateMap(mapResult.texels, mapResult.frame, mapResult.surfaceTexels, mapResult.margins);
       mapResult.uploaded = true;
     }
     visuals.setMapVisible(true);
   }
   function syncMapConditions() {
-    const key = valid() ? JSON.stringify([select.value, distance.valueAsNumber]) : null;
+    const key = valid() ? JSON.stringify([select.value, distance.valueAsNumber, mapCriterion.value]) : null;
     if (key === mapConditionKey) return;
     mapConditionKey = key;
     clearMap();
     updateMapStatus();
-    if (key && mapActive) mapTimer = setTimeout(generateMap, 250);
   }
   function request(x, y, shot = false) {
+    if (shot && resetPending !== null) { result.textContent = "正在重置载具，请稍候…"; return; }
     if (shot && !simulation) return;
     if (shot && shotBusy) return;
-    if (shot && destroyed) { result.textContent = "载具已击毁，请先重置载具损伤。"; return; }
-    const inspection = !shot && (viewMode.value === "internal" || !simulation);
+    if (shot && ammunitionSupport(engineCapabilities, select.value).damage.supported && destroyed) { result.textContent = "载具已击毁，请先重置载具损伤。"; return; }
+    const inspection = !shot && (viewMode.value !== "exterior" || !valid());
     if (!ready || (!inspection && !valid())) return;
     const ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), camera);
@@ -421,38 +464,40 @@ export function attachAnalysis({
     else latestHover = id;
     requests.set(id, { direction, origin, x, y, sent: performance.now() });
     worker.postMessage({ type: inspection ? "inspect" : "hit", internalOnly: viewMode.value === "internal",
-      id, revision, shot, reconstruction: shot, origin, direction, ...conditions() });
+      id, revision, damageEpoch, shot, fixedFrontal: !shot && mapOn && viewMode.value === "exterior",
+      reconstruction: shot && ammunitionSupport(engineCapabilities, select.value).damage.supported, origin, direction, ...conditions() });
     if (shot) result.textContent = "正在计算命中路径…";
   }
-  const titles = {
-    penetrated: "能够击穿",
-    stopped: "未能击穿",
-    unknown: "防护待核对",
-    miss: "未命中",
-  };
   function showTip(payload, request) {
     const { analysis, first } = payload;
     if (!first) {
       hideAim();
       return;
     }
-    const verdict = payload.verdicts.path;
+    const verdict = mapCriterion.value === "path" ? payload.verdicts.path : payload.verdicts.armor;
     const bounds = stage.getBoundingClientRect(),
       x = request.x * bounds.width,
       y = request.y * bounds.height;
-    reticle.hidden = !simulation || payload.inspection;
+    reticle.hidden = payload.inspection;
     reticle.dataset.verdict = viewMode.value === "armor" ? "unknown" : verdict;
     reticle.style.left = `${x}px`;
     reticle.style.top = `${y}px`;
     tip.replaceChildren();
     const heading = document.createElement("strong");
-    const armorMode = payload.inspection || !simulation || viewMode.value === "armor";
+    const armorMode = payload.inspection || viewMode.value === "armor";
     const armorPart = data.parts[first.node];
     const internalMode = payload.inspection && viewMode.value === "internal";
     visuals.hoverInternal(internalMode ? first.node : null);
-    heading.textContent = armorMode ? (armorPart?.label ?? "装甲部件") : titles[verdict];
+    const readout = penetrationReadout(payload, data.parts, mapCriterion.value);
+    heading.textContent = armorMode ? (armorPart?.label ?? "装甲部件") : readout.title;
     if (!armorMode) heading.dataset.verdict = verdict;
     tip.append(heading);
+    if (!armorMode) {
+      const comparison = document.createElement("div");
+      const number = value => value === null ? "待核对" : `${Math.round(value)} 毫米`;
+      comparison.textContent = `${payload.fixedFrontal ? "固定正面 · " : ""}装甲等效阻力 ${number(readout.armorMm)} · 炮弹穿深 ${number(readout.penetrationMm)}`;
+      tip.append(comparison);
+    }
     const firstLayer = analysis.layers[0],
       azimuth = (Math.atan2(-request.direction[2], -request.direction[0]) * 180) / Math.PI;
     const equivalent = payload.inspection ? first.inspectionThickness : inspectionThickness(armorPart, first,
@@ -472,9 +517,12 @@ export function attachAnalysis({
       `入射角：${first.incidenceDegrees.toFixed(1)}°`,
       `相对车体方位：${azimuth.toFixed(1)}°`,
       firstLayer ? `首组等效阻力：${firstLayer.required.toFixed(0)} 毫米` : "首组防护缺少完整输入",
-      "判读：完整穿行路径",
+      `判读：${mapCriterion.value === "armor" ? "首个内构前的装甲路径" : "完整路径（含内构和后部装甲）"}`,
     ];
-    if (!armorMode && analysis.status === "stopped" && firstLayer?.penetrated) lines.push("后续路径被装甲阻挡");
+    if (!armorMode && analysis.status === "stopped" && payload.verdicts.armor === "penetrated") {
+      const stop = analysis.layers.at(-1);
+      lines.push(`入口装甲已通过；后续弹体止于${data.parts[stop?.node]?.label ?? "后续部件"}`);
+    }
     if (!armorMode && analysis.status === "unsupported") lines.push("后续路径存在待核对部件");
     const probability = Math.max(0, ...analysis.layers.map((l) => l.ricochetProbability));
     if (!armorMode && probability > 0) lines.push(`单层最高跳弹概率：${(probability * 100).toFixed(0)}%`);
@@ -503,7 +551,7 @@ export function attachAnalysis({
     ) {
       tip.style.top = `${Math.max(8, y - tip.offsetHeight - 26)}px`;
     }
-    if (simulation && !payload.inspection) visuals.aim(first, request.direction, armorMode ? "unknown" : verdict);
+    if (!payload.inspection) visuals.aim(first, request.direction, armorMode ? "unknown" : verdict);
     else visuals.aim(null);
   }
   function showShot(payload, request) {
@@ -543,6 +591,12 @@ export function attachAnalysis({
           : a.status === "miss"
             ? "未命中载具"
             : "该路径存在待核对部件";
+    if (a.status === "stopped" && payload.verdicts.armor === "penetrated") {
+      result.textContent = `入口装甲已通过 · 弹体止于${data.parts[a.layers.at(-1)?.node]?.label ?? "后续部件"}`;
+    }
+    if (payload.simulationMode === "path") result.textContent += " · 仅路径演示，未计算 HP／击毁";
+    const coverage = damageCoverage({ damage: payload.damage, fragments: payload.fragments, mode: payload.damageMode });
+    if (payload.damage && coverage.partial) result.textContent += ` · ${coverage.label}，不能视为完整毁伤`;
     parts.replaceChildren();
     const list = document.createElement("ol");
     for (const layer of a.layers) {
@@ -581,7 +635,7 @@ export function attachAnalysis({
     compact.className = "compact-damage-report";
     const summary = summarizeDamage(payload, data.parts);
     const fields = [["受损内构", summary.internals], ["起火", summary.fire],
-      ["弹药殉爆", summary.detonation], ["乘员损伤", summary.crew], ["是否直接击毁", summary.conclusion]];
+      ["弹药殉爆", summary.detonation], ["乘员损伤", summary.crew], ["是否直接击毁", payload.damage && coverage.partial ? `${payload.damage.destroyed ? "已计算范围内判为击毁" : "已计算范围内未判为击毁，缺失后效未知"}（局部重建）` : summary.conclusion]];
     const descriptions = document.createElement("dl");
     for (const [label, value] of fields) {
       const term = document.createElement("dt"), description = document.createElement("dd");
@@ -589,7 +643,7 @@ export function attachAnalysis({
       descriptions.append(term, description);
     }
     const basis = document.createElement("small");
-    basis.textContent = "本发结果 · 本地重建判定";
+    basis.textContent = payload.damage ? `${coverage.label}${coverage.detail ? ` · ${coverage.detail}` : ""}` : "仅路径演示 · 未计算 HP／击毁";
     compact.append(descriptions, basis);
     const simpleButton = document.createElement("button"), detailButton = document.createElement("button");
     for (const [button, panel, id] of [[simpleButton, compact, "simple"], [detailButton, detailed, "detail"]]) {
@@ -617,10 +671,12 @@ export function attachAnalysis({
     const destruction = document.createElement("p");
     destruction.className = "damage-verdict";
     const damage = payload.damage;
-    destruction.textContent = damage?.incomplete ? "路径资料不完整，本发未提交损伤。"
+    destruction.textContent = !damage ? "仅路径演示，未计算 HP／击毁。"
+      : damage?.incomplete ? "路径资料不完整，本发未提交损伤。"
       : damage?.destroyed ? `载具击毁 · ${damage.reason === "crew-loss" ? "乘员不足" : "弹药殉爆"}（本地重建判定）`
       : a.status === "miss" ? "本发未命中载具。"
       : "载具未击毁（本地重建判定）";
+    if (damage && coverage.partial && !damage.incomplete) destruction.textContent = `${damage.destroyed ? "已计算范围内判为击毁" : "已计算范围内未判为击毁，缺失后效未知"} · ${coverage.label}：${coverage.detail}`;
     detailed.append(destruction);
     const contactSummary = document.createElement("p");
     contactSummary.textContent = payload.internals.length
@@ -641,7 +697,7 @@ export function attachAnalysis({
       const hit = hitNames.has(name);
       row.dataset.hit = String(hit);
       const health = damage?.parts[name];
-      const change = damage?.changes.find(c => c.id === name);
+      const change = damage?.changes?.find(c => c.id === name);
       const status = health?.status === "incapacitated" ? "失能" : health?.status === "destroyed" ? "损毁" : health?.status === "damaged" ? "受损" : "完好";
       row.dataset.status = health?.status ?? "unknown";
       row.textContent = `${part.label}：${health ? `${status} · ${health.hp.toFixed(1)} / ${health.maxHp.toFixed(1)}` : "无可用耐久配置"}${change ? ` · 本发 −${change.hpLost.toFixed(1)}（${change.mechanisms.map(m => m === "primary" ? "弹体" : "破片").join("＋")}）` : ""}`;
@@ -667,9 +723,7 @@ export function attachAnalysis({
     if (payload.fragments) {
       const summary = document.createElement("p");
       summary.className = "fragment-note";
-      summary.textContent = payload.fragments.source
-        ? `破片起点：第 ${payload.fragments.source.index + 1} 层 ${data.parts[payload.fragments.source.node].label} · ${payload.fragments.rays.length} 条重建破片路径，已参与损伤计算。`
-        : "没有同时满足允许二次破片、已穿透及出口完整的部位，未生成推演。";
+      summary.textContent = fragmentSummaryText(payload.fragments, payload.damage);
       detailed.append(summary);
     }
     if (payload.first && $("#auto-xray").checked) {
@@ -678,19 +732,41 @@ export function attachAnalysis({
     visuals.shoot(payload, request.direction);
   }
   function showDamageState(damage) {
+    if (!acceptsDamageSnapshot(damage, damageEpoch, damageShots)) return;
+    damageShots = damage.shots;
     destroyed = damage.destroyed;
-    $("#damage-summary").textContent = `${destroyed ? "已击毁" : "未击毁"} · ${damage.shots} 发 · 乘员 ${damage.crewAlive} 人 · ${damage.mobility ? "动力可用" : "动力失能"} · ${damage.firepower ? "火炮可用" : "火炮失能"}`;
+    const coverage = damageCoverage({ damage });
+    $("#damage-summary").textContent = `${coverage.partial ? `${coverage.label} · ` : ""}${destroyed ? "已击毁" : "未击毁"} · ${damage.shots} 发 · 乘员 ${damage.crewAlive} 人 · ${damage.mobility ? "动力可用" : "动力失能"} · ${damage.firepower ? "火炮可用" : "火炮失能"}`;
     visuals.damage(damage.parts);
   }
   if (worker) {
     worker.onmessage = ({ data: payload }) => {
       if (payload.type === "damage-state") {
-        shotBusy = false; showDamageState(payload.damage); return;
+        if (resetPending !== null) {
+          if (payload.resetId !== resetPending || !Number.isInteger(payload.damageEpoch)) return;
+          resetPending = null;
+          damageEpoch = payload.damageEpoch;
+          damageShots = -1;
+          shotBusy = destroyed = false;
+          simulation = valid();
+          host.classList.toggle("simulation-active", simulation);
+          $("#simulate-shot").setAttribute("aria-pressed", String(simulation));
+          setXray(false);
+          updateSelection();
+          parts.textContent = "尚未发射";
+          result.textContent = simulation ? "载具已恢复，点击载具或向画面中心重新发射。" : "载具已恢复，请选择可用弹药。";
+        }
+        if (payload.damageEpoch !== damageEpoch) return;
+        showDamageState(payload.damage); return;
       }
-      if (payload.type === "hit" && payload.damage) showDamageState(payload.damage);
+      if (payload.type === "hit" && payload.damage && resetPending === null && payload.damageEpoch === damageEpoch) showDamageState(payload.damage);
       if (payload.type === "ready") {
         metrics.engine = payload.engine;
+        engineCapabilities = { ...payload.engine, ammunition: payload.ammunition ?? payload.engine.ammunition };
+        damageEpoch = payload.damageEpoch ?? 0;
         ready = true;
+        updateSelection();
+        syncMapConditions();
         settleEngine(true);
         renderPower();
         generateMap();
@@ -714,13 +790,10 @@ export function attachAnalysis({
         if (payload.row === 0) mapBuffer = new Uint8Array(frame.width * frame.height * 4);
         if (!mapBuffer) return;
         mapBuffer.set(payload.texels, payload.row * frame.width * 4);
-        mapPercent = Math.round((payload.completed / frame.height) * 100);
-        if (payload.completed === frame.height) {
-          mapResult = { texels: mapBuffer, frame, uploaded: false };
-          mapBuffer = null;
-          mapPending = false;
-          displayMap();
-        }
+        mapPercent = Math.round((payload.progress ?? payload.completed / frame.height) * 100);
+        mapResult = { texels: mapBuffer, surfaceTexels: payload.surfaceTexels, margins: payload.margins, frame, stride: payload.stride ?? 1, uploaded: false };
+        mapPending = payload.done === undefined ? payload.completed !== frame.height : !payload.done;
+        if (!mapPending) displayMap();
         if (mapOn) updateMapStatus();
         return;
       }
@@ -729,18 +802,28 @@ export function attachAnalysis({
         mapBuffer = null;
         mapPending = false;
         mapFailed = true;
+        mapResult = null;
+        visuals.setMapVisible(false);
         if (mapOn) updateMapStatus();
+        return;
+      }
+      if (payload.type === "error" && payload.request === "reset-damage") {
+        if (payload.resetId !== resetPending) return;
+        resetPending = null;
+        updateSelection();
+        result.textContent = `重置损伤失败：${payload.message || "请刷新重试"}`;
         return;
       }
       if (payload.revision !== revision) return;
       if (payload.type === "fragment-progress") {
-        if (payload.id === latestShot) result.textContent = `破片范围推演 ${payload.completed} / ${payload.total}`;
+        if (payload.id === latestShot && payload.damageEpoch === damageEpoch && requests.has(payload.id)) result.textContent = fragmentProgressText(payload);
         return;
       }
       if (payload.type === "error") {
+        if (!requests.has(payload.id) || (payload.id !== latestShot && payload.id !== latestHover)) return;
         if (payload.id === latestShot) shotBusy = false;
         requests.delete(payload.id);
-        result.textContent = "命中分析失败，请重新选择位置。";
+        result.textContent = `命中分析失败：${payload.message || "请重新选择位置"}`;
         return;
       }
       if (payload.type === "hit") {
@@ -748,6 +831,10 @@ export function attachAnalysis({
         const meta = requests.get(payload.id);
         requests.delete(payload.id);
         if (!meta || payload.id !== (payload.shot ? latestShot : latestHover)) return;
+        if (payload.fixedFrontal) {
+          meta.origin = payload.request.ray.origin;
+          meta.direction = payload.request.ray.direction;
+        }
         metrics.workerMs = payload.computeMs ?? 0;
         metrics.roundTripMs = performance.now() - meta.sent;
         const uiStart = performance.now();
@@ -782,7 +869,7 @@ export function attachAnalysis({
     parts.textContent = "条件已改变，请重新发射";
     componentPanel.hidden = true;
     result.textContent = valid()
-      ? simulation ? "模拟发射：点击载具开炮。" : "查看模式：拖动旋转，悬停查看部件。"
+      ? simulation ? firingHint() : "查看模式：拖动旋转，悬停查看部件。"
       : !distance.checkValidity() ? "请输入 10～2000 米内的距离。" : "所选攻击弹药尚未接入计算。";
     renderPower();
     syncMapConditions();
@@ -820,10 +907,13 @@ export function attachAnalysis({
       generateMap();
     } else {
       visuals.setMapVisible(false);
-      mapButton.disabled = !data.shells.some(shell => shell.id === select.value && shell.penetrationTable.length);
+      mapButton.disabled = !ammunitionSupport(engineCapabilities, select.value).path.supported;
     }
     updateMapStatus();
   };
+  refreshMap.onclick = () => { if (!mapOn) return; clearMap(); generateMap(); };
+  mapCriterion.onchange = () => { invalidate(); syncMapConditions(); };
+  $("#show-blocked-map").onchange = () => visuals.setBlockedVisible($("#show-blocked-map").checked);
   viewMode.onchange = () => setMode(viewMode.value);
   $("#view-shot").onclick = () => {
     if (!shotView) return;
@@ -856,21 +946,28 @@ export function attachAnalysis({
     result.textContent = "移动指针瞄准，点击发射。";
   };
   $("#reset-damage").onclick = () => {
-    invalidate(); visuals.clear(); visuals.damage({}); destroyed = false;
+    if (!ready || !worker || resetPending !== null) return;
+    invalidate(); visuals.clear();
     componentPanel.hidden = true; lastShotRay = null; shotView = null;
     $(".shot-playback").hidden = true;
     $("#replay-shot").disabled = $("#view-shot").disabled = true;
-    worker?.postMessage({ type: "reset-damage" });
-    result.textContent = "已重置载具，可重新发射。";
+    resetPending = ++sequence;
+    updateSelection();
+    worker.postMessage({ type: "reset-damage", resetId: resetPending });
+    result.textContent = "正在重置载具，请稍候…";
   };
+  function firingHint() {
+    return ammunitionSupport(engineCapabilities, select.value).damage.supported ? "模拟发射：点击载具开炮，拖动旋转。" : "路径演示：点击载具查看条件路径，不计算 HP／击毁。";
+  }
   $("#simulate-shot").onclick = () => {
     simulation = !simulation;
     $("#simulate-shot").setAttribute("aria-pressed", String(simulation));
     host.classList.toggle("simulation-active", simulation);
     if (simulation && narrowScreen.matches) setPanelCollapsed(true);
     $("#analysis-center").disabled = !simulation;
+    updateSelection();
     invalidate();
-    result.textContent = simulation ? "模拟发射：点击载具开炮，拖动旋转。" : "查看模式：拖动旋转，悬停查看部件。";
+    result.textContent = simulation ? firingHint() : "查看模式：拖动旋转，悬停查看部件。";
   };
   $("#analysis-center").onclick = () => request(0.5, 0.5, true);
   const narrowScreen = matchMedia("(max-width: 800px)");
@@ -903,7 +1000,7 @@ export function attachAnalysis({
   for (const button of [desktopFold, mobileFold]) button.onclick = () => setPanelCollapsed(!host.classList.contains("collapsed"));
   positionPanel();
   narrowScreen.addEventListener("change", positionPanel);
-  controls.addEventListener("change", invalidate);
+  controls.addEventListener("change", cameraChanged);
   function position(e) {
     const b = canvas.getBoundingClientRect();
     return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height];
@@ -943,7 +1040,7 @@ export function attachAnalysis({
     const down = gesture;
     gesture = null;
     if (down?.id === e.pointerId && Math.hypot(e.clientX - down.x, e.clientY - down.y) <= 6)
-      request(...position(e), true);
+      request(...position(e), simulation);
   });
   canvas.addEventListener("pointercancel", (e) => {
     pointers.delete(e.pointerId);
@@ -976,11 +1073,10 @@ export function attachAnalysis({
       request(0.5, 0.5, true);
     }
   });
-  const resizeObserver = new ResizeObserver(invalidate);
+  const resizeObserver = new ResizeObserver(cameraChanged);
   resizeObserver.observe(stage);
   window.addEventListener("pagehide", () => {
     worker?.terminate();
-    clearTimeout(mapTimer);
     narrowScreen.removeEventListener("change", positionPanel);
     resizeObserver.disconnect();
     visuals.disposeMap();
@@ -990,7 +1086,7 @@ export function attachAnalysis({
   });
   renderPower();
   return {
-    renderState: () => ({ mode: viewMode.value, map: mapOn && Boolean(mapResult) && viewMode.value === "exterior" }),
+    renderState: () => ({ mode: viewMode.value, map: mapOn && !mapPending && Boolean(mapResult) && viewMode.value === "exterior" }),
     whenReady,
     activate() {
       host.inert = false;

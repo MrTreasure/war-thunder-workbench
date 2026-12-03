@@ -41,7 +41,7 @@ test("resolved damage state is explicit and never infers whole-vehicle destructi
   assert.equal(result.crewDeathBranch, true);
   assert.equal(result.vehicleDestroyed, null);
   assert.equal(input.part.healthUnits, 65535);
-  assert.equal(engine.capabilities.hpDamage, false);
+  assert.equal(engine.capabilities.hpDamage, "local-reconstruction");
 });
 test("interior inspection skips external armor without requiring ammunition or penetration", () => {
   const ray = { origin: [15, 1.7, 0], direction: [-1, 0, 0] };
@@ -102,8 +102,8 @@ test("compiled data and returned results cannot contaminate later shots", () => 
   const changed = local.evaluate(request());
   changed.analysis.layers[0].contact.point[0] = 999;
   assert.deepEqual(local.evaluate(request()), before);
-  assert.equal(local.capabilities.hpDamage, false);
-  assert.equal(local.capabilities.persistentDamage, false);
+  assert.equal(local.capabilities.hpDamage, "local-reconstruction");
+  assert.equal(local.capabilities.persistentDamage, "local-reconstruction");
   assert.throws(() => local.capabilities.kineticAmmoIds.push("invented"));
   const other = { ...data, vehicleId: "fixture-other-vehicle" };
   assert.deepEqual(
@@ -266,12 +266,13 @@ test("frontal distribution ignores camera rays, keeps first-surface depth, and c
   const send = message => self.onmessage({ data: message });
   await send({ type: "init", data: { ...data, collision: { nodes }, parts } });
   async function map(revision, shell, distance, cameraFields = {}) {
-    await send({ type: "map", revision, shell, distance, ...cameraFields });
+    await send({ type: "map", revision, shell, distance, criterion: "path", ...cameraFields });
     const chunks = messages.filter(event => event.type === "map" && event.revision === revision);
     assert(chunks.length > 0);
     const { frame } = chunks[0];
     assert.equal(chunks.at(-1).completed, frame.height);
-    const result = chunks.flatMap(chunk => Array.from(chunk.texels));
+    assert.equal(chunks.at(-1).done, true);
+    const result = Array.from(chunks.at(-1).texels);
     const marked = result.filter((_byte, index) => index % 4 === 0 && result[index]).length;
     const center = (((frame.height - 1) / 2) * frame.width + (frame.width - 1) / 2) * 4;
     assert.equal(marked, 25, "the background around the plates must remain uncolored");
@@ -279,6 +280,8 @@ test("frontal distribution ignores camera rays, keeps first-surface depth, and c
     return { frame, result, centerCode: result[center] };
   }
   const frontal = await map(11, "120mm_dm23", 500);
+  assert.equal((await map(10, "120mm_dm23", 500, { criterion: "armor" })).centerCode,
+    OUTCOME_CODES.unknown, "plate-only geometry cannot prove entry into a vehicle interior");
   const rearView = await map(12, "120mm_dm23", 500, { origin: [-100, 8, 2], corner: [1, 0, 0], dx: [0, 1, 0], width: 1, height: 1 });
   assert.deepEqual(rearView, frontal);
   assert.equal(frontal.centerCode, OUTCOME_CODES.penetrated);
@@ -290,10 +293,10 @@ test("frontal distribution ignores camera rays, keeps first-surface depth, and c
     positions: nodes[0].positions.map(([_x, y, z]) => [3, y, z / 2]) };
   const maskedParts = { ...parts, [track.name]: { ...template, group: "tracks" } };
   await send({ type: "init", data: { ...data, collision: { nodes: [...nodes, track] }, parts: maskedParts } });
-  await send({ type: "map", revision: 15, shell: "120mm_dm23", distance: 500 });
+  await send({ type: "map", revision: 15, shell: "120mm_dm23", distance: 500, criterion: "path" });
   const chunks = messages.filter(event => event.type === "map" && event.revision === 15);
   const { frame } = chunks[0];
-  const mask = chunks.flatMap(chunk => Array.from(chunk.texels));
+  const mask = Array.from(chunks.at(-1).texels);
   const codeAt = (y, z) => mask[(Math.floor((frame.maxY - y) / frame.step) * frame.width +
     Math.floor((z - frame.minZ) / frame.step)) * 4];
   assert.equal(codeAt(0.02, 0.004), 0, "a running track hides paint on itself and the plate behind it");

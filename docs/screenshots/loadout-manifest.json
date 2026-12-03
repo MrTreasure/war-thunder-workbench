@@ -1,0 +1,70 @@
+{
+  "capturedAt": "2026-11-03T03:49:32.590Z",
+  "source": "https://wt.mrtreasure.cc/?lang=zh-CN#/loadouts",
+  "siteVersion": "988e4b7a-8e7f-445a-98f4-eac2778688b3",
+  "account": "WT_Workbench_Demo",
+  "data": "Published international Chinese UI and real production API responses; demo configuration entered through actual controls. No mocked data or DOM content edits.",
+  "images": [
+    {
+      "file": "docs/screenshots/loadout-workbench.png",
+      "caption": "苏-30MKK 自定义挂载：导弹与两枚 FAB-1500M-54",
+      "source": "https://wt.mrtreasure.cc/?lang=zh-CN&category=ground&mode=rb#/loadouts",
+      "capturedAt": "2026-11-03T03:49:41.279Z",
+      "sha256": "548841abd5f23e36b2e2585771b8b06a524efb0f022de81ec00316a25ae9444d",
+      "width": 1680,
+      "height": 1120
+    },
+    {
+      "file": "docs/screenshots/loadout-bombing.png",
+      "caption": "空历 BR 13.7、两枚炸弹伤害 24,375、一个战区与 7.7 倍炸弹收益系数",
+      "source": "https://wt.mrtreasure.cc/?lang=zh-CN&category=ground&mode=rb#/loadouts",
+      "capturedAt": "2026-11-03T03:49:41.426Z",
+      "sha256": "b8a48281a827ded94b3c0631a96b5c9295ca0c0784c1def1f6b01cc391243a74",
+      "width": 1478,
+      "height": 473
+    },
+    {
+      "file": "docs/screenshots/loadout-weapon-picker.png",
+      "caption": "PL 系列筛选，PL-8B 与 PL-12 使用中文武器类型",
+      "source": "https://wt.mrtreasure.cc/?lang=zh-CN&category=ground&mode=rb#/loadouts",
+      "capturedAt": "2026-11-03T03:49:42.034Z",
+      "sha256": "82cde520cbed18b79be4ae94746ae62e85badfe4dd336d7a4fdc3e49f2f2ea51",
+      "width": 1040,
+      "height": 476
+    },
+    {
+      "file": "docs/screenshots/loadout-missile-comparison.png",
+      "caption": "三种导弹的独立参数对比弹窗",
+      "source": "https://wt.mrtreasure.cc/?lang=zh-CN&category=ground&mode=rb#/loadouts",
+      "capturedAt": "2026-11-03T03:49:42.444Z",
+      "sha256": "34c45c8cd948d92f07cbac945a74f29af4c4c0b4a0ad439bfdaaf4b21d8e5544",
+      "width": 1460,
+      "height": 922
+    },
+    {
+      "file": "docs/screenshots/loadout-saved.png",
+      "caption": "真实保存的演示方案：机型、中文武器名称与挂载摘要",
+      "source": "https://wt.mrtreasure.cc/?lang=zh-CN&category=ground&mode=rb#/loadouts",
+      "capturedAt": "2026-11-03T03:49:43.194Z",
+      "sha256": "8e7be5a5c8d64a8e94acaf59b6e3d38c3474b6452fc51881686823a6f510ad56",
+      "width": 1680,
+      "height": 1120
+    },
+    {
+      "file": "docs/screenshots/loadout-aircraft-search.png",
+      "caption": "至少携带四枚 PL-12 的可配机型检索",
+      "source": "https://wt.mrtreasure.cc/?lang=zh-CN&category=ground&mode=rb#/loadouts",
+      "capturedAt": "2026-11-03T03:49:44.831Z",
+      "sha256": "40512b36e88d2edde6cb828d4e6394a2620d0274632af01a4575d52f3814004a",
+      "width": 1680,
+      "height": 1120
+    }
+  ],
+  "transport": "International public HTTPS URLs; exact current published immutable assets read from publication cache; original official images fetched via IPv4 HTTPS. Real production API accessed through its local transport with the dedicated demo session. No response data or DOM content edits.",
+  "completedAt": "2026-11-03T03:49:44.835Z",
+  "cover": {
+    "file": "docs/screenshots/loadout-cover-v1.png",
+    "type": "AI-generated illustration, not an application screenshot",
+    "sha256": "faf3866df253c3e82fdc960bbc52b383bd50bc3c517181416a4d02780e63a34e"
+  }
+}

@@ -12,7 +12,9 @@
       "rpCents": {
         "ground": 300,
         "helicopters": 300,
-        "aviation": 200
+        "aviation": 200,
+        "ships": 300,
+        "boats": 300
       },
       "purchasePercent": 100
     },
@@ -21,7 +23,9 @@
       "rpCents": {
         "ground": 300,
         "helicopters": 300,
-        "aviation": 200
+        "aviation": 200,
+        "ships": 300,
+        "boats": 300
       },
       "purchasePercent": 50
     },
@@ -30,7 +34,9 @@
       "rpCents": {
         "ground": 150,
         "helicopters": 150,
-        "aviation": 100
+        "aviation": 100,
+        "ships": 150,
+        "boats": 150
       },
       "purchasePercent": 30
     }

@@ -1,17 +1,26 @@
 import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { configureLighting } from "../../previews/protection-result/render-quality.mjs";
+import { decodeGarage, garagePlacement } from "../../previews/protection-result/garage.mjs";
 import { nativeExterior } from "../../previews/protection-result/native-models.js";
+import { createFrontalMapDisplay } from "../../previews/protection-result/frontal-map-render.mjs";
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.setClearColor(0x242e32);
-const defaultSize = [1536, 1152];
-renderer.setSize(...defaultSize, false);
-const scene = new THREE.Scene();
-
-
-async function exterior(target, resources, precise88A) {
-  const wasm = await fetch("/decoder.wasm").then(checked).then(response => response.arrayBuffer());
+renderer.setSize(1536, 1152, false);
+renderer.setPixelRatio(1);
+renderer.debug.onShaderError = (gl, program, vertex, fragment) => {
+  throw Error(`Capture shader: ${gl.getProgramInfoLog(program)} ${gl.getShaderInfoLog(vertex)} ${gl.getShaderInfoLog(fragment)}`);
+};
+const pmrem = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment();
+const environment = pmrem.fromScene(room, .04);
+room.dispose(); pmrem.dispose();
+function checked(response) {
+  if (!response.ok) throw Error(`${response.status} ${new URL(response.url).pathname}`);
+  return response;
+}
+async function exterior(target, resources) {
+  const wasm = await fetch("/decoder.wasm").then(checked).then(r => r.arrayBuffer());
   const worker = new Worker(new URL("../../previews/protection-result/native-worker.js", import.meta.url), { type: "module" });
   try {
     return await new Promise((resolve, reject) => {
@@ -25,149 +34,85 @@ async function exterior(target, resources, precise88A) {
         } else if (data.type === "error") reject(Error(data.message));
         else if (data.type === "complete") resolve(data.result);
       };
-      worker.postMessage({ type: "load", target, resources, detail: true, wasm, exteriorOnly: true, portraitMaterialLayers: precise88A }, [wasm]);
+      worker.postMessage({ type: "load", target, resources, detail: true, wasm, exteriorOnly: true, separateMaterialLayers: true }, [wasm]);
     });
   } finally { worker.terminate(); }
 }
-function checked(response) {
-  if (!response.ok) throw Error(`${response.status} ${new URL(response.url).pathname}`);
-  return response;
-}
-
-function addLayers(shader, camo, ao, opaque) {
-  if (!camo && !ao) return;
-  shader.vertexShader = `attribute vec2 portraitUv1;
-    attribute float portraitHasUv1;
-    varying vec2 vPortraitUv;
-    varying float vPortraitHasUv;
-    ${shader.vertexShader}`.replace("#include <uv_vertex>", `#include <uv_vertex>
-      vPortraitUv = portraitUv1;
-      vPortraitHasUv = portraitHasUv1;`);
-  shader.uniforms.portraitCamo = { value: camo };
-  shader.uniforms.portraitAO = { value: ao };
-  shader.fragmentShader = `uniform sampler2D portraitCamo;
-    uniform sampler2D portraitAO;
-    varying vec2 vPortraitUv;
-    varying float vPortraitHasUv;
-    ${shader.fragmentShader}`.replace("#include <map_fragment>", `#include <map_fragment>
-      if (vPortraitHasUv > .5) {
-        ${camo ? "diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(portraitCamo, vPortraitUv).rgb, diffuseColor.a);" : ""}
-        ${ao ? "diffuseColor.rgb *= texture2D(portraitAO, vPortraitUv).r;" : ""}
-      }
-      ${opaque ? "diffuseColor.a = 1.0;" : ""}`);
-}
-
-function portraitPixels(width, height) {
-  const gl = renderer.getContext(), rgba = new Uint8Array(width * height * 4);
-  gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
-  return rgba;
-}
-
-function auditLower(neutral, painted, lower, sampling, mask, width, height) {
-  let considered = 0, visiblyGreen = 0, offMaskChanged = 0;
-  for (let y = lower.top; y < lower.bottom; y++) for (let x = lower.left; x < lower.right; x++) {
-    const opacity = mask[y * sampling.width + x];
-    const px = Math.floor((x + .5) * width / sampling.width);
-    const py = height - 1 - Math.floor((y + .5) * height / sampling.height);
-    const i = 4 * (py * width + px);
-    const score = (rgb) => rgb[i + 1] - Math.max(rgb[i], rgb[i + 2]);
-    if (opacity >= 128) {
-      considered++;
-      if (score(painted) - score(neutral) >= 12) visiblyGreen++;
-    } else if (!opacity && Math.abs(score(painted) - score(neutral)) > 1) offMaskChanged++;
-  }
-  if (considered < 80 || visiblyGreen < considered * .85 || offMaskChanged) {
-    throw Error(`88A lower hull tint audit failed: ${visiblyGreen}/${considered}, off mask ${offMaskChanged}`);
-  }
-  return { considered, visiblyGreen, offMaskChanged };
-}
-
-// Match the sampler's orthographic projection. The exterior decoder mirrors Z.
-window.renderDistribution = async (target, resources, sampling, mask, { precise88A, lower }) => {
-  configureLighting(renderer, scene, true, target.id);
-  const [width, height] = sampling?.nativeGrid ? [sampling.width, sampling.height] : defaultSize;
-  renderer.setSize(width, height, false);
-  const decoded = await exterior(target, resources, precise88A);
-  if (!decoded.materials.some(material => material.color)) throw Error("Vehicle does not have decoded textures");
-  const detailAudit = precise88A ? {} : null;
-  if (detailAudit) {
-    const hull = decoded.materials.find(item => item.name === "matR0_dynamic_masked_tank");
-    const names = ["color", "normal", "camoLayer", "occlusionLayer"];
-    if (!hull || names.some(name => !hull[name]) || hull.color.metadata.width !== 2048 || hull.normal.metadata.width !== 2048) throw Error("88A is missing its native HD hull layers");
-    detailAudit.hullLayers = Object.fromEntries(names.map(name => [name, [hull[name].metadata.width, hull[name].metadata.height]]));
-  }
-  const model = nativeExterior(decoded, { software: true, anisotropy: 4, portraitMaterialLayers: precise88A });
-  if (!sampling) {
-    const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3());
-    const scale = Math.max(size.z / (width * .85), size.y / (height * .8));
-    sampling = { width, height, bounds: [[box.min.x, box.max.x], [box.min.y, box.max.y], [-box.max.z, -box.min.z]], scaleMetresPerSample: scale, rayStartXMetres: box.max.x + 10 };
-    mask = new Uint8Array(width * height);
-  }
-  const { bounds, scaleMetresPerSample: scale, rayStartXMetres } = sampling;
-  const halfW = sampling.width * scale / 2, halfH = sampling.height * scale / 2;
-  const y = (bounds[1][0] + bounds[1][1]) / 2, z = -(bounds[2][0] + bounds[2][1]) / 2;
-  const camera = new THREE.OrthographicCamera(-halfW, halfW, halfH, -halfH, .1, 100);
-  camera.position.set(rayStartXMetres, y, z);
-  camera.lookAt(rayStartXMetres - 1, y, z);
-  const texture = new THREE.DataTexture(new Uint8Array(mask), sampling.width, sampling.height, THREE.RedFormat);
-  texture.magFilter = precise88A || sampling?.nativeGrid ? THREE.NearestFilter : THREE.LinearFilter;
-  texture.needsUpdate = true;
-  const materials = new Set(), textures = new Set();
-  const layers = new Map(decoded.materials.map(material => [material.name, material]));
-  const strengths = { value: lower ? 0 : 1 };
-  const fill = null;
-  if (fill) fill.position.set(6, 1, -3);
+function cameraFor(model, bounds, view) {
+  const focus = new THREE.Vector3((bounds[0][0] + bounds[0][1]) / 2,
+    (bounds[1][0] + bounds[1][1]) / 2, -(bounds[2][0] + bounds[2][1]) / 2);
+  const heading = THREE.MathUtils.degToRad(view === "front" ? 0 : 32);
+  const elevation = THREE.MathUtils.degToRad(view === "front" ? 5 : 12);
+  const forward = new THREE.Vector3(Math.cos(heading) * Math.cos(elevation), Math.sin(elevation), Math.sin(heading) * Math.cos(elevation));
+  const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), forward).normalize();
+  const up = new THREE.Vector3().crossVectors(forward, right).normalize();
+  const camera = new THREE.PerspectiveCamera(33, 4 / 3, .1, 160);
+  const vertical = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), horizontal = vertical * camera.aspect;
+  let distance = 4;
+  model.updateMatrixWorld(true);
   model.traverse(mesh => {
-    if (mesh.isMesh) materials.add(mesh.material);
-  });
-  if (!materials.size) throw Error("Vehicle does not have exterior meshes");
-  for (const material of materials) {
-    for (const map of [material.map, material.normalMap, material.roughnessMap, material.metalnessMap]) if (map) textures.add(map);
-    const source = layers.get(material.name);
-    const camo = null, ao = null; // Native renderer owns the current paint/AO material hook.
-    if (camo) textures.add(camo);
-    if (ao) textures.add(ao);
-    material.customProgramCacheKey = () => `${precise88A}:${Boolean(camo)}:${Boolean(ao)}:${source.cutoff}:${source.blend}`;
-    const nativeCompile = material.onBeforeCompile.bind(material);
-    material.onBeforeCompile = shader => {
-      nativeCompile(shader);
-      shader.uniforms.weakPatch = { value: texture };
-      shader.uniforms.patchTint = { value: new THREE.Color(precise88A ? 0x71ee3b : 0x68db3e) };
-      shader.uniforms.patchOpacity = strengths;
-      addLayers(shader, camo, ao, source.cutoff === null && !source.blend);
-      const patch = `vec2 patchUv = vec2(gl_FragCoord.x / ${width}.0, 1.0 - gl_FragCoord.y / ${height}.0);
-        float patchStrength = texture2D(weakPatch, patchUv).r * patchOpacity;`;
-      shader.fragmentShader = `uniform sampler2D weakPatch;
-        uniform vec3 patchTint;
-        uniform float patchOpacity;
-        ${shader.fragmentShader}`;
-      if (precise88A) {
-        shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", `${patch}
-          outgoingLight = mix(outgoingLight, outgoingLight * .5 + patchTint * .55, patchStrength * .93);
-          #include <opaque_fragment>`);
-      } else {
-        shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `#include <color_fragment>
-          ${patch}
-          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.58 + patchTint * 0.42, patchStrength * 0.86);`);
-      }
-    };
-  }
-  scene.add(model);
-  if (fill) scene.add(fill);
-  try {
-    renderer.render(scene, camera);
-    if (lower) {
-      const neutral = portraitPixels(width, height);
-      strengths.value = 1;
-      for (const material of materials) material.needsUpdate = true;
-      renderer.render(scene, camera);
-      detailAudit.lowerHull = auditLower(neutral, portraitPixels(width, height), lower, sampling, mask, width, height);
+    if (!mesh.isMesh) return;
+    const positions = mesh.geometry.attributes.position, point = new THREE.Vector3();
+    for (let i = 0; i < positions.count; i++) {
+      point.fromBufferAttribute(positions, i).applyMatrix4(mesh.matrixWorld).sub(focus);
+      distance = Math.max(distance, point.dot(forward) + Math.max(Math.abs(point.dot(right)) / (horizontal * .88), Math.abs(point.dot(up)) / (vertical * .86)));
     }
-    return { image: renderer.domElement.toDataURL(precise88A ? "image/png" : "image/webp", 0.91).split(",")[1], box: new THREE.Box3().setFromObject(model), triangles: renderer.info.render.triangles, detailAudit };
+  });
+  camera.position.copy(focus).addScaledVector(forward, distance);
+  camera.lookAt(focus); camera.updateMatrixWorld(true);
+  return camera;
+}
+function disposeTree(root) {
+  const materials = new Set(), textures = new Set();
+  root.traverse(mesh => {
+    mesh.geometry?.dispose();
+    for (const material of Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : []) materials.add(material);
+  });
+  for (const material of materials) {
+    for (const value of Object.values(material)) if (value?.isTexture) textures.add(value);
+    material.dispose();
+  }
+  for (const texture of textures) texture.dispose();
+}
+// The browser still uses the live viewer's surface/part/depth shader. A second
+// camera observes the SAME sampled frontal field; it never changes ballistics.
+window.renderDistribution = async (target, resources, field) => {
+  const scene = new THREE.Scene();
+  const lights = configureLighting(renderer, scene, true, target.id);
+  lights.ambient.intensity = 1.5; lights.ambient.groundColor.setHex(0x8b8171);
+  lights.fill.position.set(7, 1.4, -5); lights.fill.intensity = 1.4;
+  renderer.toneMappingExposure = 1.12;
+  scene.environment = environment.texture; scene.environmentIntensity = .7;
+  scene.background = new THREE.Color(0xa1b4bc); scene.fog = new THREE.Fog(0xa1b4bc, 30, 75);
+  const display = createFrontalMapDisplay(target.id, { exterior: true });
+  const decoded = await exterior(target, resources);
+  if (!decoded.materials.some(material => material.color)) throw Error("Vehicle has no verified native textures");
+  const model = nativeExterior({ ...decoded, data: target.data }, { software: false, anisotropy: 4, frontalMapDisplay: display });
+  scene.add(model);
+  let backdrop;
+  try {
+    const placement = garagePlacement(target.data.collision.nodes);
+    const box = new THREE.Box3().setFromObject(model);
+    const centerX = placement.points.reduce((sum, point) => sum + point[0], 0) / placement.points.length;
+    const bounds = [[centerX, centerX], [box.min.y, box.max.y], [-box.max.z, -box.min.z]];
+    const bytes = new Uint8Array(await fetch("/portrait-garage.glb").then(checked).then(r => r.arrayBuffer()));
+    backdrop = await decodeGarage({ "garage.glb": bytes }, placement.floorY, placement.points, "tank");
+    scene.add(backdrop);
+    if (field.frame) {
+      // JSON cannot carry NaN: the runner sends the IEEE float bytes explicitly.
+      const margins = new Float32Array(new Uint8Array(field.marginBytes).buffer);
+      display.update(new Uint8Array(field.texels), field.frame, new Uint8Array(field.surfaceTexels), margins);
+      display.setBlockedVisible(true); display.setVisible(true);
+    }
+    const views = [];
+    for (const view of ["front", "oblique"]) {
+      renderer.render(scene, cameraFor(model, bounds, view));
+      views.push({ view, image: renderer.domElement.toDataURL("image/webp", .91).split(",")[1], width: 1536, height: 1152 });
+    }
+    return { views, triangles: renderer.info.render.triangles,
+      detailAudit: { lighting: "daylight-garage", materialLayers: "native-separated", tint: "shared-frontal-surface-part-depth", blockedVisible: true, projection: "fixed-frontal" } };
   } finally {
-    scene.remove(model);
-    if (fill) scene.remove(fill);
-    model.traverse(mesh => mesh.geometry?.dispose());
-    for (const item of [...materials, ...textures, texture]) item.dispose();
+    if (backdrop) disposeTree(backdrop);
+    disposeTree(model); display.dispose(); scene.clear();
   }
 };

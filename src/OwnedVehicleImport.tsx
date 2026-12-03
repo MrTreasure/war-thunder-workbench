@@ -1,5 +1,7 @@
-import { t, localize } from "./i18n/core";
+import { localize } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { t } from "./i18n/core";
+import { RedTicketAmount } from "./QueryPointsBalance";
 import { statsGoldBalanceLabel } from "./player-stats-api";
 import { useEffect, useRef, useState } from "react";
 import { statsDate, statsRequest } from "./player-stats-api";
@@ -30,7 +32,6 @@ export function OwnedVehicleImport({
   onClear: () => void;
 }) {
   useLocale();
-
   const [open, setOpen] = useState(false);
   const [nickname, setNickname] = useState("");
   const { session, refreshSession, identityVersion } = useWorkbenchAccount();
@@ -91,29 +92,26 @@ export function OwnedVehicleImport({
         >
           {t("导入玩家已有载具")}
         </button>
-        {localize(
-          current && (
-            <button className="quiet-button" type="button" disabled={busy} onClick={onClear}>
-              {t("清除导入")}
-            </button>
-          ),
+        {current && (
+          <button className="quiet-button" type="button" disabled={busy} onClick={onClear}>
+            {t("清除导入")}
+          </button>
         )}
       </div>
       {current && (
         <p className="calc-note">
           {current.nickname} {t("· 本国本军种")}
-          {localize(current.ids.length)} {t("辆 · 核验")}
-          {localize(" ")}
-          {localize(statsDate(current.fetchedAt))}
+          {localize(current.ids.length)} {t("辆 · 核验")} {statsDate(current.fetchedAt)}
           {t("。清除仅移除导入记录，保留手动勾选。")}
         </p>
       )}
       {open && (
         <div className="vehicle-import-panel">
           <p className="calc-note">
-            {t("本次导入按估值规则消耗金鹰。可用查询点 {0}；失败不扣。", [localize(remaining)])}
+            {t("本次导入按估值规则消耗红票。可用红票")}
+            <RedTicketAmount value={remaining} />
             {t(
-              "搜索按战绩查询规则消耗金鹰，命中查询缓存不扣金鹰。仅应用于当前国别和军种，包含未出战载具；导入后恢复自动等级计算，目标已研进度归零。",
+              "；失败不扣。搜索按战绩查询规则消耗红票，命中查询缓存不扣红票。仅应用于当前国别和军种，包含未出战载具；导入后恢复自动等级计算，目标已研进度归零。",
             )}
           </p>
           <label className="calc-field">
@@ -211,8 +209,8 @@ export function OwnedVehicleImport({
               {player.nickname} {t("的车库（消耗 1 次）")}
             </button>
           )}
-          {localize(busy && <output className="calc-note">{t("正在读取官方资料…")}</output>)}
-          {localize(notice && <output className="calc-note">{localize(notice)}</output>)}
+          {busy && <output className="calc-note">{t("正在读取官方资料…")}</output>}
+          {notice && <output className="calc-note">{localize(notice)}</output>}
         </div>
       )}
     </div>

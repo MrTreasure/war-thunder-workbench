@@ -95,6 +95,71 @@ export async function readRecentMatchDetails(
     throw Error(t("对局详情身份不一致，请重新打开。"));
   return data;
 }
+export type ReplayParticipant = {
+  key: string;
+  nickname: string | null;
+  relation: "teammate" | "opponent";
+};
+export type ReplayKillEvent = {
+  participantKey: string;
+  direction: "outgoing" | "incoming";
+  elapsedSeconds: number;
+};
+export type RecentMatchRelations = {
+  schemaVersion: 1;
+  roomId: string;
+  participants: ReplayParticipant[];
+  killEvents: ReplayKillEvent[] | null;
+};
+
+const participantKey = /^[a-f0-9]{32}$/;
+export async function readRecentMatchRelations(
+  snapshot: string,
+  roomId: string,
+  signal: AbortSignal,
+) {
+  if (!/^[0-9]{1,20}$/.test(roomId)) throw Error("对局标识无效。");
+  const data = await statsRequest<RecentMatchRelations>(
+    `${recentPath(snapshot)}/${roomId}?view=relations`,
+    undefined,
+    signal,
+  );
+  const keys = new Set<string>();
+  if (
+    data.schemaVersion !== 1 ||
+    data.roomId !== roomId ||
+    !Array.isArray(data.participants) ||
+    data.participants.length > 127 ||
+    data.participants.some((person) => {
+      if (
+        !person ||
+        !participantKey.test(person.key) ||
+        keys.has(person.key) ||
+        (person.nickname !== null &&
+          (typeof person.nickname !== "string" || person.nickname.length > 256)) ||
+        (person.relation !== "teammate" && person.relation !== "opponent")
+      )
+        return true;
+      keys.add(person.key);
+      return false;
+    }) ||
+    (data.killEvents !== null &&
+      (!Array.isArray(data.killEvents) ||
+        data.killEvents.length > 1024 ||
+        data.killEvents.some(
+          (event) =>
+            !event ||
+            !keys.has(event.participantKey) ||
+            (event.direction !== "outgoing" && event.direction !== "incoming") ||
+            !Number.isFinite(event.elapsedSeconds) ||
+            event.elapsedSeconds < 0,
+        )))
+  ) {
+    throw Error("官方对局名单未能核验，请重试。");
+  }
+  return data;
+}
+
 export function recentReplayUrl(value: string) {
   try {
     const url = new URL(value);

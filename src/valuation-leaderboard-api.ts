@@ -1,5 +1,5 @@
-import { statsRequest } from "./player-stats-api";
 import { getLocale } from "./i18n/core";
+import { statsRequest } from "./player-stats-api";
 import type { VehicleTileUnit } from "./VehicleTile";
 import { parseValuationPreviewTotal, valuationPageSize } from "./valuation-leaderboard-navigation";
 

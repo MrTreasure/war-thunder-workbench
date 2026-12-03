@@ -6,8 +6,9 @@ import { statsHeaders } from "./player-stats-api";
 import { validMapRoute } from "./map-route-validation";
 import { isMapGuideSourceURL } from "./map-route-sources";
 import { relatedMapGuides } from "./map-related-guides";
+import { isRegisteredMapPreview } from "./map-preview-location";
 
-export type MapGuideSource = { title: string; source: string; edition: string };
+export type MapGuideSource = { title: string; source: string; edition: string; author?: string };
 export type FeaturedMapGuide = MapGuideSource & { id: string; mapId: string; author: string };
 export type MapGuideIndex = { routes: MapRoute[]; featuredGuides: FeaturedMapGuide[] };
 type BundledGroundMap = (typeof bundledAtlas)["maps"][number];
@@ -65,7 +66,7 @@ export type MapRoute = {
 export const mapAPIBase = `${settings.apiBaseUrl}/map-data-preview`;
 /** Explicit draft review is confined to the independent Render preview. */
 export function getMapReviewRelease(): string | null {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined" || isRegisteredMapPreview()) return null;
   const { hostname, pathname, search } = window.location;
   if (hostname !== "render.mrtreasure.cc" || pathname !== "/war-thunder-trees/") return null;
   const release = new URLSearchParams(search).get("mapReview");
@@ -81,6 +82,10 @@ function reviewQuery(query: URLSearchParams) {
     query.set("review", "1");
   }
   return query;
+}
+function routeReadQuery(query: URLSearchParams) {
+  if (isRegisteredMapPreview()) query.set("audience", "registered");
+  return reviewQuery(query);
 }
 const hash = (bytes: Uint8Array) => bytesToHex(sha256(bytes));
 const record = (v: unknown): v is Record<string, unknown> =>
@@ -212,6 +217,7 @@ export function validateMapSnapshot(v: unknown): v is MapSnapshot {
             record(g) &&
             typeof g.title === "string" &&
             typeof g.edition === "string" &&
+            (g.author === undefined || typeof g.author === "string") &&
             isMapGuideSourceURL(g.source),
         ))
     )
@@ -323,7 +329,7 @@ export async function fetchMapGuideIndex(
     ...(mapId && layoutId ? { mapId, layoutId } : {}),
     ...(team ? { team: String(team) } : {}),
   });
-  const value = await readJSON(`map-guides/routes?${reviewQuery(q)}`, signal, authorization);
+  const value = await readJSON(`map-guides/routes?${routeReadQuery(q)}`, signal, authorization);
   if (statsHeaders().Authorization !== authorization) throw new Error("登录身份已变化");
   if (
     !record(value) ||
@@ -366,7 +372,7 @@ export async function fetchMapRouteSVG(
   if (!authorization)
     throw new Error(isMapReviewMode() ? "请登录测试账号" : "请登录后读取推荐走线");
   const response = await fetch(
-    `${mapAPIBase}/${route.svg.path}?${reviewQuery(new URLSearchParams({ releaseId }))}`,
+    `${mapAPIBase}/${route.svg.path}?${routeReadQuery(new URLSearchParams({ releaseId }))}`,
     {
       credentials: "omit",
       cache: "no-store",
@@ -390,4 +396,22 @@ export async function fetchMapRouteSVG(
   )
     throw new Error("走线文件版本或哈希校验失败");
   return new Blob([bytes], { type: "image/svg+xml" });
+}
+export async function fetchMapHeatmap(mapId: string, signal: AbortSignal): Promise<Blob> {
+  const authorization = statsHeaders().Authorization;
+  if (!isRegisteredMapPreview() || !authorization) throw new Error("请先登录后查看热力图");
+  const response = await fetch(`${mapAPIBase}/map-heatmaps/${encodeURIComponent(mapId)}.png`, {
+    credentials: "omit",
+    cache: "no-store",
+    headers: { Authorization: authorization },
+    signal,
+  });
+  if (response.status === 401 || response.status === 403)
+    throw new Error("登录或热力图读取权限已失效");
+  if (!response.ok || response.headers.get("Content-Type") !== "image/png")
+    throw new Error("热力图暂时无法读取");
+  const image = await response.blob();
+  if (!image.size || image.size > 8 * 1024 * 1024 || statsHeaders().Authorization !== authorization)
+    throw new Error("热力图无效或登录身份已变化");
+  return image;
 }

@@ -1,0 +1,151 @@
+.wt-red-tickets-page {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  padding: clamp(14px, 3vw, 32px);
+  display: grid;
+  gap: 24px;
+}
+.wt-red-tickets-page h2,
+.wt-red-tickets-page h3,
+.wt-red-tickets-page h4,
+.wt-red-tickets-page p {
+  margin: 0;
+}
+.wt-red-tickets-page h2 {
+  font-size: clamp(24px, 4vw, 36px);
+}
+.wt-red-tickets-page h3 {
+  font-size: 18px;
+}
+.wt-red-tickets-page p,
+.wt-red-tickets-page figcaption {
+  color: var(--wt-muted);
+  line-height: 1.55;
+}
+.wt-red-tickets-page button {
+  justify-self: start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid var(--wt-strong-line);
+  border-radius: 4px;
+  background: var(--wt-raised);
+  color: var(--wt-ink);
+}
+.wt-red-tickets-page button:disabled {
+  opacity: 0.6;
+}
+.wt-red-tickets-header,
+.wt-red-tickets-daily,
+.wt-red-tickets-records header,
+.wt-red-tickets-records li > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.wt-red-tickets-header > div,
+.wt-red-tickets-claims {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+.wt-red-tickets-header a {
+  justify-self: start;
+}
+.wt-red-tickets-daily,
+.wt-red-tickets-rewards li,
+.wt-red-tickets-form,
+.wt-red-tickets-invitation,
+.wt-red-tickets-records {
+  padding: clamp(14px, 2.5vw, 22px);
+  background: var(--wt-panel);
+  border: 1px solid var(--wt-strong-line);
+  border-radius: 6px;
+}
+.wt-red-tickets-daily strong,
+.wt-red-tickets-rewards strong {
+  color: var(--wt-red-ticket, #f29b86);
+  font-size: clamp(23px, 3.4vw, 32px);
+}
+.wt-red-tickets-rewards,
+.wt-red-tickets-records ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.wt-red-tickets-rewards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.wt-red-tickets-rewards li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.wt-red-tickets-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 360px);
+  gap: 16px;
+  align-items: start;
+}
+.wt-red-tickets-form,
+.wt-red-tickets-invitation {
+  display: grid;
+  gap: 12px;
+}
+.wt-red-tickets-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 76px;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid var(--wt-strong-line);
+  background: var(--wt-surface);
+  color: var(--wt-ink);
+  font: inherit;
+  font-size: 16px;
+}
+.wt-red-tickets-link {
+  color: var(--wt-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.wt-red-tickets-link:hover {
+  text-decoration-thickness: 2px;
+}
+.wt-red-tickets-invitation figure {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 320px);
+  margin: 2px auto 0;
+}
+.wt-red-tickets-invitation figure a {
+  display: block;
+}
+.wt-red-tickets-invitation figcaption {
+  font-size: 0.85rem;
+}
+.wt-red-tickets-invitation img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.wt-red-tickets-records li {
+  border-top: 1px solid var(--wt-line);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 730px) {
+  .wt-red-tickets-rewards,
+  .wt-red-tickets-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-red-tickets-invitation {
+    grid-row: 1;
+  }
+}

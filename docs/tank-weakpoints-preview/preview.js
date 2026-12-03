@@ -8,6 +8,7 @@ let point = 0;
 let original = false;
 let evidenceId = null;
 const distributionView = "@distribution";
+let captureView = "front";
 let country = "all";
 let rank = "all";
 let green = "all";
@@ -78,7 +79,11 @@ function matchesScope(model) {
 function coverage(model) { return model.greenCoverage || { status: "pending", label: "待补绿区", note: "绿区待核实" }; }
 function localGreen(model) { return typeof LOCAL_GREEN === "object" ? LOCAL_GREEN[model.id] : null; }
 function hasDistributionRegion(view) { return view?.kind === "game-capture" || view?.marked > 0; }
-function hasLocalGreen(model) { return hasDistributionRegion(localGreen(model)); }
+function hasLocalGreen(model) {
+  const capture = localGreen(model);
+  // Armor captures count all known red + green cells; marked alone proves no green region.
+  return hasDistributionRegion(capture) && !(capture.kind === "distribution" && capture.scope === "armor");
+}
 function defaultView(model) {
   const capture = localGreen(model);
   if (hasDistributionRegion(capture)) return distributionView;
@@ -214,10 +219,11 @@ function render() {
   const gameCapture = distribution && local.kind === "game-capture";
   const neutralCapture = distribution && local.kind === "neutral-exterior";
   const recaptured = neutralCapture || (distribution && local.kind === "distribution");
+  const captureImage = local?.views?.find(view => view.view === captureView) || local;
   const region = hasDistributionRegion(distribution);
   const evidence = selectedEvidence(model);
   const exterior = !distribution && !evidence?.imageUrl && !model.imageUrl && !model.rawUrl ? model.vehicleCard.imageFallback : null;
-  $("green-status").textContent = region ? "绿区·局部" : coverage(model).label;
+  $("green-status").textContent = recaptured && local.scope === "armor" ? "防护分布" : region ? "绿区·局部" : coverage(model).label;
   $("green-status").dataset.status = region ? "region" : coverage(model).status;
   $("green-note").textContent = distribution ? "" : coverage(model).note;
   const source = sourceOf(model);
@@ -228,13 +234,17 @@ function render() {
   const armorLayout = model.mainViewKind === "armor-layout";
   const imageViews = $("image-views");
   const views = [...((model.imageUrl || model.rawUrl || !local?.image) ? [{ id: null, label: !model.imageUrl && !model.rawUrl ? "载具外观" : authorDiagram ? "作者防护示意" : protectionPreview ? "单点防护预览" : armorLayout ? "装甲布局" : model.mainViewKind === "protection-analysis" ? "防护分析" : "外观与标注" }] : []), ...(model.protectionEvidence || [])];
-  if (hasDistributionRegion(local) || ["distribution", "neutral-exterior"].includes(local?.kind) || (local && !model.imageUrl && !model.rawUrl)) views.unshift({ id: distributionView, label: ["game-capture", "distribution"].includes(local.kind) ? "防御分布图" : local.marked ? "局部防护" : "正面外观" });
+  if (hasDistributionRegion(local) || ["distribution", "neutral-exterior"].includes(local?.kind) || (local && !model.imageUrl && !model.rawUrl)) {
+    if (local.views?.length) views.unshift(...local.views.map(view => ({ id: distributionView,
+      captureView: view.view, label: view.view === "front" ? "正面" : "斜前方" })));
+    else views.unshift({ id: distributionView, label: ["game-capture", "distribution"].includes(local.kind) ? "防御分布图" : local.marked ? "局部防护" : "正面外观" });
+  }
   imageViews.hidden = views.length < 2;
   imageViews.replaceChildren(...views.map((view) => {
     const button = element("button", view.label);
     button.type = "button";
-    button.setAttribute("aria-pressed", String(view.id === evidenceId));
-    button.addEventListener("click", () => { evidenceId = view.id; point = 0; original = false; render(); });
+    button.setAttribute("aria-pressed", String(view.id === evidenceId && (!view.captureView || view.captureView === captureView)));
+    button.addEventListener("click", () => { evidenceId = view.id; captureView = view.captureView || "front"; point = 0; original = false; render(); });
     return button;
   }));
   $("vehicle-name").replaceChildren(...[roleIcon(model), element("span", model.name)].filter(Boolean));
@@ -287,7 +297,7 @@ function render() {
   const analysisExcerpt = (evidence || model).displayImagePolicy === "analysis-excerpt";
   const rawOnly = !model.imageUrl && !!model.rawUrl;
   const showRaw = !analysisExcerpt && (original || rawOnly);
-  const imageUrl = distribution ? local.image : exterior || evidence?.imageUrl || (showRaw ? model.rawUrl : model.imageUrl);
+  const imageUrl = distribution ? captureImage.image : exterior || evidence?.imageUrl || (showRaw ? model.rawUrl : model.imageUrl);
   image.hidden = !imageUrl;
   $("image-status").hidden = !!imageUrl;
   const fallbacks = evidence?.imageFallbackUrls || (showRaw ? model.rawFallbackUrls : model.imageFallbackUrls)
@@ -321,9 +331,9 @@ function render() {
   image.height = evidence?.sourceDimensions?.[1] || (showRaw ? (model.sourceDimensions?.[1] || 1080) : (model.crop?.[3] || 690));
   $("photo-stage").classList.toggle("vehicle-exterior", Boolean(exterior));
   if (distribution) {
-    image.alt = `${model.name}正面${gameCapture ? "游戏内防御分布图" : local.marked ? "局部防护" : "外观"}`;
-    image.width = local.width;
-    image.height = local.height;
+    image.alt = `${model.name}${captureView === "oblique" ? "斜前方" : "正面"}${gameCapture ? "游戏内防御分布图" : neutralCapture ? "外观" : "防护分布图"}`;
+    image.width = captureImage.width;
+    image.height = captureImage.height;
   } else if (exterior) {
     image.alt = `${model.name}载具外观`;
     image.removeAttribute("width");
@@ -338,7 +348,7 @@ function render() {
   $("evidence-full").textContent = analysisExcerpt ? "打开高清节选 ↗" : "打开高清原帧 ↗";
   if (gameCapture || recaptured) {
     $("evidence-full").textContent = "打开高清图 ↗";
-    $("evidence-full").href = local.image;
+    $("evidence-full").href = captureImage.image;
   } else if (evidence) $("evidence-full").href = evidence.rawUrl || evidence.imageUrl;
   else $("evidence-full").removeAttribute("href");
   const imageDescription = authorDiagram ? "原文章作者防护示意图，保留作者分区、数值和箭头；不是游戏绿色击穿分析或已核验的试射结果。" : armorLayout ? `${showRaw ? "当前为完整高清画面。" : ""}原游戏装甲布局，配色仅区分装甲构件或厚度，不表示可击穿或不可击穿。` : protectionPreview ? `${showRaw ? "当前为完整高清画面。" : ""}${staticSource ? "原帖截图" : "原视频"}单点防护预览，准星与提示仅对应当次位置；不是整片装甲着色或实射结果。` : showRaw ? "当前为完整高清画面。" : model.mainViewKind === "protection-analysis" ? `${staticSource ? "原帖截图" : "原视频"}防护分析，保留游戏原有防护分区。` : model.pins?.length ? "金色编号为讲解标注。" : "来源载具外观。";
@@ -346,7 +356,10 @@ function render() {
   const analysisConditions = authorDiagram || armorLayout ? "" : protectionPreview ? "该点条件见来源测试。" : "防护分析颜色对应当时的弹种与视角，条件见来源测试。";
   $("figure-caption").textContent = evidence ? evidence.caption : imageUrl ? `画面：${source.author || "来源见下方"} / 《战争雷霆》。${imageDescription}${versionDescription}${analysisConditions}${["unknown", "in-progress", "incomplete"].includes(model.distributionCompletionStatus) && model.mainViewNote ? ` ${model.mainViewNote}` : ""}` : "图像资料待补充，不以其他车型画面代替。";
   if (distribution) {
-    if (region) {
+    if (neutralCapture) $("figure-caption").textContent = `${captureView === "oblique" ? "斜前方" : "正面"}外观，无防护着色。`;
+    else if (recaptured && local.views?.length) {
+      $("figure-caption").textContent = `红色：不可穿；绿色：可穿；黄色：接近阈值；未着色：未知。${local.attacker.name} / ${local.ammo.name} · ${local.ammo.distanceM} 米。两视图按同一固定正面射击条件着色，斜前方仅改变观察角度。`;
+    } else if (region) {
       const swatch = element("span", undefined, "distribution-swatch");
       swatch.setAttribute("aria-hidden", "true");
       $("figure-caption").replaceChildren(swatch, element("strong", gameCapture ? "绿色：游戏判为有效的区域" : "绿色：示例可穿区域"), " · ", `${local.attacker.name} / ${local.ammo.name} · ${local.ammo.distanceM} 米 · 正面。未着色区域不表示无法击穿。`);
@@ -392,7 +405,7 @@ function render() {
   $("sources").replaceChildren(...records);
   renderPoint();
 }
-function select(index) { selected = index; point = 0; original = false; evidenceId = defaultView(SAMPLE.models[index]); render(); }
+function select(index) { selected = index; point = 0; original = false; captureView = "front"; evidenceId = defaultView(SAMPLE.models[index]); render(); }
 function updateList(preferredId) {
   const visible = SAMPLE.models.filter(matches);
   for (const id of ["study", "source-section"]) $(id).hidden = !visible.length;
@@ -406,7 +419,7 @@ function updateList(preferredId) {
     if (next) select(nextIndex);
     else { selected = -1; clearTimeout(imageLoadTimer); ++imageLoadGeneration; }
   }
-  vehicleSelect.setOptions(visible.map((model) => ({ value: model.id, roleIconKey: model.roleIconKey, roleLabel: model.roleLabel, label: model.name, greenCoverage: hasLocalGreen(model) ? { status: "region", label: "有分布图" } : coverage(model) })));
+  vehicleSelect.setOptions(visible.map((model) => ({ value: model.id, roleIconKey: model.roleIconKey, roleLabel: model.roleLabel, label: model.name, greenCoverage: hasDistributionRegion(localGreen(model)) ? { status: "region", label: "有分布图" } : coverage(model) })));
   filterSelects.forEach((control) => control.sync());
   renderMissing();
 }

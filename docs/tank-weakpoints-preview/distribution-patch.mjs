@@ -103,6 +103,32 @@ export function distributionPatch(values, width, height) {
   return { mask, marked, patches: seeds.length };
 }
 
+// Gallery framing for the two Challenger 2 variants sharing this exact frontal
+// sample. Keep the green that the ray grid reports on the lower front plate;
+// leave turrets, optics and running gear in their original texture.
+function challengerFrontPatch(values, width) {
+  const lower = { left: 81, right: 176, top: 124, bottom: 150 };
+  const mask = new Uint8Array(values.length);
+  let marked = 0;
+  {
+    const { left, right, top, bottom } = lower;
+    for (let y = top; y < bottom; y++) {
+      const inset = Math.round((y - top) * 9 / (bottom - top));
+      for (let x = left + inset; x < right - inset; x++) {
+        const index = y * width + x;
+        if (values[index] !== 1) continue;
+        // Ignore one-sample islands without changing any stopped/unknown ray.
+        if ([index - 1, index + 1, index - width, index + width].filter(i => values[i] === 1).length < 2) continue;
+        const edge = Math.min((x - left - inset + 1) / 4, (right - inset - x) / 4,
+          (y - top + 1) / 3, (bottom - y) / 3, 1);
+        mask[index] = Math.round(edge * 255);
+        marked++;
+      }
+    }
+  }
+  return { mask, marked, precise88A: false, lower, lighting: "daylight" };
+}
+
 // This window was checked against the visible hull of the exact 88A source raster.
 // Pixels retain their source verdict; the window adds no new simulation results.
 export function distributionPortraitMask(record, values) {
@@ -117,6 +143,10 @@ export function distributionPortraitMask(record, values) {
     });
     // Exact-sample diagnostic: don't promote unknown/stopped pixels or invent a box around a part.
     return { mask, marked, precise88A, lower: null };
+  }
+  if (width === 256 && height === 192 && /^uk_challenger_ii(?:_yt_cup_2019)?$/.test(record.modelId) &&
+      record.imageSHA256 === "022525562eb272fb37704be3a2da66ac67d304f3f03b4eb36f4e9e1b913039f1") {
+    return challengerFrontPatch(values, width);
   }
   const result = distributionPatch(values, width, height);
   if (!precise88A || width !== 256 || height !== 192 ||

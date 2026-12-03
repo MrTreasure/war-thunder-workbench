@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { buildTungstenPenetrationTable } from '../../previews/protection-result/ballistics.mjs';
 import { compileSlopePreset, compileRicochetPreset } from '../../previews/protection-result/slope.mjs';
 import { selectTracePattern } from '../../previews/protection-result/trace-pattern.mjs';
+import { compileShellDamage, compileFragmentPreview } from './compile-damage-parameters.mjs';
 const archive = process.env.WT_AMMO_ARCHIVE ?? 'artifacts/private-native-browser/aces.vromfs.bin';
 const cli = process.env.WT_UNPACK ?? 'wt-unpack';
 const cache = new Map();
@@ -18,7 +19,13 @@ const read = async p => JSON.parse(await readFile(p,'utf8'));
 const catalog = await read('data/protection-attackers.json');
 const details = await read('data/vehicle-details.json');
 const display = await read('data/ground-combat-display.json');
+const archiveBytes = await readFile(archive);
+const archiveSha256 = createHash('sha256').update(archiveBytes).digest('hex');
+const manifest = await read('artifacts/private-native-browser/cdn-files.json');
+const pinnedArchive = manifest.files.find(f => f.path === 'aces.vromfs.bin');
+if (archiveBytes.length !== pinnedArchive.size || createHash('sha1').update(archiveBytes).digest('hex') !== pinnedArchive.sha1) throw Error('Ammunition archive does not match official manifest');
 const damage = extract('config/damagemodel.blk');
+const damageModelSha256 = createHash('sha256').update(JSON.stringify(damage)).digest('hex');
 const slopes = extract('gamedata/damage_model/slope_effect.blk');
 const normalize = s => s.toLowerCase().replace(/^\d+[_.]?\d*mm[_ ]*/, '').replace(/[^a-z0-9]/g,'');
 const compile = (fn, value) => { try { return value ? fn(value) : null; } catch { return null; } };
@@ -60,7 +67,9 @@ for (const vehicle of catalog.vehicles) {
         compiledSlope: compile(compileSlopePreset, b.ballistics?.slopeEffect?.table ?? slopes[b.slopeEffectPreset]),
         compiledRicochet:compile(compileRicochetPreset, damage.ricochetPresets[b.ricochetPreset]),
         compiledTracePattern:selectTracePattern(b.damageCaliber ?? b.caliber,b.tracePattern,Object.values(damage.traceStrategy)),
-        fragmentPreview:null,source:{path,preset:exact.preset},nativeParameters:{bulletName:b.bulletName,bulletType:b.bulletType,kinetic:b.damage?.kinetic,explosiveType:b.explosiveType,explosiveMass:b.explosiveMass,fuseDelayDist:b.fuseDelayDist,explodeTreshold:b.explodeTreshold,cumulativeDamage:b.cumulativeDamage}};
+        caliber:b.caliber,fragmentPreview:null,source:{path,preset:exact.preset},nativeParameters:{bulletName:b.bulletName,bulletType:b.bulletType,kinetic:b.damage?.kinetic,explosiveType:b.explosiveType,explosiveMass:b.explosiveMass,fuseDelayDist:b.fuseDelayDist,explodeTreshold:b.explodeTreshold,cumulativeDamage:b.cumulativeDamage}};
+      shell.damageModel = compileShellDamage(b, damage, {archiveSha256,damageModelSha256,path,preset:exact.preset});
+      shell.fragmentPreview = compileFragmentPreview(shell.damageModel);
       if (!shell.penetrationTable.length && b.damage?.kinetic?.lanzOdermattMaterial==='tungsten' && shell.ballisticModel==='DEFAULT') {
         shell.penetrationTable=buildTungstenPenetrationTable({...shell,workingLengthMm:b.damage.kinetic.lanzOdermattWorkingLength,densityKgM3:b.damage.kinetic.lanzOdermattDensity,damageCaliberMm:Math.fround(shell.damageCaliber*1000)},damage.penetrationDistances.dist);
       }
@@ -79,10 +88,16 @@ for (const vehicle of catalog.vehicles) {
       if (kinetic && shell.penetrationTable.length && shell.compiledSlope) {
         engineId=id; support='kinetic-path-only'; shells.set(id,shell);
       }
-      vehicle.shells.push({...item,type:display.shellTypes[item.type] ?? item.type,rawType:item.type,id:`${wiki.id}:${item.id}`,weapon:wiki.name,engineId,support,nativeId:b.bulletName,nativeParameters:{bulletType:b.bulletType,speed:b.speed,mass:b.mass,caliber:b.caliber,explosiveType:b.explosiveType,explosiveMass:b.explosiveMass,fuseDelayDist:b.fuseDelayDist,explodeTreshold:b.explodeTreshold,cumulativeDamage:b.cumulativeDamage}});
+      vehicle.shells.push({...item,type:display.shellTypes[item.type] ?? item.type,rawType:item.type,id:`${wiki.id}:${item.id}`,weapon:wiki.name,engineId,support,nativeId:b.bulletName,damageSupport:engineId ? shell.damageModel.mechanism : 'unsupported',damageMissing:shell.damageModel.missing,nativeParameters:{bulletType:b.bulletType,speed:b.speed,mass:b.mass,caliber:b.caliber,explosiveType:b.explosiveType,explosiveMass:b.explosiveMass,fuseDelayDist:b.fuseDelayDist,explodeTreshold:b.explodeTreshold,cumulativeDamage:b.cumulativeDamage}});
     } else vehicle.shells.push({...item,type:display.shellTypes[item.type] ?? item.type,rawType:item.type,id:`${wiki.id}:${item.id}`,weapon:wiki.name,engineId,support});
   }
 }
-await writeFile('data/protection-ammunition.json',JSON.stringify({schema:1,archiveSha256:createHash('sha256').update(await readFile(archive)).digest('hex'),shells:[...shells.values()]},null,2)+'\n');
+await writeFile('data/protection-ammunition.json',JSON.stringify({schema:1,archiveSha256,damageModelSha256,shells:[...shells.values()]},null,2)+'\n');
 await writeFile('data/protection-attackers.json',JSON.stringify(catalog,null,2)+'\n');
-console.log(JSON.stringify({vehicles:catalog.vehicles.length,computed:shells.size,failures},null,2));
+const coverage = {mechanisms:{},missing:{},fragmentPresets:{}};
+for (const s of shells.values()) {
+  const m=s.damageModel; coverage.mechanisms[m.mechanism]=(coverage.mechanisms[m.mechanism]??0)+1;
+  for (const key of m.missing) coverage.missing[key]=(coverage.missing[key]??0)+1;
+  if(m.fragments) coverage.fragmentPresets[m.fragments.preset]=(coverage.fragmentPresets[m.fragments.preset]??0)+1;
+}
+console.log(JSON.stringify({archiveSha256,damageModelSha256,coverage,vehicles:catalog.vehicles.length,computed:shells.size,failures},null,2));

@@ -32,7 +32,31 @@ export function applyValuationPriceReferences(catalog, references) {
         (unit.pack?.status === "priced" && unit.pack.regularAmountCents > 0))
     )
       continue;
-    if (channel === "ge") {
+    if (channel === "research") {
+      const config = reference.researchConfig;
+      if (
+        !Number.isSafeInteger(reference.rp) ||
+        reference.rp <= 0 ||
+        !config ||
+        config.field !== `${id}.reqExp` ||
+        !/^[a-f0-9]{64}$/.test(config.sha256) ||
+        !/^https:\/\/raw\.githubusercontent\.com\/gszabi99\/War-Thunder-Datamine\/[a-f0-9]{40}\/char\.vromfs\.bin_u\/config\/wpcost\.blkx$/.test(config.source)
+      )
+        throw new Error(`Invalid historical research price: ${id}`);
+      if (
+        unit.market ||
+        unit.store ||
+        (unit.side === "research" && Number.isSafeInteger(unit.rp) && unit.rp >= 0)
+      )
+        continue;
+      Object.assign(unit, {
+        side: "research",
+        parent: null,
+        rp: reference.rp,
+        rpSource: source,
+        rpCheckedAt: checkedAt,
+      });
+    } else if (channel === "ge") {
       if (!Number.isSafeInteger(reference.ge) || reference.ge <= 0)
         throw new Error(`Invalid historical GE price: ${id}`);
       Object.assign(unit, {

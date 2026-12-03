@@ -13,6 +13,7 @@ import {
   resolveMaterial,
   materialForDamageType,
 } from "../../previews/protection-result/materials.mjs";
+import { compileShellDamage, compileFragmentPreview, augmentTargetDamage } from "./compile-damage-parameters.mjs";
 const directory = process.argv[2];
 if (!directory) throw Error("Usage: node scripts/protection/prepare.mjs <private directory>");
 const read = async (name) => JSON.parse(await readFile(join(directory, name), "utf8"));
@@ -129,17 +130,9 @@ const shells = Object.entries(weapon)
     damageCaliber: bullet.damageCaliber ?? bullet.caliber,
     tracePattern: bullet.tracePattern ?? null,
     Cx: bullet.Cx,
-    fragmentPreview: damageModel.secondaryShatters[bullet.secondaryShattersPreset]
-      ? {
-          preset: bullet.secondaryShattersPreset,
-          basis: "source-preset-geometric-illustration",
-          sourcePath: `damageModel/secondaryShatters/${bullet.secondaryShattersPreset}`,
-          sections: Object.entries(damageModel.secondaryShatters[bullet.secondaryShattersPreset])
-            .filter(([key, value]) => key.startsWith("section") && Number.isInteger(value.shatter?.count))
-            .map(([, value]) => value),
-          nativeDamageVerified: false,
-        }
-      : null,
+    caliber: bullet.caliber,
+    damageModel: compileShellDamage(bullet, damageModel, {path:"weapon.json",preset,sources:audit.sources}),
+    fragmentPreview: compileFragmentPreview(compileShellDamage(bullet, damageModel)),
   }));
 if (new Set(shells.map((shell) => shell.id)).size !== shells.length)
   throw Error("Duplicate selectable ammunition identity");
@@ -209,7 +202,7 @@ const payload = {
 };
 await writeFile(
   process.argv[3] ?? join(directory, "browser-data.json"),
-  JSON.stringify(payload) + "\n",
+  JSON.stringify(augmentTargetDamage(payload, unit, damageModel, damageTypes)) + "\n",
 );
 console.log(
   `${collision.nodes.length} nodes; ${Object.keys(parts).length} mapped parts; ${shells.length} rounds`,

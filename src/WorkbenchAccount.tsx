@@ -1,3 +1,4 @@
+import { isRegisteredMapPreview } from "./map-preview-location";
 import { appBasePath, pathLocale } from "./i18n/urls";
 import { t, getLocale } from "./i18n/core";
 import { useLocale } from "./i18n/react";
@@ -348,6 +349,7 @@ export function WorkbenchAccountProvider({
     const challenge = await loginChallenge();
     const returnUrl = new URL(appBasePath(window.location.pathname), window.location.origin);
     returnUrl.searchParams.set("lang", getLocale());
+    if (isRegisteredMapPreview()) returnUrl.searchParams.set("mapLayers", "1");
     const intent = {
       verifier: challenge.verifier,
       state: challenge.state,

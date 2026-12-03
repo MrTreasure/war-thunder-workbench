@@ -66,3 +66,24 @@ test("88A lower-front emphasis is scoped to the verified raster and never colors
     assert.deepEqual(unchanged.mask, baseline.mask);
   }
 });
+
+
+test("Challenger 2 gallery keeps the continuous lower-plate rays and excludes running gear", () => {
+  const width = 256, height = 192;
+  const values = new Uint8Array(width * height).fill(1);
+  const stopped = 136 * width + 118;
+  const unknown = stopped + 1;
+  values[stopped] = 2;
+  values[unknown] = 3;
+  const record = { modelId: "uk_challenger_ii", sampling: { width, height },
+    imageSHA256: "022525562eb272fb37704be3a2da66ac67d304f3f03b4eb36f4e9e1b913039f1" };
+  const { mask, marked, lighting } = distributionPortraitMask(record, values);
+  assert.equal(lighting, "daylight");
+  assert.equal(mask[136 * width + 130], 255);
+  assert.equal(mask[136 * width + 50], 0);
+  assert.equal(mask[136 * width + 210], 0);
+  assert.equal(mask[stopped], 0);
+  assert.equal(mask[unknown], 0);
+  assert.equal(marked, mask.filter(Boolean).length);
+  assert.equal(distributionPortraitMask({ ...record, imageSHA256: "0".repeat(64) }, values).lighting, undefined);
+});
