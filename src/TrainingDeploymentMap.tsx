@@ -78,6 +78,7 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
           {overview ? "查看地面战区" : "查看机场与全景"}
         </GameButton>
       </div>
+      <p className="wt-cas-map-note">双方各16辆 · 每车额外复活2次 · 坦克45秒／防空90秒</p>
       <div className="wt-training-map-filters">
         {[
           ["friendly", "友军"],

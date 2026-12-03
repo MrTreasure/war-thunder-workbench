@@ -105,3 +105,17 @@ test('movement diagnostic sends direct area commands to all thirty main tanks wi
   }
   assert.notEqual(value(child(child(root, 'mission_settings'), 'mission'), 'name'), value(child(child(build(false), 'mission_settings'), 'mission'), 'name'));
 });
+
+test('AI reinforcements preserve 16 slots and elimination waits for every finite life', () => {
+  const root = build(false), triggers = child(root, 'triggers');
+  for (const [team, letter] of [[1, 'a'], [2, 'b']]) {
+    const conditions = child(child(triggers, `eliminated_${letter}`), 'conditions').children;
+    assert.equal(conditions.length, 1);
+    assert.equal(value(conditions[0], 'var_value'), `ai_respawn_team${team}_exhausted`);
+    assert.equal(value(conditions[0], 'value'), 16);
+  }
+  assert.equal(value(child(triggers, 'ai_respawn_tick'), 'is_enabled'), true);
+  const respawns = triggers.children.flatMap(trigger => child(trigger, 'actions')?.children || []).filter(action => action.name === 'unitRespawn' && value(action, 'object') !== 'player_1');
+  assert.equal(respawns.length, 32);
+  assert.equal(new Set(respawns.map(action => value(action, 'object'))).size, 32);
+});

@@ -1,3 +1,4 @@
+import { compileAiRespawns } from './ai-respawns.mjs';
 import { createMission } from './mission.mjs';
 import { block as b, field, int as i, matrix, text as t, real as r, bool as yes, child, value } from './blk.mjs';
 import players from '../../data/cas-local-player-presets.json' with { type: 'json' };
@@ -27,7 +28,7 @@ export function createLocalMission(scene, configs, difficulty = 'standard', diag
   assign(mission, t('locName', diagnostic ? '日本CAS · 地面移动诊断 · 苏-30MKK' : `日本CAS · 训练与返场 · ${aircraft.label} · ${result.manifest.preset.label}`));
   assign(mission, t('locDesc', diagnostic
     ? '移动诊断：两军主战坦克直接向B点移动。此任务用于核对原生移动动作，不运行分组战术状态机。玩家携带6枚Kh-29TD。'
-    : '使用空地导弹支援友军推进并规避防空。双方各16辆地面载具，含防空。友军机场位于战区南侧约13.5千米，可返场降落。坦克连续独占B点120秒或歼灭敌方全部地面载具获胜。'));
+    : '使用空地导弹支援友军推进并规避防空。双方各16辆地面载具，含防空。友军机场位于战区南侧约13.5千米，可返场降落。坦克连续独占B点120秒或耗尽敌方全部地面复活次数获胜。坦克45秒、防空90秒后从原出生点复活，每车额外2次。'));
   settings.children = settings.children.filter(item => item.name !== 'player_teamB');
   units.children = units.children.filter(unit => value(unit, 'name') !== 'player_2');
   if (value(mission, 'level') !== airfields.level) throw Error('Airfield belongs to another terrain');
@@ -86,6 +87,16 @@ export function createLocalMission(scene, configs, difficulty = 'standard', diag
     const actions = child(child(triggers, name), 'actions');
     actions.children = actions.children.map(action => action.name === 'missionFailed' ? b('missionFailed') : action);
   }
+  const replacements = diagnostic ? null : compileAiRespawns(result.manifest.groundUnits, result.manifest.defenseUnits);
+  if (replacements) {
+    child(root, 'areas').children.push(...replacements.areas);
+    child(root, 'variables').children.push(...replacements.variables);
+    triggers.children.push(...replacements.triggers);
+    for (const [team, letter] of [[1, 'a'], [2, 'b']]) {
+      const eliminated = child(triggers, `eliminated_${letter}`);
+      child(eliminated, 'conditions').children = [b('varCompareInt', [t('var_value', replacements.exhaustedVarsByTeam[team]), i('value', 16), t('comparasion_func', 'equal')])];
+    }
+  }
   if (diagnostic) {
     for (const trigger of triggers.children.filter(item => item.children && item.name !== 'initialize')) assign(trigger, yes('is_enabled', false));
     triggers.children.push(once('local_direct_movement_check', [
@@ -101,7 +112,7 @@ export function createLocalMission(scene, configs, difficulty = 'standard', diag
   }
   triggers.children.push(retry, scan, exhausted);
   return { ...result, manifest: { ...result.manifest, missionId: id, localPlayer: aircraftId, weapons: aircraft.weapons,
-    armament: aircraft.armament, diagnostic, airfield: { unit: home.name, unitClass: home.unit_class, position: home.tm[3], runwayLengthM: Math.hypot(...airfields.runway.start.map((n, axis) => n - airfields.runway.end[axis])), services: 'Native dynamic airfield definition; landing, repair, rearm and refuel require client verification.' }, playerSelection: 'fixed owned aircraft / local user mission',
+    armament: aircraft.armament, diagnostic, aiRespawns: replacements?.metadata, airfield: { unit: home.name, unitClass: home.unit_class, position: home.tm[3], runwayLengthM: Math.hypot(...airfields.runway.start.map((n, axis) => n - airfields.runway.end[axis])), services: 'Native dynamic airfield definition; landing, repair, rearm and refuel require client verification.' }, playerSelection: 'fixed owned aircraft / local user mission',
     dateLocalizationKey: `missions/${id}/date`, validation: 'Structural and native-source checks only; movement and payload require client acceptance.' } };
 }
 
