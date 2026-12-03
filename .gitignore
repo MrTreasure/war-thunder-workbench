@@ -58,3 +58,9 @@ AGENT.md
 # Downloaded official replay archives and provenance stay private on the NAS.
 /artifacts/private-replay-archive/
 *.wrpl
+
+# Exclude worktree metadata and documentation images from QMuse source uploads.
+# Existing tracked documentation remains available in Git.
+/.git
+/docs/screenshots/
+/docs/readme-preview.png
