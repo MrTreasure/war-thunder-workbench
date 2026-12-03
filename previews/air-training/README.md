@@ -37,7 +37,7 @@ A队首名实际在空真人开始计时；连续5秒无真人在空结束练习
 --stage
 ```
 
-默认读取私有 `air-build/output/build-manifest.json`，校验所有BLK字节、SHA-256与同名 `.blk.txt` 一致性，生成三份哈希TXT与一个哈希ZIP至相邻 `public-files/`。`public-files-manifest.json`、`zip-validation.json` 留在私有构建目录。README模板的 `{{MISSION_URL:introduction}}` 等占位符只替换输出，不改源模板。
+默认读取私有 `air-build/output/build-manifest.json`，校验所有BLK字节、SHA-256与同名 `.blk.txt` 一致性，生成三份 `任务名.<SHA256前16位>.blk` 原始任务与一个哈希ZIP至相邻 `public-files/`。`public-files-manifest.json`、`zip-validation.json` 留在私有构建目录。README模板的 `{{MISSION_URL:introduction}}` 等占位符只替换输出，不改源模板。
 
 ZIP只包含一个目录、三份BLK和中文README。条目排序与时间戳固定，目录0755、文件0644，不继承NAS权限。必须由UID1000在 `/dev/shm` 使用实际unzip解压并读回全部文件、核对哈希和权限；只跑 `unzip -t` 不算通过。构建时间不会写入ZIP。
 

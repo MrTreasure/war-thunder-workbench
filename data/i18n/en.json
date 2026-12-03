@@ -4916,8 +4916,8 @@
   "秒后": "seconds later",
   "任务完整URL": "Full mission URL",
   "下载三难度任务 ZIP": "Download all three difficulties ZIP",
-  "已复制，可到游戏内粘贴。": "Copied. Paste it in game.",
-  "自动复制未成功，请选中上方完整URL手动复制。": "Automatic copying failed. Select and copy the full URL above manually.",
+  "已复制，可到游戏内粘贴。": "Copied. Paste it in the game.",
+  "自动复制未成功，请选中上方完整URL手动复制。": "Copy failed. Select the full URL above and copy it manually.",
   "这是使用机库自选飞机的URL房间任务。ZIP内为BLK任务文件；TXT直链与对应BLK内容相同，客户端兼容待试用。": "This URL room mission lets you choose aircraft from your hangar. The ZIP contains BLK mission files; each direct TXT link has the same content as its BLK file. Client compatibility still needs testing.",
   "档 AI策略": "AI policy level",
   "三组计划投入时间": "Planned deployment times for three groups",
@@ -5074,5 +5074,16 @@
   "F/A-18C 早期型": "F/A-18C Early",
   "▄苏-30MK2 AMV": "▄Su-30MK2 AMV",
   "␗苏-30MKK": "␗Su-30MKK",
-  "金币载具": "GE premium vehicle"
+  "金币载具": "GE premium vehicle",
+  "正在确认登录状态…": "Checking sign-in status…",
+  "登录后获取任务链接": "Sign in to get mission links",
+  "训练任务资源无效。": "Invalid training mission resource.",
+  "任务链接签发失败，请重试。": "Could not issue mission links. Please retry.",
+  "重试获取链接": "Retry getting links",
+  "正在获取任务链接…": "Getting mission links…",
+  "下载任务 ZIP": "Download mission ZIP",
+  "链接包含当前账号ID，请勿当作匿名链接。": "The links contain your account ID and are not anonymous.",
+  "训练链接签发结果无效。": "Invalid training link response.",
+  "训练链接资源不匹配。": "Training link resource mismatch.",
+  "训练链接校验失败。": "Training link validation failed."
 }

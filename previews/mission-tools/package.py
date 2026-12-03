@@ -144,7 +144,7 @@ def stage(args, output, catalog, manifest, manifest_sha):
     receipt = read_json(parent / 'zip-validation.json')
     require(published['buildManifestSha256'] == manifest_sha, 'Build changed since package validation')
     require(receipt['buildManifestSha256'] == manifest_sha and receipt['contentsVerified'] is True and receipt['extractedAsUID'] == 1000, 'Missing ordinary-user verification')
-    expected = {c['file'] + '.' + c['sha256'][:16] + '.txt': c for c in manifest['candidates']}
+    expected = {c['file'].removesuffix('.blk') + '.' + c['sha256'][:16] + '.blk': c for c in manifest['candidates']}
     zip_name = receipt['file']
     require(re.fullmatch(re.escape(args.archive_stem) + r'\.[a-f0-9]{16}\.zip', zip_name), 'Invalid ZIP filename')
     require(zip_name == args.archive_stem + '.' + receipt['sha256'][:16] + '.zip', 'ZIP digest name mismatch')
@@ -154,7 +154,7 @@ def stage(args, output, catalog, manifest, manifest_sha):
     require({task['url'] for task in catalog['tasks']} | {catalog['zipURL']} == {args.public_prefix + name for name in expected}, 'Catalog/manifest URLs differ')
     for task in catalog['tasks']:
         candidate = next(c for c in manifest['candidates'] if c['difficulty'] == task['id'])
-        require(task['url'] == args.public_prefix + candidate['file'] + '.' + candidate['sha256'][:16] + '.txt', 'Task URL identity mismatch')
+        require(task['url'] == args.public_prefix + candidate['file'].removesuffix('.blk') + '.' + candidate['sha256'][:16] + '.blk', 'Task URL identity mismatch')
     destination = STAGE_ROOT / args.public_prefix[len(HOST_PREFIX):].rstrip('/')
     require(not destination.is_symlink(), 'Symlink stage directory')
     bodies = []
@@ -195,7 +195,7 @@ def main(defaults=None, render_context=None):
         require(sha(body) == candidate['sha256'] and len(body) == candidate['bytes'], 'BLK byte check failed')
         txt = output / (candidate['file'] + '.txt')
         require(not txt.is_symlink() and txt.read_bytes() == body, 'BLK/TXT bytes differ')
-        filename = candidate['file'] + '.' + candidate['sha256'][:16] + '.txt'
+        filename = candidate['file'].removesuffix('.blk') + '.' + candidate['sha256'][:16] + '.blk'
         task = next(t for t in catalog['tasks'] if t['id'] == candidate['difficulty'])
         task['url'] = args.public_prefix + filename
         context['MISSION_URL:' + task['id']] = task['url']
@@ -218,7 +218,11 @@ def main(defaults=None, render_context=None):
     require(not public.is_symlink(), 'Symlink public staging directory')
     public.mkdir(parents=True, exist_ok=True)
     public.chmod(0o755)
-    allowed = r'(?:' + '|'.join(re.escape(c['file']) for c in candidates) + r')\.[a-f0-9]{16}\.txt|' + re.escape(args.archive_stem) + r'\.[a-f0-9]{16}\.zip'
+    legacy_names = '|'.join(re.escape(c['file']) for c in candidates)
+    mission_stems = '|'.join(re.escape(c['file'].removesuffix('.blk')) for c in candidates)
+    allowed = (r'(?:' + legacy_names + r')\.[a-f0-9]{16}\.txt|'
+               r'(?:' + mission_stems + r')\.[a-f0-9]{16}\.blk|'
+               + re.escape(args.archive_stem) + r'\.[a-f0-9]{16}\.zip')
     for path in public.iterdir():
         require(path.is_file() and not path.is_symlink() and re.fullmatch(allowed, path.name), 'Unexpected public staging input')
     for item in files:

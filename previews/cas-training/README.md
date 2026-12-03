@@ -19,7 +19,7 @@ python3 previews/cas-training/package.py
 
 可选前两个参数为场景JSON和输出目录。研究阶段的私有 `map-plan.json` 可作为覆盖输入，生成器会先核对其固定版本原生区域来源摘要，再取锚点；生成器不读取玩家昵称、游戏UID或原始录像。
 
-每个任务同时输出 `.blk` 和相同字节的本地 `.blk.txt`。公开原始任务直链使用 `任务名.blk.<内容哈希>.txt`；ZIP只打包三份BLK和 `README-zh-CN.txt`。package.py 校验构建哈希后打包，显式设置ZIP权限并以普通用户在tmpfs解压读回，更新内容寻址任务URL与工作台数据；它只生成发布输入，不自行上传，不打包录像或研究证据。
+每个任务同时输出 `.blk` 和相同字节的本地 `.blk.txt`。公开原始任务直链使用 `任务名.<内容哈希>.blk`；ZIP只打包三份BLK和 `README-zh-CN.txt`。package.py 校验构建哈希后打包，显式设置ZIP权限并以普通用户在tmpfs解压读回，更新内容寻址任务URL与工作台数据；它只生成发布输入，不自行上传，不打包录像或研究证据。
 
 ## 设计规则
 
@@ -45,11 +45,11 @@ python3 previews/cas-training/package.py
 
 复制所需难度的原始任务URL → 自定义战斗 → 创建房间 → 通过URL添加任务。选择历史模式，允许空队伍，关闭房间自动添加的机器人；任务自身已有AI。放开所需科技树/等级，加入A队星形一方，选择空中出生。
 
-- 入门：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.10123a1c715d1eff.txt`
-- 标准：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.c2251ae4ee9bda6d.txt`
-- 压力：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.244cc8c89e211c31.txt`
+- 入门：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.10123a1c715d1eff.blk`
+- 标准：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.c2251ae4ee9bda6d.blk`
+- 压力：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.244cc8c89e211c31.blk`
 
-只有客户端确认通过后，才可声称机库选择、出生、寻路、实际交火、雷达/制导和占领胜负运行正常。`.txt`直链内容等同BLK，但当前游戏对该扩展和托管响应的兼容仍待验证。ZIP中的BLK仍是同一个URL房间任务，不是固定机型本地单人版。
+只有客户端确认通过后，才可声称机库选择、出生、寻路、实际交火、雷达/制导和占领胜负运行正常。公开直链直接返回原始BLK，与ZIP中的对应任务字节一致；当前客户端加载与托管响应仍待试用。ZIP中的BLK仍是同一个URL房间任务，不是固定机型本地单人版。
 
 ## GitHub算法借鉴
 

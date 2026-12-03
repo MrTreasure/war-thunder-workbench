@@ -25,24 +25,21 @@ AI策略设计：
 GitHub参考：OpenRA/OpenRA、libgdx/gdx-ai、BehaviorTree/BehaviorTree.CPP。
 
 启动方式：
-1. 复制下方所需难度的完整原始任务URL。
+1. 登录工作台地图详情，选择所需难度，复制当前账号任务URL。
 2. 游戏内进入 自定义战斗 > 创建房间 > 通过 URL 加载任务 > 添加任务。
 3. 选择历史模式、允许空队伍；关闭房间自动添加机器人。任务自带地面AI。
 4. 放开所需国家、等级和飞机类型；加入A队/星形一方，选择空中出生。
 5. 在机库准备或选择自己的合法挂载。推荐机型不是强制白名单。
 
-入门任务URL：
-https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.10123a1c715d1eff.txt
+任务链接获取：
+登录工作台地图详情，选择入门、标准或压力，再复制当前账号任务URL：
+https://wt.app.qmuse.pub/#/training/cas/japan
+国际站：https://wt.mrtreasure.cc/#/training/cas/japan
+个人链接由后端按当前登录账号签发，请完整复制页面提供的URL，不自行修改参数。
 
-标准任务URL：
-https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.c2251ae4ee9bda6d.txt
-
-压力任务URL：
-https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.244cc8c89e211c31.txt
-
-ZIP内含三份BLK游戏任务和本说明。任务文件本身是BLK；以上TXT直链与对应BLK内容字节相同。
-若自己托管包中的BLK，请提供可公开直接读取文件正文的HTTPS地址，不要填网页分享地址。
-当前客户端对TXT直链扩展和托管响应的兼容尚待试用。
+ZIP内含三份BLK游戏任务和本说明。本地BLK可保留使用；静态包本身不能记录实际参战。
+个人任务URL的读取记录也不等于游戏已开房、成功出击或完成训练。
+当前客户端加载任务及托管响应尚待试用。
 发起URL任务房间需具备官方规定的账号资格：
 https://wiki.warthunder.com/cdk/launch_custom_mission
 

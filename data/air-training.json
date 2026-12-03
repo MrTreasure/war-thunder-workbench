@@ -10,22 +10,22 @@
       "id": "introduction",
       "label": "教学",
       "description": "单敌机，较长准备时间，熟悉接敌与脱离。",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-introduction.blk.9528ccee13bcf9af.txt"
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-introduction.9528ccee13bcf9af.blk"
     },
     {
       "id": "standard",
       "label": "标准",
       "description": "单敌机，较早允许交战，练习攻击与防御转换。",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-standard.blk.5f8481af85073196.txt"
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-standard.5f8481af85073196.blk"
     },
     {
       "id": "pressure",
       "label": "压力",
       "description": "双敌机错时交战，练习多方向威胁下的生存。",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-pressure.blk.2292482f5365f84d.txt"
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-pressure.2292482f5365f84d.blk"
     }
   ],
-  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-training.6defa6c7777dc992.zip",
+  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-training.98719529321d3eb2.zip",
   "eligibilityURL": "https://wiki.warthunder.com/cdk/launch_custom_mission",
   "opponent": {
     "unitClass": "su_30sm2",

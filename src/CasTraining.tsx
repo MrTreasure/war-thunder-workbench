@@ -1,10 +1,10 @@
 import { useLocale } from "./i18n/react";
 import { t } from "./i18n/core";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import training from "../data/cas-training.json";
 import aiPolicies from "../data/cas-ai-policies.json";
-import { GameButton, GameLinkButton } from "./components/GameButton";
+import { TrainingMissionLinks } from "./components/TrainingMissionLinks";
 import { Route as DetailRoute } from "./routes/_workbench.training_.$mode.$mapId";
 import { TrainingAircraft } from "./TrainingAircraft";
 import "./cas-training.css";
@@ -36,25 +36,8 @@ export function CasTraining() {
 
 function CasTrainingDetail() {
   const [difficulty, setDifficulty] = useState(training.defaultDifficulty);
-  const [copyResult, setCopyResult] = useState<{ url: string; copied: boolean } | null>(null);
-  const urlInput = useRef<HTMLInputElement>(null);
   const task = training.tasks.find((item) => item.id === difficulty) ?? training.tasks[0];
-  const currentCopy = copyResult?.url === task.url ? copyResult : null;
   const policy = Object.entries(aiPolicies.profiles).find(([id]) => id === task.id)?.[1];
-
-  async function copyURL() {
-    const url = task.url;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopyResult({ url, copied: true });
-    } catch {
-      setCopyResult({ url, copied: false });
-      if (urlInput.current?.value === url) {
-        urlInput.current.focus();
-        urlInput.current.select();
-      }
-    }
-  }
 
   return (
     <main className="wt-cas-page" aria-labelledby="cas-title">
@@ -138,39 +121,11 @@ function CasTrainingDetail() {
           )}
         </dl>
 
-        <label className="wt-cas-url-label" htmlFor="cas-mission-url">
-          {t("{0}任务完整URL", [t(task.label)])}
-        </label>
-        <input
-          id="cas-mission-url"
-          ref={urlInput}
-          className="wt-cas-url"
-          type="text"
-          readOnly
-          value={task.url}
-          spellCheck={false}
-          onFocus={(event) => event.currentTarget.select()}
+        <TrainingMissionLinks
+          missionURL={task.url}
+          zipURL={training.zipURL}
+          label={t(task.label)}
         />
-        <div className="wt-cas-actions">
-          <GameButton tone="primary" onClick={() => void copyURL()}>
-            {t("复制任务URL")}
-          </GameButton>
-          <GameLinkButton href={training.zipURL} download>
-            {t("下载三难度任务 ZIP")}
-          </GameLinkButton>
-          <output className="wt-cas-copy-result">
-            {currentCopy
-              ? currentCopy.copied
-                ? t("已复制，可到游戏内粘贴。")
-                : t("自动复制未成功，请选中上方完整URL手动复制。")
-              : ""}
-          </output>
-        </div>
-        <p className="wt-cas-hint">
-          {t(
-            "这是使用机库自选飞机的URL房间任务。ZIP内为BLK任务文件；TXT直链与对应BLK内容相同，客户端兼容待试用。",
-          )}
-        </p>
       </section>
 
       {policy && (

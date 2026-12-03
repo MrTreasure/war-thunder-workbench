@@ -13,7 +13,7 @@
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
       "defense": "1辆 ZSU-23-4 高炮",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.10123a1c715d1eff.txt",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.10123a1c715d1eff.blk",
       "friendlyTotal": 16,
       "enemyTotal": 16,
       "friendlyDefense": "1辆 M247 高炮",
@@ -31,7 +31,7 @@
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
       "defense": "1辆 Tor-M1 导弹防空",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.c2251ae4ee9bda6d.txt",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.c2251ae4ee9bda6d.blk",
       "friendlyTotal": 16,
       "enemyTotal": 16,
       "friendlyDefense": "1辆 M247 高炮",
@@ -49,7 +49,7 @@
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
       "defense": "1辆 Tor-M1 导弹防空＋1辆 ZSU-23-4 高炮",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.244cc8c89e211c31.txt",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.244cc8c89e211c31.blk",
       "friendlyTotal": 16,
       "enemyTotal": 16,
       "friendlyDefense": "2辆 M247 高炮",
@@ -58,7 +58,7 @@
       "enemyComposition": "14辆 T-80U ＋ 1辆 Tor-M1 ＋ 1辆 ZSU-23-4"
     }
   ],
-  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-training.b7acb0a317fde591.zip",
+  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-training.fb96e188b89d9cf0.zip",
   "eligibilityURL": "https://wiki.warthunder.com/cdk/launch_custom_mission",
   "countries": [
     "苏联/俄罗斯",
