@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { readTrainingPreferences, saveTrainingPreferences } from "./training-preferences";
 import training from "../data/cas-training.json";
 import { TrainingPlayerConfigurator } from "./TrainingPlayerConfigurator";
 import { Route as DetailRoute } from "./routes/_workbench.training_.$mode.$mapId";
@@ -28,7 +29,8 @@ export function CasTraining() {
 }
 
 function CasTrainingDetail() {
-  const [difficulty, setDifficulty] = useState(training.defaultDifficulty);
+  const [difficulty, setDifficulty] = useState(() => readTrainingPreferences().difficulty);
+  useEffect(() => { saveTrainingPreferences({difficulty}); }, [difficulty]);
   const task = training.tasks.find((item) => item.id === difficulty) ?? training.tasks[0];
   return (
     <main className="wt-cas-page wt-cas-config-page" aria-labelledby="cas-title">

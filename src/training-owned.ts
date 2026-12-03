@@ -5,6 +5,7 @@ import { useVehicleFacts } from "./vehicle-catalog";
 import { vehicleStore } from "./vehicle-store";
 import { statsRequest, type PlayerProfile } from "./player-stats-api";
 import type { OwnedGarage } from "./player-rankings-api";
+import { homeVehiclePresentation } from "./home-dashboard-model";
 import bootstrap from "./generated/bootstrap.json";
 import { getTrainingLoadouts } from "./training-builder";
 import type { TrainingOwnedAircraft, TrainingOwnedState } from "./TrainingPlayerConfiguration";
@@ -49,9 +50,9 @@ export function useTrainingOwnedAircraft(_country: string, selectedAircraftId = 
     if (unit.category !== "aviation" && unit.category !== "helicopters") return [];
     const country = unit.country;
     if (!Object.hasOwn(bootstrap.countries, country)) return [];
-    const detail = facts.get(unit.id);
+    const detail = facts.get(unit.id) || homeVehiclePresentation(unit.id)?.card;
     return [{id: unit.id, name: detail?.name || unit.name, countryKey: country,
-      category: unit.category, rank: unit.rank || undefined,
+      category: unit.category, rank: detail?.rank || unit.rank || undefined,
       countryFlag: {id: country, name: (bootstrap.countries as Record<string,string>)[country], url: (bootstrap.flags as Record<string,string>)[country]},
       unit: {...unit, ...detail, id: unit.id, name: detail?.name || unit.name},
       loadouts: getTrainingLoadouts(unit.id)}];

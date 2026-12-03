@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { useAccountWorkspace } from "./workspace-context";
+import { readTrainingPreferences, saveTrainingPreferences } from "./training-preferences";
 import { useTrainingOwnedAircraft } from "./training-owned";
 import { buildCasTraining, downloadTrainingArtifact } from "./training-builder";
 import {
@@ -32,7 +33,8 @@ function Configuration({
   difficultyLabel: string;
   onDifficultyChange: (value: string) => void;
 }) {
-  const [country, setCountry] = useState("");
+  const [country, setCountry] = useState(() => readTrainingPreferences().country);
+  useEffect(() => { saveTrainingPreferences({country}); }, [country]);
   const [selectedAircraftId, setSelectedAircraftId] = useState("");
   const owned = useTrainingOwnedAircraft(country, selectedAircraftId),
     account = useWorkbenchAccount(),

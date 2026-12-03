@@ -2,6 +2,7 @@ import scene from "../previews/cas-training/data/japan-scene.json" with { type: 
 import configs from "../previews/cas-training/data/units.json" with { type: "json" };
 import airport from "../data/cas-airfields.json" with { type: "json" };
 import players from "../data/cas-local-player-presets.json" with { type: "json" };
+import { resolveTrainingLoadout } from "./training-loadout-export.ts";
 import type { TrainingDownloadSelection } from "./TrainingPlayerConfiguration";
 
 export const trainingDifficulties = ["introduction", "standard", "pressure"] as const;
@@ -82,13 +83,17 @@ export async function buildCasTraining(
   if (!trainingDifficulties.includes(difficulty as TrainingDifficulty))
     throw Error("无效的训练难度。");
   if (!ownedIds.has(aircraftId)) throw Error("请选择当前账号已拥有的飞机。");
-  const loadout = getTrainingLoadouts(aircraftId).find((item) => item.id === loadoutId);
+  const custom = selection.loadoutSelection;
+  const resolved = custom ? resolveTrainingLoadout(aircraftId, custom.plan, custom.snapshot) : null;
+  if (resolved?.status === "unsupported") throw Error(resolved.reason);
+  const effectiveLoadoutId = resolved?.status === "exact-native-preset" ? resolved.presetId : loadoutId;
+  const loadout = getTrainingLoadouts(aircraftId).find((item) => item.id === effectiveLoadoutId);
   if (!loadout) throw Error("所选飞机挂载尚未核对，无法导出。");
   const [{ createLocalMission }, { write, parse }] = await Promise.all([
     import("../previews/cas-training/local-core.mjs"),
     import("../previews/cas-training/blk.mjs"),
   ]);
-  const result = createLocalMission(scene, configs, difficulty, false, aircraftId, loadoutId);
+  const result = createLocalMission(scene, configs, difficulty, false, aircraftId, effectiveLoadoutId, {respawnLocation: selection.respawnLocation || "air"});
   if (
     result.manifest.weapons !== loadout.weaponPreset ||
     result.manifest.localPlayer !== aircraftId
