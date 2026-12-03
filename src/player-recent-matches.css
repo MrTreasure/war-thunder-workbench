@@ -92,3 +92,5 @@
 .wt-recent-details-modal > .calc-header h2 {
   font-family: WTReplaySymbols, WTSymbols, var(--wt-sans);
 }
+
+.wt-recent-details-body .wt-recent-earnings { margin:24px 0 0; color:var(--wt-muted); font-size:12px; }

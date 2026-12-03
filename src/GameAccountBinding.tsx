@@ -186,7 +186,7 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
   );
 }
 const unlinkPhrase = "我再也不绑定别人的账号了";
-export function UnlinkGameAccount({ close }: { close: () => void }) {
+export function UnlinkGameAccountForm({ close }: { close: () => void }) {
   const workspace = useAccountWorkspace();
   const [text, setText] = useState(""),
     [busy, setBusy] = useState(false),
@@ -198,13 +198,6 @@ export function UnlinkGameAccount({ close }: { close: () => void }) {
   if (!workspace?.binding) return null;
   const binding = workspace.binding;
   return (
-    <Modal
-      title="解除游戏账号关联"
-      close={() => {
-        if (!busy) close();
-      }}
-      className="wt-account-dialog"
-    >
       <form
         className="wt-account-form"
         onSubmit={async (e) => {
@@ -255,6 +248,5 @@ export function UnlinkGameAccount({ close }: { close: () => void }) {
           </button>
         </div>
       </form>
-    </Modal>
   );
 }

@@ -30,6 +30,8 @@ import type { OwnedGarage } from "./player-rankings-api";
 import type { OwnedGarageSnapshot } from "./owned-garage";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { Modal } from "./Modal";
+import { GameTabs } from "./components/GameTabs";
+import { ReplayLocalStorage } from "./components/ReplayLocalStorage";
 import { statsCountryLabel } from "./stats-country";
 import { collectGuestDefaults } from "./workspace-guest-defaults";
 import { refreshWorkspaceDocuments } from "./workspace-documents";
@@ -111,6 +113,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
   const [error, setError] = useState("");
   const [cacheWarning, setCacheWarning] = useState("");
   const [open, setOpen] = useState(false);
+  const [dataTab, setDataTab] = useState<"cloud" | "local">("cloud");
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sending, setSending] = useState(false);
@@ -494,7 +497,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
       reload: load,
       refreshOwnedGarage,
       syncOwnedGarage,
-      open: () => setOpen(true),
+      open: () => { setDataTab("cloud"); setOpen(true); },
     });
   }, [
     userId,
@@ -513,12 +516,16 @@ const AccountWorkspace = memo(function AccountWorkspace({
     <>
       {open && userId && (
         <Modal
-          title="云端数据"
-          subtitle={error ? "同步需要处理" : undefined}
+          title="云端与本机数据"
+          subtitle={dataTab === "cloud" && error ? "同步需要处理" : undefined}
           close={() => setOpen(false)}
           className="wt-account-dialog"
         >
-          <div className="wt-account-form">
+          <GameTabs id="account-data" label="数据位置" value={dataTab} panelId="account-data-panel"
+            items={[{ value: "cloud", label: "云端数据" }, { value: "local", label: "本机数据" }]}
+            onValueChange={setDataTab} />
+          <div id="account-data-panel" role="tabpanel" aria-labelledby={`account-data-${dataTab}-tab`}>
+          {dataTab === "local" ? <ReplayLocalStorage accountId={userId} /> : <div className="wt-account-form">
             {!snapshot ? (
               <button onClick={() => void run(load)}>重新读取云端</button>
             ) : !snapshot.consented ? (
@@ -665,6 +672,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
             )}
             {cacheWarning && Object.keys(pending).length > 0 && <output>{cacheWarning}</output>}
             {error && <p role="alert">{error}</p>}
+          </div>}
           </div>
         </Modal>
       )}

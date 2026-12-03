@@ -1,6 +1,7 @@
 /* Interactive SVG map owns arrow-key pan and Home reset; native HTML has no map widget. */
 /* oxlint-disable jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex */
 import { canUseTestFeatures } from "./application-access";
+import { MapLayerMenu } from "./components/MapLayerMenu";
 import { GameSelect } from "./components/GameSelect";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -18,7 +19,7 @@ import { isRegisteredMapPreview } from "./map-preview-location";
 import type { GroundAtlas, GroundMap, MapSnapshot, MapRoute } from "./map-data-api";
 import { useMapCatalog, useMapRouteCoverage, useMapRoute } from "./map-data-store";
 import { availableRouteLayouts, routesForContext, selectedMapRoute } from "./map-route-selection";
-import { relatedMapGuides, featuredMapGuides, mapRouteSourceTitle } from "./map-related-guides";
+import { relatedMapGuides, featuredMapGuides, mapGuideSourceLabel, mapRouteSourceTitle } from "./map-related-guides";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { statsHeaders } from "./player-stats-api";
 import type { StatsSession } from "./player-stats-api";
@@ -38,6 +39,63 @@ function MapDataStatus({ error, retry }: { error: string; retry: () => void }) {
       {error || "正在读取地图资料…"} <button onClick={retry}>重试</button>
     </output>
   );
+}
+function RouteText({ markdown }: { markdown: string }) {
+  return (
+    <div className="ground-route-text">
+      {markdown
+        .split(/\n\s*\n/)
+        .filter(Boolean)
+        .map((block, index) => {
+          const content = block.trim();
+          if (content.startsWith("### ")) return <h5 key={index}>{content.slice(4)}</h5>;
+          if (content.startsWith("## ")) return <h4 key={index}>{content.slice(3)}</h4>;
+          if (content.startsWith("# ")) return <h4 key={index}>{content.slice(2)}</h4>;
+          if (content.startsWith("|")) {
+            const rows = content.split("\n").map((line) =>
+              line
+                .trim()
+                .replace(/^\||\|$/g, "")
+                .split("|"),
+            );
+            const headings = rows[0];
+            return (
+              <div className="ground-route-table" key={index}>
+                <table>
+                  <thead>
+                    <tr>
+                      {headings.map((heading, i) => (
+                        <th key={i}>{heading.trim()}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.slice(2).map((cells, row) => (
+                      <tr key={row}>
+                        {cells.map((cell, i) => (
+                          <td key={i}>{cell.trim()}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          }
+          return <p key={index}>{content.replace(/^[-*] /gm, "• ")}</p>;
+        })}
+    </div>
+  );
+}
+function routeEvidenceLabel(route: MapRoute) {
+  return route.evidenceStatus === "observed-friendly-route-with-inferred-enemy-branches"
+    ? "己方走法有来源演示；敌方分支含地形推演"
+    : route.evidenceStatus || "依据待核对";
+}
+function routeSpawnLabel(route: MapRoute) {
+  if (route.spawnSide?.startsWith("blue")) return "原作者蓝方出生侧";
+  if (route.spawnSide?.startsWith("red")) return "原作者红方出生侧";
+  return route.spawnSide || `队伍 ${route.team} 出生侧`;
 }
 export function MapAtlas() {
   const data = useMapCatalog();
@@ -371,12 +429,14 @@ function GroundDetail({
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [heatmapAuthorization, map.id, showHeatmap]);
-  const [recommendations, setRecommendations] = useState(false);
+  const [recommendations, setRecommendations] = useState(true);
   const [routeChoice, setRouteChoice] = useState({ context: "", id: "" });
   const [routeState, setRouteState] = useState({ id: "", status: "loading" });
   const [routeRetry, setRouteRetry] = useState(0);
   const routeContextKey = `${releaseId}:${map.id}:${layout.id}:${team}`;
   const coverage = useMapRouteCoverage(releaseId, hasRouteAccess);
+  const guides = relatedMapGuides(atlas, map.id, coverage.routes);
+  const featured = featuredMapGuides(atlas, map.id, coverage.featuredGuides);
   const guideLayouts = availableRouteLayouts(atlas, map, coverage.routes, team);
   const routeOptions = routesForContext(coverage.routes, map.id, layout.id, team, routeContext);
   const selectedRoute = selectedMapRoute(
@@ -612,59 +672,18 @@ function GroundDetail({
           </label>
         )}
       </div>
-      <fieldset className="ground-layer-checks">
-        <legend className="sr-only">图层</legend>
-        {[
-          { label: "点位", checked: points, available: marks.length > 0, set: setPoints },
-          {
-            label: "布局范围",
-            checked: cropped,
-            available: true,
-            set: (checked: boolean) => {
-              reset();
-              setCropped(checked);
-            },
-          },
-          { label: "等高线", checked: contours, available: !!map.contourImage, set: setContours },
-          { label: "参考网格", checked: grid, available: !!map.grid, set: setGrid },
-        ]
-          .filter((layer) => layer.available)
-          .map((layer) => (
-            <label key={layer.label}>
-              <input
-                type="checkbox"
-                checked={layer.checked}
-                onChange={(event) => layer.set(event.currentTarget.checked)}
-              />
-              {layer.label}
-            </label>
-          ))}
-        {hasRouteAccess && (
-          <label>
-            <input
-              type="checkbox"
-              checked={recommendations}
-              onChange={(event) => setRecommendations(event.currentTarget.checked)}
-            />
-            推荐走线
-          </label>
-        )}
-        {!!heatmapAuthorization && (
-          <label>
-            <input
-              type="checkbox"
-              checked={showHeatmap}
-              onChange={(event) => {
-                const checked = event.currentTarget.checked;
-                setHeatmapOwner(checked ? heatmapAuthorization : "");
-                setHeatmapUrl("");
-                setHeatmapError("");
-                setHeatmapStatus(checked ? "loading" : "off");
-              }}
-            />
-            热力图
-          </label>
-        )}
+      <div className="ground-layer-checks">
+        <MapLayerMenu label="图层" layers={[
+          ...(marks.length ? [{ label: "点位", checked: points, toggle: () => setPoints(v => !v) }] : []),
+          { label: "布局范围", checked: cropped, toggle: () => { reset(); setCropped(v => !v); } },
+          ...(map.contourImage ? [{ label: "等高线", checked: contours, toggle: () => setContours(v => !v) }] : []),
+          ...(map.grid ? [{ label: "参考网格", checked: grid, toggle: () => setGrid(v => !v) }] : []),
+          ...(hasRouteAccess ? [{ label: "推荐走线", checked: recommendations, toggle: () => setRecommendations(v => !v) }] : []),
+          ...(heatmapAuthorization ? [{ label: "热力图", checked: showHeatmap, toggle: () => {
+            setHeatmapOwner(showHeatmap ? "" : heatmapAuthorization);
+            setHeatmapUrl(""); setHeatmapError(""); setHeatmapStatus(showHeatmap ? "off" : "loading");
+          } }] : []),
+        ]} />
         {hasRouteAccess && recommendations && routeStatus === "error" && (
           <button
             type="button"
@@ -686,7 +705,7 @@ function GroundDetail({
                 : ""}
           </output>
         )}
-      </fieldset>
+      </div>
     </div>
   );
   return (
@@ -1031,6 +1050,85 @@ function GroundDetail({
           <span>◇ 占领点</span>
           {map.contours && <span>等高距 5 m · 主等高距 25 m</span>}
         </div>
+        {map.contours ? (
+          <details className="ground-notes">
+            <summary>地形与坐标说明</summary>
+            <p>
+              地形高度 {map.contours.height_range_m.map((n) => n.toFixed(1)).join(" ~ ")}{" "}
+              m，为世界坐标
+              Y，并非已校准海拔。等高线仅表示地形，不包含建筑、桥梁或通行性判断。点位为任务简报参考位置，并非精确出生范围。
+            </p>
+            <p>
+              参考网格使用地图文件中的间距，字母自上向下、数字自左向右；未与实际对局校准，切换布局不会重置编号。原始地形采样间距{" "}
+              {map.contours.native_sample_m} m。
+            </p>
+          </details>
+        ) : (
+          <p className="ground-notes">
+            原图出生点颜色固定；所选走线仍以绿线表示己方。原图未提供比例尺与等高线。
+          </p>
+        )}
+        {hasRouteAccess && selectedRoute && (
+          <section className="ground-route-guide" aria-label="所选推荐走线文字攻略">
+            <h3>{selectedRoute.title}</h3>
+            <p className="ground-route-source">
+              {routeSpawnLabel(selectedRoute)} · {layout.name}
+              {selectedRoute.sourceVersion ? ` · ${selectedRoute.sourceVersion}` : ""}
+              {!selectedRoute.sourceVersion && selectedRoute.guideVersion
+                ? ` · 攻略版本 ${selectedRoute.guideVersion}`
+                : ""}
+              {selectedRoute.sourceDate ? ` · 来源 ${selectedRoute.sourceDate}` : ""}
+            </p>
+            {selectedRoute.evidenceStatus && <p>{routeEvidenceLabel(selectedRoute)}</p>}
+            {selectedRoute.sourceSummary && <p>{selectedRoute.sourceSummary}</p>}
+            {selectedRoute.tacticsMarkdown ? (
+              <RouteText markdown={selectedRoute.tacticsMarkdown} />
+            ) : (
+              <p>这条走线暂未附带文字说明，请对照来源查看。</p>
+            )}
+          </section>
+        )}
+        {hasRouteAccess && featured.length > 0 && (
+          <section className="ground-related" aria-label="精品攻略">
+            <h3>
+              精品攻略 <span>{featured.length}</span>
+            </h3>
+            <p>按地图收录的原作者视频；具体布局、出生侧及版本请对照视频。</p>
+            <div>
+              {featured.map((guide) => (
+                <a key={guide.id} href={guide.source} target="_blank" rel="noopener noreferrer">
+                  <span>{guide.title}</span>
+                  <small>
+                    {guide.author}
+                    {guide.edition ? ` · ${guide.edition}` : ""} · B站 ↗
+                  </small>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+        <section className="ground-related">
+          <h3>
+            关联攻略 <span>{guides.length}</span>
+          </h3>
+          {guides.length ? (
+            <>
+              <p>同一地图的不同布局、季节及更新版本可能有差异，以原帖为准。</p>
+              <div>
+                {guides.map((g) => (
+                  <a key={g.source} href={g.source} target="_blank" rel="noopener noreferrer">
+                    <span>{g.title}</span>
+                    <small>
+                      {g.edition} · {mapGuideSourceLabel(g.source)} · 原帖 ↗
+                    </small>
+                  </a>
+                ))}
+              </div>
+            </>
+          ) : (
+            <p>暂未收录这张地图的关联攻略。</p>
+          )}
+        </section>
       </div>
     </section>
   );
