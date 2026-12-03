@@ -1,0 +1,71 @@
+import { readFile, readdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { parse, child, value, values } from './blk.mjs';
+
+const rootPath = resolve(process.argv[2] ?? 'artifacts/private-cas-ai-research/cas-build/output');
+const files = (await readdir(rootPath)).filter(name => name.endsWith('.blk'));
+assert.equal(files.length, 3, 'Three difficulty files required');
+const supportedActions = new Set(['varSetInt', 'varModify', 'unitSetProperties', 'unitAttackTarget', 'unitPutToSleep', 'unitWakeUp', 'wait', 'playHint', 'missionMarkAsRespawnPoint', 'missionMarkAsWaypoint', 'triggerActivate', 'missionFailed', 'getUnitsCount']);
+const supportedConditions = new Set(['unitWhenInArea', 'varCompareInt']);
+const checks = [];
+for (const file of files) {
+  const raw = await readFile(resolve(rootPath, file));
+  assert.deepEqual(raw, await readFile(resolve(rootPath, `${file}.txt`)), 'URL transport must have identical bytes');
+  const manifest = JSON.parse(await readFile(resolve(rootPath, `${file}.manifest.json`)));
+  assert.equal(raw.length, manifest.bytes);
+  assert.equal(createHash('sha256').update(raw).digest('hex'), manifest.sha256);
+  const nodes = parse(raw.toString('utf8')), root = { children: nodes };
+  const section = name => { const node = child(root, name); assert(node, `Missing ${name}`); return node; };
+  const units = section('units').children, areas = section('areas').children, triggers = section('triggers').children.filter(x => x.children);
+  const unitIds = units.map(x => value(x, 'name')), areaIds = areas.map(x => x.name), triggerIds = triggers.map(x => x.name), varIds = section('variables').children.map(x => x.name);
+  for (const list of [unitIds, areaIds, triggerIds, varIds]) assert.equal(new Set(list).size, list.length, 'Duplicate ID');
+  const unitSet = new Set(unitIds), areaSet = new Set(areaIds), varSet = new Set(varIds), triggerSet = new Set(triggerIds);
+  const requireRefs = (node, key, known) => { for (const ref of values(node, key)) assert(known.has(ref), `${node.name}.${key} unresolved: ${ref}`); };
+  assert.equal(value(child(section('mission_settings'), 'mission'), 'level'), 'levels/avg_japan.bin');
+  assert.equal(value(child(section('mission_settings'), 'mission'), 'allowEmptyTeams'), true);
+  for (const name of ['player', 'player_teamB']) requireRefs(child(section('mission_settings'), name), 'wing', unitSet);
+  for (const unit of units) {
+    const props = child(unit, 'props');
+    if (unit.name === 'squad') requireRefs(props, 'squad_members', unitSet);
+    const tm = value(unit, 'tm'); assert(tm && tm[3].every(Number.isFinite));
+    if (unit.name === 'tankModels') assert(tm[3][1] > 250 && tm[3][1] < 450, 'Native Japan ground anchor range, no decoded groundY');
+    assert(!unit.children.some(x => x.name === 'thrust_mult' || x.name === 'isImmortal'));
+  }
+  for (const trig of triggers) {
+    for (const condition of child(trig, 'conditions').children) {
+      assert(supportedConditions.has(condition.name), `Unsupported condition ${condition.name}`);
+      if (condition.name === 'unitWhenInArea') { requireRefs(condition, 'object', unitSet); requireRefs(condition, 'target', areaSet); assert.equal(value(condition, 'object_type'), 'isAlive'); }
+      if (condition.name === 'varCompareInt') { requireRefs(condition, 'var_value', varSet); assert(['equal', 'more', 'notMore', 'less', 'notEqual'].includes(value(condition, 'comparasion_func'))); }
+    }
+    for (const branch of ['actions', 'else_actions']) for (const action of child(trig, branch).children) {
+      assert(supportedActions.has(action.name), `Unsupported action ${action.name}`);
+      if (['varSetInt', 'varModify', 'getUnitsCount'].includes(action.name)) requireRefs(action, 'var', varSet);
+      if (action.name === 'triggerActivate') requireRefs(action, 'target', triggerSet);
+      if (['unitPutToSleep', 'unitWakeUp', 'getUnitsCount'].includes(action.name)) requireRefs(action, 'target', unitSet);
+      if (action.name === 'unitSetProperties') {
+        requireRefs(action, 'object', unitSet);
+        if (value(action, 'move_type') === 'navmesh') { requireRefs(action, 'target', areaSet); assert(value(action, 'speed') > 0, 'Resume must restore speed after stand'); }
+        assert.notEqual(value(action, 'ignoreGunSpeedLimits'), true);
+        assert.notEqual(value(action, 'isImmortal'), true);
+      }
+      if (action.name === 'unitAttackTarget') { requireRefs(action, 'object', unitSet); requireRefs(action, 'target', unitSet); assert.equal(value(action, 'playerAttracted'), false); }
+      if (['missionMarkAsRespawnPoint', 'missionMarkAsWaypoint'].includes(action.name)) requireRefs(action, 'target', areaSet);
+    }
+  }
+  const tick = triggers.find(t => t.name === 'objective_tick');
+  assert.deepEqual(child(tick, 'actions').children.map(x => value(x, 'target')), ['scan_a', 'scan_b', 'progress_a', 'progress_b']);
+  const tankIds = new Set(manifest.groundUnits.map(x => x.id));
+  for (const scan of ['scan_a', 'scan_b']) {
+    const condition = child(triggers.find(t => t.name === scan), 'conditions').children[0];
+    assert(values(condition, 'object').every(id => tankIds.has(id)), 'Only declared ground units may capture');
+  }
+  assert.equal(triggers.filter(t => t.name === 'release_finite_reserves').length, 1);
+  const release = triggers.find(t => t.name === 'release_finite_reserves');
+  assert.equal(value(child(release, 'props'), 'enableAfterComplete'), false, 'Reserve release must not loop');
+  assert.equal(nodes.some(x => x.name === 'imports' && x.children.length), false, 'Mission must be self-contained');
+  assert(!raw.toString().includes('thrust_mult'));
+  checks.push({ file, groundTanks: tankIds.size, areas: areaIds.length, triggers: triggerIds.length, bytes: raw.length, status: 'syntax, references, capture actors, reserve bound, native-anchor bounds, identical URL transport checked' });
+}
+console.log(JSON.stringify({ status: 'static-checks-passed', gameRuntime: 'not tested', checks }, null, 2));
