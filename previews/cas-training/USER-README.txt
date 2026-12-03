@@ -6,9 +6,11 @@
 你可以独自创建房间，用自己的机库飞机和挂载，攻击任务中的敌方坦克、防空。
 
 选择强度：
-cas-japan-introduction.blk  入门：友4敌2辆主力，双方各2辆后续增援，敌1辆高炮。
-cas-japan-standard.blk      标准：双方各4辆主力、2辆后续增援，敌1辆Tor-M1。
-cas-japan-pressure.blk      压力：友4敌6辆主力，双方各2辆后续增援，敌1辆Tor-M1和1辆高炮。
+cas-japan-introduction.blk  入门：友15辆M1A1＋1辆M247；敌15辆T-80U＋1辆ZSU-23-4。
+cas-japan-standard.blk      标准：友15辆M1A1＋1辆M247；敌15辆T-80U＋1辆Tor-M1。
+cas-japan-pressure.blk      压力：友14辆M1A1＋2辆M247；敌14辆T-80U＋1辆Tor-M1＋1辆ZSU-23-4。
+三档均为每方16辆地面载具，防空计入总数；全部开局部署，没有额外增援。
+玩家飞机从机库自选，不占地面16辆名额；友军防空不代表任务中已有敌方CAS飞机。
 
 启动方式：
 1. 复制下方所需难度的完整原始任务URL。
@@ -18,13 +20,13 @@ cas-japan-pressure.blk      压力：友4敌6辆主力，双方各2辆后续增�
 5. 在机库准备或选择自己的合法挂载。推荐机型不是强制白名单。
 
 入门任务URL：
-https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.ca64297dbaacc2b0.txt
+https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.712738d4ab498196.txt
 
 标准任务URL：
-https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.f0bc85884492f65d.txt
+https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.956e54009ab91ab7.txt
 
 压力任务URL：
-https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.3786d89e460d776a.txt
+https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.70e46cecbfb790ae.txt
 
 ZIP内含三份BLK游戏任务和本说明。任务文件本身是BLK；以上TXT直链与对应BLK内容字节相同。
 若自己托管包中的BLK，请提供可公开直接读取文件正文的HTTPS地址，不要填网页分享地址。
@@ -75,7 +77,7 @@ BR参考陆战历史，部分机型随挂载升档；自定义房间不自动按
 战场规则：
 双方坦克从原生地面锚点出发，错开短、中、长停驻后依靠引擎导航向B点推进。
 一方存活坦克连续独占B点120秒获胜；双方争夺或区域清空会重置计时。
-一方主力与预置增援全部被击毁也会结束任务。增援只有一批，不会无限复活。
+一方全部16辆地面载具（含防空）被击毁也会结束任务，不会额外刷兵或无限复活。
 飞机不参与B点占领。此为自定义区域在场规则，不声称原生AI占点已验证。
 玩家击毁实际地面单位会改变区域兵力。没有增加推力、无敌或无限补弹。
 结束当前房间、重新启动任务即可重置；更换强度时加载对应文件。

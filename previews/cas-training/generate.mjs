@@ -6,9 +6,9 @@ import { block as b, text as t, int as i, real as r, bool as yes, matrix, write 
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const presets = {
-  introduction: { label: '入门', initialA: 4, initialB: 2, reserveA: 2, reserveB: 2, defenses: 1, missile: false, reserveDelay: 120, holdSeconds: 120 },
-  standard: { label: '标准', initialA: 4, initialB: 4, reserveA: 2, reserveB: 2, defenses: 1, missile: true, reserveDelay: 100, holdSeconds: 120 },
-  pressure: { label: '压力', initialA: 4, initialB: 6, reserveA: 2, reserveB: 2, defenses: 2, missile: true, reserveDelay: 85, holdSeconds: 120 },
+  introduction: { label: '入门', teamSize: 16, initialA: 15, initialB: 15, reserveA: 0, reserveB: 0, defenses: 1, missile: false, holdSeconds: 120 },
+  standard: { label: '标准', teamSize: 16, initialA: 15, initialB: 15, reserveA: 0, reserveB: 0, defenses: 1, missile: true, holdSeconds: 120 },
+  pressure: { label: '压力', teamSize: 16, initialA: 14, initialB: 14, reserveA: 0, reserveB: 0, defenses: 2, missile: true, holdSeconds: 120 },
 };
 
 export async function normalizePlan(plan, planPath) {
@@ -24,7 +24,7 @@ export async function normalizePlan(plan, planPath) {
       provenance: { sourceURL: source.url, sourceSha256: source.sha256, area: name } };
   };
   const groundSpawns = [];
-  for (const team of [1, 2]) for (let n = 0; n < 8; n++) {
+  for (const team of [1, 2]) for (let n = 0; n < 16; n++) {
     groundSpawns.push(point(`t${team}_tankSpawn0${n % 2 + 1}_zone${String(Math.floor(n / 2) + 1).padStart(2, '0')}`, team));
   }
   const objective = plan.objectives.find(item => item.id === plan.focusObjective);
@@ -34,7 +34,7 @@ export async function normalizePlan(plan, planPath) {
       checkpoints: lane.points.map((position, index) => ({ position, radius: index === lane.points.length - 1 ? Math.min(45, objective.radius - 5) : 35,
         provenance: { source: index === 0 ? lane.nativeSpawnArea : objective.provenance, basis: 'Native authored endpoint, not decoded replay Y' } })),
     })),
-    defenseSpawns: [point('t2_tankSpawn02_zone16', 2), point('t2_tankSpawn01_zone16', 2)],
+    defenseSpawns: [1, 2].flatMap(team => [point(`t${team}_tankSpawn02_zone16`, team), point(`t${team}_tankSpawn01_zone16`, team)]),
     sourcePlan: basename(planPath),
   };
 }
@@ -68,10 +68,10 @@ function tank(name, team, config, spawn) {
   const props = [i('army', team), i('count', 1), t('attack_type', 'fire_at_will'), yes('targetAir', false), yes('targetGnd', true), yes('isDelayed', false)];
   return b('tankModels', [t('name', name), matrix(spawn.position, spawn.headingDeg ?? 0), t('unit_class', config.unitClass), i('objLayer', 1), yes('closed_waypoints', false), yes('applyAllMods', false), b('props', props), b('way')]);
 }
-function defense(name, config, spawn) {
+function defense(name, team, config, spawn) {
   return b('tankModels', [t('name', name), matrix(spawn.position, spawn.headingDeg ?? 0), t('unit_class', config.unitClass), i('objLayer', 1),
     ...(config.bullet ? [t('bullets0', config.bullet), i('bulletsCount0', config.ammunition)] : []),
-    yes('applyAllMods', false), b('props', [i('army', 2), i('count', 1), t('attack_type', 'fire_at_will'), yes('use_search_radar', true), yes('targetAir', true), yes('targetGnd', false)]), b('way')]);
+    yes('applyAllMods', false), b('props', [i('army', team), i('count', 1), t('attack_type', 'fire_at_will'), yes('use_search_radar', true), yes('targetAir', true), yes('targetGnd', false)]), b('way')]);
 }
 function spawnAction(team, target) {
   return act('missionMarkAsRespawnPoint', [t('loc_name', team === 1 ? 'CAS / Team A air spawn' : 'Observer / Team B air spawn'),
@@ -107,7 +107,7 @@ export function createMission(scene, configs, difficulty) {
       if (!spawn.provenance || spawn.position.some(v => !Number.isFinite(v))) throw new Error('Unproven spawn');
       // Candidate durations informed by observed short/median/long pauses, not fitted probabilities.
       const pauseSeconds = [4, 7, 13, 25, 40][(n + team - 1) % 5];
-      const record = { id, team, reserve: n >= count, spawn, laneId: lane.id, pauseSeconds };
+      const record = { id, team, unitClass: (team === 1 ? configs.friendlyTank : configs.enemyTank).unitClass, reserve: n >= count, spawn, laneId: lane.id, pauseSeconds };
       records.push(record); idsByTeam[team].push(id); (record.reserve ? reserve : initial).push(id);
       variables.push(i(`${id}_phase`, record.reserve ? -1 : 0));
       units.push(tank(id, team, team === 1 ? configs.friendlyTank : configs.enemyTank, spawn));
@@ -129,15 +129,17 @@ export function createMission(scene, configs, difficulty) {
   }
   for (const team of [1, 2]) units.push(squad(`ground_${team}`, idsByTeam[team]));
   units.push(squad('players', ['player_1', 'player_2']));
-  const defenseNames = [];
-  for (let n = 0; n < preset.defenses; n++) {
-    const spawn = scene.defenseSpawns[n];
+  const defenseRecords = [], allGroundByTeam = { 1: [...idsByTeam[1]], 2: [...idsByTeam[2]] };
+  for (const team of [1, 2]) for (let n = 0; n < preset.defenses; n++) {
+    const spawn = scene.defenseSpawns.filter(s => s.team === team)[n];
     if (!spawn?.provenance) throw new Error('Missing native defense spawn');
-    const name = `defense_${n + 1}`, config = preset.missile && n === 0 ? configs.missileDefense : configs.gunDefense;
-    units.push(defense(name, config, spawn)); defenseNames.push(name);
+    const name = `defense_${team}_${n + 1}`, config = team === 1 ? configs.friendlyGunDefense : preset.missile && n === 0 ? configs.missileDefense : configs.gunDefense;
+    units.push(defense(name, team, config, spawn)); allGroundByTeam[team].push(name);
+    defenseRecords.push({ id: name, team, unitClass: config.unitClass, spawn });
   }
+  for (const team of [1, 2]) if (allGroundByTeam[team].length !== preset.teamSize) throw new Error('Each side must contain exactly sixteen ground vehicles including air defense');
   const init = [spawnAction(1, 'air_spawn_1'), spawnAction(2, 'air_spawn_2'),
-    act('unitPutToSleep', targets('target', reserve)),
+    ...(reserve.length ? [act('unitPutToSleep', targets('target', reserve))] : []),
     act('missionMarkAsWaypoint', [yes('visible', true), yes('primary', true), yes('oriented', false), yes('ignoreDifficulty', false), r('scale', 1), t('target', 'objective_b'), t('team', 'Both')]),
     hint(`CAS Japan ${preset.label}: choose Team A. AI ground forces contest B. Continuous unopposed presence ${preset.holdSeconds}s wins. Restart session to reset.`),
   ];
@@ -146,10 +148,10 @@ export function createMission(scene, configs, difficulty) {
     if (!record.reserve) init.push(moveNavmesh(record.id, record.firstArea));
   }
   triggers.unshift(trigger('initialize', [], init, [], { init: true }));
-  triggers.push(trigger('release_finite_reserves', [], [act('wait', [r('time', preset.reserveDelay)]), act('unitWakeUp', targets('target', reserve)), ...records.filter(x => x.reserve).flatMap(x => [set(`${x.id}_phase`, 0), moveNavmesh(x.id, x.firstArea)]), hint('Finite ground reinforcements have entered. There are no further ground respawns.')], [], { init: true }));
+  if (reserve.length) triggers.push(trigger('release_finite_reserves', [], [act('wait', [r('time', preset.reserveDelay)]), act('unitWakeUp', targets('target', reserve)), ...records.filter(x => x.reserve).flatMap(x => [set(`${x.id}_phase`, 0), moveNavmesh(x.id, x.firstArea)]), hint('Finite ground reinforcements have entered. There are no further ground respawns.')], [], { init: true }));
   for (const team of [1, 2]) {
     for (const record of records.filter(x => x.team === team)) {
-      triggers.push(trigger(`${record.id}_attack`, [compare(`${record.id}_phase`, -1, 'more')], [attack(record.id, idsByTeam[team === 1 ? 2 : 1])], [], { repeat: true, interval: 5 }));
+      triggers.push(trigger(`${record.id}_attack`, [compare(`${record.id}_phase`, -1, 'more')], [attack(record.id, allGroundByTeam[team === 1 ? 2 : 1])], [], { repeat: true, interval: 5 }));
     }
     const letter = team === 1 ? 'a' : 'b', other = team === 1 ? 'b' : 'a';
     variables.push(i(`present_${letter}`, 0), i(`hold_${letter}`, 0), i(`killed_${letter}`, 0));
@@ -157,8 +159,8 @@ export function createMission(scene, configs, difficulty) {
     triggers.push(trigger(`scan_${letter}`, [regionCondition(idsByTeam[team], 'objective_b')], [set(`present_${letter}`, 1)], [set(`present_${letter}`, 0)], { manual: true, enabled: false }));
     triggers.push(trigger(`progress_${letter}`, [compare(`present_${letter}`, 1), compare(`present_${other}`, 0)], [act('varModify', [t('operator', 'add'), r('value', 1), t('var', `hold_${letter}`)])], [set(`hold_${letter}`, 0)], { manual: true, enabled: false }));
     triggers.push(trigger(`victory_${letter}`, [compare(`hold_${letter}`, preset.holdSeconds - 1, 'more')], [hint(`Team ${letter.toUpperCase()} secured B.`), act('missionFailed', [t('team', team === 1 ? 'B' : 'A'), i('debriefingTimer', 5), yes('timer', true)])], [], { repeat: true }));
-    triggers.push(trigger(`count_losses_${letter}`, [], [act('getUnitsCount', [...targets('target', idsByTeam[team]), t('target_type', 'isKilled'), t('var', `killed_${letter}`)])], [], { repeat: true, interval: 3 }));
-    triggers.push(trigger(`eliminated_${letter}`, [compare(`killed_${letter}`, idsByTeam[team].length)], [hint(`Team ${letter.toUpperCase()} has lost all committed and reserve tanks.`), act('missionFailed', [t('team', team === 1 ? 'A' : 'B'), i('debriefingTimer', 5), yes('timer', true)])], [], { repeat: true }));
+    triggers.push(trigger(`count_losses_${letter}`, [], [act('getUnitsCount', [...targets('target', allGroundByTeam[team]), t('target_type', 'isKilled'), t('var', `killed_${letter}`)])], [], { repeat: true, interval: 3 }));
+    triggers.push(trigger(`eliminated_${letter}`, [compare(`killed_${letter}`, preset.teamSize)], [hint(`Team ${letter.toUpperCase()} has lost all sixteen ground vehicles.`), act('missionFailed', [t('team', team === 1 ? 'A' : 'B'), i('debriefingTimer', 5), yes('timer', true)])], [], { repeat: true }));
   }
   triggers.push(trigger('objective_tick', [], [activate('scan_a'), activate('scan_b'), activate('progress_a'), activate('progress_b')], [], { repeat: true, interval: 1 }));
   const mission = b('mission', [t('name', `cas_japan_${difficulty}`), t('type', 'event'), t('level', scene.level), t('environment', 'Day'), t('weather', 'clear'), t('locName', `CAS Japan / ${preset.label} / candidate`),
@@ -169,7 +171,7 @@ export function createMission(scene, configs, difficulty) {
     b('imports'), b('triggers', [yes('isCategory', true), yes('is_enabled', true), ...triggers]), b('mission_objectives', [yes('isCategory', true), yes('is_enabled', true)]),
     b('variables', variables), b('dialogs'), b('airfields'), b('effects'), b('units', units), b('areas', areas), b('objLayers', [b('layer', [yes('enabled', true)]), b('layer', [yes('enabled', true)])]), b('wayPoints'),
   ];
-  return { nodes, manifest: { schema: 1, difficulty, preset, level: scene.level, playerSelection: 'hangar / multiplayer URL mission; choose Team A', groundUnits: records, defenseUnits: defenseNames, captureRule: 'exclusive alive named ground presence; contested or empty resets continuous hold; scripted, not claimed native capture', validation: 'static only; client acceptance pending', limits: scene.warnings ?? [] } };
+  return { nodes, manifest: { schema: 1, difficulty, preset, level: scene.level, playerSelection: 'hangar / multiplayer URL mission; choose Team A', groundUnits: records, defenseUnits: defenseRecords, totalGroundByTeam: Object.fromEntries([1, 2].map(team => [team, allGroundByTeam[team].length])), captureRule: 'exclusive alive named main battle tank presence; contested or empty resets continuous hold; scripted, not claimed native capture', validation: 'static only; client acceptance pending', limits: scene.warnings ?? [] } };
 }
 
 export async function build(scenePath, output) {

@@ -99,7 +99,7 @@
       "position": [
         1903.64,
         345.62,
-        1463
+        1463.0
       ],
       "headingDeg": 82.70314394527422,
       "provenance": {
@@ -136,6 +136,126 @@
         "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
         "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
         "area": "t1_tankSpawn02_zone04"
+      }
+    },
+    {
+      "id": "t1_tankSpawn01_zone05",
+      "team": 1,
+      "position": [
+        1680.42,
+        362.29,
+        1542.81
+      ],
+      "headingDeg": 61.81497048555418,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t1_tankSpawn01_zone05"
+      }
+    },
+    {
+      "id": "t1_tankSpawn02_zone05",
+      "team": 1,
+      "position": [
+        1953.61,
+        344.16,
+        1442.42
+      ],
+      "headingDeg": 82.70314394527422,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t1_tankSpawn02_zone05"
+      }
+    },
+    {
+      "id": "t1_tankSpawn01_zone06",
+      "team": 1,
+      "position": [
+        1626.57,
+        362.53,
+        1555.33
+      ],
+      "headingDeg": 96.81494398340708,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t1_tankSpawn01_zone06"
+      }
+    },
+    {
+      "id": "t1_tankSpawn02_zone06",
+      "team": 1,
+      "position": [
+        1932.92,
+        344.8,
+        1443.36
+      ],
+      "headingDeg": 82.70314394527422,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t1_tankSpawn02_zone06"
+      }
+    },
+    {
+      "id": "t1_tankSpawn01_zone07",
+      "team": 1,
+      "position": [
+        1629.3,
+        362.47,
+        1570.26
+      ],
+      "headingDeg": 96.81494398340708,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t1_tankSpawn01_zone07"
+      }
+    },
+    {
+      "id": "t1_tankSpawn02_zone07",
+      "team": 1,
+      "position": [
+        1914.69,
+        345.57,
+        1441.53
+      ],
+      "headingDeg": 82.70314394527422,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t1_tankSpawn02_zone07"
+      }
+    },
+    {
+      "id": "t1_tankSpawn01_zone08",
+      "team": 1,
+      "position": [
+        1618.44,
+        362.45,
+        1546.64
+      ],
+      "headingDeg": 96.81494398340708,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t1_tankSpawn01_zone08"
+      }
+    },
+    {
+      "id": "t1_tankSpawn02_zone08",
+      "team": 1,
+      "position": [
+        1893.96,
+        346.59,
+        1441.47
+      ],
+      "headingDeg": 82.70314394527422,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t1_tankSpawn02_zone08"
       }
     },
     {
@@ -256,6 +376,126 @@
         "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
         "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
         "area": "t2_tankSpawn02_zone04"
+      }
+    },
+    {
+      "id": "t2_tankSpawn01_zone05",
+      "team": 2,
+      "position": [
+        2361.51,
+        344.48,
+        2690.69
+      ],
+      "headingDeg": -117.74617195173153,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t2_tankSpawn01_zone05"
+      }
+    },
+    {
+      "id": "t2_tankSpawn02_zone05",
+      "team": 2,
+      "position": [
+        2192.64,
+        343.68,
+        2761.2
+      ],
+      "headingDeg": -89.79682421475552,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t2_tankSpawn02_zone05"
+      }
+    },
+    {
+      "id": "t2_tankSpawn01_zone06",
+      "team": 2,
+      "position": [
+        2409.27,
+        344.39,
+        2669.01
+      ],
+      "headingDeg": -122.74611512923036,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t2_tankSpawn01_zone06"
+      }
+    },
+    {
+      "id": "t2_tankSpawn02_zone06",
+      "team": 2,
+      "position": [
+        2204.74,
+        343.92,
+        2762.45
+      ],
+      "headingDeg": -89.79682421475552,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t2_tankSpawn02_zone06"
+      }
+    },
+    {
+      "id": "t2_tankSpawn01_zone07",
+      "team": 2,
+      "position": [
+        2399.16,
+        344.43,
+        2677.57
+      ],
+      "headingDeg": -122.74611512923036,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t2_tankSpawn01_zone07"
+      }
+    },
+    {
+      "id": "t2_tankSpawn02_zone07",
+      "team": 2,
+      "position": [
+        2216.85,
+        344.1,
+        2763.71
+      ],
+      "headingDeg": -89.79682421475552,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t2_tankSpawn02_zone07"
+      }
+    },
+    {
+      "id": "t2_tankSpawn01_zone08",
+      "team": 2,
+      "position": [
+        2389.05,
+        344.44,
+        2686.13
+      ],
+      "headingDeg": -122.74611512923036,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t2_tankSpawn01_zone08"
+      }
+    },
+    {
+      "id": "t2_tankSpawn02_zone08",
+      "team": 2,
+      "position": [
+        2228.95,
+        344.22,
+        2764.96
+      ],
+      "headingDeg": -89.79682421475552,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t2_tankSpawn02_zone08"
       }
     }
   ],
@@ -413,6 +653,36 @@
   ],
   "defenseSpawns": [
     {
+      "id": "t1_tankSpawn02_zone16",
+      "team": 1,
+      "position": [
+        1872.33,
+        347.23,
+        1441.58
+      ],
+      "headingDeg": 82.70314394527422,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t1_tankSpawn02_zone16"
+      }
+    },
+    {
+      "id": "t1_tankSpawn01_zone16",
+      "team": 1,
+      "position": [
+        1683.87,
+        362.27,
+        1528.18
+      ],
+      "headingDeg": 86.81499958582052,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "t1_tankSpawn01_zone16"
+      }
+    },
+    {
       "id": "t2_tankSpawn02_zone16",
       "team": 2,
       "position": [
@@ -435,7 +705,7 @@
         344.33,
         2712.99
       ],
-      "headingDeg": -120.24611418161751,
+      "headingDeg": -120.24611418161749,
       "provenance": {
         "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
         "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",

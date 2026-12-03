@@ -14,7 +14,7 @@ export function MoreFunctions() {
           陆战地图<span>查看地图与规划路线 →</span>
         </Link>
         <Link to="/training">
-          CAS 训练<span>日本地图对地训练、难度选择与任务下载</span>
+          AI训练<span>CAS训练、空战训练与地图任务列表</span>
         </Link>
         <Link to="/loadouts">
           模拟挂载<span>选择武器与管理方案 →</span>

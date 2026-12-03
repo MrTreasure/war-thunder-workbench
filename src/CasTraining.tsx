@@ -1,9 +1,33 @@
 import { useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import training from "../data/cas-training.json";
 import { GameButton, GameLinkButton } from "./components/GameButton";
+import { Route as DetailRoute } from "./routes/_workbench.training_.$mode.$mapId";
 import "./cas-training.css";
 
 export function CasTraining() {
+  const { mode, mapId } = DetailRoute.useParams();
+  if (mode !== training.module || mapId !== training.mapId) {
+    return (
+      <main className="wt-cas-page" aria-labelledby="cas-missing-title">
+        <header className="wt-cas-heading">
+          <h2 id="cas-missing-title">未找到训练地图</h2>
+        </header>
+        <p className="wt-cas-description">这个训练模式或地图暂无可用任务，请返回列表选择。</p>
+        <Link
+          className="wt-cas-text-link"
+          to="/training/"
+          search={{ mode: mode === "air" ? "air" : "cas" }}
+        >
+          返回AI训练列表
+        </Link>
+      </main>
+    );
+  }
+  return <CasTrainingDetail />;
+}
+
+function CasTrainingDetail() {
   const [difficulty, setDifficulty] = useState(training.defaultDifficulty);
   const [country, setCountry] = useState("");
   const [copyResult, setCopyResult] = useState<{ url: string; copied: boolean } | null>(null);
@@ -29,8 +53,11 @@ export function CasTraining() {
   return (
     <main className="wt-cas-page" aria-labelledby="cas-title">
       <header className="wt-cas-heading">
-        <h2 id="cas-title">CAS 训练</h2>
-        <p>{training.map}地图 · 单人自定义房间 · 投弹／空地导弹／地面防空</p>
+        <Link className="wt-cas-back" to="/training/" search={{ mode: "cas" }}>
+          返回AI训练列表
+        </Link>
+        <h2 id="cas-title">{training.map} · CAS训练</h2>
+        <p>{training.summary}</p>
       </header>
 
       <p className="wt-cas-status">
@@ -60,25 +87,37 @@ export function CasTraining() {
         <p className="wt-cas-description">{task.description}</p>
         <dl className="wt-cas-forces">
           <div>
-            <dt>友军坦克</dt>
+            <dt>友军地面编组 · 共{task.friendlyTotal}辆</dt>
             <dd>
-              {task.friendlyInitial}辆主力＋{task.friendlyReserve}辆增援
+              {task.friendlyComposition}
+              {task.friendlyReserve > 0 && (
+                <span className="wt-cas-force-reserve">其中{task.friendlyReserve}辆在后续出击</span>
+              )}
             </dd>
           </div>
           <div>
-            <dt>敌军坦克</dt>
+            <dt>敌军地面编组 · 共{task.enemyTotal}辆</dt>
             <dd>
-              {task.enemyInitial}辆主力＋{task.enemyReserve}辆增援
+              {task.enemyComposition}
+              {task.enemyReserve > 0 && (
+                <span className="wt-cas-force-reserve">其中{task.enemyReserve}辆在后续出击</span>
+              )}
             </dd>
           </div>
           <div>
-            <dt>敌方防空</dt>
-            <dd>{task.defense}</dd>
+            <dt>友军防空</dt>
+            <dd>{task.friendlyDefense}</dd>
           </div>
           <div>
-            <dt>增援时间</dt>
-            <dd>开局{task.reserveAfterSeconds}秒后，双方各一批</dd>
+            <dt>敌军防空</dt>
+            <dd>{task.enemyDefense}</dd>
           </div>
+          {(task.friendlyReserve > 0 || task.enemyReserve > 0) && (
+            <div>
+              <dt>后续出击时间</dt>
+              <dd>开局{task.reserveAfterSeconds}秒后</dd>
+            </div>
+          )}
         </dl>
 
         <label className="wt-cas-url-label" htmlFor="cas-mission-url">
@@ -148,7 +187,7 @@ export function CasTraining() {
         <div className="wt-cas-aircraft-heading">
           <div>
             <h3 id="cas-aircraft-title">机库自选与机型参考</h3>
-            <p>推荐不是出击白名单。机库拥有、房间允许且挂载合法即可使用。</p>
+            <p>{training.playerAircraftNote}</p>
           </div>
           <label className="wt-cas-country">
             国家

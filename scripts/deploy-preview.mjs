@@ -43,6 +43,9 @@ function run(args) {
   const result = spawnSync("pnpm", args, { cwd: root, stdio: "inherit", env });
   if (result.status !== 0) throw Error(`Preview command failed: pnpm ${args.join(" ")}`);
 }
+run(["exec", "node", "previews/cas-training/generate.mjs"]);
+run(["exec", "node", "previews/cas-training/check.mjs"]);
+run(["exec", "python3", "previews/cas-training/package.py"]);
 run(["exec", "node", "docs/tank-weakpoints-preview/build.mjs"]);
 run(["run", "check"]);
 run(["run", "build"]);
@@ -53,6 +56,7 @@ if (args.includes("--dry-run")) {
     "Preview checked; no upload. Target: https://render.mrtreasure.cc/war-thunder-trees/",
   );
 } else {
+  run(["exec", "python3", "previews/cas-training/package.py", "--stage"]);
   run(["run", "publish"]);
   run(["exec", "node", "scripts/stage-weakpoints-preview.mjs", "/vol1/1000/appdata/nginx/public/resume/muse/war-thunder-trees"]);
   run([

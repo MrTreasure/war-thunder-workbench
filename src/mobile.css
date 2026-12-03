@@ -4552,6 +4552,8 @@
 
 /* CAS training reuses the shared workspace; keep mobile rules above lazy page CSS. */
 @media (max-width: 800px), (max-width: 1100px) and (pointer: coarse) {
+  .workbench-content .wt-ai-map-entry { align-items: stretch; flex-direction: column; gap: 18px; }
+  .workbench-content .wt-ai-map-open { align-self: flex-start; }
   .workbench-content .wt-cas-instructions { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .workbench-content .wt-cas-aircraft-heading { flex-direction: column; gap: 14px; }
   .workbench-content .wt-cas-country { width: 100%; }

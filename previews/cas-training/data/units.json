@@ -1,13 +1,62 @@
 {
   "schema": 1,
-  "friendlyTank": {"unitClass": "us_m1a1_abrams", "label": "M1A1 Abrams"},
-  "enemyTank": {"unitClass": "ussr_t_80u", "label": "T-80U"},
-  "gunDefense": {"unitClass": "ussr_zsu_23_4", "label": "ZSU-23-4", "note": "Gun-only original variant, verified exact canonical ID; use native default weapon configuration without scripted infinite ammunition."},
-  "missileDefense": {"unitClass": "ussr_tor_m1", "label": "Tor-M1", "bullet": "239mm_9m331_aam", "ammunition": 8},
+  "friendlyTank": {
+    "unitClass": "us_m1a1_abrams",
+    "label": "M1A1 Abrams"
+  },
+  "enemyTank": {
+    "unitClass": "ussr_t_80u",
+    "label": "T-80U"
+  },
+  "gunDefense": {
+    "unitClass": "ussr_zsu_23_4",
+    "label": "ZSU-23-4",
+    "note": "Gun-only original variant, verified exact canonical ID; use native default weapon configuration without scripted infinite ammunition."
+  },
+  "missileDefense": {
+    "unitClass": "ussr_tor_m1",
+    "label": "Tor-M1",
+    "bullet": "239mm_9m331_aam",
+    "ammunition": 8
+  },
   "sources": [
-    {"kind": "observedExactVehicleIDs", "url": "https://warthunder.com/en/tournament/replay/8269755440192411418", "models": ["tankModels/us_m1a1_abrams", "tankModels/ussr_t_80u"]},
-    {"kind": "canonicalExactVehicleIDAndOfficialArmament", "path": "data/trees.json", "url": "https://wiki.warthunder.com/unit/ussr_zsu_23_4", "unitClass": "ussr_zsu_23_4"},
-    {"kind": "authorMissionUnitConfiguration", "url": "https://live.warthunder.com/post/1168938/en/", "unitClass": "ussr_tor_m1", "bullet": "239mm_9m331_aam", "note": "Only class and ammunition identity referenced; original mission's 100 rounds are not reused."},
-    {"kind": "officialVehicleAmmunition", "url": "https://wiki.warthunder.com/unit/ussr_tor_m1", "ammunition": 8, "weapon": "9M331 SAM"}
-  ]
+    {
+      "kind": "observedExactVehicleIDs",
+      "url": "https://warthunder.com/en/tournament/replay/8269755440192411418",
+      "models": [
+        "tankModels/us_m1a1_abrams",
+        "tankModels/ussr_t_80u"
+      ]
+    },
+    {
+      "kind": "canonicalExactVehicleIDAndOfficialArmament",
+      "path": "data/trees.json",
+      "url": "https://wiki.warthunder.com/unit/ussr_zsu_23_4",
+      "unitClass": "ussr_zsu_23_4"
+    },
+    {
+      "kind": "authorMissionUnitConfiguration",
+      "url": "https://live.warthunder.com/post/1168938/en/",
+      "unitClass": "ussr_tor_m1",
+      "bullet": "239mm_9m331_aam",
+      "note": "Only class and ammunition identity referenced; original mission's 100 rounds are not reused."
+    },
+    {
+      "kind": "officialVehicleAmmunition",
+      "url": "https://wiki.warthunder.com/unit/ussr_tor_m1",
+      "ammunition": 8,
+      "weapon": "9M331 SAM"
+    },
+    {
+      "kind": "canonicalExactVehicleID",
+      "path": "data/trees.json",
+      "url": "https://wiki.warthunder.com/unit/us_m247",
+      "unitClass": "us_m247"
+    }
+  ],
+  "friendlyGunDefense": {
+    "unitClass": "us_m247",
+    "label": "M247",
+    "note": "Native default gun configuration. No scripted infinite ammunition; friendly air defense counts within the sixteen ground units."
+  }
 }

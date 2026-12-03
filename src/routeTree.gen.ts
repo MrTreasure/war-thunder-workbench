@@ -23,7 +23,6 @@ import { Route as WorkbenchRedTicketsRouteImport } from './routes/_workbench.red
 import { Route as WorkbenchSalesRouteImport } from './routes/_workbench.sales'
 import { Route as WorkbenchStatsRouteImport } from './routes/_workbench.stats'
 import { Route as WorkbenchTagPreviewRouteImport } from './routes/_workbench.tag-preview'
-import { Route as WorkbenchTrainingRouteImport } from './routes/_workbench.training'
 import { Route as WorkbenchTreeRouteImport } from './routes/_workbench.tree'
 import { Route as WorkbenchValuationLeaderboardRouteImport } from './routes/_workbench.valuation-leaderboard'
 import { Route as WorkbenchWeakpointsRouteImport } from './routes/_workbench.weakpoints'
@@ -31,7 +30,9 @@ import { Route as WorkbenchLineupsGarageRouteImport } from './routes/_workbench.
 import { Route as WorkbenchLineupsLobbyRouteImport } from './routes/_workbench.lineups_.lobby'
 import { Route as WorkbenchMapsMapIdRouteImport } from './routes/_workbench.maps_.$mapId'
 import { Route as WorkbenchStatsGarageRouteImport } from './routes/_workbench.stats_.garage'
+import { Route as WorkbenchTrainingIndexRouteImport } from './routes/_workbench.training.index'
 import { Route as WorkbenchValuationLeaderboardPublicationIdRouteImport } from './routes/_workbench.valuation-leaderboard_.$publicationId'
+import { Route as WorkbenchTrainingModeMapIdRouteImport } from './routes/_workbench.training_.$mode.$mapId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -102,11 +103,6 @@ const WorkbenchTagPreviewRoute = WorkbenchTagPreviewRouteImport.update({
   path: '/tag-preview',
   getParentRoute: () => WorkbenchRoute,
 } as any)
-const WorkbenchTrainingRoute = WorkbenchTrainingRouteImport.update({
-  id: '/training',
-  path: '/training',
-  getParentRoute: () => WorkbenchRoute,
-} as any)
 const WorkbenchTreeRoute = WorkbenchTreeRouteImport.update({
   id: '/tree',
   path: '/tree',
@@ -143,10 +139,21 @@ const WorkbenchStatsGarageRoute = WorkbenchStatsGarageRouteImport.update({
   path: '/stats/garage',
   getParentRoute: () => WorkbenchRoute,
 } as any)
+const WorkbenchTrainingIndexRoute = WorkbenchTrainingIndexRouteImport.update({
+  id: '/training/',
+  path: '/training/',
+  getParentRoute: () => WorkbenchRoute,
+} as any)
 const WorkbenchValuationLeaderboardPublicationIdRoute =
   WorkbenchValuationLeaderboardPublicationIdRouteImport.update({
     id: '/valuation-leaderboard_/$publicationId',
     path: '/valuation-leaderboard/$publicationId',
+    getParentRoute: () => WorkbenchRoute,
+  } as any)
+const WorkbenchTrainingModeMapIdRoute =
+  WorkbenchTrainingModeMapIdRouteImport.update({
+    id: '/training_/$mode/$mapId',
+    path: '/training/$mode/$mapId',
     getParentRoute: () => WorkbenchRoute,
   } as any)
 
@@ -164,7 +171,6 @@ export interface FileRoutesByFullPath {
   '/sales': typeof WorkbenchSalesRoute
   '/stats': typeof WorkbenchStatsRoute
   '/tag-preview': typeof WorkbenchTagPreviewRoute
-  '/training': typeof WorkbenchTrainingRoute
   '/tree': typeof WorkbenchTreeRoute
   '/valuation-leaderboard': typeof WorkbenchValuationLeaderboardRoute
   '/weakpoints': typeof WorkbenchWeakpointsRoute
@@ -173,6 +179,8 @@ export interface FileRoutesByFullPath {
   '/maps/$mapId': typeof WorkbenchMapsMapIdRoute
   '/stats/garage': typeof WorkbenchStatsGarageRoute
   '/valuation-leaderboard/$publicationId': typeof WorkbenchValuationLeaderboardPublicationIdRoute
+  '/training/': typeof WorkbenchTrainingIndexRoute
+  '/training/$mode/$mapId': typeof WorkbenchTrainingModeMapIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -188,7 +196,6 @@ export interface FileRoutesByTo {
   '/sales': typeof WorkbenchSalesRoute
   '/stats': typeof WorkbenchStatsRoute
   '/tag-preview': typeof WorkbenchTagPreviewRoute
-  '/training': typeof WorkbenchTrainingRoute
   '/tree': typeof WorkbenchTreeRoute
   '/valuation-leaderboard': typeof WorkbenchValuationLeaderboardRoute
   '/weakpoints': typeof WorkbenchWeakpointsRoute
@@ -197,6 +204,8 @@ export interface FileRoutesByTo {
   '/maps/$mapId': typeof WorkbenchMapsMapIdRoute
   '/stats/garage': typeof WorkbenchStatsGarageRoute
   '/valuation-leaderboard/$publicationId': typeof WorkbenchValuationLeaderboardPublicationIdRoute
+  '/training': typeof WorkbenchTrainingIndexRoute
+  '/training/$mode/$mapId': typeof WorkbenchTrainingModeMapIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -214,7 +223,6 @@ export interface FileRoutesById {
   '/_workbench/sales': typeof WorkbenchSalesRoute
   '/_workbench/stats': typeof WorkbenchStatsRoute
   '/_workbench/tag-preview': typeof WorkbenchTagPreviewRoute
-  '/_workbench/training': typeof WorkbenchTrainingRoute
   '/_workbench/tree': typeof WorkbenchTreeRoute
   '/_workbench/valuation-leaderboard': typeof WorkbenchValuationLeaderboardRoute
   '/_workbench/weakpoints': typeof WorkbenchWeakpointsRoute
@@ -223,6 +231,8 @@ export interface FileRoutesById {
   '/_workbench/maps_/$mapId': typeof WorkbenchMapsMapIdRoute
   '/_workbench/stats_/garage': typeof WorkbenchStatsGarageRoute
   '/_workbench/valuation-leaderboard_/$publicationId': typeof WorkbenchValuationLeaderboardPublicationIdRoute
+  '/_workbench/training/': typeof WorkbenchTrainingIndexRoute
+  '/_workbench/training_/$mode/$mapId': typeof WorkbenchTrainingModeMapIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -240,7 +250,6 @@ export interface FileRouteTypes {
     | '/sales'
     | '/stats'
     | '/tag-preview'
-    | '/training'
     | '/tree'
     | '/valuation-leaderboard'
     | '/weakpoints'
@@ -249,6 +258,8 @@ export interface FileRouteTypes {
     | '/maps/$mapId'
     | '/stats/garage'
     | '/valuation-leaderboard/$publicationId'
+    | '/training/'
+    | '/training/$mode/$mapId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -264,7 +275,6 @@ export interface FileRouteTypes {
     | '/sales'
     | '/stats'
     | '/tag-preview'
-    | '/training'
     | '/tree'
     | '/valuation-leaderboard'
     | '/weakpoints'
@@ -273,6 +283,8 @@ export interface FileRouteTypes {
     | '/maps/$mapId'
     | '/stats/garage'
     | '/valuation-leaderboard/$publicationId'
+    | '/training'
+    | '/training/$mode/$mapId'
   id:
     | '__root__'
     | '/'
@@ -289,7 +301,6 @@ export interface FileRouteTypes {
     | '/_workbench/sales'
     | '/_workbench/stats'
     | '/_workbench/tag-preview'
-    | '/_workbench/training'
     | '/_workbench/tree'
     | '/_workbench/valuation-leaderboard'
     | '/_workbench/weakpoints'
@@ -298,6 +309,8 @@ export interface FileRouteTypes {
     | '/_workbench/maps_/$mapId'
     | '/_workbench/stats_/garage'
     | '/_workbench/valuation-leaderboard_/$publicationId'
+    | '/_workbench/training/'
+    | '/_workbench/training_/$mode/$mapId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -405,13 +418,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkbenchTagPreviewRouteImport
       parentRoute: typeof WorkbenchRoute
     }
-    '/_workbench/training': {
-      id: '/_workbench/training'
-      path: '/training'
-      fullPath: '/training'
-      preLoaderRoute: typeof WorkbenchTrainingRouteImport
-      parentRoute: typeof WorkbenchRoute
-    }
     '/_workbench/tree': {
       id: '/_workbench/tree'
       path: '/tree'
@@ -461,11 +467,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkbenchStatsGarageRouteImport
       parentRoute: typeof WorkbenchRoute
     }
+    '/_workbench/training/': {
+      id: '/_workbench/training/'
+      path: '/training'
+      fullPath: '/training/'
+      preLoaderRoute: typeof WorkbenchTrainingIndexRouteImport
+      parentRoute: typeof WorkbenchRoute
+    }
     '/_workbench/valuation-leaderboard_/$publicationId': {
       id: '/_workbench/valuation-leaderboard_/$publicationId'
       path: '/valuation-leaderboard/$publicationId'
       fullPath: '/valuation-leaderboard/$publicationId'
       preLoaderRoute: typeof WorkbenchValuationLeaderboardPublicationIdRouteImport
+      parentRoute: typeof WorkbenchRoute
+    }
+    '/_workbench/training_/$mode/$mapId': {
+      id: '/_workbench/training_/$mode/$mapId'
+      path: '/training/$mode/$mapId'
+      fullPath: '/training/$mode/$mapId'
+      preLoaderRoute: typeof WorkbenchTrainingModeMapIdRouteImport
       parentRoute: typeof WorkbenchRoute
     }
   }
@@ -484,7 +504,6 @@ interface WorkbenchRouteChildren {
   WorkbenchSalesRoute: typeof WorkbenchSalesRoute
   WorkbenchStatsRoute: typeof WorkbenchStatsRoute
   WorkbenchTagPreviewRoute: typeof WorkbenchTagPreviewRoute
-  WorkbenchTrainingRoute: typeof WorkbenchTrainingRoute
   WorkbenchTreeRoute: typeof WorkbenchTreeRoute
   WorkbenchValuationLeaderboardRoute: typeof WorkbenchValuationLeaderboardRoute
   WorkbenchWeakpointsRoute: typeof WorkbenchWeakpointsRoute
@@ -493,6 +512,8 @@ interface WorkbenchRouteChildren {
   WorkbenchMapsMapIdRoute: typeof WorkbenchMapsMapIdRoute
   WorkbenchStatsGarageRoute: typeof WorkbenchStatsGarageRoute
   WorkbenchValuationLeaderboardPublicationIdRoute: typeof WorkbenchValuationLeaderboardPublicationIdRoute
+  WorkbenchTrainingIndexRoute: typeof WorkbenchTrainingIndexRoute
+  WorkbenchTrainingModeMapIdRoute: typeof WorkbenchTrainingModeMapIdRoute
 }
 
 const WorkbenchRouteChildren: WorkbenchRouteChildren = {
@@ -508,7 +529,6 @@ const WorkbenchRouteChildren: WorkbenchRouteChildren = {
   WorkbenchSalesRoute: WorkbenchSalesRoute,
   WorkbenchStatsRoute: WorkbenchStatsRoute,
   WorkbenchTagPreviewRoute: WorkbenchTagPreviewRoute,
-  WorkbenchTrainingRoute: WorkbenchTrainingRoute,
   WorkbenchTreeRoute: WorkbenchTreeRoute,
   WorkbenchValuationLeaderboardRoute: WorkbenchValuationLeaderboardRoute,
   WorkbenchWeakpointsRoute: WorkbenchWeakpointsRoute,
@@ -518,6 +538,8 @@ const WorkbenchRouteChildren: WorkbenchRouteChildren = {
   WorkbenchStatsGarageRoute: WorkbenchStatsGarageRoute,
   WorkbenchValuationLeaderboardPublicationIdRoute:
     WorkbenchValuationLeaderboardPublicationIdRoute,
+  WorkbenchTrainingIndexRoute: WorkbenchTrainingIndexRoute,
+  WorkbenchTrainingModeMapIdRoute: WorkbenchTrainingModeMapIdRoute,
 }
 
 const WorkbenchRouteWithChildren = WorkbenchRoute._addFileChildren(

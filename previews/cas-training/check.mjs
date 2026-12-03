@@ -19,6 +19,15 @@ for (const file of files) {
   const nodes = parse(raw.toString('utf8')), root = { children: nodes };
   const section = name => { const node = child(root, name); assert(node, `Missing ${name}`); return node; };
   const units = section('units').children, areas = section('areas').children, triggers = section('triggers').children.filter(x => x.children);
+  const groundVehicles = units.filter(unit => unit.name === 'tankModels');
+  assert.equal(groundVehicles.length, 32, 'Exactly 32 actual ground vehicles, no additional reserves');
+  const groundByTeam = {};
+  for (const team of [1, 2]) {
+    const side = groundVehicles.filter(unit => value(child(unit, 'props'), 'army') === team);
+    assert.equal(side.reduce((total, unit) => total + value(child(unit, 'props'), 'count'), 0), 16, 'Sixteen ground vehicles per side including air defense');
+    assert.equal(new Set(side.map(unit => value(unit, 'tm')[3].join(','))).size, 16, 'Distinct authored spawn positions');
+    groundByTeam[team] = side.map(unit => value(unit, 'name'));
+  }
   const unitIds = units.map(x => value(x, 'name')), areaIds = areas.map(x => x.name), triggerIds = triggers.map(x => x.name), varIds = section('variables').children.map(x => x.name);
   for (const list of [unitIds, areaIds, triggerIds, varIds]) assert.equal(new Set(list).size, list.length, 'Duplicate ID');
   const unitSet = new Set(unitIds), areaSet = new Set(areaIds), varSet = new Set(varIds), triggerSet = new Set(triggerIds);
@@ -61,11 +70,17 @@ for (const file of files) {
     const condition = child(triggers.find(t => t.name === scan), 'conditions').children[0];
     assert(values(condition, 'object').every(id => tankIds.has(id)), 'Only declared ground units may capture');
   }
-  assert.equal(triggers.filter(t => t.name === 'release_finite_reserves').length, 1);
-  const release = triggers.find(t => t.name === 'release_finite_reserves');
-  assert.equal(value(child(release, 'props'), 'enableAfterComplete'), false, 'Reserve release must not loop');
+  assert.equal(triggers.filter(t => t.name === 'release_finite_reserves').length, 0, 'No extra reserve deployment above 16');
+  assert(manifest.groundUnits.every(unit => !unit.reserve));
+  for (const [team, letter] of [[1, 'a'], [2, 'b']]) {
+    const count = triggers.find(t => t.name === `count_losses_${letter}`);
+    assert.deepEqual(new Set(values(child(count, 'actions').children[0], 'target')), new Set(groundByTeam[team]), 'Loss condition must count the complete sixteen including defense');
+    const eliminated = triggers.find(t => t.name === `eliminated_${letter}`);
+    assert.equal(value(child(eliminated, 'conditions').children[0], 'value'), 16);
+    assert.equal(manifest.defenseUnits.filter(unit => unit.team === team).length, manifest.preset.defenses);
+  }
   assert.equal(nodes.some(x => x.name === 'imports' && x.children.length), false, 'Mission must be self-contained');
   assert(!raw.toString().includes('thrust_mult'));
-  checks.push({ file, groundTanks: tankIds.size, areas: areaIds.length, triggers: triggerIds.length, bytes: raw.length, status: 'syntax, references, capture actors, reserve bound, native-anchor bounds, identical URL transport checked' });
+  checks.push({ file, groundTanks: tankIds.size, groundVehicles: groundVehicles.length, teamSizes: [16, 16], areas: areaIds.length, triggers: triggerIds.length, bytes: raw.length, status: 'syntax, references, capture actors, sixteen-per-team including defense, complete loss conditions, unique native anchors, identical URL transport checked' });
 }
 console.log(JSON.stringify({ status: 'static-checks-passed', gameRuntime: 'not tested', checks }, null, 2));
