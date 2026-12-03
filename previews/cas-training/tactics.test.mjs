@@ -72,7 +72,7 @@ test('fixed initial force, three groups per side, native disabled callbacks and 
   }
 });
 
-test('a move command is not arrival, does not repeat, and cannot issue attack outside final B state', () => {
+test('a move command is not arrival; explicit combat begins while halted before B and never overwrites movement', () => {
   const s = simulation('standard'), u = 'tank_1_1';
   const first = s.tick().filter(x => x.id === u);
   assert.deepEqual(first.map(x => x.kind), ['navmesh']);
@@ -82,7 +82,8 @@ test('a move command is not arrival, does not repeat, and cannot issue attack ou
   s.locations.set(u, new Set([`${u}_checkpoint_0`]));
   s.tick();
   assert.equal(s.vars[`${u}_phase`], 2);
-  assert.equal(s.commands.some(x => x.id === u && x.kind === 'attack'), false);
+  assert.equal(s.commands.some(x => x.id === u && x.kind === 'attack'), true);
+  assert.equal(s.tick().filter(x => x.id === u && x.kind === 'attack').length, 0);
 });
 
 test('casualty regroup preempts retake, resumes saved A/C leg, then one explicit retake replaces target', () => {

@@ -13,6 +13,7 @@ const build = diagnostic => ({ children: parse(write(createLocalMission(scene, c
 test('local player has the verified CAS preset and one real player wing, without room spawns or dummy ownership gates', () => {
   const root = build(false), units = child(root, 'units').children, settings = child(root, 'mission_settings');
   assert.equal(value(child(settings, 'mission'), 'type'), 'singleMission');
+  assert.equal(value(child(settings, 'mission'), 'restoreType'), 'manual');
   const player = units.find(unit => value(unit, 'name') === value(child(settings, 'player'), 'wing'));
   assert.equal(value(player, 'unit_class'), 'su_30mkk');
   assert.equal(value(player, 'weapons'), 'su_30mkk_kh_29t_r73');
@@ -27,6 +28,21 @@ test('local player has the verified CAS preset and one real player wing, without
       assert.equal(value(action, 'isAirfield'), true);
       assert.equal(value(action, 'target'), 't1_airfield');
       assert.equal(value(action, 'forceCreate'), false);
+    }
+  }
+});
+
+test('first spawn and finite retries explicitly use the same native air area, without a shared overspeed setting', () => {
+  const root = build(false), triggers = child(root, 'triggers');
+  const initial = child(child(triggers, 'initialize'), 'actions').children.find(action => action.name === 'unitRespawn');
+  const retry = child(child(triggers, 'local_player_respawn_check'), 'actions').children.find(action => action.name === 'unitRespawn');
+  assert.equal(value(initial, 'target'), 'air_spawn_1');
+  assert.equal(value(retry, 'target'), value(initial, 'target'));
+  const area = child(child(root, 'areas'), value(initial, 'target'));
+  assert.deepEqual(value(area, 'tm')[3], scene.airSpawns.find(point => point.team === 1).position);
+  for (const trigger of triggers.children.filter(item => item.children)) {
+    for (const action of child(trigger, 'actions').children) {
+      if (value(action, 'object') === 'player_1') assert.equal(value(action, 'speed'), undefined);
     }
   }
 });

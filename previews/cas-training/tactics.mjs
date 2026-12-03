@@ -91,7 +91,9 @@ export function compileTactics(plan, records, enemyIdsByTeam) {
         if (step < record.finalLeg) tick.push(add(`${u}_continue_${step}`, [...active, cmp(phase, 2), cmp(leg, step), cmp(`${u}_pause_elapsed`, record.pauseSeconds - 1, 'more')], [set(leg, step + 1), set(phase, 1), set(command, 0)]));
         tick.push(add(`${u}_move_${step}`, [...active, cmp(phase, 1), cmp(leg, step), cmp(command, 0)], [...move(u, area), set(command, 1)]));
       }
-      tick.push(add(`${u}_engage`, [...active, cmp(phase, 3), cmp(command, 0)], [a('unitAttackTarget', [yes('playerAttracted', false), t('object', u), ...enemyIdsByTeam[group.team].map(id => t('target', id)), t('weaponType', 'all')]), set(command, 1)]));
+      const attack = () => a('unitAttackTarget', [yes('playerAttracted', false), t('object', u), ...enemyIdsByTeam[group.team].map(id => t('target', id)), t('attack_type', 'fire_at_will'), t('weaponType', 'all')]);
+      tick.push(add(`${u}_pause_engage`, [...active, cmp(phase, 2), cmp(command, 0)], [attack(), set(command, 1)]));
+      tick.push(add(`${u}_engage`, [...active, cmp(phase, 3), cmp(command, 0)], [attack(), set(command, 1)]));
     }
   }
   triggers.push(b('tactical_tick', [yes('is_enabled', true), t('comments', 'Single command owner. Reads last available public B hold counters; no enemy-coordinate sensing.'),

@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import training from "../data/cas-training.json";
 import aiPolicies from "../data/cas-ai-policies.json";
 import { TrainingDeploymentMap } from "./TrainingDeploymentMap";
+import { TrainingPlayerConfigurator } from "./TrainingPlayerConfigurator";
 import { Route as DetailRoute } from "./routes/_workbench.training_.$mode.$mapId";
 import { TrainingAircraft } from "./TrainingAircraft";
 import "./cas-training.css";
@@ -106,6 +107,7 @@ function CasTrainingDetail() {
       </section>
 
       <TrainingDeploymentMap difficulty={task.id} />
+      <TrainingPlayerConfigurator difficulty={task.id} difficultyLabel={task.label} />
 
       {policy && (
         <section className="wt-cas-panel" aria-labelledby="cas-tactics-title">

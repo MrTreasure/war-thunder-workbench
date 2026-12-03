@@ -1,5 +1,11 @@
 # 日本地图 CAS 任务候选
 
+## 工作台动态单人配置
+
+CAS详情通过已有账号工作区读取本人绑定车库。选定国家后才加载该国vehicleStore快照，选择已拥有飞机与已核对原生挂载，确认后由浏览器按当前强度生成本地BLK。`src/training-builder.ts` 复用无Node依赖的 `mission.mjs` / `local-core.mjs`；CLI文件读取与打包仍在原包装入口。部署图和生成后的单位/队伍/原生坐标通过独立测试逐项核对。`data/cas-local-player-presets.json` 当前含12架机型24组原生对地预设，未核对型号不推断默认挂载。
+
+2026-12-04实测反馈修订：使用manual恢复与显式unitRespawn将首次出击和3次有限复活绑定到同一原生空中区；不再给所有机型强制850km/h。坦克停留阶段向敌方MBT squad下达一次交战指令，恢复移动时重新发导航命令。玩家实际复活位置、坦克交火和机场补给仍需客户端验证。
+
 ## 本地单人苏-30MKK候选
 
 `node previews/cas-training/local.mjs` 从同一场景生成固定玩家的本地 `singleMission`，与 URL 房间版分开。它移除房间出生点及第二玩家占位，使用 `data/cas-local-player-presets.json` 中已核对的原生预设：6枚Kh-29TD、2枚RVV-AE、4枚R-73E。玩家需要账号当前可用的苏-30MKK。标题与 `locDesc` 目标说明直接写入，日期仍需客户端语言条目，详见 `LOCAL-README.txt`。

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import scene from "../previews/cas-training/data/japan-scene.json";
-import airport from "../data/cas-airfields.json";
+import { getCasDeployment } from "./training-builder";
 import { useMapCatalog } from "./map-data-store";
 import { GroundSvgImage } from "./map-assets";
 import { worldToMap } from "./ground-map-projection";
@@ -11,42 +11,53 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
   const { snapshot, loading, error, retry } = useMapCatalog();
   const [overview, setOverview] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
-  const [filters, setFilters] = useState(["friendly", "enemy", "tank", "defense", "airport"]);
+  const [filters, setFilters] = useState([
+    "friendly",
+    "enemy",
+    "tank",
+    "defense",
+    "airport",
+    "spawn",
+  ]);
   const [selected, setSelected] = useState<Point | null>(null);
   const map = snapshot?.atlas.maps.find((item) => item.id === scene.mapId);
-  const count = difficulty === "pressure" ? 14 : 15;
-  const defenseCount = difficulty === "pressure" ? 2 : 1;
-  const points: Point[] = [1, 2].flatMap((team) => [
-    ...scene.groundSpawns
-      .filter((p) => p.team === team)
-      .slice(0, count)
-      .map((p, i) => ({
-        ...p,
-        kind: "tank",
-        label: `${team === 1 ? "M1A1" : "T-80U"} · ${i + 1}`,
-      })),
-    ...scene.defenseSpawns
-      .filter((p) => p.team === team)
-      .slice(0, defenseCount)
-      .map((p, i) => ({
-        ...p,
-        kind: "defense",
-        label:
-          team === 1 ? "M247" : difficulty !== "introduction" && i === 0 ? "Tor-M1" : "ZSU-23-4",
-      })),
-  ]);
+  const deployment = getCasDeployment(difficulty);
+  const points: Point[] = deployment.groundUnits.map((unit) => ({
+    id: unit.id,
+    team: unit.team,
+    position: unit.position,
+    label: unit.label,
+    kind: unit.role === "air-defense" ? "defense" : "tank",
+  }));
   points.push({
-    id: "airport",
+    id: deployment.airfield.id,
     team: 1,
-    position: airport.friendly.tm[3],
+    position: deployment.airfield.position,
     kind: "airport",
     label: "友军机场",
   });
+  points.push({
+    id: deployment.airSpawn.id,
+    team: 1,
+    position: deployment.airSpawn.position,
+    kind: "spawn",
+    label: "空中出生／复活点",
+  });
+  const currentSelection = selected ? points.find((point) => point.id === selected.id) : undefined;
   const bounds = map?.bounds;
   const project = (p: number[]) => worldToMap(bounds!, [p[0], p[2]]);
-  const air = bounds ? project(airport.friendly.tm[3]) : null;
-  const view =
-    overview && air ? `-80 -80 1160 ${Math.max(1160, air.y * 1000 + 160)}` : "300 260 420 450";
+  const extent = bounds
+    ? points
+        .filter((point) => overview || !["airport", "spawn"].includes(point.kind))
+        .map((point) => project(point.position))
+    : [];
+  const left = Math.min(...extent.map((point) => point.x * 1000), ...(overview ? [0] : [])) - 60;
+  const top = Math.min(...extent.map((point) => point.y * 1000), ...(overview ? [0] : [])) - 60;
+  const width =
+    Math.max(...extent.map((point) => point.x * 1000), ...(overview ? [1000] : [])) - left + 60;
+  const height =
+    Math.max(...extent.map((point) => point.y * 1000), ...(overview ? [1000] : [])) - top + 60;
+  const view = extent.length ? `${left} ${top} ${width} ${height}` : "0 0 1000 1000";
   return (
     <section className="wt-cas-panel" aria-labelledby="cas-deployment-title">
       <div className="wt-training-section-heading">
@@ -62,6 +73,7 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
           ["tank", "坦克"],
           ["defense", "防空"],
           ["airport", "机场"],
+          ["spawn", "出生点"],
         ].map(([id, label]) => (
           <label key={id}>
             <input
@@ -138,7 +150,7 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
                     <>
                       <circle r={35} />
                       <text x={50} y={8} fontSize={40}>
-                        友军机场
+                        {p.label}
                       </text>
                     </>
                   )}
@@ -152,8 +164,8 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
       )}
       {!overview && <p className="wt-cas-hint">机场位于地面战区南侧约14公里，切换全景查看。</p>}
       <p className="wt-training-point-detail" aria-live="polite">
-        {selected
-          ? `${selected.team === 1 ? "友军" : "敌军"} ${selected.label} · X ${selected.position[0]} / Y ${selected.position[1]} / Z ${selected.position[2]}`
+        {currentSelection
+          ? `${currentSelection.team === 1 ? "友军" : "敌军"} ${currentSelection.label}`
           : "点击或聚焦部署标记查看载具。"}
       </p>
     </section>
