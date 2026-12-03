@@ -23,6 +23,7 @@ import { Route as WorkbenchRedTicketsRouteImport } from './routes/_workbench.red
 import { Route as WorkbenchSalesRouteImport } from './routes/_workbench.sales'
 import { Route as WorkbenchStatsRouteImport } from './routes/_workbench.stats'
 import { Route as WorkbenchTagPreviewRouteImport } from './routes/_workbench.tag-preview'
+import { Route as WorkbenchTrainingRouteImport } from './routes/_workbench.training'
 import { Route as WorkbenchTreeRouteImport } from './routes/_workbench.tree'
 import { Route as WorkbenchValuationLeaderboardRouteImport } from './routes/_workbench.valuation-leaderboard'
 import { Route as WorkbenchWeakpointsRouteImport } from './routes/_workbench.weakpoints'
@@ -101,6 +102,11 @@ const WorkbenchTagPreviewRoute = WorkbenchTagPreviewRouteImport.update({
   path: '/tag-preview',
   getParentRoute: () => WorkbenchRoute,
 } as any)
+const WorkbenchTrainingRoute = WorkbenchTrainingRouteImport.update({
+  id: '/training',
+  path: '/training',
+  getParentRoute: () => WorkbenchRoute,
+} as any)
 const WorkbenchTreeRoute = WorkbenchTreeRouteImport.update({
   id: '/tree',
   path: '/tree',
@@ -158,6 +164,7 @@ export interface FileRoutesByFullPath {
   '/sales': typeof WorkbenchSalesRoute
   '/stats': typeof WorkbenchStatsRoute
   '/tag-preview': typeof WorkbenchTagPreviewRoute
+  '/training': typeof WorkbenchTrainingRoute
   '/tree': typeof WorkbenchTreeRoute
   '/valuation-leaderboard': typeof WorkbenchValuationLeaderboardRoute
   '/weakpoints': typeof WorkbenchWeakpointsRoute
@@ -181,6 +188,7 @@ export interface FileRoutesByTo {
   '/sales': typeof WorkbenchSalesRoute
   '/stats': typeof WorkbenchStatsRoute
   '/tag-preview': typeof WorkbenchTagPreviewRoute
+  '/training': typeof WorkbenchTrainingRoute
   '/tree': typeof WorkbenchTreeRoute
   '/valuation-leaderboard': typeof WorkbenchValuationLeaderboardRoute
   '/weakpoints': typeof WorkbenchWeakpointsRoute
@@ -206,6 +214,7 @@ export interface FileRoutesById {
   '/_workbench/sales': typeof WorkbenchSalesRoute
   '/_workbench/stats': typeof WorkbenchStatsRoute
   '/_workbench/tag-preview': typeof WorkbenchTagPreviewRoute
+  '/_workbench/training': typeof WorkbenchTrainingRoute
   '/_workbench/tree': typeof WorkbenchTreeRoute
   '/_workbench/valuation-leaderboard': typeof WorkbenchValuationLeaderboardRoute
   '/_workbench/weakpoints': typeof WorkbenchWeakpointsRoute
@@ -231,6 +240,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/stats'
     | '/tag-preview'
+    | '/training'
     | '/tree'
     | '/valuation-leaderboard'
     | '/weakpoints'
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/stats'
     | '/tag-preview'
+    | '/training'
     | '/tree'
     | '/valuation-leaderboard'
     | '/weakpoints'
@@ -278,6 +289,7 @@ export interface FileRouteTypes {
     | '/_workbench/sales'
     | '/_workbench/stats'
     | '/_workbench/tag-preview'
+    | '/_workbench/training'
     | '/_workbench/tree'
     | '/_workbench/valuation-leaderboard'
     | '/_workbench/weakpoints'
@@ -393,6 +405,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkbenchTagPreviewRouteImport
       parentRoute: typeof WorkbenchRoute
     }
+    '/_workbench/training': {
+      id: '/_workbench/training'
+      path: '/training'
+      fullPath: '/training'
+      preLoaderRoute: typeof WorkbenchTrainingRouteImport
+      parentRoute: typeof WorkbenchRoute
+    }
     '/_workbench/tree': {
       id: '/_workbench/tree'
       path: '/tree'
@@ -465,6 +484,7 @@ interface WorkbenchRouteChildren {
   WorkbenchSalesRoute: typeof WorkbenchSalesRoute
   WorkbenchStatsRoute: typeof WorkbenchStatsRoute
   WorkbenchTagPreviewRoute: typeof WorkbenchTagPreviewRoute
+  WorkbenchTrainingRoute: typeof WorkbenchTrainingRoute
   WorkbenchTreeRoute: typeof WorkbenchTreeRoute
   WorkbenchValuationLeaderboardRoute: typeof WorkbenchValuationLeaderboardRoute
   WorkbenchWeakpointsRoute: typeof WorkbenchWeakpointsRoute
@@ -488,6 +508,7 @@ const WorkbenchRouteChildren: WorkbenchRouteChildren = {
   WorkbenchSalesRoute: WorkbenchSalesRoute,
   WorkbenchStatsRoute: WorkbenchStatsRoute,
   WorkbenchTagPreviewRoute: WorkbenchTagPreviewRoute,
+  WorkbenchTrainingRoute: WorkbenchTrainingRoute,
   WorkbenchTreeRoute: WorkbenchTreeRoute,
   WorkbenchValuationLeaderboardRoute: WorkbenchValuationLeaderboardRoute,
   WorkbenchWeakpointsRoute: WorkbenchWeakpointsRoute,

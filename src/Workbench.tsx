@@ -131,6 +131,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       [
         "home",
         "maps",
+        "training",
         "stats",
         "sales",
         "decals",

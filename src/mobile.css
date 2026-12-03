@@ -4548,3 +4548,21 @@
     min-height: 44px;
   }
 }
+
+
+/* CAS training reuses the shared workspace; keep mobile rules above lazy page CSS. */
+@media (max-width: 800px), (max-width: 1100px) and (pointer: coarse) {
+  .workbench-content .wt-cas-instructions { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .workbench-content .wt-cas-aircraft-heading { flex-direction: column; gap: 14px; }
+  .workbench-content .wt-cas-country { width: 100%; }
+  .workbench-content .wt-cas-country select { flex: 1; min-width: 0; font-size: 16px; }
+  .workbench-content .wt-cas-aircraft { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .workbench-content .wt-cas-aircraft-br { gap: 3px; }
+  .workbench-content .wt-cas-url { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .workbench-content .wt-cas-difficulties { gap: 6px; }
+  .workbench-content .wt-cas-difficulty { flex: 1; min-width: 0; padding-inline: 10px; gap: 7px; }
+  .workbench-content .wt-cas-forces { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .workbench-content .wt-cas-actions > .wt-game-button { width: 100%; }
+}

@@ -1,0 +1,246 @@
+.wt-cas-page {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 28px);
+  color: var(--wt-ink);
+}
+.wt-cas-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+.wt-cas-heading p {
+  margin: 8px 0 0;
+  color: var(--wt-muted);
+  font-size: 14px;
+}
+.wt-cas-status {
+  margin-block: 20px 0;
+  padding: 12px 16px;
+  border-inline-start: 3px solid var(--wt-gold);
+  background: var(--wt-gold-soft);
+  color: var(--wt-body);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.wt-cas-panel {
+  min-width: 0;
+  margin-top: 20px;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--wt-line);
+  background: var(--wt-surface);
+}
+.wt-cas-panel h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.wt-cas-difficulties {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+}
+.wt-cas-difficulty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 100px;
+  padding: 10px 20px;
+  border: 1px solid var(--wt-strong-line);
+  background: var(--wt-panel);
+  color: var(--wt-body);
+  cursor: pointer;
+}
+.wt-cas-difficulty.is-selected {
+  border-color: var(--wt-accent);
+  background: var(--wt-accent-soft);
+  color: var(--wt-accent);
+}
+.wt-cas-difficulty input {
+  margin: 0;
+  accent-color: var(--wt-accent);
+}
+.wt-cas-description {
+  margin: 16px 0;
+  color: var(--wt-body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.wt-cas-forces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 32px;
+  margin: 18px 0 22px;
+}
+.wt-cas-forces div {
+  min-width: 0;
+}
+.wt-cas-forces dt {
+  margin-bottom: 4px;
+  color: var(--wt-muted);
+  font-size: 12px;
+}
+.wt-cas-forces dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.wt-cas-url-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--wt-body);
+  font-size: 13px;
+}
+.wt-cas-url {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--wt-strong-line);
+  background: var(--wt-page);
+  color: var(--wt-ink);
+  font-family: var(--wt-mono);
+  font-size: 13px;
+}
+.wt-cas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.wt-cas-copy-result {
+  color: var(--wt-accent);
+  font-size: 13px;
+}
+.wt-cas-hint {
+  margin: 12px 0 0;
+  color: var(--wt-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.wt-cas-instructions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.wt-cas-panel :is(ol, ul):not(.wt-cas-aircraft-list) {
+  padding-left: 22px;
+  margin-block: 14px;
+}
+.wt-cas-panel :is(ol, ul):not(.wt-cas-aircraft-list) li {
+  padding-left: 3px;
+  margin-block: 10px;
+  color: var(--wt-body);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.wt-cas-text-link {
+  display: inline-block;
+  padding-block: 8px;
+  color: var(--wt-accent);
+  font-size: 13px;
+  text-underline-offset: 3px;
+}
+.wt-cas-aircraft-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.wt-cas-aircraft-heading p {
+  margin: 8px 0 0;
+  color: var(--wt-body);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.wt-cas-country {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--wt-muted);
+  font-size: 13px;
+}
+.wt-cas-country select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--wt-strong-line);
+  background: var(--wt-page);
+  color: var(--wt-ink);
+}
+.wt-cas-aircraft-count {
+  display: block;
+  margin: 18px 0 4px;
+  color: var(--wt-muted);
+  font-size: 12px;
+}
+.wt-cas-aircraft-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.wt-cas-aircraft {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(180px, 0.85fr) minmax(0, 1.7fr);
+  gap: 24px;
+  padding-block: 20px;
+  border-top: 1px solid var(--wt-line);
+}
+.wt-cas-aircraft-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+.wt-cas-aircraft-name a {
+  color: var(--wt-accent);
+  font-size: 16px;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.wt-cas-aircraft-name :is(span, small) {
+  color: var(--wt-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.wt-cas-aircraft-br {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.wt-cas-aircraft-br span {
+  color: var(--wt-muted);
+  font-size: 12px;
+}
+.wt-cas-aircraft-br strong {
+  color: var(--wt-gold);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+.wt-cas-aircraft-weapons p {
+  margin: 0;
+  color: var(--wt-body);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.wt-cas-aircraft-weapons .wt-cas-hint {
+  margin-top: 7px;
+  color: var(--wt-muted);
+  font-size: 12px;
+}
+.wt-cas-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
