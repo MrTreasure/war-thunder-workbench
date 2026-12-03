@@ -43,6 +43,27 @@ if sys.argv[1:]:
     raise SystemExit('Usage: python3 previews/cas-training/package.py [--stage]')
 readme = (source / 'USER-README.txt').read_text()
 developer_readme = (source / 'README.md').read_text()
+policies = json.loads((root / 'data/cas-ai-policies.json').read_text())
+strategy_lines = ['AI策略设计：',
+    '双方坦克分为先锋、机动、支援三组，全部开局在场，按状态与战局错时投入。',
+    '标准/压力的部分车辆经原生A/C区域再向B推进；A/C仅作路线锚点，不改变B点胜负规则。']
+for task in catalog['tasks']:
+    profile = policies['profiles'][task['id']]
+    offsets = '/'.join(str(value) for value in profile['releaseSeconds'])
+    regroup = f"本组损失{profile['regroupLossThreshold']}辆坦克后可重整{profile['regroupSeconds']}秒一次" if profile['regroupEnabled'] else '不启用减员重整'
+    strategy_lines.append(f"{task['label']}：三组计划投入{offsets}秒，组内另有错时；{regroup}；对方连续独占B达{profile['recaptureHoldSeconds']}秒可触发一次反夺。")
+strategy_lines += [
+    '重整保留当前路段；反夺明确转向B。移动和攻击由同一同步调度器按状态下令。',
+    f"驻B车辆连续{policies['returnToObjectiveSeconds']}个有效采样秒离开B后会收到返回指令。",
+    '这些是参考录像和开源状态机设计的初值，不是已拟合的真人反应时间或已验证的强度。',
+    '解释器测试只验证脚本条件与状态；实际寻路、互射、雷达、制导和通路仍待游戏内确认。',
+    'GitHub参考：OpenRA/OpenRA、libgdx/gdx-ai、BehaviorTree/BehaviorTree.CPP。',
+]
+strategy_text = '\n'.join(strategy_lines) + '\n\n'
+if 'AI策略设计：\n' in readme:
+    readme = re.sub(r'AI策略设计：\n.*?(?=启动方式：)', lambda _: strategy_text, readme, flags=re.S)
+else:
+    readme = readme.replace('启动方式：', strategy_text + '启动方式：', 1)
 files = []
 for candidate in manifest['candidates']:
     body = (output / candidate['file']).read_bytes()

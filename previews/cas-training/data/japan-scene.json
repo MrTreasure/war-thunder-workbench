@@ -750,5 +750,37 @@
     "Native authored endpoints only; observed human XZ corridors are not executable XYZ paths.",
     "Ground replay Y was not used. Native area Y is an authored anchor, not a verified full terrain model.",
     "No human/bot per-track proof; observational distributions are design references, not a trained human policy."
+  ],
+  "tacticalObjectives": [
+    {
+      "id": "A",
+      "position": [
+        1465.64,
+        331.2,
+        2370.5
+      ],
+      "radius": 42.873600000000025,
+      "halfHeight": 35.85,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "dom_capture_area_01_arcade"
+      }
+    },
+    {
+      "id": "C",
+      "position": [
+        2598.71,
+        351.01,
+        1880.3
+      ],
+      "radius": 33.5000375350536,
+      "halfHeight": 35.85,
+      "provenance": {
+        "sourceURL": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_dom_arcade.blkx",
+        "sourceSha256": "d6fb357434b7ee4d5c507ad16f4f400fa8442b73229bb763345681ea4fa36ef2",
+        "area": "dom_capture_area_03_arcade"
+      }
+    }
   ]
 }

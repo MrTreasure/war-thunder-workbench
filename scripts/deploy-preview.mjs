@@ -45,6 +45,7 @@ function run(args) {
 }
 run(["exec", "node", "previews/cas-training/generate.mjs"]);
 run(["exec", "node", "previews/cas-training/check.mjs"]);
+run(["exec", "node", "--test", "previews/cas-training/tactics.test.mjs"]);
 run(["exec", "python3", "previews/cas-training/package.py"]);
 run(["exec", "node", "docs/tank-weakpoints-preview/build.mjs"]);
 run(["run", "check"]);

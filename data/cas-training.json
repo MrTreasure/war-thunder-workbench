@@ -13,7 +13,7 @@
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
       "defense": "1辆 ZSU-23-4 高炮",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.712738d4ab498196.txt",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.10123a1c715d1eff.txt",
       "friendlyTotal": 16,
       "enemyTotal": 16,
       "friendlyDefense": "1辆 M247 高炮",
@@ -31,7 +31,7 @@
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
       "defense": "1辆 Tor-M1 导弹防空",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.956e54009ab91ab7.txt",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.c2251ae4ee9bda6d.txt",
       "friendlyTotal": 16,
       "enemyTotal": 16,
       "friendlyDefense": "1辆 M247 高炮",
@@ -49,7 +49,7 @@
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
       "defense": "1辆 Tor-M1 导弹防空＋1辆 ZSU-23-4 高炮",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.70e46cecbfb790ae.txt",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.244cc8c89e211c31.txt",
       "friendlyTotal": 16,
       "enemyTotal": 16,
       "friendlyDefense": "2辆 M247 高炮",
@@ -58,7 +58,7 @@
       "enemyComposition": "14辆 T-80U ＋ 1辆 Tor-M1 ＋ 1辆 ZSU-23-4"
     }
   ],
-  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-training.8eb52b36d616efc8.zip",
+  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-training.b7acb0a317fde591.zip",
   "eligibilityURL": "https://wiki.warthunder.com/cdk/launch_custom_mission",
   "countries": [
     "苏联/俄罗斯",
@@ -73,7 +73,7 @@
     "使用自己机库中的飞机与合法挂载出击；结束房间后重新启动任务即可重置，更换难度时加载对应URL。"
   ],
   "rules": [
-    "每方同时部署16辆地面载具，防空计入名额，全部开局在场；无额外增援或无限复活。双方坦克错开停留后向B点推进交战。",
+    "每方同时部署16辆地面载具，防空计入名额，全部开局在场；无额外增援或无限复活。坦克分为先锋、机动、支援组，按任务阶段向B点推进交战。",
     "一方存活坦克连续独占B点120秒获胜；双方争夺或区域清空都会重置计时。飞机不参与占点。",
     "一方全部16辆地面载具被击毁也会结束任务。你的对地攻击会改变双方地面兵力。"
   ],
@@ -216,5 +216,29 @@
   "teamSize": 16,
   "summary": "日本：双方16辆地面载具争夺B点，飞机实施对地攻击。",
   "listDescription": "CAS训练以投弹、空地导弹和规避防空为目标；选择地图后查看编组、强度和任务链接。",
-  "playerAircraftNote": "玩家飞机从机库自选，不占双方各16辆地面载具的名额。"
+  "playerAircraftNote": "玩家飞机从机库自选，不占双方各16辆地面载具的名额。",
+  "aiStrategy": {
+    "overview": "双方坦克按先锋、机动、支援三个组行动。所有载具开局在场；待命组只是在场内延后投入，不是额外增援。",
+    "features": [
+      "分组状态机按小队损失、B点公开独占进度和行动阶段重新决策。",
+      "标准与压力档可经原生A/C区域分散推进；反夺点时机动、支援组可明确改派B。",
+      "移动与攻击由同一调度器按状态下令，避免每5秒重发攻击覆盖正在执行的移动。",
+      "标准与压力档每组可在减员后短停重整一次，并保留当前路段；到B后若持续离区，再返回B。"
+    ],
+    "parameterNote": "这些是参考录像与开源设计制定的初始参数，不是拟合出的真人反应时间。A/C为原生路线终点锚点，仍以B点判胜；寻路、交火、雷达和实际难度尚待游戏实测。",
+    "sources": [
+      {
+        "label": "OpenRA 小队状态机",
+        "url": "https://github.com/OpenRA/OpenRA/blob/b70cab2b43d831039b21528ac88f46180ae02b88/OpenRA.Mods.Common/Traits/BotModules/Squads/StateMachine.cs"
+      },
+      {
+        "label": "libGDX 状态切换",
+        "url": "https://github.com/libgdx/gdx-ai/blob/6726e345248ddcad7cec0737f6ad83e4e028266d/gdx-ai/src/com/badlogic/gdx/ai/fsm/DefaultStateMachine.java"
+      },
+      {
+        "label": "BehaviorTree.CPP 优先级重评估",
+        "url": "https://github.com/BehaviorTree/BehaviorTree.CPP/blob/365b2e499d34ba1220588188a7aa045158909b0f/src/controls/reactive_fallback.cpp"
+      }
+    ]
+  }
 }

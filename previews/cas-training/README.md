@@ -9,14 +9,15 @@
 ```sh
 node previews/cas-training/generate.mjs
 node previews/cas-training/check.mjs artifacts/private-cas-ai-research/cas-build/output
+node --test previews/cas-training/tactics.test.mjs
 python3 previews/cas-training/package.py
 ```
 
-默认生成器只读取源码中的净化 `data/japan-scene.json`、`data/units.json`，能从Git独立重建相同任务。地图数据只保留必要原生锚点、来源URL与摘要，不含玩家轨迹或私有路径。
+默认生成器读取源码中的净化 `data/japan-scene.json`、`data/units.json` 和根目录正式 `data/cas-ai-policies.json`，能从Git独立重建相同任务。地图数据只保留必要原生锚点、来源URL与摘要，不含玩家轨迹或私有路径。
 
 `data/recommended-aircraft.json` 保留十二架推荐与扩展机型、获取类型和条件式陆战历史BR；对应信息在 `USER-README.txt` 中以纯文本交付。扩展机型不冒充同图实见。
 
-可选前两个参数为场景JSON和输出目录。研究阶段的私有 `map-plan.json` 可作为覆盖输入，生成器会先核对其固定版本原生区域来源摘要，再取锚点；它和默认净化场景已核对生成同字节BLK。生成器不读取玩家昵称、游戏UID或原始录像。
+可选前两个参数为场景JSON和输出目录。研究阶段的私有 `map-plan.json` 可作为覆盖输入，生成器会先核对其固定版本原生区域来源摘要，再取锚点；生成器不读取玩家昵称、游戏UID或原始录像。
 
 每个任务同时输出 `.blk` 和相同字节的本地 `.blk.txt`。公开原始任务直链使用 `任务名.blk.<内容哈希>.txt`；ZIP只打包三份BLK和 `README-zh-CN.txt`。package.py 校验构建哈希后打包，显式设置ZIP权限并以普通用户在tmpfs解压读回，更新内容寻址任务URL与工作台数据；它只生成发布输入，不自行上传，不打包录像或研究证据。
 
@@ -27,9 +28,14 @@ python3 previews/cas-training/package.py
 - 入门：友15辆M1A1＋1辆M247；敌15辆T-80U＋1辆原版ZSU-23-4高炮。
 - 标准：友15辆M1A1＋1辆M247；敌15辆T-80U＋1辆Tor-M1。
 - 压力：友14辆M1A1＋2辆M247；敌14辆T-80U＋1辆Tor-M1与1辆原版ZSU-23-4。
-- 坦克沿两方原生出生锚点向B推进。每单位独立阶段，停驻候选4/7/13/25/40秒；这是参考录像分位数选择的设计值，不是精确拟合概率或瞄准时间。
-- 现有录像地面Y与原生任务高度不符，不使用它。只用已知原生起终点XYZ；实际通行路线由原生navmesh决定，不宣称逐点重放真人走廊、验证沿途掩体或掌握地形表面高度。
-- 暂时只在出发阶段安排停驻，随后导航到B；没有虚构未验证高度的中途路线节点。
+- 每队坦克分先锋、机动、支援三组，15辆按5/5/5，14辆按5/5/4；所有车辆开局已在场，待命不代表额外增援。
+- 使用一秒同步调度的分组/单位状态机；每个单位只在状态转换时收到移动、停驻或攻击指令，不再每5秒盲目重发攻击任务。
+- 三组计划投入：入门0/20/45秒，标准0/10/24秒，压力0/4/12秒；组内另有错时。标准/压力在本组损失2辆后可分别短停12/7秒重整一次，保留当前路段后恢复。
+- 对方连续独占B达到30/18/8秒时，机动与支援组可一次提前投入，或从A/C阶段显式改派B；重整优先，未恢复前不执行反夺。
+- 到B的判定来自该单位的区域条件，不能把发出移动指令当成已经抵达；驻B单位连续3个有效采样秒离开B后会收到返B指令。
+- 停驻候选和阶段阈值是参考录像与开源机制的设计初值，不是拟合的人类概率、瞄准时间或实际反应时间。
+- 现有录像地面Y与原生任务高度不符，不使用它。只用已知原生出生点及A/C/B终点XYZ；实际通行路线由原生navmesh决定，不宣称逐点重放真人走廊、验证沿途掩体或掌握地形表面高度。
+- 标准/压力的机动与支援按出生列经过原生A或C终点，再推进B；入门直接向B。A/C只是路线锚点，胜负仍由B决定。这不等于通行、掩体或侧翼优势已经验证。
 - 当前实际地面单位决定自定义占领：连续120秒独占B获胜，争夺或空区重置计时。飞机不参与。此规则不是已验证的原生AI占点。
 - 一方全部16辆地面载具（含防空）被击毁也会结束任务。不复活已击毁单位，不无限刷兵。
 - 坦克使用正常配置、原生可见性与碰撞约束。Tor-M1显式配置8枚9M331，不使用参考作品的100枚增强配置；高炮使用原生默认武器配置。当前客户端实际弹药载入及雷达/制导仍待验证。
@@ -39,15 +45,24 @@ python3 previews/cas-training/package.py
 
 复制所需难度的原始任务URL → 自定义战斗 → 创建房间 → 通过URL添加任务。选择历史模式，允许空队伍，关闭房间自动添加的机器人；任务自身已有AI。放开所需科技树/等级，加入A队星形一方，选择空中出生。
 
-- 入门：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.712738d4ab498196.txt`
-- 标准：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.956e54009ab91ab7.txt`
-- 压力：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.70e46cecbfb790ae.txt`
+- 入门：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.10123a1c715d1eff.txt`
+- 标准：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.c2251ae4ee9bda6d.txt`
+- 压力：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.244cc8c89e211c31.txt`
 
 只有客户端确认通过后，才可声称机库选择、出生、寻路、实际交火、雷达/制导和占领胜负运行正常。`.txt`直链内容等同BLK，但当前游戏对该扩展和托管响应的兼容仍待验证。ZIP中的BLK仍是同一个URL房间任务，不是固定机型本地单人版。
 
+## GitHub算法借鉴
+
+- [OpenRA小队状态机](https://github.com/OpenRA/OpenRA/blob/b70cab2b43d831039b21528ac88f46180ae02b88/OpenRA.Mods.Common/Traits/BotModules/Squads/StateMachine.cs)：借鉴角色分组、状态进入/退出和动作归属。
+- [libGDX状态机](https://github.com/libgdx/gdx-ai/blob/6726e345248ddcad7cec0737f6ad83e4e028266d/gdx-ai/src/com/badlogic/gdx/ai/fsm/DefaultStateMachine.java)：借鉴状态内检查与状态转换发令的区分。
+- [BehaviorTree.CPP优先级重评估](https://github.com/BehaviorTree/BehaviorTree.CPP/blob/365b2e499d34ba1220588188a7aa045158909b0f/src/controls/reactive_fallback.cpp)：借鉴高优先级重整打断低优先级推进，并清除过期命令标记。
+- [战雷双边地面编组示例](https://github.com/UmniK/WarThunder_Missions/blob/ad9dc9b0333b382e7eed9a08564e280fe8fdce9f/Mission/Modern_Aviation_Polygon_v1.blk)：核对真实任务中的双边交战与编组条件；不照搬其周期攻击刷新。
+
+本实现自写状态规则，没有移植上述Java/C++/C#运行库或复制其源码。完整GOAP、自动掩体、敌人可见性传感器和底层武器AI不在本轮实现中。已有可见性配置与命名目标列表不等于已证明原生AI不会追踪未见目标。
+
 ## 静态检查与来源
 
-`check.mjs` 独立读取生成文件，检查BLK语法、重复ID、单位/区域/变量/触发器引用、只让地面单位占点、每队16辆（含防空）的实体数量、完整损失判定、独立原生出生点、原生地面锚点范围、禁止无敌/推力增强，以及BLK/TXT字节完全相同。它不模拟游戏引擎，不证明动作被引擎接受。
+`check.mjs` 独立读取生成文件，检查BLK语法、重复ID、单位/区域/变量/触发器引用、只让地面单位占点、每队16辆（含防空）的实体数量、完整损失判定、独立原生出生点、原生地面锚点范围、禁止无敌/推力增强，以及BLK/TXT字节完全相同。另核对同步调度、唯一分组与无异步wait。`tactics.test.mjs`解释生成后的BLK，检查命令不重发、重整优先且恢复同段、一次反夺、驻B返回和死亡门控；它不模拟游戏引擎的寻路、武器或感知，不证明动作被引擎接受。
 
 采用下列公开文档/一手作品中的标准数据结构，任务场景、规则、生成器与文案自行编写，没有复制整份第三方作品：
 

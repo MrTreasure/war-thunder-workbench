@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import training from "../data/cas-training.json";
+import aiPolicies from "../data/cas-ai-policies.json";
 import { GameButton, GameLinkButton } from "./components/GameButton";
 import { Route as DetailRoute } from "./routes/_workbench.training_.$mode.$mapId";
 import "./cas-training.css";
@@ -35,6 +36,7 @@ function CasTrainingDetail() {
   const task = training.tasks.find((item) => item.id === difficulty) ?? training.tasks[0];
   const aircraft = training.aircraft.filter((item) => !country || item.country === country);
   const currentCopy = copyResult?.url === task.url ? copyResult : null;
+  const policy = Object.entries(aiPolicies.profiles).find(([id]) => id === task.id)?.[1];
 
   async function copyURL() {
     const url = task.url;
@@ -152,6 +154,65 @@ function CasTrainingDetail() {
           这是使用机库自选飞机的URL房间任务。ZIP内为BLK任务文件；TXT直链与对应BLK内容相同，客户端兼容待试用。
         </p>
       </section>
+
+      {policy && (
+        <section className="wt-cas-panel" aria-labelledby="cas-tactics-title">
+          <h3 id="cas-tactics-title">{task.label}档 AI策略</h3>
+          <p className="wt-cas-description">{training.aiStrategy.overview}</p>
+          <dl className="wt-cas-forces">
+            <div>
+              <dt>三组计划投入时间</dt>
+              <dd>开局后 {policy.releaseSeconds.join("／")} 秒，组内另有错时</dd>
+            </div>
+            <div>
+              <dt>推进路线</dt>
+              <dd>
+                {policy.sideObjectives
+                  ? "部分小组经原生 A／C 区域再向 B 推进"
+                  : "分组直接向 B 推进"}
+              </dd>
+            </div>
+            <div>
+              <dt>减员后重整</dt>
+              <dd>
+                {policy.regroupEnabled
+                  ? `本组损失 ${policy.regroupLossThreshold} 辆坦克后，短停 ${policy.regroupSeconds} 秒；每组最多一次`
+                  : "此档不启用"}
+              </dd>
+            </div>
+            <div>
+              <dt>反夺点</dt>
+              <dd>
+                对方连续独占 B 达 {policy.recaptureHoldSeconds} 秒，机动／支援组可一次提前投入或转向
+                B
+              </dd>
+            </div>
+          </dl>
+          <ul>
+            {training.aiStrategy.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+          <p className="wt-cas-hint">{training.aiStrategy.parameterNote}</p>
+          <details>
+            <summary>GitHub 设计参考</summary>
+            <ul>
+              {training.aiStrategy.sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    className="wt-cas-text-link"
+                    href={source.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </section>
+      )}
 
       <div className="wt-cas-instructions">
         <section className="wt-cas-panel" aria-labelledby="cas-start-title">

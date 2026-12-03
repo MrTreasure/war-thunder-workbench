@@ -12,6 +12,18 @@ cas-japan-pressure.blk      压力：友14辆M1A1＋2辆M247；敌14辆T-80U＋1
 三档均为每方16辆地面载具，防空计入总数；全部开局部署，没有额外增援。
 玩家飞机从机库自选，不占地面16辆名额；友军防空不代表任务中已有敌方CAS飞机。
 
+AI策略设计：
+双方坦克分为先锋、机动、支援三组，全部开局在场，按状态与战局错时投入。
+标准/压力的部分车辆经原生A/C区域再向B推进；A/C仅作路线锚点，不改变B点胜负规则。
+入门：三组计划投入0/20/45秒，组内另有错时；不启用减员重整；对方连续独占B达30秒可触发一次反夺。
+标准：三组计划投入0/10/24秒，组内另有错时；本组损失2辆坦克后可重整12秒一次；对方连续独占B达18秒可触发一次反夺。
+压力：三组计划投入0/4/12秒，组内另有错时；本组损失2辆坦克后可重整7秒一次；对方连续独占B达8秒可触发一次反夺。
+重整保留当前路段；反夺明确转向B。移动和攻击由同一同步调度器按状态下令。
+驻B车辆连续3个有效采样秒离开B后会收到返回指令。
+这些是参考录像和开源状态机设计的初值，不是已拟合的真人反应时间或已验证的强度。
+解释器测试只验证脚本条件与状态；实际寻路、互射、雷达、制导和通路仍待游戏内确认。
+GitHub参考：OpenRA/OpenRA、libgdx/gdx-ai、BehaviorTree/BehaviorTree.CPP。
+
 启动方式：
 1. 复制下方所需难度的完整原始任务URL。
 2. 游戏内进入 自定义战斗 > 创建房间 > 通过 URL 加载任务 > 添加任务。
@@ -20,13 +32,13 @@ cas-japan-pressure.blk      压力：友14辆M1A1＋2辆M247；敌14辆T-80U＋1
 5. 在机库准备或选择自己的合法挂载。推荐机型不是强制白名单。
 
 入门任务URL：
-https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.712738d4ab498196.txt
+https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.10123a1c715d1eff.txt
 
 标准任务URL：
-https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.956e54009ab91ab7.txt
+https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.c2251ae4ee9bda6d.txt
 
 压力任务URL：
-https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.70e46cecbfb790ae.txt
+https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.244cc8c89e211c31.txt
 
 ZIP内含三份BLK游戏任务和本说明。任务文件本身是BLK；以上TXT直链与对应BLK内容字节相同。
 若自己托管包中的BLK，请提供可公开直接读取文件正文的HTTPS地址，不要填网页分享地址。

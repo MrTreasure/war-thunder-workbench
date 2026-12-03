@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "basis": "Design initial values informed by replay stop/move observations and public FSM/priority designs; not fitted human probabilities.",
+  "clockSeconds": 1,
+  "groupRoles": [
+    "vanguard",
+    "mobile",
+    "support"
+  ],
+  "profiles": {
+    "introduction": {
+      "releaseSeconds": [
+        0,
+        20,
+        45
+      ],
+      "unitStaggerSeconds": 3,
+      "pauseSeconds": [
+        4,
+        7,
+        25
+      ],
+      "regroupEnabled": false,
+      "regroupLossThreshold": 2,
+      "regroupSeconds": 20,
+      "recaptureHoldSeconds": 30,
+      "sideObjectives": false
+    },
+    "standard": {
+      "releaseSeconds": [
+        0,
+        10,
+        24
+      ],
+      "unitStaggerSeconds": 2,
+      "pauseSeconds": [
+        4,
+        6,
+        24
+      ],
+      "regroupEnabled": true,
+      "regroupLossThreshold": 2,
+      "regroupSeconds": 12,
+      "recaptureHoldSeconds": 18,
+      "sideObjectives": true
+    },
+    "pressure": {
+      "releaseSeconds": [
+        0,
+        4,
+        12
+      ],
+      "unitStaggerSeconds": 1,
+      "pauseSeconds": [
+        4,
+        6,
+        24
+      ],
+      "regroupEnabled": true,
+      "regroupLossThreshold": 2,
+      "regroupSeconds": 7,
+      "recaptureHoldSeconds": 8,
+      "sideObjectives": true
+    }
+  },
+  "commandOwnership": "One synchronous per-second tactical dispatcher; state-entry commands only, no asynchronous wait or periodic attack while moving.",
+  "regroup": "Once per group after own named tank losses; preserve each unit's current leg and phase, resume that leg after stand.",
+  "recapture": "Once per mobile/support group after opposing exclusive B presence; release waiting units or explicitly retask A/C-stage units to B. Deferred while regrouping. Uses public objective state, not unknown enemy coordinates.",
+  "geometry": "Native authored spawn/A/C/B anchors only; navmesh resolves paths in engine. Anchors do not prove passability, cover, or tactical superiority.",
+  "returnToObjectiveSeconds": 3,
+  "objectiveRetention": "Engaging units outside B for three consecutive active/alive dispatcher ticks are explicitly reassigned to their final B leg; brief exits and regroup pauses do not trigger."
+}
