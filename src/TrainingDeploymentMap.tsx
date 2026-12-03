@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import scene from "../previews/cas-training/data/japan-scene.json";
 import { getCasDeployment } from "./training-builder";
 import { useMapCatalog } from "./map-data-store";
@@ -6,8 +6,20 @@ import { GroundSvgImage } from "./map-assets";
 import { worldToMap } from "./ground-map-projection";
 import { GameButton } from "./components/GameButton";
 
+// Same content-addressed native assets and multiply/alpha tint as the replay map.
+const replayIconBase = "https://assets.mrtreasure.cc/war-thunder/replay/v1/";
+const replayIcons: Record<string, string> = {
+  tank: "replay-gnd_medium_tank_radar.b5eaf8a7305f43cf.svg",
+  defense: "replay-gnd_spaa_radar.8d523f040f41cd28.svg",
+  airport: "replay-spawn_ally.09c23115272799ec.svg",
+  spawn: "replay-spawn_ally.09c23115272799ec.svg",
+  A: "replay-basezone_small_mark_a.8c7a9428d11e06ec.svg",
+  B: "replay-basezone_small_mark_b.524ece8e380a61ce.svg",
+  C: "replay-basezone_small_mark_c.f005fbbd8a645df8.svg",
+};
 type Point = { id: string; team: number; position: number[]; label: string; kind: string };
 export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
+  const filterId = useId().replace(/:/g, "");
   const { snapshot, loading, error, retry } = useMapCatalog();
   const [overview, setOverview] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
@@ -95,6 +107,15 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
       )}
       {map && bounds && (
         <svg className="wt-training-deployment" viewBox={view} aria-label="日本CAS训练原生部署位置">
+          <defs>
+            {["#527aff", "#ff5a52"].map((color, i) => (
+              <filter key={color} id={`${filterId}-${i + 1}`} colorInterpolationFilters="sRGB">
+                <feFlood floodColor={color} result="team" />
+                <feBlend in="SourceGraphic" in2="team" mode="multiply" />
+                <feComposite in2="SourceAlpha" operator="in" />
+              </filter>
+            ))}
+          </defs>
           <GroundSvgImage
             asset={map.base}
             onFailure={() => setImageFailed(true)}
@@ -108,9 +129,14 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
           {[...scene.tacticalObjectives, scene.objective].map((p) => {
             const uv = project(p.position);
             return (
-              <text key={p.id} x={uv.x * 1000} y={uv.y * 1000} className="wt-training-objective">
-                {p.id}
-              </text>
+              <GroundSvgImage
+                key={p.id}
+                asset={{ url: replayIconBase + replayIcons[p.id] }}
+                x={uv.x * 1000 - 8}
+                y={uv.y * 1000 - 8}
+                width={16}
+                height={16}
+              />
             );
           })}
           {/* SVG interactive markers require button semantics. */}
@@ -142,17 +168,18 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
                   }}
                 >
                   <title>{p.label}</title>
-                  {p.kind === "tank" ? (
-                    <rect x={-3} y={-4} width={6} height={8} />
-                  ) : p.kind === "defense" ? (
-                    <path d="M0 -6 5 4 -5 4Z" />
-                  ) : (
-                    <>
-                      <circle r={35} />
-                      <text x={50} y={8} fontSize={40}>
-                        {p.label}
-                      </text>
-                    </>
+                  <GroundSvgImage
+                    asset={{ url: replayIconBase + replayIcons[p.kind] }}
+                    x={p.kind === "airport" || p.kind === "spawn" ? -30 : -5}
+                    y={p.kind === "airport" || p.kind === "spawn" ? -30 : -5}
+                    width={p.kind === "airport" || p.kind === "spawn" ? 60 : 10}
+                    height={p.kind === "airport" || p.kind === "spawn" ? 60 : 10}
+                    filter={`url(#${filterId}-${p.team})`}
+                  />
+                  {(p.kind === "airport" || p.kind === "spawn") && (
+                    <text x={42} y={8} fontSize={36}>
+                      {p.label}
+                    </text>
                   )}
                 </g>
               );

@@ -8,21 +8,33 @@ import {
   type TrainingDownloadSelection,
 } from "./TrainingPlayerConfiguration";
 
-export function TrainingPlayerConfigurator(props: { difficulty: string; difficultyLabel: string }) {
+export function TrainingPlayerConfigurator(props: {
+  difficulty: string;
+  difficultyLabel: string;
+  onDifficultyChange: (value: string) => void;
+}) {
   const { user, identityVersion } = useWorkbenchAccount();
   const workspace = useAccountWorkspace();
   const binding = workspace?.userId === user?.id ? workspace?.binding?.uid : "";
-  return <Configuration key={`${user?.id || "anonymous"}:${identityVersion}:${binding || ""}`} {...props} />;
+  return (
+    <Configuration
+      key={`${user?.id || "anonymous"}:${identityVersion}:${binding || ""}`}
+      {...props}
+    />
+  );
 }
 function Configuration({
   difficulty,
   difficultyLabel,
+  onDifficultyChange,
 }: {
   difficulty: string;
   difficultyLabel: string;
+  onDifficultyChange: (value: string) => void;
 }) {
   const [country, setCountry] = useState("");
-  const owned = useTrainingOwnedAircraft(country),
+  const [selectedAircraftId, setSelectedAircraftId] = useState("");
+  const owned = useTrainingOwnedAircraft(country, selectedAircraftId),
     account = useWorkbenchAccount(),
     workspace = useAccountWorkspace();
   const identity = useRef({ userId: account.user?.id, workspace });
@@ -42,7 +54,7 @@ function Configuration({
       throw Error("请先登录并绑定游戏账号。");
     const ownedIds = new Set(
       workspace.binding.vehicles
-        .filter((unit) => unit.category === "aviation")
+        .filter((unit) => ["aviation", "helicopters"].includes(unit.category))
         .map((unit) => unit.id),
     );
     const artifact = await buildCasTraining(selection, ownedIds);
@@ -52,7 +64,8 @@ function Configuration({
       latest.userId !== owner ||
       latest.workspace?.userId !== owner ||
       !latest.workspace.binding?.vehicles.some(
-        (unit) => unit.id === selection.aircraftId && unit.category === "aviation",
+        (unit) =>
+          unit.id === selection.aircraftId && ["aviation", "helicopters"].includes(unit.category),
       )
     )
       throw Error("账号或拥有记录已变化，请重新确认配置。");
@@ -63,8 +76,10 @@ function Configuration({
       owned={owned}
       country={country}
       onCountryChange={setCountry}
+      onAircraftSelect={setSelectedAircraftId}
       difficulty={difficulty}
       difficultyLabel={difficultyLabel}
+      onDifficultyChange={onDifficultyChange}
       download={download}
     />
   );

@@ -417,15 +417,16 @@
 }
 .wt-training-point {
   cursor: pointer;
-  fill: #73c9ff;
+  fill: #527aff;
   stroke: #17232c;
   stroke-width: 1;
 }
 .wt-training-point.is-team-2 {
-  fill: #ff8b87;
+  fill: #ff5a52;
 }
 .wt-training-point:focus {
-  outline: none;
+  outline: 2px solid white;
+  outline-offset: 2px;
   stroke: white;
   stroke-width: 3;
 }
@@ -461,5 +462,180 @@
 @media (max-width: 800px) {
   .wt-training-player-fields {
     grid-template-columns: 1fr;
+  }
+}
+
+/* CAS configuration keeps the owned garage and the selected sortie together. */
+.wt-cas-config-page {
+  width: min(100%, 1560px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 24px;
+  min-height: 0;
+}
+.wt-cas-compact-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+.wt-cas-compact-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.wt-cas-compact-heading .wt-cas-back {
+  margin: 0;
+  padding-block: 8px;
+}
+.wt-cas-scene-summary {
+  font-size: 13px;
+  color: var(--wt-muted);
+}
+.wt-cas-configurator {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 16px;
+}
+.wt-cas-config-toolbar {
+  display: grid;
+  grid-template-columns: 130px 160px 160px 120px minmax(160px, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+.wt-cas-config-toolbar label,
+.wt-cas-loadout-pane label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--wt-muted);
+  min-width: 0;
+}
+.wt-cas-config-search input {
+  min-height: 44px;
+  width: 100%;
+  border: 1px solid var(--wt-line);
+  border-radius: 4px;
+  background: var(--wt-surface);
+  color: var(--wt-ink);
+  padding: 8px 12px;
+  font-size: 16px;
+}
+.wt-cas-config-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 38%);
+  gap: 20px;
+  min-height: 0;
+  flex: 1;
+}
+.wt-cas-owned-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.wt-cas-owned-pane h3,
+.wt-cas-loadout-pane h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.wt-cas-owned-grid {
+  list-style: none;
+  padding: 4px 4px 16px;
+  margin: 12px -4px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  align-content: start;
+  overflow-y: auto;
+}
+.wt-cas-owned-grid > li {
+  min-width: 0;
+}
+.wt-cas-mission-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--wt-line);
+  padding-left: 20px;
+}
+.wt-cas-loadout-pane {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+.wt-cas-loadout-pane p {
+  margin: 0;
+}
+.wt-cas-map-disclosure {
+  border-top: 1px solid var(--wt-line);
+}
+.wt-cas-map-disclosure > summary {
+  cursor: pointer;
+  padding-block: 12px;
+  font-size: 14px;
+}
+.wt-cas-map-disclosure .wt-cas-panel {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+.wt-cas-map-disclosure .wt-training-section-heading h3 {
+  display: none;
+}
+.wt-cas-map-disclosure .wt-training-map-filters {
+  gap: 4px 12px;
+  margin-block: 8px;
+}
+.wt-cas-map-disclosure .wt-training-map-filters label {
+  min-height: 32px;
+  font-size: 12px;
+}
+.wt-cas-map-disclosure .wt-training-deployment {
+  height: clamp(240px, 38vh, 420px);
+}
+.wt-cas-map-disclosure .wt-training-point-detail {
+  min-height: 0;
+  font-size: 12px;
+  margin-block: 8px;
+}
+.wt-cas-map-disclosure .wt-cas-hint {
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .wt-cas-config-toolbar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .wt-cas-config-search {
+    grid-column: 1 / -1;
+  }
+  .wt-cas-config-workspace {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+@media (max-width: 800px) {
+  .wt-cas-config-page {
+    height: auto;
+    padding: 16px;
+  }
+  .wt-cas-config-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wt-cas-config-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+  .wt-cas-owned-grid {
+    max-height: 50vh;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .wt-cas-mission-pane {
+    border-left: 0;
+    padding-left: 0;
+    overflow: visible;
   }
 }
