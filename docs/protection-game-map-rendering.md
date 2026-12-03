@@ -7,11 +7,11 @@
 | 项目 | 游戏资料 | 本工作台 |
 | --- | --- | --- |
 | 计算入口 | 按钮调用 `hangar_protection_map_update`，界面轮询完成百分比 | 手动提交 Worker，完成后一次显示并固定结果 |
-| 网格 | `gridSize` 为 128 | 当前观察方向 192 列；固定正面按车体边界生成 |
+| 网格 | `gridSize` 为 128 | 固定正面按车体边界生成，默认预算约 17,600 格加边界 |
 | 逐步细化 | 首轮 downscale 8，接着 4、2，再到未降采样的阶段 | 8、4、2、1；每个最终格实际求解，不继承粗格结论 |
 | 判定阶段 | 分别配置 lowerPenetration、upperPenetration，最后阶段还启用 secondary、explosion | 当前分布图是条件装甲／完整路径判定，不计算游戏这套最终后效分布 |
-| 颜色配置 | ineffectiveColor 为灰且 alpha 为 0；chanceColor 为青且 alpha 为 0；effectiveColor 为不透明绿 | 红／绿半透明覆盖；含义与游戏配置不能直接等同 |
-| 垂直入射 | 脚本通过 `set_protection_map_y_nulling` 控制 | 固定正面平行入射，或点击时观察投影 |
+| 颜色配置 | ineffectiveColor 为灰且 alpha 为 0；chanceColor 为青且 alpha 为 0；effectiveColor 为不透明绿 | 默认突出可穿区域，可选择显示红色阻挡区域；黄色仅为阈值边界过渡 |
+| 垂直入射 | 脚本通过 `set_protection_map_y_nulling` 控制 | 固定正面平行入射，点击计算后固定；转动摄影机不重算入射方向 |
 
 来源：[防护图配置](https://github.com/gszabi99/War-Thunder-Datamine/blob/38342891db660865eb2ffe36fe4b99008e3c513a/aces.vromfs.bin_u/config/protectionmap.blkx)、[界面调用及进度](https://github.com/gszabi99/War-Thunder-Datamine/blob/38342891db660865eb2ffe36fe4b99008e3c513a/gui.vromfs.bin_u/scripts/protectionanalysis/protectionanalysis.nut)。透明颜色最终怎样与材质合成，仍由未公开的原生实现决定，不能仅凭配置断言最终像素颜色。
 

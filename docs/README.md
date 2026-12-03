@@ -25,6 +25,14 @@
 | [开发与贡献](contributing.md)                          | 本地启动、检查、数据更新与存储边界                      |
 | [项目约束](../AGENTS.md)                               | 用户确认的实施与交付规则，维护 Agent 的唯一项目指令入口 |
 | [视觉与组件规范](../style.md)                          | 共享组件、地图和移动端界面规则                          |
+| [防护分析与损伤重建](protection-analysis.md) | 当前能力、通用求解器、参数更新与隔离预览工作流 |
+| [游戏防护图绘制核对](protection-game-map-rendering.md) | 客户端配置、原生代码证据边界与表面过滤约束 |
+| [防护页面截图更新](protection-portrait-workflow.md) | 共享着色器、固定条件双视图、截图复用和预览发布 |
+| [入口空间与串联装甲](protection-entry-space.md) | 默认 T-80UD 跳色复现、空间重建与完整路径的区别 |
+| [毁伤参数编译契约](protection-damage-parameters.md) | 原始字段、缺项、来源与弹药／目标补参 |
+| [防护分析页面对比](protection-wtwiki-comparison.md) | WTWIKI 的交付格式、渐进采样与本地防护分析差异 |
+| [穿甲与毁伤专项对照](protection-wtwiki-damage-comparison.md) | 精确车弹能力、破片与模块伤害、起火殉爆及回放差异 |
+| [射击结果呈现审计](protection-shot-presentation-audit.md) | 本地发射准入、损伤着色、破片时序及现有测试证据 |
 | [发布说明](../deploy/README.md)                        | 预览、QMuse、国际站与发布顺序                           |
 | [SEO 与站点分析](deployment-seo.md)                    | 多语言静态介绍、canonical 与统计边界                    |
 | [黑盒工坊子应用](../apps/war-thunder-heybox/README.md) | 独立构建、SDK、账号与原生能力边界                       |
