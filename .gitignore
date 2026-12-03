@@ -54,3 +54,7 @@ public/design/player-stats/
 
 # Consolidated project instructions live in AGENTS.md; ignore the legacy filename.
 AGENT.md
+
+# Downloaded official replay archives and provenance stay private on the NAS.
+/artifacts/private-replay-archive/
+*.wrpl
