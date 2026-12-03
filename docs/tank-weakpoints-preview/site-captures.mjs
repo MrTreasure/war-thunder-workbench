@@ -44,15 +44,10 @@ export async function siteCaptureRoster(project) {
 
 export async function siteCaptureViews(project) {
   const path = resolve(project, "data/weakpoint-site-captures.json");
-  // Before the first full capture, the supplementary preview remains usable.
   const [registry, { targets, verified }] = await Promise.all([
-    readFile(path, "utf8").then(JSON.parse).catch((error) => {
-      if (error.code === "ENOENT") return null;
-      throw error;
-    }),
+    readFile(path, "utf8").then(JSON.parse),
     siteCaptureRoster(project),
   ]);
-  if (!registry) return {};
   if (registry.schema !== 1 || Object.keys(registry.portraits).length + verified.size !== targets.size)
     throw Error("Site captures do not cover the complete weakpoint roster");
   const views = Object.create(null);

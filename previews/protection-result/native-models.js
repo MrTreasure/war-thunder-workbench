@@ -88,7 +88,7 @@ function geometry(binary, mesh) {
   return result;
 }
 
-export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null, portraitMaterialLayers = false, frontalMapDisplay = null, articulated = false }) {
+export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null, frontalMapDisplay = null, articulated = false }) {
   frontalMapDisplay?.setParts?.(decoded.data?.parts);
   const liveLayers = usesLiveNativeLayers(decoded.data?.vehicleId)
     || decoded.materials.some(material => material.camoLayer || material.occlusionLayer);
@@ -128,17 +128,11 @@ export function nativeExterior(decoded, { software, anisotropy, motion = false, 
     if (!materials[entry.material]) continue;
     const mesh = new THREE.Mesh(geometry(source.binary, entry), materials[entry.material]);
     const nativeLayers = liveLayers && (mesh.material.nativeCamouflageMap || mesh.material.nativeOcclusionMap);
-    if (portraitMaterialLayers || nativeLayers) {
+    if (nativeLayers) {
       const uv = new Float32Array(source.binary.buffer, source.binary.byteOffset + entry.uv1.offset, entry.uv1.count);
       const coverage = new Float32Array(uv.length / 2).fill(entry.hasUv1 ? 1 : 0);
-      if (portraitMaterialLayers) {
-        mesh.geometry.setAttribute("portraitUv1", new THREE.BufferAttribute(uv, 2));
-        mesh.geometry.setAttribute("portraitHasUv1", new THREE.BufferAttribute(coverage, 1));
-      }
-      if (nativeLayers) {
-        mesh.geometry.setAttribute("nativeLayerUv", new THREE.BufferAttribute(uv, 2));
-        mesh.geometry.setAttribute("nativeLayerWeight", new THREE.BufferAttribute(coverage, 1));
-      }
+      mesh.geometry.setAttribute("nativeLayerUv", new THREE.BufferAttribute(uv, 2));
+      mesh.geometry.setAttribute("nativeLayerWeight", new THREE.BufferAttribute(coverage, 1));
     }
     if (frontalMapDisplay) {
       const { part, id } = frontalPart(entry.node);
