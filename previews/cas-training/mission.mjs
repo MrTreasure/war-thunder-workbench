@@ -103,7 +103,7 @@ export function createMission(scene, configs, difficulty) {
     hint(`CAS Japan ${preset.label}: choose Team A. AI ground forces contest B. Continuous unopposed presence ${preset.holdSeconds}s wins. Restart session to reset.`),
   ];
   for (const record of records) {
-    init.push(act('unitSetProperties', [t('object', record.id), r('accuracy', 0.7), r('maxDeviationAngle', 1.5), yes('checkVisibilityTarget', true), r('visibilityTreeTransparencyThreshold', 0.01), r('adaptiveAccuracyTime', 0.15), yes('destroyRIByCollision', true), yes('advencedCollisionAvoidance', true), yes('ignoreCollisions', false)]));
+    init.push(act('unitSetProperties', [t('object', record.id), r('accuracy', 0.7), r('maxDeviationAngle', 1.5), yes('checkVisibilityTarget', true), r('visibilityTreeTransparencyThreshold', 0.01), r('adaptiveAccuracyTime', 0.15), yes('destroyRIByCollision', true), yes('advancedCollisionAvoidance', true), yes('ignoreCollisions', false)]));
     if (!record.reserve) init.push(stop(record.id));
   }
   triggers.unshift(trigger('initialize', [], init, [], { init: true }));

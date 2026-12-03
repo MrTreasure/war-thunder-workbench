@@ -49,6 +49,11 @@ test('first spawn and finite retries explicitly use the same native air area, wi
 
 test('local version retains sixteen real ground vehicles per side and correct single-player win and loss actions', () => {
   const root = build(false), ground = child(root, 'units').children.filter(unit => unit.name === 'tankModels');
+  const setup = child(child(child(root, 'triggers'), 'initialize'), 'actions').children.filter(action => action.name === 'unitSetProperties' && value(action, 'accuracy') !== undefined);
+  for (const properties of setup) {
+    assert.equal(value(properties, 'advancedCollisionAvoidance'), true);
+    assert.equal(value(properties, 'advencedCollisionAvoidance'), undefined);
+  }
   for (const team of [1, 2]) assert.equal(ground.filter(unit => value(child(unit, 'props'), 'army') === team).length, 16);
   for (const name of ['victory_a', 'eliminated_b']) {
     assert(child(child(child(root, 'triggers'), name), 'actions').children.some(action => action.name === 'missionCompleted'));
