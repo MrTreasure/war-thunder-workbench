@@ -388,3 +388,78 @@
   color: var(--wt-body);
   line-height: 1.7;
 }
+
+.wt-training-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.wt-training-map-filters {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-block: 12px;
+}
+.wt-training-map-filters label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+}
+.wt-training-deployment {
+  display: block;
+  width: 100%;
+  height: min(65vh, 650px);
+  background: var(--wt-surface);
+  border: 1px solid var(--wt-line);
+}
+.wt-training-point {
+  cursor: pointer;
+  fill: #73c9ff;
+  stroke: #17232c;
+  stroke-width: 1;
+}
+.wt-training-point.is-team-2 {
+  fill: #ff8b87;
+}
+.wt-training-point:focus {
+  outline: none;
+  stroke: white;
+  stroke-width: 3;
+}
+.wt-training-objective {
+  fill: white;
+  stroke: #17232c;
+  stroke-width: 0.6;
+  font-size: 12px;
+  text-anchor: middle;
+}
+.wt-training-point-detail {
+  min-height: 28px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.wt-training-player-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 16px;
+}
+.wt-training-player-fields > label {
+  display: grid;
+  gap: 8px;
+}
+.wt-training-selected-aircraft {
+  max-width: 340px;
+  margin-block: 20px;
+}
+.wt-training-confirm {
+  padding: 20px;
+}
+@media (max-width: 800px) {
+  .wt-training-player-fields {
+    grid-template-columns: 1fr;
+  }
+}

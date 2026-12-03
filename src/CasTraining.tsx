@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import training from "../data/cas-training.json";
 import aiPolicies from "../data/cas-ai-policies.json";
-import { TrainingMissionLinks } from "./components/TrainingMissionLinks";
+import { TrainingDeploymentMap } from "./TrainingDeploymentMap";
 import { Route as DetailRoute } from "./routes/_workbench.training_.$mode.$mapId";
 import { TrainingAircraft } from "./TrainingAircraft";
 import "./cas-training.css";
@@ -103,9 +103,9 @@ function CasTrainingDetail() {
             </div>
           )}
         </dl>
-
-        <TrainingMissionLinks missionURL={task.url} zipURL={training.zipURL} label={task.label} />
       </section>
+
+      <TrainingDeploymentMap difficulty={task.id} />
 
       {policy && (
         <section className="wt-cas-panel" aria-labelledby="cas-tactics-title">
@@ -170,18 +170,10 @@ function CasTrainingDetail() {
         <section className="wt-cas-panel" aria-labelledby="cas-start-title">
           <h3 id="cas-start-title">在游戏内启动</h3>
           <ol>
-            {training.steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
+            <li>选择账号已拥有的飞机与挂载，确认配置后下载 .blk 文件。</li>
+            <li>将文件放入游戏 UserMissions 文件夹。</li>
+            <li>游戏内进入「战斗 → 自定义任务 → 用户任务」，选择下载的日本 CAS 任务。</li>
           </ol>
-          <a
-            className="wt-cas-text-link"
-            href={training.eligibilityURL}
-            target="_blank"
-            rel="noreferrer"
-          >
-            查看官方URL任务账号资格与说明 ↗
-          </a>
         </section>
         <section className="wt-cas-panel" aria-labelledby="cas-rules-title">
           <h3 id="cas-rules-title">地面战局规则</h3>
