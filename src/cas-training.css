@@ -411,7 +411,8 @@
 .wt-training-deployment {
   display: block;
   width: 100%;
-  height: min(65vh, 650px);
+  height: auto;
+  aspect-ratio: 1;
   background: var(--wt-surface);
   border: 1px solid var(--wt-line);
 }
@@ -596,7 +597,8 @@
   font-size: 12px;
 }
 .wt-cas-map-disclosure .wt-training-deployment {
-  height: clamp(240px, 38vh, 420px);
+  height: auto;
+  aspect-ratio: 1;
 }
 .wt-cas-map-disclosure .wt-training-point-detail {
   min-height: 0;
@@ -638,4 +640,39 @@
     padding-left: 0;
     overflow: visible;
   }
+}
+
+.wt-cas-airport-overview {
+  display: grid;
+  grid-template-columns: minmax(70px, 28%) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--wt-line);
+  background: var(--wt-surface);
+}
+.wt-cas-airport-overview svg {
+  width: 100%;
+  height: 180px;
+}
+.wt-cas-airport-overview strong {
+  color: var(--wt-ink);
+  font-weight: 500;
+  font-size: 13px;
+}
+.wt-cas-airport-overview p {
+  color: var(--wt-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+.wt-cas-map-disclosure .wt-training-section-heading {
+  justify-content: flex-end;
+}
+.wt-cas-map-disclosure .wt-training-map-filters {
+  gap: 4px 10px;
+}
+.wt-cas-map-disclosure .wt-training-point-detail {
+  margin-bottom: 0;
 }

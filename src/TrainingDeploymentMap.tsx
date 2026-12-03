@@ -58,35 +58,48 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
   const currentSelection = selected ? points.find((point) => point.id === selected.id) : undefined;
   const bounds = map?.bounds;
   const project = (p: number[]) => worldToMap(bounds!, [p[0], p[2]]);
-  const extent = bounds
-    ? points
-        .filter((point) => overview || !["airport", "spawn"].includes(point.kind))
-        .map((point) => project(point.position))
+  const groundExtent = bounds
+    ? [...deployment.groundUnits, scene.objective, ...scene.tacticalObjectives].map((point) =>
+        project(point.position),
+      )
     : [];
-  const left = Math.min(...extent.map((point) => point.x * 1000), ...(overview ? [0] : [])) - 60;
-  const top = Math.min(...extent.map((point) => point.y * 1000), ...(overview ? [0] : [])) - 60;
-  const width =
-    Math.max(...extent.map((point) => point.x * 1000), ...(overview ? [1000] : [])) - left + 60;
-  const height =
-    Math.max(...extent.map((point) => point.y * 1000), ...(overview ? [1000] : [])) - top + 60;
-  const view = extent.length ? `${left} ${top} ${width} ${height}` : "0 0 1000 1000";
+  const groundLeft = Math.min(...groundExtent.map((p) => p.x * 1000));
+  const groundTop = Math.min(...groundExtent.map((p) => p.y * 1000));
+  const groundRight = Math.max(...groundExtent.map((p) => p.x * 1000));
+  const groundBottom = Math.max(...groundExtent.map((p) => p.y * 1000));
+  const size = Math.max(groundRight - groundLeft, groundBottom - groundTop, 240) * 1.22;
+  const left = (groundLeft + groundRight - size) / 2;
+  const top = (groundTop + groundBottom - size) / 2;
+  const view = groundExtent.length ? `${left} ${top} ${size} ${size}` : "0 0 1000 1000";
+  const markerSize = size * 0.035;
+  const air = bounds ? project(deployment.airfield.position) : null;
+  const spawn = bounds ? project(deployment.airSpawn.position) : null;
+  const overviewHeight = air && spawn ? Math.max(1000, air.y * 1000, spawn.y * 1000) + 180 : 1000;
+  const airportDistance = Math.hypot(
+    deployment.airfield.position[0] - scene.objective.position[0],
+    deployment.airfield.position[2] - scene.objective.position[2],
+  );
   return (
     <section className="wt-cas-panel" aria-labelledby="cas-deployment-title">
       <div className="wt-training-section-heading">
         <h3 id="cas-deployment-title">战场部署</h3>
         <GameButton onClick={() => setOverview(!overview)}>
-          {overview ? "查看地面战区" : "查看机场与全景"}
+          {overview ? "收起机场方位" : "机场方位"}
         </GameButton>
       </div>
-      <p className="wt-cas-map-note">双方各16辆 · 每车额外复活2次 · 坦克45秒／防空90秒</p>
+
       <div className="wt-training-map-filters">
         {[
           ["friendly", "友军"],
           ["enemy", "敌军"],
           ["tank", "坦克"],
           ["defense", "防空"],
-          ["airport", "机场"],
-          ["spawn", "出生点"],
+          ...(overview
+            ? [
+                ["airport", "机场"],
+                ["spawn", "出生点"],
+              ]
+            : []),
         ].map(([id, label]) => (
           <label key={id}>
             <input
@@ -107,7 +120,12 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
         </p>
       )}
       {map && bounds && (
-        <svg className="wt-training-deployment" viewBox={view} aria-label="日本CAS训练原生部署位置">
+        <svg
+          className="wt-training-deployment"
+          viewBox={view}
+          preserveAspectRatio="xMidYMid slice"
+          aria-label="日本CAS训练原生部署位置"
+        >
           <defs>
             {["#527aff", "#ff5a52"].map((color, i) => (
               <filter key={color} id={`${filterId}-${i + 1}`} colorInterpolationFilters="sRGB">
@@ -133,10 +151,10 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
               <GroundSvgImage
                 key={p.id}
                 asset={{ url: replayIconBase + replayIcons[p.id] }}
-                x={uv.x * 1000 - 8}
-                y={uv.y * 1000 - 8}
-                width={16}
-                height={16}
+                x={uv.x * 1000 - markerSize / 2}
+                y={uv.y * 1000 - markerSize / 2}
+                width={markerSize}
+                height={markerSize}
               />
             );
           })}
@@ -145,7 +163,9 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
           {points
             .filter(
               (p) =>
-                filters.includes(p.kind) && filters.includes(p.team === 1 ? "friendly" : "enemy"),
+                !["airport", "spawn"].includes(p.kind) &&
+                filters.includes(p.kind) &&
+                filters.includes(p.team === 1 ? "friendly" : "enemy"),
             )
             .map((p) => {
               const uv = project(p.position);
@@ -171,10 +191,10 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
                   <title>{p.label}</title>
                   <GroundSvgImage
                     asset={{ url: replayIconBase + replayIcons[p.kind] }}
-                    x={p.kind === "airport" || p.kind === "spawn" ? -30 : -5}
-                    y={p.kind === "airport" || p.kind === "spawn" ? -30 : -5}
-                    width={p.kind === "airport" || p.kind === "spawn" ? 60 : 10}
-                    height={p.kind === "airport" || p.kind === "spawn" ? 60 : 10}
+                    x={-markerSize / 2}
+                    y={-markerSize / 2}
+                    width={markerSize}
+                    height={markerSize}
                     filter={`url(#${filterId}-${p.team})`}
                   />
                   {(p.kind === "airport" || p.kind === "spawn") && (
@@ -190,7 +210,39 @@ export function TrainingDeploymentMap({ difficulty }: { difficulty: string }) {
       {imageFailed && (
         <p role="alert">地图底图加载失败，部署位置仍按原生坐标展示。请刷新页面重试。</p>
       )}
-      {!overview && <p className="wt-cas-hint">机场位于地面战区南侧约14公里，切换全景查看。</p>}
+      {overview && map && air && spawn && (
+        <div className="wt-cas-airport-overview">
+          <svg
+            viewBox={`-100 -100 1200 ${overviewHeight + 100}`}
+            aria-label="机场、空中出生点与地面战区的实际相对位置"
+          >
+            <GroundSvgImage asset={map.base} x={0} y={0} width={1000} height={1000} />
+            {[
+              { ...air, label: "机场", icon: "airport" },
+              { ...spawn, label: "出生点", icon: "spawn" },
+            ]
+              .filter((p) => filters.includes(p.icon))
+              .map((p) => (
+                <g key={p.icon}>
+                  <GroundSvgImage
+                    asset={{ url: replayIconBase + replayIcons[p.icon] }}
+                    x={p.x * 1000 - 90}
+                    y={p.y * 1000 - 90}
+                    width={180}
+                    height={180}
+                    filter={`url(#${filterId}-1)`}
+                  />
+                  <title>{p.label}</title>
+                </g>
+              ))}
+          </svg>
+          <div>
+            <strong>机场位于战区南侧</strong>
+            <p>距 B 点约 {(airportDistance / 1000).toFixed(1)} 公里</p>
+            <p>左图保留真实相对位置；主图显示地面交战区。</p>
+          </div>
+        </div>
+      )}
       <p className="wt-training-point-detail" aria-live="polite">
         {currentSelection
           ? `${currentSelection.team === 1 ? "友军" : "敌军"} ${currentSelection.label}`
