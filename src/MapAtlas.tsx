@@ -432,11 +432,11 @@ function GroundDetail({
   const [editorHost, setEditorHost] = useState<SVGGElement | null>(null);
   const [editing, setEditing] = useState(false);
   const editorRef = useRef<MapEditorHandle>(null);
+  const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const startPan = (e: { pointerId: number; clientX: number; clientY: number }) => {
     svg?.setPointerCapture(e.pointerId);
     drag.current = { x: e.clientX, y: e.clientY, ox: x - originX, oy: y - originY };
   };
-  const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const reset = () => setCamera({ zoom: 1, offset: { x: 0, y: 0 } });
   const panMap = (next: MapPoint | ((offset: MapPoint) => MapPoint)) =>
     setCamera((previous) => ({
