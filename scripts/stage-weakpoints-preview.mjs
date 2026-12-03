@@ -22,7 +22,5 @@ for (const name of await readdir(resolve(destination, "assets"))) {
     await unlink(resolve(destination, "assets", name)); retired.push(name);
   }
 }
-const auditDirectory = resolve(root, "artifacts/private-weakpoints-handoff/20261105-paused");
-await mkdir(auditDirectory, { recursive: true });
-await writeFile(resolve(auditDirectory, "public-stage.json"), JSON.stringify({ at: new Date().toISOString(), destination, retiredDataScripts: retired, privatePayloadUploaded: false }, null, 2) + "\n");
+await writeFile(resolve(root, "artifacts/private-weakpoints-handoff/20261105-paused/public-stage.json"), JSON.stringify({ at: new Date().toISOString(), destination, retiredDataScripts: retired, privatePayloadUploaded: false }, null, 2) + "\n");
 console.log(JSON.stringify({ staged: true, retiredDataScripts: retired.length, privatePayloadUploaded: false }));

@@ -43,7 +43,7 @@ run(["exec", "node", "previews/air-training/generate.mjs"]);
 run(["exec", "node", "previews/air-training/check.mjs"]);
 run(["exec", "node", "--test", "previews/air-training/state.test.mjs"]);
 run(["exec", "python3", "previews/air-training/package.py"]);
-run(["exec", "node", "scripts/build-weakpoints-shell.mjs"]);
+run(["exec", "node", "docs/tank-weakpoints-preview/build.mjs"]);
 run(["run", "check"]);
 run(["run", "build"]);
 run(["exec", "node", "scripts/build-preview-catalog.mjs"]);
