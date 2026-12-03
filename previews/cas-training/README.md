@@ -4,7 +4,9 @@
 
 `node previews/cas-training/local.mjs` 从同一场景生成固定玩家的本地 `singleMission`，与 URL 房间版分开。它移除房间出生点及第二玩家占位，使用 `data/cas-local-player-presets.json` 中已核对的原生预设：6枚Kh-29TD、2枚RVV-AE、4枚R-73E。玩家需要账号当前可用的苏-30MKK。标题与 `locDesc` 目标说明直接写入，日期仍需客户端语言条目，详见 `LOCAL-README.txt`。
 
-运行 `node --test previews/cas-training/local.test.mjs previews/cas-training/tactics.test.mjs` 后，用 `python3 previews/cas-training/package-local.py` 打包；`--stage` 仅写入新的哈希资源，不切换页面或发布。复用共享ZIP权限与UID1000实际解压校验。包内另有绕开FSM的移动诊断任务，用于必要时区分移动原语与战术调度问题。候选未试飞，结构检查不能代替游戏验证。
+运行 `node --test previews/cas-training/local.test.mjs previews/cas-training/tactics.test.mjs` 后，用 `python3 previews/cas-training/package-local.py` 打包；`--stage` 仅写入新的哈希资源，不切换页面或发布。复用共享ZIP权限与UID1000实际解压校验。另生成绕开FSM的移动诊断任务，默认ZIP仅收录标准训练，避免误选诊断任务。结构检查不能代替游戏验证。
+
+`data/cas-airfields.json` 保留同地图原生T1动态机场的完整矩阵、实际跑道定义摘要与来源哈希。本地任务实例化内建机场对象、注册原生机场入口并增加返场航点；不添加机场额外AAA，地面仍各16辆。跑道端点距离3200米，正常降落后的维修、加油及装填由原生机场机制处理，实际计时仍待首降确认。
 
 2026-12-03 实机反馈修订：区域目标通过 `unitMoveTo` 发出，先单独恢复navmesh和正速度；禁用的手动触发器保留原生periodicEvent形状并使用 `after_activation=disable`。这些字段有一手任务依据，整组在当前客户端中的移动效果仍待实测。
 

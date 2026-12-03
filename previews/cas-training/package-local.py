@@ -29,7 +29,8 @@ def main():
         package.require(not source.is_symlink(), 'Symlink mission input')
         body = source.read_bytes()
         package.require(len(body) == item['bytes'] and package.sha(body) == item['sha256'], 'Local mission hash mismatch')
-        entries.append((folder + '/' + name, body, stat.S_IFREG | 0o644))
+        if not item['diagnostic']:
+            entries.append((folder + '/' + name, body, stat.S_IFREG | 0o644))
         files.append({'file': name, 'sha256': item['sha256'], 'bytes': len(body), 'body': body})
     entries.append((folder + '/README-zh-CN.txt', (ROOT / 'previews/cas-training/LOCAL-README.txt').read_bytes(), stat.S_IFREG | 0o644))
     body, evidence = package.make_zip(entries)

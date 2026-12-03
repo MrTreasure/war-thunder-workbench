@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createLocalMission } from './local.mjs';
 import { child, value, values, parse, write } from './blk.mjs';
 import presets from '../../data/cas-local-player-presets.json' with { type: 'json' };
+import airfields from '../../data/cas-airfields.json' with { type: 'json' };
 
 const scene = JSON.parse(await readFile(new URL('./data/japan-scene.json', import.meta.url)));
 const configs = JSON.parse(await readFile(new URL('./data/units.json', import.meta.url)));
@@ -22,7 +23,11 @@ test('local player has the verified CAS preset and one real player wing, without
   assert(!units.some(unit => value(unit, 'unit_class') === 'dummy_plane'));
   assert.deepEqual(values(child(units.find(unit => value(unit, 'name') === 'players'), 'props'), 'squad_members'), ['player_1']);
   for (const trigger of child(root, 'triggers').children.filter(item => item.children)) {
-    assert(!child(trigger, 'actions').children.some(action => action.name === 'missionMarkAsRespawnPoint'));
+    for (const action of child(trigger, 'actions').children.filter(action => action.name === 'missionMarkAsRespawnPoint')) {
+      assert.equal(value(action, 'isAirfield'), true);
+      assert.equal(value(action, 'target'), 't1_airfield');
+      assert.equal(value(action, 'forceCreate'), false);
+    }
   }
 });
 
@@ -38,6 +43,27 @@ test('local version retains sixteen real ground vehicles per side and correct si
     assert.equal(value(action, 'team'), undefined);
   }
   assert(value(child(child(root, 'mission_settings'), 'mission'), 'locDesc').includes('120秒'));
+});
+
+test('friendly native airport is an active airfield object, preserves its terrain transform and does not add ground combat units', () => {
+  const root = build(false), units = child(root, 'units').children;
+  const airport = units.find(unit => value(unit, 'name') === 't1_airfield');
+  assert.equal(airport.name, 'objectGroups');
+  assert.equal(value(airport, 'unit_class'), 'dynaf_pg_1line_3000_universal');
+  assert.deepEqual(value(airport, 'tm'), airfields.friendly.tm);
+  assert.equal(value(child(airport, 'props'), 'army'), 1);
+  assert.equal(value(child(airport, 'props'), 'active'), true);
+  assert.equal(value(child(root, 'objLayers').children[value(airport, 'objLayer')], 'enabled'), true);
+  assert.equal(units.filter(unit => unit.name === 'tankModels').length, 32);
+  assert.equal(Math.hypot(...airfields.runway.start.map((n, i) => n - airfields.runway.end[i])), 3200);
+  assert.equal(airfields.runway.width, 120);
+  const mark = child(child(child(root, 'triggers'), 'initialize'), 'actions').children.find(action => value(action, 'target') === 'friendly_airfield_return');
+  assert.equal(mark.name, 'missionMarkAsWaypoint');
+  assert(child(child(root, 'areas'), 'friendly_airfield_return'));
+  const register = child(child(child(root, 'triggers'), 'initialize'), 'actions').children.find(action => action.name === 'missionMarkAsRespawnPoint');
+  assert.equal(value(register, 'isAirfield'), true);
+  assert.equal(value(register, 'target'), 't1_airfield');
+  assert.equal(value(register, 'team'), 'A');
 });
 
 test('movement diagnostic sends direct area commands to all thirty main tanks without running the unverified tactical dispatcher', () => {
