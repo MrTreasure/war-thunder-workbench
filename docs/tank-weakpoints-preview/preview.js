@@ -358,7 +358,7 @@ function render() {
   if (distribution) {
     if (neutralCapture) $("figure-caption").textContent = `${captureView === "oblique" ? "斜前方" : "正面"}外观，无防护着色。`;
     else if (recaptured && local.views?.length) {
-      $("figure-caption").textContent = `红色：不可穿；绿色：可穿；黄色：接近阈值；未着色：未知。${local.attacker.name} / ${local.ammo.name} · ${local.ammo.distanceM} 米。两视图按同一固定正面射击条件着色，斜前方仅改变观察角度。`;
+      $("figure-caption").textContent = `网页装甲估算。红色：不可穿；绿色：可穿；黄色：接近阈值；未着色：未知或不参与着色。炮管、履带保留原材质。${local.attacker.name} / ${local.ammo.name} · ${local.ammo.distanceM} 米。两视图按同一固定正面射击条件着色，斜前方仅改变观察角度。`;
     } else if (region) {
       const swatch = element("span", undefined, "distribution-swatch");
       swatch.setAttribute("aria-hidden", "true");

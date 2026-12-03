@@ -20,9 +20,9 @@ export function TrainingMissionLinks({ missionURL, zipURL, label }: Props) {
     return (
       <div className="wt-cas-actions">
         <GameButton tone="primary" busy={busy} onClick={() => void login().catch(() => {})}>
-          登录后获取任务链接
+          {t("登录后获取任务链接")}
         </GameButton>
-        {error && <p role="alert">{error}</p>}
+        {error && <p role="alert">{t(error)}</p>}
       </div>
     );
   let resourceIds: [string, string];
@@ -67,7 +67,7 @@ function IssuedLinks({
     const controller = new AbortController();
     controllerRef.current = controller;
     void statsRequest<unknown>(
-      "public/account/training-links",
+      "account/training-links",
       { resourceIds: [missionId, zipId] },
       controller.signal,
     )
