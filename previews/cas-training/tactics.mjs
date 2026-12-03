@@ -52,7 +52,7 @@ export function planTactics(scene, records, difficulty, registry) {
 }
 
 export function compileTactics(plan, records, enemyIdsByTeam) {
-  const triggers = [], variables = [i('ai_clock', 0)], tick = [inc('ai_clock')];
+  const triggers = [], variables = [i('ai_clock', 0)], sample = [], tick = [inc('ai_clock')];
   const add = (name, conditions, actions, elseActions = []) => { triggers.push(trigger(name, conditions, actions, elseActions)); return call(name); };
   for (const group of plan.groups) {
     const g = group.id, members = records.filter(x => x.groupId === g), state = `${g}_state`;
@@ -74,10 +74,15 @@ export function compileTactics(plan, records, enemyIdsByTeam) {
     tick.push(add(`${g}_release`, [cmp(state, 0), cmp('ai_clock', group.releaseSeconds - 1, 'more')], [set(state, 1)]));
     for (const record of members) {
       const u = record.id, phase = `${u}_phase`, leg = `${u}_leg`, command = `${u}_command`;
-      for (const [suffix, initial] of [['phase', 0], ['leg', 0], ['command', 0], ['launch_elapsed', 0], ['pause_elapsed', 0], ['dead', 0], ['inside_b', 0], ['outside_b_elapsed', 0]]) variables.push(i(`${u}_${suffix}`, initial));
-      const active = [cmp(state, 1), cmp(`${u}_dead`, 0)];
-      // Death counters are scanned ahead of all group FSMs in the dispatcher.
-      tick.unshift(a('getUnitsCount', [t('target', u), t('target_type', 'isKilled'), t('var', `${u}_dead`)]));
+      for (const [suffix, initial] of [['phase', 0], ['leg', 0], ['command', 0], ['launch_elapsed', 0], ['pause_elapsed', 0], ['dead', 0], ['alive', 0], ['inside_b', 0], ['outside_b_elapsed', 0]]) variables.push(i(`${u}_${suffix}`, initial));
+      const active = [cmp(state, 1), cmp(`${u}_dead`, 0), cmp(`${u}_alive`, 0, 'more')];
+      // Snapshot and normalize before ANY group/unit decisions. A confirmed live
+      // replacement must not inherit a historical killed count as its dead flag.
+      sample.push(
+        a('getUnitsCount', [t('target', u), t('target_type', 'isKilled'), t('var', `${u}_dead`)]),
+        a('getUnitsCount', [t('target', u), t('target_type', 'isAlive'), t('var', `${u}_alive`)]),
+        add(`${u}_normalize_alive`, [cmp(`${u}_alive`, 0, 'more')], [set(`${u}_dead`, 0)]),
+      );
       tick.push(add(`${u}_launch_clock`, [...active, cmp(phase, 0)], [inc(`${u}_launch_elapsed`)]));
       tick.push(add(`${u}_launch`, [...active, cmp(phase, 0), cmp(`${u}_launch_elapsed`, record.unitStaggerSeconds, 'more')], [set(phase, 1), set(command, 0)]));
       tick.push(add(`${u}_dwell_clock`, [...active, cmp(phase, 2)], [inc(`${u}_pause_elapsed`)]));
@@ -97,7 +102,7 @@ export function compileTactics(plan, records, enemyIdsByTeam) {
     }
   }
   triggers.push(b('tactical_tick', [yes('is_enabled', true), t('comments', 'Single command owner. Reads last available public B hold counters; no enemy-coordinate sensing.'),
-    b('props', [t('actionsType', 'PERFORM_ONE_BY_ONE'), t('conditionsType', 'ALL'), yes('enableAfterComplete', true)]), b('events', [b('periodicEvent', [r('time', 1)])]), b('conditions'), b('actions', tick), b('else_actions')]));
+    b('props', [t('actionsType', 'PERFORM_ONE_BY_ONE'), t('conditionsType', 'ALL'), yes('enableAfterComplete', true)]), b('events', [b('periodicEvent', [r('time', 1)])]), b('conditions'), b('actions', [...sample, ...tick]), b('else_actions')]));
   return { triggers, variables, initialize: records.map(x => stop(x.id)), metadata: { groups: plan.groups, policy: plan.policyMetadata,
     routes: records.map(x => ({ unit: x.id, group: x.groupId, anchors: x.routeIntent, checkpoints: x.checkpoints })),
     commandOwner: 'tactical_tick', objectiveRetention: { consecutiveOutsideTicks: plan.returnToObjectiveSeconds, region: 'public objective_b area checked per unit; active and alive only' },

@@ -14,20 +14,24 @@ function simulation(difficulty) {
   const result = createMission(scene, configs, difficulty), nodes = parse(write(result.nodes)), root = { children: nodes };
   const vars = Object.fromEntries(child(root, 'variables').children.map(n => [n.name, n.value]));
   const triggers = new Map(child(root, 'triggers').children.filter(n => n.children).map(n => [n.name, n]));
-  const dead = new Set(), locations = new Map(), commands = [];
+  const dead = new Set(), aliveOverrides = new Map(), locations = new Map(), commands = [];
+  const isAlive = id => aliveOverrides.has(id) ? aliveOverrides.get(id) : !dead.has(id);
   const condition = n => {
     if (n.name === 'varCompareInt') {
       const x = vars[value(n, 'var_value')], y = value(n, 'value');
       return ({ equal: x === y, more: x > y, less: x < y, notMore: x <= y, notEqual: x !== y })[value(n, 'comparasion_func')];
     }
-    if (n.name === 'unitWhenInArea') return values(n, 'object').some(id => !dead.has(id) && locations.get(id)?.has(value(n, 'target')));
+    if (n.name === 'unitWhenInArea') return values(n, 'object').some(id => isAlive(id) && locations.get(id)?.has(value(n, 'target')));
     throw new Error(`Unsupported simulated condition ${n.name}`);
   };
   const action = n => {
     const get = k => value(n, k);
     if (n.name === 'varSetInt') vars[get('var')] = get('value');
     else if (n.name === 'varModify') { assert.equal(get('operator'), 'add'); vars[get('var')] += get('value'); }
-    else if (n.name === 'getUnitsCount') { assert.equal(get('target_type'), 'isKilled'); vars[get('var')] = values(n, 'target').filter(id => dead.has(id)).length; }
+    else if (n.name === 'getUnitsCount') {
+      assert(['isKilled', 'isAlive'].includes(get('target_type')));
+      vars[get('var')] = values(n, 'target').filter(id => get('target_type') === 'isKilled' ? dead.has(id) : isAlive(id)).length;
+    }
     else if (n.name === 'triggerActivate') run(get('target'));
     else if (n.name === 'unitSetProperties' && get('move_type') === 'stand') commands.push({ id: get('object'), kind: 'stand', target: get('target'), speed: get('speed') });
     else if (n.name === 'unitMoveTo') commands.push({ id: get('object'), kind: 'navmesh', target: get('target'), speed: get('speed') });
@@ -41,8 +45,28 @@ function simulation(difficulty) {
   };
   run('initialize'); commands.length = 0;
   const tick = () => { commands.length = 0; run('tactical_tick'); return [...commands]; };
-  return { manifest: result.manifest, vars, dead, locations, commands, triggers, tick };
+  return { manifest: result.manifest, vars, dead, aliveOverrides, locations, commands, triggers, tick };
 }
+
+test('confirmed live replacement resumes despite historical killed counts; dead/inactive slots stay gated', () => {
+  const s = simulation('standard'), u = 'tank_1_1';
+  s.tick();
+  s.dead.add(u); // Killed count deliberately remains set for the rest of the test.
+  assert.equal(s.tick().some(command => command.id === u), false);
+  assert.equal(s.vars[`${u}_dead`], 1);
+  // Model the respawn module resetting this unit's FSM, then a real live birth.
+  for (const field of ['phase', 'leg', 'command', 'launch_elapsed', 'pause_elapsed', 'inside_b', 'outside_b_elapsed']) s.vars[`${u}_${field}`] = 0;
+  s.aliveOverrides.set(u, true);
+  assert.deepEqual(s.tick().filter(command => command.id === u).map(command => [command.kind, command.target]), [['navmesh', `${u}_checkpoint_0`]]);
+  assert.equal(s.vars[`${u}_dead`], 0);
+  s.tick(); assert.equal(s.vars[`${u}_dead`], 0, 'Every sample normalizes a live replacement');
+  s.aliveOverrides.set(u, false);
+  assert.equal(s.tick().some(command => command.id === u), false);
+  assert.equal(s.vars[`${u}_dead`], 1, 'Real death still retains killed status');
+  s.dead.delete(u); // Inactive is neither killed nor alive.
+  s.vars[`${u}_phase`] = 0; s.vars[`${u}_command`] = 0;
+  assert.equal(s.tick().some(command => command.id === u), false);
+});
 
 test('fixed initial force, three groups per side, native disabled callbacks and distinct area movement action', () => {
   for (const difficulty of ['introduction', 'standard', 'pressure']) {
