@@ -43,7 +43,7 @@ function IssuedLinks({ ownerId, resourceIds, label }: {
   useEffect(() => {
     const controller = new AbortController();
     controllerRef.current = controller;
-    void statsRequest<unknown>("public/account/training-links", { resourceIds: [missionId, zipId] }, controller.signal)
+    void statsRequest<unknown>("account/training-links", { resourceIds: [missionId, zipId] }, controller.signal)
       .then((payload) => {
         if (controller.signal.aborted) return;
         const items = validateTrainingLinks(payload, ownerId, [missionId, zipId]);
