@@ -1,9 +1,9 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import training from "../data/air-training.json";
 import policies from "../data/air-ai-policies.json";
 import { Route } from "./routes/_workbench.training_.$mode.$mapId";
-import { GameButton, GameLinkButton } from "./components/GameButton";
+import { TrainingMissionLinks } from "./components/TrainingMissionLinks";
 import { TrainingAircraft } from "./TrainingAircraft";
 import "./cas-training.css";
 
@@ -24,24 +24,8 @@ export function AirTraining() {
 
 function AirTrainingDetail() {
   const [difficulty, setDifficulty] = useState(training.defaultDifficulty);
-  const [copied, setCopied] = useState<{ url: string; ok: boolean } | null>(null);
-  const input = useRef<HTMLInputElement>(null);
   const task = training.tasks.find((task) => task.id === difficulty) ?? training.tasks[0];
   const policy = Object.entries(policies.profiles).find(([id]) => id === task.id)?.[1];
-  const message = copied?.url === task.url ? (copied.ok ? "已复制" : "请选中任务URL手动复制") : "";
-  async function copyURL() {
-    const url = task.url;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied({ url, ok: true });
-    } catch {
-      setCopied({ url, ok: false });
-      if (input.current?.value === url) {
-        input.current.focus();
-        input.current.select();
-      }
-    }
-  }
   return (
     <main className="wt-cas-page" aria-labelledby="air-training-title">
       <header className="wt-cas-heading">
@@ -105,27 +89,7 @@ function AirTrainingDetail() {
             </div>
           </dl>
         )}
-        <label className="wt-cas-url-label" htmlFor="air-mission-url">
-          {task.label}任务URL
-        </label>
-        <input
-          id="air-mission-url"
-          ref={input}
-          className="wt-cas-url"
-          value={task.url}
-          readOnly
-          spellCheck={false}
-          onFocus={(event) => event.currentTarget.select()}
-        />
-        <div className="wt-cas-actions">
-          <GameButton tone="primary" onClick={() => void copyURL()}>
-            复制任务URL
-          </GameButton>
-          <GameLinkButton href={training.zipURL} download>
-            下载空战任务 ZIP
-          </GameLinkButton>
-          <output className="wt-cas-copy-result">{message}</output>
-        </div>
+        <TrainingMissionLinks missionURL={task.url} zipURL={training.zipURL} label={task.label} />
       </section>
       <div className="wt-cas-instructions">
         <section className="wt-cas-panel" aria-labelledby="air-start-title">

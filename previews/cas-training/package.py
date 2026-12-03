@@ -25,7 +25,7 @@ if sys.argv[1:] == ['--stage']:
     assert len(published) == 4 and {item['file'] for item in published} == expected
     # Verify all inputs before making any resource visible; HTML switches later.
     for item in published:
-        assert re.fullmatch(r'cas-japan-(?:introduction|standard|pressure)\.blk\.[a-f0-9]{16}\.txt|cas-japan-training\.[a-f0-9]{16}\.zip', item['file'])
+        assert re.fullmatch(r'cas-japan-(?:introduction|standard|pressure)\.[a-f0-9]{16}\.blk|cas-japan-training\.[a-f0-9]{16}\.zip', item['file'])
         body = (public / item['file']).read_bytes()
         assert len(body) == item['bytes'] and hashlib.sha256(body).hexdigest() == item['sha256']
         target = destination / item['file']
@@ -70,11 +70,13 @@ for candidate in manifest['candidates']:
     digest = hashlib.sha256(body).hexdigest()
     assert digest == candidate['sha256'] and len(body) == candidate['bytes']
     assert body == (output / (candidate['file'] + '.txt')).read_bytes()
-    filename = candidate['file'] + '.' + digest[:16] + '.txt'
+    filename = candidate['file'].removesuffix('.blk') + '.' + digest[:16] + '.blk'
     task = next(task for task in catalog['tasks'] if task['id'] == candidate['difficulty'])
     task['url'] = prefix + filename
-    readme = re.sub(r'https://render\.mrtreasure\.cc/war-thunder-trees/cas-training/' + re.escape(candidate['file']) + r'\.[a-f0-9]{16}\.txt', task['url'], readme)
-    developer_readme = re.sub(r'https://render\.mrtreasure\.cc/war-thunder-trees/cas-training/' + re.escape(candidate['file']) + r'\.[a-f0-9]{16}\.txt', task['url'], developer_readme)
+    link_pattern = (re.escape(prefix + candidate['file'].removesuffix('.blk'))
+                    + r'(?:\.blk\.[a-f0-9]{16}\.txt|\.[a-f0-9]{16}\.blk)')
+    readme = re.sub(link_pattern, task['url'], readme)
+    developer_readme = re.sub(link_pattern, task['url'], developer_readme)
     files.append({'file': filename, 'bytes': len(body), 'sha256': digest, 'body': body})
 (source / 'USER-README.txt').write_text(readme)
 (source / 'README.md').write_text(developer_readme)
@@ -123,7 +125,7 @@ catalog['zipURL'] = prefix + zip_name
 catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n')
 public.mkdir(parents=True, exist_ok=True)
 for item in public.iterdir():
-    assert item.is_file() and re.fullmatch(r'cas-japan-(?:introduction|standard|pressure)\.blk\.[a-f0-9]{16}\.txt|cas-japan-training\.[a-f0-9]{16}\.zip', item.name), 'Unexpected public staging input'
+    assert item.is_file() and re.fullmatch(r'cas-japan-(?:introduction|standard|pressure)(?:\.blk\.[a-f0-9]{16}\.txt|\.[a-f0-9]{16}\.blk)|cas-japan-training\.[a-f0-9]{16}\.zip', item.name), 'Unexpected public staging input'
     item.unlink()
 for item in files:
     destination = public / item['file']
