@@ -11,15 +11,24 @@ cas-japan-standard.blk      标准：双方各4辆主力、2辆后续增援，�
 cas-japan-pressure.blk      压力：友4敌6辆主力，双方各2辆后续增援，敌1辆Tor-M1和1辆高炮。
 
 启动方式：
-1. 在公开支持页复制所需难度的“游戏任务 URL”。
-   https://render.mrtreasure.cc/war-thunder-trees/cas-training/
+1. 复制下方所需难度的完整原始任务URL。
 2. 游戏内进入 自定义战斗 > 创建房间 > 通过 URL 加载任务 > 添加任务。
 3. 选择历史模式、允许空队伍；关闭房间自动添加机器人。任务自带地面AI。
 4. 放开所需国家、等级和飞机类型；加入A队/星形一方，选择空中出生。
 5. 在机库准备或选择自己的合法挂载。推荐机型不是强制白名单。
 
+入门任务URL：
+https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.ca64297dbaacc2b0.txt
+
+标准任务URL：
+https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.f0bc85884492f65d.txt
+
+压力任务URL：
+https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.3786d89e460d776a.txt
+
+ZIP内含三份BLK游戏任务和本说明。任务文件本身是BLK；以上TXT直链与对应BLK内容字节相同。
 若自己托管包中的BLK，请提供可公开直接读取文件正文的HTTPS地址，不要填网页分享地址。
-支持页的 .txt 直链内容与BLK字节相同；当前客户端对扩展和托管响应的兼容尚待试用。
+当前客户端对TXT直链扩展和托管响应的兼容尚待试用。
 发起URL任务房间需具备官方规定的账号资格：
 https://wiki.warthunder.com/cdk/launch_custom_mission
 

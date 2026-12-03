@@ -1,6 +1,6 @@
 # 日本地图 CAS 任务候选
 
-独立的任务文件生成器，不接入研发工作台、账号服务或数据库。主交付是 URL 自定义房间任务：玩家选择 A 队，用自己的机库飞机与挂载。当前只完成静态检查，未在游戏客户端运行。
+游戏任务文件使用 `.blk` 格式。此目录的 `.mjs` 仅用于开发时生成和检查任务；对外交付为三份BLK、ZIP及纯文本使用说明，不包含网页。玩家选择 A 队，用自己的机库飞机与挂载。当前只完成静态检查，未在游戏客户端运行。
 
 ## 构建
 
@@ -9,18 +9,15 @@
 ```sh
 node previews/cas-training/generate.mjs
 node previews/cas-training/check.mjs artifacts/private-cas-ai-research/cas-build/output
-node previews/cas-training/stage-support.mjs artifacts/private-cas-ai-research/cas-build/output artifacts/private-cas-ai-research/cas-build/built/cas-training
 ```
 
 默认生成器只读取源码中的净化 `data/japan-scene.json`、`data/units.json`，能从Git独立重建相同任务。地图数据只保留必要原生锚点、来源URL与摘要，不含玩家轨迹或私有路径。
 
-支持页默认读取净化的 `data/recommended-aircraft.json`，至少包含四行，缺失时停止，不回退到旧的三行表。可用暂存命令第三个参数覆盖推荐数据。每行保留country/label/unitClass/weapons/wikiURL，可选br（陆战历史）、acquisition、note、group；实见基础与用户要求的礼包扩展分组展示，不把后者冒充同图实见。
+`data/recommended-aircraft.json` 保留十二架推荐与扩展机型、获取类型和条件式陆战历史BR；对应信息在 `USER-README.txt` 中以纯文本交付。扩展机型不冒充同图实见。
 
 可选前两个参数为场景JSON和输出目录。研究阶段的私有 `map-plan.json` 可作为覆盖输入，生成器会先核对其固定版本原生区域来源摘要，再取锚点；它和默认净化场景已核对生成同字节BLK。生成器不读取玩家昵称、游戏UID或原始录像。
 
-每个任务同时输出 `.blk` 和相同字节的本地 `.blk.txt`。支持页暂存目录使用 `任务名.blk.<内容哈希>.txt`，并包含HTML与带哈希的CSS/JS，不包含地图研究输入、私有来源路径、摘要清单或原始录像。此脚本不发布；由根任务沿现有资源先于HTML流程增量发布。
-
-若已经按交付权限规则打好 `cas-*.zip`，可设置 `CAS_TRAINING_ZIP_NAME=<安全文件名>` 后重建支持页，生成完整包下载入口。打好的包先放在输出目录或支持页目录；暂存器不会自行制作或假定存在ZIP。
+每个任务同时输出 `.blk` 和相同字节的本地 `.blk.txt`。公开原始任务直链使用 `任务名.blk.<内容哈希>.txt`；ZIP只打包三份BLK和 `README-zh-CN.txt`。发布原始文件与按权限约定打ZIP由根任务处理，生成器不发布，不打包录像或研究证据。
 
 ## 设计规则
 
@@ -38,9 +35,13 @@ node previews/cas-training/stage-support.mjs artifacts/private-cas-ai-research/c
 
 ## 首次试用
 
-复制公开支持页提供的任务URL → 自定义战斗 → 创建房间 → 通过URL添加任务。选择历史模式，允许空队伍，关闭房间自动添加的机器人；任务自身已有AI。放开所需科技树/等级，加入A队星形一方，选择空中出生。
+复制所需难度的原始任务URL → 自定义战斗 → 创建房间 → 通过URL添加任务。选择历史模式，允许空队伍，关闭房间自动添加的机器人；任务自身已有AI。放开所需科技树/等级，加入A队星形一方，选择空中出生。
 
-只有客户端确认通过后，才可声称机库选择、出生、寻路、实际交火、雷达/制导和占领胜负运行正常。`.blk.txt`直链的内容等同BLK，但当前游戏对该扩展和托管响应的兼容仍待验证。下载BLK仍是同一个房间任务，不是固定机型本地单人版。
+- 入门：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.blk.ca64297dbaacc2b0.txt`
+- 标准：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.blk.f0bc85884492f65d.txt`
+- 压力：`https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.blk.3786d89e460d776a.txt`
+
+只有客户端确认通过后，才可声称机库选择、出生、寻路、实际交火、雷达/制导和占领胜负运行正常。`.txt`直链内容等同BLK，但当前游戏对该扩展和托管响应的兼容仍待验证。ZIP中的BLK仍是同一个URL房间任务，不是固定机型本地单人版。
 
 ## 静态检查与来源
 
