@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "default": "su_30mkk",
+  "aircraft": {
+    "su_30mkk": {
+      "label": "苏-30MKK",
+      "weapons": "su_30mkk_kh_29t_r73",
+      "modifications": ["su_17_x29l", "su_27sm_x29td", "mig_29_r_27et1", "mig_29_r_73e", "mig_29_r_27er1", "j_11a_rvv_ae"],
+      "armament": "6枚Kh-29TD空地导弹、2枚RVV-AE和4枚R-73E空空导弹",
+      "missiles": {"su_kh_29td": 6, "rvv_ae": 2, "r_73e": 4},
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mkk_kh_29t_r73.blkx",
+        "sha256": "b962d5aed695a6eef6ffabe73acd931323f9347294d1e71474af640b6e9998bd",
+        "groundMissileSlots": [3, 4, 5, 8, 9, 10],
+        "radarMissileSlots": [6, 7],
+        "infraredMissileSlots": [1, 2, 11, 12]
+      }
+    }
+  }
+}

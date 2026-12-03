@@ -7,7 +7,7 @@ import { parse, child, value, values } from './blk.mjs';
 const rootPath = resolve(process.argv[2] ?? 'artifacts/private-cas-ai-research/cas-build/output');
 const files = (await readdir(rootPath)).filter(name => name.endsWith('.blk'));
 assert.equal(files.length, 3, 'Three difficulty files required');
-const supportedActions = new Set(['varSetInt', 'varModify', 'unitSetProperties', 'unitAttackTarget', 'unitPutToSleep', 'unitWakeUp', 'wait', 'playHint', 'missionMarkAsRespawnPoint', 'missionMarkAsWaypoint', 'triggerActivate', 'missionFailed', 'getUnitsCount']);
+const supportedActions = new Set(['varSetInt', 'varModify', 'unitSetProperties', 'unitMoveTo', 'unitAttackTarget', 'unitPutToSleep', 'unitWakeUp', 'wait', 'playHint', 'missionMarkAsRespawnPoint', 'missionMarkAsWaypoint', 'triggerActivate', 'missionFailed', 'getUnitsCount']);
 const supportedConditions = new Set(['unitWhenInArea', 'varCompareInt']);
 const checks = [];
 for (const file of files) {
@@ -52,14 +52,15 @@ for (const file of files) {
       assert(supportedActions.has(action.name), `Unsupported action ${action.name}`);
       assert.notEqual(action.name, 'wait', 'Tactical state transitions must not leave asynchronous waits');
       if (['varSetInt', 'varModify', 'getUnitsCount'].includes(action.name)) requireRefs(action, 'var', varSet);
-      if (action.name === 'triggerActivate') requireRefs(action, 'target', triggerSet);
+      if (action.name === 'triggerActivate') { requireRefs(action, 'target', triggerSet); assert.equal(value(action, 'after_activation'), 'disable'); }
       if (['unitPutToSleep', 'unitWakeUp', 'getUnitsCount'].includes(action.name)) requireRefs(action, 'target', unitSet);
       if (action.name === 'unitSetProperties') {
         requireRefs(action, 'object', unitSet);
-        if (value(action, 'move_type') === 'navmesh') { requireRefs(action, 'target', areaSet); assert(value(action, 'speed') > 0, 'Resume must restore speed after stand'); }
+        if (value(action, 'move_type') === 'navmesh') { assert.equal(values(action, 'target').length, 0, 'Area destination belongs to unitMoveTo'); assert(value(action, 'speed') > 0, 'Resume must restore speed after stand'); }
         assert.notEqual(value(action, 'ignoreGunSpeedLimits'), true);
         assert.notEqual(value(action, 'isImmortal'), true);
       }
+      if (action.name === 'unitMoveTo') { requireRefs(action, 'object', unitSet); requireRefs(action, 'target', areaSet); assert(value(action, 'speed') > 0); assert.equal(value(action, 'follow_target'), false); }
       if (action.name === 'unitAttackTarget') { requireRefs(action, 'object', unitSet); requireRefs(action, 'target', unitSet); assert.equal(value(action, 'playerAttracted'), false); }
       if (['missionMarkAsRespawnPoint', 'missionMarkAsWaypoint'].includes(action.name)) requireRefs(action, 'target', areaSet);
     }
@@ -70,9 +71,9 @@ for (const file of files) {
   assert(!triggers.some(t => /^tank_\d+_\d+_attack$/.test(t.name)), 'Do not periodically overwrite moving units with attack tasks');
   for (const trig of triggers) {
     const commands = ['actions', 'else_actions'].flatMap(branch => child(trig, branch).children)
-      .filter(action => action.name === 'unitAttackTarget' || action.name === 'unitSetProperties' && value(action, 'move_type'));
+      .filter(action => action.name === 'unitMoveTo' || action.name === 'unitAttackTarget' || action.name === 'unitSetProperties' && value(action, 'move_type'));
     if (commands.length && trig.name !== 'initialize') {
-      assert.equal(child(trig, 'events').children.length, 0, 'Only synchronous tactical children may command a unit');
+      assert.equal(child(trig, 'events').children[0]?.name, 'periodicEvent', 'Keep the native disabled-trigger event shape');
       assert.equal(value(trig, 'is_enabled'), false, 'Tactical children must not run independently');
     }
   }

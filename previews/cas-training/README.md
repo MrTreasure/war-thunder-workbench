@@ -1,5 +1,13 @@
 # 日本地图 CAS 任务候选
 
+## 本地单人苏-30MKK候选
+
+`node previews/cas-training/local.mjs` 从同一场景生成固定玩家的本地 `singleMission`，与 URL 房间版分开。它移除房间出生点及第二玩家占位，使用 `data/cas-local-player-presets.json` 中已核对的原生预设：6枚Kh-29TD、2枚RVV-AE、4枚R-73E。玩家需要账号当前可用的苏-30MKK。标题与 `locDesc` 目标说明直接写入，日期仍需客户端语言条目，详见 `LOCAL-README.txt`。
+
+运行 `node --test previews/cas-training/local.test.mjs previews/cas-training/tactics.test.mjs` 后，用 `python3 previews/cas-training/package-local.py` 打包；`--stage` 仅写入新的哈希资源，不切换页面或发布。复用共享ZIP权限与UID1000实际解压校验。包内另有绕开FSM的移动诊断任务，用于必要时区分移动原语与战术调度问题。候选未试飞，结构检查不能代替游戏验证。
+
+2026-12-03 实机反馈修订：区域目标通过 `unitMoveTo` 发出，先单独恢复navmesh和正速度；禁用的手动触发器保留原生periodicEvent形状并使用 `after_activation=disable`。这些字段有一手任务依据，整组在当前客户端中的移动效果仍待实测。
+
 游戏任务文件使用 `.blk` 格式。此目录的 `.mjs` 用于开发时生成和检查任务；任务包包含三份BLK及纯文本使用说明。工作台内 `#/training/` 为AI训练列表，区分CAS与空战；`#/training/cas/japan` 为日本地图独立详情，提供难度选择、任务直链、ZIP下载、机型建议及使用步骤，复用现有导航和账号栏。玩家选择 A 队，用自己的机库飞机与挂载。当前只完成静态检查，未在游戏客户端运行。
 
 ## 构建

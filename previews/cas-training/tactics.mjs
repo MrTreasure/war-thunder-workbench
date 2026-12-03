@@ -6,11 +6,16 @@ const a = (name, fields = []) => b(name, fields);
 const set = (name, value) => a('varSetInt', [t('var', name), i('value', value)]);
 const inc = name => a('varModify', [t('operator', 'add'), r('value', 1), t('var', name)]);
 const cmp = (name, value, op = 'equal') => a('varCompareInt', [t('var_value', name), i('value', value), t('comparasion_func', op)]);
-const call = name => a('triggerActivate', [t('target', name), t('activate_type', 'checkConidtions'), yes('check_trigger_status', false), t('after_activation', 'doNotChange')]);
+const call = name => a('triggerActivate', [t('target', name), t('activate_type', 'checkConidtions'), yes('check_trigger_status', false), t('after_activation', 'disable')]);
 const stop = id => a('unitSetProperties', [t('object', id), t('move_type', 'stand'), r('speed', 0)]);
-const move = (id, target) => a('unitSetProperties', [t('object', id), t('target', target), t('move_type', 'navmesh'), r('speed', 25)]);
+// Restore movement after stand, then give the area destination through the
+// native unitMoveTo action. The tutorial's properties.target is a unit target.
+const move = (id, target) => [
+  a('unitSetProperties', [t('object', id), t('move_type', 'navmesh'), r('speed', 25)]),
+  a('unitMoveTo', [t('object', id), t('target', target), r('speed', 25), yes('follow_target', false)]),
+];
 const trigger = (name, conditions, actions, elseActions = []) => b(name, [yes('is_enabled', false), t('comments', 'Tactical dispatcher only; no asynchronous actions.'),
-  b('props', [t('actionsType', 'PERFORM_ONE_BY_ONE'), t('conditionsType', 'ALL'), yes('enableAfterComplete', false)]), b('events'), b('conditions', conditions), b('actions', actions), b('else_actions', elseActions)]);
+  b('props', [t('actionsType', 'PERFORM_ONE_BY_ONE'), t('conditionsType', 'ALL'), yes('enableAfterComplete', false)]), b('events', [b('periodicEvent', [r('time', 1)])]), b('conditions', conditions), b('actions', actions), b('else_actions', elseActions)]);
 
 export function planTactics(scene, records, difficulty, registry) {
   const policy = registry.profiles[difficulty];
@@ -84,7 +89,7 @@ export function compileTactics(plan, records, enemyIdsByTeam) {
         tick.push(add(`${u}_arrive_${step}`, [...active, cmp(phase, 1), cmp(leg, step), a('unitWhenInArea', [t('math', '2D'), t('object_type', 'isAlive'), t('check_objects', 'any'), t('object', u), t('target', area)])],
           [stop(u), set(phase, step === record.finalLeg ? 3 : 2), set(command, 0), set(`${u}_pause_elapsed`, 0)]));
         if (step < record.finalLeg) tick.push(add(`${u}_continue_${step}`, [...active, cmp(phase, 2), cmp(leg, step), cmp(`${u}_pause_elapsed`, record.pauseSeconds - 1, 'more')], [set(leg, step + 1), set(phase, 1), set(command, 0)]));
-        tick.push(add(`${u}_move_${step}`, [...active, cmp(phase, 1), cmp(leg, step), cmp(command, 0)], [move(u, area), set(command, 1)]));
+        tick.push(add(`${u}_move_${step}`, [...active, cmp(phase, 1), cmp(leg, step), cmp(command, 0)], [...move(u, area), set(command, 1)]));
       }
       tick.push(add(`${u}_engage`, [...active, cmp(phase, 3), cmp(command, 0)], [a('unitAttackTarget', [yes('playerAttracted', false), t('object', u), ...enemyIdsByTeam[group.team].map(id => t('target', id)), t('weaponType', 'all')]), set(command, 1)]));
     }

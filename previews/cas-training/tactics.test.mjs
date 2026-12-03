@@ -29,7 +29,8 @@ function simulation(difficulty) {
     else if (n.name === 'varModify') { assert.equal(get('operator'), 'add'); vars[get('var')] += get('value'); }
     else if (n.name === 'getUnitsCount') { assert.equal(get('target_type'), 'isKilled'); vars[get('var')] = values(n, 'target').filter(id => dead.has(id)).length; }
     else if (n.name === 'triggerActivate') run(get('target'));
-    else if (n.name === 'unitSetProperties' && get('move_type')) commands.push({ id: get('object'), kind: get('move_type'), target: get('target'), speed: get('speed') });
+    else if (n.name === 'unitSetProperties' && get('move_type') === 'stand') commands.push({ id: get('object'), kind: 'stand', target: get('target'), speed: get('speed') });
+    else if (n.name === 'unitMoveTo') commands.push({ id: get('object'), kind: 'navmesh', target: get('target'), speed: get('speed') });
     else if (n.name === 'unitAttackTarget') commands.push({ id: get('object'), kind: 'attack' });
     else if (['playHint', 'missionMarkAsRespawnPoint', 'missionMarkAsWaypoint', 'unitSetProperties'].includes(n.name)) return;
     else throw new Error(`Unsupported simulated action ${n.name}`);
@@ -43,14 +44,29 @@ function simulation(difficulty) {
   return { manifest: result.manifest, vars, dead, locations, commands, triggers, tick };
 }
 
-test('fixed initial force, three groups per side, no wait or independent periodic command owners', () => {
+test('fixed initial force, three groups per side, native disabled callbacks and distinct area movement action', () => {
   for (const difficulty of ['introduction', 'standard', 'pressure']) {
     const s = simulation(difficulty), groups = s.manifest.tactics.groups;
     assert.equal(groups.length, 6);
     for (const team of [1, 2]) assert.deepEqual(groups.filter(g => g.team === team).map(g => g.members.length), difficulty === 'pressure' ? [5, 5, 4] : [5, 5, 5]);
     for (const [id, trig] of s.triggers) {
-      if (/^(?:tank_|team\d_)/.test(id)) assert.equal(child(trig, 'events').children.length, 0);
+      if (/^(?:tank_|team\d_)/.test(id)) {
+        assert.equal(value(trig, 'is_enabled'), false);
+        assert.equal(child(trig, 'events').children[0]?.name, 'periodicEvent');
+      }
       for (const branch of ['actions', 'else_actions']) assert(!child(trig, branch).children.some(a => a.name === 'wait'));
+      const actions = child(trig, 'actions').children;
+      for (const [index, action] of actions.entries()) {
+        if (action.name === 'triggerActivate') assert.equal(value(action, 'after_activation'), 'disable');
+        if (action.name !== 'unitMoveTo') continue;
+        const restore = actions[index - 1];
+        assert.equal(restore.name, 'unitSetProperties');
+        assert.equal(value(restore, 'object'), value(action, 'object'));
+        assert.equal(value(restore, 'move_type'), 'navmesh');
+        assert.equal(value(restore, 'target'), undefined);
+        assert.equal(value(action, 'follow_target'), false);
+        assert(value(action, 'speed') > 0);
+      }
     }
     assert.equal(s.manifest.defenseUnits.length, difficulty === 'pressure' ? 4 : 2);
   }

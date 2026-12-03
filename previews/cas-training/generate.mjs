@@ -57,10 +57,10 @@ const regionCondition = (ids, area) => act('unitWhenInArea', [t('math', '2D'), t
 const trigger = (name, conditions, actions, elseActions = [], options = {}) => b(name, [
   yes('is_enabled', options.enabled ?? true), t('comments', options.comment ?? ''),
   b('props', [t('actionsType', 'PERFORM_ONE_BY_ONE'), t('conditionsType', 'ALL'), yes('enableAfterComplete', options.repeat ?? false)]),
-  b('events', options.init ? [b('initMission')] : options.manual ? [] : [b('periodicEvent', [r('time', options.interval ?? 1)])]),
+  b('events', options.init ? [b('initMission')] : [b('periodicEvent', [r('time', options.interval ?? 1)])]),
   b('conditions', conditions), b('actions', actions), b('else_actions', elseActions),
 ]);
-const activate = name => act('triggerActivate', [t('target', name), t('activate_type', 'checkConidtions'), yes('check_trigger_status', false), t('after_activation', 'doNotChange')]);
+const activate = name => act('triggerActivate', [t('target', name), t('activate_type', 'checkConidtions'), yes('check_trigger_status', false), t('after_activation', 'disable')]);
 // Official tank-mission tutorial uses unitSetProperties for navmesh follow and stand.
 // Always restore speed after a stop; do not rely on an engine default overriding zero.
 const stop = id => act('unitSetProperties', [t('object', id), t('move_type', 'stand'), r('speed', 0)]);
@@ -142,7 +142,7 @@ export function createMission(scene, configs, difficulty) {
     hint(`CAS Japan ${preset.label}: choose Team A. AI ground forces contest B. Continuous unopposed presence ${preset.holdSeconds}s wins. Restart session to reset.`),
   ];
   for (const record of records) {
-    init.push(act('unitSetProperties', [t('object', record.id), r('accuracy', 0.7), r('maxDeviationAngle', 1.5), yes('checkVisibilityTarget', true), r('visibilityTreeTransparencyThreshold', 0.01), r('adaptiveAccuracyTime', 0.15), yes('destroyRIByCollision', true), yes('advancedCollisionAvoidance', true), yes('ignoreCollisions', false)]));
+    init.push(act('unitSetProperties', [t('object', record.id), r('accuracy', 0.7), r('maxDeviationAngle', 1.5), yes('checkVisibilityTarget', true), r('visibilityTreeTransparencyThreshold', 0.01), r('adaptiveAccuracyTime', 0.15), yes('destroyRIByCollision', true), yes('advencedCollisionAvoidance', true), yes('ignoreCollisions', false)]));
     if (!record.reserve) init.push(stop(record.id));
   }
   triggers.unshift(trigger('initialize', [], init, [], { init: true }));
