@@ -63,6 +63,7 @@ function Configuration({
       !mounted.current ||
       latest.userId !== owner ||
       latest.workspace?.userId !== owner ||
+      !latest.workspace?.consented ||
       !latest.workspace.binding?.vehicles.some(
         (unit) =>
           unit.id === selection.aircraftId && ["aviation", "helicopters"].includes(unit.category),

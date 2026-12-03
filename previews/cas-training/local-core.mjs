@@ -48,21 +48,27 @@ export function createLocalMission(scene, configs, difficulty = 'standard', diag
   const respawn = () => b('unitRespawn', [t('object', 'player_1'), t('target', 'air_spawn_1'), r('delay', 0.01)]);
   init.children.unshift(respawn());
   init.children.push(hint(`单人CAS：${aircraft.armament}。先锋、机动、支援分批推进。`));
-  child(root, 'variables').children.push(i('local_player_dead', 0), i('local_player_respawns', 0));
-  const retry = once('local_player_respawn_check', [respawn(), b('varModify', [t('operator', 'add'), r('value', 1), t('var', 'local_player_respawns')]), b('varSetInt', [t('var', 'local_player_dead'), i('value', 0)])]);
+  child(root, 'variables').children.push(i('local_player_dead', 0), i('local_player_respawns', 0), i('local_player_alive', 0), i('local_player_pending', 1));
+  const retry = once('local_player_respawn_check', [b('varSetInt', [t('var', 'local_player_pending'), i('value', 1)]), respawn(), b('varModify', [t('operator', 'add'), r('value', 1), t('var', 'local_player_respawns')]), b('varSetInt', [t('var', 'local_player_dead'), i('value', 0)])]);
   assign(retry, yes('is_enabled', false));
-  child(retry, 'conditions').children.push(
+  const deadIdle = () => [b('varCompareInt', [t('var_value', 'local_player_alive'), i('value', 0), t('comparasion_func', 'equal')]), b('varCompareInt', [t('var_value', 'local_player_pending'), i('value', 0), t('comparasion_func', 'equal')])];
+  child(retry, 'conditions').children.push(...deadIdle(),
     b('varCompareInt', [t('var_value', 'local_player_dead'), i('value', 0), t('comparasion_func', 'more')]),
     b('varCompareInt', [t('var_value', 'local_player_respawns'), i('value', 3), t('comparasion_func', 'less')]),
   );
+  const confirm = once('local_player_birth_confirm', [b('varSetInt', [t('var', 'local_player_pending'), i('value', 0)]), b('varSetInt', [t('var', 'local_player_dead'), i('value', 0)])]);
+  assign(confirm, yes('is_enabled', false));
+  child(confirm, 'conditions').children.push(b('varCompareInt', [t('var_value', 'local_player_alive'), i('value', 0), t('comparasion_func', 'more')]));
   const scan = once('local_player_respawn_scan', [
+    b('getUnitsCount', [t('target', 'player_1'), t('target_type', 'isAlive'), t('var', 'local_player_alive')]),
     b('getUnitsCount', [t('target', 'player_1'), t('target_type', 'isKilled'), t('var', 'local_player_dead')]),
+    b('triggerActivate', [t('target', confirm.name), t('activate_type', 'checkConidtions'), yes('check_trigger_status', false), t('after_activation', 'disable')]),
     b('triggerActivate', [t('target', retry.name), t('activate_type', 'checkConidtions'), yes('check_trigger_status', false), t('after_activation', 'disable')]),
     b('triggerActivate', [t('target', 'local_player_attempts_exhausted'), t('activate_type', 'checkConidtions'), yes('check_trigger_status', false), t('after_activation', 'disable')]),
   ]);
   const exhausted = once('local_player_attempts_exhausted', [b('missionFailed')]);
   assign(exhausted, yes('is_enabled', false));
-  child(exhausted, 'conditions').children.push(
+  child(exhausted, 'conditions').children.push(...deadIdle(),
     b('varCompareInt', [t('var_value', 'local_player_dead'), i('value', 0), t('comparasion_func', 'more')]),
     b('varCompareInt', [t('var_value', 'local_player_respawns'), i('value', 3), t('comparasion_func', 'equal')]),
   );
@@ -110,7 +116,7 @@ export function createLocalMission(scene, configs, difficulty = 'standard', diag
     triggers.children.push(once('local_timer_check', [hint('CAS计时器已启动。先锋组随后开始推进。')]));
     child(child(triggers, 'tank_1_1_move_1'), 'actions').children.push(hint('友军先锋已收到向B点推进的移动指令。'));
   }
-  triggers.children.push(retry, scan, exhausted);
+  triggers.children.push(confirm, retry, scan, exhausted);
   return { ...result, manifest: { ...result.manifest, missionId: id, localPlayer: aircraftId, weapons: aircraft.weapons,
     armament: aircraft.armament, diagnostic, aiRespawns: replacements?.metadata, airfield: { unit: home.name, unitClass: home.unit_class, position: home.tm[3], runwayLengthM: Math.hypot(...airfields.runway.start.map((n, axis) => n - airfields.runway.end[axis])), services: 'Native dynamic airfield definition; landing, repair, rearm and refuel require client verification.' }, playerSelection: 'fixed owned aircraft / local user mission',
     dateLocalizationKey: `missions/${id}/date`, validation: 'Structural and native-source checks only; movement and payload require client acceptance.' } };
