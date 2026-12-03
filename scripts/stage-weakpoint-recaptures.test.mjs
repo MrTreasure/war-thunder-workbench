@@ -181,3 +181,11 @@ test('neutral dual views carry no field, ammo, or color marks', async t => {
   await f.save();
   await assert.rejects(stageWeakpointRecaptures({ ...f, mode: '--prepare' }), /Exterior cannot contain/);
 });
+
+
+test('page build requires the reviewed registry instead of silently using legacy portraits', async t => {
+  const f = await fixture(t);
+  await assert.rejects(siteCaptureViews(f.project), { code: 'ENOENT' });
+  await stageWeakpointRecaptures({ ...f, mode: '--prepare' });
+  assert.equal(Object.keys(await siteCaptureViews(f.project)).length, 2);
+});

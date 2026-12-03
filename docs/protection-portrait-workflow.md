@@ -2,6 +2,8 @@
 
 2026-12-03：静态图和实时分析统一复用 `nativeExterior`、原始分层材质和 `createFrontalMapDisplay`。旧的屏幕空间绿色斑块、19% 覆盖上限不再用于本流程。
 
+页面壳直接读取完整的 `data/weakpoint-site-captures.json`；注册表缺失或覆盖不完整时构建失败。截图验证与图片暂存统一由 `scripts/stage-weakpoint-recaptures.mjs` 完成。
+
 ## 条件与来源
 
 - 从现有私有截图清单读取每车原来的攻击载具、具体弹药 ID 和距离；缺少对应弹药时报错，不替换为另一发炮弹。

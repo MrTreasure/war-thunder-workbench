@@ -105,15 +105,13 @@ test('native batching preserves per-triangle part IDs, excluded paint and unknow
   dispose(root); display.dispose();
 });
 
-test('explicit separated layers enable all vehicle IDs, coexist with portrait UVs and survive motion material reuse', () => {
+test('explicit separated layers enable all vehicle IDs and survive motion material reuse', () => {
   for (const layer of ['camoLayer', 'occlusionLayer']) {
     const decoded = fixture([{ node: '@root' }, { node: 'hatch', hasUv1: false }], [{ name: 'layered', color: image(), [layer]: image() }]);
     const display = createFrontalMapDisplay();
-    const root = nativeExterior(decoded, { ...software, frontalMapDisplay: display, portraitMaterialLayers: true });
+    const root = nativeExterior(decoded, { ...software, frontalMapDisplay: display });
     const mesh = root.children[0], { geometry, material } = mesh;
     assert.deepEqual([...geometry.attributes.nativeLayerWeight.array], [1,1,1,0,0,0]);
-    assert.deepEqual([...geometry.attributes.portraitHasUv1.array], [1,1,1,0,0,0]);
-    assert.deepEqual(geometry.attributes.nativeLayerUv.array, geometry.attributes.portraitUv1.array);
     const shader = { uniforms: {}, vertexShader: '#include <uv_vertex>\n#include <begin_vertex>', fragmentShader: '#include <map_fragment>\n#include <aomap_fragment>\n#include <colorspace_fragment>' };
     material.onBeforeCompile(shader);
     assert(shader.uniforms[layer === 'camoLayer' ? 'nativeCamouflage' : 'nativeOcclusion'].value.isTexture);
