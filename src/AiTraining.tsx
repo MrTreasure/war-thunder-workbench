@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import training from "../data/cas-training.json";
+import catalog from "../data/ai-training-catalog.json";
 import { Route } from "./routes/_workbench.training.index";
 import "./cas-training.css";
 
 export function AiTraining() {
   const { mode = "cas" } = Route.useSearch();
-  const available = mode === training.module && training.tasks.length > 0;
+  const maps = catalog.maps.filter((map) => map.mode === mode && map.status === "candidate");
 
   return (
     <main className="wt-cas-page" aria-labelledby="ai-training-title">
@@ -31,31 +31,27 @@ export function AiTraining() {
       </nav>
       <section className="wt-ai-map-list" aria-labelledby="ai-training-list-title">
         <h3 id="ai-training-list-title">{mode === "cas" ? "CAS训练地图" : "空战训练地图"}</h3>
-        {available ? (
-          <article className="wt-ai-map-entry">
-            <div>
-              <h4>
-                <Link
-                  to="/training/$mode/$mapId"
-                  params={{ mode: training.module, mapId: training.mapId }}
-                >
-                  {training.map}
-                </Link>
-              </h4>
-              <p>{training.listDescription}</p>
-              <span className="wt-ai-map-meta">
-                {training.teamSize} 对 {training.teamSize}（含防空） · {training.tasks.length}档强度
-                · 待游戏内试飞
-              </span>
-            </div>
-            <Link
-              className="wt-ai-map-open"
-              to="/training/$mode/$mapId"
-              params={{ mode: training.module, mapId: training.mapId }}
-            >
-              进入地图详情
-            </Link>
-          </article>
+        {maps.length ? (
+          maps.map((map) => (
+            <article key={`${map.mode}/${map.id}`} className="wt-ai-map-entry">
+              <div>
+                <h4>
+                  <Link to="/training/$mode/$mapId" params={{ mode: map.mode, mapId: map.id }}>
+                    {map.name}
+                  </Link>
+                </h4>
+                <p>{map.description}</p>
+                <span className="wt-ai-map-meta">{map.metadata.join(" · ")}</span>
+              </div>
+              <Link
+                className="wt-ai-map-open"
+                to="/training/$mode/$mapId"
+                params={{ mode: map.mode, mapId: map.id }}
+              >
+                进入地图详情
+              </Link>
+            </article>
+          ))
         ) : (
           <div className="wt-ai-empty">
             <h4>{mode === "air" ? "空战训练正在研究" : "暂无可试用的CAS任务"}</h4>

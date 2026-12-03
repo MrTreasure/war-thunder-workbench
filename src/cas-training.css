@@ -216,11 +216,11 @@
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
-.wt-cas-panel :is(ol, ul):not(.wt-cas-aircraft-list) {
+.wt-cas-panel :is(ol, ul):not(.wt-cas-aircraft-list, .wt-training-aircraft-grid) {
   padding-left: 22px;
   margin-block: 14px;
 }
-.wt-cas-panel :is(ol, ul):not(.wt-cas-aircraft-list) li {
+.wt-cas-panel :is(ol, ul):not(.wt-cas-aircraft-list, .wt-training-aircraft-grid) li {
   padding-left: 3px;
   margin-block: 10px;
   color: var(--wt-body);
@@ -331,4 +331,60 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+.wt-training-country-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.wt-training-country-option img {
+  object-fit: contain;
+}
+.wt-cas-country .wt-select {
+  min-width: 160px;
+}
+.wt-training-aircraft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(228px, 100%), 1fr));
+  gap: 28px 24px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+.wt-training-aircraft-item {
+  min-width: 0;
+  padding-bottom: 4px;
+}
+.wt-training-aircraft-item > .vehicle-card {
+  max-width: 100%;
+}
+.wt-training-aircraft-item > .vehicle-card.wt-game-card > .wt-game-card-caption {
+  max-width: 100%;
+}
+.wt-training-loadout-condition {
+  max-width: 228px;
+  margin: 32px 0 0;
+  color: var(--wt-gold);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.wt-training-weapons {
+  max-width: 228px;
+  margin-top: 30px;
+  font-size: 12px;
+}
+.wt-training-loadout-condition + .wt-training-weapons {
+  margin-top: 6px;
+}
+.wt-training-weapons summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: 7px;
+  color: var(--wt-muted);
+  cursor: pointer;
+}
+.wt-training-weapons p {
+  margin: 6px 0 0;
+  color: var(--wt-body);
+  line-height: 1.7;
 }

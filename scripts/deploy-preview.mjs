@@ -47,6 +47,10 @@ run(["exec", "node", "previews/cas-training/generate.mjs"]);
 run(["exec", "node", "previews/cas-training/check.mjs"]);
 run(["exec", "node", "--test", "previews/cas-training/tactics.test.mjs"]);
 run(["exec", "python3", "previews/cas-training/package.py"]);
+run(["exec", "node", "previews/air-training/generate.mjs"]);
+run(["exec", "node", "previews/air-training/check.mjs"]);
+run(["exec", "node", "--test", "previews/air-training/state.test.mjs"]);
+run(["exec", "python3", "previews/air-training/package.py"]);
 run(["exec", "node", "docs/tank-weakpoints-preview/build.mjs"]);
 run(["run", "check"]);
 run(["run", "build"]);
@@ -58,6 +62,7 @@ if (args.includes("--dry-run")) {
   );
 } else {
   run(["exec", "python3", "previews/cas-training/package.py", "--stage"]);
+  run(["exec", "python3", "previews/air-training/package.py", "--stage"]);
   run(["run", "publish"]);
   run(["exec", "node", "scripts/stage-weakpoints-preview.mjs", "/vol1/1000/appdata/nginx/public/resume/muse/war-thunder-trees"]);
   run([

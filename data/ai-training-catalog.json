@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "maps": [
+    {
+      "mode": "cas",
+      "id": "japan",
+      "name": "日本",
+      "description": "CAS训练以投弹、空地导弹和规避防空为目标；选择地图后查看编组、强度和任务链接。",
+      "status": "candidate",
+      "metadata": [
+        "16 对 16（含防空）",
+        "3档强度",
+        "待游戏内试飞"
+      ]
+    },
+    {
+      "mode": "air",
+      "id": "vietnam",
+      "name": "越南",
+      "description": "机库自选飞机，面对携带R-77-1的Su-30SM2练习空战与生存。",
+      "status": "candidate",
+      "metadata": [
+        "单敌机／双敌机",
+        "3档强度",
+        "待游戏内试飞"
+      ]
+    }
+  ]
+}

@@ -4558,6 +4558,7 @@
   .workbench-content .wt-cas-aircraft-heading { flex-direction: column; gap: 14px; }
   .workbench-content .wt-cas-country { width: 100%; }
   .workbench-content .wt-cas-country select { flex: 1; min-width: 0; font-size: 16px; }
+  .workbench-content .wt-cas-country .wt-select { flex: 1; min-width: 0; font-size: 16px; }
   .workbench-content .wt-cas-aircraft { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .workbench-content .wt-cas-aircraft-br { gap: 3px; }
   .workbench-content .wt-cas-url { font-size: 16px; }

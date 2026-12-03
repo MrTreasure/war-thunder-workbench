@@ -4,6 +4,7 @@ import training from "../data/cas-training.json";
 import aiPolicies from "../data/cas-ai-policies.json";
 import { GameButton, GameLinkButton } from "./components/GameButton";
 import { Route as DetailRoute } from "./routes/_workbench.training_.$mode.$mapId";
+import { TrainingAircraft } from "./TrainingAircraft";
 import "./cas-training.css";
 
 export function CasTraining() {
@@ -30,11 +31,9 @@ export function CasTraining() {
 
 function CasTrainingDetail() {
   const [difficulty, setDifficulty] = useState(training.defaultDifficulty);
-  const [country, setCountry] = useState("");
   const [copyResult, setCopyResult] = useState<{ url: string; copied: boolean } | null>(null);
   const urlInput = useRef<HTMLInputElement>(null);
   const task = training.tasks.find((item) => item.id === difficulty) ?? training.tasks[0];
-  const aircraft = training.aircraft.filter((item) => !country || item.country === country);
   const currentCopy = copyResult?.url === task.url ? copyResult : null;
   const policy = Object.entries(aiPolicies.profiles).find(([id]) => id === task.id)?.[1];
 
@@ -244,54 +243,7 @@ function CasTrainingDetail() {
         </section>
       </div>
 
-      <section className="wt-cas-panel" aria-labelledby="cas-aircraft-title">
-        <div className="wt-cas-aircraft-heading">
-          <div>
-            <h3 id="cas-aircraft-title">机库自选与机型参考</h3>
-            <p>{training.playerAircraftNote}</p>
-          </div>
-          <label className="wt-cas-country">
-            国家
-            <select value={country} onChange={(event) => setCountry(event.target.value)}>
-              <option value="">全部国家</option>
-              {training.countries.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <p className="wt-cas-hint">
-          BR参考陆战历史，部分机型随挂载升档；自定义房间不自动按BR匹配，以机库当前配置为准。武器分别练习，单项兼容不代表可以全部混挂。
-        </p>
-        <output className="wt-cas-aircraft-count">
-          显示{aircraft.length}架／共{training.aircraft.length}架
-        </output>
-        <ul className="wt-cas-aircraft-list">
-          {aircraft.map((item) => (
-            <li key={item.unitClass} className="wt-cas-aircraft">
-              <div className="wt-cas-aircraft-name">
-                <a href={item.wikiURL} target="_blank" rel="noreferrer">
-                  {item.label} ↗
-                </a>
-                <span>
-                  {item.country} · {item.acquisition}
-                </span>
-                <small>{item.group}</small>
-              </div>
-              <div className="wt-cas-aircraft-br">
-                <span>陆战历史 BR</span>
-                <strong>{typeof item.br === "number" ? item.br.toFixed(1) : item.br}</strong>
-              </div>
-              <div className="wt-cas-aircraft-weapons">
-                <p>{item.weapons}</p>
-                <p className="wt-cas-hint">{item.note}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <TrainingAircraft mode="cas" />
     </main>
   );
 }

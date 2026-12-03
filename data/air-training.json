@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "module": "air",
+  "mapId": "vietnam",
+  "map": "越南",
+  "defaultDifficulty": "standard",
+  "summary": "机库自选飞机，与现代导弹AI进行单机或双机空战。",
+  "tasks": [
+    {
+      "id": "introduction",
+      "label": "教学",
+      "description": "单敌机，较长准备时间，熟悉接敌与脱离。",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-introduction.blk.9528ccee13bcf9af.txt"
+    },
+    {
+      "id": "standard",
+      "label": "标准",
+      "description": "单敌机，较早允许交战，练习攻击与防御转换。",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-standard.blk.5f8481af85073196.txt"
+    },
+    {
+      "id": "pressure",
+      "label": "压力",
+      "description": "双敌机错时交战，练习多方向威胁下的生存。",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-pressure.blk.2292482f5365f84d.txt"
+    }
+  ],
+  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/air-training/air-vietnam-training.6defa6c7777dc992.zip",
+  "eligibilityURL": "https://wiki.warthunder.com/cdk/launch_custom_mission",
+  "opponent": {
+    "unitClass": "su_30sm2",
+    "label": "Su-30SM2",
+    "country": "ussr",
+    "weapon": "R-77-1",
+    "missilesPerAircraft": 12,
+    "wikiURL": "https://wiki.warthunder.com/unit/su_30sm2"
+  },
+  "steps": [
+    "复制任务URL，在游戏「自定义战斗 → 创建房间 → 通过URL加载任务」添加。",
+    "选择历史模式、允许空队伍，关闭房间自动添加机器人；加入A队，放开所需国家、等级和飞机类型。",
+    "选择自己的机库飞机与合法挂载，从空中出生；真人出击后开始练习计时。",
+    "重新创建任务可重置场景；更换强度时加载对应任务URL。"
+  ],
+  "rules": [
+    "敌机全部开局在场，按所选难度错时允许交战；载具保持正常属性与有限弹药。",
+    "计时从A队首名真人在空开始；连续5秒无A队真人在空会结束，离机或降落也可能触发。",
+    "击毁全部敌机或完成练习时长会结束。超时只表示存活练习完成，不计作导弹规避成功。"
+  ],
+  "runtimeNote": "任务文件、飞行挂载与状态逻辑按来源核对；机库替换、出生净空、AI发射与制导尚待游戏试飞。",
+  "evidence": [
+    {
+      "label": "越南空战历史录像（地图来源）",
+      "url": "https://warthunder.com/en/tournament/replay/4162617603897783514"
+    },
+    {
+      "label": "City空战历史录像（Su-30SM2／R-77-1组合来源）",
+      "url": "https://warthunder.com/en/tournament/replay/4162617603899975871"
+    }
+  ]
+}

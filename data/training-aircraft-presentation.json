@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "file": "data/trees.json",
+      "sha256": "c0bf7fb892e055b649b375ce4fab5587162dab87a35e21dcd962196ad3c8b216"
+    },
+    {
+      "file": "data/vehicle-details.json",
+      "sha256": "c23485d46966ebfaab877ad27c97ece5de98bcd299c7d97a8ec0fab8f036cc62"
+    },
+    {
+      "file": "data/player-vehicle-flags.json",
+      "sha256": "a8be5af20e6217c4895f148e546b062325e3229cb091c8c9bc249fa89f59dd9d"
+    },
+    {
+      "file": "data/catalog-settings.json",
+      "sha256": "b0d45fac035bddf351f0ca03e270a90262f83ff4b22983a8efc049ec9a5d1dd5"
+    }
+  ],
+  "mediaBasis": "Official image and thumbnail URLs copied from the current prepared catalog; preparation uses canonical catalog-settings media configuration.",
+  "aircraft": [
+    {
+      "countryKey": "ussr",
+      "unit": {
+        "id": "su_25sm3",
+        "name": "苏-25SM3",
+        "rank": "VIII",
+        "kind": "special",
+        "side": "research",
+        "role": "assault",
+        "br": {
+          "ab": 32,
+          "rb": 29,
+          "trb": 33,
+          "sb": 32,
+          "tsb": 32
+        },
+        "premium": false,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/su_25sm3.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/su_25sm3.png"
+      },
+      "acquisitionLabel": "科技树载具",
+      "casLoadoutCondition": "Kh-38ML/MT至少13.0",
+      "countryFlag": {
+        "id": "russia",
+        "url": "https://static.encyclopedia.warthunder.com/unit_tooltip/country_russia.png",
+        "name": "俄联邦"
+      }
+    },
+    {
+      "countryKey": "usa",
+      "unit": {
+        "id": "a_10a_early",
+        "name": "A-10A",
+        "rank": "VI",
+        "kind": "pack",
+        "side": "special",
+        "role": "assault",
+        "br": {
+          "ab": 23,
+          "rb": 24,
+          "trb": 26,
+          "sb": 25,
+          "tsb": 26
+        },
+        "premium": true,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/a_10a_early.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/a_10a_early.png"
+      },
+      "acquisitionLabel": "礼包",
+      "casLoadoutCondition": "AGM-65B／GBU-8／AIM-9L至少11.0",
+      "countryFlag": {
+        "id": "usa_modern",
+        "url": "https://static.encyclopedia.warthunder.com/unit_tooltip/country_usa_modern.png",
+        "name": "美国"
+      }
+    },
+    {
+      "countryKey": "china",
+      "unit": {
+        "id": "jh_7a_prototype",
+        "name": "歼轰-7A 原型机",
+        "rank": "VIII",
+        "kind": "pack",
+        "side": "special",
+        "role": "assault",
+        "br": {
+          "ab": 35,
+          "rb": 34,
+          "trb": 34,
+          "sb": 34,
+          "tsb": 34
+        },
+        "premium": true,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/jh_7a_prototype.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/jh_7a_prototype.png"
+      },
+      "acquisitionLabel": "礼包",
+      "casLoadoutCondition": "",
+      "countryFlag": {
+        "id": "china",
+        "url": "https://static.encyclopedia.warthunder.com/unit_tooltip/country_china.png",
+        "name": "中国"
+      }
+    },
+    {
+      "countryKey": "germany",
+      "unit": {
+        "id": "fa_18c_switzerland",
+        "name": "◌F/A-18C",
+        "rank": "VIII",
+        "kind": "pack",
+        "side": "special",
+        "role": "fighter",
+        "br": {
+          "ab": 35,
+          "rb": 35,
+          "trb": 34,
+          "sb": 35,
+          "tsb": 34
+        },
+        "premium": true,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/fa_18c_switzerland.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/fa_18c_switzerland.png"
+      },
+      "acquisitionLabel": "礼包",
+      "casLoadoutCondition": "",
+      "countryFlag": {
+        "id": "switzerland",
+        "url": "https://static.encyclopedia.warthunder.com/unit_tooltip/country_switzerland.png",
+        "name": "瑞士"
+      }
+    },
+    {
+      "countryKey": "ussr",
+      "unit": {
+        "id": "su_25tm",
+        "name": "苏-39",
+        "rank": "VII",
+        "kind": "pack",
+        "side": "special",
+        "role": "assault",
+        "br": {
+          "ab": 33,
+          "rb": 31,
+          "trb": 32,
+          "sb": 32,
+          "tsb": 32
+        },
+        "premium": true,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/su_25tm.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/su_25tm.png"
+      },
+      "acquisitionLabel": "礼包",
+      "casLoadoutCondition": "R-27等至少12.0；R-77至少13.0",
+      "countryFlag": {
+        "id": "russia",
+        "url": "https://static.encyclopedia.warthunder.com/unit_tooltip/country_russia.png",
+        "name": "俄联邦"
+      }
+    },
+    {
+      "countryKey": "usa",
+      "unit": {
+        "id": "fa_18c_early",
+        "name": "F/A-18C 早期型",
+        "rank": "VIII",
+        "kind": "pack",
+        "side": "special",
+        "role": "fighter",
+        "br": {
+          "ab": 35,
+          "rb": 35,
+          "trb": 34,
+          "sb": 35,
+          "tsb": 34
+        },
+        "premium": true,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/fa_18c_early.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/fa_18c_early.png"
+      },
+      "acquisitionLabel": "礼包",
+      "casLoadoutCondition": "",
+      "countryFlag": {
+        "id": "usa_modern",
+        "url": "https://static.encyclopedia.warthunder.com/unit_tooltip/country_usa_modern.png",
+        "name": "美国"
+      }
+    },
+    {
+      "countryKey": "ussr",
+      "unit": {
+        "id": "su_30mk2v_venezuela",
+        "name": "▄苏-30MK2 AMV",
+        "rank": "VIII",
+        "kind": "pack",
+        "side": "special",
+        "role": "fighter",
+        "br": {
+          "ab": 38,
+          "rb": 38,
+          "trb": 36,
+          "sb": 38,
+          "tsb": 36
+        },
+        "premium": true,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/su_30mk2v_venezuela.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/su_30mk2v_venezuela.png"
+      },
+      "acquisitionLabel": "礼包",
+      "casLoadoutCondition": "",
+      "countryFlag": {
+        "id": "venezuela",
+        "url": "https://static.encyclopedia.warthunder.com/unit_tooltip/country_venezuela.png",
+        "name": "委内瑞拉"
+      }
+    },
+    {
+      "countryKey": "china",
+      "unit": {
+        "id": "su_30mkk",
+        "name": "␗苏-30MKK",
+        "rank": "VIII",
+        "kind": "pack",
+        "side": "special",
+        "role": "fighter",
+        "br": {
+          "ab": 38,
+          "rb": 38,
+          "trb": 37,
+          "sb": 38,
+          "tsb": 37
+        },
+        "premium": true,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/su_30mkk.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/su_30mkk.png"
+      },
+      "acquisitionLabel": "礼包",
+      "casLoadoutCondition": "",
+      "countryFlag": {
+        "id": "china",
+        "url": "https://static.encyclopedia.warthunder.com/unit_tooltip/country_china.png",
+        "name": "中国"
+      }
+    },
+    {
+      "countryKey": "usa",
+      "unit": {
+        "id": "fa_18d_late",
+        "name": "F/A-18D",
+        "rank": "VIII",
+        "kind": "pack",
+        "side": "special",
+        "role": "fighter",
+        "br": {
+          "ab": 38,
+          "rb": 38,
+          "sb": 38,
+          "trb": 37,
+          "tsb": 35
+        },
+        "premium": true,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/fa_18d_late.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/fa_18d_late.png"
+      },
+      "acquisitionLabel": "高级载具",
+      "casLoadoutCondition": "",
+      "countryFlag": {
+        "id": "usa",
+        "url": "https://wiki.warthunder.com/static/country_svg/country_usa.svg",
+        "name": "美国"
+      }
+    },
+    {
+      "countryKey": "usa",
+      "unit": {
+        "id": "a_10c",
+        "name": "A-10C",
+        "rank": "VII",
+        "kind": "special",
+        "side": "research",
+        "role": "assault",
+        "br": {
+          "ab": 32,
+          "rb": 32,
+          "trb": 33,
+          "sb": 32,
+          "tsb": 33
+        },
+        "premium": false,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/a_10c.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/a_10c.png"
+      },
+      "acquisitionLabel": "科技树载具",
+      "casLoadoutCondition": "",
+      "countryFlag": {
+        "id": "usa_modern",
+        "url": "https://static.encyclopedia.warthunder.com/unit_tooltip/country_usa_modern.png",
+        "name": "美国"
+      }
+    },
+    {
+      "countryKey": "usa",
+      "unit": {
+        "id": "av_8b_na",
+        "name": "AV-8B (NA)",
+        "rank": "VII",
+        "kind": "gold",
+        "side": "special",
+        "role": "assault",
+        "br": {
+          "ab": 31,
+          "rb": 31,
+          "trb": 34,
+          "sb": 32,
+          "tsb": 34
+        },
+        "premium": true,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/av_8b_na.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/av_8b_na.png"
+      },
+      "acquisitionLabel": "金币载具",
+      "casLoadoutCondition": "",
+      "countryFlag": {
+        "id": "usa_modern",
+        "url": "https://static.encyclopedia.warthunder.com/unit_tooltip/country_usa_modern.png",
+        "name": "美国"
+      }
+    },
+    {
+      "countryKey": "usa",
+      "unit": {
+        "id": "f_20a",
+        "name": "F-20A",
+        "rank": "VIII",
+        "kind": "gold",
+        "side": "special",
+        "role": "fighter",
+        "br": {
+          "ab": 34,
+          "rb": 34,
+          "trb": 33,
+          "sb": 35,
+          "tsb": 33
+        },
+        "premium": true,
+        "imageUrl": "https://static.encyclopedia.warthunder.com/images/f_20a.png",
+        "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/f_20a.png"
+      },
+      "acquisitionLabel": "金币载具",
+      "casLoadoutCondition": "",
+      "countryFlag": {
+        "id": "usa_modern",
+        "url": "https://static.encyclopedia.warthunder.com/unit_tooltip/country_usa_modern.png",
+        "name": "美国"
+      }
+    }
+  ]
+}
