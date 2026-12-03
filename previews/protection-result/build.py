@@ -109,20 +109,22 @@ if bool(native_client) == bool(existing_resources):
 (output / 'resources').mkdir(exist_ok=True)
 for name, resource in native_registry['resources'].items():
     destination = output / 'resources' / name
-    if existing_resources:
+    existing = None
+    if resource.get('kind') == 'parameters':
+        existing = here.parent.parent / 'artifacts/private-native-browser/encrypted-parameters' / name
+        payload = existing.read_bytes()
+    elif existing_resources:
         existing = Path(existing_resources) / name
         payload = existing.read_bytes()
-    elif resource.get('kind') == 'parameters':
-        payload = (here.parent.parent / 'artifacts/private-native-browser/encrypted-parameters' / name).read_bytes()
     else:
         with (Path(native_client) / resource['path']).open('rb') as raw:
             raw.seek(resource['offset'])
             payload = raw.read(resource['size'])
     assert len(payload) == resource['size'] and hashlib.sha256(payload).hexdigest() == resource['sha256'], 'Original resource changed: ' + name
     assert len(payload) <= 25 * 1024 * 1024
-    if existing_resources and not destination.exists() and existing.stat().st_dev == destination.parent.stat().st_dev:
+    if existing and not destination.exists() and existing.stat().st_dev == destination.parent.stat().st_dev:
         destination.hardlink_to(existing)
-    elif not destination.exists() or not existing_resources or not destination.samefile(existing):
+    elif not destination.exists() or not existing or not destination.samefile(existing):
         destination.write_bytes(payload)
     emitted.append('resources/' + name)
 license_text = (here.parent.parent / 'tools/protection-wasm/vendor/LICENSE-MIT').read_text()

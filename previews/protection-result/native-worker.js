@@ -19,8 +19,8 @@ function requestResource(key) {
 const phase = message => postMessage({ type: "phase", message });
 const view = (binary, field, Type = Float32Array) => new Type(binary.buffer, binary.byteOffset + field.offset, field.count);
 
-async function load({ target, resources, detail, wasm, exteriorOnly = false, portraitMaterialLayers = false }) {
-  const layered = usesLiveNativeLayers(target.id) && (!exteriorOnly || portraitMaterialLayers === true);
+async function load({ target, resources, detail, wasm, exteriorOnly = false, portraitMaterialLayers = false, separateMaterialLayers = false }) {
+  const layered = separateMaterialLayers || (usesLiveNativeLayers(target.id) && (!exteriorOnly || portraitMaterialLayers === true));
   phase("准备 WASM 原始资源解码器…");
   const decode = await createNativeDecoder(wasm);
   const keysToRead = [target.descriptor, target.pack];
@@ -102,7 +102,7 @@ async function load({ target, resources, detail, wasm, exteriorOnly = false, por
       roughMetal = { metadata: packed.metadata, binary: mr };
       normalImages.set(material.normal, { normal, roughMetal });
     }
-    materials.push({ ...material, color: baked ?? null, normal, roughMetal,
+    materials.push({ ...material, colorName: material.color, color: baked ?? null, normal, roughMetal,
       ...(layered ? { camoLayer: camo ?? null, occlusionLayer: ao ?? null } : {}),
     });
   }

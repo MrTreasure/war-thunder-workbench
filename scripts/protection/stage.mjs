@@ -3,10 +3,15 @@ import { resolve, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { protectionSourceVersion } from "./source-version.mjs";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const source = resolve(process.argv[2] ?? "artifacts/protection-analysis-candidate");
 const manifestPath = process.argv[3] ?? `${source}-manifest.json`;
 const reportPath = process.argv[4];
+const stagingOptions = process.argv.slice(5);
+const workingTreePreview = stagingOptions.includes("--working-tree-preview");
+const assetsOnly = stagingOptions.includes("--assets-only");
+if (stagingOptions.some(arg => !["--working-tree-preview", "--assets-only"].includes(arg))) throw Error("Unknown staging option");
 if (!reportPath) throw Error("Usage: stage.mjs <built directory> <manifest> <private report path>");
 const git = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
 if (
@@ -14,11 +19,16 @@ if (
     cwd: root,
     encoding: "utf8",
   }).trim()
+  && !workingTreePreview
 )
   throw Error("Stage from a clean Git version");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 const site = JSON.parse(await readFile(join(root, "data/protection-site.json"), "utf8"));
 const isolated = manifest.apiPrefix === site.previewApiPrefix;
+if (workingTreePreview) {
+  if (!isolated || JSON.stringify(manifest.sourceVersion) !== JSON.stringify(await protectionSourceVersion()))
+    throw Error("Working tree staging requires an unchanged source-hashed isolated preview");
+}
 const entryName = isolated ? "analysis-preview.html" : "index.html";
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 if (
@@ -73,6 +83,7 @@ try {
   for (const entry of files.sort(
     (a, b) => Number(a.name === "index.html") - Number(b.name === "index.html"),
   )) {
+    if (assetsOnly && entry.name === "index.html") continue;
     const destination = entry.name.startsWith("resources/")
       ? join(parent, "protection-resources", entry.name.slice("resources/".length)) : join(target, entry.name === "index.html" ? entryName : entry.name);
     await mkdir(dirname(destination), { recursive: true });
@@ -97,10 +108,11 @@ try {
     JSON.stringify(
       {
         git,
+        sourceVersion: manifest.sourceVersion ?? null,
         parentHash,
         preview: isolated ? site.previewUrl : site.url,
         files: manifest.files,
-        status: "staged-not-yet-published",
+        status: assetsOnly ? "immutable-assets-staged-entry-unchanged" : "staged-not-yet-published",
       },
       null,
       2,

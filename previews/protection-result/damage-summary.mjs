@@ -32,8 +32,14 @@ export function summarizeDamage(payload, parts) {
   return {
     internals: labels(false).join("、") || (valid ? "本发无新增损伤" : "未判定"),
     crew: labels(true).join("、") || (valid ? "本发无新增损伤" : "未判定"),
-    fire: "未模拟起火，无法判定",
-    detonation: valid ? damage.reason === "ammo-detonation" ? "是" : "否" : "未判定",
-    conclusion,
+    fire: valid && damage.fireEvaluated
+      ? damage.events?.some(event => event.type === "fire") ? "本发触发起火（未模拟持续燃烧）"
+        : Object.values(damage.parts ?? {}).some(part => part.fire) ? "已有部件起火（累计状态）" : "本发未触发起火"
+      : "缺少完整起火参数，无法判定",
+    detonation: valid ? damage.events?.some(event => event.type === "ammo-explosion")
+      ? damage.events.some(event => event.type === "ammo-explosion" && event.fatal === true) ? "本发殉爆并致毁"
+        : damage.events.some(event => event.type === "ammo-explosion" && event.fatal === false) ? "本发殉爆，配置为非致命" : "本发殉爆，致毁条件未知"
+      : damage.reason === "ammo-detonation" ? "此前累计殉爆致毁" : damage.fireEvaluated ? "本发未触发" : "未判定" : "未判定",
+    conclusion: valid && damage.partial && !damage.destroyed ? `${conclusion}；部分后效未完成判定` : conclusion,
   };
 }

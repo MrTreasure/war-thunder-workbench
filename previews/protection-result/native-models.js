@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { createModelCache, openModelDirectory } from "./model-cache.mjs";
 import { cacheRevision, withResourceLock } from "./resource-storage.mjs";
-import { frontalPaintKind } from "./frontal-map-mask.mjs";
+import { createFrontalPartLookup, frontalPaintKind } from "./frontal-map-mask.mjs";
 import { batchExterior } from "./render-models.js";
 import { applyNativeLayers, usesLiveNativeLayers } from "./native-material-layers.mjs";
 import site from "../../data/protection-site.json" with { type: "json" };
@@ -89,7 +89,10 @@ function geometry(binary, mesh) {
 }
 
 export function nativeExterior(decoded, { software, anisotropy, motion = false, sharedMaterials = null, portraitMaterialLayers = false, frontalMapDisplay = null, articulated = false }) {
-  const liveLayers = usesLiveNativeLayers(decoded.data?.vehicleId);
+  frontalMapDisplay?.setParts?.(decoded.data?.parts);
+  const liveLayers = usesLiveNativeLayers(decoded.data?.vehicleId)
+    || decoded.materials.some(material => material.camoLayer || material.occlusionLayer);
+  const frontalPart = frontalMapDisplay ? createFrontalPartLookup(decoded.data?.parts) : null;
   const layerMaterials = liveLayers ? new Set([decoded.exterior, decoded.motion]
     .filter(Boolean).flatMap(section => section.metadata.meshes.filter(mesh => mesh.hasUv1).map(mesh => mesh.material))) : null;
   const textures = new WeakMap();
@@ -124,17 +127,25 @@ export function nativeExterior(decoded, { software, anisotropy, motion = false, 
   for (const entry of source.metadata.meshes) {
     if (!materials[entry.material]) continue;
     const mesh = new THREE.Mesh(geometry(source.binary, entry), materials[entry.material]);
-    if (portraitMaterialLayers || (liveLayers && (mesh.material.nativeCamouflageMap || mesh.material.nativeOcclusionMap))) {
+    const nativeLayers = liveLayers && (mesh.material.nativeCamouflageMap || mesh.material.nativeOcclusionMap);
+    if (portraitMaterialLayers || nativeLayers) {
       const uv = new Float32Array(source.binary.buffer, source.binary.byteOffset + entry.uv1.offset, entry.uv1.count);
       const coverage = new Float32Array(uv.length / 2).fill(entry.hasUv1 ? 1 : 0);
-      mesh.geometry.setAttribute(portraitMaterialLayers ? "portraitUv1" : "nativeLayerUv", new THREE.BufferAttribute(uv, 2));
-      mesh.geometry.setAttribute(portraitMaterialLayers ? "portraitHasUv1" : "nativeLayerWeight", new THREE.BufferAttribute(coverage, 1));
+      if (portraitMaterialLayers) {
+        mesh.geometry.setAttribute("portraitUv1", new THREE.BufferAttribute(uv, 2));
+        mesh.geometry.setAttribute("portraitHasUv1", new THREE.BufferAttribute(coverage, 1));
+      }
+      if (nativeLayers) {
+        mesh.geometry.setAttribute("nativeLayerUv", new THREE.BufferAttribute(uv, 2));
+        mesh.geometry.setAttribute("nativeLayerWeight", new THREE.BufferAttribute(coverage, 1));
+      }
     }
     if (frontalMapDisplay) {
-      const part = decoded.data.parts?.[entry.node] ?? decoded.data.parts?.[`${entry.node}_dm`];
-      const kind = articulated ? 0 : frontalPaintKind(entry.node, part, frontalMapDisplay.fenderMask);
+      const { part, id } = frontalPart(entry.node);
+      const kind = articulated ? 0 : frontalPaintKind(entry.node, part, frontalMapDisplay.fenderMask, decoded.materials[entry.material]);
       const count = mesh.geometry.attributes.position.count;
       mesh.geometry.setAttribute("frontalPaint", new THREE.Uint8BufferAttribute(new Uint8Array(count).fill(kind), 1));
+      mesh.geometry.setAttribute("frontalPartId", new THREE.Uint16BufferAttribute(new Uint16Array(count).fill(id), 1));
     }
     mesh.name = entry.node;
     mesh.castShadow = mesh.receiveShadow = !software;

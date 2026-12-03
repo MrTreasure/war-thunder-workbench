@@ -5,8 +5,30 @@ export const captureAssetBase = "https://render.mrtreasure.cc/war-thunder-trees/
 export const captureDigest = /^[a-f0-9]{64}$/;
 export const captureRoles = { "neutral-exterior": "exterior", distribution: "distribution" };
 const label = (value) => typeof value === "string" && value.length > 0 && value.length <= 180;
-export const captureFile = (id, role, sha256) =>
-  `weakpoints-${id}-${captureRoles[role]}.${sha256.slice(0, 16)}.webp`;
+export const captureFile = (id, role, sha256, view = "front") => {
+  if (!["front", "oblique"].includes(view)) throw Error(`Invalid capture view: ${view}`);
+  return `weakpoints-${id}-${captureRoles[role]}${view === "front" ? "" : "-oblique"}.${sha256.slice(0, 16)}.webp`;
+};
+
+// Views share the portrait's field and conditions; they cannot override either.
+export function capturePortraitViews(id, portrait) {
+  if (portrait.views === undefined) return undefined;
+  if (!Array.isArray(portrait.views) || portrait.views.length !== 2 ||
+      portrait.views[0]?.view !== "front" || portrait.views[1]?.view !== "oblique")
+    throw Error(`Invalid capture views for ${id}`);
+  for (const item of portrait.views) {
+    if (Object.keys(item).some(key => !["view", "image", "sha256", "bytes", "width", "height"].includes(key)) ||
+        !captureDigest.test(item.sha256) ||
+        item.image !== `assets/${captureFile(id, portrait.role, item.sha256, item.view)}` ||
+        !Number.isSafeInteger(item.bytes) || item.bytes < 1 || item.bytes > 2_000_000 ||
+        item.width !== 1536 || item.height !== 1152)
+      throw Error(`Invalid ${item.view} capture for ${id}`);
+  }
+  const front = portrait.views[0];
+  if (["sha256", "bytes", "width", "height"].some(key => front[key] !== portrait[key]))
+    throw Error(`Front capture differs from primary fields for ${id}`);
+  return portrait.views;
+}
 
 export async function siteCaptureRoster(project) {
   const [catalog, verified] = await Promise.all(
@@ -44,6 +66,8 @@ export async function siteCaptureViews(project) {
         (role === "neutral-exterior" && (marked !== 0 || portrait.samplesSha256 !== null)))
       throw Error(`Invalid site capture for ${id}`);
     const view = { kind: role, image: new URL(portrait.file, captureAssetBase).href, width, height, marked };
+    const images = capturePortraitViews(id, portrait);
+    if (images) view.views = images.map(item => ({ ...item, image: new URL(item.image.slice("assets/".length), captureAssetBase).href }));
     if (role === "distribution") {
       const { attacker, ammo, wikiUrl } = portrait;
       if (!captureDigest.test(portrait.samplesSha256) || !label(attacker) ||
@@ -52,6 +76,12 @@ export async function siteCaptureViews(project) {
           !Number.isFinite(ammo?.distanceM) || ammo.distanceM < 0 ||
           !/^https:\/\/wiki\.warthunder\.com\/unit\/[a-z0-9_]+$/i.test(wikiUrl))
         throw Error(`Invalid captured test conditions for ${id}`);
+      if (images && (portrait.scope !== "armor" || portrait.sourceRecord?.sampling?.criterion !== "armor" ||
+          portrait.sourceRecord?.sampling?.projection !== "fixed-frontal" ||
+          !captureDigest.test(portrait.sourceRecord?.datasetSHA256) ||
+          portrait.sourceRecord?.imageSHA256 !== portrait.samplesSha256))
+        throw Error(`Invalid armor sampling provenance for ${id}`);
+      if (images) view.scope = "armor";
       view.attacker = { name: attacker, source: wikiUrl };
       view.ammo = ammo;
     }

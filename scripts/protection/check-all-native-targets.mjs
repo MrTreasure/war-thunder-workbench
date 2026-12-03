@@ -28,7 +28,9 @@ for (const target of Object.values(registry.targets)) {
     const result = await engine.fire(request);
     assert(result.damage && !result.damage.incomplete, "Damage calculation did not complete");
     engine.resetDamage();
-    assert.deepEqual((await engine.fire(request)).damage, result.damage);
+    const repeated = (await engine.fire(request)).damage;
+    assert.equal(repeated.epoch, result.damage.epoch + 1);
+    assert.deepEqual({ ...repeated, epoch: 0 }, { ...result.damage, epoch: 0 });
     records.push({ id: target.id, layers: result.analysis.layers.length, damageChanges: result.damage.changes.length, destroyed: result.damage.destroyed, unresolvedParts: data.unresolvedParts?.length ?? 0 });
     console.log(`${records.length + failures.length}/${Object.keys(registry.targets).length} ${target.id} passed`);
   } catch (error) { failures.push({ id: target.id, error: error.message }); console.log(`${target.id} FAILED: ${error.message}`); }

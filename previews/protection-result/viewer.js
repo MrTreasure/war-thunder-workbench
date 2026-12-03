@@ -129,14 +129,14 @@ async function openModel() {
   const garageCache = createModelCache(MODEL_ASSETS, base, undefined, undefined, { onProgress: loadProgress.event });
   const downloadGarage = () => garageCache.read(garageArchive).then(bytes => ({ bytes }), error => ({ error }));
   const downloadLandscape = () => garageCache.read(registry.garageEnvironment).then(bytes => ({ bytes }), error => ({ error }));
-  let garageDownload = downloadGarage(), landscapeDownload = downloadLandscape();
+  let garageDownload = null, landscapeDownload = null, backgroundView = null;
   const loadNative = createNativeLoader(registry, MODEL_ASSETS, base, phase, loadProgress);
   const decoded = await loadNative(targetId, initialDetail);
   metrics.quality = initialDetail ? "LOD 0 / 原始贴图 2048" : "LOD 1 / 基础贴图";
   phase("整理模型…");
   await paint();
   const data = decoded.data;
-  const frontalMapDisplay = createFrontalMapDisplay(data.vehicleId);
+  const frontalMapDisplay = createFrontalMapDisplay(data.vehicleId, { exterior: true });
   const nativeOptions = { software, frontalMapDisplay, anisotropy: software ? 1 : Math.min(8, renderer.capabilities.getMaxAnisotropy()) };
   const exterior = new THREE.Group();
   const activeModel = nativeExterior(decoded, nativeOptions);
@@ -207,6 +207,7 @@ async function openModel() {
     if (!ready || driveSession) return;
     const t = performance.now();
     const state = analysis.renderState();
+    backgroundView?.(state.mode === "exterior");
     const enhanced = useEnhancedRendering({ software, detail: quality.value === "detail", moving: dynamic, ...state });
     if (shadowDirty && state.mode !== "internal") { renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
     qualityRenderer.render(enhanced);
@@ -293,7 +294,7 @@ async function openModel() {
   reset();
   const analysis = attachAnalysis({
     data,
-    datasetId: MODEL_ASSETS[selectedTarget.pack].sha256,
+    datasetId: selectedTarget.dataSha256,
     model: exterior,
     frontalMapDisplay,
     interior,
@@ -428,6 +429,7 @@ async function openModel() {
     garageStatus.hidden = false;
     try {
       loadProgress.phase("准备车库背景…");
+      garageDownload ??= downloadGarage();
       const downloaded = await garageDownload;
       if (downloaded.error) throw downloaded.error;
       const files = await unpack(downloaded.bytes, text => { garageStatus.textContent = text; loadProgress.phase(text); });
@@ -439,6 +441,7 @@ async function openModel() {
       try {
         garageStatus.textContent = "正在准备地形与远景…";
         loadProgress.phase(garageStatus.textContent);
+        landscapeDownload ??= downloadLandscape();
         const landscapeResource = await landscapeDownload;
         if (landscapeResource.error) throw landscapeResource.error;
         const landscape = await decodeGarageEnvironment(await unpack(landscapeResource.bytes, () => {}));
@@ -451,12 +454,21 @@ async function openModel() {
       scene.add(garage);
       // Keep the same IBL for the vehicle before/after the scene arrives.
       // Outdoor scenery only changes the backdrop and distance fog.
-      const setGarage = (enabled, redraw = true) => {
+      let requestedGarage = true, lastVisible = null;
+      backgroundView = exteriorView => {
+        const enabled = requestedGarage && exteriorView;
+        if (enabled === lastVisible) return;
+        lastVisible = enabled;
         garage.visible = enabled;
-        floor.visible = grid.visible = !enabled;
+        floor.visible = grid.visible = !enabled && exteriorView;
         scene.background = enabled ? outdoors?.background ?? new THREE.Color(0x66716e) : null;
         scene.fog = enabled ? outdoors?.fog ?? new THREE.Fog(0x66716e, 65, 135) : null;
         shadowDirty = true;
+      };
+      const setGarage = (enabled, redraw = true) => {
+        requestedGarage = enabled;
+        const state = analysis.renderState();
+        backgroundView(state.mode === "exterior");
         garageButton.textContent = enabled ? "车库：开" : "车库：关";
         garageButton.setAttribute("aria-pressed", String(enabled));
         if (redraw) draw();
@@ -465,7 +477,7 @@ async function openModel() {
       garageStatus.textContent = "正在准备车库材质…";
       await renderer.compileAsync(scene, camera);
       garageButton.disabled = false;
-      garageButton.onclick = () => setGarage(!garage.visible);
+      garageButton.onclick = () => setGarage(!requestedGarage);
       if (software) {
         controls.addEventListener("start", () => {
           if (outdoors) outdoors.setReduced(true); else garage.visible = false;
@@ -473,7 +485,9 @@ async function openModel() {
         });
         controls.addEventListener("end", () => {
           outdoors?.setReduced(false);
-          garage.visible = garageButton.getAttribute("aria-pressed") === "true";
+          lastVisible = null;
+          const state = analysis.renderState();
+          backgroundView(state.mode === "exterior");
           draw();
         });
       }
@@ -491,16 +505,23 @@ async function openModel() {
       loadProgress.fail(garageStatus.textContent);
       garageButton.textContent = "重试车库";
       garageButton.disabled = false;
-      garageButton.onclick = () => { garageButton.disabled = true; garageDownload = downloadGarage(); landscapeDownload = downloadLandscape(); void loadGarageBackground(); };
+      garageButton.onclick = () => { garageButton.disabled = true; garageDownload = null; landscapeDownload = null; void loadGarageBackground(); };
     }
   }
-  void loadGarageBackground();
+  // Start secondary scenery after the usable vehicle and analysis controls have
+  // painted. It must not compete with their first download or block analysis.
+  let backgroundCancelled = false;
+  const startBackground = () => { if (!backgroundCancelled) void loadGarageBackground(); };
+  const backgroundTask = typeof requestIdleCallback === "function"
+    ? requestIdleCallback(startBackground, { timeout: 1500 }) : setTimeout(startBackground, 0);
   renderer.domElement.addEventListener("webglcontextlost", () => {
     status.textContent = "图形上下文已断开，请刷新重试。";
     document.querySelector("#poster").hidden = false;
     turn.disabled = home.disabled = true;
   });
   window.addEventListener("pagehide", () => {
+    backgroundCancelled = true;
+    if (typeof cancelIdleCallback === "function") cancelIdleCallback(backgroundTask); else clearTimeout(backgroundTask);
     driveSession?.dispose();
     mainScheduler.cancel();
     effectScheduler.cancel();

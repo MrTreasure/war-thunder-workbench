@@ -125,7 +125,13 @@ test("batched original interior preserves independent component highlights", () 
   interior.damage({ engine: { fraction: 0 } });
   const destroyed = colors.array.slice();
   interior.select(["engine"]);
-  assert.deepEqual(colors.array, destroyed);
+  assert.notDeepEqual(colors.array, destroyed);
+  const contact = colors.array.slice();
+  interior.damage({ engine: { fraction: 0 } });
+  assert.deepEqual(colors.array, contact, "an HP update must not erase this shot's accent");
+  interior.select([], ["engine"]);
+  assert.notDeepEqual(colors.array, destroyed);
+  assert.notDeepEqual(colors.array, contact, "primary and fragment contacts have distinct accents");
   interior.select([]);
   assert.deepEqual(colors.array, destroyed);
   interior.hover("engine");
