@@ -36,6 +36,8 @@ test('first spawn and finite retries explicitly use the same native air area, wi
   const root = build(false), triggers = child(root, 'triggers');
   const initial = child(child(triggers, 'initialize'), 'actions').children.find(action => action.name === 'unitRespawn');
   const retry = child(child(triggers, 'local_player_respawn_check'), 'actions').children.find(action => action.name === 'unitRespawn');
+  assert.equal(value(initial, 'delay'), 0.01);
+  assert.equal(value(retry, 'delay'), 5);
   assert.equal(value(initial, 'target'), 'air_spawn_1');
   assert.equal(value(retry, 'target'), value(initial, 'target'));
   const area = child(child(root, 'areas'), value(initial, 'target'));
@@ -118,4 +120,26 @@ test('AI reinforcements preserve 16 slots and elimination waits for every finite
   const respawns = triggers.children.flatMap(trigger => child(trigger, 'actions')?.children || []).filter(action => action.name === 'unitRespawn' && value(action, 'object') !== 'player_1');
   assert.equal(respawns.length, 32);
   assert.equal(new Set(respawns.map(action => value(action, 'object'))).size, 32);
+});
+
+
+test('airport spawning uses the native runway action after the selected delay, never an objectGroups area target', () => {
+  const result = createLocalMission(scene, configs, 'standard', false, presets.default, undefined, { respawnLocation: 'airfield' });
+  const root = {children: parse(write(result.nodes))}, triggers = child(root, 'triggers');
+  const initial = child(child(triggers, 'initialize'), 'actions').children;
+  const retry = child(child(triggers, 'local_player_respawn_check'), 'actions').children;
+  for (const [actions, delay] of [[initial, 0.01], [retry, 5]]) {
+    const index = actions.findIndex(action => action.name === 'spawnOnAirfield');
+    assert(index > 0);
+    assert.equal(actions[index - 1].name, 'wait');
+    assert.equal(value(actions[index - 1], 'time'), delay);
+    assert.equal(value(actions[index], 'runwayName'), airfields.friendly.name);
+    assert.equal(value(actions[index], 'objects'), 'player_1');
+    assert(!actions.some(action => action.name === 'unitRespawn' && value(action, 'object') === 'player_1'));
+  }
+  assert.equal(value(retry[0], 'var'), 'local_player_pending');
+  assert.equal(value(retry[0], 'value'), 1);
+  assert.equal(result.manifest.respawnLocation, 'airfield');
+  assert.equal(result.manifest.playerRespawnDelaySeconds, 5);
+  assert.throws(() => createLocalMission(scene, configs, 'standard', false, presets.default, undefined, {respawnLocation: 'unknown'}), /Invalid player respawn location/);
 });

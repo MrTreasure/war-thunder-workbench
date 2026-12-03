@@ -13,7 +13,9 @@ function assign(node, field) {
   node.children.push(field);
 }
 
-export function createLocalMission(scene, configs, difficulty = 'standard', diagnostic = false, aircraftId = players.default, loadoutId) {
+export function createLocalMission(scene, configs, difficulty = 'standard', diagnostic = false, aircraftId = players.default, loadoutId, options = {}) {
+  const respawnLocation = options.respawnLocation ?? 'air';
+  if (!['air', 'airfield'].includes(respawnLocation)) throw Error('Invalid player respawn location');
   const profile = players.aircraft[aircraftId];
   if (!profile) throw Error('Unverified local player aircraft');
   const loadout = loadoutId ? profile.loadouts?.find(item => item.id === loadoutId) : profile;
@@ -45,11 +47,16 @@ export function createLocalMission(scene, configs, difficulty = 'standard', diag
   child(squad, 'props').children = [t('squad_members', 'player_1')];
   const triggers = child(root, 'triggers'), init = child(child(triggers, 'initialize'), 'actions');
   init.children = init.children.filter(action => !['missionMarkAsRespawnPoint', 'playHint'].includes(action.name));
-  const respawn = () => b('unitRespawn', [t('object', 'player_1'), t('target', 'air_spawn_1'), r('delay', 0.01)]);
-  init.children.unshift(respawn());
+  // Native testflight_krymsk_heli uses wait + spawnOnAirfield for a killed
+  // player. Let the airport choose its authored runway slot/height; its unit
+  // name is not an area target for unitRespawn.
+  const respawn = delay => respawnLocation === 'airfield'
+    ? [b('wait', [r('time', delay)]), b('spawnOnAirfield', [t('runwayName', home.name), t('objects', 'player_1')])]
+    : [b('unitRespawn', [t('object', 'player_1'), t('target', 'air_spawn_1'), r('delay', delay)])];
+  init.children.unshift(...respawn(0.01));
   init.children.push(hint(`单人CAS：${aircraft.armament}。先锋、机动、支援分批推进。`));
   child(root, 'variables').children.push(i('local_player_dead', 0), i('local_player_respawns', 0), i('local_player_alive', 0), i('local_player_pending', 1));
-  const retry = once('local_player_respawn_check', [b('varSetInt', [t('var', 'local_player_pending'), i('value', 1)]), respawn(), b('varModify', [t('operator', 'add'), r('value', 1), t('var', 'local_player_respawns')]), b('varSetInt', [t('var', 'local_player_dead'), i('value', 0)])]);
+  const retry = once('local_player_respawn_check', [b('varSetInt', [t('var', 'local_player_pending'), i('value', 1)]), ...respawn(5), b('varModify', [t('operator', 'add'), r('value', 1), t('var', 'local_player_respawns')]), b('varSetInt', [t('var', 'local_player_dead'), i('value', 0)])]);
   assign(retry, yes('is_enabled', false));
   const deadIdle = () => [b('varCompareInt', [t('var_value', 'local_player_alive'), i('value', 0), t('comparasion_func', 'equal')]), b('varCompareInt', [t('var_value', 'local_player_pending'), i('value', 0), t('comparasion_func', 'equal')])];
   child(retry, 'conditions').children.push(...deadIdle(),
@@ -118,7 +125,7 @@ export function createLocalMission(scene, configs, difficulty = 'standard', diag
   }
   triggers.children.push(confirm, retry, scan, exhausted);
   return { ...result, manifest: { ...result.manifest, missionId: id, localPlayer: aircraftId, weapons: aircraft.weapons,
-    armament: aircraft.armament, diagnostic, aiRespawns: replacements?.metadata, airfield: { unit: home.name, unitClass: home.unit_class, position: home.tm[3], runwayLengthM: Math.hypot(...airfields.runway.start.map((n, axis) => n - airfields.runway.end[axis])), services: 'Native dynamic airfield definition; landing, repair, rearm and refuel require client verification.' }, playerSelection: 'fixed owned aircraft / local user mission',
+    armament: aircraft.armament, diagnostic, respawnLocation, playerRespawnDelaySeconds: 5, aiRespawns: replacements?.metadata, airfield: { unit: home.name, unitClass: home.unit_class, position: home.tm[3], runwayLengthM: Math.hypot(...airfields.runway.start.map((n, axis) => n - airfields.runway.end[axis])), services: 'Native dynamic airfield definition; landing, repair, rearm and refuel require client verification.' }, playerSelection: 'fixed owned aircraft / local user mission',
     dateLocalizationKey: `missions/${id}/date`, validation: 'Structural and native-source checks only; movement and payload require client acceptance.' } };
 }
 
