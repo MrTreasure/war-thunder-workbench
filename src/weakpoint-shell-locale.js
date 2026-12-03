@@ -4,6 +4,7 @@ const messages = JSON.parse(root.dataset.wtMessages || "{}");
 const generatedCaptionKeys = new Set([
   "绿色：游戏判为有效的区域", "绿色：示例可穿区域",
   "当前条件下未标示局部绿区。", "载具外观",
+  "正面外观，无防护着色。", "斜前方外观，无防护着色。",
 ]);
 const protectedContent =
   "#wiki-summary, #wiki-points, #video-advice, #sources, #point-detail, #point-title, #green-note, #figure-caption, #test-note, #reload-note, #base-reference";
@@ -13,6 +14,7 @@ const translate = (value) => {
 };
 function contextual(value, parent) {
   const patterns = [
+    [/^网页装甲估算。红色：不可穿；绿色：可穿；黄色：接近阈值；未着色：未知或不参与着色。炮管、履带保留原材质。(.+) \/ (.+) · (\d+) 米。两视图按同一固定正面射击条件着色，斜前方仅改变观察角度。$/, "网页装甲估算。红色：不可穿；绿色：可穿；黄色：接近阈值；未着色：未知或不参与着色。炮管、履带保留原材质。{0} / {1} · {2} 米。两视图按同一固定正面射击条件着色，斜前方仅改变观察角度。"],
     [/^正在打开(.+)击毁分析$/, "正在打开{0}击毁分析"],
     [/^进入(.+)击毁分析$/, "进入{0}击毁分析"],
     [/^(.+) \/ (.+) · (\d+) 米 · 正面。未着色区域不表示无法击穿。$/, "{0} / {1} · {2} 米 · 正面。未着色区域不表示无法击穿。"],
@@ -42,7 +44,7 @@ function contextual(value, parent) {
 function generatedCaption(node) {
   const value = node.textContent?.trim() || "";
   return node.parentElement?.closest("#figure-caption") &&
-    (generatedCaptionKeys.has(value) || /^.+ \/ .+ · \d+ 米 · 正面。未着色区域不表示无法击穿。$/.test(value));
+    (generatedCaptionKeys.has(value) || value.startsWith("网页装甲估算。") || /^.+ \/ .+ · \d+ 米 · 正面。未着色区域不表示无法击穿。$/.test(value));
 }
 function visit(node) {
   if (node.nodeType === Node.TEXT_NODE) {

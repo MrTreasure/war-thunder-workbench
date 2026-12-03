@@ -5085,5 +5085,10 @@
   "链接包含当前账号ID，请勿当作匿名链接。": "The links contain your account ID and are not anonymous.",
   "训练链接签发结果无效。": "Invalid training link response.",
   "训练链接资源不匹配。": "Training link resource mismatch.",
-  "训练链接校验失败。": "Training link validation failed."
+  "训练链接校验失败。": "Training link validation failed.",
+  "斜前方": "Front quarter",
+  "防护分布": "Protection map",
+  "正面外观，无防护着色。": "Frontal exterior without protection coloring.",
+  "斜前方外观，无防护着色。": "Front-quarter exterior without protection coloring.",
+  "网页装甲估算。红色：不可穿；绿色：可穿；黄色：接近阈值；未着色：未知或不参与着色。炮管、履带保留原材质。{0} / {1} · {2} 米。两视图按同一固定正面射击条件着色，斜前方仅改变观察角度。": "Web armor estimate. Red: blocked; green: penetrable; yellow: near the threshold; uncolored: unknown or excluded from coloring. Barrels and tracks retain their original materials. {0} / {1} · {2} m. Both views use the same fixed frontal firing conditions; the front-quarter view only changes the camera angle."
 }
