@@ -42,6 +42,9 @@ export function createRoomMission(scene, configs, difficulty = 'standard') {
   // positive scoreLimit. Its omission is a source-backed header discrepancy;
   // this candidate still needs server startup confirmation.
   assign(mission, i('scoreLimit', airfields.missionDefaults.scoreLimit));
+  // Native UNLIMITED is -2; -1 only permits one use of each crew.
+  assign(mission, i('maxRespawns', airfields.missionDefaults.maxRespawns));
+  assign(mission, yes('noRespawns', airfields.missionDefaults.noRespawns));
   assign(mission, t('restoreType', 'attempts'));
   assign(mission, yes('optionalTakeOff', false));
   assign(mission, t('locName', title));
@@ -100,6 +103,8 @@ export function createRoomMission(scene, configs, difficulty = 'standard') {
   return { ...result, manifest: { ...result.manifest, missionId, title, mode: 'custom-battle', scoreLimit: airfields.missionDefaults.scoreLimit,
     playerSelection: 'native hangar / multiplayer URL mission; either team may join',
     playerSlots: { total: 32, perTeam: 16, countPerArmada: 1, idsByTeam: playerIds, admission: 'Room settings govern actual admission; generated wings are not a multiplayer client test.' },
+    maxPlayerRespawns: airfields.missionDefaults.maxRespawns,
+    playerRespawnCountScope: 'Native unlimited respawns; host room options may override mission defaults.',
     playerRespawnDelaySeconds: 5,
     playerRespawnDelayScope: 'afterRespawnDelaySec: native per-base delay; not a guaranteed death-to-flight countdown. Native selection and room rules apply.',
     aiRespawns: replacements.metadata,

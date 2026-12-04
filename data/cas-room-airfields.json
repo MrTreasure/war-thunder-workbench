@@ -446,6 +446,14 @@
       "bytes": 271692,
       "sha256": "b836d5e61e0671b9513d8de312a2b896ca2cff6d0b2199371f00ab982247c69a",
       "basis": "Existing multiplayer mission afterRespawnDelaySec integer field, value 480; adapting its value to five seconds is a training design choice, not a client timing measurement."
+    },
+    {
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "path": "gui.vromfs.bin_u/globals/missions/respawncountmodes.nut",
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/gui.vromfs.bin_u/globals/missions/respawncountmodes.nut",
+      "bytes": 468,
+      "sha256": "e98737b3a24f95da70dc172ca5a5060ee2747a880ec865fc0dee0ff0e4efe4b7",
+      "basis": "RESPAWN_COUNT_MODE.UNLIMITED=-2; ONE_FOR_EACH_CREW=-1; SINGLE_SPAWN=1. Room mission options may override the authored value."
     }
   ],
   "playerSlots": {
@@ -465,6 +473,8 @@
   "serviceValidation": "Native runway/helipad objects and registration are source-backed. Client landing, repair, rearm and refuel remain untested.",
   "missionDefaults": {
     "scoreLimit": 14000,
-    "basis": "Native Japan domination mission scoreLimit; retained as multiplayer mission header metadata. Scripted B capture and finite AI exhaustion remain the win conditions."
+    "basis": "Native Japan domination mission scoreLimit; retained as multiplayer mission header metadata. Scripted B capture and finite AI exhaustion remain the win conditions.",
+    "maxRespawns": -2,
+    "noRespawns": false
   }
 }
