@@ -17,7 +17,8 @@ function remap(nodes, variables, triggers) {
     for (const node of items) {
       if (node.children) walk(node.children, node.name);
       else if (node.type === 't') {
-        if (variableFields.has(node.name)) node.value = variables.get(node.value) ?? node.value;
+        if (node.value.startsWith('@') && variables.has(node.value.slice(1))) node.value = `@${variables.get(node.value.slice(1))}`;
+        else if (variableFields.has(node.name)) node.value = variables.get(node.value) ?? node.value;
         else if (node.name === 'target' && triggerActions.has(parent)) node.value = triggers.get(node.value) ?? node.value;
       }
     }

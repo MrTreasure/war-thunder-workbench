@@ -49,7 +49,7 @@ function spawnAction(team, target) {
   ]);
 }
 
-export function createMission(scene, configs, difficulty) {
+export function createMission(scene, configs, difficulty, registry = policyRegistry) {
   const preset = presets[difficulty];
   if (!preset || scene.schema !== 1 || scene.level !== 'levels/avg_japan.bin') throw new Error('Unexpected scenario or difficulty');
   if (scene.objective.position.some(x => !Number.isFinite(x)) || !scene.objective.provenance) throw new Error('Unproven objective coordinates');
@@ -78,11 +78,12 @@ export function createMission(scene, configs, difficulty) {
       units.push(tank(id, team, team === 1 ? configs.friendlyTank : configs.enemyTank, spawn));
     }
   }
-  const tacticalPlan = planTactics(scene, records, difficulty, policyRegistry);
+  const tacticalPlan = planTactics(scene, records, difficulty, registry);
   for (const record of records) for (const [step, checkpoint] of record.checkpoints.entries()) {
     if (!checkpoint.provenance || checkpoint.position.some(v => !Number.isFinite(v))) throw new Error('Unproven route checkpoint');
-    areas.push(area(`${record.id}_checkpoint_${step}`, checkpoint.position, checkpoint.radius));
+    areas.push(area(`${record.id}_checkpoint_${step}`, checkpoint.position, checkpoint.radius, 0, checkpoint.type ?? 'Sphere', checkpoint.halfHeight ?? 80));
   }
+  for (const record of records) if (record.supportRegion) areas.push(area(record.supportAreaId, record.supportRegion.position, record.supportRegion.radius, 0, 'Cylinder', record.supportRegion.halfHeight));
   for (const team of [1, 2]) units.push(squad(`ground_${team}`, idsByTeam[team]));
   units.push(squad('players', ['player_1', 'player_2']));
   const defenseRecords = [], allGroundByTeam = { 1: [...idsByTeam[1]], 2: [...idsByTeam[2]] };

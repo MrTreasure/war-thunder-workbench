@@ -44,7 +44,7 @@ function CasTrainingDetail() {
         </Link>
         <h2 id="cas-title">战雷工作台 · CAS军演 · {training.map}</h2>
         <span className="wt-cas-scene-summary">
-          {task.friendlyTotal} vs {task.enemyTotal} · 含防空 · 友军机场
+          {task.friendlyTotal} vs {task.enemyTotal} · {task.airDefenseEnabled ? "含防空" : "无AI防空"} · 友军机场
         </span>
       </header>
       <p className="wt-cas-room-intro">

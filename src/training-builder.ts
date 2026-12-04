@@ -31,8 +31,8 @@ export function getTrainingLoadouts(aircraftId: string): NativeTrainingLoadout[]
 export function getCasDeployment(difficulty: string) {
   if (!trainingDifficulties.includes(difficulty as TrainingDifficulty))
     throw Error("无效的训练难度。");
-  const count = difficulty === "pressure" ? 14 : 15,
-    defenses = difficulty === "pressure" ? 2 : 1;
+  const count = difficulty === "introduction" ? 16 : difficulty === "pressure" ? 14 : 15,
+    defenses = difficulty === "introduction" ? 0 : difficulty === "pressure" ? 2 : 1;
   const groundUnits = [1, 2].flatMap((team) => [
     ...scene.groundSpawns
       .filter((point) => point.team === team)

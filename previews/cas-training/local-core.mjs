@@ -3,6 +3,7 @@ import { createMission } from './mission.mjs';
 import { block as b, field, int as i, matrix, text as t, real as r, bool as yes, child, value } from './blk.mjs';
 import players from '../../data/cas-local-player-presets.json' with { type: 'json' };
 import airfields from '../../data/cas-airfields.json' with { type: 'json' };
+import policies from '../../data/cas-ai-policies.json' with { type: 'json' };
 
 const hint = message => b('playHint', [t('hintType', 'standard'), t('name', message), t('action', 'show'), r('time', 8), t('team', 'Both')]);
 const once = (name, actions) => b(name, [yes('is_enabled', true), t('comments', 'Local client acceptance instrumentation.'),
@@ -21,7 +22,9 @@ export function createLocalMission(scene, configs, difficulty = 'standard', diag
   const loadout = loadoutId ? profile.loadouts?.find(item => item.id === loadoutId) : profile;
   if (!loadout) throw Error('Unverified native aircraft loadout');
   const aircraft = { ...profile, ...loadout, label: profile.label };
-  const result = createMission(scene, configs, difficulty), root = { children: result.nodes };
+  // The retained local diagnostic instruments named intermediate legs; room
+  // front allocation is a separate path and must not remove those callbacks.
+  const result = createMission(scene, configs, difficulty, { ...policies, routeMode: 'legacy-checkpoints' }), root = { children: result.nodes };
   const settings = child(root, 'mission_settings'), mission = child(settings, 'mission'), units = child(root, 'units');
   const id = `cas_japan_solo_${aircraftId}_${difficulty}${diagnostic ? '_movement_check' : ''}`;
   assign(mission, t('name', id));

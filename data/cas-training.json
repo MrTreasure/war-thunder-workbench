@@ -6,20 +6,21 @@
     {
       "id": "introduction",
       "label": "入门",
-      "description": "先练投弹和对地攻击，在高炮压力下完成进场与脱离。",
-      "friendlyInitial": 15,
-      "enemyInitial": 15,
+      "description": "无AI防空干扰，专练投弹、发现地面目标与对地锁定。",
+      "friendlyInitial": 16,
+      "enemyInitial": 16,
       "friendlyReserve": 0,
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
-      "defense": "1辆 ZSU-23-4 高炮",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.b9800faa2eed8fd6.blk",
+      "defense": "无AI防空",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.795232233387ca05.blk",
       "friendlyTotal": 16,
       "enemyTotal": 16,
-      "friendlyDefense": "1辆 M247 高炮",
-      "enemyDefense": "1辆 ZSU-23-4 高炮",
-      "friendlyComposition": "15辆 M1A1 ＋ 1辆 M247",
-      "enemyComposition": "15辆 T-80U ＋ 1辆 ZSU-23-4"
+      "friendlyDefense": "无",
+      "enemyDefense": "无",
+      "friendlyComposition": "16辆 M1A1",
+      "enemyComposition": "16辆 T-80U",
+      "airDefenseEnabled": false
     },
     {
       "id": "standard",
@@ -31,13 +32,14 @@
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
       "defense": "1辆 Tor-M1 导弹防空",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.0bef0d60f7849cbe.blk",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.537fc40cb5172192.blk",
       "friendlyTotal": 16,
       "enemyTotal": 16,
       "friendlyDefense": "1辆 M247 高炮",
       "enemyDefense": "1辆 Tor-M1 导弹防空",
       "friendlyComposition": "15辆 M1A1 ＋ 1辆 M247",
-      "enemyComposition": "15辆 T-80U ＋ 1辆 Tor-M1"
+      "enemyComposition": "15辆 T-80U ＋ 1辆 Tor-M1",
+      "airDefenseEnabled": true
     },
     {
       "id": "pressure",
@@ -49,16 +51,17 @@
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
       "defense": "1辆 Tor-M1 导弹防空＋1辆 ZSU-23-4 高炮",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.98dfd4d76959895b.blk",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.6fa92ec241c21a5e.blk",
       "friendlyTotal": 16,
       "enemyTotal": 16,
       "friendlyDefense": "2辆 M247 高炮",
       "enemyDefense": "1辆 Tor-M1 导弹防空＋1辆 ZSU-23-4 高炮",
       "friendlyComposition": "14辆 M1A1 ＋ 2辆 M247",
-      "enemyComposition": "14辆 T-80U ＋ 1辆 Tor-M1 ＋ 1辆 ZSU-23-4"
+      "enemyComposition": "14辆 T-80U ＋ 1辆 Tor-M1 ＋ 1辆 ZSU-23-4",
+      "airDefenseEnabled": true
     }
   ],
-  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-training.9d15d4babc0e502b.zip",
+  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-training.ed6b747e31ff575b.zip",
   "eligibilityURL": "https://wiki.warthunder.com/cdk/launch_custom_mission",
   "countries": [
     "苏联/俄罗斯",
@@ -73,7 +76,7 @@
     "任务自带双方各16辆地面AI。结束房间后重新启动任务可重置军演；更换强度时重新添加对应任务URL。"
   ],
   "rules": [
-    "每方同时在场最多16辆地面AI，含防空；坦克按先锋、机动、支援分组推进。玩家飞机和直升机不占这16个名额。",
+    "每方同时在场最多16辆地面AI。入门为16辆坦克、无防空；标准和压力的防空计入这16辆。坦克分流到A、B、C方向，玩家飞机和直升机另计。",
     "每辆地面AI额外复活2次；坦克等待45秒、防空等待90秒，从各自原出生位置重新投入。",
     "一方存活坦克连续独占B点120秒获胜；双方争夺或区域清空都会重置计时，飞机不参与占点。",
     "一方全部地面AI槽位耗尽复活次数且全部阵亡时，该方失败；暂时全灭但仍有待复活单位不会立即结束。",
@@ -216,18 +219,18 @@
   "module": "cas",
   "mapId": "japan",
   "teamSize": 16,
-  "summary": "自定义战斗CAS军演：双方各16辆地面AI，支持独自训练或多人加入，在游戏内选择载具、挂载和出生点。",
-  "listDescription": "自定义战斗CAS军演：双方各16辆地面AI，支持独自训练或多人加入，在游戏内选择载具、挂载和出生点。",
+  "summary": "自定义战斗CAS军演：双方各16辆地面AI，入门无防空，标准和压力提供防空威胁；支持独自训练或多人加入。",
+  "listDescription": "自定义战斗CAS军演：双方各16辆地面AI，入门无防空，标准和压力提供防空威胁；支持独自训练或多人加入。",
   "playerAircraftNote": "玩家从机库选择已拥有且符合房间限制的飞机或直升机，不占双方各16辆地面AI名额。",
   "aiStrategy": {
-    "overview": "双方坦克按先锋、机动、支援三个组行动。所有载具开局在场；待命组只是在场内延后投入，不是额外增援。",
+    "overview": "坦克按原生出生列分流至A、B、C，各车独立起步和目标区域；部分侧翼驻守，部分根据公开B点状态支援。",
     "features": [
-      "分组状态机按小队损失、B点公开独占进度和行动阶段重新决策。",
-      "标准与压力档可经原生A/C区域分散推进；反夺点时机动、支援组可明确改派B。",
-      "移动与攻击由同一调度器按状态下令，避免每5秒重发攻击覆盖正在执行的移动。",
-      "标准与压力档每组可在减员后短停重整一次，并保留当前路段；到B后若持续离区，再返回B。"
+      "每方6辆坦克直接前往B，其余沿近侧A/C方向展开；不再全员以B为最终目标。",
+      "zone04–06的侧翼支援车可根据对方连续独占B的公开计时改派，zone07–08驻守车保持原方向。",
+      "移动与攻击由同一调度器在状态切换时下令，复活后只重置本车状态，再交回原调度器。",
+      "标准与压力档保留减员重整一次；驻守车辆离开各自目标区域后返回当前目标。"
     ],
-    "parameterNote": "这些是参考录像与开源设计制定的初始参数，不是拟合出的真人反应时间。A/C为原生路线终点锚点，仍以B点判胜；寻路、交火、雷达和实际难度尚待游戏实测。",
+    "parameterNote": "分流比例、独立起步和据点内目标区域属于训练设计，不是拟合出的真人概率；原生XYZ及据点体积保留，区域中心Y不是实测地面高度。新走线、实际交火、复活和胜负仍需游戏验证。",
     "sources": [
       {
         "label": "OpenRA 小队状态机",

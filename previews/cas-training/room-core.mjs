@@ -1,5 +1,5 @@
 import { createMission } from './mission.mjs';
-import { compileAiRespawns } from './ai-respawns.mjs';
+import { compileBasicAiRespawns } from './basic-respawns.mjs';
 import { block as b, text as t, int as i, real as r, bool as yes, field, matrix, child, value } from './blk.mjs';
 import airfields from '../../data/cas-room-airfields.json' with { type: 'json' };
 
@@ -33,6 +33,11 @@ export function createRoomMission(scene, configs, difficulty = 'standard') {
   const init = child(child(triggers, 'initialize'), 'actions');
   if (value(mission, 'level') !== airfields.level) throw Error('Room airfields belong to another terrain');
   const missionId = `wt_cas_exercise_japan_${difficulty}`;
+  // Use the exact gameplay-header family accepted in the 665-trigger URL
+  // baseline; do not reintroduce unrelated legacy single-player flags.
+  mission.children = [t('name', missionId), t('type', 'domination'), t('level', scene.level), t('environment', 'Day'), t('weather', 'hazy'),
+    yes('gt_versus', true), i('scoreLimit', airfields.missionDefaults.scoreLimit), yes('allowEmptyTeams', true),
+    i('maxRespawns', airfields.missionDefaults.maxRespawns), yes('noRespawns', airfields.missionDefaults.noRespawns)];
   assign(mission, t('name', missionId));
   // Japan native DOM + community MP templates use domination. gt_versus
   // is the established custom PvP flag; no native capture/ticket imports here.
@@ -45,14 +50,8 @@ export function createRoomMission(scene, configs, difficulty = 'standard') {
   // Native UNLIMITED is -2; -1 only permits one use of each crew.
   assign(mission, i('maxRespawns', airfields.missionDefaults.maxRespawns));
   assign(mission, yes('noRespawns', airfields.missionDefaults.noRespawns));
-  assign(mission, t('restoreType', 'attempts'));
-  assign(mission, yes('optionalTakeOff', false));
   assign(mission, t('locName', title));
-  assign(mission, t('locDesc', `${title}。双方玩家均可加入，使用房间允许的机库飞机或直升机，自选挂载与出生点。双方各16辆AI地面载具，${result.manifest.preset.defenses ? '含防空' : '无防空'}；坦克45秒、防空90秒后从原出生点复活，每车额外2次。主战坦克连续独占B点120秒，或耗尽敌方全部地面复活次数获胜。机场及直升机坪使用正常返场补给。`));
-  // This is the engine's per-base respawn delay field, also read by the native
-  // respawn-bases UI. It does not prove a universal five-second death-to-flight
-  // countdown, nor bypass room spawn rules or the selection screen.
-  assign(mission, i('afterRespawnDelaySec', 5));
+  assign(mission, t('locDesc', `${title} · ${result.manifest.preset.label}。双方玩家均可加入，自选机库载具、挂载与出生点。每方16辆地面AI，${result.manifest.preset.defenses ? '含防空' : '无防空'}；坦克分流至A、B、C，部分侧翼支援响应B点公开占领状态。玩家无限复活；坦克45秒、防空90秒原点补位，每车额外2次。连续独占B点120秒或耗尽敌方地面生命获胜。`));
 
   const playerIds = { 1: [], 2: [] };
   units.children = units.children.filter(unit => !['player_1', 'player_2', 'players'].includes(value(unit, 'name')));
@@ -90,7 +89,9 @@ export function createRoomMission(scene, configs, difficulty = 'standard') {
   }
   init.children.push(hint(`${title}：双方均可加入，自选机库飞机/直升机、挂载与出生点。支援本方AI夺取B点；友军机场和直升机坪可返场。`));
 
-  const replacements = compileAiRespawns(result.manifest.groundUnits, result.manifest.defenseUnits);
+  const replacements = compileBasicAiRespawns(units.children.filter(unit => unit.name === 'tankModels'), {
+    tacticalState: true, tacticalRecords: result.manifest.groundUnits, stationaryIds: result.manifest.defenseUnits.map(unit => unit.id),
+  });
   child(root, 'areas').children.push(...replacements.areas);
   child(root, 'variables').children.push(...replacements.variables);
   triggers.children.push(...replacements.triggers);
@@ -105,8 +106,8 @@ export function createRoomMission(scene, configs, difficulty = 'standard') {
     playerSlots: { total: 32, perTeam: 16, countPerArmada: 1, idsByTeam: playerIds, admission: 'Room settings govern actual admission; generated wings are not a multiplayer client test.' },
     maxPlayerRespawns: airfields.missionDefaults.maxRespawns,
     playerRespawnCountScope: 'Native unlimited respawns; host room options may override mission defaults.',
-    playerRespawnDelaySeconds: 5,
-    playerRespawnDelayScope: 'afterRespawnDelaySec: native per-base delay; not a guaranteed death-to-flight countdown. Native selection and room rules apply.',
+    playerRespawnDelaySeconds: null,
+    playerRespawnDelayScope: 'Native room respawn selection and host settings control timing; no universal scripted countdown.',
     aiRespawns: replacements.metadata,
     airfields: { entries: airfields.entries.map(entry => ({ kind: entry.kind, unit: entry.unit.name, team: entry.unit.props.army, unitClass: entry.unit.unit_class, position: entry.unit.tm[3] })), sources: airfields.sources, validation: airfields.serviceValidation },
     playerRespawnImplementation: 'Native room respawn selection only; no player unitRespawn, unitRestore or force-to-respawn action.',

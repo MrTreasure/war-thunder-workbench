@@ -20,8 +20,9 @@ const once = (name, enabled, condition, actions) => b(name, [yes('is_enabled', e
 // counts the terminal death once. The engine performs the respawn delay.
 // Native source: tank_pve/templates/pve_logic_template (unitRespawn,
 // unitWhenStatus, triggerEnable). Multiplayer acceptance remains unverified.
-export function compileBasicAiRespawns(tankUnits, { tacticalState = false } = {}) {
+export function compileBasicAiRespawns(tankUnits, { tacticalState = false, tacticalRecords = [], stationaryIds = [] } = {}) {
   const areas = [], triggers = [], slots = [], variables = [];
+  const records = new Map(tacticalRecords.map(record => [record.id, record])), stationary = new Set(stationaryIds);
   const exhaustedVarsByTeam = {};
   if (tacticalState) for (const team of [1, 2]) {
     exhaustedVarsByTeam[team] = `ai_respawn_team${team}_exhausted`;
@@ -29,6 +30,7 @@ export function compileBasicAiRespawns(tankUnits, { tacticalState = false } = {}
   }
   for (const unit of tankUnits) {
     const id = value(unit, 'name'), area = `basic_${id}_rear`, team = value(child(unit, 'props'), 'army');
+    const record = records.get(id), wait = stationary.has(id) ? policy.defenseWaitSeconds : policy.tankWaitSeconds;
     const finalDeath = `basic_${id}_exhausted`;
     const deathConditions = () => tacticalState ? [status(id, 'isKilled'), noLivingUnit(id)] : status(id, 'isKilled');
     const tm = value(unit, 'tm'), heading = Math.atan2(tm[0][2], tm[0][0]) * 180 / Math.PI;
@@ -36,11 +38,14 @@ export function compileBasicAiRespawns(tankUnits, { tacticalState = false } = {}
     for (let life = 1; life <= policy.extraRespawnsPerSlot; life++) {
       const death = `basic_${id}_death_${life}`, birth = `basic_${id}_birth_${life}`;
       triggers.push(once(death, life === 1, deathConditions(), [
-        b('unitRespawn', [t('object', id), t('target', area), r('delay', policy.tankWaitSeconds), vector('offset', [0, 0, 0]), yes('resetFormation', true)]),
+        b('unitRespawn', [t('object', id), t('target', area), r('delay', wait), vector('offset', [0, 0, 0]), yes('resetFormation', true)]),
         enable(birth),
       ]));
       triggers.push(once(birth, false, status(id, 'isAlive'), [
-        ...(tacticalState ? resetFields.map(field => set(`${id}_${field}`, 0)) : [
+        ...(tacticalState ? stationary.has(id) ? [] : [
+          ...resetFields.map(field => set(`${id}_${field}`, 0)),
+          ...(record?.targetVariable ? [b('varSetString', [t('var', record.targetVariable), t('value', record.homeAreaId)])] : []),
+        ] : [
           b('unitSetProperties', [t('object', id), t('move_type', 'navmesh'), r('speed', 25)]),
           b('unitMoveTo', [t('object', id), t('target', 'objective_b'), r('speed', 25), yes('follow_target', false)]),
         ]),
@@ -49,9 +54,11 @@ export function compileBasicAiRespawns(tankUnits, { tacticalState = false } = {}
       ]));
     }
     if (tacticalState) triggers.push(once(finalDeath, policy.extraRespawnsPerSlot === 0, deathConditions(), [increment(exhaustedVarsByTeam[team])]));
-    slots.push({ id, team, area, position: tm[3], extraRespawns: policy.extraRespawnsPerSlot });
+    slots.push({ id, team, area, position: tm[3], waitSeconds: wait, kind: stationary.has(id) ? 'defense' : 'tank', extraRespawns: policy.extraRespawnsPerSlot });
   }
-  return { areas, triggers, variables, exhaustedVarsByTeam, metadata: { slots, waitSeconds: policy.tankWaitSeconds, tacticalState,
+  return { areas, triggers, variables, exhaustedVarsByTeam, metadata: { slots, waitSeconds: policy.tankWaitSeconds, tacticalState, policy,
+    perTeamSlots: Object.fromEntries([1, 2].map(team => [team, slots.filter(slot => slot.team === team).length])),
+    maxAliveGroundPerTeam: 16, exhaustedVarsByTeam,
     timing: 'Engine unitRespawn delay; observed-live trigger confirms birth. Actual timing requires client verification.',
     gameServerAcceptance: 'pending', commandOwner: tacticalState ? 'Birth resets only this unit FSM; tactical_tick remains the sole movement/attack owner.' : 'initialize for first life; a single observed-live handler for each replacement',
     elimination: tacticalState ? 'Only a death after the final confirmed replacement increments team exhaustion, once per slot.' : null,
