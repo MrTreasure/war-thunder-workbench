@@ -1,5 +1,6 @@
 import scene from "../previews/cas-training/data/japan-scene.json" with { type: "json" };
 import configs from "../previews/cas-training/data/units.json" with { type: "json" };
+import roomAirfields from "../data/cas-room-airfields.json" with { type: "json" };
 import airport from "../data/cas-airfields.json" with { type: "json" };
 import players from "../data/cas-local-player-presets.json" with { type: "json" };
 import { resolveTrainingLoadout } from "./training-loadout-export.ts";
@@ -71,6 +72,8 @@ export function getCasDeployment(difficulty: string) {
       id: "air_spawn_1",
       position: scene.airSpawns.find((point) => point.team === 1)!.position,
     },
+    airfields: roomAirfields.entries.map(entry => ({id: entry.unit.name, team: entry.unit.props.army, position: entry.unit.tm[3], label: `${entry.unit.props.army === 1 ? "A方" : "B方"}${entry.kind === "helipad" ? "直升机坪" : "机场"}`})),
+    airSpawns: scene.airSpawns.map(point => ({id: `air_spawn_${point.team}`, team: point.team, position: point.position, label: `${point.team === 1 ? "A方" : "B方"}空中出生点`})),
     objective: scene.objective,
   };
 }

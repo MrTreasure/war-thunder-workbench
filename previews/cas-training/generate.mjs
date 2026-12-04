@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { write } from './blk.mjs';
 import { createMission, presets } from './mission.mjs';
+import { createRoomMission } from './room-core.mjs';
 export { createMission, presets };
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -49,7 +50,7 @@ export async function build(scenePath, output) {
   await mkdir(output, { recursive: true });
   const results = [];
   for (const name of Object.keys(presets)) {
-    const result = createMission(scene, configs, name), content = write(result.nodes), file = `cas-japan-${name}.blk`;
+    const result = createRoomMission(scene, configs, name), content = write(result.nodes), file = `cas-japan-${name}.blk`;
     const entry = { ...result.manifest, file, bytes: Buffer.byteLength(content), sha256: createHash('sha256').update(content).digest('hex'), scenarioSha256: createHash('sha256').update(sceneBytes).digest('hex'), scenarioFile: basename(scenePath) };
     await writeFile(resolve(output, file), content, { mode: 0o644 });
     await writeFile(resolve(output, `${file}.txt`), content, { mode: 0o644 });

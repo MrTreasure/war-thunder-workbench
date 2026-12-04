@@ -13,7 +13,7 @@
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
       "defense": "1辆 ZSU-23-4 高炮",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.10123a1c715d1eff.blk",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-introduction.2c8759e839a60fab.blk",
       "friendlyTotal": 16,
       "enemyTotal": 16,
       "friendlyDefense": "1辆 M247 高炮",
@@ -31,7 +31,7 @@
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
       "defense": "1辆 Tor-M1 导弹防空",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.c2251ae4ee9bda6d.blk",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-standard.49edd0ada501934d.blk",
       "friendlyTotal": 16,
       "enemyTotal": 16,
       "friendlyDefense": "1辆 M247 高炮",
@@ -49,7 +49,7 @@
       "enemyReserve": 0,
       "reserveAfterSeconds": null,
       "defense": "1辆 Tor-M1 导弹防空＋1辆 ZSU-23-4 高炮",
-      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.244cc8c89e211c31.blk",
+      "url": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-pressure.358cf8b71b07faf8.blk",
       "friendlyTotal": 16,
       "enemyTotal": 16,
       "friendlyDefense": "2辆 M247 高炮",
@@ -58,7 +58,7 @@
       "enemyComposition": "14辆 T-80U ＋ 1辆 Tor-M1 ＋ 1辆 ZSU-23-4"
     }
   ],
-  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-training.fb96e188b89d9cf0.zip",
+  "zipURL": "https://render.mrtreasure.cc/war-thunder-trees/cas-training/cas-japan-training.7c7edcdc023091e8.zip",
   "eligibilityURL": "https://wiki.warthunder.com/cdk/launch_custom_mission",
   "countries": [
     "苏联/俄罗斯",
@@ -67,15 +67,17 @@
     "德国"
   ],
   "steps": [
-    "复制所选难度的完整任务URL。游戏内进入「自定义战斗 → 创建房间 → 通过URL加载任务 → 添加任务」。",
-    "选择历史模式、允许空队伍，关闭房间自动添加机器人；任务自带地面AI。",
-    "放开所需国家、等级和飞机类型，加入A队／星形一方，选择空中出生。",
-    "使用自己机库中的飞机与合法挂载出击；结束房间后重新启动任务即可重置，更换难度时加载对应URL。"
+    "登录后复制所选军演强度的完整任务URL，在游戏自定义战斗任务列表中通过URL添加任务并创建房间。",
+    "房主选择历史模式、允许空队伍并关闭额外自动机器人；按需设置公开或密码、国家、BR和载具类型，支持独自开始或其他玩家加入。",
+    "进入A队或B队，在原生出击界面选择已拥有且符合房间限制的载具、可用挂载，以及任务提供的空中或机场出生点。",
+    "任务自带双方各16辆地面AI。结束房间后重新启动任务可重置军演；更换强度时重新添加对应任务URL。"
   ],
   "rules": [
-    "每方同时部署16辆地面载具，防空计入名额，全部开局在场；无额外增援或无限复活。坦克分为先锋、机动、支援组，按任务阶段向B点推进交战。",
-    "一方存活坦克连续独占B点120秒获胜；双方争夺或区域清空都会重置计时。飞机不参与占点。",
-    "一方全部16辆地面载具被击毁也会结束任务。你的对地攻击会改变双方地面兵力。"
+    "每方同时在场最多16辆地面AI，含防空；坦克按先锋、机动、支援分组推进。玩家飞机和直升机不占这16个名额。",
+    "每辆地面AI额外复活2次；坦克等待45秒、防空等待90秒，从各自原出生位置重新投入。",
+    "一方存活坦克连续独占B点120秒获胜；双方争夺或区域清空都会重置计时，飞机不参与占点。",
+    "一方全部地面AI槽位耗尽复活次数且全部阵亡时，该方失败；暂时全灭但仍有待复活单位不会立即结束。",
+    "房主决定公开或密码及加入规则；玩家可选择任一队伍参与军演，支持独自训练及多人对抗。"
   ],
   "aircraft": [
     {
@@ -214,9 +216,9 @@
   "module": "cas",
   "mapId": "japan",
   "teamSize": 16,
-  "summary": "日本：双方16辆地面载具争夺B点，飞机实施对地攻击。",
-  "listDescription": "CAS训练以投弹、空地导弹和规避防空为目标；选择地图后查看编组、强度和任务链接。",
-  "playerAircraftNote": "玩家飞机从机库自选，不占双方各16辆地面载具的名额。",
+  "summary": "自定义战斗CAS军演：双方各16辆地面AI，支持独自训练或多人加入，在游戏内选择载具、挂载和出生点。",
+  "listDescription": "自定义战斗CAS军演：双方各16辆地面AI，支持独自训练或多人加入，在游戏内选择载具、挂载和出生点。",
+  "playerAircraftNote": "玩家从机库选择已拥有且符合房间限制的飞机或直升机，不占双方各16辆地面AI名额。",
   "aiStrategy": {
     "overview": "双方坦克按先锋、机动、支援三个组行动。所有载具开局在场；待命组只是在场内延后投入，不是额外增援。",
     "features": [
@@ -240,5 +242,6 @@
         "url": "https://github.com/BehaviorTree/BehaviorTree.CPP/blob/365b2e499d34ba1220588188a7aa045158909b0f/src/controls/reactive_fallback.cpp"
       }
     ]
-  }
+  },
+  "title": "战雷工作台 · CAS军演 · 日本"
 }

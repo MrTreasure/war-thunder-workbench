@@ -7,7 +7,7 @@ import { parse, child, value, values } from './blk.mjs';
 const rootPath = resolve(process.argv[2] ?? 'artifacts/private-cas-ai-research/cas-build/output');
 const files = (await readdir(rootPath)).filter(name => name.endsWith('.blk'));
 assert.equal(files.length, 3, 'Three difficulty files required');
-const supportedActions = new Set(['varSetInt', 'varModify', 'unitSetProperties', 'unitMoveTo', 'unitAttackTarget', 'unitPutToSleep', 'unitWakeUp', 'wait', 'playHint', 'missionMarkAsRespawnPoint', 'missionMarkAsWaypoint', 'triggerActivate', 'missionFailed', 'getUnitsCount']);
+const supportedActions = new Set(['unitRespawn', 'varSetInt', 'varModify', 'unitSetProperties', 'unitMoveTo', 'unitAttackTarget', 'unitPutToSleep', 'unitWakeUp', 'wait', 'playHint', 'missionMarkAsRespawnPoint', 'missionMarkAsWaypoint', 'triggerActivate', 'missionFailed', 'getUnitsCount']);
 const supportedConditions = new Set(['unitWhenInArea', 'varCompareInt']);
 const checks = [];
 for (const file of files) {
@@ -51,7 +51,7 @@ for (const file of files) {
     for (const branch of ['actions', 'else_actions']) for (const action of child(trig, branch).children) {
       assert(supportedActions.has(action.name), `Unsupported action ${action.name}`);
       assert.notEqual(action.name, 'wait', 'Tactical state transitions must not leave asynchronous waits');
-      if (['varSetInt', 'varModify', 'getUnitsCount'].includes(action.name)) requireRefs(action, 'var', varSet);
+      if (['unitRespawn', 'varSetInt', 'varModify', 'getUnitsCount'].includes(action.name)) requireRefs(action, 'var', varSet);
       if (action.name === 'triggerActivate') { requireRefs(action, 'target', triggerSet); assert.equal(value(action, 'after_activation'), 'disable'); }
       if (['unitPutToSleep', 'unitWakeUp', 'getUnitsCount'].includes(action.name)) requireRefs(action, 'target', unitSet);
       if (action.name === 'unitSetProperties') {
@@ -62,7 +62,8 @@ for (const file of files) {
       }
       if (action.name === 'unitMoveTo') { requireRefs(action, 'object', unitSet); requireRefs(action, 'target', areaSet); assert(value(action, 'speed') > 0); assert.equal(value(action, 'follow_target'), false); }
       if (action.name === 'unitAttackTarget') { requireRefs(action, 'object', unitSet); requireRefs(action, 'target', unitSet); assert.equal(value(action, 'playerAttracted'), false); }
-      if (['missionMarkAsRespawnPoint', 'missionMarkAsWaypoint'].includes(action.name)) requireRefs(action, 'target', areaSet);
+      if (['missionMarkAsRespawnPoint', 'missionMarkAsWaypoint'].includes(action.name)) requireRefs(action, 'target', new Set([...areaSet, ...unitSet]));
+      if (action.name === 'unitRespawn') { requireRefs(action, 'object', unitSet); requireRefs(action, 'target', new Set([...areaSet, ...unitSet])); }
     }
   }
   const tacticalTick = triggers.find(t => t.name === 'tactical_tick');
