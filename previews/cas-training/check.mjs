@@ -3,12 +3,13 @@ import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { parse, child, value, values } from './blk.mjs';
+import { restoreTransportNames } from './transport.mjs';
 
 const rootPath = resolve(process.argv[2] ?? 'artifacts/private-cas-ai-research/cas-build/output');
 const files = (await readdir(rootPath)).filter(name => name.endsWith('.blk'));
 assert.equal(files.length, 3, 'Three difficulty files required');
-const supportedActions = new Set(['varSetInt', 'varModify', 'unitSetProperties', 'unitAttackTarget', 'unitPutToSleep', 'unitWakeUp', 'wait', 'playHint', 'missionMarkAsRespawnPoint', 'missionMarkAsWaypoint', 'triggerActivate', 'missionFailed', 'getUnitsCount']);
-const supportedConditions = new Set(['unitWhenInArea', 'varCompareInt']);
+const supportedActions = new Set(['unitRespawn', 'varSetInt', 'varSetString', 'varModify', 'unitSetProperties', 'unitMoveTo', 'unitAttackTarget', 'unitPutToSleep', 'unitWakeUp', 'wait', 'playHint', 'missionMarkAsRespawnPoint', 'missionMarkAsWaypoint', 'triggerActivate', 'triggerEnable', 'missionFailed', 'getUnitsCount']);
+const supportedConditions = new Set(['unitWhenInArea', 'unitWhenStatus', 'unitWhenCountMatches', 'varCompareInt']);
 const checks = [];
 for (const file of files) {
   const raw = await readFile(resolve(rootPath, file));
@@ -16,7 +17,7 @@ for (const file of files) {
   const manifest = JSON.parse(await readFile(resolve(rootPath, `${file}.manifest.json`)));
   assert.equal(raw.length, manifest.bytes);
   assert.equal(createHash('sha256').update(raw).digest('hex'), manifest.sha256);
-  const nodes = parse(raw.toString('utf8')), root = { children: nodes };
+  const encoded = parse(raw.toString('utf8')), nodes = manifest.transportAliases ? restoreTransportNames(encoded, manifest.transportAliases) : encoded, root = { children: nodes };
   const section = name => { const node = child(root, name); assert(node, `Missing ${name}`); return node; };
   const units = section('units').children, areas = section('areas').children, triggers = section('triggers').children.filter(x => x.children);
   const groundVehicles = units.filter(unit => unit.name === 'tankModels');
@@ -31,7 +32,8 @@ for (const file of files) {
   const unitIds = units.map(x => value(x, 'name')), areaIds = areas.map(x => x.name), triggerIds = triggers.map(x => x.name), varIds = section('variables').children.map(x => x.name);
   for (const list of [unitIds, areaIds, triggerIds, varIds]) assert.equal(new Set(list).size, list.length, 'Duplicate ID');
   const unitSet = new Set(unitIds), areaSet = new Set(areaIds), varSet = new Set(varIds), triggerSet = new Set(triggerIds);
-  const requireRefs = (node, key, known) => { for (const ref of values(node, key)) assert(known.has(ref), `${node.name}.${key} unresolved: ${ref}`); };
+  const variableDefaults = new Map(section('variables').children.map(node => [node.name, node.value]));
+  const requireRefs = (node, key, known) => { for (const ref of values(node, key)) { const resolved = typeof ref === 'string' && ref.startsWith('@') ? variableDefaults.get(ref.slice(1)) : ref; assert(known.has(resolved), `${node.name}.${key} unresolved: ${ref}`); } };
   assert.equal(value(child(section('mission_settings'), 'mission'), 'level'), 'levels/avg_japan.bin');
   assert.equal(value(child(section('mission_settings'), 'mission'), 'allowEmptyTeams'), true);
   for (const name of ['player', 'player_teamB']) requireRefs(child(section('mission_settings'), name), 'wing', unitSet);
@@ -47,21 +49,26 @@ for (const file of files) {
       assert(supportedConditions.has(condition.name), `Unsupported condition ${condition.name}`);
       if (condition.name === 'unitWhenInArea') { requireRefs(condition, 'object', unitSet); requireRefs(condition, 'target', areaSet); assert.equal(value(condition, 'object_type'), 'isAlive'); }
       if (condition.name === 'varCompareInt') { requireRefs(condition, 'var_value', varSet); assert(['equal', 'more', 'notMore', 'less', 'notEqual'].includes(value(condition, 'comparasion_func'))); }
+      if (['unitWhenStatus', 'unitWhenCountMatches'].includes(condition.name)) requireRefs(condition, 'object', unitSet);
     }
     for (const branch of ['actions', 'else_actions']) for (const action of child(trig, branch).children) {
       assert(supportedActions.has(action.name), `Unsupported action ${action.name}`);
       assert.notEqual(action.name, 'wait', 'Tactical state transitions must not leave asynchronous waits');
-      if (['varSetInt', 'varModify', 'getUnitsCount'].includes(action.name)) requireRefs(action, 'var', varSet);
-      if (action.name === 'triggerActivate') requireRefs(action, 'target', triggerSet);
+      if (['unitRespawn', 'varSetInt', 'varModify', 'getUnitsCount'].includes(action.name)) requireRefs(action, 'var', varSet);
+      if (action.name === 'triggerActivate') { requireRefs(action, 'target', triggerSet); assert.equal(value(action, 'after_activation'), 'disable'); }
+      if (action.name === 'triggerEnable') requireRefs(action, 'target', triggerSet);
+      if (action.name === 'varSetString') { requireRefs(action, 'var', varSet); requireRefs(action, 'value', areaSet); }
       if (['unitPutToSleep', 'unitWakeUp', 'getUnitsCount'].includes(action.name)) requireRefs(action, 'target', unitSet);
       if (action.name === 'unitSetProperties') {
         requireRefs(action, 'object', unitSet);
-        if (value(action, 'move_type') === 'navmesh') { requireRefs(action, 'target', areaSet); assert(value(action, 'speed') > 0, 'Resume must restore speed after stand'); }
+        if (value(action, 'move_type') === 'navmesh') { assert.equal(values(action, 'target').length, 0, 'Area destination belongs to unitMoveTo'); assert(value(action, 'speed') > 0, 'Resume must restore speed after stand'); }
         assert.notEqual(value(action, 'ignoreGunSpeedLimits'), true);
         assert.notEqual(value(action, 'isImmortal'), true);
       }
+      if (action.name === 'unitMoveTo') { requireRefs(action, 'object', unitSet); requireRefs(action, 'target', areaSet); assert(value(action, 'speed') > 0); assert.equal(value(action, 'follow_target'), false); }
       if (action.name === 'unitAttackTarget') { requireRefs(action, 'object', unitSet); requireRefs(action, 'target', unitSet); assert.equal(value(action, 'playerAttracted'), false); }
-      if (['missionMarkAsRespawnPoint', 'missionMarkAsWaypoint'].includes(action.name)) requireRefs(action, 'target', areaSet);
+      if (['missionMarkAsRespawnPoint', 'missionMarkAsWaypoint'].includes(action.name)) requireRefs(action, 'target', new Set([...areaSet, ...unitSet]));
+      if (action.name === 'unitRespawn') { requireRefs(action, 'object', unitSet); requireRefs(action, 'target', new Set([...areaSet, ...unitSet])); }
     }
   }
   const tacticalTick = triggers.find(t => t.name === 'tactical_tick');
@@ -70,9 +77,9 @@ for (const file of files) {
   assert(!triggers.some(t => /^tank_\d+_\d+_attack$/.test(t.name)), 'Do not periodically overwrite moving units with attack tasks');
   for (const trig of triggers) {
     const commands = ['actions', 'else_actions'].flatMap(branch => child(trig, branch).children)
-      .filter(action => action.name === 'unitAttackTarget' || action.name === 'unitSetProperties' && value(action, 'move_type'));
+      .filter(action => action.name === 'unitMoveTo' || action.name === 'unitAttackTarget' || action.name === 'unitSetProperties' && value(action, 'move_type'));
     if (commands.length && trig.name !== 'initialize') {
-      assert.equal(child(trig, 'events').children.length, 0, 'Only synchronous tactical children may command a unit');
+      assert.equal(child(trig, 'events').children[0]?.name, 'periodicEvent', 'Keep the native disabled-trigger event shape');
       assert.equal(value(trig, 'is_enabled'), false, 'Tactical children must not run independently');
     }
   }
@@ -83,8 +90,14 @@ for (const file of files) {
     assert.equal(members.length, new Set(members).size);
   }
   for (const route of manifest.tactics.routes) {
-    assert.equal(route.anchors.at(-1), 'B');
+    const record = manifest.groundUnits.find(unit => unit.id === route.unit);
+    assert.equal(route.anchors.at(-1), record.homeObjective ?? 'B');
     assert(route.checkpoints.every(point => point.provenance && point.position.every(Number.isFinite)), 'Tactical waypoints require finite native coordinates and provenance');
+    for (const point of route.checkpoints) if (point.provenance.parentPosition) {
+      const [x, y, z] = point.provenance.parentPosition;
+      assert.equal(point.position[1], y, 'Subregion uses native volume-center Y, not invented terrain Y');
+      assert(Math.hypot(point.position[0] - x, point.position[2] - z) + point.radius <= point.provenance.parentRadius, 'Authored subregion must fit the native objective cylinder');
+    }
   }
   const tick = triggers.find(t => t.name === 'objective_tick');
   assert.deepEqual(child(tick, 'actions').children.map(x => value(x, 'target')), ['scan_a', 'scan_b', 'progress_a', 'progress_b']);

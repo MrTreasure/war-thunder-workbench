@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "bindings": [],
+  "basis": "No Wiki station/content identity to native CDK slot binding has been independently verified. Do not populate this registry from equal ammunition totals, row numbers, or native tier numbers.",
+  "sources": [
+    {
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/gui.vromfs.bin_u/scripts/unit/unitweaponrycustompresets.nut",
+      "sha256": "0ac5cdbbbe87759c085eb0aa7e3a216fb1cf3a8e253278d73e167e85e5f342e4",
+      "scope": "Account custom presets serialize Weapon(slot,preset). This does not prove an embedded CDK mission custom preset API."
+    }
+  ]
+}
