@@ -462,5 +462,9 @@
     "Do not include native airport/helipad AAA squads, defence restore scripts or tank base imports; only the authored sixteen AI ground slots per team are combatants.",
     "Airport servicing uses the built-in objectGroup airfield contract; this generator adds no restore, reload or invulnerability actions."
   ],
-  "serviceValidation": "Native runway/helipad objects and registration are source-backed. Client landing, repair, rearm and refuel remain untested."
+  "serviceValidation": "Native runway/helipad objects and registration are source-backed. Client landing, repair, rearm and refuel remain untested.",
+  "missionDefaults": {
+    "scoreLimit": 14000,
+    "basis": "Native Japan domination mission scoreLimit; retained as multiplayer mission header metadata. Scripted B capture and finite AI exhaustion remain the win conditions."
+  }
 }

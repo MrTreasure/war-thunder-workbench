@@ -38,6 +38,10 @@ export function createRoomMission(scene, configs, difficulty = 'standard') {
   // is the established custom PvP flag; no native capture/ticket imports here.
   assign(mission, t('type', 'domination'));
   assign(mission, yes('gt_versus', true));
+  // Native Japan domination and the checked community MP templates include a
+  // positive scoreLimit. Its omission is a source-backed header discrepancy;
+  // this candidate still needs server startup confirmation.
+  assign(mission, i('scoreLimit', airfields.missionDefaults.scoreLimit));
   assign(mission, t('restoreType', 'attempts'));
   assign(mission, yes('optionalTakeOff', false));
   assign(mission, t('locName', title));
@@ -93,7 +97,7 @@ export function createRoomMission(scene, configs, difficulty = 'standard') {
     const actions = child(eliminated, 'actions');
     actions.children = actions.children.map(action => action.name === 'playHint' ? hint(`${team === 1 ? 'A' : 'B'}方全部16个地面席位已耗尽复活次数。`) : action);
   }
-  return { ...result, manifest: { ...result.manifest, missionId, title, mode: 'custom-battle',
+  return { ...result, manifest: { ...result.manifest, missionId, title, mode: 'custom-battle', scoreLimit: airfields.missionDefaults.scoreLimit,
     playerSelection: 'native hangar / multiplayer URL mission; either team may join',
     playerSlots: { total: 32, perTeam: 16, countPerArmada: 1, idsByTeam: playerIds, admission: 'Room settings govern actual admission; generated wings are not a multiplayer client test.' },
     playerRespawnDelaySeconds: 5,
