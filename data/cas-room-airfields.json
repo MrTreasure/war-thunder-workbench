@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "level": "levels/avg_japan.bin",
+  "entries": [
+    {
+      "kind": "airfield",
+      "unit": {
+        "name": "t1_airfield",
+        "tm": [
+          [
+            -0.115791,
+            0.0,
+            -0.993273
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.993273,
+            0.0,
+            -0.115791
+          ],
+          [
+            1902.11,
+            -88.3716,
+            -11874.6
+          ]
+        ],
+        "unit_class": "dynaf_pg_1line_3000_universal",
+        "objLayer": 2,
+        "props": {
+          "army": 1,
+          "active": true
+        }
+      },
+      "registration": {
+        "loc_name": "missions/airfield_spawn",
+        "spawnEffect": false,
+        "radius": -1.0,
+        "target": "t1_airfield",
+        "team": "A",
+        "isStrictSpawn": false,
+        "resetStrictSpawnIndex": false,
+        "isAirfield": true,
+        "isUnit": false,
+        "forceCreate": false,
+        "useExisting": false,
+        "ignoreTeamsOnReuse": false,
+        "isIndividual": false,
+        "onlyOnePlayerPerSpawnPoint": false,
+        "removeAreas": false,
+        "replaceAreas": false,
+        "canSpawnOnNeutral": false,
+        "showOnMap": true,
+        "tags": {
+          "type_strike_ucav": false,
+          "helicopter": false,
+          "type_attack_helicopter": false,
+          "type_utility_helicopter": false,
+          "tank": false,
+          "artillery": false,
+          "aaa": false,
+          "ship": false
+        }
+      }
+    },
+    {
+      "kind": "airfield",
+      "unit": {
+        "name": "t2_airfield",
+        "tm": [
+          [
+            -0.0745542,
+            0.0,
+            0.997218
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -0.997218,
+            0.0,
+            -0.0745542
+          ],
+          [
+            2088.36,
+            483.099,
+            15954.3
+          ]
+        ],
+        "unit_class": "dynaf_pg_1line_3000_universal",
+        "objLayer": 2,
+        "props": {
+          "army": 2,
+          "active": true
+        }
+      },
+      "registration": {
+        "loc_name": "missions/airfield_spawn",
+        "spawnEffect": false,
+        "radius": -1.0,
+        "target": "t2_airfield",
+        "team": "B",
+        "isStrictSpawn": false,
+        "resetStrictSpawnIndex": false,
+        "isAirfield": true,
+        "isUnit": false,
+        "forceCreate": false,
+        "useExisting": false,
+        "ignoreTeamsOnReuse": false,
+        "isIndividual": false,
+        "onlyOnePlayerPerSpawnPoint": false,
+        "removeAreas": false,
+        "replaceAreas": false,
+        "canSpawnOnNeutral": false,
+        "showOnMap": true,
+        "tags": {
+          "type_strike_ucav": false,
+          "helicopter": false,
+          "type_attack_helicopter": false,
+          "type_utility_helicopter": false,
+          "tank": false,
+          "artillery": false,
+          "aaa": false,
+          "ship": false
+        }
+      }
+    },
+    {
+      "kind": "helipad",
+      "unit": {
+        "name": "t1_helipad",
+        "tm": [
+          [
+            -0.0397619,
+            0.0,
+            -0.999209
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.999209,
+            0.0,
+            -0.0397619
+          ],
+          [
+            2173.95,
+            564.3,
+            -2255.3
+          ]
+        ],
+        "unit_class": "dynHelipad_beton_a_ussr",
+        "objLayer": 2,
+        "props": {
+          "army": 1,
+          "isDelayed": true,
+          "active": true
+        }
+      },
+      "registration": {
+        "loc_name": "missions/helipad_spawn2",
+        "spawnEffect": false,
+        "radius": -1.0,
+        "target": "t1_helipad",
+        "team": "A",
+        "isStrictSpawn": false,
+        "resetStrictSpawnIndex": false,
+        "isAirfield": true,
+        "isUnit": false,
+        "forceCreate": false,
+        "useExisting": false,
+        "ignoreTeamsOnReuse": false,
+        "isIndividual": false,
+        "onlyOnePlayerPerSpawnPoint": false,
+        "removeAreas": false,
+        "replaceAreas": false,
+        "canSpawnOnNeutral": false,
+        "showOnMap": true,
+        "tags": {
+          "type_strike_ucav": false,
+          "helicopter": true,
+          "type_attack_helicopter": true,
+          "type_utility_helicopter": true,
+          "tank": false,
+          "artillery": false,
+          "aaa": false,
+          "ship": false
+        }
+      }
+    },
+    {
+      "kind": "helipad",
+      "unit": {
+        "name": "t1_helipad_farspawn",
+        "tm": [
+          [
+            -0.115866,
+            0.0,
+            -0.993265
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.993265,
+            0.0,
+            -0.115866
+          ],
+          [
+            538.212,
+            547.94,
+            -6325.51
+          ]
+        ],
+        "unit_class": "dynHelipad_beton_b_ussr",
+        "objLayer": 2,
+        "props": {
+          "army": 1,
+          "isDelayed": true,
+          "active": true
+        }
+      },
+      "registration": {
+        "loc_name": "missions/helipad_spawn1",
+        "spawnEffect": false,
+        "radius": -1.0,
+        "target": "t1_helipad_farspawn",
+        "team": "A",
+        "isStrictSpawn": false,
+        "resetStrictSpawnIndex": false,
+        "isAirfield": true,
+        "isUnit": false,
+        "forceCreate": false,
+        "useExisting": false,
+        "ignoreTeamsOnReuse": false,
+        "isIndividual": false,
+        "onlyOnePlayerPerSpawnPoint": false,
+        "removeAreas": false,
+        "replaceAreas": false,
+        "canSpawnOnNeutral": false,
+        "showOnMap": true,
+        "tags": {
+          "type_strike_ucav": false,
+          "helicopter": true,
+          "type_attack_helicopter": true,
+          "type_utility_helicopter": true,
+          "tank": false,
+          "artillery": false,
+          "aaa": false,
+          "ship": false
+        }
+      }
+    },
+    {
+      "kind": "helipad",
+      "unit": {
+        "name": "t2_helipad",
+        "tm": [
+          [
+            -0.0535564,
+            0.0,
+            0.998565
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -0.998565,
+            0.0,
+            -0.0535564
+          ],
+          [
+            1978.6,
+            355.0,
+            6317.65
+          ]
+        ],
+        "unit_class": "dynHelipad_beton_a_usa",
+        "objLayer": 2,
+        "props": {
+          "army": 2,
+          "isDelayed": true,
+          "active": true
+        }
+      },
+      "registration": {
+        "loc_name": "missions/helipad_spawn2",
+        "spawnEffect": false,
+        "radius": -1.0,
+        "target": "t2_helipad",
+        "team": "B",
+        "isStrictSpawn": false,
+        "resetStrictSpawnIndex": false,
+        "isAirfield": true,
+        "isUnit": false,
+        "forceCreate": false,
+        "useExisting": false,
+        "ignoreTeamsOnReuse": false,
+        "isIndividual": false,
+        "onlyOnePlayerPerSpawnPoint": false,
+        "removeAreas": false,
+        "replaceAreas": false,
+        "canSpawnOnNeutral": false,
+        "showOnMap": true,
+        "tags": {
+          "type_strike_ucav": false,
+          "helicopter": true,
+          "type_attack_helicopter": true,
+          "type_utility_helicopter": true,
+          "tank": false,
+          "artillery": false,
+          "aaa": false,
+          "ship": false
+        }
+      }
+    },
+    {
+      "kind": "helipad",
+      "unit": {
+        "name": "t2_helipad_farspawn",
+        "tm": [
+          [
+            0.0937889,
+            0.0,
+            0.995592
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            -0.995592,
+            0.0,
+            0.0937889
+          ],
+          [
+            1896.99,
+            326.556,
+            10801.5
+          ]
+        ],
+        "unit_class": "dynHelipad_beton_b_usa",
+        "objLayer": 2,
+        "props": {
+          "army": 2,
+          "isDelayed": true,
+          "active": true
+        }
+      },
+      "registration": {
+        "loc_name": "missions/helipad_spawn1",
+        "spawnEffect": false,
+        "radius": -1.0,
+        "target": "t2_helipad_farspawn",
+        "team": "B",
+        "isStrictSpawn": false,
+        "resetStrictSpawnIndex": false,
+        "isAirfield": true,
+        "isUnit": false,
+        "forceCreate": false,
+        "useExisting": false,
+        "ignoreTeamsOnReuse": false,
+        "isIndividual": false,
+        "onlyOnePlayerPerSpawnPoint": false,
+        "removeAreas": false,
+        "replaceAreas": false,
+        "canSpawnOnNeutral": false,
+        "showOnMap": true,
+        "tags": {
+          "type_strike_ucav": false,
+          "helicopter": true,
+          "type_attack_helicopter": true,
+          "type_utility_helicopter": true,
+          "tank": false,
+          "artillery": false,
+          "aaa": false,
+          "ship": false
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/airfields/template_japan_airfields_mid_ranks.blkx",
+      "path": "mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/airfields/template_japan_airfields_mid_ranks.blkx",
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "bytes": 28615,
+      "sha256": "39d3b59a2a7cd41e2215066059d6010d1fabc6ea33fff171c1f35b8a5f55f72e"
+    },
+    {
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/templates/tank_templates/air_spawn_template.blkx",
+      "path": "mis.vromfs.bin_u/gamedata/missions/templates/tank_templates/air_spawn_template.blkx",
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "bytes": 89316,
+      "sha256": "5aa214e308e1f3a9694b48b50a8906f6f2d43875d3dfe43d3e651949ec0e54d8"
+    },
+    {
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/template_japan_heli_spawn.blkx",
+      "sha256": "69b91bb536811259f063af2bb3df04b6990acedbb54b3837842ead9bb86c9e97",
+      "bytes": 15047
+    },
+    {
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/objectgroups/dynaf_pg_1line_3000_universal.blkx",
+      "path": "aces.vromfs.bin_u/gamedata/objectgroups/dynaf_pg_1line_3000_universal.blkx",
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "bytes": 451779,
+      "sha256": "eff33969d0768803c78dc7f8e50ad98d490af49c4af9a5e78377c68cca03a111"
+    },
+    {
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/japan_dom.blkx",
+      "path": "mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/japan_dom.blkx",
+      "bytes": 16567,
+      "sha256": "468b753a2f4e2389c62e1d211cfca9f76e3fec2299c1bcea98a0973937195182"
+    },
+    {
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/templates/tank_templates/tank_base_logic_template.blkx",
+      "path": "mis.vromfs.bin_u/gamedata/missions/templates/tank_templates/tank_base_logic_template.blkx",
+      "bytes": 106885,
+      "sha256": "8db88e9a2954933e37380685032d857ff6c257f52214b1aa2a6a16d47bb62d55"
+    },
+    {
+      "commit": "0b130ca423c9dfb6405dd62f319fe57a879330bc",
+      "url": "https://github.com/Hads84/HadsWarthunderMissions/blob/0b130ca423c9dfb6405dd62f319fe57a879330bc/Missions/aa_trainer.blk",
+      "bytes": 59036,
+      "sha256": "c67091625bc97b2c437e9977c331ab670cc62f5cb3316df8da4434add89cd370",
+      "basis": "Working community multiplayer mission: domination + gt_versus; repository README instructs Custom Mission maps."
+    },
+    {
+      "commit": "b06408c01e70e81afbe4f421a894b6f033283c62",
+      "url": "https://github.com/Adams-Galaxy/war-thunder-custom-missions/blob/b06408c01e70e81afbe4f421a894b6f033283c62/missions/ne-southeastern-city/normal.blk",
+      "bytes": 271692,
+      "sha256": "b836d5e61e0671b9513d8de312a2b896ca2cff6d0b2199371f00ab982247c69a",
+      "basis": "Existing multiplayer mission afterRespawnDelaySec integer field, value 480; adapting its value to five seconds is a training design choice, not a client timing measurement."
+    }
+  ],
+  "playerSlots": {
+    "total": 32,
+    "perTeam": 16,
+    "unitClass": "dummy_plane",
+    "countPerArmada": 1,
+    "player": true,
+    "basis": "One named armada per wing follows the native tank_base_logic_template. Sixteen wings per team are the authored 32-player room capacity; room settings may lower admission."
+  },
+  "adaptations": [
+    "Keep two original dynamic airfield objects and four delayed helipads; wake delayed helipads at initialization using native unitWakeUp.",
+    "Resolve native @airfield and @helipad string variables to their concrete original unit names.",
+    "Do not include native airport/helipad AAA squads, defence restore scripts or tank base imports; only the authored sixteen AI ground slots per team are combatants.",
+    "Airport servicing uses the built-in objectGroup airfield contract; this generator adds no restore, reload or invulnerability actions."
+  ],
+  "serviceValidation": "Native runway/helipad objects and registration are source-backed. Client landing, repair, rearm and refuel remain untested."
+}
