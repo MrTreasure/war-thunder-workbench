@@ -54,3 +54,10 @@
 .wt-training-confirm-modal .wt-cas-forces { margin: 0; }
 .wt-training-aircraft-image { width: 100%; height: 180px; object-fit: contain; }
 .wt-training-confirm-modal .wt-game-button { justify-self: end; }
+
+.wt-training-install { padding-top: 12px; border-top: 1px solid var(--wt-line); }
+.wt-training-install h4 { margin: 0 0 8px; font-size: 13px; color: var(--wt-ink); }
+.wt-training-install ol { padding-left: 20px; margin: 0; display: grid; gap: 8px; }
+.wt-training-install li, .wt-training-install p { font-size: 12px; line-height: 1.7; color: var(--wt-muted); }
+.wt-training-install p { margin: 8px 0 0; }
+.wt-training-install code { color: var(--wt-ink); overflow-wrap: anywhere; }

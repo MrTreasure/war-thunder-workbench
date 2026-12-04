@@ -40,6 +40,19 @@ export type TrainingDownloadSelection = {
   respawnLocation?: "air" | "airfield";
   loadoutSelection?: TrainingLoadoutSelection;
 };
+function TrainingInstallInstructions() {
+  return (
+    <section className="wt-training-install" aria-label="任务安装与使用">
+      <h4>下载后怎么用</h4>
+      <ol>
+        <li>将下载的 <code>.blk</code> 文件放入游戏安装目录下的 <code>UserMissions</code> 文件夹；没有该文件夹就新建。</li>
+        <li>进入游戏「菜单 → 用户任务」，选择下载的任务标题并启动。列表未更新时，重新进入用户任务。</li>
+      </ol>
+      <p>Steam：库中右键「战争雷霆」→ 管理 → 浏览本地文件，即可找到安装目录。保留文件的 <code>.blk</code> 扩展名。</p>
+    </section>
+  );
+}
+
 export function TrainingPlayerConfiguration({
   owned,
   country,
@@ -268,6 +281,7 @@ export function TrainingPlayerConfiguration({
             >
               确认配置并下载
             </GameButton>
+            <TrainingInstallInstructions />
           </section>
           <details className="wt-cas-map-disclosure" open>
             <summary>战场部署</summary>
@@ -301,7 +315,7 @@ export function TrainingPlayerConfiguration({
                 <dd>{selectedLoadoutLabel || "已选挂载不可用"}</dd>
               </div>
             </dl>
-            <p>下载后放入游戏 UserMissions 文件夹，从用户任务启动。</p>
+            <TrainingInstallInstructions />
             {error && <p role="alert">{error}</p>}
             <GameButton
               tone="primary"
