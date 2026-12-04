@@ -26,7 +26,7 @@ export function planTactics(scene, records, difficulty, registry) {
   for (const team of [1, 2]) {
     const members = records.filter(x => x.team === team);
     const sizes = [5, 5, members.length - 10];
-    if (![4, 5].includes(sizes[2])) throw new Error('Tactical team must contain fourteen or fifteen main tanks');
+    if (![4, 5, 6].includes(sizes[2])) throw new Error('Tactical team must contain fourteen to sixteen main tanks');
     let offset = 0;
     for (let g = 0; g < 3; g++) {
       const role = registry.groupRoles[g], id = `team${team}_${role}`, assigned = members.slice(offset, offset + sizes[g]);

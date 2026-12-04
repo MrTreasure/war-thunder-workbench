@@ -72,7 +72,7 @@ test('fixed initial force, three groups per side, native disabled callbacks and 
   for (const difficulty of ['introduction', 'standard', 'pressure']) {
     const s = simulation(difficulty), groups = s.manifest.tactics.groups;
     assert.equal(groups.length, 6);
-    for (const team of [1, 2]) assert.deepEqual(groups.filter(g => g.team === team).map(g => g.members.length), difficulty === 'pressure' ? [5, 5, 4] : [5, 5, 5]);
+    for (const team of [1, 2]) assert.deepEqual(groups.filter(g => g.team === team).map(g => g.members.length), difficulty === 'introduction' ? [5, 5, 6] : difficulty === 'pressure' ? [5, 5, 4] : [5, 5, 5]);
     for (const [id, trig] of s.triggers) {
       if (/^(?:tank_|team\d_)/.test(id)) {
         assert.equal(value(trig, 'is_enabled'), false);
@@ -92,7 +92,7 @@ test('fixed initial force, three groups per side, native disabled callbacks and 
         assert(value(action, 'speed') > 0);
       }
     }
-    assert.equal(s.manifest.defenseUnits.length, difficulty === 'pressure' ? 4 : 2);
+    assert.equal(s.manifest.defenseUnits.length, difficulty === 'introduction' ? 0 : difficulty === 'pressure' ? 4 : 2);
   }
 });
 

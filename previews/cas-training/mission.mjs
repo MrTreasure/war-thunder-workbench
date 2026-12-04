@@ -3,7 +3,7 @@ import { planTactics, compileTactics } from './tactics.mjs';
 import { block as b, text as t, int as i, real as r, bool as yes, matrix } from './blk.mjs';
 
 export const presets = {
-  introduction: { label: '入门', teamSize: 16, initialA: 15, initialB: 15, reserveA: 0, reserveB: 0, defenses: 1, missile: false, holdSeconds: 120 },
+  introduction: { label: '入门', teamSize: 16, initialA: 16, initialB: 16, reserveA: 0, reserveB: 0, defenses: 0, missile: false, holdSeconds: 120 },
   standard: { label: '标准', teamSize: 16, initialA: 15, initialB: 15, reserveA: 0, reserveB: 0, defenses: 1, missile: true, holdSeconds: 120 },
   pressure: { label: '压力', teamSize: 16, initialA: 14, initialB: 14, reserveA: 0, reserveB: 0, defenses: 2, missile: true, holdSeconds: 120 },
 };

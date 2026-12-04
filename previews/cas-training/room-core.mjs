@@ -48,7 +48,7 @@ export function createRoomMission(scene, configs, difficulty = 'standard') {
   assign(mission, t('restoreType', 'attempts'));
   assign(mission, yes('optionalTakeOff', false));
   assign(mission, t('locName', title));
-  assign(mission, t('locDesc', `${title}。双方玩家均可加入，使用房间允许的机库飞机或直升机，自选挂载与出生点。双方各16辆AI地面载具，含防空；坦克45秒、防空90秒后从原出生点复活，每车额外2次。主战坦克连续独占B点120秒，或耗尽敌方全部地面复活次数获胜。机场及直升机坪使用正常返场补给。`));
+  assign(mission, t('locDesc', `${title}。双方玩家均可加入，使用房间允许的机库飞机或直升机，自选挂载与出生点。双方各16辆AI地面载具，${result.manifest.preset.defenses ? '含防空' : '无防空'}；坦克45秒、防空90秒后从原出生点复活，每车额外2次。主战坦克连续独占B点120秒，或耗尽敌方全部地面复活次数获胜。机场及直升机坪使用正常返场补给。`));
   // This is the engine's per-base respawn delay field, also read by the native
   // respawn-bases UI. It does not prove a universal five-second death-to-flight
   // countdown, nor bypass room spawn rules or the selection screen.
