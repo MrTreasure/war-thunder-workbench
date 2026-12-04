@@ -1,0 +1,38 @@
+.wt-cas-room-page {
+  width: min(100%, 1560px);
+}
+.wt-cas-room-intro {
+  max-width: 72ch;
+  margin: 14px 0 0;
+  color: var(--wt-body);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.wt-cas-room-workspace {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+  gap: 0 24px;
+  align-items: start;
+}
+.wt-cas-room-setup,
+.wt-cas-room-map {
+  min-width: 0;
+}
+.wt-cas-room-page .wt-cas-difficulties {
+  flex-wrap: wrap;
+}
+.wt-cas-room-page .wt-cas-difficulty {
+  flex: 1;
+  min-width: 80px;
+  padding-inline: 10px;
+}
+.wt-cas-room-page .wt-cas-forces {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.wt-cas-room-rules > summary {
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--wt-body);
+  font-size: 14px;
+  cursor: pointer;
+}
