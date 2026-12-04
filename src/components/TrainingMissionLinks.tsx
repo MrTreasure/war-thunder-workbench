@@ -1,5 +1,5 @@
-import { t } from "../i18n/core";
 import { useLocale } from "../i18n/react";
+import { t as trainingText } from "../i18n/core";
 import { useEffect, useId, useRef, useState } from "react";
 import { useWorkbenchAccount } from "../WorkbenchAccount";
 import { statsRequest } from "../player-stats-api";
@@ -10,32 +10,34 @@ import {
 } from "../training-mission-links";
 import { GameButton, GameLinkButton } from "./GameButton";
 
-type Props = { missionURL: string; zipURL: string; label: string };
+type Props = { missionURL: string; zipURL?: string; label: string };
+
+export function TrainingTaskLink(props: Omit<Props, "zipURL">) {
+  useLocale();
+  return <TrainingMissionLinks {...props} />;
+}
 
 export function TrainingMissionLinks({ missionURL, zipURL, label }: Props) {
   useLocale();
   const { user, initializing, busy, login, error, identityVersion } = useWorkbenchAccount();
-  if (initializing) return <output className="wt-cas-hint">{t("正在确认登录状态…")}</output>;
+  if (initializing) return <output className="wt-cas-hint">{trainingText("正在确认登录状态…")}</output>;
   if (!user)
     return (
       <div className="wt-cas-actions">
-        <GameButton tone="primary" busy={busy} onClick={() => void login().catch(() => {})}>
-          {t("登录后获取任务链接")}
-        </GameButton>
-        {error && <p role="alert">{t(error)}</p>}
+        <GameButton tone="primary" busy={busy} onClick={() => void login().catch(() => {})}>{trainingText("登录后获取任务链接")}</GameButton>
+        {error && <p role="alert">{trainingText(error)}</p>}
       </div>
     );
-  let resourceIds: [string, string];
+  let resourceIds: string[];
   try {
-    resourceIds = [trainingResourceId(missionURL, "blk"), trainingResourceId(zipURL, "zip")];
+    resourceIds = [trainingResourceId(missionURL, "blk")];
+    if (zipURL) resourceIds.push(trainingResourceId(zipURL, "zip"));
   } catch {
     return (
-      <p className="wt-cas-hint" role="alert">
-        {t("训练任务资源无效。")}
-      </p>
+      <p className="wt-cas-hint" role="alert">{trainingText("训练任务资源无效。")}</p>
     );
   }
-  // A new identity or resource pair unmounts the previous request and its copy state
+  // A new identity or resource set unmounts the previous request and its copy state
   // synchronously. Old account links never survive until an effect cleanup runs.
   const scope = JSON.stringify([user.id, identityVersion, ...resourceIds]);
   return <IssuedLinks key={scope} ownerId={user.id} resourceIds={resourceIds} label={label} />;
@@ -47,10 +49,10 @@ function IssuedLinks({
   label,
 }: {
   ownerId: string;
-  resourceIds: [string, string];
+  resourceIds: string[];
   label: string;
 }) {
-  const [missionId, zipId] = resourceIds;
+  const [missionId, zipId = ""] = resourceIds;
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<{
     ownerId: string;
@@ -66,14 +68,15 @@ function IssuedLinks({
   useEffect(() => {
     const controller = new AbortController();
     controllerRef.current = controller;
+    const requestedIds = zipId ? [missionId, zipId] : [missionId];
     void statsRequest<unknown>(
       "account/training-links",
-      { resourceIds: [missionId, zipId] },
+      { resourceIds: requestedIds },
       controller.signal,
     )
       .then((payload) => {
         if (controller.signal.aborted) return;
-        const items = validateTrainingLinks(payload, ownerId, [missionId, zipId]);
+        const items = validateTrainingLinks(payload, ownerId, requestedIds);
         setResult({ ownerId, missionId, zipId, items });
       })
       .catch(() => {
@@ -89,18 +92,16 @@ function IssuedLinks({
   if (!current)
     return failed ? (
       <div className="wt-cas-actions">
-        <p role="alert">{t("任务链接签发失败，请重试。")}</p>
+        <p role="alert">{trainingText("任务链接签发失败，请重试。")}</p>
         <GameButton
           onClick={() => {
             setFailed(false);
             setAttempt((n) => n + 1);
           }}
-        >
-          {t("重试获取链接")}
-        </GameButton>
+        >{trainingText("重试获取链接")}</GameButton>
       </div>
     ) : (
-      <output className="wt-cas-hint">{t("正在获取任务链接…")}</output>
+      <output className="wt-cas-hint">{trainingText("正在获取任务链接…")}</output>
     );
   const [mission, archive] = current.items;
   async function copyURL() {
@@ -121,8 +122,7 @@ function IssuedLinks({
   return (
     <>
       <label className="wt-cas-url-label" htmlFor={inputId}>
-        {t("{0}任务完整URL", [label])}
-      </label>
+        {trainingText("{0}任务完整URL", [label])}</label>
       <input
         id={inputId}
         ref={input}
@@ -134,21 +134,19 @@ function IssuedLinks({
         onFocus={(event) => event.currentTarget.select()}
       />
       <div className="wt-cas-actions">
-        <GameButton tone="primary" onClick={() => void copyURL()}>
-          {t("复制任务URL")}
-        </GameButton>
-        <GameLinkButton href={archive.url} download>
-          {t("下载任务 ZIP")}
-        </GameLinkButton>
+        <GameButton tone="primary" onClick={() => void copyURL()}>{trainingText("复制任务URL")}</GameButton>
+        {archive && (
+          <GameLinkButton href={archive.url} download>{trainingText("下载任务 ZIP")}</GameLinkButton>
+        )}
         <output className="wt-cas-copy-result" aria-live="polite">
           {copied?.url === mission.url
             ? copied.ok
-              ? t("已复制，可到游戏内粘贴。")
-              : t("自动复制未成功，请选中上方完整URL手动复制。")
+              ? trainingText("已复制，可到游戏内粘贴。")
+              : trainingText("自动复制未成功，请选中上方完整URL手动复制。")
             : ""}
         </output>
       </div>
-      <p className="wt-cas-hint">{t("链接包含当前账号ID，请勿当作匿名链接。")}</p>
+      <p className="wt-cas-hint">{trainingText("链接包含当前账号ID，请勿当作匿名链接。")}</p>
     </>
   );
 }

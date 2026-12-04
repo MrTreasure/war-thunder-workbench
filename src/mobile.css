@@ -4570,3 +4570,38 @@
   .workbench-content .wt-cas-forces { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .workbench-content .wt-cas-actions > .wt-game-button { width: 100%; }
 }
+
+/* Compact CAS sortie workspace. */
+@media (max-width: 1000px) {
+  .workbench-content .wt-cas-config-toolbar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .workbench-content .wt-cas-config-search {
+    grid-column: 1 / -1;
+  }
+  .workbench-content .wt-cas-config-workspace {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+@media (max-width: 800px) {
+  .workbench-content .wt-cas-config-page {
+    height: auto;
+    padding: 16px;
+  }
+  .workbench-content .wt-cas-config-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workbench-content .wt-cas-config-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+  .workbench-content .wt-cas-owned-grid {
+    max-height: 50vh;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .workbench-content .wt-cas-mission-pane {
+    border-left: 0;
+    padding-left: 0;
+    overflow: visible;
+  }
+}

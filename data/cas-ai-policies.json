@@ -66,7 +66,17 @@
   "commandOwnership": "One synchronous per-second tactical dispatcher; state-entry commands only, no asynchronous wait or periodic attack while moving.",
   "regroup": "Once per group after own named tank losses; preserve each unit's current leg and phase, resume that leg after stand.",
   "recapture": "Once per mobile/support group after opposing exclusive B presence; release waiting units or explicitly retask A/C-stage units to B. Deferred while regrouping. Uses public objective state, not unknown enemy coordinates.",
-  "geometry": "Native authored spawn/A/C/B anchors only; navmesh resolves paths in engine. Anchors do not prove passability, cover, or tactical superiority.",
+  "geometry": "Native spawn XYZ and A/B/C capture cylinders retained. Per-vehicle subregions are authored inside those cylinders; native volume-center Y is not a measured ground height. Navmesh passability and cover remain client-validation items.",
   "returnToObjectiveSeconds": 3,
-  "objectiveRetention": "Engaging units outside B for three consecutive active/alive dispatcher ticks are explicitly reassigned to their final B leg; brief exits and regroup pauses do not trigger."
+  "routeMode": "native-fronts",
+  "frontAllocation": {
+    "directBThroughZone": 3,
+    "supportThroughZone": 6,
+    "launchDelaysSeconds": [0, 2, 4, 7, 9, 12, 15, 19],
+    "cellRadiusMeters": 8,
+    "cellRingScale": 0.55,
+    "cellArcRadians": 1.6,
+    "basis": "Authored training allocation, informed by observed first A/B/C entries and native spawn columns; not fitted player probabilities. Cells are subvolumes of native capture cylinders, not measured ground heights or verified cover."
+  },
+  "objectiveRetention": "Engaging units outside their current goal region for three consecutive active/alive dispatcher ticks are explicitly reassigned to that goal; brief exits and regroup pauses do not trigger."
 }

@@ -29,8 +29,40 @@ export function write(nodes, depth = 0) {
   }).join('');
 }
 
+// BLK braces delimit blocks even without surrounding line breaks. Expand only
+// structural braces for the line reader; quoted values and comments stay intact.
+function expandInlineBlocks(source) {
+  const output = [];
+  let quoted = false, escaped = false, comment = false, lineHasContent = false;
+  for (let index = 0; index < source.length; index++) {
+    const char = source[index], next = source[index + 1];
+    if (comment) {
+      output.push(char);
+      if (char === '\n') { comment = false; lineHasContent = false; }
+      continue;
+    }
+    if (quoted) {
+      output.push(char);
+      if (escaped) escaped = false;
+      else if (char === '\\') escaped = true;
+      else if (char === '"') quoted = false;
+      continue;
+    }
+    if (char === '/' && next === '/') { output.push('//'); index++; comment = true; continue; }
+    if (char === '"') quoted = true;
+    if (char === '}' && lineHasContent) { output.push('\n'); lineHasContent = false; }
+    output.push(char);
+    if (char === '\n') lineHasContent = false;
+    else if (!/\s/.test(char)) lineHasContent = true;
+    if ((char === '{' || char === '}') && next !== undefined && next !== '\n' && next !== '\r') {
+      output.push('\n'); lineHasContent = false;
+    }
+  }
+  return output.join('');
+}
+
 export function parse(source) {
-  const lines = source.split(/\r?\n/), root = [], stack = [root];
+  const lines = expandInlineBlocks(source).split(/\r?\n/), root = [], stack = [root];
   for (let index = 0; index < lines.length; index++) {
     const line = lines[index].trim();
     if (!line || line.startsWith('//')) continue;

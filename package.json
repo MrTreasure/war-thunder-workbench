@@ -24,7 +24,7 @@
     "refresh:guides": "node scripts/extract-map-atlas.mjs",
     "refresh:collections": "node scripts/extract-map-collections.mjs",
     "check:account-startup": "node --test scripts/check-account-startup.mjs",
-    "check": "pnpm run typecheck && pnpm run lint && pnpm run check:account-startup && pnpm run check:data && pnpm run check:i18n && pnpm run check:map-editor && pnpm run check:map-routes && pnpm run check:platform-bootstrap && pnpm run check:image-cache && pnpm run check:sale-cart && pnpm run check:loadouts && pnpm run check:vehicle-compare && pnpm run check:video-library && pnpm run check:app-update && pnpm run check:comparison-purpose && pnpm run check:home && pnpm run check:tree-gestures && pnpm run check:player-analysis && pnpm run check:research-planner && pnpm run check:protection",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run check:account-startup && pnpm run check:data && pnpm run check:i18n && pnpm run check:map-editor && pnpm run check:map-routes && pnpm run check:platform-bootstrap && pnpm run check:image-cache && pnpm run check:sale-cart && pnpm run check:loadouts && pnpm run check:vehicle-compare && pnpm run check:video-library && pnpm run check:app-update && pnpm run check:comparison-purpose && pnpm run check:home && pnpm run check:tree-gestures && pnpm run check:player-analysis && pnpm run check:research-planner && pnpm run check:protection && pnpm run check:training",
     "check:vehicle-compare": "node --experimental-strip-types scripts/check-vehicle-compare.mjs",
     "benchmark:toolchain": "node scripts/benchmark-toolchain.mjs",
     "check:sale-cart": "node --experimental-strip-types scripts/check-sale-cart.mjs",
@@ -56,7 +56,8 @@
     "check:research-planner": "node --experimental-strip-types scripts/check-research-planner.mjs",
     "check:player-analysis": "node --experimental-strip-types scripts/check-player-br-analysis.mjs",
     "check:protection": "node --test scripts/protection/*.test.mjs previews/protection-result/model-cache.test.mjs && node scripts/protection/check-data.mjs && oxlint previews/protection-result scripts/protection --deny-warnings",
-    "build:protection": "node scripts/protection/build.mjs"
+    "build:protection": "node scripts/protection/build.mjs",
+    "check:training": "node --experimental-strip-types --test scripts/check-training-builder.mjs && node --test previews/cas-training/local.test.mjs previews/cas-training/tactics.test.mjs previews/air-training/state.test.mjs"
   },
   "dependencies": {
     "@noble/hashes": "2.4.0",

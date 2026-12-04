@@ -130,7 +130,15 @@ function makePlan(unit: VehicleFacts, country: string, data: WikiLoadouts): Load
     updatedAt: new Date().toISOString(),
   };
 }
-export function LoadoutWorkbench() {
+
+export type EmbeddedLoadoutEditor = {
+  country: string;
+  vehicleId: string;
+  initialPlan?: LoadoutPlan | null;
+  onUse: (plan: LoadoutPlan, snapshot: WikiLoadouts) => void;
+};
+
+export function LoadoutWorkbench({ embedded }: { embedded?: EmbeddedLoadoutEditor } = {}) {
   useLocale();
   const account = useWorkbenchAccount();
   const { session } = account;
@@ -164,14 +172,14 @@ export function LoadoutWorkbench() {
         <p>{t("正在恢复账号方案…")}</p>
       </main>
     );
-  return <LoadoutPage key={owner} owner={owner} />;
+  return <LoadoutPage key={owner} owner={owner} embedded={embedded} />;
 }
-function LoadoutPage({ owner }: { owner: string }) {
-  useLocale();
+
+function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLoadoutEditor }) {
   const workspace = useAccountWorkspace();
   const tagAccess = useGameTagAccess("loadouts");
   const navigate = useNavigate();
-  const search = useRouterState({
+  const routeSearch = useRouterState({
     select: (s) =>
       s.location.search as {
         recommendation?: string;
@@ -179,7 +187,12 @@ function LoadoutPage({ owner }: { owner: string }) {
         vehicle?: string;
       },
   });
-  const [tab, setTab] = useState<"editor" | "search" | "saved" | "hall">("saved");
+  const search = embedded
+    ? { country: embedded.country, vehicle: embedded.vehicleId, recommendation: undefined }
+    : routeSearch;
+  const [tab, setTab] = useState<"editor" | "search" | "saved" | "hall">(
+    embedded ? "editor" : "saved",
+  );
   const [country, setCountry] = useState(() =>
     search.country && Object.hasOwn(countries, search.country) ? search.country : "",
   );
@@ -193,7 +206,9 @@ function LoadoutPage({ owner }: { owner: string }) {
   const [mode, setMode] = useState<Mode>("rb");
   const [plan, setPlan] = useState<LoadoutPlan | null>(null);
   const [draft, saveDraft, draftError] = useStored(
-    `wt-loadout-draft-v1:${owner}`,
+    embedded
+      ? `wt-training-loadout-draft-v1:${owner}:${embedded.country}:${embedded.vehicleId}`
+      : `wt-loadout-draft-v1:${owner}`,
     null as LoadoutPlan | null,
     planOrNull,
     undefined,
@@ -394,7 +409,12 @@ function LoadoutPage({ owner }: { owner: string }) {
         const target = vehicleStore.getFacts().get(targetId);
         if (target?.country === targetCountry && target.wikiDetails?.loadouts)
           // oxlint-disable-next-line react/purity -- Runs after the asynchronous country read, never during render.
-          openPlan(makePlan(target, targetCountry, target.wikiDetails.loadouts));
+          openPlan(
+            embedded?.initialPlan?.country === targetCountry &&
+              embedded.initialPlan.vehicleId === targetId
+              ? embedded.initialPlan
+              : makePlan(target, targetCountry, target.wikiDetails.loadouts),
+          );
         else setError(t("当前国家资料未找到这个机型。"));
       },
       (cause: unknown) => {
@@ -404,7 +424,7 @@ function LoadoutPage({ owner }: { owner: string }) {
     return () => {
       active = false;
     };
-  }, [search.country, search.vehicle, openPlan]);
+  }, [search.country, search.vehicle, openPlan, embedded?.initialPlan]);
   const mutate = (next: LoadoutPlan) => {
     if (plan) setHistory((old) => [...old.slice(-39), structuredClone(plan)]);
     setFuture([]);
@@ -532,7 +552,7 @@ function LoadoutPage({ owner }: { owner: string }) {
     if (value === "clear" && data)
       mutate({ ...plan, mounts: [], preset: data.hardpoints.length ? null : plan.preset });
     if (value === "export") downloadPlan(plan);
-    if (value === "back") {
+    if (value === "back" && !embedded) {
       setWorkingPlan(null);
       setVehicle("");
       setTab("saved");
@@ -649,47 +669,47 @@ function LoadoutPage({ owner }: { owner: string }) {
   };
   return (
     <main className="wt-mount-page">
-      <div className="wt-mount-heading">
-        <div>
-          <h2>{tab === "editor" ? t("配置挂载") : t("模拟挂载")}</h2>
-          <p>{t("我的挂载 · 云端保存与应用内推荐")}</p>
-        </div>
-        <button
-          className="quiet-button"
-          onClick={() => {
-            setImporting(true);
-            setPending(null);
-            setImportText("");
-          }}
-        >
-          {t("导入方案")}
-        </button>
-        <button className="primary-button" onClick={() => setSelecting("new")}>
-          {t("＋ 添加挂载")}
-        </button>
-      </div>
-      <nav className="wt-lineup-sections wt-mount-tabs" aria-label={t("挂载工具")}>
-        {(
-          [
-            ["saved", t("我的挂载（{0}）", [saved.length])],
-            ["hall", t("挂载大厅")],
-            ["search", t("按挂载找机型")],
-          ] as const
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            className="wt-lineup-section-link"
-            aria-pressed={tab === key}
-            onClick={() => {
-              setTab(key);
-              if (key === "search") void fetchWeapons();
-              if (key === "saved") void refreshShares();
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
+      {!embedded && (
+        <>
+          <div className="wt-mount-heading">
+            <div>
+              <h2>{tab === "editor" ? t("配置挂载") : t("模拟挂载")}</h2>
+              <p>{t("我的挂载 · 云端保存与应用内推荐")}</p>
+            </div>
+            <button
+              className="quiet-button"
+              onClick={() => {
+                setImporting(true);
+                setPending(null);
+                setImportText("");
+              }}
+            >{t("导入方案")}</button>
+            <button className="primary-button" onClick={() => setSelecting("new")}>{t("＋ 添加挂载")}</button>
+          </div>
+          <nav className="wt-lineup-sections wt-mount-tabs" aria-label={t("挂载工具")}>
+            {(
+              [
+                ["saved", t("我的挂载（{0}）", [saved.length])],
+                ["hall", t("挂载大厅")],
+                ["search", t("按挂载找机型")],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                className="wt-lineup-section-link"
+                aria-pressed={tab === key}
+                onClick={() => {
+                  setTab(key);
+                  if (key === "search") void fetchWeapons();
+                  if (key === "saved") void refreshShares();
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+        </>
+      )}
       {(error || storageError || draftError || loadState.error) && (
         <p role="alert" className="wt-mount-error">
           {error || storageError || draftError || loadState.error}
@@ -708,8 +728,8 @@ function LoadoutPage({ owner }: { owner: string }) {
       {tab === "editor" && (
         <>
           <div className="wt-mount-editor-toolbar">
-            <button onClick={() => secondaryAction("back")}>{t("← 返回挂载列表")}</button>
-            <button onClick={() => setSelecting("replace")}>{t("重新选择机型")}</button>
+            {!embedded && <button onClick={() => secondaryAction("back")}>{t("← 返回挂载列表")}</button>}
+            {!embedded && <button onClick={() => setSelecting("replace")}>{t("重新选择机型")}</button>}
             <GameSelect
               aria-label={t("权重模式")}
               value={mode}
@@ -972,7 +992,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                   </button>
                   <button onClick={() => secondaryAction("clear")}>{t("清空")}</button>
                   <button onClick={() => secondaryAction("export")}>{t("导出文件")}</button>
-                  <button onClick={() => secondaryAction("back")}>{t("返回方案")}</button>
+                  {!embedded && <button onClick={() => secondaryAction("back")}>{t("返回方案")}</button>}
                 </div>
                 <div className="wt-mount-mobile-actions">
                   <GameSelect
@@ -989,7 +1009,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                     </option>
                     <option value="clear">{t("清空")}</option>
                     <option value="export">{t("导出文件")}</option>
-                    <option value="back">{t("返回方案")}</option>
+                    {!embedded && <option value="back">{t("返回方案")}</option>}
                   </GameSelect>
                 </div>
                 <span className="wt-mount-action-spacer" />
@@ -1006,6 +1026,20 @@ function LoadoutPage({ owner }: { owner: string }) {
                 >
                   {storageStatus.sending ? t("正在保存…") : t("保存方案")}
                 </button>
+                {embedded && (
+                  <button
+                    className="primary-button"
+                    disabled={
+                      busy ||
+                      !!check?.issues.length ||
+                      !validLoadoutPlan(plan) ||
+                      loadoutRevision(data) !== plan.sourceHash ||
+                      plan.country !== embedded.country ||
+                      plan.vehicleId !== embedded.vehicleId
+                    }
+                    onClick={() => embedded.onUse(structuredClone(plan), structuredClone(data))}
+                  >{t("用于训练")}</button>
+                )}
               </div>
             </>
           )}
