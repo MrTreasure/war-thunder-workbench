@@ -52,3 +52,7 @@ URL任务开房资格及客户端入口以[官方说明](https://wiki.warthunder
 用户同时观察到天上有飞机AI、地上有坦克。文件中的32个 `dummy_plane` 都是 `player=true` 的玩家席位；全部64条 `unitRespawn` 只指向原32辆坦克。房间自动添加的机器人与脚本地面载具分开，关闭自动机器人后继续检查地面复活，不把系统飞机机器人作为坦克变成飞机的证据。
 
 [官方触发器表](https://wiki.warthunder.com/cdk/7436-cdk-mission-editor-triggers) 的模式列将 `unitRespawn`、`triggerEnable`、`triggerActivate` 和 `varCompareInt` 标为 Both，不能将完整任务冲突归因于这些动作仅限单人。官方表的模式支持也不等于当前整套任务已经通过服务器或行为验证。
+
+519变量声明排查版 `cas-japan-variables-519.338bbf7d78b98998.blk` 已由老大确认在房间自动AI开启和关闭时均能开局。它仅在已通过的移动版上追加完整任务原有的519个零值整数声明，尚未执行变量读写或条件调度。
+
+下一战术排查版 `cas-japan-tactics-only.22b4c3bca88160c3.blk` 保留该519变量基线和原有单位，加入完整入门战术模块，共494个触发器。初始化的直达B点移动由原战术站立指令替换，路线区域同步为对应的入门检查点，保持单一移动命令归属；不加入占点胜负、AI复活或额外精度/碰撞属性。静态引用及既有战术解释器检查通过，服务器开局待老大测试。
