@@ -1186,16 +1186,15 @@
       "productId": "15940",
       "title": "F/A-18D Pack",
       "currency": "CNY",
-      "amountCents": null,
-      "regularAmountCents": null,
-      "status": "unavailable",
-      "reason": "no_cny_price",
+      "amountCents": 58500,
+      "regularAmountCents": 58500,
+      "status": "priced",
       "cartItemId": "15948",
+      "identityBasis": "Official announcement link and exact product title; localized cart SKU recorded separately",
       "source": "https://store.gaijin.net/story.php?id=15940&skin_lang=zh",
       "finalUrl": "https://store.gaijin.net/story.php?title=F%2F-18D-Pack",
-      "checkedAt": "2026-11-11T11:35:45.762681+00:00",
-      "sha256": "e3cb67f92bac483a3cbd484f29b6a008a96fb7f096a74dc84772b3954ec450dd",
-      "identityBasis": "Official announcement link and exact product title; localized cart SKU recorded separately"
+      "checkedAt": "2026-11-26T16:10:16.840Z",
+      "sha256": "1c2f186d86d8208b6d6cfca8cdfb98ccf2478cdb8b40cc4e8db8d7dabfe27c09"
     }
   }
 }
