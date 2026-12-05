@@ -1,6 +1,6 @@
 // Generated: load only the selected country's transport module.
 export const countryModules: Record<string, () => Promise<{ default: string }>> = {
-"country-usa": () => import("./countries/country-usa.9cabcabcb98c7315.ts"),
+"country-usa": () => import("./countries/country-usa.53672fa583fba477.ts"),
 "country-germany": () => import("./countries/country-germany.ecf12ef99896ed2d.ts"),
 "country-ussr": () => import("./countries/country-ussr.1b89e31fcab86d68.ts"),
 "country-britain": () => import("./countries/country-britain.2953086cc7efa053.ts"),

@@ -3,9 +3,10 @@ type ThumbnailVehicle = { id: string; imageUrl?: string; thumbnailUrl?: string }
 import { vehicleMedia } from "./vehicle-media";
 function Thumbnail({ unit }: { unit: ThumbnailVehicle }) {
   const media = vehicleMedia(unit.id, unit.imageUrl, unit.thumbnailUrl);
-  const [fallback, setFallback] = useState(false);
-  const [failed, setFailed] = useState(false);
-  if (failed)
+  const sources = [...new Set([media.thumbnailUrl, media.imageUrl, media.placeholderThumbnailUrl])];
+  const [attempt, setAttempt] = useState(0);
+  const source = sources[attempt];
+  if (!source)
     return (
       <span className="unit-art-unavailable" aria-label="图片暂缺">
         —
@@ -14,20 +15,21 @@ function Thumbnail({ unit }: { unit: ThumbnailVehicle }) {
   return (
     <img
       className="unit-art"
-      src={fallback ? media.imageUrl : media.thumbnailUrl}
+      src={source}
       width={116}
       height={68}
-      alt=""
+      alt={source === media.placeholderThumbnailUrl ? "官方图片施工中" : ""}
       draggable={false}
       loading="lazy"
       decoding="async"
       onError={() => {
-        if (!fallback && media.imageUrl !== media.thumbnailUrl) setFallback(true);
-        else setFailed(true);
+        setAttempt(attempt + 1);
       }}
     />
   );
 }
 export function VehicleThumbnail({ unit }: { unit: ThumbnailVehicle }) {
-  return <Thumbnail key={unit.id} unit={unit} />;
+  return (
+    <Thumbnail key={`${unit.id}:${unit.imageUrl || ""}:${unit.thumbnailUrl || ""}`} unit={unit} />
+  );
 }

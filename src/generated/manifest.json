@@ -4,11 +4,11 @@
     "usa": {
       "key": "country-usa",
       "format": "csv-js-v1",
-      "file": "country-usa.9cabcabcb98c7315.js",
-      "sha256": "7ef95efc717dba8929df5b588d5f96c9717c4c6acf1b1f5907dccf7cced4fed9",
-      "bytes": 3241815,
-      "transportSha256": "9cabcabcb98c731513b3bd0b5ee59e6a46982918edc12cc9cebe70b5648d8e2b",
-      "transportBytes": 3301133,
+      "file": "country-usa.53672fa583fba477.js",
+      "sha256": "7b55dab6c6e18cb679d650fa86084ba7328c8d3bfbbfccfcd6c60d1151359d93",
+      "bytes": 3241925,
+      "transportSha256": "53672fa583fba4779be49a48bfe8530e408caac01f265fa20d6f6c25e06d028d",
+      "transportBytes": 3301245,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
