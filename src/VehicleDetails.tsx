@@ -19,6 +19,7 @@ import { LoadoutRecommendations } from "./LoadoutRecommendations";
 import { hasConfigurableLoadout } from "./loadouts";
 import { VehicleGroundCombat } from "./VehicleGroundCombat";
 import { VehicleEquipment } from "./VehicleEquipment";
+import { vehicleRelease } from "./vehicle-release";
 type DetailTab =
   | "tags"
   | "performance"
@@ -133,18 +134,45 @@ export function VehicleDetails({
         </button>
         <div className="wt-detail-overview">
           <dl className="wt-detail-meta">
+            {unit.dataminePreview && (
+              <div>
+                <dt>{t("解包目录状态")}</dt>
+                <dd>
+                  {unit.dataminePreview.hiddenInGame
+                    ? t("游戏内隐藏条目")
+                    : t("候选条目，未确认实装")}
+                  {unit.dataminePreview.silverCost != null && (
+                    <small>
+                      {t("候选购车费：{0} 银狮", [
+                        unit.dataminePreview.silverCost.toLocaleString("en-US"),
+                      ])}
+                    </small>
+                  )}
+                </dd>
+              </div>
+            )}
             {unit.provenance && (
               <div>
                 <dt>{t("本版新增资料")}</dt>
                 <dd>
-                  <a href={unit.provenance.announcement} target="_blank" rel="noreferrer">
-                    {t("官方更新公告")}
-                  </a>{" "}
-                  ·{" "}
+                  {unit.provenance.announcement && (
+                    <>
+                      <a href={unit.provenance.announcement} target="_blank" rel="noreferrer">
+                        {t("官方更新公告")}
+                      </a>{" "}
+                      ·{" "}
+                    </>
+                  )}
                   <a href={unit.provenance.source} target="_blank" rel="noreferrer">
                     {t("{0} 游戏配置", [unit.provenance.version])}
                   </a>
-                  <small>{t("完整性能与挂点资料仍待核对")}</small>
+                  <small>
+                    {vehicleRelease(unit.id).preview
+                      ? t("解包预览 · 未确认实装；候选日期 {0}，参数与日期可能调整。", [
+                          vehicleRelease(unit.id).date?.slice(0, 10) || t("未知"),
+                        ])
+                      : t("完整性能与挂点资料仍待核对")}
+                  </small>
                 </dd>
               </div>
             )}

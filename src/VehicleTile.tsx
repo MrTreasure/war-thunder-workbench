@@ -15,6 +15,7 @@ import { format } from "./quotes";
 import { cnyPrice } from "./PackPrice";
 import { rating } from "./vehicle-labels";
 import { marketPriceLabel } from "./MarketPrice";
+import { vehicleRelease, newVehicleIcon } from "./vehicle-release";
 
 /** A display adapter accepts only known facts; no country data is fetched by a tile. */
 export type VehicleTileUnit = Pick<Vehicle, "id" | "name"> & {
@@ -62,6 +63,7 @@ export function VehicleTile({
   countryLabel,
   country,
   countryFlag,
+  newVehicle,
 }: {
   unit: VehicleTileUnit;
   catalog?: Pick<Catalog, "kinds" | "roles">;
@@ -90,6 +92,8 @@ export function VehicleTile({
   country?: string;
   /** Verified display identity supplied by a caller that already has flag evidence. */
   countryFlag?: { id: string; url: string; name: string };
+  /** Folder cards advertise new members even when their primary member is older. */
+  newVehicle?: boolean;
 }) {
   useLocale();
   const facts = useVehicleFacts();
@@ -97,6 +101,8 @@ export function VehicleTile({
     suppliedUnit.br && suppliedUnit.role ? suppliedUnit : withVehicleFacts(suppliedUnit, facts);
   const workspace = useAccountWorkspace();
   const owned = ownedOverride ?? !!workspace?.ownedVehicleIds.has(unit.id);
+  const release = vehicleRelease(unit.id);
+  const showNew = newVehicle ?? release.isNew;
   const premium =
     unit.premium || unit.kind === "gold" || unit.kind === "pack" || unit.kind === "premium";
   const research =
@@ -212,20 +218,32 @@ export function VehicleTile({
       }
       onClick={onSelect}
       aria-label={localize(
-        showAcquisition
+        (showAcquisition
           ? `${name}，${country ? (countryFlag?.name || countryLabel || bootstrap.countries[country as keyof typeof bootstrap.countries] || country) + "，" : ""}Rank ${unit.rank || "—"}${owned ? "，已拥有" : ""}，${exact}${onSelect ? "，查看载具详情" : ""}`
-          : `${name}${owned ? "，已拥有" : ""}${onSelect ? "，查看载具详情" : ""}`,
+          : `${name}${owned ? "，已拥有" : ""}${onSelect ? "，查看载具详情" : ""}`) +
+          (showNew ? "，新载具" : "") +
+          (release.preview ? "，解包预览" : ""),
       )}
-      title={localize(showAcquisition ? `${name} · ${exact}` : name)}
+      title={localize(
+        `${showAcquisition ? `${name} · ${exact}` : name}${showNew ? " · 新载具" : ""}${release.preview ? " · 解包预览，参数可能调整" : ""}`,
+      )}
     >
-      {localize(
-        owned && (
-          <span
-            className="wt-game-owned"
-            title={t("已拥有 · 来自关联游戏账号的公开车库")}
-            aria-label={t("已拥有")}
-          />
-        ),
+      {showNew && (
+        <img
+          className="wt-game-new"
+          src={newVehicleIcon}
+          width={50}
+          height={50}
+          alt={t("新载具")}
+          draggable={false}
+        />
+      )}
+      {owned && (
+        <span
+          className="wt-game-owned"
+          title="已拥有 · 来自关联游戏账号的公开车库"
+          aria-label="已拥有"
+        />
       )}
       <VehicleThumbnail unit={mediaUnit} />
       <span className={`unit-name ${name.length > 17 ? "is-long" : ""}`} title={localize(name)}>

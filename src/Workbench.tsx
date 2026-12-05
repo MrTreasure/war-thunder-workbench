@@ -22,6 +22,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { CartItem, Catalog, CatalogIndex, DataManifest, CountryPayload, Mode } from "./models";
 import { TreeCanvas, treeLayout, modes } from "./TreeCanvas";
+import { withDatamineVehicles } from "./datamine-vehicle-preview";
 import { useTreePinch } from "./use-tree-pinch";
 import { TREE_MIN_ZOOM, TREE_MAX_ZOOM, fitTreeZoom, stepTreeZoom } from "./tree-pinch";
 import { indexTree } from "./planner";
@@ -133,7 +134,11 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
             Object.keys(bootstrap.countries).map((nation) => [
               nation,
               loadedCountry?.key === currentKey && nation === country
-                ? loadedCountry.value.trees[kind]
+                ? withDatamineVehicles(
+                    loadedCountry.value.trees[kind],
+                    loadedCountry.value.previewVehicles,
+                    kind,
+                  )
                 : null,
             ]),
           ),
@@ -867,6 +872,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
             <i className="legend-gold" />
             {t("独立获取")}
           </span>
+          <span>{t("左上金色条纹：新载具")}</span>
         </div>
       </div>
       <main
@@ -957,8 +963,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
               )}
             </p>
             <span className="tree-source">
-              {t("官方 Wiki ·")}
-              {localize(P.checkedAt.slice(0, 10))}
+              {t("历史基础树 ·")} {localize(P.checkedAt.slice(0, 10))}
               <a
                 href={`${P.sources[category].url}?v=t&t_c=${country}`}
                 target="_blank"
@@ -970,7 +975,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
           </div>
           <div>
             <span>
-              {localize(tree?.edges.length || 0)} {t("条官方分支连线")}
+              {localize(tree?.edges.length || 0)} {t("条分支连线")}
             </span>
             {localize(
               selected && <button onClick={() => setSelected(null)}>{t("清除路线高亮")}</button>,

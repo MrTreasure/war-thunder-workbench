@@ -5203,5 +5203,17 @@
   "A方空中出生点": "Side A air spawn",
   "B方空中出生点": "Side B air spawn",
   "战雷工作台 · CAS军演 · {0}": "War Thunder Workbench · CAS Exercise · {0}",
-  "{0} vs {1} · {2} · 友军机场": "{0} vs {1} · {2} · Friendly airfields"
+  "{0} vs {1} · {2} · 友军机场": "{0} vs {1} · {2} · Friendly airfields",
+  "新载具": "New vehicle",
+  "官方图片施工中": "Official image in progress",
+  "解包预览": "Datamine preview",
+  "解包预览，参数可能调整": "Datamine preview; parameters may change",
+  "历史基础树 ·": "Base tree snapshot ·",
+  "条分支连线": "branch connections",
+  "左上金色条纹：新载具": "Gold stripes at top left: new vehicle",
+  "解包目录状态": "Datamined catalog status",
+  "游戏内隐藏条目": "Entry hidden in game",
+  "候选条目，未确认实装": "Candidate entry; release not confirmed",
+  "候选购车费：{0} 银狮": "Candidate purchase cost: {0} Silver Lions",
+  "解包预览 · 未确认实装；候选日期 {0}，参数与日期可能调整。": "Datamine preview · Release not confirmed; candidate date {0}. Parameters and dates may change."
 }

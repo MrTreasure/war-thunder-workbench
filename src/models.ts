@@ -158,7 +158,18 @@ export interface PackPrice {
   sha256: string;
 }
 export interface Vehicle {
-  provenance?: { source: string; sourceLabel: string; version: string; checkedAt: string; announcement: string };
+  dataminePreview?: {
+    releaseDate: string | null;
+    hiddenInGame: boolean;
+    silverCost: number | null;
+  };
+  provenance?: {
+    source: string;
+    sourceLabel: string;
+    version: string;
+    checkedAt: string;
+    announcement: string;
+  };
   wikiDetails?: WikiVehicleDetails;
   id: string;
   name: string;
@@ -350,6 +361,7 @@ export interface CatalogIndex extends Omit<Catalog, "trees"> {
   availability: Record<string, Record<string, boolean>>;
 }
 export interface CountryPayload {
+  previewVehicles?: import("./datamine-vehicle-preview").DataminePreviewVehicle[];
   schemaVersion: 2;
   country: string;
   checkedAt: string;
