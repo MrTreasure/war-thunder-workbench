@@ -751,6 +751,16 @@ a.vehicle-card.wt-game-card { color: inherit; text-decoration: none; cursor: poi
 /* Country identity shares the bottom-right caption with rank. */
 
 
+.vehicle-card.wt-game-card > .wt-game-new {
+  position: absolute;
+  inset: -1px auto auto -1px;
+  width: 50px;
+  height: 50px;
+  z-index: 5;
+  pointer-events: none;
+  object-fit: contain;
+}
+
 :root { color-scheme: dark; --wt-page:#13191d; --wt-panel:#1a2329; --wt-raised:#222e36; --wt-ink:#f0eee6; --wt-muted:#a9b5bc; --wt-line:#37474f; --wt-strong-line:#59656b; --wt-gold:#e4c477; }
 @font-face {
   font-family:WTSymbols;
