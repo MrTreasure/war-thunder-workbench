@@ -28,4 +28,6 @@ export const workbenchPage = (pathname: string) =>
                           ? "stats"
                           : pathname === "/lineups" || pathname.startsWith("/lineups/")
                             ? "lineups"
-                            : "tree";
+                            : pathname === "/replays" || pathname.startsWith("/replays/")
+                              ? "replays"
+                              : "tree";
