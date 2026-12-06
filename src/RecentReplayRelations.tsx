@@ -87,7 +87,7 @@ export function ReplayRoster({ snapshot, room }: { snapshot: string; room: strin
                               aria-label={`查看 ${person.nickname} 的最近战绩（新标签页）`}
                               preload={false}
                             >
-                              查看战绩
+                              {t("查看战绩")}
                             </Link>
                           )}
                         </li>
