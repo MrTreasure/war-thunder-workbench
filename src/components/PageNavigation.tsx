@@ -39,6 +39,7 @@ export function PageNavigation({
     | "tree"
     | "lineups"
     | "maps"
+    | "replays"
     | "training"
     | "stats"
     | "sales"
@@ -64,6 +65,7 @@ export function PageNavigation({
   const secondary = [
     "lineups",
     "maps",
+    "replays",
     "training",
     "loadouts",
     "weakpoints",
@@ -75,6 +77,7 @@ export function PageNavigation({
     { to: "/valuation-leaderboard", label: "估值排行榜", id: "valuation-leaderboard" },
     { to: "/lineups/lobby", label: "出击队列", id: "lineups" },
     { to: "/maps", label: "陆战地图", id: "maps" },
+    { to: "/replays", label: "地图回放", id: "replays" },
     { to: "/training", label: "AI训练", id: "training" },
     { to: "/loadouts", label: "模拟挂载", id: "loadouts" },
     { to: "/weakpoints", label: "坦克弱点", id: "weakpoints" },

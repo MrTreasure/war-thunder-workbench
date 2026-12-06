@@ -1,0 +1,48 @@
+.wt-replay-recent-page {
+  width: min(100%, 960px);
+  margin-inline: auto;
+  padding: clamp(12px, 3vw, 28px);
+  color: var(--wt-ink);
+}
+
+.wt-replay-recent-page h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.wt-replay-recent-page h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.wt-replay-recent-page :is(p, .wt-replay-recent-empty) {
+  display: block;
+  margin-block: 6px 12px;
+  color: var(--wt-muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.wt-replay-recent-panel {
+  margin-top: 16px;
+  padding: clamp(12px, 3vw, 22px);
+  border: 1px solid var(--wt-line);
+  background: var(--wt-surface);
+}
+
+.wt-replay-recent-panel .wt-recent-list > li {
+  gap: 12px;
+}
+
+.wt-replay-recent-panel a.wt-recent-text-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--wt-gold);
+  white-space: nowrap;
+}
+
+.wt-replay-recent-panel .wt-recent-pages {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
