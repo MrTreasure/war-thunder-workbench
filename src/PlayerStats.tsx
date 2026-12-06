@@ -579,25 +579,33 @@ export function PlayerStats() {
           );
           if (!c.signal.aborted) loadProfile(saved);
         } else if (route.player) {
-          const result = await statsRequest<{ items: PlayerCandidate[]; queryId: string }>(
-            "players/search",
-            { nickname: route.player, requestId: "query_" + crypto.randomUUID() },
+          const requested = route.player.trim();
+          if (requested.length < 2) return;
+          const result = await queryTask<{ items: PlayerCandidate[]; queryId: string }>(
+            "search",
+            { nickname: requested, requestId: "query_" + crypto.randomUUID() },
             c.signal,
           );
           if (c.signal.aborted) return;
           setQueryId(result.queryId);
-          const exact = result.items.filter((p) => p.nickname === route.player);
+          const exact = result.items.filter((p) => p.nickname === requested);
           if (exact.length === 1) {
-            const p = await statsRequest<PlayerProfile>(
-              "players/select",
+            const p = await queryTask<PlayerProfile>(
+              "select",
               { queryId: result.queryId, uid: exact[0].uid },
               c.signal,
             );
             if (!c.signal.aborted) {
               loadProfile(p);
+              if (!p.nicknameHidden && p.snapshotId && p.uid) {
+                void navigate({ search: { view: route.view, snapshot: p.snapshotId, uid: p.uid }, replace: true });
+              }
               await refreshSession();
             }
-          } else setCandidates(result.items);
+          } else {
+            setCandidates(result.items);
+            if (!result.items.length) setQueryFeedback("没有找到玩家，请检查昵称与平台后缀。");
+          }
         }
       })
       .catch((failure) => {

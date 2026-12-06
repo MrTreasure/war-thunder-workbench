@@ -1,3 +1,6 @@
+import { GameTabs } from "./components/GameTabs";
+import { ReplayLocalStorage } from "./components/ReplayLocalStorage";
+import { replayText } from "./replay-ui-language";
 import { useLocale } from "./i18n/react";
 import { t, localize } from "./i18n/core";
 import { useAppUpdateGuard } from "./app-update-react";
@@ -129,6 +132,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
   const [error, setError] = useState("");
   const [cacheWarning, setCacheWarning] = useState("");
   const [open, setOpen] = useState(false);
+  const [dataTab,setDataTab]=useState<"cloud"|"local">("cloud");
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sending, setSending] = useState(false);
@@ -537,12 +541,14 @@ const AccountWorkspace = memo(function AccountWorkspace({
       {localize(
         open && userId && (
           <Modal
-            title={t("云端数据")}
+            title={replayText("云端与本机数据")}
             subtitle={localize(error ? t("同步需要处理") : undefined)}
             close={() => setOpen(false)}
             className="wt-account-dialog"
           >
-            <div className="wt-account-form">
+            <GameTabs id="account-data" label={replayText("数据位置")} value={dataTab} panelId="account-data-panel" items={[{value:"cloud",label:t("云端数据")},{value:"local",label:replayText("本机数据")}]} onValueChange={setDataTab}/>
+            <div id="account-data-panel" role="tabpanel" aria-labelledby={`account-data-${dataTab}-tab`}>
+            {dataTab==="local"?<ReplayLocalStorage accountId={userId}/>:<div className="wt-account-form">
               {localize(
                 !snapshot ? (
                   <button onClick={() => void run(load)}>{t("重新读取云端")}</button>
@@ -717,6 +723,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
                 ),
               )}
               {localize(error && <p role="alert">{localize(error)}</p>)}
+            </div>}
             </div>
           </Modal>
         ),

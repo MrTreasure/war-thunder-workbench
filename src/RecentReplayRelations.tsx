@@ -1,6 +1,7 @@
 import { useLocale } from "./i18n/react";
 import { t } from "./i18n/core";
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { StatsError } from "./player-stats-api";
 import { readRecentMatchRelations, type RecentMatchRelations } from "./player-recent-matches-api";
 
@@ -74,7 +75,22 @@ export function ReplayRoster({ snapshot, room }: { snapshot: string; room: strin
                   {people.length ? (
                     <ul>
                       {people.map((person) => (
-                        <li key={person.key}>{label(person)}</li>
+                        <li key={person.key}>
+                          <span>{label(person)}</span>
+                          {person.nickname && (
+                            <Link
+                              className="wt-recent-text-button"
+                              to="/stats"
+                              search={{ player: person.nickname, view: "recent" }}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`查看 ${person.nickname} 的最近战绩（新标签页）`}
+                              preload={false}
+                            >
+                              查看战绩
+                            </Link>
+                          )}
+                        </li>
                       ))}
                     </ul>
                   ) : (
