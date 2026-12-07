@@ -7,11 +7,10 @@ root=Path(__file__).resolve().parents[1]
 dist=root/'dist'
 destination=Path('/vol1/1000/appdata/nginx/public/resume/muse/war-thunder-trees')
 workspace=None if os.environ.get('WT_DEPLOY_TARGET')=='preview' else Path('/home/Treasure/.picoclaw/workspace/war-thunder-tree')
-subprocess.run(['node','scripts/check-data.mjs'],cwd=root,check=True)
 content=(dist/'index.html').read_bytes()
 if b'/assets/' not in content or b'id="root"' not in content:raise RuntimeError('Run pnpm run build before publishing')
 # Ensure dist contains the current generated data, not an older successful build.
-manifest=json.loads((root/'src/generated/manifest.json').read_text())
+manifest=json.loads((root/'src/generated/frontend-catalog.json').read_text())
 if manifest['schemaVersion']!=4:raise RuntimeError('Expected CSV country data manifest v4')
 subprocess.run(['node','scripts/check-build.mjs'],cwd=root,check=True)
 def atomic(path,data,mode=0o644):

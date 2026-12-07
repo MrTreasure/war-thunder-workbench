@@ -35,6 +35,7 @@ function run(args) {
   const result = spawnSync("pnpm", args, { cwd: root, stdio: "inherit", env });
   if (result.status !== 0) throw Error(`Preview command failed: pnpm ${args.join(" ")}`);
 }
+run(["run", "catalog:hydrate"]);
 run(["exec", "node", "previews/cas-training/generate.mjs"]);
 run(["exec", "node", "previews/cas-training/check.mjs"]);
 run(["exec", "node", "--test", "previews/cas-training/tactics.test.mjs"]);
