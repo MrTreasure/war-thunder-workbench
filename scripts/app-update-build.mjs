@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve, relative } from "node:path";
+import { sourceNames } from "./catalog-source.mjs";
+const maintenanceInputs = new Set(sourceNames);
 
 /** Content identity stays stable across identical builds, including platform rebuilds. */
 export function appUpdateBuildPlugin(root = process.cwd()) {
@@ -13,6 +15,9 @@ export function appUpdateBuildPlugin(root = process.cwd()) {
       a.name.localeCompare(b.name),
     )) {
       const file = resolve(path, item.name);
+      const name = relative(root, file).replaceAll("\\", "/");
+      if (name === "src/generated/countries" || name === "src/generated/country-modules.ts")
+        continue;
       if (item.isDirectory()) visit(file);
       else if (item.isFile()) add(file);
     }
@@ -22,7 +27,8 @@ export function appUpdateBuildPlugin(root = process.cwd()) {
   for (const item of readdirSync(resolve(root, "data"), { withFileTypes: true }).sort((a, b) =>
     a.name.localeCompare(b.name),
   ))
-    if (item.isFile() && item.name.endsWith(".json")) add(resolve(root, "data", item.name));
+    if (item.isFile() && item.name.endsWith(".json") && !maintenanceInputs.has(item.name))
+      add(resolve(root, "data", item.name));
   for (const item of readdirSync(resolve(root, "scripts"), { withFileTypes: true }).sort((a, b) =>
     a.name.localeCompare(b.name),
   ))

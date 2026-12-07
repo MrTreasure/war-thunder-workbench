@@ -164,6 +164,15 @@ try {
   );
   writeFileSync(resolve(fixture, "data/evidence/private.json"), "changed private evidence");
   assert.equal(identity(), baseline, "private generated and evidence directories are excluded");
+  mkdirSync(resolve(fixture, "src/generated/countries"), { recursive: true });
+  writeFileSync(resolve(fixture, "data/trees.json"), "optional maintenance input");
+  writeFileSync(resolve(fixture, "src/generated/countries/test.ts"), "optional country payload");
+  writeFileSync(resolve(fixture, "src/generated/country-modules.ts"), "optional maintenance index");
+  assert.equal(
+    identity(),
+    baseline,
+    "hydrated catalog inputs and generated country modules do not change frontend identity",
+  );
 } finally {
   rmSync(fixture, { recursive: true, force: true });
 }
