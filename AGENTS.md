@@ -1,5 +1,15 @@
 # War Thunder Workbench
 
+## 前端与资料构建分离（2026-12-07 用户授权，覆盖旧整国模块打包要求）
+
+- 普通 `dev` / `build` 只读取固定版本的 `data/catalog-baseline.json` 与展示配置，不运行 `prepare-data.mjs`，不重新编译或随应用打包十国数据。
+- 8 份原始载具资料由 `data/catalog-build-source.json` 固定独立静态资源，`catalog:hydrate` 按字节数和 SHA-256 恢复缺少的 canonical JSON；保留已有候选修改，不重新抓 Wiki。恢复输入、生成目录和完整国家模块均保持 Git / QMuse 上传忽略。
+- 国家包继续通过固定版本静态资源按需加载，优先 Cloudflare 镜像，保留现有 CDN 地址与已验证缓存回退。不得执行远程 JS，不改变账号、队列及分享码存储。
+- `check:data` / `catalog:build` 保留原有完整数据生成与校验；前端构建检查改为确认固定索引与零整国模块。源资源先发布验证，再提交新锁并按既有事务切换共用 pointer；小程序全十国镜像顺序保留。
+- `src/generated/frontend-catalog.json` 是页面基线索引；`src/generated/manifest.json` 是维护产物索引，前端构建不能覆盖后者。当前源码中直接引用的展示配置继续留在 `data/`。
+- 工作流与命令见 `docs/catalog-build-workflow.md`。本节优先于下文旧的“全部 canonical 随前端跟踪”和“上传完整国家模块”要求。
+
+
 ## 游戏事实数据源（2026-12-05 用户确认，覆盖旧 Wiki 采集规则）
 
 - `https://github.com/gszabi99/War-Thunder-Datamine` 是载具身份、国家、等级、科技树位置、前置、BR、研发点、银狮费用、配件、挂载、武器、装甲、毁伤、地图及游戏本地化的首选事实来源；每次固定完整 40 位 commit，记录版本、路径、实际读取时间、字节数与 SHA-256。它是社区保存的客户端配置，不冒充官方 API 或完整游戏引擎源码。

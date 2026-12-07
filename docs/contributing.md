@@ -1,5 +1,7 @@
 # 项目维护说明
 
+2026-12-07：页面 `build` 不再生成国家资料。数据变更先执行 `pnpm run catalog:hydrate`，再按[资料构建工作流](catalog-build-workflow.md)处理；完整数据检查仍使用 `pnpm run check:data`。
+
 本文供希望参与完善项目的朋友参考。使用介绍见 [README](../README.md)，主题说明见[文档索引](README.md)。
 
 ## 本地运行

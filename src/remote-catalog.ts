@@ -43,6 +43,7 @@ export async function readCatalogAsset(
           ).href,
         ]
       : [
+          `https://assets.mrtreasure.cc/war-thunder/github/${hosting.repository}/${commit}/${path}`,
           `https://cdn.jsdelivr.net/gh/${hosting.repository}@${commit}/${path}`,
           `https://raw.githubusercontent.com/${hosting.repository}/${commit}/${path}`,
         ];

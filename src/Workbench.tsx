@@ -37,7 +37,7 @@ import type { CacheBackend } from "./data-cache";
 import { initialSelection, rememberSelection } from "./selection";
 import { object } from "./validation";
 import { workbenchPage } from "./features";
-import manifestData from "./generated/manifest.json";
+import manifestData from "./generated/frontend-catalog.json";
 const manifest = manifestData as DataManifest;
 import { readJson, useStored } from "./storage";
 import { validCart } from "./quotes";

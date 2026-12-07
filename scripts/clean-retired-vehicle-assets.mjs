@@ -3,8 +3,9 @@ import { readdir, unlink } from "node:fs/promises";
 import { resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 const countries = "(?:usa|germany|ussr|britain|japan|china|italy|france|sweden|israel)";
+// Retain prior country JS hashes for tabs opened before external-catalog releases.
 const dataModule = new RegExp(
-  `^(?:country-${countries}|vehicle-facts-${countries})\\.[a-f0-9]{16}(?:\\.[A-Za-z0-9_-]{8,})?\\.js$`,
+  `^(?:vehicle-facts-${countries})\\.[a-f0-9]{16}(?:\\.[A-Za-z0-9_-]{8,})?\\.js$`,
 );
 const oldCsv = new RegExp(
   `^country-${countries}-(?:core|modifications|rewards|performance|loadouts)\\.[a-f0-9]{16}\\.csv\\.gz$`,

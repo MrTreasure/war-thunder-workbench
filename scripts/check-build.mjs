@@ -1,17 +1,20 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { createHash } from "node:crypto";
-import { decodeCsv, restoreCountry } from "../src/country-csv.mjs";
+import { fileURLToPath } from "node:url";
 import { isCatalogManifestSize } from "../src/catalog-transport-limits.ts";
 const root = fileURLToPath(new URL("../", import.meta.url)),
   dist = resolve(root, "dist");
-const manifest = JSON.parse(await readFile(resolve(root, "src/generated/manifest.json"), "utf8"));
+const manifest = JSON.parse(
+  await readFile(resolve(root, "src/generated/frontend-catalog.json"), "utf8"),
+);
 const files = await readdir(dist, { recursive: true }),
   html = await readFile(resolve(dist, "index.html"), "utf8");
 assert.equal(manifest.schemaVersion, 4);
-assert(isCatalogManifestSize(Buffer.byteLength(`export default ${JSON.stringify(manifest)};\n`)), "Catalog manifest must fit the frontend reader");
+assert(
+  isCatalogManifestSize(Buffer.byteLength(`export default ${JSON.stringify(manifest)};\n`)),
+  "Catalog manifest must fit the frontend reader",
+);
 assert(
   !files.some((file) => /\.(?:wasm|wat|json|csv|gz)$/.test(file)),
   "Publish only JS-wrapped CSV data, no browser scoring runtime",
@@ -51,35 +54,34 @@ assert(
   !files.some((file) => /(?:^|\/)\d+-\d+[.-][^/]*\.svg$/.test(file)),
   "Recommended route SVGs must be fetched through authenticated API, never published as static assets",
 );
+// Game payloads are published separately. A UI release carries only pinned metadata.
+const { validateBaseline } = await import("./catalog-baseline.mjs");
+const baseline = validateBaseline(
+  JSON.parse(await readFile(resolve(root, "data/catalog-baseline.json"), "utf8")),
+);
 for (const [country, entry] of Object.entries(manifest.countries)) {
-  const prefix = entry.file.replace(/\.js$/, ".");
-  const matches = files.filter(
-    (file) => file.startsWith("assets/" + prefix) && file.endsWith(".js"),
+  assert(
+    entry.remote && /^[a-f0-9]{40}$/.test(entry.remote.commit),
+    `Pinned country resource: ${country}`,
   );
-  assert.equal(matches.length, 1, `One country JS module: ${country}`);
-  assert(!html.includes(matches[0]), "Country bodies must remain lazy");
-  const { default: csv } = await import(pathToFileURL(resolve(dist, matches[0])).href);
-  assert.equal(typeof csv, "string");
-  assert.equal(Buffer.byteLength(csv), entry.bytes);
-  assert.equal(createHash("sha256").update(csv).digest("hex"), entry.sha256);
-  const value = restoreCountry(decodeCsv(csv), entry),
-    canonical = JSON.parse(
-      await readFile(resolve(root, "data/generated/countries", entry.key + ".json"), "utf8"),
-    );
-  assert.deepEqual(value, canonical, `Lossless complete country CSV: ${country}`);
+  assert.equal(entry.remote.path, "war-thunder/catalog/countries/" + entry.file);
+  if (process.env.VITE_WT_CATALOG_SOURCE !== "preview") {
+    assert.equal(entry.remote.commit, baseline.commit);
+    assert.equal(entry.sha256, baseline.manifest.countries[country].sha256);
+  }
 }
 const countryModules = files.filter((file) =>
   /^assets\/country-(?:usa|germany|ussr|britain|japan|china|italy|france|sweden|israel)\..*\.js$/.test(
     file,
   ),
 );
-assert.equal(countryModules.length, 10);
+assert.equal(countryModules.length, 0, "No complete country payloads in a frontend release");
 console.log(
   JSON.stringify({
-    countryCsvJsModules: countryModules.length,
-    legacyVehicleModules: 0,
+    externalCountryResources: 10,
+    bundledCountryModules: 0,
     jsonFilesPublished: 0,
-    verifiedCompleteCountries: 10,
+    pinnedCatalog: baseline.commit,
   }),
 );
 await import("./check-seo.mjs");

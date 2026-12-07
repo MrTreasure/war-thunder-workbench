@@ -1,4 +1,4 @@
-import bundledManifest from "./generated/manifest.json";
+import bundledManifest from "./generated/frontend-catalog.json";
 import bootstrap from "./generated/bootstrap.json";
 import { CountryIndexedDB } from "./country-indexed-db";
 import { loadCountryResource } from "./country-resource-loader";
@@ -165,9 +165,17 @@ export class VehicleStore {
             if (manifest?.countries[country]) entry = manifest.countries[country];
             this.checked.set(country, Date.now());
           } catch {
-            /* Packaged CSV uses the same new format when the server is unavailable. */
+            /* A fixed published catalog remains available when the live pointer fails. */
           }
-          return this.update(country, entry);
+          try {
+            return await this.update(country, entry);
+          } catch (error) {
+            const baseline = bundledManifest.countries[
+              country as keyof typeof bundledManifest.countries
+            ] as DataFile;
+            if (entry.sha256 === baseline.sha256) throw error;
+            return this.update(country, baseline);
+          }
         })().finally(() => this.initial.delete(country));
         this.initial.set(country, pending);
       }

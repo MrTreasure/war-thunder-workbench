@@ -64,3 +64,18 @@ AGENT.md
 /.git
 /docs/screenshots/
 /docs/readme-preview.png
+
+# Canonical catalog inputs are restored only by the data-maintenance workflow.
+/data/trees.json
+/data/research.json
+/data/purchases.json
+/data/localization.json
+/data/modifications.json
+/data/modification-presentation.json
+/data/modification-tiers.json
+/data/vehicle-details.json
+
+/src/generated/countries/
+/src/generated/country-modules.ts
+
+!src/generated/frontend-catalog.json
