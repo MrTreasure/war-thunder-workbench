@@ -4,11 +4,11 @@
     "usa": {
       "key": "country-usa",
       "format": "csv-js-v1",
-      "file": "country-usa.9e52c308d1b2fc6d.js",
-      "sha256": "0f9521dbf0848fdf88e3495eedb0f24ddb1c2fef8d2f54c5e99c70f51a827295",
-      "bytes": 3241774,
-      "transportSha256": "9e52c308d1b2fc6dfa18f541def8aaf0c97318da97972072f8ee9a201567bc0b",
-      "transportBytes": 3301092,
+      "file": "country-usa.0c960bf4d7a8da8c.js",
+      "sha256": "b205f335a2beef5c6f3c41b6466e0b8036db0cd0654cfd8412c76a6d0cb2b4e8",
+      "bytes": 3244277,
+      "transportSha256": "0c960bf4d7a8da8c637ebead3298494a2ac73aed9b549b5ac04a9aee8e625be2",
+      "transportBytes": 3303621,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -68,11 +68,11 @@
     "ussr": {
       "key": "country-ussr",
       "format": "csv-js-v1",
-      "file": "country-ussr.1b89e31fcab86d68.js",
-      "sha256": "c0df60cefbd26292e7fdfeb5f9ce944ef2d3d3ac5c495a73e36b3540dc8495d7",
-      "bytes": 3292892,
-      "transportSha256": "1b89e31fcab86d6891d23f2f4991b7a140adfbd4d2caddae280c8c7f76be48c7",
-      "transportBytes": 3354238,
+      "file": "country-ussr.8597caa06090072c.js",
+      "sha256": "6963d72091e10bf9fc1ede81c0d01d9d2a15baa81cae56e727f4cdaf2858c463",
+      "bytes": 3295416,
+      "transportSha256": "8597caa06090072c3ffcaabc47a48e00ab0e475f85aa5953e12bb44d0f5b0245",
+      "transportBytes": 3356788,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -132,11 +132,11 @@
     "japan": {
       "key": "country-japan",
       "format": "csv-js-v1",
-      "file": "country-japan.8479b7c0aab080a6.js",
-      "sha256": "5719fe7255ab014af2da92d74d92558811b17b5499cf516182d42b13d260a2c0",
-      "bytes": 2231907,
-      "transportSha256": "8479b7c0aab080a6ecc537e7c26279710c7c0d1a551ce09cccdf8e9521426851",
-      "transportBytes": 2273956,
+      "file": "country-japan.6bae3fcbe85d3dad.js",
+      "sha256": "d63a3a0479625c630e2b57d2b36b818372dcbb2dd0fb0217ba67b667ba2cea28",
+      "bytes": 2231906,
+      "transportSha256": "6bae3fcbe85d3dad4bb52bc39f36b7c2fe5e17c6a425e6d9069618d0c24d4156",
+      "transportBytes": 2273955,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
