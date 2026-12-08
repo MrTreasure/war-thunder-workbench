@@ -340,7 +340,7 @@ for (const country of Object.keys(catalog.countries)) {
     trees: nationTrees,
     modifications: units,
     lineupCodes: lineupCodebook.countries[country],
-    previewVehicles: dataminePreview.vehicles.filter((entry) => entry.country === country),
+    previewVehicles: dataminePreview.vehicles.filter((entry) => entry.country === country && !entry.removedFromGame),
   };
   manifest.countries[country] = await emit(country, payload);
 }

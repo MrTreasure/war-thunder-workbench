@@ -7,6 +7,7 @@ export type DataminePreviewVehicle = {
   shopGroup: string | null;
   releaseDate: string | null;
   hiddenInGame: boolean;
+  removedFromGame?: boolean;
   silverCost: number | null;
   unit: Vehicle;
 };
@@ -17,7 +18,7 @@ export function withDatamineVehicles(
   entries: DataminePreviewVehicle[] = [],
   category: string,
 ): Tree | null {
-  const additions = entries.filter((entry) => entry.category === category);
+  const additions = entries.filter((entry) => entry.category === category && !entry.removedFromGame);
   if (!original || !additions.length) return original;
   const tree: Tree = {
     ...original,

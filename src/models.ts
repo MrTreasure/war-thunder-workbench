@@ -159,6 +159,13 @@ export interface PackPrice {
   sha256: string;
 }
 export interface Vehicle {
+  datamineConfig?: {
+    schemaVersion: 1;
+    commit: string;
+    version: string;
+    checkedAt: string;
+    fields: Record<string, { present: boolean; value: unknown }>;
+  };
   dataminePreview?: {
     releaseDate: string | null;
     hiddenInGame: boolean;

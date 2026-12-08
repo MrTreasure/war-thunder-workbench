@@ -11,7 +11,7 @@ const storeOffers = await read("store-vehicle-offers.json");
 const storePrices = await read("store-prices.json");
 for (const country of Object.keys(catalog.countries)) {
   const payload = await read(`generated/countries/country-${country}.json`);
-  const expected = preview.vehicles.filter((entry) => entry.country === country);
+  const expected = preview.vehicles.filter((entry) => entry.country === country && !entry.removedFromGame);
   assert.deepEqual(
     payload.previewVehicles.map((row) => row.unit.id),
     expected.map((row) => row.unit.id),
