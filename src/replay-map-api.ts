@@ -3,7 +3,7 @@ import { openBrowserReplay, type BrowserReplayDecoder, type BrowserReplayPart, t
 import { matchOfficialReplay } from "./runtime/replay/browser-replay-view.ts";
 import type { ReplaySandboxAssets } from "./runtime/replay/sandbox.ts";
 import { statsRequest } from "./player-stats-api";
-import { productionReplayAssets, productionReplayCatalog } from "./replay-browser-release.mjs";
+import { productionReplayAssets, replayBrowserSource } from "./replay-browser-release.mjs";
 import { readBoundedChunks, replayCacheScope } from "./replay-result-cache.mjs";
 
 const assetDirectory = "https://render.mrtreasure.cc/war-thunder-trees/assets/";
@@ -157,14 +157,10 @@ export async function openReplayMap(roomId: string, options: {
   signal: AbortSignal; accountId: string; snapshot?: string; onProgress?: (progress: BrowserReplayProgress) => void;
 }) {
   const { signal, accountId, snapshot, onProgress } = options;
-  if (location.origin === "https://wt.app.qmuse.pub" || location.origin === "https://wt.mrtreasure.cc") {
+  const source = replayBrowserSource(location.origin, browserCatalog);
+  if (source) {
     return openOfficialReplayMap(roomId, accountId, snapshot,
-      productionReplayAssets + productionReplayCatalog, true, signal, onProgress);
-  }
-  if (location.origin === "https://render.mrtreasure.cc" && browserCatalog &&
-    /^replay-catalog\.[a-f0-9]{16}\.js$/u.test(browserCatalog)) {
-    return openOfficialReplayMap(roomId, accountId, snapshot,
-      `/war-thunder-trees/assets/${browserCatalog}`, false, signal, onProgress);
+      source.catalogURL, source.productionAssets, signal, onProgress);
   }
   const data = await statsRequest<ReplayMapResponse>(`recent-matches/replays/${roomId}/open`, {}, signal);
   if (data?.schemaVersion !== 1 || data.roomId !== roomId || !data.assetRevision ||

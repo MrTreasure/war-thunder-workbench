@@ -1,2 +1,17 @@
 export const productionReplayAssets = "https://assets.mrtreasure.cc/war-thunder/replay/v1/";
 export const productionReplayCatalog = "replay-catalog.c06d33f467b6a2e5.js";
+
+export function replayBrowserSource(origin, previewCatalog) {
+  if (origin === "https://render.mrtreasure.cc") {
+    const catalog =
+      typeof previewCatalog === "string" &&
+      /^replay-catalog\.[a-f0-9]{16}\.js$/u.test(previewCatalog)
+        ? previewCatalog
+        : productionReplayCatalog;
+    return { catalogURL: `/war-thunder-trees/assets/${catalog}`, productionAssets: false };
+  }
+  if (["https://wt.app.qmuse.pub", "https://wt.mrtreasure.cc"].includes(origin)) {
+    return { catalogURL: productionReplayAssets + productionReplayCatalog, productionAssets: true };
+  }
+  return null;
+}

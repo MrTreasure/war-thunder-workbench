@@ -43,6 +43,8 @@ Render 直读版从已知报文恢复侦测提示、单次开火、击伤／点�
 
 要更新 Render 浏览器解码器，先用 `node scripts/build-replay-browser-release.mjs <独立临时目录>` 生成五个哈希文件，再用 `WT_REPLAY_BROWSER_RELEASE_DIR=<该目录> pnpm run deploy:preview` 发布。WASM 对应的独立 AGPL 源码包链接在回放页；包中不含工作台、NAS 服务、原始录像、账号资料或凭据。后续普通 Render 预览继续沿用当前解码资源。正式站使用既有 assets.mrtreasure.cc/war-thunder/replay/v1 哈希资源，通过工作台独立回放路由接入。
 
+2026-12-08：普通 Render 构建默认复用与正式站同版、已发布在 Render 同源目录的浏览器解码资源，不依赖额外环境变量或修改 CSP。显式设置有效的 `VITE_WT_REPLAY_BROWSER_CATALOG` 时才切换 Render 内的候选目录；配置缺失不再退回旧的单场授权成品接口。登录、对局归属核验和预览隔离账本仍由请求来源决定，资源同版不改变结算环境。
+
 需要维护旧的单场成品路径时，设置 `WT_REPLAY_MAP_OPEN_EXPORT=1` 和经核实的 `WT_REPLAY_MAP_REVIEWED_AT`，生成权限 `0600` 的私有 `authorized-open/<ID>.json`；此目录不会进入预览发布清单，也不会自动授权任何账号。
 
 ## NAS 热力图数据

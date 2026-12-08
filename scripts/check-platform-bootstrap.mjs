@@ -4,6 +4,35 @@ import { runInNewContext } from "node:vm";
 import { bootAppearance } from "../src/boot-appearance.mjs";
 import { canUseCountryWorker, createCountryDecoder } from "../src/country-resource-decoder.ts";
 import { readFile } from "node:fs/promises";
+import {
+  productionReplayAssets,
+  productionReplayCatalog,
+  replayBrowserSource,
+} from "../src/replay-browser-release.mjs";
+
+const sharedReplaySource = {
+  catalogURL: productionReplayAssets + productionReplayCatalog,
+  productionAssets: true,
+};
+assert.deepEqual(
+  replayBrowserSource("https://render.mrtreasure.cc"),
+  { catalogURL: `/war-thunder-trees/assets/${productionReplayCatalog}`, productionAssets: false },
+  "Ordinary Render builds retain browser replay without an environment override",
+);
+for (const origin of ["https://wt.app.qmuse.pub", "https://wt.mrtreasure.cc"])
+  assert.deepEqual(replayBrowserSource(origin), sharedReplaySource);
+assert.deepEqual(
+  replayBrowserSource("https://render.mrtreasure.cc", "replay-catalog.0123456789abcdef.js"),
+  {
+    catalogURL: "/war-thunder-trees/assets/replay-catalog.0123456789abcdef.js",
+    productionAssets: false,
+  },
+);
+assert.equal(
+  replayBrowserSource("http://localhost:5178"),
+  null,
+  "Local reviewed-room fixtures keep their existing path",
+);
 
 const defaults = JSON.parse(
   await readFile(new URL("../data/workbench-appearance.json", import.meta.url)),
