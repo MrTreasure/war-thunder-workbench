@@ -28,7 +28,6 @@ export function HomeResearchPlans({
   const [selected, setSelected] = useState<string | null>(null);
   const gaijin = useGaijin();
   const profile = gaijin.status?.status === "connected" ? gaijin.profile : null;
-  const progressById = profile ? gaijin.progressById : undefined;
   const [requestedPage, setRequestedPage] = useState(1);
   const pages = Math.max(1, Math.ceil(plans.length / PAGE_SIZE));
   const page = Math.min(requestedPage, pages);
@@ -58,7 +57,11 @@ export function HomeResearchPlans({
             )
               researched.add(entry!.canonicalId);
           }
-          const progress = homeResearchProgress(plan.targetId, researched);
+          const progressById = new Map(profile ? gaijin.progressById : []);
+          const reported = entry ? progressById.get(entry.canonicalId) : undefined;
+          if (reported == null && plan.targetProgress > 0)
+            progressById.set(entry?.canonicalId || plan.targetId, plan.targetProgress);
+          const progress = homeResearchProgress(plan.targetId, researched, progressById);
           const remainingPoints = homeResearchRemainingPoints(
             plan.targetId,
             researched,
@@ -82,14 +85,14 @@ export function HomeResearchPlans({
                 {progress ? (
                   <div className="wt-home-research-progress">
                     <div>
-                      <span>前置完成度</span>
+                      <span>研发完成度</span>
                       <strong>{progress.percent}%</strong>
                     </div>
                     <div className="wt-home-research-progress-row">
                       <progress
                         max={100}
                         value={progress.percent}
-                        aria-label={`${plan.targetName || "研发目标"}前置完成度`}
+                        aria-label={`${plan.targetName || "研发目标"}研发完成度`}
                       />
                       <span
                         className="wt-home-research-cost"
@@ -108,11 +111,11 @@ export function HomeResearchPlans({
                       </span>
                     </div>
                     <span>
-                      已研发 {progress.completed} / {progress.total} 辆前置车辆
+                      已研发 {progress.completed} / {progress.total} 辆车辆（含目标）
                     </span>
                   </div>
                 ) : (
-                  <span>前置完成度：未知 · 剩余研发点数：待核验</span>
+                  <span>研发完成度：未知 · 剩余研发点数：待核验</span>
                 )}
                 {status.state === "researching" && <span>正在研发</span>}
                 {status.state === "owned" && <span>已拥有</span>}
