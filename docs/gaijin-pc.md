@@ -67,6 +67,17 @@
 | [gui.vromfs.bin_u/gui/userlog/userlogrow.tpl](https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/gui.vromfs.bin_u/gui/userlog/userlogrow.tpl) | 2839 | `d0fb1e8fbd3a8e6367964929b0cd748540b5f75b88830145a5bd4e2b47328ed1` | 2026-12-08T01:57:25.822930+00:00 |
 | [gui.vromfs.bin_u/gui/userlog/userlogbattlerewardstable.tpl](https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/gui.vromfs.bin_u/gui/userlog/userlogbattlerewardstable.tpl) | 1406 | `1cfd49b161bdf94fc8d9727d5ae50c57550a38578bb208c62043b12785bb4c06` | 2026-12-08T01:57:25.954562+00:00 |
 
+### 礼包折叠组（2026-12-08）
+
+报价位于卡片外侧；组首报价与展开按钮分别占位，末尾报价保留完整底部空间。
+`TreeCanvas.tsx` 的 `treeFolderGeometry` 同时提供行高计算和 CSS 参数，防止展开后
+报价被动画裁剪或与下一行重叠。该参数与小程序已修正的折叠组布局保持一致。
+礼包组展开栏及组内连接背景复用 `vehicle-card-theme.json` 的礼包色，已购组头跟随
+已购礼包色；文件夹顶部折角继承实际卡片背景与顶边色。
+
+`pnpm run check:tree-layout` 检查两、三、六辆折叠组展开／收起的报价边界、后续行和
+画布范围；继续保留已有折叠动画与关闭时的 inert 状态。
+
 ## 后续同步与验证
 
 先对比小程序上述模型和账号上下文的新改动，再迁移 PC 适配层；勿直接搬入 SDK、

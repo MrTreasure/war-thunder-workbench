@@ -312,24 +312,54 @@
   width: 65px;
   height: 8px;
   border-top: 3px solid var(--wt-game-top);
-  background: var(--wt-game-card);
+  border-top-color: inherit;
+  background: inherit;
   clip-path: polygon(0 0, 75% 0, 86% 70%, 100% 70%, 100% 100%, 0 100%);
 }
 .canvas .folder-toggle {
-  height: 25px;
+  height: var(--wt-folder-toggle-height);
   border-radius: 0;
   background: #11232cd9;
   border-color: #3c555f;
   color: #9ab6bc;
+  font-size: 12px;
+}
+.canvas .node.is-group > .wt-game-card:has(> .wt-game-pack-price) + .folder-toggle {
+  margin-top: var(--wt-folder-price-space);
+}
+.canvas .node.is-group:has(> .wt-game-card[data-kind="pack"]:not(.is-market):not(.is-tournament)) {
+  --wt-folder-connection-background: var(--wt-folder-pack-background);
+  --wt-folder-connection-border: var(--wt-folder-pack-border);
+}
+.canvas
+  .node.is-group:has(
+    > .wt-game-card[data-kind="pack"].is-owned:not(.is-market):not(.is-tournament)
+  ) {
+  --wt-folder-connection-background: var(--wt-folder-pack-owned-background);
+  --wt-folder-connection-border: var(--wt-folder-pack-owned-border);
+}
+.canvas
+  .node.is-group:has(> .wt-game-card[data-kind="pack"]:not(.is-market):not(.is-tournament))
+  > .folder-toggle,
+.canvas
+  .node.is-group:has(> .wt-game-card[data-kind="pack"]:not(.is-market):not(.is-tournament))
+  > .wt-tree-folder
+  .folder-members {
+  background: var(--wt-folder-connection-background);
+  border-color: var(--wt-folder-connection-border);
+  color: #eef0ea;
 }
 .canvas .folder-members {
-  padding: 18px 0 12px;
+  padding: var(--wt-folder-top-padding) 0 var(--wt-folder-bottom-padding);
   border: 0;
   border-radius: 0;
   background: #101b23ad;
 }
+.canvas .folder-members:has(> .folder-member:last-child > .wt-game-card > .wt-game-pack-price) {
+  padding-bottom: calc(var(--wt-folder-price-space) + var(--wt-folder-bottom-padding));
+}
 .canvas .folder-member {
-  margin-top: 30px;
+  margin-top: var(--wt-folder-member-gap);
 }
 .canvas .folder-member:first-child {
   margin-top: 0;
