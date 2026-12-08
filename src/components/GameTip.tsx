@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ReactNode } from "react";
 import "./game-tip.css";
+import { scheduleHover } from "./hover-intent";
 
 /** Read-only top-layer popup: hovering, keyboard focus and tapping never change table geometry. */
 export function GameTip({
@@ -24,17 +25,20 @@ export function GameTip({
   const trigger = useRef<HTMLButtonElement>(null);
   const popup = useRef<HTMLDivElement>(null);
   const leaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const pendingHover = useRef<(() => void) | undefined>(undefined);
   const [host, setHost] = useState<HTMLElement | null>(null);
   const [open, setOpen] = useState(false);
   function cancelLeave() {
     clearTimeout(leaveTimer.current);
   }
   function show() {
+    cancelHover();
     cancelLeave();
     setHost(trigger.current?.closest("dialog") || document.body);
     setOpen(true);
   }
   function leave() {
+    cancelHover();
     cancelLeave();
     leaveTimer.current = setTimeout(() => {
       if (
@@ -44,7 +48,22 @@ export function GameTip({
         setOpen(false);
     }, 140);
   }
-  useLayoutEffect(() => () => cancelLeave(), []);
+  function cancelHover() {
+    pendingHover.current?.();
+    pendingHover.current = undefined;
+  }
+  function hover() {
+    cancelHover();
+    cancelLeave();
+    pendingHover.current = scheduleHover(show, window);
+  }
+  useLayoutEffect(
+    () => () => {
+      cancelHover();
+      cancelLeave();
+    },
+    [],
+  );
   useLayoutEffect(() => {
     if (!open || !popup.current || !trigger.current) return;
     const panel = popup.current,
@@ -79,23 +98,26 @@ export function GameTip({
       if (panel.contains(document.activeElement)) anchor.focus({ preventScroll: true });
       setOpen(false);
     };
+    const closeOnScroll = (event: Event) => {
+      if (event.target !== panel) setOpen(false);
+    };
     panel.addEventListener("toggle", toggled);
     panel.showPopover();
     place();
     document.addEventListener("keydown", escape, true);
     window.addEventListener("resize", place);
-    window.addEventListener("scroll", place, true);
+    window.addEventListener("scroll", closeOnScroll, true);
     window.visualViewport?.addEventListener("resize", place);
-    window.visualViewport?.addEventListener("scroll", place);
+    window.visualViewport?.addEventListener("scroll", closeOnScroll);
     return () => {
       cancelLeave();
       panel.removeEventListener("toggle", toggled);
       panel.hidePopover();
       document.removeEventListener("keydown", escape, true);
       window.removeEventListener("resize", place);
-      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("scroll", closeOnScroll, true);
       window.visualViewport?.removeEventListener("resize", place);
-      window.visualViewport?.removeEventListener("scroll", place);
+      window.visualViewport?.removeEventListener("scroll", closeOnScroll);
     };
   }, [open]);
   return (
@@ -108,7 +130,7 @@ export function GameTip({
         aria-describedby={open ? id : undefined}
         aria-expanded={open}
         onPointerEnter={(event) => {
-          if (event.pointerType === "mouse") show();
+          if (event.pointerType === "mouse") hover();
         }}
         onPointerLeave={(event) => {
           if (event.pointerType === "mouse") leave();
@@ -118,6 +140,7 @@ export function GameTip({
         }}
         onBlur={leave}
         onClick={() => {
+          cancelHover();
           if (onActivate) {
             setOpen(false);
             onActivate();
