@@ -7,6 +7,7 @@ import { readFile } from "node:fs/promises";
 import {
   productionReplayAssets,
   productionReplayCatalog,
+  previewReplayCatalog,
   replayBrowserSource,
 } from "../src/replay-browser-release.mjs";
 
@@ -16,7 +17,7 @@ const sharedReplaySource = {
 };
 assert.deepEqual(
   replayBrowserSource("https://render.mrtreasure.cc"),
-  { catalogURL: `/war-thunder-trees/assets/${productionReplayCatalog}`, productionAssets: false },
+  { catalogURL: `/war-thunder-trees/assets/${previewReplayCatalog}`, productionAssets: false },
   "Ordinary Render builds retain browser replay without an environment override",
 );
 for (const origin of ["https://wt.app.qmuse.pub", "https://wt.mrtreasure.cc"])
