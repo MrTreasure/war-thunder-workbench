@@ -4117,6 +4117,10 @@
   .wt-mount-page {
     padding: 12px 12px 20px;
   }
+  .wt-mount-pagebar { flex-wrap: wrap; }
+  .wt-mount-pagebar > nav.wt-lineup-sections { flex-basis: 100%; }
+  .wt-mount-page-actions { margin-left: auto; }
+  .wt-mount-page-actions > button { min-height: 44px; }
   .wt-mount-heading p {
     display: none;
   }

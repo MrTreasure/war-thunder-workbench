@@ -640,47 +640,46 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
     <main className="wt-mount-page">
       {!embedded && (
         <>
-          <div className="wt-mount-heading">
-            <div>
-              <h2>{tab === "editor" ? "配置挂载" : "模拟挂载"}</h2>
-              <p>我的挂载 · 云端保存与应用内推荐</p>
-            </div>
-            <button
-              className="quiet-button"
-              onClick={() => {
-                setImporting(true);
-                setPending(null);
-                setImportText("");
-              }}
-            >
-              导入方案
-            </button>
-            <button className="primary-button" onClick={() => setSelecting("new")}>
-              ＋ 添加挂载
-            </button>
-          </div>
-          <nav className="wt-lineup-sections wt-mount-tabs" aria-label="挂载工具">
-            {(
-              [
-                ["saved", `我的挂载（${saved.length}）`],
-                ["hall", "挂载大厅"],
-                ["search", "按挂载找机型"],
-              ] as const
-            ).map(([key, label]) => (
+          <h2 className="sr-only">{tab === "editor" ? "配置挂载" : "模拟挂载"}</h2>
+          <header className="wt-lineup-pagebar wt-mount-pagebar">
+            <nav className="wt-lineup-sections wt-mount-tabs" aria-label="挂载工具">
+              {(
+                [
+                  ["saved", `我的挂载（${saved.length}）`],
+                  ["hall", "挂载大厅"],
+                  ["search", "按挂载找机型"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  className="wt-lineup-section-link"
+                  aria-pressed={tab === key}
+                  onClick={() => {
+                    setTab(key);
+                    if (key === "search") void fetchWeapons();
+                    if (key === "saved") void refreshShares();
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </nav>
+            <div className="wt-mount-page-actions">
               <button
-                key={key}
-                className="wt-lineup-section-link"
-                aria-pressed={tab === key}
+                className="quiet-button"
                 onClick={() => {
-                  setTab(key);
-                  if (key === "search") void fetchWeapons();
-                  if (key === "saved") void refreshShares();
+                  setImporting(true);
+                  setPending(null);
+                  setImportText("");
                 }}
               >
-                {label}
+                导入方案
               </button>
-            ))}
-          </nav>
+              <button className="primary-button" onClick={() => setSelecting("new")}>
+                ＋ 添加挂载
+              </button>
+            </div>
+          </header>
         </>
       )}
       {(error || storageError || draftError || loadState.error) && (

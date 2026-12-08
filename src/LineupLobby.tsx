@@ -25,7 +25,7 @@ import { useStored } from "./storage";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { useAccountWorkspace } from "./workspace-context";
 
-import { assertQualitySort, qualityExplanation, qualitySummary } from "./hall-quality";
+import { assertQualitySort, qualityExplanation } from "./hall-quality";
 
 export function LineupLobby() {
   const account = useWorkbenchAccount();
@@ -542,7 +542,6 @@ function CommunityCard({
         )}
       </section>
       <footer>
-        <small>{qualitySummary(post.quality, post.up, post.down)}</small>
         <div className="wt-community-votes">
           <button
             disabled={working || post.mine}

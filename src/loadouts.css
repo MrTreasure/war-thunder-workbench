@@ -2,7 +2,7 @@
 .wt-mount-page {
   max-width: 1560px;
   margin-inline: auto;
-  padding: 20px 24px 32px;
+  padding: 0 24px 32px;
   color: var(--wt-ink);
 }
 .wt-mount-heading,
@@ -53,6 +53,7 @@
   border-color: var(--wt-service-red);
 }
 nav.wt-mount-tabs { overflow-x: auto; }
+.wt-mount-page-actions { display: flex; align-items: center; flex: none; gap: 8px; }
 .wt-mount-list-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
 .wt-mount-toolbar {
   display: flex;

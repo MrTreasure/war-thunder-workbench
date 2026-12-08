@@ -2,7 +2,7 @@
 /* oxlint-disable react/set-state-in-effect */
 import { useEffect, useState } from "react";
 import bootstrap from "./generated/bootstrap.json";
-import { assertQualitySort, qualityExplanation, qualitySummary } from "./hall-quality";
+import { assertQualitySort, qualityExplanation } from "./hall-quality";
 import { loadoutRequest } from "./loadout-api";
 import type { LoadoutShare } from "./loadout-shares";
 import type { LoadoutPlan } from "./loadouts";
@@ -132,8 +132,6 @@ function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
               <>
                 {item.plan.preset ? "来源预设" : `${item.plan.mounts.length} 个挂点`} · 资料{" "}
                 {item.plan.sourceDate?.slice(0, 10) || "未知"}
-                <br />
-                {qualitySummary(item.quality, item.up, item.down)}
               </>
             }
           >
