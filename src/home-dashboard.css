@@ -3,6 +3,7 @@
   --wt-home-glass-accent: #86b8da;
   --wt-home-glass-border: color-mix(in srgb, #c7dbea 18%, transparent);
   --wt-home-glass-blur: 14px;
+  --wt-home-panel-columns: repeat(2, minmax(0, 1fr));
   width: min(1560px, 100%);
   margin-inline: auto;
   padding: 28px 24px 40px;
@@ -59,12 +60,12 @@
 }
 .wt-home-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: var(--wt-home-panel-columns);
   gap: 20px;
 }
 @media (min-width: 1280px) {
-  .wt-home-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(758px, 1.2fr);
+  .wt-home {
+    --wt-home-panel-columns: minmax(0, 1fr) minmax(758px, 1.2fr);
   }
 }
 .wt-home-grid > .wt-home-section {

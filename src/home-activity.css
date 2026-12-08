@@ -1,6 +1,6 @@
 .wt-home-activity {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: var(--wt-home-panel-columns);
   gap: 20px;
   margin-block: 20px;
 }
