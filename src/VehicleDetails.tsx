@@ -335,7 +335,7 @@ export function VehicleDetails({
                 </div>
                 <ol className="wt-detail-route-list">
                   {path.map((previous) => (
-                    <li key={previous.id} className={previous.id === unit.id ? "is-target" : ""}>
+                    <li key={previous.id}>
                       <VehicleTile
                         unit={previous}
                         catalog={catalog}

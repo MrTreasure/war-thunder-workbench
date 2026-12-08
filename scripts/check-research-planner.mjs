@@ -2,6 +2,54 @@ import assert from "node:assert/strict";
 import { calculate } from "../src/planner.ts";
 import { researchRankGroups } from "../src/research-ranks.ts";
 import { refreshWorkspaceDocuments } from "../src/workspace-documents.ts";
+import { researchPrice, parseRate, quoteCents } from "../src/quotes.ts";
+import { catalogVersion } from "../src/catalog-version.ts";
+
+const oldSource = { version: "2.62.0.9", commit: "a".repeat(40) };
+const currentSource = { version: "2.62.0.21", commit: "b".repeat(40) };
+const preview = (source) => ({
+  unit: {
+    provenance: {
+      version: source.version,
+      source: `https://github.com/gszabi99/War-Thunder-Datamine/blob/${source.commit}/version`,
+    },
+  },
+});
+assert.equal(catalogVersion(null), null);
+assert.equal(catalogVersion({}), null, "Never label unknown data with the UI build version");
+assert.deepEqual(
+  catalogVersion({ datamine: oldSource }),
+  oldSource,
+  "Cached snapshots retain their release",
+);
+assert.deepEqual(
+  catalogVersion({ previewVehicles: [preview(oldSource), preview(currentSource)] }),
+  currentSource,
+);
+assert.deepEqual(
+  catalogVersion({ datamine: oldSource, previewVehicles: [preview(currentSource)] }),
+  oldSource,
+  "Explicit snapshot metadata takes priority over individual previews",
+);
+assert.equal(
+  catalogVersion({ previewVehicles: [preview({ version: "unknown", commit: "a".repeat(40) })] }),
+  null,
+);
+
+for (const category of ["ground", "ships", "boats", "aviation", "helicopters"]) {
+  const price = category === "aviation" || category === "helicopters" ? "2" : "3";
+  assert.equal(researchPrice(category), price);
+  assert.equal(researchPrice(category, "  "), price);
+  for (const saved of ["0", "1.25", "8"]) {
+    assert.equal(researchPrice(category, saved), saved, "Preserve explicit local/cloud rates");
+  }
+  assert.equal(
+    quoteCents([{ rp: 12500, rateCents: parseRate(researchPrice(category)) }]),
+    price === "3" ? 375 : 250,
+    "Default quotes use cents per 10,000 RP without float accumulation",
+  );
+}
+assert.equal(researchPrice("unknown"), "");
 
 const planKey = "wt-planner-v1:ground:ussr";
 const browserA = [{ key: planKey, value: { target: "old-target" }, revision: 1 }];

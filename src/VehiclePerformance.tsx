@@ -10,6 +10,7 @@ const stages: { value: VehiclePerformanceStage; label: string }[] = [
   { value: "expert", label: "专家成员组" },
   { value: "ace", label: "精英成员组" },
 ];
+const tableStages = stages.filter((stage) => stage.value !== "expert");
 const number = (value: number) => value.toLocaleString("zh-CN", { maximumFractionDigits: 3 });
 function MetricChart({ metric, mode }: { metric: WikiPerformanceMetric; mode: "ab" | "rb" }) {
   const values = metric.modes[mode]!;
@@ -144,12 +145,12 @@ export function VehiclePerformance({
               ))}
             </div>
           ) : (
-            <section className="wt-performance-scroll" aria-label="四种状态性能数值" tabIndex={0}>
+            <section className="wt-performance-scroll" aria-label="三种状态性能数值" tabIndex={0}>
               <table className="wt-performance-table">
                 <thead>
                   <tr>
                     <th scope="col">性能项目</th>
-                    {stages.map((stage) => (
+                    {tableStages.map((stage) => (
                       <th scope="col" key={stage.value}>
                         <span>{stage.label}</span>
                       </th>
@@ -172,7 +173,7 @@ export function VehiclePerformance({
                             {metric.crewDependent ? " · 受乘员影响" : ""}
                           </small>
                         </th>
-                        {stages.map((stage) => {
+                        {tableStages.map((stage) => {
                           const value = values[stage.value];
                           return (
                             <td

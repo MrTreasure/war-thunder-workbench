@@ -316,6 +316,19 @@ kbd {
   margin-left: 14px;
   color: var(--wt-muted);
 }
+.tool-panel > .control-row > .tree-status {
+  flex: 1 1 auto;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.control-row > .tree-status > div:first-child {
+  white-space: nowrap;
+}
 .legend {
   display: flex;
   align-items: center;

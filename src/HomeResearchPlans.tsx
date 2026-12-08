@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useGaijin } from "./GaijinContext";
 import { Link } from "@tanstack/react-router";
 import { ResearchPoints } from "./ResearchPoints";
 import { compactResearchPoints } from "./research-number-format";
@@ -9,7 +10,7 @@ import {
   homeResearchPrerequisites,
   homeResearchStatus,
   homeResearchProgress,
-  homeResearchTotalPoints,
+  homeResearchRemainingPoints,
   homeVehiclePresentation,
   type homeDashboardSummary,
 } from "./home-dashboard-model";
@@ -25,6 +26,9 @@ export function HomeResearchPlans({
   ownedIds: ReadonlySet<string> | null;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
+  const gaijin = useGaijin();
+  const profile = gaijin.status?.status === "connected" ? gaijin.profile : null;
+  const progressById = profile ? gaijin.progressById : undefined;
   const [requestedPage, setRequestedPage] = useState(1);
   const pages = Math.max(1, Math.ceil(plans.length / PAGE_SIZE));
   const page = Math.min(requestedPage, pages);
@@ -38,8 +42,28 @@ export function HomeResearchPlans({
         {plans.slice(offset, offset + PAGE_SIZE).map((plan) => {
           const entry = homeVehiclePresentation(plan.targetId);
           const status = homeResearchStatus(plan.targetId, ownedIds);
-          const progress = homeResearchProgress(plan.targetId, ownedIds);
-          const totalPoints = homeResearchTotalPoints(plan.targetId, ownedIds);
+          const researched = homeCanonicalOwned([
+            ...plan.researchedIds,
+            ...(ownedIds || []),
+            ...(profile?.owned || []),
+          ]);
+          for (const row of profile?.units || []) {
+            const entry = homeVehiclePresentation(row.id);
+            const rp = entry?.card?.rp;
+            if (
+              rp != null &&
+              row.progress != null &&
+              Number.isSafeInteger(row.progress) &&
+              row.progress >= rp
+            )
+              researched.add(entry!.canonicalId);
+          }
+          const progress = homeResearchProgress(plan.targetId, researched);
+          const remainingPoints = homeResearchRemainingPoints(
+            plan.targetId,
+            researched,
+            progressById,
+          );
           return (
             <article className="wt-home-research-item" key={plan.key}>
               {entry?.card ? (
@@ -70,29 +94,28 @@ export function HomeResearchPlans({
                       <span
                         className="wt-home-research-cost"
                         title={
-                          totalPoints === null
-                            ? "总研发点数待核验"
-                            : `目标及尚未拥有的前置载具合计：${totalPoints.toLocaleString("zh-CN")} RP`
+                          remainingPoints === null
+                            ? "剩余研发点数待核验"
+                            : `目标及前置载具尚需研发：${remainingPoints.toLocaleString("zh-CN")} RP`
                         }
                       >
-                        总研发点数：
-                        {totalPoints === null ? (
+                        剩余研发点数：
+                        {remainingPoints === null ? (
                           "待核验"
                         ) : (
-                          <ResearchPoints>{compactResearchPoints(totalPoints)}</ResearchPoints>
+                          <ResearchPoints>{compactResearchPoints(remainingPoints)}</ResearchPoints>
                         )}
                       </span>
                     </div>
                     <span>
-                      已拥有 {progress.completed} / {progress.total} 辆前置车辆
+                      已研发 {progress.completed} / {progress.total} 辆前置车辆
                     </span>
                   </div>
                 ) : (
-                  <span>前置完成度：未知 · 总研发点数：待核验</span>
+                  <span>前置完成度：未知 · 剩余研发点数：待核验</span>
                 )}
                 {status.state === "researching" && <span>正在研发</span>}
                 {status.state === "owned" && <span>已拥有</span>}
-                {owned === null && <span>绑定角色并同步车库后查看前置进度</span>}
                 <div className="wt-home-research-links">
                   <Link
                     to="/tree"

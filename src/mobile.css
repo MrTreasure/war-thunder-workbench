@@ -508,6 +508,11 @@
     flex: none;
     padding: 8px 10px;
   }
+  .tool-panel > .control-row > .tree-status {
+    grid-column: 1 / -1;
+    margin-left: 0;
+    padding: 0;
+  }
   .tree-status > div:first-child {
     display: flex;
     flex-wrap: wrap;

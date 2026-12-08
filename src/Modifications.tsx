@@ -7,7 +7,7 @@ import type { CartItem, Catalog, Modifications, Tree, Vehicle } from "./models";
 import { Modal, Metrics } from "./Modal";
 import { indexTree } from "./planner";
 import { integer, object, strings, useStored } from "./storage";
-import { format, makeItem, parseRate, quoteCents } from "./quotes";
+import { format, makeItem, parseRate, quoteCents, researchPrice } from "./quotes";
 interface PartState {
   included: boolean;
   price: string;
@@ -106,7 +106,7 @@ function PartsForm({
   add: (item: CartItem) => string;
 }) {
   const data = modifications[unit.id];
-  const [state, save, error] = useStored<PartState>(
+  const [stored, save, error] = useStored<PartState>(
     `wt-mod-v1:${category}:${country}:${unit.id}`,
     {
       included: data?.allUnlockedByDefault ?? unit.premium,
@@ -117,6 +117,8 @@ function PartsForm({
     },
     valid,
   );
+  const [priceDraft, setPriceDraft] = useState<string | null>(null);
+  const state = { ...stored, price: priceDraft ?? researchPrice(category, stored.price) };
   const [message, setMessage] = useState("");
   const base = state.included
     ? 0
@@ -202,7 +204,10 @@ function PartsForm({
             step=".01"
             placeholder="填写单价"
             value={state.price}
-            onChange={(e) => update({ price: e.target.value })}
+            onChange={(e) => {
+              setPriceDraft(e.target.value);
+              update({ price: e.target.value });
+            }}
           />
         </label>
         <label className="calc-field">

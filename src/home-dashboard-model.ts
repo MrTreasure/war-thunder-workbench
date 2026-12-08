@@ -18,6 +18,7 @@ export function homeDashboardSummary(documents: Record<string, unknown>) {
     category: string;
     targetId: string;
     targetName: string | null;
+    researchedIds: string[];
   }[] = [];
   const cart = documents["wt-workbench-cart-v1"];
   const savedNames = new Map<string, string>();
@@ -68,6 +69,7 @@ export function homeDashboardSummary(documents: Record<string, unknown>) {
         country: match[2],
         category: match[1],
         targetId: value.target,
+        researchedIds: [...value.owned],
         targetName:
           localizedName ||
           (typeof value.targetName === "string" && value.targetName.trim()
@@ -189,8 +191,12 @@ export function homeResearchProgress(targetId: string, ownedIds: Iterable<string
   };
 }
 
-/** Full RP for the unowned target and its unowned prerequisite chain; no guessed partial RP. */
-export function homeResearchTotalPoints(targetId: string, ownedIds: Iterable<string> | null) {
+/** Baseline subtracts researched vehicles; verified Gaijin progress adds partial deductions. */
+export function homeResearchRemainingPoints(
+  targetId: string,
+  ownedIds: Iterable<string> | null,
+  progressById: ReadonlyMap<string, number | null> = new Map(),
+) {
   if (ownedIds === null) return null;
   const target = homeVehicleEntries[targetId];
   if (!target) return null;
@@ -198,12 +204,18 @@ export function homeResearchTotalPoints(targetId: string, ownedIds: Iterable<str
   if (owned.has(target.canonicalId)) return 0;
   const path = homeResearchPrerequisites(targetId);
   if (path === null) return null;
+  const progress = new Map<string, number>();
+  for (const [id, rp] of progressById) {
+    if (rp == null || !Number.isSafeInteger(rp) || rp < 0) continue;
+    const canonical = homeVehicleEntries[id]?.canonicalId || id;
+    progress.set(canonical, Math.max(progress.get(canonical) || 0, rp));
+  }
   let total = 0;
   for (const id of new Set([...path, target.canonicalId])) {
     if (owned.has(id)) continue;
     const rp = homeVehicleEntries[id]?.card?.rp;
     if (rp == null || !Number.isSafeInteger(rp) || rp < 0) return null;
-    total += rp;
+    total += Math.max(0, rp - (progress.get(id) || 0));
     if (!Number.isSafeInteger(total)) return null;
   }
   return total;

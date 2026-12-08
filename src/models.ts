@@ -361,6 +361,7 @@ export interface CatalogIndex extends Omit<Catalog, "trees"> {
   availability: Record<string, Record<string, boolean>>;
 }
 export interface CountryPayload {
+  datamine?: import("./catalog-version").DatamineVersion;
   previewVehicles?: import("./datamine-vehicle-preview").DataminePreviewVehicle[];
   schemaVersion: 2;
   country: string;

@@ -11,7 +11,7 @@ import { branchOwned, calculate, indexTree, prerequisitePath, rankNumber } from 
 import { OwnedVehicleImport } from "./OwnedVehicleImport";
 import { Modal, Metrics } from "./Modal";
 import { integer, object, strings, useStored, readJson } from "./storage";
-import { format, makeItem, parseRate, quoteCents } from "./quotes";
+import { format, makeItem, parseRate, quoteCents, researchPrice } from "./quotes";
 const numericMap = (v: unknown) => object(v) && Object.values(v).every(integer);
 const valid = (v: unknown): v is Profile =>
   object(v) &&
@@ -117,14 +117,16 @@ export function VehicleCalculator({
     };
   });
   const target = index.units.get(stored.target)?.side === "research" ? stored.target : fallback;
+  const [priceDraft, setPriceDraft] = useState<string | null>(null);
   const state = useMemo(
     () => ({
       ...stored,
+      price: priceDraft ?? researchPrice(category, stored.price),
       target,
       progress: target === stored.target ? stored.progress : 0,
       gates: { ...gates, ...stored.gates },
     }),
-    [stored, target, gates],
+    [stored, target, gates, category, priceDraft],
   );
   const initialTargetSaved = useRef(false);
   useEffect(() => {
@@ -315,7 +317,10 @@ export function VehicleCalculator({
                 step=".01"
                 placeholder="填写单价后显示价格"
                 value={state.price}
-                onChange={(e) => update({ price: e.target.value })}
+                onChange={(e) => {
+                  setPriceDraft(e.target.value);
+                  update({ price: e.target.value });
+                }}
               />
             </label>
           </section>
