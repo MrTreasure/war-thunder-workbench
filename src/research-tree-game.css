@@ -53,6 +53,17 @@
   border-color: #3e5159;
   border-top-color: #57767e;
 }
+/* Game shopStat=canBuy is a waiting plate, distinct from shopStat=owned. */
+.vehicle-card.wt-game-card.is-researched:not(.is-owned):not(.is-premium):not(.is-squadron):not(
+    .is-market
+  ):not(.is-tournament) {
+  --wt-game-card: var(--wt-can-buy-background);
+  --wt-game-border: var(--wt-can-buy-border);
+  --wt-game-top: var(--wt-can-buy-top);
+  background: var(--wt-game-card);
+  border-color: var(--wt-game-border);
+  border-top-color: var(--wt-game-top);
+}
 .vehicle-card.wt-game-card.is-premium {
   background: #191107c9;
   border-color: #3b2e19;
@@ -467,15 +478,21 @@
   background: #251b2fdc;
   color: var(--wt-market-highlight, #d1c2db);
 }
-.vehicle-card.wt-game-card.is-market > .wt-game-pack-price small { color: #ad9cb8; }
-.vehicle-card.wt-game-card.is-market:focus-visible { outline-color: var(--wt-market-highlight, #d1c2db); }
+.vehicle-card.wt-game-card.is-market > .wt-game-pack-price small {
+  color: #ad9cb8;
+}
+.vehicle-card.wt-game-card.is-market:focus-visible {
+  outline-color: var(--wt-market-highlight, #d1c2db);
+}
 @media (hover: hover) {
-  .vehicle-card.wt-game-card.is-market:hover { border-color: #9c7bad; }
+  .vehicle-card.wt-game-card.is-market:hover {
+    border-color: #9c7bad;
+  }
 }
 
 /* Tournament awards use a separate matte champagne-gold plate. Market identity wins. */
 .vehicle-card.wt-game-card.is-tournament:not(.is-market),
-.vehicle-card.wt-game-card.is-tournament:not(.is-market):is(.is-premium,.is-special,.is-owned) {
+.vehicle-card.wt-game-card.is-tournament:not(.is-market):is(.is-premium, .is-special, .is-owned) {
   --wt-game-card: var(--wt-tournament-background, #272211c9);
   --wt-game-top: var(--wt-tournament-top, #bda060);
   background: var(--wt-tournament-background, #272211c9);
@@ -484,5 +501,7 @@
   box-shadow: 0 1px 1px #050b103d;
 }
 @media (hover: hover) {
-  .vehicle-card.wt-game-card.is-tournament:not(.is-market):hover { border-color: #bda060; }
+  .vehicle-card.wt-game-card.is-tournament:not(.is-market):hover {
+    border-color: #bda060;
+  }
 }

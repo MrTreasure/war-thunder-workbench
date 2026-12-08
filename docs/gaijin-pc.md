@@ -48,6 +48,23 @@
 - 自动研发投入仅用于当前计算，不覆盖手填草稿、已保存计划、购物车快照及原存储键。
 - 战斗收益使用该局投入快照，不混入当前研发进度条或待研发数量。
 
+## 游戏界面核对（2026-12-08）
+
+载具待购买颜色按游戏 `shopStat=canBuy` 使用半透明深蓝底，不使用自制亮灰渐变，
+也不把研发完成套成 `owned` 的已购买蓝灰底。颜色、实际读取时间和校验证据记在
+`data/vehicle-card-theme.json` 的 `researchStateProvenance`。
+
+战斗记录沿用游戏原始日志模板的图标、消息和时间横排、选中条目向下展开、
+项目／次数／银狮／研发点四列结算。PC 是 Web 适配，窄屏使用现有 Modal 展示结算；
+保留轮次累计，默认展开最新轮次。该实现不代表游戏客户端逐像素复刻。
+
+核对来源固定为社区客户端资料的完整提交 `ea96f3af75afe1d858f80ac13f212db218bc69ca`：
+
+| 路径 | 字节数 | SHA-256 | 实际读取时间（UTC） |
+| --- | --- | --- | --- |
+| [gui.vromfs.bin_u/gui/userlog/userlogrow.tpl](https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/gui.vromfs.bin_u/gui/userlog/userlogrow.tpl) | 2839 | `d0fb1e8fbd3a8e6367964929b0cd748540b5f75b88830145a5bd4e2b47328ed1` | 2026-12-08T01:57:25.822930+00:00 |
+| [gui.vromfs.bin_u/gui/userlog/userlogbattlerewardstable.tpl](https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/gui.vromfs.bin_u/gui/userlog/userlogbattlerewardstable.tpl) | 1406 | `1cfd49b161bdf94fc8d9727d5ae50c57550a38578bb208c62043b12785bb4c06` | 2026-12-08T01:57:25.954562+00:00 |
+
 ## 后续同步与验证
 
 先对比小程序上述模型和账号上下文的新改动，再迁移 PC 适配层；勿直接搬入 SDK、

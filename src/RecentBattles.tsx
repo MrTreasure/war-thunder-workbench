@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState, useSyncExternalStore } from "react";
 import { Link } from "@tanstack/react-router";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { useGaijin } from "./GaijinContext";
@@ -18,6 +18,8 @@ import { useVehicleCatalog } from "./vehicle-catalog";
 import { statsCountryFlag, statsCountryId } from "./stats-country";
 import { vehicleDisplayName } from "./vehicle-display-name";
 import { VehicleTile } from "./VehicleTile";
+import { VehicleThumbnail } from "./VehicleThumbnail";
+import { GameButton } from "./components/GameButton";
 import { Modal } from "./Modal";
 import { ResearchPoints } from "./ResearchPoints";
 import { BattleBoosters } from "./BattleBoosters";
@@ -49,36 +51,73 @@ function Silver({ value }: { value: number | null }) {
     </span>
   );
 }
+const layoutQuery = "(min-width: 1120px)";
+const wideLayout = () => window.matchMedia(layoutQuery).matches;
+function subscribeLayout(notify: () => void) {
+  const media = window.matchMedia(layoutQuery);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+}
+const battleMode = (battle: GaijinBattle) =>
+  battle.mission.includes("PvE")
+    ? "突击 PvE"
+    : { ab: "街机", rb: "历史", sb: "全真" }[battle.mode] || "";
 function Heading({ battle }: { battle: GaijinBattle }) {
   const flag = statsCountryFlag(battle.country);
   return (
-    <span className="wt-battle-heading">
+    <span
+      className="wt-battle-heading"
+      data-result={battle.win === null ? "unknown" : battle.win ? "victory" : "defeat"}
+    >
       {battle.win !== null && (
         <img
+          className="wt-battle-result-icon"
           src={staticAssetURL(resultIcons.icons[battle.win ? "victory" : "defeat"].url)}
-          width={20}
-          height={20}
-          alt={battle.win ? "胜利" : "失败"}
+          width={24}
+          height={24}
+          alt=""
         />
       )}
-      {flag && <img src={flag.url} width={24} height={16} alt={flag.name} />}
-      <strong>
-        {battle.win === null ? "" : battle.win ? "胜利 · " : "失败 · "}
-        {title(battle)}
+      <strong className="wt-battle-outcome">
+        {battle.win === null ? "战斗结束" : battle.win ? "任务完成" : "任务失败"}
       </strong>
-      <span>{date(battle.time)}</span>
-      <span>
-        {battle.mission.includes("PvE")
-          ? "突击 PvE"
-          : { ab: "街机", rb: "历史", sb: "全真" }[battle.mode] || ""}
+      <span className="wt-battle-mission">
+        {flag && <img src={flag.url} width={24} height={16} alt={flag.name} />}
+        {title(battle)}
       </span>
-      {battle.earlyLeave && <span>提前离开</span>}
+      <span className="wt-battle-meta">
+        <time dateTime={new Date(battle.time * 1000).toISOString()}>{date(battle.time)}</time>
+        {battleMode(battle) && <span>{battleMode(battle)}</span>}
+        {battle.earlyLeave && <span>提前离开</span>}
+      </span>
     </span>
+  );
+}
+function BattleResultHeader({ battle }: { battle: GaijinBattle }) {
+  return (
+    <header className="wt-battle-result-header">
+      <Heading battle={battle} />
+      <dl className="wt-battle-total">
+        <div>
+          <dt>银狮收益</dt>
+          <dd>
+            <Silver value={battle.silverLions} />
+          </dd>
+        </div>
+        <div>
+          <dt>研发点收益</dt>
+          <dd>
+            <ResearchPoints>{number(battle.researchPoints)}</ResearchPoints>
+          </dd>
+        </div>
+      </dl>
+    </header>
   );
 }
 
 export default function RecentBattles() {
   const { user, identityVersion, login } = useWorkbenchAccount();
+  const wide = useSyncExternalStore(subscribeLayout, wideLayout, () => true);
   const { allowed, status, error: statusError, refresh } = useGaijin();
   const scope = `${user?.id}:${identityVersion}:${status?.status}:${status?.uid}`;
   const [saved, setSaved] = useState<{ scope: string; items: GaijinBattle[] } | null>(null);
@@ -89,7 +128,8 @@ export default function RecentBattles() {
   const [loginOpen, setLoginOpen] = useState(false);
   const records = saved?.scope === scope ? saved.items : null;
   const battle =
-    selected?.scope === scope ? records?.find((item) => item.id === selected.id) : null;
+    (selected?.scope === scope ? records?.find((item) => item.id === selected.id) : null) ??
+    (wide ? records?.[0] : null);
   const busy =
     status?.status === "connected" && (settled?.scope !== scope || settled.attempt !== attempt);
   const error = failure?.scope === scope ? failure.message : status === null ? statusError : "";
@@ -131,13 +171,13 @@ export default function RecentBattles() {
     <main className="wt-battles-page">
       <header className="wt-battles-toolbar">
         <div>
-          <h1>最近对战 · Gaijin</h1>
+          <h1>战斗记录</h1>
           <Link to="/stats">返回战绩</Link>
         </div>
         {allowed && status?.status === "connected" && (
-          <button type="button" disabled={busy} onClick={() => setAttempt((v) => v + 1)}>
-            {busy ? "读取中…" : "刷新对局"}
-          </button>
+          <GameButton busy={busy} onClick={() => setAttempt((v) => v + 1)}>
+            {busy ? "读取中…" : "刷新"}
+          </GameButton>
         )}
       </header>
       {!user ? (
@@ -166,50 +206,86 @@ export default function RecentBattles() {
         <>
           {busy && <output>正在读取对局…</output>}
           {records?.length === 0 && <p>暂无可用的最近对战记录。</p>}
-          {records &&
-            groupRecentBattles(records).map((round) => (
-              <details className="wt-battle-round" key={round.id}>
-                <summary>
-                  <strong>
-                    {date(round.start)} — {new Date(round.end * 1000).toLocaleTimeString("zh-CN")}
-                  </strong>
-                  <span>
-                    {round.items.length} 场 · {round.items.filter((row) => row.win === true).length}{" "}
-                    胜 / {round.items.filter((row) => row.win === false).length} 负
-                  </span>
-                  <ResearchPoints>{number(round.researchPoints)}</ResearchPoints>
-                  <Silver value={round.silverLions} />
-                  <span>{number(round.rpPerHour)} RP / 小时</span>
-                </summary>
-                <div className="wt-battle-list">
-                  {round.items.map((item) => (
-                    <button
-                      type="button"
-                      className="wt-battle-row"
-                      key={item.id}
-                      onClick={() => setSelected({ scope, id: item.id })}
-                    >
-                      <Heading battle={item} />
-                      <span className="wt-battle-metrics">
-                        <ResearchPoints>{number(item.researchPoints)}</ResearchPoints>
-                        <Silver value={item.silverLions} />
+          {records && records.length > 0 && (
+            <div className="wt-battles-workspace">
+              <section className="wt-battle-log" aria-label="对战日志">
+                <div className="wt-battle-log-label">
+                  <span>最近对战</span>
+                  <span>{records.length} 场</span>
+                </div>
+                {groupRecentBattles(records).map((round, index) => (
+                  <details className="wt-battle-round" key={round.id} open={index === 0}>
+                    <summary>
+                      <span className="wt-battle-round-title">
+                        <strong>
+                          {new Date(round.start * 1000).toLocaleDateString("zh-CN")}{" "}
+                          <span>
+                            {new Date(round.start * 1000).toLocaleTimeString("zh-CN", {
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })}{" "}
+                            —{" "}
+                            {new Date(round.end * 1000).toLocaleTimeString("zh-CN", {
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })}
+                          </span>
+                        </strong>
                         <span>
-                          击毁 / 死亡 / 助攻 / 占点：
-                          {battleCombatTotals(item).map(number).join(" / ")}
+                          {round.items.length} 场 ·{" "}
+                          {round.items.filter((row) => row.win === true).length} 胜 /{" "}
+                          {round.items.filter((row) => row.win === false).length} 负
                         </span>
                       </span>
-                      <span>
-                        {item.playedVehicles
-                          .map((id) => facts.get(id))
-                          .filter((v) => !!v)
-                          .map((v) => vehicleDisplayName(v.nameZhCN || v.name))
-                          .join(" · ")}
+                      <span className="wt-battle-round-totals">
+                        <Silver value={round.silverLions} />
+                        <ResearchPoints>{number(round.researchPoints)}</ResearchPoints>
+                        <span>{number(round.rpPerHour)} RP / 小时</span>
                       </span>
-                    </button>
-                  ))}
-                </div>
-              </details>
-            ))}
+                    </summary>
+                    <ul className="wt-battle-list">
+                      {round.items.map((item) => (
+                        <li key={item.id}>
+                          <button
+                            type="button"
+                            className="wt-battle-row"
+                            aria-pressed={battle?.id === item.id}
+                            aria-expanded={wide ? battle?.id === item.id : undefined}
+                            aria-controls={wide ? "battle-inspector" : undefined}
+                            aria-haspopup={wide ? undefined : "dialog"}
+                            onClick={() => setSelected({ scope, id: item.id })}
+                          >
+                            <Heading battle={item} />
+                            <span className="wt-battle-log-rewards">
+                              <Silver value={item.silverLions} />
+                              <ResearchPoints>{number(item.researchPoints)}</ResearchPoints>
+                            </span>
+                            <span className="wt-battle-log-units">
+                              {item.playedVehicles
+                                .map((id) => facts.get(id))
+                                .filter((v) => !!v)
+                                .map((v) => vehicleDisplayName(v.nameZhCN || v.name))
+                                .join(" · ")}
+                            </span>
+                          </button>
+                          {wide && battle?.id === item.id && (
+                            <section
+                              className="wt-battle-inspector"
+                              id="battle-inspector"
+                              aria-label="单局结算"
+                            >
+                              <BattleResultHeader battle={item} />
+                              <BattleDetail key={item.id} battle={item} />
+                            </section>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+              </section>
+            </div>
+          )}
         </>
       )}
       {error && <p role="alert">{error}</p>}
@@ -221,13 +297,12 @@ export default function RecentBattles() {
           />
         </Modal>
       )}
-      {battle && (
-        <Modal
-          title={<Heading battle={battle} />}
-          className="wt-battle-dialog"
-          close={() => setSelected(null)}
-        >
-          <BattleDetail battle={battle} />
+      {!wide && battle && (
+        <Modal title="战斗结算" className="wt-battle-dialog" close={() => setSelected(null)}>
+          <div className="wt-battle-mobile-content">
+            <BattleResultHeader battle={battle} />
+            <BattleDetail key={battle.id} battle={battle} />
+          </div>
         </Modal>
       )}
     </main>
@@ -275,35 +350,45 @@ function BattleDetail({ battle }: { battle: GaijinBattle }) {
   };
   return (
     <div className="wt-battle-detail">
-      <section>
+      <section className="wt-battle-combat-section">
         <h3>出战载具</h3>
-        <div className="wt-battle-vehicles">
-          {battle.playedVehicles.map((id) => {
-            const unit = facts.get(id),
-              combat = battle.vehicleCombat?.find((row) => row.id === id);
-            return (
-              <div key={id}>
-                {unit ? (
-                  <VehicleTile
-                    unit={unit}
-                    country={unit.country}
-                    showAcquisition={false}
-                    showResearchProgress={false}
-                  />
-                ) : (
-                  <p>载具资料未收录</p>
-                )}
-                {combat && (
-                  <p>
-                    击毁 {number(combat.kills)} · 重伤 {number(combat.criticalHits)} · 死亡{" "}
-                    {number(combat.deaths)}
-                    {combat.deathsEstimated ? "（估计）" : ""}
-                  </p>
-                )}
-              </div>
-            );
-          })}
+        <div className="wt-battle-table-wrap">
+          <table className="wt-battle-combat">
+            <thead>
+              <tr>
+                <th scope="col">载具</th>
+                <th scope="col">击毁</th>
+                <th scope="col">重伤</th>
+                <th scope="col">死亡</th>
+              </tr>
+            </thead>
+            <tbody>
+              {battle.playedVehicles.map((id) => {
+                const unit = facts.get(id),
+                  combat = battle.vehicleCombat?.find((row) => row.id === id);
+                return (
+                  <tr key={id}>
+                    <th scope="row">
+                      <span className="wt-battle-combat-unit">
+                        {unit && <VehicleThumbnail unit={unit} />}
+                        <span>{name(id)}</span>
+                      </span>
+                    </th>
+                    <td>{number(combat?.kills)}</td>
+                    <td>{number(combat?.criticalHits)}</td>
+                    <td>
+                      {number(combat?.deaths)}
+                      {combat?.deathsEstimated && <small>（估计）</small>}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
+        <p className="wt-battle-combat-total">
+          击毁 / 死亡 / 助攻 / 占点：{battleCombatTotals(battle).map(number).join(" / ")}
+        </p>
       </section>
       <section>
         <h3>收益明细</h3>
@@ -320,7 +405,13 @@ function BattleDetail({ battle }: { battle: GaijinBattle }) {
             <tbody>
               {battleSettlementRows(battle).map((row) => (
                 <Fragment key={row.id}>
-                  <tr>
+                  <tr
+                    data-expense={
+                      (row.silver !== null && row.silver < 0) ||
+                      (row.research !== null && row.research < 0) ||
+                      undefined
+                    }
+                  >
                     <th scope="row">{row.label}</th>
                     <td>{row.count ?? "—"}</td>
                     <td>{row.silver !== null && <Silver value={row.silver} />}</td>

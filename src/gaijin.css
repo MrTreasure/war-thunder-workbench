@@ -80,12 +80,6 @@
   margin: 4px 0 0;
 }
 
-.wt-game-card.is-researched:not(.is-owned):not(.is-premium):not(.is-squadron):not(.is-market):not(
-    .is-tournament
-  ) {
-  background: linear-gradient(145deg, #647381, #343f4a);
-}
-
 .wt-account-dialog .wt-gaijin-page {
   padding: 16px;
 }
