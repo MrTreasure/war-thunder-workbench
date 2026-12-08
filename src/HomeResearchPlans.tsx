@@ -44,6 +44,7 @@ export function HomeResearchPlans({
             <article className="wt-home-research-item" key={plan.key}>
               {entry?.card ? (
                 <VehicleTile
+                  showResearchProgress
                   unit={entry.card}
                   country={entry.country}
                   countryFlag={entry.flag}
@@ -177,6 +178,7 @@ export function HomeResearchPlans({
                     return entry?.card ? (
                       <div key={id} className="wt-home-prerequisite">
                         <VehicleTile
+                          showResearchProgress
                           unit={entry.card}
                           country={entry.country}
                           countryFlag={entry.flag}

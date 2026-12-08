@@ -28,6 +28,8 @@ import {
 import { mergeOwnedGarage, preferOwnedBinding } from "./owned-garage";
 import type { OwnedGarage } from "./player-rankings-api";
 import type { OwnedGarageSnapshot } from "./owned-garage";
+import { useGaijin } from "./GaijinContext";
+import { ownedVehicleSource } from "./owned-vehicle-source";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { Modal } from "./Modal";
 import { GameTabs } from "./components/GameTabs";
@@ -426,10 +428,11 @@ const AccountWorkspace = memo(function AccountWorkspace({
       setBusy(false);
     }
   }
-  const boundVehicles = snapshot?.binding?.vehicles;
+  const { status: gaijinStatus, profile: gaijinProfile } = useGaijin();
+  const binding = snapshot?.binding;
   const ownedVehicleIds = useMemo(
-    () => new Set((boundVehicles || []).map((v) => v.id)),
-    [boundVehicles],
+    () => ownedVehicleSource(!!userId, binding, gaijinStatus, gaijinProfile),
+    [userId, binding, gaijinStatus, gaijinProfile],
   );
   const documents = useMemo(() => {
     const merged: Record<string, WorkspaceDocument> = Object.fromEntries(

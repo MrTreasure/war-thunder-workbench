@@ -1,3 +1,6 @@
+import { useGaijin } from "./GaijinContext";
+import { personalVehicleResearchDisplay } from "./vehicle-research-display";
+import reportAssets from "../data/player-report-assets.json";
 import { useVehicleFacts, withVehicleFacts } from "./vehicle-catalog";
 import bootstrap from "./generated/bootstrap.json";
 import cardTheme from "../data/vehicle-card-theme.json";
@@ -32,6 +35,7 @@ export type VehicleTileUnit = Pick<Vehicle, "id" | "name"> & {
   packPrice?: PackPrice;
   marketPrice?: MarketPrice;
   acquisition?: Vehicle["acquisition"];
+  wikiDetails?: Vehicle["wikiDetails"];
   gePrice?: Vehicle["gePrice"];
   imageUrl?: string;
   thumbnailUrl?: string;
@@ -62,6 +66,7 @@ export function VehicleTile({
   country,
   countryFlag,
   newVehicle,
+  showResearchProgress = false,
 }: {
   unit: VehicleTileUnit;
   catalog?: Pick<Catalog, "kinds" | "roles">;
@@ -92,12 +97,19 @@ export function VehicleTile({
   countryFlag?: { id: string; url: string; name: string };
   /** Folder cards advertise new members even when their primary member is older. */
   newVehicle?: boolean;
+  /** Battle history uses the earned RP snapshot, never current research progress. */
+  showResearchProgress?: boolean;
 }) {
   const facts = useVehicleFacts();
   const unit =
     suppliedUnit.br && suppliedUnit.role ? suppliedUnit : withVehicleFacts(suppliedUnit, facts);
   const workspace = useAccountWorkspace();
   const owned = ownedOverride ?? !!workspace?.ownedVehicleIds.has(unit.id);
+  const { progressById } = useGaijin();
+  const { remainingRp, pendingPurchaseSl } = showResearchProgress
+    ? personalVehicleResearchDisplay(unit, progressById.get(unit.id), owned)
+    : {};
+  const displayedRp = remainingRp ?? unit.rp;
   const release = vehicleRelease(unit.id);
   const showNew = newVehicle ?? release.isNew;
   const premium =
@@ -147,9 +159,11 @@ export function VehicleTile({
     ? roleIcons.icons[roleIconKey as keyof typeof roleIcons.icons].url
     : null;
   const exact = research
-    ? unit.rp == null
-      ? "研发点 —"
-      : `${format(unit.rp)} RP`
+    ? pendingPurchaseSl != null
+      ? `待购买 ${format(pendingPurchaseSl)} 银狮`
+      : displayedRp == null
+        ? "研发点 —"
+        : `${remainingRp != null ? "剩余 " : ""}${format(displayedRp)} RP`
     : unit.kind === "gold"
       ? unit.price == null && unit.ge == null
         ? "暂无报价"
@@ -176,7 +190,7 @@ export function VehicleTile({
   };
   return (
     <Element
-      className={`vehicle-card wt-game-card ${premium ? "is-premium" : ""} ${special ? "is-special" : ""} ${market ? "is-market" : ""} ${tournament ? "is-tournament" : ""} ${owned ? "is-owned" : ""} ${unit.kind === "squadron" ? "is-squadron" : ""} ${selected ? "is-selected" : ""} ${className}`}
+      className={`vehicle-card wt-game-card ${premium ? "is-premium" : ""} ${special ? "is-special" : ""} ${market ? "is-market" : ""} ${tournament ? "is-tournament" : ""} ${owned ? "is-owned" : ""} ${research && remainingRp === 0 && !owned ? "is-researched" : ""} ${unit.kind === "squadron" ? "is-squadron" : ""} ${selected ? "is-selected" : ""} ${className}`}
       role={onSelect || href ? undefined : "group"}
       href={onSelect ? undefined : href}
       target={!onSelect && href ? "_blank" : undefined}
@@ -236,7 +250,7 @@ export function VehicleTile({
       {owned && (
         <span
           className="wt-game-owned"
-          title="已拥有 · 来自关联游戏账号的公开车库"
+          title="已拥有 · 来自关联游戏账号的车库"
           aria-label="已拥有"
         />
       )}
@@ -249,14 +263,24 @@ export function VehicleTile({
           <span className="wt-game-card-cost" title={exact}>
             {research ? (
               <>
-                {unit.rp == null ? "—" : unit.rp === 0 ? "初始" : compactResearchPoints(unit.rp)}
-                {unit.rp !== 0 && (
+                {pendingPurchaseSl != null
+                  ? compactResearchPoints(pendingPurchaseSl)
+                  : displayedRp == null
+                    ? "—"
+                    : displayedRp === 0
+                      ? remainingRp === 0
+                        ? "已研发"
+                        : "初始"
+                      : compactResearchPoints(displayedRp)}
+                {(pendingPurchaseSl != null || displayedRp !== 0) && (
                   <img
                     className="wt-game-currency"
-                    src={cardTheme.icons.rp}
+                    src={
+                      pendingPurchaseSl != null ? reportAssets.silverLionsIcon : cardTheme.icons.rp
+                    }
                     width={18}
                     height={18}
-                    alt="研发点"
+                    alt={pendingPurchaseSl != null ? "银狮" : "研发点"}
                   />
                 )}
               </>

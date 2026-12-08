@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "source": "Original War Thunder user-log icons and original Hearts/Clubs decal textures; immutable source URLs and byte receipts are retained below.",
+  "checkedAt": "2026-12-04",
+  "watermarks": {
+    "victory": {
+      "id": "back_04",
+      "nameZh": "红桃",
+      "url": "https://raw.githubusercontent.com/MrTreasure/oss-files/978c8c7e4d0f934a3f0bda4140cb09df638073a1/war-thunder/decals/v1/back_04.png",
+      "bytes": 145640,
+      "sha256": "8a3dbdfc793d647f9a49d143d947105d74f1e9f4b3654e78191cc1f82477458d",
+      "width": 512,
+      "height": 512,
+      "originalSource": "https://dldata-aws.warthunder.com/production/ob/vzrjfzzufu44wu5silu64xkn46cdtf-diva.ddsx",
+      "originalSha256": "f01a3287878847fcd00d44665b3d8909219746dca6bab7ca59ac75123c902ee5"
+    },
+    "defeat": {
+      "id": "back_06",
+      "nameZh": "梅花",
+      "url": "https://raw.githubusercontent.com/MrTreasure/oss-files/978c8c7e4d0f934a3f0bda4140cb09df638073a1/war-thunder/decals/v1/back_06.png",
+      "bytes": 101090,
+      "sha256": "ea38afc28c6bdb5677294868d824360d45fd8dcb172c0721547c75990b49dc02",
+      "width": 512,
+      "height": 512,
+      "originalSource": "https://dldata-aws.warthunder.com/production/od/aynpmtmntx43ctpas4gzim6rfvxxlt-ccka.ddsx",
+      "originalSha256": "e6241d7df02e76d2237d8f22df79e94e9e9b21df6927f45807ff703416557fcc"
+    }
+  },
+  "watermarkConversion": "Original DDSx DXT5 top mip decoded at its original 512x512 resolution and losslessly encoded as PNG; no resizing or redrawing. Display uses original alpha masks with card tinting.",
+  "icons": {
+    "victory": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/log_win.png",
+      "bytes": 962,
+      "sha256": "c654cc2750cbb7eb838ea00dd5f7cc1bb516ae41ecb5224d67d013388af58663"
+    },
+    "defeat": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/log_lose.png",
+      "bytes": 1102,
+      "sha256": "8a79112d73572e5981aae08eb8620bd710d4effc5de888b7365c4336259d7003"
+    },
+    "earlyLeave": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/log_leave.png",
+      "bytes": 500,
+      "sha256": "eed3349b5d43747898a5f2d2af8be60196f1fbe4e4f3374f4934c60adf7e87ad"
+    }
+  }
+}

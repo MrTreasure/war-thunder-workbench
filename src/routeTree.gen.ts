@@ -31,6 +31,7 @@ import { Route as WorkbenchLineupsLobbyRouteImport } from './routes/_workbench.l
 import { Route as WorkbenchMapsMapIdRouteImport } from './routes/_workbench.maps_.$mapId'
 import { Route as WorkbenchReplaysIndexRouteImport } from './routes/_workbench.replays.index'
 import { Route as WorkbenchReplaysRoomIdRouteImport } from './routes/_workbench.replays_.$roomId'
+import { Route as WorkbenchStatsBattlesRouteImport } from './routes/_workbench.stats_.battles'
 import { Route as WorkbenchStatsGarageRouteImport } from './routes/_workbench.stats_.garage'
 import { Route as WorkbenchTrainingIndexRouteImport } from './routes/_workbench.training.index'
 import { Route as WorkbenchValuationLeaderboardPublicationIdRouteImport } from './routes/_workbench.valuation-leaderboard_.$publicationId'
@@ -146,6 +147,11 @@ const WorkbenchReplaysRoomIdRoute = WorkbenchReplaysRoomIdRouteImport.update({
   path: '/replays/$roomId',
   getParentRoute: () => WorkbenchRoute,
 } as any)
+const WorkbenchStatsBattlesRoute = WorkbenchStatsBattlesRouteImport.update({
+  id: '/stats_/battles',
+  path: '/stats/battles',
+  getParentRoute: () => WorkbenchRoute,
+} as any)
 const WorkbenchStatsGarageRoute = WorkbenchStatsGarageRouteImport.update({
   id: '/stats_/garage',
   path: '/stats/garage',
@@ -190,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/lineups/lobby': typeof WorkbenchLineupsLobbyRoute
   '/maps/$mapId': typeof WorkbenchMapsMapIdRoute
   '/replays/$roomId': typeof WorkbenchReplaysRoomIdRoute
+  '/stats/battles': typeof WorkbenchStatsBattlesRoute
   '/stats/garage': typeof WorkbenchStatsGarageRoute
   '/valuation-leaderboard/$publicationId': typeof WorkbenchValuationLeaderboardPublicationIdRoute
   '/replays/': typeof WorkbenchReplaysIndexRoute
@@ -217,6 +224,7 @@ export interface FileRoutesByTo {
   '/lineups/lobby': typeof WorkbenchLineupsLobbyRoute
   '/maps/$mapId': typeof WorkbenchMapsMapIdRoute
   '/replays/$roomId': typeof WorkbenchReplaysRoomIdRoute
+  '/stats/battles': typeof WorkbenchStatsBattlesRoute
   '/stats/garage': typeof WorkbenchStatsGarageRoute
   '/valuation-leaderboard/$publicationId': typeof WorkbenchValuationLeaderboardPublicationIdRoute
   '/replays': typeof WorkbenchReplaysIndexRoute
@@ -246,6 +254,7 @@ export interface FileRoutesById {
   '/_workbench/lineups_/lobby': typeof WorkbenchLineupsLobbyRoute
   '/_workbench/maps_/$mapId': typeof WorkbenchMapsMapIdRoute
   '/_workbench/replays_/$roomId': typeof WorkbenchReplaysRoomIdRoute
+  '/_workbench/stats_/battles': typeof WorkbenchStatsBattlesRoute
   '/_workbench/stats_/garage': typeof WorkbenchStatsGarageRoute
   '/_workbench/valuation-leaderboard_/$publicationId': typeof WorkbenchValuationLeaderboardPublicationIdRoute
   '/_workbench/replays/': typeof WorkbenchReplaysIndexRoute
@@ -275,6 +284,7 @@ export interface FileRouteTypes {
     | '/lineups/lobby'
     | '/maps/$mapId'
     | '/replays/$roomId'
+    | '/stats/battles'
     | '/stats/garage'
     | '/valuation-leaderboard/$publicationId'
     | '/replays/'
@@ -302,6 +312,7 @@ export interface FileRouteTypes {
     | '/lineups/lobby'
     | '/maps/$mapId'
     | '/replays/$roomId'
+    | '/stats/battles'
     | '/stats/garage'
     | '/valuation-leaderboard/$publicationId'
     | '/replays'
@@ -330,6 +341,7 @@ export interface FileRouteTypes {
     | '/_workbench/lineups_/lobby'
     | '/_workbench/maps_/$mapId'
     | '/_workbench/replays_/$roomId'
+    | '/_workbench/stats_/battles'
     | '/_workbench/stats_/garage'
     | '/_workbench/valuation-leaderboard_/$publicationId'
     | '/_workbench/replays/'
@@ -498,6 +510,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkbenchReplaysRoomIdRouteImport
       parentRoute: typeof WorkbenchRoute
     }
+    '/_workbench/stats_/battles': {
+      id: '/_workbench/stats_/battles'
+      path: '/stats/battles'
+      fullPath: '/stats/battles'
+      preLoaderRoute: typeof WorkbenchStatsBattlesRouteImport
+      parentRoute: typeof WorkbenchRoute
+    }
     '/_workbench/stats_/garage': {
       id: '/_workbench/stats_/garage'
       path: '/stats/garage'
@@ -549,6 +568,7 @@ interface WorkbenchRouteChildren {
   WorkbenchLineupsLobbyRoute: typeof WorkbenchLineupsLobbyRoute
   WorkbenchMapsMapIdRoute: typeof WorkbenchMapsMapIdRoute
   WorkbenchReplaysRoomIdRoute: typeof WorkbenchReplaysRoomIdRoute
+  WorkbenchStatsBattlesRoute: typeof WorkbenchStatsBattlesRoute
   WorkbenchStatsGarageRoute: typeof WorkbenchStatsGarageRoute
   WorkbenchValuationLeaderboardPublicationIdRoute: typeof WorkbenchValuationLeaderboardPublicationIdRoute
   WorkbenchReplaysIndexRoute: typeof WorkbenchReplaysIndexRoute
@@ -576,6 +596,7 @@ const WorkbenchRouteChildren: WorkbenchRouteChildren = {
   WorkbenchLineupsLobbyRoute: WorkbenchLineupsLobbyRoute,
   WorkbenchMapsMapIdRoute: WorkbenchMapsMapIdRoute,
   WorkbenchReplaysRoomIdRoute: WorkbenchReplaysRoomIdRoute,
+  WorkbenchStatsBattlesRoute: WorkbenchStatsBattlesRoute,
   WorkbenchStatsGarageRoute: WorkbenchStatsGarageRoute,
   WorkbenchValuationLeaderboardPublicationIdRoute:
     WorkbenchValuationLeaderboardPublicationIdRoute,

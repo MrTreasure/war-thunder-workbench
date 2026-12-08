@@ -59,7 +59,11 @@ export function branchOwned(
     ]),
   ];
 }
-export function calculate(tree: Tree, options: Partial<Profile> = {}) {
+export function calculate(
+  tree: Tree,
+  options: Partial<Profile> = {},
+  vehicleProgress: ReadonlyMap<string, number | null> = new Map(),
+) {
   const index = indexTree(tree),
     { units, aliases, parents } = index;
   const canonical = (id: string) => aliases.get(id) || id;
@@ -87,8 +91,16 @@ export function calculate(tree: Tree, options: Partial<Profile> = {}) {
     options.progress >= 0
       ? options.progress
       : 0;
-  const remaining = (id: string) =>
-    cost(id) === null ? null : Math.max(0, cost(id)! - (id === target?.id ? progress : 0));
+  const remaining = (id: string) => {
+    const reported = vehicleProgress.get(id);
+    const invested =
+      reported != null && Number.isSafeInteger(reported) && reported >= 0
+        ? reported
+        : id === target?.id
+          ? progress
+          : 0;
+    return cost(id) === null ? null : Math.max(0, cost(id)! - invested);
+  };
   const closure = (id: string, base: Set<string>) => {
     const additions = new Set<string>(),
       visiting = new Set<string>();

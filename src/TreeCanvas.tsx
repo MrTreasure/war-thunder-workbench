@@ -236,6 +236,7 @@ export function TreeCanvas({
               hidden={side === "special" && !node.members.some(visible)}
             >
               <VehicleTile
+                showResearchProgress
                 unit={node.members[0]}
                 newVehicle={node.members.some((unit) => vehicleRelease(unit.id).isNew)}
                 owned={ownedVehicleIds?.has(node.members[0].id)}
@@ -264,6 +265,7 @@ export function TreeCanvas({
                               <span className="folder-link" />
                             )}
                           <VehicleTile
+                            showResearchProgress
                             {...{ unit, catalog, mode }}
                             owned={ownedVehicleIds?.has(unit.id)}
                             selected={unit.id === selected}

@@ -5,6 +5,8 @@ import { Outlet, createFileRoute, useRouterState } from "@tanstack/react-router"
 import { ErrorBoundary, WorkbenchProvider } from "../Workbench";
 import { WorkbenchAccountProvider } from "../WorkbenchAccount";
 import { AppHeader } from "../components/AppHeader";
+import { GaijinProvider } from "../GaijinContext";
+import { GaijinFeatureSwitches } from "../GaijinFeatureSwitches";
 import { workbenchPage } from "../features";
 // The two pages share this workspace; avoid serial startup requests for tiny route adapters.
 export const Route = createFileRoute("/_workbench")({
@@ -12,24 +14,30 @@ export const Route = createFileRoute("/_workbench")({
   component: WorkbenchLayout,
 });
 function WorkbenchLayout() {
-  const identityOnly = useRouterState({ select: (state) => workbenchPage(state.location.pathname) === "weakpoints" });
+  const identityOnly = useRouterState({
+    select: (state) => workbenchPage(state.location.pathname) === "weakpoints",
+  });
   return (
     <div className="workbench-layout">
       <ErrorBoundary>
         <WorkbenchAccountProvider identityOnly={identityOnly}>
-          <AccountWorkspaceProvider>
-            <WorkbenchProvider>
-              <AppHeader />
-              <div
-                className="workbench-content"
-                id="workbench-content"
-                data-scroll-restoration-id="workbench-content"
-              >
-                <Outlet />
-              </div>
-              <AppFooter />
-            </WorkbenchProvider>
-          </AccountWorkspaceProvider>
+          <GaijinFeatureSwitches>
+            <GaijinProvider>
+              <AccountWorkspaceProvider>
+                <WorkbenchProvider>
+                  <AppHeader />
+                  <div
+                    className="workbench-content"
+                    id="workbench-content"
+                    data-scroll-restoration-id="workbench-content"
+                  >
+                    <Outlet />
+                  </div>
+                  <AppFooter />
+                </WorkbenchProvider>
+              </AccountWorkspaceProvider>
+            </GaijinProvider>
+          </GaijinFeatureSwitches>
         </WorkbenchAccountProvider>
       </ErrorBoundary>
     </div>

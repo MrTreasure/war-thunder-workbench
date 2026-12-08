@@ -1,3 +1,4 @@
+import { useGaijin } from "./GaijinContext";
 import { VehicleTile } from "./VehicleTile";
 import { ResearchRankGroup } from "./ResearchRankGroup";
 import { researchRankGroups } from "./research-ranks";
@@ -47,7 +48,7 @@ export function VehicleCalculator({
   add: (item: CartItem) => string;
 }) {
   const workspace = useAccountWorkspace();
-  const binding = workspace?.binding;
+  const { status: gaijinStatus, profile: gaijinProfile, progressById } = useGaijin();
   const index = useMemo(() => indexTree(tree), [tree]);
   const all = [...index.units.values()];
   const fallback = all.find((unit) => unit.side === "research")!.id;
@@ -155,8 +156,15 @@ export function VehicleCalculator({
   const [message, setMessage] = useState("");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [progressEdit, setProgressEdit] = useState<{ target: string; value: string } | null>(null);
-  const progressDraft =
-    progressEdit?.target === state.target ? progressEdit.value : String(state.progress);
+  const reportedProgress = progressById.get(state.target);
+  const hasReportedProgress =
+    reportedProgress != null && Number.isSafeInteger(reportedProgress) && reportedProgress >= 0;
+  const effectiveProgress = hasReportedProgress ? reportedProgress : state.progress;
+  const progressDraft = hasReportedProgress
+    ? String(reportedProgress)
+    : progressEdit?.target === state.target
+      ? progressEdit.value
+      : String(state.progress);
   const setProgressDraft = (value: string) => setProgressEdit({ target: state.target, value });
   const [gateDrafts, setGateDrafts] = useState<Record<string, string>>({});
   const [editCosts, setEditCosts] = useState(false);
@@ -164,16 +172,24 @@ export function VehicleCalculator({
     () => [
       ...new Set([
         ...state.owned,
-        ...(binding
-          ? binding.vehicles
-              .filter((v) => v.country === country && v.category === category)
-              .map((v) => index.aliases.get(v.id) || v.id)
+        ...(workspace?.binding || gaijinStatus?.status === "connected"
+          ? [...(workspace?.ownedVehicleIds || [])].map((id) => index.aliases.get(id) || id)
           : state.ownedImport?.ids || []),
       ]),
     ],
-    [state.owned, state.ownedImport, binding, country, category, index],
+    [
+      state.owned,
+      state.ownedImport,
+      workspace?.binding,
+      workspace?.ownedVehicleIds,
+      gaijinStatus?.status,
+      index,
+    ],
   );
-  const result = useMemo(() => calculate(tree, { ...state, owned }), [tree, state, owned]);
+  const result = useMemo(
+    () => calculate(tree, { ...state, owned, progress: effectiveProgress }, progressById),
+    [tree, state, owned, effectiveProgress, progressById],
+  );
   const rankGroups = researchRankGroups(
     result.rows.map((row) => ({ ...row, rank: row.unit.rank })),
   );
@@ -235,7 +251,7 @@ export function VehicleCalculator({
     `待研：${total === null ? "待核对" : format(total)} RP`,
     `每万 RP：${rate === null ? "未填" : (rate / 100).toFixed(2)}`,
     `价格：${cents === null ? "待核对" : (cents / 100).toFixed(2)}`,
-    `目标已研：${state.progress} RP`,
+    `目标已研：${effectiveProgress} RP`,
     `本线已拥有至：${reached?.name || "未记录"}；等级已开放至：${result.unlocked}`,
     `计价起点：${state.unlocked ? `Rank ${tree.ranks.find((rank) => rankNumber(rank.rank) === state.unlocked)?.rank}，低于该等级的载具不计价（不代表实际拥有）` : "自动，按真实已有记录计算"}`,
     `已有：${[...result.owned].map((id) => index.units.get(id)?.name).join("、") || "未勾选"}`,
@@ -266,7 +282,9 @@ export function VehicleCalculator({
               <GameSelect
                 renderOption={(id) => {
                   const unit = index.units.get(id);
-                  return unit ? <VehicleTile unit={unit} catalog={catalog} /> : null;
+                  return unit ? (
+                    <VehicleTile showResearchProgress unit={unit} catalog={catalog} />
+                  ) : null;
                 }}
                 value={state.target}
                 onValueChange={(value) => {
@@ -304,7 +322,14 @@ export function VehicleCalculator({
 
           <section className="vehicle-form-section">
             <h3>账号进度</h3>
-            {workspace?.binding ? (
+            {gaijinStatus?.status === "connected" ? (
+              <p className="wt-owned-caption">
+                已应用 Gaijin UID {gaijinStatus.uid} 的车库与研发进度，自动扣除已投入研发点。
+                {gaijinProfile && (
+                  <> 更新于 {new Date(gaijinProfile.fetchedAt).toLocaleString()}。</>
+                )}
+              </p>
+            ) : workspace?.binding ? (
               <p className="wt-owned-caption">
                 已应用关联账号 {workspace.binding.nickname} · UID {workspace.binding.uid}{" "}
                 的车库，自动跳过已拥有载具。
@@ -501,6 +526,7 @@ export function VehicleCalculator({
                               />
                             )}
                             <VehicleTile
+                              showResearchProgress
                               unit={unit}
                               catalog={catalog}
                               owned={owned.includes(unit.id)}
@@ -550,7 +576,7 @@ export function VehicleCalculator({
             <summary>
               已投入研发点与门槛修正{" "}
               <span>
-                {state.progress > 0 ? `已研 ${format(state.progress)} RP` : "可选"}
+                {effectiveProgress > 0 ? `已研 ${format(effectiveProgress)} RP` : "可选"}
                 {Object.entries(state.gates).some(([rank, count]) => gates[rank] !== count)
                   ? " · 门槛已修改"
                   : ""}
@@ -563,6 +589,7 @@ export function VehicleCalculator({
                   type="number"
                   min="0"
                   step="1"
+                  readOnly={hasReportedProgress}
                   value={progressDraft}
                   aria-invalid={invalidProgress}
                   onChange={(e) => {
@@ -742,7 +769,12 @@ export function VehicleCalculator({
                   >
                     {group.entries.map((row) => (
                       <div className="wt-research-card" key={row.unit.id} title={row.reason}>
-                        <VehicleTile unit={row.unit} catalog={catalog} showCaption={false} />
+                        <VehicleTile
+                          showResearchProgress
+                          unit={row.unit}
+                          catalog={catalog}
+                          showCaption={false}
+                        />
                         {editingCosts && (
                           <label className="wt-research-card-cost">
                             基础 RP
