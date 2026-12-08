@@ -18,6 +18,8 @@ pnpm run build
 
 ## 数据维护与完整检查
 
+已核验的官方商城上架关系放在 `data/store-vehicle-offers.json`，报价仍独立保存在 `data/store-prices.json`。资料生产对常规科技树与解包候选共用礼包合并规则；官方商品标题明确预购时展示“预购礼包”，不将预购等同于游戏内已实装。图片继续使用既有官方渲染图来源与施工中回退，不使用商品宣传图。
+
 ```sh
 pnpm run catalog:hydrate  # 仅恢复缺少的原始输入，不覆盖本地候选修改
 pnpm run catalog:build   # 原始资料 → 十国 CSV JS → 完整数据校验
@@ -30,6 +32,8 @@ pnpm run catalog:clean  # 检查完成后清理已发布、未修改的维护输
 恢复的 JSON、`data/generated/`、完整国家模块及资源缓存均被 Git 忽略；它们是维护输入或生成物，不能作为前端交付内容。共享码注册表、展示规则和当前代码直接引用的配置继续留在 `data/`。
 
 ## 发布新的资料版本
+
+仅预览候选资料时，使用 `VITE_WT_RESEARCH_CATALOG_SOURCE=preview pnpm run build`，再执行 `node scripts/build-preview-catalog.mjs`，将候选指针和全十国 CSV JS 一起发布至独立 Render。该变量只切换科技树资料，不切换挂载、榜单或报价 API；构建检查继续核对候选清单、原始国家传输包的哈希和字节数。正式资料仍须走下列网页与小程序同步发布流程。
 
 1. 从锁定资源恢复维护输入，生成并校验候选。未知字段保持未知，保留来源、读取时间及哈希。
 2. 沿用图床发布、全十国小程序镜像、公开哈希核对流程，准备候选 pointer。

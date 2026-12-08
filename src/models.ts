@@ -145,6 +145,7 @@ export interface WikiVehicleDetails {
   };
 }
 export interface PackPrice {
+  availability?: "preorder";
   productId: string;
   title: string | null;
   currency: "CNY";

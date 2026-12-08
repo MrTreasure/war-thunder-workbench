@@ -130,8 +130,12 @@ export function VehicleDetails({
               <div>
                 <dt>解包目录状态</dt>
                 <dd>
-                  {unit.dataminePreview.hiddenInGame ? "游戏内隐藏条目" : "候选条目，未确认实装"}
-                  {unit.dataminePreview.silverCost != null && (
+                  {unit.packPrice?.availability === "preorder"
+                    ? "商城已开放预购，载具待后续更新"
+                    : unit.dataminePreview.hiddenInGame
+                      ? "游戏内隐藏条目"
+                      : "候选条目，未确认实装"}
+                  {unit.kind !== "pack" && unit.dataminePreview.silverCost != null && (
                     <small>
                       候选购车费：{unit.dataminePreview.silverCost.toLocaleString("zh-CN")} 银狮
                     </small>

@@ -9,6 +9,7 @@ const baseline = validateBaseline(
   JSON.parse(await readFile(resolve(root, "data/catalog-baseline.json"), "utf8")),
 );
 const manifest =
+  process.env.VITE_WT_RESEARCH_CATALOG_SOURCE === "preview" ||
   process.env.VITE_WT_CATALOG_SOURCE === "preview"
     ? JSON.parse(await readFile(resolve(root, "src/generated/manifest.json"), "utf8"))
     : structuredClone(baseline.manifest);

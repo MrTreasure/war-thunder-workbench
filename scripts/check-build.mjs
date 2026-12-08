@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 import { isCatalogManifestSize } from "../src/catalog-transport-limits.ts";
 const root = fileURLToPath(new URL("../", import.meta.url)),
   dist = resolve(root, "dist");
@@ -59,15 +60,25 @@ const { validateBaseline } = await import("./catalog-baseline.mjs");
 const baseline = validateBaseline(
   JSON.parse(await readFile(resolve(root, "data/catalog-baseline.json"), "utf8")),
 );
+const previewCatalog =
+  process.env.VITE_WT_RESEARCH_CATALOG_SOURCE === "preview" ||
+  process.env.VITE_WT_CATALOG_SOURCE === "preview";
+const sourceManifest = previewCatalog
+  ? JSON.parse(await readFile(resolve(root, "src/generated/manifest.json"), "utf8"))
+  : baseline.manifest;
 for (const [country, entry] of Object.entries(manifest.countries)) {
   assert(
     entry.remote && /^[a-f0-9]{40}$/.test(entry.remote.commit),
     `Pinned country resource: ${country}`,
   );
   assert.equal(entry.remote.path, "war-thunder/catalog/countries/" + entry.file);
-  if (process.env.VITE_WT_CATALOG_SOURCE !== "preview") {
+  assert.equal(entry.sha256, sourceManifest.countries[country].sha256);
+  if (!previewCatalog) {
     assert.equal(entry.remote.commit, baseline.commit);
-    assert.equal(entry.sha256, baseline.manifest.countries[country].sha256);
+  } else {
+    const body = await readFile(resolve(root, "data/generated/countries", `${entry.key}.js`));
+    assert.equal(createHash("sha256").update(body).digest("hex"), entry.transportSha256);
+    assert.equal(body.byteLength, entry.transportBytes);
   }
 }
 const countryModules = files.filter((file) =>

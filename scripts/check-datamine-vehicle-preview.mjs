@@ -7,13 +7,37 @@ const read = async (name) =>
 const preview = await read("datamine-vehicle-preview.json");
 const releases = await read("vehicle-releases.json");
 const catalog = await read("generated/catalog.json");
+const storeOffers = await read("store-vehicle-offers.json");
+const storePrices = await read("store-prices.json");
 for (const country of Object.keys(catalog.countries)) {
   const payload = await read(`generated/countries/country-${country}.json`);
+  const expected = preview.vehicles.filter((entry) => entry.country === country);
   assert.deepEqual(
-    payload.previewVehicles,
-    preview.vehicles.filter((entry) => entry.country === country),
-    "a country transport contains exactly its own preview facts",
+    payload.previewVehicles.map((row) => row.unit.id),
+    expected.map((row) => row.unit.id),
   );
+  for (const entry of expected) {
+    const actual = payload.previewVehicles.find((row) => row.unit.id === entry.unit.id);
+    const offer = storeOffers.vehicles[entry.unit.id];
+    if (!offer) {
+      assert.deepEqual(actual, entry);
+      continue;
+    }
+    assert.deepEqual(
+      { ...actual, unit: entry.unit },
+      entry,
+      "Store facts cannot move a preview vehicle",
+    );
+    assert.equal(actual.unit.kind, "pack");
+    assert.equal(actual.unit.premium, offer.premium);
+    assert.equal(actual.unit.store, offer.store);
+    assert.equal(new URL(offer.store).searchParams.get("id"), offer.productId);
+    assert.deepEqual(actual.unit.packPrice, storePrices.products[offer.productId]);
+    assert.equal(actual.unit.acquisition.source, offer.store);
+    assert.equal(actual.unit.imageUrl, entry.unit.imageUrl);
+    assert.equal(actual.unit.thumbnailUrl, entry.unit.thumbnailUrl);
+    assert.deepEqual(actual.unit.provenance, entry.unit.provenance);
+  }
   assert.deepEqual(payload.datamine, { version: preview.version, commit: preview.commit });
 }
 assert.match(preview.commit, /^[a-f0-9]{40}$/);

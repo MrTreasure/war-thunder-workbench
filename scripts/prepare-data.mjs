@@ -41,6 +41,7 @@ const lineupCodebook = await json("lineup-codebook.json");
 const storePrices = await json("store-prices.json");
 const vehicleDetails = await json("vehicle-details.json");
 const dataminePreview = await json("datamine-vehicle-preview.json");
+const storeOffers = await json("store-vehicle-offers.json");
 const localized = (value, proof) => {
   value.nameEn = value.name;
   value.nameZhCN = proof?.nameZhCN || null;
@@ -79,6 +80,56 @@ for (const [unitId, row] of Object.entries(modifications)) {
       item.position = { group: position.group, row: position.row, column: position.column };
   }
 }
+function applyPurchaseFacts(unit) {
+  const offer = storeOffers.vehicles[unit.id];
+  const proof = offer || purchases[unit.id];
+  if (offer) {
+    unit.premium = offer.premium;
+    unit.acquisition = {
+      kind: "pack",
+      label:
+        storePrices.products[offer.productId]?.availability === "preorder" ? "礼包预购" : "礼包",
+      reason: offer.reason,
+      source: offer.store,
+      checkedAt: offer.checkedAt,
+      sha256: offer.sha256,
+    };
+  }
+  if (proof) {
+    if (proof.gePrice && !proof.store && !proof.market) {
+      unit.kind = "gold";
+      unit.price = proof.gePrice.regularGe;
+      unit.gePrice = proof.gePrice;
+    }
+    unit.store = proof.store || null;
+    unit.market = proof.market || null;
+    if (unit.kind !== "gold" && unit.kind !== "squadron") {
+      unit.kind = unit.premium
+        ? proof.store
+          ? "pack"
+          : proof.market
+            ? "market"
+            : "premium"
+        : proof.market
+          ? "market"
+          : "special";
+    }
+  }
+  if (unit.kind === "pack" && unit.store) {
+    const productId = new URL(unit.store).searchParams.get("id");
+    const price = storePrices.products[productId];
+    if (!price) throw Error(`Missing pack price check: ${unit.id}/${productId}`);
+    unit.packPrice = price;
+  }
+}
+for (const { unit } of dataminePreview.vehicles) {
+  const media = settings.vehicleMediaOverrides?.[unit.id];
+  if (media) {
+    unit.imageUrl = media.imageUrl;
+    unit.thumbnailUrl = media.thumbnailUrl;
+  }
+  applyPurchaseFacts(unit);
+}
 const catalog = { schemaVersion: 1, ...trees, flags, planning, ...taxonomy, lineup };
 for (const [category, values] of Object.entries(catalog.trees))
   for (const [country, tree] of Object.entries(values)) {
@@ -103,33 +154,7 @@ for (const [category, values] of Object.entries(catalog.trees))
             unit.rp = rp.rp;
             unit.rpCheckedAt = rp.checkedAt;
           }
-          const proof = purchases[unit.id];
-          if (proof) {
-            if (proof.gePrice && !proof.store && !proof.market) {
-              unit.kind = "gold";
-              unit.price = proof.gePrice.regularGe;
-              unit.gePrice = proof.gePrice;
-            }
-            unit.store = proof.store || null;
-            unit.market = proof.market || null;
-            if (unit.kind !== "gold" && unit.kind !== "squadron") {
-              unit.kind = unit.premium
-                ? proof.store
-                  ? "pack"
-                  : proof.market
-                    ? "market"
-                    : "premium"
-                : proof.market
-                  ? "market"
-                  : "special";
-            }
-          }
-          if (unit.kind === "pack" && unit.store) {
-            const productId = new URL(unit.store).searchParams.get("id");
-            const price = storePrices.products[productId];
-            if (!price) throw Error(`Missing pack price check: ${unit.id}/${productId}`);
-            unit.packPrice = price;
-          }
+          applyPurchaseFacts(unit);
           if (unit.market && marketPrices.quotes[unit.id])
             unit.marketPrice = marketPrices.quotes[unit.id];
         }

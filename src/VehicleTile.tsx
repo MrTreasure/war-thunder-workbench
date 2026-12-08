@@ -318,7 +318,11 @@ export function VehicleTile({
                 />
               </>
             ) : unit.kind === "pack" ? (
-              "礼包"
+              unit.packPrice?.availability === "preorder" ? (
+                "预购礼包"
+              ) : (
+                "礼包"
+              )
             ) : market ? (
               <img
                 className="wt-game-currency is-gjn"

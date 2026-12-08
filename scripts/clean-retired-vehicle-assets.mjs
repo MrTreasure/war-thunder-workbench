@@ -32,10 +32,9 @@ export async function cleanRetiredVehicleAssets(root, dist) {
       (dataModule.test(segments[1]) || /^chunk\.[A-Za-z0-9_-]{8,}\.gz$/.test(segments[1]));
     const retiredCatalog =
       segments[0] === "preview-catalog" &&
-      ((segments.length === 3 &&
+      (segments.length === 3 &&
         segments[1] === "countries" &&
-        (dataModule.test(segments[2]) || oldCsv.test(segments[2]))) ||
-        (segments.length === 2 && /^manifest\.[a-f0-9]{16}\.js$/.test(segments[1])));
+        (dataModule.test(segments[2]) || oldCsv.test(segments[2])));
     if (!retiredAsset && !retiredCatalog) continue;
     await unlink(resolve(root, file));
     removed.push(path);

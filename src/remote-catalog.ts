@@ -7,6 +7,9 @@ import type { DataFile } from "./data-loader";
 import type { DataManifest } from "./models";
 import { isCatalogManifestSize } from "./catalog-transport-limits";
 
+const previewCatalog =
+  import.meta.env.VITE_WT_RESEARCH_CATALOG_SOURCE === "preview" ||
+  import.meta.env.VITE_WT_CATALOG_SOURCE === "preview";
 const encoder = new TextEncoder();
 type Pointer = {
   available: boolean;
@@ -34,28 +37,22 @@ export async function readCatalogAsset(
     )
   )
     throw new Error("资料资源地址无效。");
-  const urls =
-    import.meta.env.VITE_WT_CATALOG_SOURCE === "preview"
-      ? [
-          new URL(
-            `preview-catalog/${path.replace(/^war-thunder\/catalog\//, "")}`,
-            document.baseURI,
-          ).href,
-        ]
-      : [
-          `https://assets.mrtreasure.cc/war-thunder/github/${hosting.repository}/${commit}/${path}`,
-          `https://cdn.jsdelivr.net/gh/${hosting.repository}@${commit}/${path}`,
-          `https://raw.githubusercontent.com/${hosting.repository}/${commit}/${path}`,
-        ];
+  const urls = previewCatalog
+    ? [
+        new URL(`preview-catalog/${path.replace(/^war-thunder\/catalog\//, "")}`, document.baseURI)
+          .href,
+      ]
+    : [
+        `https://assets.mrtreasure.cc/war-thunder/github/${hosting.repository}/${commit}/${path}`,
+        `https://cdn.jsdelivr.net/gh/${hosting.repository}@${commit}/${path}`,
+        `https://raw.githubusercontent.com/${hosting.repository}/${commit}/${path}`,
+      ];
   for (const url of urls) {
     signal?.throwIfAborted();
     try {
       const response = await fetch(url, {
         credentials: "omit",
-        cache:
-          import.meta.env.VITE_WT_CATALOG_SOURCE === "preview" && path.endsWith("/manifest.js")
-            ? "no-cache"
-            : "force-cache",
+        cache: previewCatalog && path.endsWith("/manifest.js") ? "no-cache" : "force-cache",
         signal: AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(20_000)]),
       });
       if (!response.ok) throw new Error("资料资源暂时无法读取。");
@@ -70,7 +67,7 @@ export async function readCatalogAsset(
 }
 export async function readRemoteCatalog(signal?: AbortSignal): Promise<DataManifest | null> {
   let pointer: Pointer | null;
-  if (import.meta.env.VITE_WT_CATALOG_SOURCE === "preview") {
+  if (previewCatalog) {
     const response = await fetch(new URL("preview-catalog/pointer.js", document.baseURI), {
       credentials: "omit",
       cache: "no-cache",
@@ -89,7 +86,7 @@ export async function readRemoteCatalog(signal?: AbortSignal): Promise<DataManif
     !/^[a-f0-9]{40}$/.test(pointer.commit) ||
     (pointer.manifest?.path !== hosting.manifestPath &&
       !(
-        import.meta.env.VITE_WT_CATALOG_SOURCE === "preview" &&
+        previewCatalog &&
         /^war-thunder\/catalog\/manifest\.[a-f0-9]{16}\.js$/.test(pointer.manifest?.path || "")
       )) ||
     !/^[a-f0-9]{64}$/.test(pointer.manifest.sha256) ||
