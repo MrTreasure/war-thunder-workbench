@@ -45,10 +45,10 @@ export function BattleBoosters({ ids }: { ids: readonly string[] }) {
                 )}
               </span>
             </span>
-            <span>
-              {booster.kind === "rp" ? "研发点" : booster.kind === "sl" ? "银狮" : "研发点 · 银狮"}
+            <span className="wt-battle-booster-caption">
+              {booster.kind === "rp" ? "研发点" : booster.kind === "sl" ? "银狮" : "研发点 · 银狮"}(
+              {booster.personal ? "个人" : "团队"})
             </span>
-            <small>{booster.personal ? "个人" : "团队"}</small>
           </li>
         ))}
       </ul>

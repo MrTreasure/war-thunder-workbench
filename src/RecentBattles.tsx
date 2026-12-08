@@ -28,7 +28,7 @@ import reportAssets from "../data/player-report-assets.json";
 import "./recent-battles.css";
 
 const number = (value: number | null | undefined) =>
-  value == null ? "—" : value.toLocaleString("zh-CN");
+  value == null ? "" : value.toLocaleString("zh-CN");
 const date = (time: number) => new Date(time * 1000).toLocaleString("zh-CN");
 const labels = missionLocalization.labels as Record<string, string>;
 function title(battle: GaijinBattle) {
@@ -41,9 +41,20 @@ function title(battle: GaijinBattle) {
 function Silver({ value }: { value: number | null }) {
   return (
     <span className="wt-battle-currency">
-      {number(value)}
-      <img src={reportAssets.silverLionsIcon} width={18} height={18} alt="银狮" />
+      {value != null && (
+        <>
+          {number(value)}
+          <img src={reportAssets.silverLionsIcon} width={18} height={18} alt="银狮" />
+        </>
+      )}
     </span>
+  );
+}
+function BattleResearchPoints({ value }: { value: number | null }) {
+  return value === null ? (
+    <span className="wt-research-points" />
+  ) : (
+    <ResearchPoints>{number(value)}</ResearchPoints>
   );
 }
 const layoutQuery = "(min-width: 1120px)";
@@ -111,7 +122,7 @@ function BattleResultHeader({ battle }: { battle: GaijinBattle }) {
         <div>
           <dt>研发点收益</dt>
           <dd>
-            <ResearchPoints>{number(battle.researchPoints)}</ResearchPoints>
+            <BattleResearchPoints value={battle.researchPoints} />
           </dd>
         </div>
       </dl>
@@ -236,10 +247,14 @@ export default function RecentBattles() {
                       </span>
                       <span className="wt-battle-round-totals">
                         <Silver value={round.silverLions} />
-                        <ResearchPoints>{number(round.researchPoints)}</ResearchPoints>
+                        <BattleResearchPoints value={round.researchPoints} />
                         <span className="wt-battle-round-rate">
-                          <strong>{number(round.rpPerHour)}</strong>
-                          <small>RP / 小时</small>
+                          {round.rpPerHour !== null && (
+                            <>
+                              <strong>{number(round.rpPerHour)}</strong>
+                              <small>RP / 小时</small>
+                            </>
+                          )}
                         </span>
                       </span>
                     </summary>
@@ -265,7 +280,7 @@ export default function RecentBattles() {
                             <Heading battle={item} />
                             <span className="wt-battle-log-rewards">
                               <Silver value={item.silverLions} />
-                              <ResearchPoints>{number(item.researchPoints)}</ResearchPoints>
+                              <BattleResearchPoints value={item.researchPoints} />
                             </span>
                             <Chevron className="wt-battle-row-chevron" />
                             <span className="wt-battle-log-units">
@@ -354,10 +369,7 @@ function BattleDetail({ battle }: { battle: GaijinBattle }) {
                     </th>
                     <td>{number(combat?.kills)}</td>
                     <td>{number(combat?.criticalHits)}</td>
-                    <td>
-                      {number(combat?.deaths)}
-                      {combat?.deathsEstimated && <small>（估计）</small>}
-                    </td>
+                    <td>{number(combat?.deaths)}</td>
                   </tr>
                 );
               })}
@@ -365,7 +377,13 @@ function BattleDetail({ battle }: { battle: GaijinBattle }) {
           </table>
         </div>
         <p className="wt-battle-combat-total">
-          击毁 / 死亡 / 助攻 / 占点：{battleCombatTotals(battle).map(number).join(" / ")}
+          {battleCombatTotals(battle).map((value, index) =>
+            value === null ? null : (
+              <span key={index}>
+                {["击毁", "死亡", "助攻", "占点"][index]} {number(value)}
+              </span>
+            ),
+          )}
         </p>
       </section>
       <section>
@@ -391,7 +409,7 @@ function BattleDetail({ battle }: { battle: GaijinBattle }) {
                   }
                 >
                   <th scope="row">{row.label}</th>
-                  <td>{row.count ?? "—"}</td>
+                  <td>{row.count ?? ""}</td>
                   <td>{row.silver !== null && <Silver value={row.silver} />}</td>
                   <td>
                     {row.research !== null && (
@@ -425,24 +443,28 @@ function BattleDetail({ battle }: { battle: GaijinBattle }) {
                     : null;
                 const image = mod ? modificationAmmunitionImage(unit as Vehicle, mod) : null;
                 return (
-                  <div key={`${row.id}:${row.modificationId}:${index}`}>
+                  <div
+                    className="wt-battle-research-row"
+                    key={`${row.id}:${row.modificationId}:${index}`}
+                  >
                     {unit ? (
                       <VehicleTile
                         unit={unit}
                         country={unit.country}
                         showAcquisition={false}
+                        showCaption={false}
                         showResearchProgress={false}
                       />
                     ) : (
                       <p>载具资料未收录</p>
                     )}
                     {kind === "modification" && (
-                      <p>
+                      <p title={mod?.name || "配件资料未收录"}>
                         {image && <img src={image} width={40} height={32} alt="" />}
-                        {mod?.name || "配件资料未收录"}
+                        <span>{mod?.name || "配件资料未收录"}</span>
                       </p>
                     )}
-                    <ResearchPoints>+{number(row.rp)}</ResearchPoints>
+                    {row.rp !== null && <ResearchPoints>+{number(row.rp)}</ResearchPoints>}
                   </div>
                 );
               })}

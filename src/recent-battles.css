@@ -417,30 +417,50 @@
 }
 .wt-battle-vehicles {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  gap: 28px;
+  padding: 16px 4px 8px;
+  overflow-x: auto;
+}
+.wt-battle-vehicles > .wt-battle-research-row {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
   gap: 20px;
-  padding-top: 4px;
+  min-width: 0;
 }
-.wt-battle-vehicles > div {
-  display: grid;
-  gap: 8px;
+.wt-battle-research-row > .vehicle-card {
+  flex: 0 0 228px;
   width: 228px;
-  max-width: 100%;
 }
-.wt-battle-vehicles .vehicle-card {
-  width: 100%;
-}
-.wt-battle-vehicles > div > .wt-research-points {
-  justify-self: end;
+.wt-battle-research-row > .wt-research-points {
+  flex: none;
   font-size: 19px;
 }
-.wt-battle-vehicles > div > p {
+.wt-battle-research-row > p {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 10px;
   margin: 0;
+  max-width: 240px;
+  white-space: nowrap;
   font-size: 13px;
   color: var(--wt-log-muted);
+}
+.wt-battle-research-row > p > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wt-battle-research-row > p > img {
+  flex: none;
+  object-fit: contain;
+}
+.wt-battle-combat-total {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
 }
 .wt-battle-boosters {
   display: flex;
@@ -456,32 +476,58 @@
   gap: 3px;
   font-size: 13px;
 }
-.wt-battle-boosters small {
-  color: var(--wt-log-muted);
+.wt-battle-booster-caption {
+  white-space: nowrap;
 }
 .wt-battle-booster-icon {
   position: relative;
-  display: block;
+  flex: none;
   width: 84px;
   height: 84px;
 }
-.wt-battle-booster-base {
-  width: 84px;
-  height: 84px;
-}
-.wt-battle-booster-effect {
+.wt-battle-booster-icon > img {
   position: absolute;
-  width: 24px;
-  height: 24px;
-  top: 16px;
-  left: 30px;
+  object-fit: contain;
+}
+.wt-battle-booster-icon > .wt-battle-booster-base {
+  width: 82%;
+  height: 82%;
+  left: 9%;
+  top: 9%;
+}
+.wt-battle-booster-icon > .wt-battle-booster-effect {
+  width: 42%;
+  height: 42%;
+  right: 9%;
+  bottom: 8%;
+}
+.wt-battle-booster-icon.is-both > .wt-battle-booster-effect {
+  width: 56.6%;
+  bottom: 9%;
 }
 .wt-battle-booster-value {
   position: absolute;
   display: flex;
-  align-items: end;
-  bottom: 16px;
-  left: 17px;
+  align-items: center;
+  justify-content: center;
+  left: 16%;
+  top: 43%;
+  width: 68%;
+  height: 20%;
+}
+.wt-battle-booster-value > img {
+  flex: none;
+  width: 11px;
+  height: 17px;
+  object-fit: contain;
+  margin-right: -2px;
+}
+.wt-battle-booster-value > .is-plus {
+  height: 11px;
+}
+.wt-battle-booster-value > .is-percent {
+  width: 15px;
+  height: 15px;
 }
 .calculator.wt-battle-dialog {
   display: grid;
