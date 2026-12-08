@@ -30,7 +30,7 @@ function errorText(error: unknown) {
   if (error instanceof TypeError) return "对局服务连接失败，请稍后重试。";
   if (error instanceof DOMException && error.name === "TimeoutError")
     return "读取对局超时，请稍后重试。";
-  return error instanceof Error ? error.message : "最近战绩读取失败，请重试。";
+  return error instanceof Error ? error.message : "对战回放读取失败，请重试。";
 }
 
 function canUsePreviousPage(error: unknown) {
@@ -107,9 +107,9 @@ export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
   const loading = !current && !profile.localOnly;
   const data = current?.data;
   if (profile.localOnly)
-    return <p className="wt-record-empty">此记录来自本机缓存，请先刷新玩家资料后查看最近战绩。</p>;
+    return <p className="wt-record-empty">此记录来自本机缓存，请先刷新玩家资料后查看对战回放。</p>;
   return (
-    <section className="wt-record-panel wt-recent-matches" aria-label="最近战绩">
+    <section className="wt-record-panel wt-recent-matches" aria-label="对战回放">
       <div className="wt-recent-toolbar">
         <GameTabs
           id="recent-match-mode"
@@ -200,7 +200,7 @@ export function PlayerRecentMatches({ profile }: { profile: PlayerProfile }) {
         ) : data ? (
           <p className="wt-record-empty">此模式暂无对局。</p>
         ) : null}
-        <nav className="wt-recent-pages" aria-label="最近战绩分页">
+        <nav className="wt-recent-pages" aria-label="对战回放分页">
           <button
             type="button"
             className="quiet-button"

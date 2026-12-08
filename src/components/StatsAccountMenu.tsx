@@ -1,9 +1,9 @@
+import { Link } from "@tanstack/react-router";
 import { GaijinAccountPanel } from "../GaijinLogin";
 import { useGaijin } from "../GaijinContext";
 import { Chevron } from "./Chevron";
 import { useAccountWorkspace } from "../workspace-context";
 import { UnlinkGameAccountForm } from "../GameAccountBinding";
-import { Link } from "@tanstack/react-router";
 import { GameTabs } from "./GameTabs";
 import { HeyboxAccountPanel } from "./HeyboxAccountDialog";
 import { statsRequest, notifyStatsAccountLogin, type StatsUser } from "../player-stats-api";
@@ -122,11 +122,6 @@ export function StatsAccountMenu({
         >
           账号关联
         </button>
-        {gaijin.allowed && (
-          <Link to="/stats/battles" onClick={() => panel.current?.hidePopover()}>
-            最近对战
-          </Link>
-        )}
         <button
           type="button"
           onClick={() => {

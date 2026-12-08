@@ -13,6 +13,7 @@ import { statsCountryFlag, statsCountryId } from "./stats-country";
 import { vehicleDisplayName } from "./vehicle-display-name";
 import { VehicleTile } from "./VehicleTile";
 import { VehicleThumbnail } from "./VehicleThumbnail";
+import { Chevron } from "./components/Chevron";
 import { GameButton } from "./components/GameButton";
 import { Modal } from "./Modal";
 import { ResearchPoints } from "./ResearchPoints";
@@ -87,6 +88,15 @@ function Heading({ battle }: { battle: GaijinBattle }) {
     </span>
   );
 }
+function sessionTimeRange(start: number, end: number) {
+  const first = new Date(start * 1000),
+    last = new Date(end * 1000);
+  const time = (date: Date) =>
+    date.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+  const endDate =
+    first.toDateString() === last.toDateString() ? "" : `${last.getMonth() + 1}/${last.getDate()} `;
+  return `${time(first)} — ${endDate}${time(last)}`;
+}
 function BattleResultHeader({ battle }: { battle: GaijinBattle }) {
   return (
     <header className="wt-battle-result-header">
@@ -118,12 +128,11 @@ export default function RecentBattles() {
   const [failure, setFailure] = useState<{ scope: string; message: string } | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [settled, setSettled] = useState<{ scope: string; attempt: number } | null>(null);
-  const [selected, setSelected] = useState<{ scope: string; id: string } | null>(null);
+  const [selected, setSelected] = useState<{ scope: string; id: string | null } | null>(null);
   const [loginOpen, setLoginOpen] = useState(false);
   const records = saved?.scope === scope ? saved.items : null;
-  const battle =
-    (selected?.scope === scope ? records?.find((item) => item.id === selected.id) : null) ??
-    (wide ? records?.[0] : null);
+  const selectedId = selected?.scope === scope ? selected.id : wide ? records?.[0]?.id : null;
+  const battle = records?.find((item) => item.id === selectedId) ?? null;
   const busy =
     status?.status === "connected" && (settled?.scope !== scope || settled.attempt !== attempt);
   const error = failure?.scope === scope ? failure.message : status === null ? statusError : "";
@@ -165,7 +174,7 @@ export default function RecentBattles() {
     <main className="wt-battles-page">
       <header className="wt-battles-toolbar">
         <div>
-          <h1>战斗记录</h1>
+          <h1>战斗记录{records && <small>{records.length} 场</small>}</h1>
           <Link to="/stats">返回战绩</Link>
         </div>
         {allowed && status?.status === "connected" && (
@@ -204,37 +213,34 @@ export default function RecentBattles() {
             <div className="wt-battles-workspace">
               <section className="wt-battle-log" aria-label="对战日志">
                 <div className="wt-battle-log-label">
-                  <span>最近对战</span>
-                  <span>{records.length} 场</span>
+                  <span aria-hidden="true" />
+                  <span>对战轮次</span>
+                  <span>场次 / 胜负</span>
+                  <span>银狮收益</span>
+                  <span>研发点</span>
+                  <span>研发效率</span>
                 </div>
                 {groupRecentBattles(records).map((round, index) => (
                   <details className="wt-battle-round" key={round.id} open={index === 0}>
                     <summary>
                       <span className="wt-battle-round-title">
-                        <strong>
-                          {new Date(round.start * 1000).toLocaleDateString("zh-CN")}{" "}
-                          <span>
-                            {new Date(round.start * 1000).toLocaleTimeString("zh-CN", {
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })}{" "}
-                            —{" "}
-                            {new Date(round.end * 1000).toLocaleTimeString("zh-CN", {
-                              hour: "2-digit",
-                              minute: "2-digit",
-                            })}
-                          </span>
-                        </strong>
+                        <strong>{new Date(round.start * 1000).toLocaleDateString("zh-CN")}</strong>
+                        <span>{sessionTimeRange(round.start, round.end)}</span>
+                      </span>
+                      <span className="wt-battle-round-record">
+                        <strong>{round.items.length} 场</strong>
                         <span>
-                          {round.items.length} 场 ·{" "}
-                          {round.items.filter((row) => row.win === true).length} 胜 /{" "}
+                          <b>{round.items.filter((row) => row.win === true).length} 胜</b> /{" "}
                           {round.items.filter((row) => row.win === false).length} 负
                         </span>
                       </span>
                       <span className="wt-battle-round-totals">
                         <Silver value={round.silverLions} />
                         <ResearchPoints>{number(round.researchPoints)}</ResearchPoints>
-                        <span>{number(round.rpPerHour)} RP / 小时</span>
+                        <span className="wt-battle-round-rate">
+                          <strong>{number(round.rpPerHour)}</strong>
+                          <small>RP / 小时</small>
+                        </span>
                       </span>
                     </summary>
                     <ul className="wt-battle-list">
@@ -245,15 +251,23 @@ export default function RecentBattles() {
                             className="wt-battle-row"
                             aria-pressed={battle?.id === item.id}
                             aria-expanded={wide ? battle?.id === item.id : undefined}
-                            aria-controls={wide ? "battle-inspector" : undefined}
+                            aria-controls={
+                              wide && battle?.id === item.id ? "battle-inspector" : undefined
+                            }
                             aria-haspopup={wide ? undefined : "dialog"}
-                            onClick={() => setSelected({ scope, id: item.id })}
+                            onClick={() =>
+                              setSelected({
+                                scope,
+                                id: wide && battle?.id === item.id ? null : item.id,
+                              })
+                            }
                           >
                             <Heading battle={item} />
                             <span className="wt-battle-log-rewards">
                               <Silver value={item.silverLions} />
                               <ResearchPoints>{number(item.researchPoints)}</ResearchPoints>
                             </span>
+                            <Chevron className="wt-battle-row-chevron" />
                             <span className="wt-battle-log-units">
                               {item.playedVehicles
                                 .map((id) => facts.get(id))
@@ -291,7 +305,11 @@ export default function RecentBattles() {
         </Modal>
       )}
       {!wide && battle && (
-        <Modal title="战斗结算" className="wt-battle-dialog" close={() => setSelected(null)}>
+        <Modal
+          title="战斗结算"
+          className="wt-battle-dialog"
+          close={() => setSelected({ scope, id: null })}
+        >
           <div className="wt-battle-mobile-content">
             <BattleResultHeader battle={battle} />
             <BattleDetail key={battle.id} battle={battle} />

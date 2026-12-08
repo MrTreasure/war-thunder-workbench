@@ -4617,3 +4617,11 @@
     overflow: visible;
   }
 }
+
+@media (max-width: 800px), (max-width: 1100px) and (pointer: coarse) {
+  .wt-record-query:has(.wt-record-battles-entry) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .wt-record-query:has(.wt-record-battles-entry) input { grid-column: 1/-1; grid-row: 1; }
+  .wt-record-query:has(.wt-record-battles-entry) .wt-record-query-submit { grid-column: 1; grid-row: 2; }
+  .wt-record-query .wt-record-battles-entry { grid-column: 2; grid-row: 2; padding-inline: 10px; }
+  .wt-record-query:has(.wt-record-battles-entry) .wt-record-back { grid-column: 1/-1; grid-row: 3; justify-self: start; margin: 0; }
+}

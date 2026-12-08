@@ -2802,3 +2802,8 @@ a.wt-record-vehicle:focus-visible { outline: 2px solid var(--wt-record-gold); ou
 .wt-vehicle-record-earnings > .wt-vehicle-record-silver { margin: 0 !important; }
 .wt-vehicle-record-research { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--wt-record-muted); }
 .wt-vehicle-record-research strong { color: var(--wt-ink); }
+
+/* Personal combat logs share the player-search action row. */
+.wt-record-battles-entry { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--wt-record-gold); border-radius: 4px; color: var(--wt-record-gold); background: #dbbd7812; text-decoration: none; white-space: nowrap; }
+.wt-record-battles-entry:hover { background: #dbbd7824; }
+.wt-record-battles-entry:focus-visible { outline: 2px solid var(--wt-record-gold); outline-offset: 3px; }
