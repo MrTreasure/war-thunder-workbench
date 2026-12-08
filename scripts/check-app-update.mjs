@@ -141,6 +141,8 @@ try {
     "tsconfig.json",
     "scripts/check-build.mjs",
     "scripts/app-update-build.mjs",
+    "scripts/app-update-build.ts",
+    "scripts/app-update-build.implementation.mjs",
     "scripts/prepare-data.mjs",
     "scripts/build-seo.mjs",
     "src/main.ts",

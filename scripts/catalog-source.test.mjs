@@ -92,7 +92,10 @@ test("cleanup refuses edited inputs before deleting any canonical file", async (
     await assert.rejects(cleanCatalogSource({ directory }), /Refusing to remove edited/);
     assert.equal(await readFile(join(directory, "data/trees.json"), "utf8"), files["trees.json"]);
     await writeFile(join(directory, "data/research.json"), files["research.json"]);
+    await mkdir(join(directory, "data/generated/protection-targets"), { recursive: true });
+    await writeFile(join(directory, "data/generated/protection-targets/retain.json"), "unrelated feature output");
     await cleanCatalogSource({ directory });
+    assert.equal(await readFile(join(directory, "data/generated/protection-targets/retain.json"), "utf8"), "unrelated feature output");
     await assert.rejects(readFile(join(directory, "data/trees.json")), { code: "ENOENT" });
   } finally {
     await rm(directory, { recursive: true, force: true });

@@ -17,6 +17,7 @@ function run(args) {
 }
 run(["run", "check"]);
 run(["run", "build"]);
+run(["run", "check:qmuse-runtime"]);
 const binding = JSON.parse(
   await readFile(new URL("../.qmuse/project.json", import.meta.url), "utf8"),
 );

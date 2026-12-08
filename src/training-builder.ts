@@ -93,8 +93,8 @@ export async function buildCasTraining(
   const loadout = getTrainingLoadouts(aircraftId).find((item) => item.id === effectiveLoadoutId);
   if (!loadout) throw Error("所选飞机挂载尚未核对，无法导出。");
   const [{ createLocalMission }, { write, parse }] = await Promise.all([
-    import("../previews/cas-training/local-core.mjs"),
-    import("../previews/cas-training/blk.mjs"),
+    import("./runtime/training/local-core.ts"),
+    import("./runtime/training/blk.ts"),
   ]);
   const result = createLocalMission(scene, configs, difficulty, false, aircraftId, effectiveLoadoutId, {respawnLocation: selection.respawnLocation || "air"});
   if (

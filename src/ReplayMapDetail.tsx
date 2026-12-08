@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate, useParams, useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { mountReplaySandbox } from "../docs/replay-sandbox-preview/sandbox.mjs";
-import type { BrowserReplayProgress } from "../docs/replay-sandbox-preview/browser-replay-client.mjs";
+import { mountReplaySandbox } from "./runtime/replay/sandbox.ts";
+import type { BrowserReplayProgress } from "./runtime/replay/browser-replay-client.ts";
 import { GameButton } from "./components/GameButton";
 import { LoadingStatus } from "./components/LoadingStatus";
 import { isReplayRoomId, type ReplayStatsReturn } from "./components/ReplayMapLink";

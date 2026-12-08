@@ -172,7 +172,8 @@ export async function cleanCatalogSource({ directory = root } = {}) {
   }
   for (const name of existing) await rm(resolve(directory, "data", name));
   for (const path of [
-    "data/generated",
+    "data/generated/catalog.json",
+    "data/generated/countries",
     "src/generated/countries",
     "src/generated/country-modules.ts",
     "artifacts/catalog-source",

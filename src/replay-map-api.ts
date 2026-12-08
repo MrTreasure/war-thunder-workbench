@@ -1,7 +1,7 @@
-import { verifyMatches } from "../docs/replay-sandbox-preview/model.mjs";
-import { openBrowserReplay, type BrowserReplayDecoder, type BrowserReplayPart, type BrowserReplayProgress } from "../docs/replay-sandbox-preview/browser-replay-client.mjs";
-import { matchOfficialReplay } from "../docs/replay-sandbox-preview/browser-replay-view.mjs";
-import type { ReplaySandboxAssets } from "../docs/replay-sandbox-preview/sandbox.mjs";
+import { verifyMatches } from "./runtime/replay/model.ts";
+import { openBrowserReplay, type BrowserReplayDecoder, type BrowserReplayPart, type BrowserReplayProgress } from "./runtime/replay/browser-replay-client.ts";
+import { matchOfficialReplay } from "./runtime/replay/browser-replay-view.ts";
+import type { ReplaySandboxAssets } from "./runtime/replay/sandbox.ts";
 import { statsRequest } from "./player-stats-api";
 import { productionReplayAssets, productionReplayCatalog } from "./replay-browser-release.mjs";
 import { readBoundedChunks, replayCacheScope } from "./replay-result-cache.mjs";
@@ -110,7 +110,7 @@ async function openOfficialReplayMap(
     dictionary: portableReplayURL(catalogue.decoder.dictionary),
   } : catalogue.decoder;
   const createWorker = location.origin === "https://wt.app.qmuse.pub"
-    ? (await import("../docs/replay-sandbox-preview/browser-replay.worker.mjs?worker&inline")).default
+    ? (await import("./runtime/replay/browser-replay.worker.mjs?worker&inline")).default
     : undefined;
   const scope = await replayCacheScope(accountId);
   const { replay } = await openBrowserReplay({
