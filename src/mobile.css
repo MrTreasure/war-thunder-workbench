@@ -4443,6 +4443,7 @@
 /* My workbench dashboard. Higher specificity preserves these rules after lazy page CSS. */
 @media (max-width: 800px) {
   .workbench-content .wt-home {
+    --wt-home-glass-blur: 8px;
     padding: 16px 12px 24px;
   }
   .workbench-content .wt-home-heading {

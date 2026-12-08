@@ -1,4 +1,7 @@
 .wt-home {
+  --wt-home-glass-tint: color-mix(in srgb, var(--wt-surface) 65%, #52738b);
+  --wt-home-glass-border: color-mix(in srgb, #c7dbea 18%, transparent);
+  --wt-home-glass-blur: 14px;
   width: min(1560px, 100%);
   margin-inline: auto;
   padding: 28px 24px 40px;
@@ -45,8 +48,8 @@
   display: grid;
   gap: 6px;
   padding: 18px;
-  border: 1px solid var(--wt-line);
-  background: var(--wt-surface);
+  border: 1px solid var(--wt-home-glass-border);
+  background: color-mix(in srgb, var(--wt-home-glass-tint) 88%, transparent);
   color: inherit;
   text-decoration: none;
 }
@@ -61,8 +64,25 @@
 .wt-home-section {
   min-width: 0;
   padding: 20px;
-  border: 1px solid var(--wt-line);
-  background: var(--wt-surface);
+  border: 1px solid var(--wt-home-glass-border);
+  background: color-mix(in srgb, var(--wt-home-glass-tint) 88%, transparent);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .wt-home :is(.wt-home-shortcuts a, .wt-home-section) {
+    background:
+      linear-gradient(135deg, #dbefff08, transparent 60%),
+      color-mix(in srgb, var(--wt-home-glass-tint) 54%, transparent);
+    -webkit-backdrop-filter: blur(var(--wt-home-glass-blur)) saturate(115%);
+    backdrop-filter: blur(var(--wt-home-glass-blur)) saturate(115%);
+    box-shadow: inset 0 1px #e9f5ff0a;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .wt-home :is(.wt-home-shortcuts a, .wt-home-section) {
+    background: var(--wt-home-glass-tint);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .wt-home-section > header {
   display: flex;
