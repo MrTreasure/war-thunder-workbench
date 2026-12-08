@@ -105,11 +105,15 @@ export function VehicleTile({
     suppliedUnit.br && suppliedUnit.role ? suppliedUnit : withVehicleFacts(suppliedUnit, facts);
   const workspace = useAccountWorkspace();
   const owned = ownedOverride ?? !!workspace?.ownedVehicleIds.has(unit.id);
-  const { progressById } = useGaijin();
+  const { profile: gaijinProfile, progressById } = useGaijin();
   const { remainingRp, pendingPurchaseSl } = showResearchProgress
     ? personalVehicleResearchDisplay(unit, progressById.get(unit.id), owned)
     : {};
   const displayedRp = remainingRp ?? unit.rp;
+  const researchActive =
+    showResearchProgress && gaijinProfile
+      ? gaijinProfile.current.some((row) => row.id === unit.id)
+      : undefined;
   const release = vehicleRelease(unit.id);
   const showNew = newVehicle ?? release.isNew;
   const premium =
@@ -118,6 +122,15 @@ export function VehicleTile({
     unit.side === "research" ||
     ["normal", "research", "squadron"].includes(unit.kind || "") ||
     (unit.kind == null && unit.rp != null);
+  const researchProgress =
+    research &&
+    !owned &&
+    remainingRp !== undefined &&
+    remainingRp > 0 &&
+    unit.rp != null &&
+    unit.rp > 0
+      ? { value: unit.rp - remainingRp, max: unit.rp }
+      : undefined;
   const special =
     !research &&
     !premium &&
@@ -258,9 +271,18 @@ export function VehicleTile({
       <span className={`unit-name ${name.length > 17 ? "is-long" : ""}`} title={name}>
         {name}
       </span>
-      <span className="wt-game-card-bottom">
+      <span className={`wt-game-card-bottom${researchProgress ? " has-research-progress" : ""}`}>
         {showAcquisition && (
-          <span className="wt-game-card-cost" title={exact}>
+          <span className="wt-game-card-cost" title={exact} data-research-active={researchActive}>
+            {researchProgress && (
+              <progress
+                className="wt-game-research-progress"
+                value={researchProgress.value}
+                max={researchProgress.max}
+                aria-label="载具研发进度"
+                data-research-active={researchActive}
+              />
+            )}
             {research ? (
               <>
                 {pendingPurchaseSl != null
