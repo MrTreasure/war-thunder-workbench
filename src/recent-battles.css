@@ -1,7 +1,7 @@
 /* Game userlogrow.tpl: icon / message / timestamp, selected-row expansion.
    Rewards follow userlogbattlerewardstable.tpl: item / count / SL / RP. */
 .wt-battles-page {
-  --wt-log-bg: #132631db;
+  --wt-log-bg: var(--wt-surface);
   --wt-log-row: #182e3b70;
   --wt-log-selected: #3c515db3;
   --wt-log-line: #9cb0bd26;
@@ -83,7 +83,7 @@
   min-height: 38px;
   color: var(--wt-log-muted);
   font: 11px var(--wt-sans);
-  background: #0e1e27a8;
+  background: var(--wt-panel);
   border-bottom: 1px solid var(--wt-log-line);
 }
 .wt-battle-log-label > :nth-child(n + 4) {
@@ -294,7 +294,7 @@
 }
 .wt-battle-inspector {
   padding: 4px 24px 24px 65px;
-  background: #0c1b2499;
+  background: var(--wt-panel);
   border-top: 1px solid #98acb52b;
 }
 .wt-battle-result-header {
@@ -534,7 +534,7 @@
   grid-template-rows: auto minmax(0, 1fr);
   width: min(980px, calc(100vw - 24px));
   border-radius: 0;
-  background: #132631f5;
+  background: var(--wt-panel);
 }
 .wt-battle-mobile-content {
   overflow-y: auto;

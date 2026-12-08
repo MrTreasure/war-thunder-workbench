@@ -1426,7 +1426,7 @@ h1 {
   padding: 5px;
   border: 1px solid var(--wt-line);
   border-radius: 9px;
-  background: #192321;
+  background: var(--wt-glass-popup);
   box-shadow: 0 12px 32px #07110e80;
 }
 .country-option {
@@ -1445,7 +1445,7 @@ h1 {
 }
 .country-option:hover,
 .country-option[aria-pressed="true"] {
-  background: #2b3c36;
+  background: var(--wt-raised);
   color: var(--wt-accent);
 }
 .country-selected {

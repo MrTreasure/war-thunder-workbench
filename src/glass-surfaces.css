@@ -1,0 +1,161 @@
+/* Shared materials for the workbench shell, page panels and top-layer dialogs. */
+:root {
+  --wt-glass-base: #243747;
+  --wt-glass-accent: #86b8da;
+  --wt-glass-opacity: 72%;
+  --wt-glass-panel-opacity: 80%;
+  --wt-glass-raised-opacity: 86%;
+  --wt-glass-blur: 14px;
+  --wt-glass-border: #c7dbea2e;
+  --wt-glass-surface: color-mix(in srgb, var(--wt-glass-base) var(--wt-glass-opacity), transparent);
+  --wt-glass-panel: color-mix(in srgb, #2b4254 var(--wt-glass-panel-opacity), transparent);
+  --wt-glass-raised: color-mix(in srgb, #49647a var(--wt-glass-raised-opacity), transparent);
+  --wt-glass-popup: #263c50d1;
+  --wt-page: #14223073;
+  --wt-surface: var(--wt-glass-surface);
+  --wt-panel: var(--wt-glass-panel);
+  --wt-raised: var(--wt-glass-raised);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --wt-glass-opacity: 24%;
+    --wt-glass-panel-opacity: 32%;
+    --wt-glass-raised-opacity: 44%;
+  }
+}
+
+:root
+  :is(
+    .app-header,
+    .wt-app-footer,
+    .controls,
+    .tree-status,
+    .calculator,
+    .wt-header-auth-message,
+    .wt-home-message,
+    .wt-tree-garage-message,
+    .wt-app-update,
+    .wt-more-tools,
+    .wt-more-page > div > a,
+    .wt-record-welcome,
+    .wt-record-player,
+    .wt-record-panel,
+    .wt-record-metrics > div,
+    .wt-record-page .wt-rank-distribution,
+    .wt-owned-content .wt-rank-distribution,
+    .wt-valuation-dashboard,
+    .wt-valuation-product,
+    .wt-battles-workspace,
+    .wt-sales-topline,
+    .wt-sale-empty,
+    .wt-sale-reading-guide,
+    .wt-sale-day-details,
+    .wt-sale-cart-columns,
+    .wt-sale-cart-footer,
+    .lineup-sidebar,
+    .lineup-saved-row,
+    .lineup-saved-empty,
+    .lineup-ratings,
+    .wt-community-filters,
+    .wt-community-card,
+    .wt-personal-lineups .lineup-toolbar,
+    .wt-community-more > div,
+    .atlas-directory,
+    .atlas-briefing,
+    .atlas-details,
+    .atlas-viewer-toolbar,
+    .atlas-viewer-status,
+    .ground-card,
+    .ground-route-guide,
+    .ground-related a,
+    .ground-guide-badge,
+    .ground-zoom,
+    .ground-map-status,
+    .ground-heatmap-status:not(:empty),
+    .map-editor-tools,
+    .map-editor-actions,
+    .map-editor-inspector,
+    .map-editor-status,
+    .wt-mount-board,
+    .wt-mount-summary,
+    .wt-mount-actions,
+    .wt-mount-results article,
+    .wt-mount-saved article,
+    .wt-mount-default-list article,
+    .wt-mount-recommendation-list article,
+    .wt-mount-page article.wt-mount-plan-card,
+    .wt-cas-panel,
+    .wt-ai-map-entry,
+    .wt-cas-difficulty,
+    .wt-cas-url,
+    .wt-training-deployment,
+    .wt-cas-airport-overview,
+    .wt-cas-configurator .wt-cas-config-toolbar,
+    .wt-purpose-panel,
+    .wt-ground-shell-detail,
+    .wt-leaderboard-own,
+    .wt-leaderboard-status,
+    .wt-leaderboard-publication-summary,
+    .wt-replay-recent-panel,
+    .wt-red-tickets-daily,
+    .wt-red-tickets-rewards li,
+    .wt-red-tickets-form,
+    .wt-red-tickets-invitation,
+    .wt-red-tickets-records,
+    .wt-account-popover,
+    .wt-select-menu,
+    .country-options,
+    .search-results,
+    .ground-layer-menu,
+    .wt-game-tip-popup,
+    .wt-weapon-parameters-popup
+  ) {
+  background:
+    linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--wt-glass-accent) 12%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(180deg, #e8f4ff06, #10192304), var(--wt-glass-fill, var(--wt-surface));
+  border-color: var(--wt-glass-border);
+  -webkit-backdrop-filter: blur(var(--wt-glass-blur)) saturate(115%);
+  backdrop-filter: blur(var(--wt-glass-blur)) saturate(115%);
+}
+
+:root
+  :is(
+    .calculator,
+    .wt-account-popover,
+    .wt-select-menu,
+    .country-options,
+    .search-results,
+    .ground-layer-menu,
+    .wt-game-tip-popup,
+    .wt-weapon-parameters-popup,
+    .wt-more-tools
+  ) {
+  --wt-glass-fill: var(--wt-glass-popup);
+}
+
+.calculator::backdrop {
+  background: #0c19234d;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+@media (max-width: 800px), (pointer: coarse) {
+  :root {
+    --wt-glass-blur: 8px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --wt-glass-opacity: 100%;
+    --wt-glass-panel-opacity: 100%;
+    --wt-glass-raised-opacity: 100%;
+    --wt-glass-popup: #263c50;
+    --wt-glass-blur: 0px;
+  }
+}
