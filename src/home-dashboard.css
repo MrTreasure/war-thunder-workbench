@@ -1,5 +1,6 @@
 .wt-home {
   --wt-home-glass-tint: color-mix(in srgb, var(--wt-surface) 65%, #52738b);
+  --wt-home-glass-accent: #86b8da;
   --wt-home-glass-border: color-mix(in srgb, #c7dbea 18%, transparent);
   --wt-home-glass-blur: 14px;
   width: min(1560px, 100%);
@@ -67,11 +68,28 @@
   border: 1px solid var(--wt-home-glass-border);
   background: color-mix(in srgb, var(--wt-home-glass-tint) 88%, transparent);
 }
+.wt-home-shortcuts a:nth-child(2),
+.wt-home-grid > .wt-home-section:nth-child(2) {
+  --wt-home-glass-accent: #7bbdb4;
+}
+.wt-home-shortcuts a:nth-child(3),
+.wt-home-activity > .wt-home-section:nth-child(2) {
+  --wt-home-glass-accent: #c9ab7e;
+}
+.wt-home-shortcuts a:nth-child(4),
+.wt-home-grid > .wt-home-section:nth-child(3) {
+  --wt-home-glass-accent: #b3a4cd;
+}
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .wt-home :is(.wt-home-shortcuts a, .wt-home-section) {
     background:
-      linear-gradient(135deg, #dbefff08, transparent 60%),
-      color-mix(in srgb, var(--wt-home-glass-tint) 54%, transparent);
+      linear-gradient(
+        125deg,
+        color-mix(in srgb, var(--wt-home-glass-accent) 18%, transparent),
+        transparent 58%
+      ),
+      linear-gradient(180deg, #e8f4ff08, #10192308),
+      color-mix(in srgb, var(--wt-home-glass-tint) 36%, transparent);
     -webkit-backdrop-filter: blur(var(--wt-home-glass-blur)) saturate(115%);
     backdrop-filter: blur(var(--wt-home-glass-blur)) saturate(115%);
     box-shadow: inset 0 1px #e9f5ff0a;
