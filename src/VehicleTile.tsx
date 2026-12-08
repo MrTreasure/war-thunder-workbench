@@ -204,9 +204,6 @@ export function VehicleTile({
       style={
         {
           "--wt-game-owned-icon": `url("${cardTheme.icons.owned}")`,
-          "--wt-can-buy-background": cardTheme.regular.canBuy.background,
-          "--wt-can-buy-border": cardTheme.regular.canBuy.border,
-          "--wt-can-buy-top": cardTheme.regular.canBuy.topLine,
           ...(tournament
             ? {
                 "--wt-tournament-background": owned

@@ -48,28 +48,18 @@
   font-synthesis: none;
   font-weight: 400;
 }
-.vehicle-card.wt-game-card.is-owned {
+/* Researched cards share owned surfaces; the spade remains purchased-only. */
+.vehicle-card.wt-game-card:is(.is-owned, .is-researched) {
   background: #25333bb2;
   border-color: #3e5159;
   border-top-color: #57767e;
-}
-/* Game shopStat=canBuy is a waiting plate, distinct from shopStat=owned. */
-.vehicle-card.wt-game-card.is-researched:not(.is-owned):not(.is-premium):not(.is-squadron):not(
-    .is-market
-  ):not(.is-tournament) {
-  --wt-game-card: var(--wt-can-buy-background);
-  --wt-game-border: var(--wt-can-buy-border);
-  --wt-game-top: var(--wt-can-buy-top);
-  background: var(--wt-game-card);
-  border-color: var(--wt-game-border);
-  border-top-color: var(--wt-game-top);
 }
 .vehicle-card.wt-game-card.is-premium {
   background: #191107c9;
   border-color: #3b2e19;
   border-top-color: #735728;
 }
-.vehicle-card.wt-game-card.is-premium.is-owned {
+.vehicle-card.wt-game-card.is-premium:is(.is-owned, .is-researched) {
   background: #2d250fb2;
   border-color: #5b471f;
   border-top-color: #7b591f;
@@ -80,14 +70,14 @@
   border-top-color: #4c6045;
   box-shadow: 0 1px 1px #050b103d;
 }
-.vehicle-card.wt-game-card.is-squadron.is-owned {
+.vehicle-card.wt-game-card.is-squadron:is(.is-owned, .is-researched) {
   background: #263a1cb2;
   border-color: #3e5c2c;
   border-top-color: #4b712f;
 }
 /* finesse · component: vehicle-tile · register=product
  * Unowned special state: premium-style matte plate in dark red; owned surfaces stay unchanged. */
-.vehicle-card.wt-game-card.is-special:not(.is-owned) {
+.vehicle-card.wt-game-card.is-special:not(.is-owned):not(.is-researched) {
   background: var(--wt-game-special-base);
   border-color: var(--wt-game-special-border);
   border-top-color: var(--wt-game-special-top);
@@ -366,7 +356,7 @@
     box-shadow: 0 0 0 1px #91b2b72b;
     filter: brightness(1.12);
   }
-  .vehicle-card.wt-game-card.is-special:not(.is-owned):hover {
+  .vehicle-card.wt-game-card.is-special:not(.is-owned):not(.is-researched):hover {
     border-color: var(--wt-game-special-top);
   }
   .vehicle-card.wt-game-card.is-premium:hover {
