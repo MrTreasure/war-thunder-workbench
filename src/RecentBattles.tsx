@@ -5,7 +5,12 @@ import { useGaijin } from "./GaijinContext";
 import { GaijinAccountPanel } from "./GaijinLogin";
 import { gaijinRequest } from "./gaijin-request";
 import { recentBattlesCache } from "./recent-battles-cache";
-import { battleCombatTotals, groupRecentBattles, readRecentBattles } from "./recent-battles-model";
+import {
+  battleCombatTotals,
+  groupRecentBattles,
+  readRecentBattles,
+  readRecentBattleDetail,
+} from "./recent-battles-model";
 import { battleSettlementRows } from "./battle-settlement";
 import type { GaijinBattle } from "./gaijin-model";
 import { useVehicleCatalog } from "./vehicle-catalog";
@@ -142,7 +147,7 @@ export default function RecentBattles() {
   const [selected, setSelected] = useState<{ scope: string; id: string | null } | null>(null);
   const [loginOpen, setLoginOpen] = useState(false);
   const records = saved?.scope === scope ? saved.items : null;
-  const selectedId = selected?.scope === scope ? selected.id : wide ? records?.[0]?.id : null;
+  const selectedId = selected?.scope === scope ? selected.id : null;
   const battle = records?.find((item) => item.id === selectedId) ?? null;
   const busy =
     status?.status === "connected" && (settled?.scope !== scope || settled.attempt !== attempt);
@@ -157,7 +162,7 @@ export default function RecentBattles() {
         async () => {
           // The shared read may outlive the page; only its original account scope can render it.
           const response = await gaijinRequest<{ cacheExpiresAt?: string }>(
-            "account/gaijin/battles",
+            "account/gaijin/battles?summary=1",
           );
           return {
             items: readRecentBattles(response, status.uid!),
@@ -189,7 +194,13 @@ export default function RecentBattles() {
           <Link to="/stats">返回战绩</Link>
         </div>
         {allowed && status?.status === "connected" && (
-          <GameButton busy={busy} onClick={() => setAttempt((v) => v + 1)}>
+          <GameButton
+            busy={busy}
+            onClick={() => {
+              setSelected({ scope, id: null });
+              setAttempt((v) => v + 1);
+            }}
+          >
             {busy ? "读取中…" : "刷新"}
           </GameButton>
         )}
@@ -264,6 +275,7 @@ export default function RecentBattles() {
                           <button
                             type="button"
                             className="wt-battle-row"
+                            disabled={busy}
                             aria-pressed={battle?.id === item.id}
                             aria-expanded={wide ? battle?.id === item.id : undefined}
                             aria-controls={
@@ -291,13 +303,18 @@ export default function RecentBattles() {
                                 .join(" · ")}
                             </span>
                           </button>
-                          {wide && battle?.id === item.id && (
+                          {wide && battle?.id === item.id && status.uid && (
                             <section
                               className="wt-battle-inspector"
                               id="battle-inspector"
                               aria-label="单局结算"
                             >
-                              <BattleDetail key={item.id} battle={item} />
+                              <ExpandedBattleDetail
+                                key={`${scope}:${item.id}:${attempt}`}
+                                battle={item}
+                                scope={scope}
+                                uid={status.uid}
+                              />
                             </section>
                           )}
                         </li>
@@ -319,7 +336,7 @@ export default function RecentBattles() {
           />
         </Modal>
       )}
-      {!wide && battle && (
+      {!wide && battle && status?.uid && (
         <Modal
           title="战斗结算"
           className="wt-battle-dialog"
@@ -327,11 +344,67 @@ export default function RecentBattles() {
         >
           <div className="wt-battle-mobile-content">
             <BattleResultHeader battle={battle} />
-            <BattleDetail key={battle.id} battle={battle} />
+            <ExpandedBattleDetail
+              key={`${scope}:${battle.id}:${attempt}`}
+              battle={battle}
+              scope={scope}
+              uid={status.uid}
+            />
           </div>
         </Modal>
       )}
     </main>
+  );
+}
+
+function ExpandedBattleDetail({
+  battle,
+  scope,
+  uid,
+}: {
+  battle: GaijinBattle;
+  scope: string;
+  uid: string;
+}) {
+  const [attempt, setAttempt] = useState(0);
+  const [receipt, setReceipt] = useState<{
+    attempt: number;
+    value?: GaijinBattle;
+    error?: string;
+  } | null>(null);
+  const current = receipt?.attempt === attempt ? receipt : null;
+  useEffect(() => {
+    if (battle.details) return;
+    const controller = new AbortController();
+    void recentBattlesCache
+      .detail(scope, battle.id, async () => {
+        const response = await gaijinRequest(
+          `account/gaijin/battles/${encodeURIComponent(battle.id)}`,
+        );
+        return readRecentBattleDetail(response, uid, battle.id);
+      })
+      .then((value) => {
+        if (!controller.signal.aborted) setReceipt({ attempt, value });
+      })
+      .catch((cause: unknown) => {
+        if (!controller.signal.aborted)
+          setReceipt({ attempt, error: cause instanceof Error ? cause.message : "对局读取失败" });
+      });
+    return () => controller.abort();
+  }, [scope, uid, battle.id, battle.details, attempt]);
+  if (battle.details) return <BattleDetail battle={battle} />;
+  if (current?.value) return <BattleDetail battle={current.value} />;
+  if (current?.error)
+    return (
+      <div className="wt-battle-detail" role="alert">
+        <p>{current.error}</p>
+        <GameButton onClick={() => setAttempt((value) => value + 1)}>重试</GameButton>
+      </div>
+    );
+  return (
+    <output className="wt-battle-detail" aria-live="polite">
+      正在读取对局详情…
+    </output>
   );
 }
 

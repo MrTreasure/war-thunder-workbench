@@ -50,6 +50,7 @@ export function readRecentBattles(value: unknown, uid: string): GaijinBattle[] {
           country: typeof row.country === "string" ? row.country : "",
           mode: typeof row.mode === "string" ? row.mode : "",
           win: typeof row.win === "boolean" ? row.win : null,
+          premiumApplied: row.premiumApplied === true,
           earlyLeave: row.earlyLeave === true,
           seconds:
             typeof row.seconds === "number" && Number.isFinite(row.seconds) && row.seconds >= 0
@@ -78,6 +79,8 @@ export function readRecentBattles(value: unknown, uid: string): GaijinBattle[] {
           ],
           research,
           details: readBattleDetails(row.details),
+          ...(Object.hasOwn(row, "assists") ? { assists: amount(row.assists) } : {}),
+          ...(Object.hasOwn(row, "captures") ? { captures: amount(row.captures) } : {}),
           vehicleCombat: (Array.isArray(row.vehicleCombat) ? row.vehicleCombat : []).flatMap(
             (input) => {
               const unit = record(input);
@@ -109,10 +112,16 @@ export function battleCombatTotals(battle: GaijinBattle): readonly (number | nul
   return [
     total("kills"),
     total("deaths"),
-    battle.details ? battle.details.events.filter((event) => event.kind === "assist").length : null,
-    battle.details
-      ? battle.details.events.filter((event) => event.kind === "capture").length
-      : null,
+    battle.assists !== undefined
+      ? battle.assists
+      : battle.details
+        ? battle.details.events.filter((event) => event.kind === "assist").length
+        : null,
+    battle.captures !== undefined
+      ? battle.captures
+      : battle.details
+        ? battle.details.events.filter((event) => event.kind === "capture").length
+        : null,
   ];
 }
 
@@ -156,4 +165,10 @@ export function groupRecentBattles(records: GaijinBattle[]) {
       };
     })
     .reverse();
+}
+
+export function readRecentBattleDetail(value: unknown, uid: string, id: string): GaijinBattle {
+  const rows = readRecentBattles(value, uid);
+  if (rows.length !== 1 || rows[0].id !== id) throw Error("对局数据读取失败，请重试");
+  return rows[0];
 }

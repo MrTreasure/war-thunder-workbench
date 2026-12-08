@@ -9,10 +9,25 @@ export function createRecentBattlesCache(now = Date.now) {
     value?: GaijinBattle[];
     expires: number;
     flight?: Promise<GaijinBattle[]>;
+    details: Map<string, Promise<GaijinBattle>>;
   } | null = null;
   return {
+    detail(scope: string, id: string, read: () => Promise<GaijinBattle>) {
+      if (!slot || slot.scope !== scope) slot = { scope, expires: 0, details: new Map() };
+      const current = slot;
+      const cached = current.details.get(id);
+      if (cached) return cached;
+      const flight = Promise.resolve()
+        .then(read)
+        .catch((error) => {
+          if (current.details.get(id) === flight) current.details.delete(id);
+          throw error;
+        });
+      current.details.set(id, flight);
+      return flight;
+    },
     load(scope: string, read: () => Promise<RecentBattleRead>, force = false) {
-      if (!slot || slot.scope !== scope) slot = { scope, expires: 0 };
+      if (!slot || slot.scope !== scope) slot = { scope, expires: 0, details: new Map() };
       const current = slot;
       if (current.flight) return current.flight;
       if (!force && current.value && current.expires > now()) return Promise.resolve(current.value);
@@ -21,6 +36,7 @@ export function createRecentBattlesCache(now = Date.now) {
         .then((receipt) => {
           if (slot === current) {
             current.value = receipt.items;
+            current.details.clear();
             current.expires = Date.parse(receipt.cacheExpiresAt || "");
           }
           return receipt.items;

@@ -1,5 +1,5 @@
 export const productionReplayAssets = "https://assets.mrtreasure.cc/war-thunder/replay/v1/";
-export const productionReplayCatalog = "replay-catalog.c06d33f467b6a2e5.js";
+export const productionReplayCatalog = "replay-catalog.8886421941b04e2b.js";
 export const previewReplayCatalog = "replay-catalog.8886421941b04e2b.js";
 
 export function replayBrowserSource(origin, previewCatalog) {

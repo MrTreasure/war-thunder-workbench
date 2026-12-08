@@ -15,6 +15,9 @@ export type GaijinProfile = {
   current: { country: string; category: string; id: string }[];
 };
 export type GaijinBattle = {
+  premiumApplied?: boolean;
+  assists?: number | null;
+  captures?: number | null;
   details?: BattleDetailsData;
   id: string;
   time: number;

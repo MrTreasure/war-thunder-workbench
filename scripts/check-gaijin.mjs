@@ -38,7 +38,8 @@ const { gaijinRequest } = await bundle("src/gaijin-request.ts", [
 const { ownedVehicleSource } = await bundle("src/owned-vehicle-source.ts");
 const { personalVehicleResearchDisplay } = await bundle("src/vehicle-research-display.ts");
 const { createRecentBattlesCache } = await bundle("src/recent-battles-cache.ts");
-const { readRecentBattles, groupRecentBattles } = await bundle("src/recent-battles-model.ts");
+const { readRecentBattles, readRecentBattleDetail, battleCombatTotals, groupRecentBattles } =
+  await bundle("src/recent-battles-model.ts");
 const { calculate } = await bundle("src/planner.ts");
 const { canUseFeature, parseFeatureSwitches } = await bundle("src/feature-access.ts");
 
@@ -163,6 +164,49 @@ test("battle payload verifies UID and leaves unknown rewards unknown", () => {
   assert.equal(round.items.length, 2);
   assert.equal(round.researchPoints, null);
   assert.equal(round.rpPerHour, null);
+});
+
+test("summary-only lists retain counters and details verify the exact UID and battle", () => {
+  const response = {
+    uid: "11",
+    items: [{ id: "one", time: 10000, assists: 3, captures: 2, premiumApplied: true }],
+  };
+  const [battle] = readRecentBattles(response, "11");
+  assert.equal(battle.details, undefined);
+  assert.deepEqual(battleCombatTotals(battle), [null, null, 3, 2]);
+  assert.equal(readRecentBattleDetail(response, "11", "one").premiumApplied, true);
+  assert.throws(() => readRecentBattleDetail(response, "12", "one"));
+  assert.throws(() => readRecentBattleDetail(response, "11", "other"));
+});
+
+test("details load on demand, deduplicate expansion, invalidate on list refresh and isolate accounts", async () => {
+  const cache = createRecentBattlesCache(() => 1000);
+  const list = async () => ({
+    items: [{ id: "one" }],
+    cacheExpiresAt: new Date(5000).toISOString(),
+  });
+  let reads = 0;
+  const detail = async () => {
+    reads++;
+    return { id: "one" };
+  };
+  await cache.load("first", list);
+  assert.equal(reads, 0, "Reading the list never reads detail bodies");
+  await Promise.all([cache.detail("first", "one", detail), cache.detail("first", "one", detail)]);
+  await cache.detail("first", "one", detail);
+  assert.equal(reads, 1);
+  await cache.load("first", list, true);
+  await cache.detail("first", "one", detail);
+  assert.equal(reads, 2);
+  await cache.detail("second", "one", detail);
+  assert.equal(reads, 3);
+  await assert.rejects(
+    cache.detail("second", "failed", async () => {
+      throw Error("offline");
+    }),
+  );
+  await cache.detail("second", "failed", detail);
+  assert.equal(reads, 4, "Failed detail reads can be retried");
 });
 
 test("planner deducts every known vehicle's investment and preserves manual drafts", () => {
