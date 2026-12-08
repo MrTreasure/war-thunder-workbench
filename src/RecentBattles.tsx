@@ -1,18 +1,12 @@
-import { Fragment, useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link } from "@tanstack/react-router";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { useGaijin } from "./GaijinContext";
 import { GaijinAccountPanel } from "./GaijinLogin";
 import { gaijinRequest } from "./gaijin-request";
 import { recentBattlesCache } from "./recent-battles-cache";
-import {
-  battleCombatTotals,
-  battleResearchTotal,
-  groupRecentBattles,
-  readRecentBattles,
-} from "./recent-battles-model";
+import { battleCombatTotals, groupRecentBattles, readRecentBattles } from "./recent-battles-model";
 import { battleSettlementRows } from "./battle-settlement";
-import { battleEventLabels, battleRewardLabels, type BattleEvent } from "./battle-details-model";
 import type { GaijinBattle } from "./gaijin-model";
 import { useVehicleCatalog } from "./vehicle-catalog";
 import { statsCountryFlag, statsCountryId } from "./stats-country";
@@ -274,7 +268,6 @@ export default function RecentBattles() {
                               id="battle-inspector"
                               aria-label="单局结算"
                             >
-                              <BattleResultHeader battle={item} />
                               <BattleDetail key={item.id} battle={item} />
                             </section>
                           )}
@@ -309,39 +302,6 @@ export default function RecentBattles() {
   );
 }
 
-function Event({ event, name }: { event: BattleEvent; name: (id: string | null) => string }) {
-  return (
-    <li>
-      <strong>{battleEventLabels[event.kind]}</strong>
-      {event.seconds !== null && (
-        <span>
-          {Math.floor(event.seconds / 60)}:{String(Math.floor(event.seconds % 60)).padStart(2, "0")}
-        </span>
-      )}
-      <span>
-        {name(event.unitId)}
-        {name(event.targetId) && ` → ${name(event.targetId)}`}
-      </span>
-      <dl>
-        {Object.entries(battleRewardLabels).map(([key, label]) => {
-          const value = event.rewards[key as keyof typeof event.rewards];
-          return value == null ? null : (
-            <div key={key}>
-              <dt>{label}</dt>
-              <dd>
-                {key.startsWith("rp") ? (
-                  <ResearchPoints>+{number(value)}</ResearchPoints>
-                ) : (
-                  <Silver value={value} />
-                )}
-              </dd>
-            </div>
-          );
-        })}
-      </dl>
-    </li>
-  );
-}
 function BattleDetail({ battle }: { battle: GaijinBattle }) {
   const facts = useVehicleCatalog([statsCountryId(battle.country)]);
   const name = (id: string | null) => {
@@ -404,40 +364,23 @@ function BattleDetail({ battle }: { battle: GaijinBattle }) {
             </thead>
             <tbody>
               {battleSettlementRows(battle).map((row) => (
-                <Fragment key={row.id}>
-                  <tr
-                    data-expense={
-                      (row.silver !== null && row.silver < 0) ||
-                      (row.research !== null && row.research < 0) ||
-                      undefined
-                    }
-                  >
-                    <th scope="row">{row.label}</th>
-                    <td>{row.count ?? "—"}</td>
-                    <td>{row.silver !== null && <Silver value={row.silver} />}</td>
-                    <td>
-                      {row.research !== null && (
-                        <ResearchPoints>{number(row.research)}</ResearchPoints>
-                      )}
-                    </td>
-                  </tr>
-                  {(row.id === "airKill" || row.id === "groundKill") && (
-                    <tr>
-                      <td colSpan={4}>
-                        <details>
-                          <summary aria-label={`展开${row.label}`}>展开{row.label}</summary>
-                          <ul className="wt-battle-events">
-                            {battle.details?.events
-                              .filter((event) => event.kind === row.id)
-                              .map((event, index) => (
-                                <Event key={index} event={event} name={name} />
-                              ))}
-                          </ul>
-                        </details>
-                      </td>
-                    </tr>
-                  )}
-                </Fragment>
+                <tr
+                  key={row.id}
+                  data-expense={
+                    (row.silver !== null && row.silver < 0) ||
+                    (row.research !== null && row.research < 0) ||
+                    undefined
+                  }
+                >
+                  <th scope="row">{row.label}</th>
+                  <td>{row.count ?? "—"}</td>
+                  <td>{row.silver !== null && <Silver value={row.silver} />}</td>
+                  <td>
+                    {row.research !== null && (
+                      <ResearchPoints>{number(row.research)}</ResearchPoints>
+                    )}
+                  </td>
+                </tr>
               ))}
             </tbody>
           </table>
@@ -450,10 +393,7 @@ function BattleDetail({ battle }: { battle: GaijinBattle }) {
         const entries = battle.research.filter((row) => row.kind === kind);
         return entries.length ? (
           <section key={kind}>
-            <h3>
-              {kind === "vehicle" ? "载具研发" : "配件研发"}{" "}
-              <ResearchPoints>+{number(battleResearchTotal(battle, kind))}</ResearchPoints>
-            </h3>
+            <h3>{kind === "vehicle" ? "载具研发" : "配件研发"}</h3>
             <div className="wt-battle-vehicles">
               {entries.map((row, index) => {
                 const unit = facts.get(row.id);
@@ -493,16 +433,6 @@ function BattleDetail({ battle }: { battle: GaijinBattle }) {
         ) : null;
       })}
       <BattleBoosters ids={battle.boosters} />
-      {!!battle.details?.events.length && (
-        <details>
-          <summary>全部战斗事件（{battle.details.events.length}）</summary>
-          <ul className="wt-battle-events">
-            {battle.details.events.map((event, index) => (
-              <Event key={index} event={event} name={name} />
-            ))}
-          </ul>
-        </details>
-      )}
     </div>
   );
 }
