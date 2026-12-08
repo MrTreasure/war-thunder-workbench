@@ -309,8 +309,8 @@ for (const country of Object.keys(catalog.countries)) {
     checkedAt: catalog.checkedAt,
     sources: catalog.sources,
     datamine: {
-      version: trees.datamineNormalization?.latest?.version ?? dataminePreview.version,
-      commit: trees.datamineNormalization?.latest?.commit ?? dataminePreview.commit,
+      version: dataminePreview.version,
+      commit: dataminePreview.commit,
     },
     trees: nationTrees,
     modifications: units,

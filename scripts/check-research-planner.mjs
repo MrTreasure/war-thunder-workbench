@@ -6,7 +6,7 @@ import { researchPrice, parseRate, quoteCents } from "../src/quotes.ts";
 import { catalogVersion } from "../src/catalog-version.ts";
 
 const oldSource = { version: "2.62.0.9", commit: "a".repeat(40) };
-const currentSource = { version: "2.62.0.21", commit: "b".repeat(40) };
+const currentSource = { version: "2.62.0.25", commit: "b".repeat(40) };
 const preview = (source) => ({
   unit: {
     provenance: {
@@ -22,10 +22,12 @@ assert.deepEqual(
   oldSource,
   "Cached snapshots retain their release",
 );
-assert.deepEqual(
+assert.equal(
   catalogVersion({ previewVehicles: [preview(oldSource), preview(currentSource)] }),
-  currentSource,
+  null,
+  "Legacy per-vehicle provenance cannot supply the catalog version",
 );
+assert.deepEqual(catalogVersion({ datamine: currentSource }), currentSource);
 assert.deepEqual(
   catalogVersion({ datamine: oldSource, previewVehicles: [preview(currentSource)] }),
   oldSource,
@@ -35,6 +37,8 @@ assert.equal(
   catalogVersion({ previewVehicles: [preview({ version: "unknown", commit: "a".repeat(40) })] }),
   null,
 );
+assert.equal(catalogVersion({ datamine: { ...currentSource, version: "unknown" } }), null);
+assert.equal(catalogVersion({ datamine: { ...currentSource, commit: "short" } }), null);
 
 for (const category of ["ground", "ships", "boats", "aviation", "helicopters"]) {
   const price = category === "aviation" || category === "helicopters" ? "2" : "3";

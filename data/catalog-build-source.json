@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "7935e479335c896f356e0a4e74c552503a6c5e8c",
-  "sha256": "70f807c82c53175dd70cac738b8a94a92586dc2ce269d0ced00fc19f457d0337",
-  "bytes": 5622763,
-  "path": "catalog-build/v1/catalog-build.70f807c82c53175d.js",
+  "sourceCommit": "50bb6c8ba46048bc64288f05ebea8a76ad9d4ccc",
+  "sha256": "ccb9c860f167d2c650d253cc576b0774cc77b980005ebb51a0156173fd899932",
+  "bytes": 5624487,
+  "path": "catalog-build/v1/catalog-build.ccb9c860f167d2c6.js",
   "files": {
     "trees.json": {
       "bytes": 1273183,
@@ -18,8 +18,8 @@
       "sha256": "044f014c15708f8d84b67772e93c0d38d0749c758f492b96b16bc01c9dd62e46"
     },
     "localization.json": {
-      "bytes": 2783995,
-      "sha256": "b79ab8bc2adb1aa49d6b73aad748150907fd60f20d169df2d1465cce93b26c26"
+      "bytes": 2819260,
+      "sha256": "33ad6c82c4bce12c87438694e1aeff938843474cd39f340de7ee9c2ea263327b"
     },
     "modifications.json": {
       "bytes": 4280214,

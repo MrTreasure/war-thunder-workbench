@@ -14,14 +14,38 @@ for (const country of Object.keys(catalog.countries)) {
     preview.vehicles.filter((entry) => entry.country === country),
     "a country transport contains exactly its own preview facts",
   );
+  assert.deepEqual(payload.datamine, { version: preview.version, commit: preview.commit });
 }
 assert.match(preview.commit, /^[a-f0-9]{40}$/);
 assert.equal(preview.vehicles.length, new Set(preview.vehicles.map(({ unit }) => unit.id)).size);
-assert.equal(preview.vehicles.length, 37);
+assert(preview.vehicles.length > 0, "verified preview registry must not be empty");
+for (const { country, category, unit } of preview.vehicles) {
+  assert(Object.hasOwn(catalog.countries, country));
+  assert(Object.hasOwn(catalog.categories, category));
+  assert.match(
+    unit.provenance.source,
+    /^https:\/\/github\.com\/gszabi99\/War-Thunder-Datamine\/blob\/[a-f0-9]{40}\//,
+  );
+  assert.match(unit.provenance.version, /^\d+\.\d+\.\d+\.\d+$/);
+}
 for (const source of Object.values(preview.sources)) {
-  assert(source.source.includes(preview.commit));
+  assert.match(
+    source.source,
+    /^https:\/\/github\.com\/gszabi99\/War-Thunder-Datamine\/blob\/[a-f0-9]{40}\//,
+  );
   assert.match(source.sha256, /^[a-f0-9]{64}$/);
   assert(source.bytes > 0);
+}
+const latest = preview.datamineNormalization?.latest;
+if (latest) {
+  assert.equal(latest.commit, preview.commit);
+  assert.equal(latest.version, preview.version);
+  assert(latest.sourceEvidence?.version, "normalized catalogs retain the exact version proof");
+  for (const source of Object.values(latest.sourceEvidence)) {
+    assert(source.source.includes(preview.commit));
+    assert.match(source.sha256, /^[a-f0-9]{64}$/);
+    assert(source.bytes > 0);
+  }
 }
 for (const [category, countries] of Object.entries(catalog.trees)) {
   for (const [country, original] of Object.entries(countries)) {
@@ -66,5 +90,5 @@ assert.equal(vehicleRelease("j_35", expires - 1).isNew, true);
 assert.equal(vehicleRelease("j_35", expires).isNew, false);
 assert.equal(vehicleRelease("unknown", Date.now()).isNew, false);
 console.log(
-  "Datamine preview: 37 sourced vehicles, collision-free country trees, immutable snapshots and marker expiry verified.",
+  `Datamine preview: ${preview.vehicles.length} sourced vehicles, global version metadata, collision-free country trees, immutable snapshots and marker expiry verified.`,
 );
