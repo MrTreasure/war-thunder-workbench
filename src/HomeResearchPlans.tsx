@@ -162,10 +162,12 @@ export function HomeResearchPlans({
           <button
             type="button"
             className="quiet-button"
+            aria-label="上一页"
+            title="上一页"
             disabled={page <= 1}
             onClick={() => setRequestedPage(page - 1)}
           >
-            上一页
+            ‹
           </button>
           <span aria-live="polite">
             第 {page} / {pages} 页 · 共 {plans.length} 个计划
@@ -173,10 +175,12 @@ export function HomeResearchPlans({
           <button
             type="button"
             className="quiet-button"
+            aria-label="下一页"
+            title="下一页"
             disabled={page >= pages}
             onClick={() => setRequestedPage(page + 1)}
           >
-            下一页
+            ›
           </button>
         </nav>
       )}

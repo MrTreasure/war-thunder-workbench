@@ -105,10 +105,12 @@ export function HomeWatchSection({
             <button
               type="button"
               className="quiet-button"
+              aria-label="上一页"
+              title="上一页"
               disabled={page <= 1}
               onClick={() => setRequested(page - 1)}
             >
-              上一页
+              ‹
             </button>
             <span>
               第 {page} / {pages} 页 · 共 {watches.length} 辆
@@ -116,10 +118,12 @@ export function HomeWatchSection({
             <button
               type="button"
               className="quiet-button"
+              aria-label="下一页"
+              title="下一页"
               disabled={page >= pages}
               onClick={() => setRequested(page + 1)}
             >
-              下一页
+              ›
             </button>
           </nav>
         </>

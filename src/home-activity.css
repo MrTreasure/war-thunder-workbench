@@ -8,9 +8,12 @@
   align-items: center;
   gap: 8px;
 }
+.wt-home-activity .wt-home-section > header {
+  padding-bottom: 10px;
+}
 .wt-home-activity-note,
 .wt-home-activity-rewards p {
-  margin: 12px 0 0;
+  margin: 8px 0 0;
   color: var(--wt-muted);
   font-size: 12px;
   line-height: 1.7;
@@ -19,7 +22,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 24px;
-  padding-block: 20px 8px;
+  padding-block: 12px 0;
 }
 .wt-home-activity-quota {
   display: grid;
