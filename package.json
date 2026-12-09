@@ -6,6 +6,7 @@
   "packageManager": "pnpm@12.3.4",
   "scripts": {
     "dev": "node scripts/prepare-frontend.mjs && vite --host 0.0.0.0 --port 5178 --strictPort",
+    "build:history-preview": "node scripts/build-tank-history-preview.mjs",
     "typecheck": "tsr generate && tsc --noEmit",
     "lint": "oxlint src vite.config.ts --deny-warnings",
     "build": "node scripts/prepare-frontend.mjs && tsr generate && tsc --noEmit && node scripts/build-player-stats-preview.mjs && vite build && node scripts/build-seo.mjs && node scripts/check-build.mjs",
