@@ -666,8 +666,9 @@
 
 ## Datamine 本地镜像同步（2026-12-09 用户确认）
 
-- 先由 GitHub 官方元数据确认完整 commit，再通过镜像下载对应快照，校验 Git tree/blob 与 SHA-256 后使用本地原件；不是合并工作台业务分支。
-- 镜像请求强制直连：清除代理环境并使用 `curl --proxy '' --noproxy '*'`；`--metadata-proxy` 仅用于官方 API 元数据。
-- 同步入口 `scripts/sync-datamine-source.mjs`；NAS 当前原件位于 `/vol1/1000/appdata/war-thunder-datamine/snapshots/<commit>/`。本地解析器优先此已验证快照，缺失/校验失败停止，不回退抓 Wiki。
-- 原始快照与完整核对产物仅供维护；`data/generated/datamine-*-facts.json` 不进入 Git、源码上传和静态发布。前端仅使用提取后的展示配置及按需加载的国家包。
-- 沿用每两小时检查和每天北京时间凌晨 1 点的结构变化发布策略；本地 current.json 不是正式资料指针。
+- 完整克隆 `gszabi99/War-Thunder-Datamine` 到 `/vol1/1000/appdata/war-thunder-datamine/repository`，保留完整历史；不使用 shallow/filter/sparse，也不操作工作台业务分支。
+- 每次检查先核对官方完整 commit，再从 HTTPS 镜像 fetch 并 `merge --ff-only` 远程 master；合并成功后从本地 Git 对象读取固定 commit 和已发布基线进行比对。镜像滞后、脏工作树、分叉、缺对象或校验失败时停止，保持正式指针。
+- 镜像 Git 请求强制直连：清除代理环境并禁用 Git HTTP 代理、全局 URL rewrite、凭据及交互提示；官方 API 元数据可使用既有本机代理。已验证 `gh-proxy.com` 和 `ghfast.top` 支持本仓库 Git 协议，实际固定所选源，不自动换站绕过限制。
+- 入口 `scripts/sync-datamine-source.mjs`，读源 `scripts/datamine-git-source.mjs`。维护核对器使用 `--repository` / `WT_DATAMINE_REPOSITORY`，不再下载整版压缩包或生成每 commit snapshot/raw 缓存。
+- 完整仓库及必要来源摘要保留在 NAS；可重建的下载件、旧 snapshot、逐文件缓存和完成的解析中间件清理。前端只发布已校验的国家 CSV JS 包及展示配置，Git 仓库和历史原件不进入源码包或静态发布。
+- 沿用每两小时检查和每天北京时间凌晨 1 点的结构变化发布策略；本地 `current.json` 仅表示 Git 来源就绪，不是正式资料指针。历史照片/介绍必须记录对应版本、精确车型和来源证明，未确证照片不冒充真实史料。

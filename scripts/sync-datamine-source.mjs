@@ -1,107 +1,101 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { createHash, randomUUID } from "node:crypto";
-import { createReadStream } from "node:fs";
-import { mkdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { randomUUID, createHash } from "node:crypto";
+import { mkdir, rename, rm, lstat, realpath, writeFile } from "node:fs/promises";
+import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-
-export const repository = "gszabi99/War-Thunder-Datamine";
+import {
+  repository,
+  parserVersion,
+  fullSha,
+  cleanEnvironment,
+  execute,
+  git,
+  gitText,
+  readGitSource,
+  diffGitSources,
+} from "./datamine-git-source.mjs";
+export { repository, cleanEnvironment, readGitSource, diffGitSources };
 export const subtrees = ["aces.vromfs.bin_u", "char.vromfs.bin_u", "lang.vromfs.bin_u"];
-const helper = fileURLToPath(new URL("./datamine-safe-extract.py", import.meta.url));
-const api = `https://api.github.com/repos/${repository}/git/trees/`;
-const json = async (path) => JSON.parse(await readFile(path, "utf8"));
-const checksum = (body) => createHash("sha256").update(body).digest("hex");
+const api = `https://api.github.com/repos/${repository}/commits/master`;
 const exists = async (path) => {
   try {
-    await stat(path);
+    await lstat(path);
     return true;
-  } catch (e) {
-    if (e.code === "ENOENT") return false;
-    throw e;
+  } catch (error) {
+    if (error.code === "ENOENT") return false;
+    throw error;
   }
 };
-export function cleanEnvironment(env = process.env) {
-  return Object.fromEntries(Object.entries(env).filter(([key]) => !/(^|_)proxy$/i.test(key)));
+export function mirrorRepositoryUrl(value = "https://ghfast.top") {
+  const url = new URL(value);
+  assert(
+    url.protocol === "https:" && !url.username && !url.password && !url.search && !url.hash,
+    "Invalid HTTPS public mirror",
+  );
+  const suffix = `/https://github.com/${repository}.git`;
+  if (url.pathname === suffix) return url.href;
+  assert(url.pathname === "/", "Mirror must be an HTTPS origin or the fixed public repository URL");
+  return url.origin + suffix;
 }
-export function curlArguments(url, output, proxy) {
-  if (!url.startsWith(api)) proxy = undefined; // Metadata proxy can never reach mirror requests.
+export function curlArguments(url, proxy) {
+  assert.equal(url, api);
+  if (proxy) {
+    const parsed = new URL(proxy);
+    assert(
+      ["http:", "https:"].includes(parsed.protocol) &&
+        !parsed.username &&
+        !parsed.password &&
+        !parsed.search &&
+        !parsed.hash,
+      "Invalid metadata proxy",
+    );
+  }
   return [
     "-q",
     "--silent",
     "--show-error",
-    "--location",
-    "--max-redirs",
-    "3",
     "--proto",
-    "=https",
-    "--proto-redir",
     "=https",
     "--connect-timeout",
     "20",
     "--max-time",
-    url.startsWith(api) ? "180" : "7200",
+    "90",
     "--max-filesize",
-    url.startsWith(api) ? "40000000" : "8589934592",
+    "4000000",
     ...(proxy ? ["--proxy", proxy, "--noproxy", ""] : ["--proxy", "", "--noproxy", "*"]),
-    "--output",
-    output,
+    "--header",
+    "Accept: application/vnd.github+json",
+    "--user-agent",
+    parserVersion,
     "--write-out",
-    "%{http_code}",
+    "\n%{http_code}",
     url,
   ];
 }
-async function run(command, args, { capture = false } = {}) {
-  return await new Promise((done, reject) => {
-    const child = spawn(command, args, {
-      env: cleanEnvironment(),
-      stdio: capture ? ["ignore", "pipe", "pipe"] : ["ignore", "inherit", "inherit"],
-    });
-    let stdout = "",
-      stderr = "";
-    if (capture) {
-      child.stdout.on("data", (b) => {
-        stdout += b;
-        if (stdout.length > 1e6) child.kill();
-      });
-      child.stderr.on("data", (b) => {
-        stderr += b;
-        if (stderr.length > 1e6) child.kill();
-      });
-    }
-    child.on("error", reject);
-    child.on("close", (code) =>
-      code === 0
-        ? done(stdout)
-        : reject(new Error(`${command} exited ${code}: ${stderr.slice(-2000)}`)),
-    );
+async function officialMaster(proxy) {
+  const response = await execute("curl", curlArguments(api, proxy), {
+    timeout: 95000,
+    limit: 4000100,
   });
-}
-async function fetchTo(url, target, proxy) {
-  await mkdir(dirname(target), { recursive: true, mode: 0o755 });
-  const temp = `${target}.${randomUUID()}.part`;
-  try {
-    const status = Number(
-      (await run("curl", curlArguments(url, temp, proxy), { capture: true })).trim(),
-    );
-    if (status !== 200) {
-      const error = new Error(`HTTP ${status} ${url}; stopped without retries`);
-      error.status = status;
-      throw error;
-    }
-    await rename(temp, target);
-  } finally {
-    await rm(temp, { force: true });
-  }
-}
-async function digestFile(path) {
-  let bytes = 0;
-  const hash = createHash("sha256");
-  for await (const chunk of createReadStream(path)) {
-    bytes += chunk.length;
-    hash.update(chunk);
-  }
-  return { bytes, sha256: hash.digest("hex") };
+  const text = response.toString("utf8"),
+    split = text.lastIndexOf("\n");
+  const status = Number(text.slice(split + 1));
+  if (status !== 200)
+    throw Object.assign(new Error(`Official metadata HTTP ${status}; stopped without retries`), {
+      status,
+    });
+  const body = Buffer.from(text.slice(0, split));
+  const data = JSON.parse(body);
+  fullSha(data.sha);
+  fullSha(data.commit?.tree?.sha);
+  return {
+    commit: data.sha,
+    tree: data.commit.tree.sha,
+    url: api,
+    checkedAt: new Date().toISOString(),
+    bytes: body.length,
+    sha256: createHash("sha256").update(body).digest("hex"),
+  };
 }
 async function atomicJson(path, value) {
   const temp = `${path}.${randomUUID()}.next`;
@@ -112,154 +106,255 @@ async function atomicJson(path, value) {
     await rm(temp, { force: true });
   }
 }
-function proxyUrl(value) {
-  if (!value) return undefined;
-  const u = new URL(value);
-  assert(
-    ["http:", "https:"].includes(u.protocol) && !u.username && !u.password && !u.search && !u.hash,
-    "Invalid metadata proxy",
+async function inspectRepository(repositoryPath, commandOptions) {
+  const opts = { ...commandOptions, cwd: repositoryPath };
+  assert.equal(
+    await realpath(repositoryPath),
+    repositoryPath,
+    "Repository symlinks are not supported",
   );
-  return u.href;
+  assert(
+    (await lstat(resolve(repositoryPath, ".git"))).isDirectory(),
+    "Expected standalone non-bare Git worktree",
+  );
+  // Reject local configuration that could redirect requests, send secrets, execute filters/hooks,
+  // or make this a partial/sparse/shared worktree. System/global config is never loaded.
+  const config = (await git(["config", "--local", "--no-includes", "--list", "-z"], opts)).toString(
+    "utf8",
+  );
+  const allowed =
+    /^(core\.(repositoryformatversion|filemode|bare|logallrefupdates|ignorecase|precomposeunicode|symlinks|protectntfs|protecthfs)|remote\.origin\.(url|fetch)|branch\.master\.(remote|merge))$/;
+  for (const item of config.split("\0").filter(Boolean))
+    assert(
+      allowed.test(item.split("\n")[0]),
+      `Unsupported repository config: ${item.split("\n")[0]}`,
+    );
+  assert.equal(await gitText(["rev-parse", "--is-bare-repository"], opts), "false");
+  assert.equal(
+    await gitText(["rev-parse", "--is-shallow-repository"], opts),
+    "false",
+    "Shallow repository refused",
+  );
+  assert.equal(await gitText(["rev-parse", "--show-object-format"], opts), "sha1");
+  for (const path of [
+    "objects/info/alternates",
+    "objects/info/http-alternates",
+    "info/sparse-checkout",
+    "shallow",
+    "commondir",
+    "info/grafts",
+  ])
+    assert(
+      !(await exists(resolve(repositoryPath, ".git", path))),
+      `Partial/shared repository refused: ${path}`,
+    );
+  assert.equal(
+    await gitText(["symbolic-ref", "--quiet", "HEAD"], opts),
+    "refs/heads/master",
+    "Repository must be on master",
+  );
+  const indexFlags = await gitText(["ls-files", "-v"], opts);
+  assert(
+    !indexFlags.split("\n").some((line) => /^[a-zS]/.test(line)),
+    "Hidden index flags refused",
+  );
+  assert.equal(
+    await gitText(
+      ["status", "--porcelain=v1", "--untracked-files=all", "--ignored=matching"],
+      opts,
+    ),
+    "",
+    "Dirty repository refused (including untracked/ignored files)",
+  );
+  return opts;
 }
-export async function sync(options) {
-  assert(/^[a-f0-9]{40}$/.test(options.commit || ""), "--commit requires a full 40-character SHA");
-  const commit = options.commit;
-  const root = resolve(
+export async function probeMirror(mirror) {
+  const remoteUrl = mirrorRepositoryUrl(mirror);
+  const output = await gitText(["ls-remote", "--exit-code", remoteUrl, "refs/heads/master"], {
+    timeout: 30000,
+  });
+  assert(
+    /^[a-f0-9]{40}\s+refs\/heads\/master$/.test(output),
+    "Invalid remote master advertisement",
+  );
+  return { remoteUrl, commit: fullSha(output.split(/\s/)[0]) };
+}
+/** Second argument is a dependency seam for offline fixtures; CLI cannot override official metadata/repo. */
+export async function sync(options, dependencies = {}) {
+  const commit = fullSha(options.commit);
+  const rootInput = resolve(
     options.root || process.env.WT_DATAMINE_ROOT || "artifacts/private-datamine-source",
   );
-  const mirror = new URL(options.mirror || "https://gh-proxy.com");
-  assert(
-    mirror.protocol === "https:" &&
-      !mirror.username &&
-      !mirror.password &&
-      !mirror.search &&
-      !mirror.hash,
-    "Invalid HTTPS mirror",
+  await mkdir(rootInput, { recursive: true });
+  const root = await realpath(rootInput);
+  const repositoryInput = resolve(options.repository || resolve(root, "repository"));
+  await mkdir(dirname(repositoryInput), { recursive: true });
+  const repositoryPath = resolve(
+    await realpath(dirname(repositoryInput)),
+    repositoryInput.split("/").at(-1),
   );
-  const mirrorUrl = `${mirror.href.replace(/\/$/, "")}/https://github.com/${repository}/archive/${commit}.tar.gz`;
-  const metadataProxy = proxyUrl(options["metadata-proxy"]);
-  await mkdir(resolve(root, "snapshots"), { recursive: true, mode: 0o755 });
-  const lock = resolve(root, ".sync.lock");
-  await mkdir(lock, { mode: 0o700 }); // Fail closed on concurrent sync; never delete another lock.
-  let stage,
-    ownedArchive,
-    pointerChanged = false;
-  const snapshot = resolve(root, "snapshots", commit);
+  assert(
+    repositoryPath !== root && !root.startsWith(repositoryPath + "/"),
+    "Repository cannot contain source root",
+  );
+  const remoteUrl = dependencies.remoteUrl || mirrorRepositoryUrl(options.mirror);
+  const commandOptions = {
+    allowLocal: dependencies.allowLocal === true,
+    onCommand: dependencies.onCommand,
+  };
+  const locks = [];
+  let created = false,
+    verifiedClone = false;
   try {
-    await writeFile(
-      resolve(lock, "owner.json"),
-      JSON.stringify({ pid: process.pid, commit, startedAt: new Date().toISOString() }),
-    );
-    if (await exists(snapshot)) {
-      console.log(JSON.stringify({ phase: "verify-ready", snapshot }));
-      if (await exists(resolve(root, "current.json"))) {
-        const previous = await json(resolve(root, "current.json"));
-        if (previous.commit === commit) {
-          const body = await readFile(resolve(snapshot, "manifest.json"));
-          assert.equal(body.length, previous.manifest.bytes, "Ready manifest byte mismatch");
-          assert.equal(checksum(body), previous.manifest.sha256, "Ready manifest SHA-256 mismatch");
-        }
-      }
-      await run("python3", [helper, "--commit", commit, "--verify", snapshot]);
-    } else {
-      const trees = resolve(options["tree-dir"] || resolve(root, "trees", commit));
-      const ensure = async (name, url) => {
-        const path = resolve(trees, `${name}.json`);
-        if (!(await exists(path))) {
-          assert(!options["tree-dir"], `Missing provided offline tree: ${name}`);
-          await fetchTo(url, path, metadataProxy);
-        }
-        const data = await json(path);
-        assert(
-          data.truncated === false && Array.isArray(data.tree),
-          `Missing/truncated tree ${name}`,
-        );
-        return data;
-      };
-      const rootTree = await ensure("root", api + commit);
-      assert.equal(rootTree.sha, commit, "Official root metadata commit mismatch");
-      for (const name of subtrees) {
-        const node = rootTree.tree.find((e) => e.path === name && e.type === "tree");
-        assert(node, `Missing subtree ${name}`);
-        await ensure(name, api + node.sha + "?recursive=1");
-      }
-      const archive = resolve(options.archive || resolve(root, "archives", `${commit}.tar.gz`));
-      if (!options.archive) ownedArchive = archive;
-      if (options.archive)
-        assert(await exists(archive), "--archive does not exist; refusing download");
-      else if (!(await exists(archive))) await fetchTo(mirrorUrl, archive); // Mirror always uses clean env + --noproxy '*'.
-      console.log(JSON.stringify({ phase: "hash-archive", archive }));
-      const archiveProof = {
-        ...(await digestFile(archive)),
-        mode: options.archive ? "provided-local" : "mirror-cache",
-        mirrorUrl,
-      };
-      stage = resolve(root, "snapshots", `.staging-${commit}-${randomUUID()}`);
-      await mkdir(stage, { mode: 0o755 });
-      const proof = resolve(stage, "archive-proof.json");
-      await writeFile(proof, JSON.stringify(archiveProof), { mode: 0o644 });
-      await run("python3", [
-        helper,
-        "--commit",
-        commit,
-        "--archive",
-        archive,
-        "--tree-dir",
-        trees,
-        "--stage",
-        stage,
-        "--archive-proof",
-        proof,
-      ]);
-      await rm(proof);
-      await rename(stage, snapshot);
-      stage = undefined;
+    for (const lock of [resolve(root, ".sync.lock"), `${repositoryPath}.sync.lock`]) {
+      await mkdir(lock, { mode: 0o700 });
+      locks.push(lock);
+      await writeFile(
+        resolve(lock, "owner.json"),
+        JSON.stringify({ pid: process.pid, commit, startedAt: new Date().toISOString() }),
+      );
     }
-    const manifestBody = await readFile(resolve(snapshot, "manifest.json"));
-    const manifest = JSON.parse(manifestBody);
-    const current = {
-      schemaVersion: 1,
-      repository,
+    const existing = await exists(repositoryPath);
+    let opts;
+    if (existing) opts = await inspectRepository(repositoryPath, commandOptions);
+    const official = await (dependencies.readOfficial || officialMaster)(options["metadata-proxy"]);
+    assert.equal(fullSha(official.commit), commit, "Requested commit differs from official master");
+    fullSha(official.tree);
+    const remoteMaster = async () => {
+      const result = await gitText(["ls-remote", "--exit-code", remoteUrl, "refs/heads/master"], {
+        ...commandOptions,
+        timeout: 30000,
+      });
+      assert(
+        /^[a-f0-9]{40}\s+refs\/heads\/master$/.test(result),
+        "Invalid remote master advertisement",
+      );
+      assert.equal(
+        result.split(/\s/)[0],
+        commit,
+        "Mirror master mismatch (lagging or changed); current preserved",
+      );
+    };
+    await remoteMaster(); // No object transfer before official/mirror agreement.
+    let transferred = false;
+    const previousHead = existing ? await gitText(["rev-parse", "HEAD"], opts) : null;
+    if (!existing) {
+      created = true;
+      await git(
+        [
+          "clone",
+          "--progress",
+          "--template=",
+          "--no-local",
+          "--branch",
+          "master",
+          "--",
+          remoteUrl,
+          repositoryPath,
+        ],
+        { ...commandOptions, timeout: 7200000, forwardStderr: true },
+      );
+      opts = await inspectRepository(repositoryPath, commandOptions);
+      transferred = true;
+    } else {
+      const head = await gitText(["rev-parse", "HEAD"], opts);
+      const tracking = await gitText(["rev-parse", "refs/remotes/origin/master"], opts);
+      try {
+        await git(["merge-base", "--is-ancestor", head, tracking], opts);
+      } catch {
+        throw new Error("Local commits/divergence from last remote master refused");
+      }
+      if (head !== commit) {
+        await git(
+          [
+            "fetch",
+            "--progress",
+            "--no-recurse-submodules",
+            "--",
+            remoteUrl,
+            "refs/heads/*:refs/remotes/origin/*",
+          ],
+          { ...opts, timeout: 7200000, forwardStderr: true },
+        );
+        transferred = true;
+      }
+    }
+    assert.equal(
+      await gitText(["rev-parse", "--is-shallow-repository"], opts),
+      "false",
+      "Shallow fetch refused",
+    );
+    assert.equal(
+      await gitText(["rev-parse", "refs/remotes/origin/master"], opts),
       commit,
-      gameVersion: manifest.gameVersion,
+      "Fetched master commit mismatch",
+    );
+    assert.equal(
+      await gitText(["rev-parse", `${commit}^{tree}`], opts),
+      official.tree,
+      "Official commit tree mismatch",
+    );
+    await git(["merge-base", "--is-ancestor", "HEAD", commit], opts); // Reject non-FF before checkout mutation.
+    if (transferred)
+      await git(["fsck", "--connectivity-only", "--no-dangling"], { ...opts, timeout: 7200000 });
+    await remoteMaster(); // Reject mirror movement during clone/fetch, without retry.
+    await git(["merge", "--ff-only", "--no-edit", "refs/remotes/origin/master"], opts);
+    const comparison = previousHead
+      ? await diffGitSources({ repositoryPath, fromCommit: previousHead, toCommit: commit })
+      : null;
+    const version = await readGitSource("version", { repositoryPath, commit });
+    const gameVersion = version.body.toString("utf8").trim();
+    assert(/^\d+(?:\.\d+){2,4}$/.test(gameVersion), "Invalid game version");
+    await inspectRepository(repositoryPath, commandOptions);
+    assert.equal(await gitText(["rev-parse", "HEAD"], opts), commit);
+    verifiedClone = true;
+    const current = {
+      schemaVersion: 2,
+      mode: "git",
+      repository,
+      sourceKind: "datamine-git",
+      commit,
+      version: gameVersion,
+      gameVersion,
       checkedAt: new Date().toISOString(),
-      snapshotPath: `snapshots/${commit}`,
-      manifest: {
-        path: `snapshots/${commit}/manifest.json`,
-        bytes: manifestBody.length,
-        sha256: checksum(manifestBody),
-      },
+      repositoryPath: relative(root, repositoryPath),
+      git: { branch: "master", remoteUrl, head: commit, fullHistory: true },
+      comparison: comparison
+        ? { baseCommit: previousHead, commit, changedFiles: comparison.length }
+        : null,
+      official,
+      versionSource: version.provenance,
     };
     await atomicJson(resolve(root, "current.json"), current);
-    pointerChanged = true;
-    if (ownedArchive) await rm(ownedArchive); // Keep only the immutable archive proof after successful publication.
-    console.log(JSON.stringify({ phase: "ready", root, snapshot, ...current }));
+    console.log(JSON.stringify({ phase: "ready", transferred, ...current }));
     return current;
   } catch (error) {
-    error.pointerChanged = pointerChanged;
+    error.pointerChanged = false;
+    if (created && !verifiedClone) await rm(repositoryPath, { recursive: true, force: true });
     throw error;
   } finally {
-    if (stage) await rm(stage, { recursive: true, force: true });
-    await rm(lock, { recursive: true });
+    for (const lock of locks.reverse()) await rm(lock, { recursive: true });
   }
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2),
-    options = {};
-  const allowed = ["commit", "root", "archive", "tree-dir", "mirror", "metadata-proxy"];
-  for (let i = 0; i < args.length; i += 2) {
-    const name = args[i].replace(/^--/, "");
-    assert(
-      args[i].startsWith("--") &&
-        allowed.includes(name) &&
-        args[i + 1] &&
-        !args[i + 1].startsWith("--"),
-      `Unknown/missing argument ${args[i]}`,
-    );
-    assert(!Object.hasOwn(options, name), `Duplicate option ${name}`);
-    options[name] = args[i + 1];
-  }
-  await sync(options).catch((error) => {
+  try {
+    const args = process.argv.slice(2),
+      options = {};
+    const allowed = ["commit", "root", "mirror", "metadata-proxy", "repository"];
+    for (let i = 0; i < args.length; i += 2) {
+      const name = args[i].replace(/^--/, "");
+      assert(
+        args[i].startsWith("--") &&
+          allowed.includes(name) &&
+          args[i + 1] &&
+          !args[i + 1].startsWith("--"),
+        `Unknown/missing argument ${args[i]}`,
+      );
+      assert(!Object.hasOwn(options, name), `Duplicate option ${name}`);
+      options[name] = args[i + 1];
+    }
+    await sync(options);
+  } catch (error) {
     console.error(
       JSON.stringify({
         state: "failed",
@@ -275,5 +370,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       }),
     );
     process.exitCode = 1;
-  });
+  }
 }

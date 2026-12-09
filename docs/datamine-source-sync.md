@@ -1,88 +1,96 @@
-# 本地 Datamine snapshot 同步
+# 本地 Datamine 完整 Git 同步
 
-公共工具：`scripts/sync-datamine-source.mjs`；安全流式提取：`scripts/datamine-safe-extract.py`。只依赖 Node.js、curl 和 Python 3 标准库，不读取私有后端实现，不包含 NAS 默认路径，不触及 UI、canonical、账号、发布服务或现有缓存。
+公共入口：`scripts/sync-datamine-source.mjs`。读源及固定版本 diff：`scripts/datamine-git-source.mjs`。仅依赖已有 Node.js、Git、curl，不安装组件，不操作工作台业务分支、正式资料指针或定时任务。
 
 ## CLI
 
 ```sh
 node scripts/sync-datamine-source.mjs \
-  --commit <完整40位SHA> \
-  --root <本地资料根目录> \
-  --archive <已下载的tar.gz或tar.gz.part> \
-  --tree-dir <官方树JSON目录>
+  --commit <官方master完整40位SHA> \
+  --root <资料根目录> \
+  --mirror https://ghfast.top
 ```
 
-- `--commit` 必填，绝不自动查询或升级 master。
-- root 优先级：`--root` → `WT_DATAMINE_ROOT` → 当前目录 `artifacts/private-datamine-source`。
-- `--archive` 表示只读复用；不存在立即失败，不重新下载。以 gzip 内容读取，不依赖扩展名；用户提供的包始终保留。
-- `--tree-dir` 表示已有离线官方树证据，须包含 root.json 和三个子树各自的 `.json`；缺失立即失败，不补下载。
-- 未给 tree-dir 时，元数据缓存于 `<root>/trees/<commit>/`，缺失才请求 GitHub 官方 API。
-- 未给 archive 时，下载到 `<root>/archives/<commit>.tar.gz`，默认镜像 URL 为 `https://gh-proxy.com/https://github.com/gszabi99/War-Thunder-Datamine/archive/<commit>.tar.gz`。`--mirror` 可显式配置 HTTPS 镜像基址。成功发布本地 current 后删除工具管理的压缩包，保留其 SHA-256/bytes 证明；失败保留已有完整包供重试。用户显式 archive 不自动删除。
-- `--metadata-proxy http://127.0.0.1:7897` 仅作用于官方 API；不继承系统代理。镜像请求即使传入 proxy 参数，也强制 `curl -q --proxy '' --noproxy '*'`，并删除子进程环境中的全部 proxy 变量。元数据默认也直连。
-- curl 禁止非 HTTPS 跳转；无自动重试。HTTP 非 200 立即失败，403/429 不绕过；404 单列 `source-http-404`，本地/校验失败不冒充 HTTP 404。归档上限 8,589,934,592 字节，元数据上限 40,000,000 字节。
+- `--commit` 必填；必须同时等于本次官方 GitHub `commits/master` 响应和镜像 `refs/heads/master`。不自动升级传入 pin，不接受镜像滞后的旧 pin。
+- root：`--root` → `WT_DATAMINE_ROOT` → 当前目录 `artifacts/private-datamine-source`。
+- 默认工作树 `<root>/repository`；`--repository <路径>` 可指定一个独立非 bare 工作树。相对 CLI 路径按 cwd 解析，current 中仓库路径按 root 解析。
+- `--mirror` 接受 HTTPS origin，或该 origin 下固定的 `/https://github.com/gszabi99/War-Thunder-Datamine.git`。不允许其它仓库、账号口令、查询参数或任意路径。默认 `ghfast.top`；可显式选择 `https://gh-proxy.com`，没有自动换站、重试或绕过验证。
+- `--metadata-proxy http://127.0.0.1:<端口>` 只作用于 GitHub 官方 API。默认元数据也直连；请求不携带 token。HTTP 非 200 停止，不跟随重定向，403/429 不绕过。
+- 已移除旧 `--archive` / `--tree-dir` tar 路径，传入即失败，不静默沿用快照。
 
-## 验证及发布
+探测可以单独导入 `probeMirror(mirror)`；只执行固定公开 URL 的 `git ls-remote`，不 clone、不 fetch 对象。探测成功只证明引用广告可读取，不代表大仓库 clone 已验证。
 
-初次：计算归档 SHA-256 → 官方元数据绑定 → 重新计算三份递归清单的所有 Git tree SHA1 → 流式读取整个 gzip/tar，只提取 `aces.vromfs.bin_u`、`char.vromfs.bin_u`、`lang.vromfs.bin_u` 和 `version` → 每文件长度、Git blob SHA1 比对 → 写 SHA-256 与兼容 sidecar → 检查全集无缺失和 gzip CRC → 原子重命名 snapshot → 原子更新 current。
+clone/fetch 显式传入 `--progress`，即使 stderr 被重定向也会生成 Git 原生进度；helper 实时转发 stderr，并保留最后 4,000 字符用于失败报告。stdout 保留给完成后的 JSON。需要保存进度时可用 `2> <日志路径>`，在另一终端 `tail -f <日志路径>`；进度中的回车来自 Git。
 
-metadata 的 gitTreeSha1 保存 API 原 sha；root 响应的 sha 可能是请求 commit 引用，不将此值称作重算的 root 内容哈希；子树内容 SHA1 已实际重算验证。
+## 顺序与失败行为
 
-此版本使用 GitHub `git/trees/<commit>` 返回的请求引用 `sha/url` 绑定 root.json；子树必须与 root 指向的 tree SHA 一致。复用本轮真实官方响应约定，不新增 commit API 请求。完整 root 及子树原件保留在 snapshot/metadata 下。
+1. 取得 root 与 repository 两把排他目录锁，核对已有工作树干净且 master 无本地提交/分叉。
+2. 匿名读取官方 master commit 及 tree SHA，保存响应 bytes、SHA-256、URL 和实际读取时间；镜像 master 必须完全一致。
+3. 首次普通 `git clone --branch master`：无 depth、filter、sparse、single-branch、共享对象或 bare 模式，完整历史保留在同一工作树。`--no-local` 使本地 fixture 同样走对象传输而非硬链接。
+4. 后续从显式镜像 URL fetch 全部分支到 origin tracking refs，随后核对目标 master、官方 tree、HEAD 祖先关系、对象连通性，再次核对镜像 master 未移动。已有同 commit 只探测引用及检查本地，不执行 clone/fetch。
+5. **先对本地 Datamine master 执行 `merge --ff-only refs/remotes/origin/master`，然后固定 commit 做本地 diff、读取版本与原件。** 不生成 merge commit，不合并工作台业务分支。
+6. 完成验证后原子替换 `current.json`。变更清单由本地 Git 对象比较，不下载每 commit 全量 snapshot。
 
-禁止路径穿越、绝对路径、反斜线、控制字符、符号/硬链接及特殊 tar 成员（包括不提取的范围）；禁止重复/未列出的选中文件。采用手动流式写入，不调用 tar.extract/extractall，不继承归档权限，文件 0644，目录 0755。未验证文件只存在于独立 staging；任一失败清理本轮 staging，保持旧 current。已就绪的 snapshot 不覆盖；每根目录使用 `.sync.lock` 排除并发。异常终止留下的锁须先确认 owner.json 对应进程已退出，再由操作人清理，工具不擅自抢锁。
+- dirty（含 staged、untracked、ignored 文件）、隐藏 index 标志、detached HEAD、非 master、浅仓库、partial/sparse/shared 仓库及危险本地 Git 配置均拒绝。已有本地配置采用允许列表，拒绝 URL rewrite、credentials、include、filters、hooks 等配置。
+- 镜像滞后、pin 不符、对象/版本验证失败、分叉、超时或 HTTP 拒绝，均保留旧 current。fetch 后失败可能留下新的 tracking refs/对象；下次允许本地 master 落后于 tracking，仍拒绝本地领先或分叉。
+- merge 后的本地读取/写 current 若失败，checkout 可能已快进；旧 current 固定的历史 commit 仍可读取。失败不执行 reset、删旧对象或改业务资料指针。
+- 首次 clone 未验证成功时清理本轮创建的工作树；验证完成而 current 写入失败时保留完整仓库，供下次重试。已有仓库失败不删除。
+- 锁包含 owner PID、commit、开始时间。不抢锁；异常终止后先确认 owner 已退出，再人工清理残留锁。不同 root 指向同一 repository 也互斥。
 
-同 commit 再次执行：复用 ready snapshot，验证 current 所记 manifest SHA-256/bytes（若 current 指向同版）、官方元数据证明及完整 manifest inventory，并复核 version、wpcost、shop、rank、unittags、units/weaponry/modifications 等关键原件和 sidecar。不会重新下载、归档哈希或整包扫描。此快速复用不重新读取全部 aces 内容，不应称为新一轮全文件验证。
+## 镜像公共访问隔离
 
-## 路径和 schema
+Git 子进程删除全部 proxy 和传入 `GIT_*` 环境变量，固定 `GIT_TERMINAL_PROMPT=0`，显式 `git -c http.proxy= -c https.proxy=`；忽略 system/global Git 配置、URL rewrite 和 credential helper。子进程使用空 home，防止 libcurl 读取用户 `.netrc`；不改变调用者 home 或凭据文件。禁用 askpass、hooks、fsmonitor、自定义 attributes、重定向、自动 maintenance/gc 和非 HTTPS 协议。首次 clone 禁用自定义 template。元数据代理不会传给 Git。
 
-```text
-<root>/current.json
-<root>/snapshots/<commit>/manifest.json
-<root>/snapshots/<commit>/version
-<root>/snapshots/<commit>/version.source.json
-<root>/snapshots/<commit>/<仓库原路径>
-<root>/snapshots/<commit>/<仓库原路径>.source.json
-<root>/snapshots/<commit>/metadata/{root,<三个子树>}.json
-```
+`sync(options, dependencies)` 的第二参数仅供本地 fixture 注入 origin 和官方元数据；CLI 不暴露本地协议、任意 repo 或官方结果替换选项。
 
-既有 `fetchDatamineSource(path,{commit,cacheDir,offline:true})` 的 cacheDir 可直接设为 `<root>/snapshots`。
-
-`current.json`（本地资料就绪指针，不是线上 research-catalog 发布指针）：
+## current schema 2 与 reader
 
 ```ts
 {
-  schemaVersion: 1,
+  schemaVersion: 2,
+  mode: 'git',
+  sourceKind: 'datamine-git',
   repository: 'gszabi99/War-Thunder-Datamine',
-  commit: string,
+  repositoryPath: 'repository', // 相对 root；自定义仓库可能为 ../... 路径
+  commit: string,              // 完整40位SHA
+  version: string,             // 与gameVersion相同
   gameVersion: string,
   checkedAt: string,
-  snapshotPath: 'snapshots/<commit>',
-  manifest: { path: 'snapshots/<commit>/manifest.json', bytes: number, sha256: string }
+  git: { branch: 'master', remoteUrl: string, head: string, fullHistory: true },
+  comparison: null | { baseCommit: string, commit: string, changedFiles: number },
+  official: { commit: string, tree: string, url: string, checkedAt: string, bytes: number, sha256: string },
+  versionSource: Provenance
 }
 ```
 
-`manifest.json`：
+`comparison.baseCommit` 是同步开始时本地 master；重试/同版可能没有变化。业务 baseline 应使用自己的已发布 commit 调用固定版本 diff，不以此摘要替代业务发布状态。
 
-```ts
-{
-  schemaVersion: 1, state: 'ready', repository: string,
-  commit: string, gameVersion: string, checkedAt: string,
-  parserVersion: 'sync-datamine-source-v1',
-  scope: ['aces.vromfs.bin_u','char.vromfs.bin_u','lang.vromfs.bin_u','version'],
-  fileCount: number, bytes: number,
-  archive: { bytes: number, sha256: string, mode: 'provided-local'|'mirror-cache', mirrorUrl: string },
-  metadata: { [relativePath: string]: { bytes: number, sha256: string, gitTreeSha1: string } },
-  files: { [repositoryPath: string]: { bytes: number, sha256: string, gitBlobSha1: string, checkedAt: string } }
-}
+```js
+import { resolve } from 'node:path';
+import { readGitSource, diffGitSources } from './datamine-git-source.mjs';
+const repositoryPath = resolve(root, current.repositoryPath);
+const { body, provenance } = await readGitSource({
+  repositoryPath, commit: current.commit, path: 'version',
+});
+const changes = await diffGitSources({
+  repositoryPath, fromCommit: publishedCommit, toCommit: current.commit,
+}); // [{status:'A'|'D'|'M'|'T',path}]
 ```
 
-`.source.json`：`{repository,commit,path,url,checkedAt,bytes,sha256,gitBlobSha1,sourceKind:'datamine',parserVersion}`。url 是固定完整 commit 的官方 raw URL，checkedAt 是本轮读取/验证时间，不把本地导入时间伪称首次下载时间。Git blob SHA1 计算包含 `blob <bytes>\0` 头；JSON SHA 不写 htmlSha256。
+reader 也保留 `(path, {repositoryPath, commit})` 调用形式。它先验证 commit 对象存在，通过 `ls-tree` literal exact path 获取 mode/blob ID，拒绝目录和 symlink，再执行 `git show <commit>:<path>`，使用 `git hash-object --stdin` 核对 Git blob ID，同时计算 SHA-256 和 bytes。不读 mutable checkout，不使用 snapshot 或 raw 网络回退。最大单原件 128 MiB，超限明确失败。
 
-## 本轮交付
+`Provenance`：`{repository, commit, path, url, checkedAt, bytes, sha256, gitBlobSha1, sourceKind:'datamine-git', parserVersion:'datamine-git-v2', verification:'git-object-blob'}`。checkedAt 是实际读取/校验时间；不伪称下载时间。源文件缺失仅在存在的 commit 的 exact tree 路径确实不存在时返回 `code: 'SOURCE_ABSENT'`；损坏 Git 对象、缺失 commit、不安全路径、链接等分别作为错误抛出，不冒充真实缺失。
 
-- commit：`5359b9a676cdc6ac6b055a26423a4291d198210b`；版本 `2.62.0.27`。
-- 全部 26,745 文件，903,863,511 字节，逐 blob SHA1 匹配；本轮使用现有包和四份树 JSON，零网络请求。
-- version blob：`252fbbeda4b436d2b0a94e29d978b5e38adf1046`。
-- manifest：8,283,225 字节，SHA-256 `5809312f93b2ef361534fc3828e53b2928645cac7062566da502baf28c5f3214`。
-- 同 commit 再次运行实测约 0.6 秒，进入 reused-ready 分支。
-- 最小回归：`python3 scripts/check-datamine-sync.py`。覆盖 .part gzip、ready 复用时归档已删除、错误 blob、越界路径、链接、截断树、缺失离线树、manifest 篡改、工具管理归档成功后清理和 curl 代理/大小上限约束。
+历史 baseline 同样传完整 commit，从完整 Git 对象库读取；无需每个 commit 的磁盘副本。没有旧 `snapshotPath/manifest`，无需逐原件 sidecar；消费方按需保存 provenance JSON。
+
+## 迁移、探测与检查
+
+本轮只落公共 Git 实现和本地 fixture；旧适配器迁移、真实大仓库 clone 与旧资料清理由主线在资料发布完成后执行。本工具不创建旧 archive/snapshot/cache，也不提前删除旧消费者还在读取的输入。完整 clone 就绪并确认当前及历史 pin 原件可读之后，主线按本地资料生命周期清理旧压缩包、snapshots、trees/sourcecache；保留唯一完整 repository 与 current。旧 tar 检查脚本不适用于新的 CLI。
+
+2026-12-09 实际直连 `ls-remote` 探测：`gh-proxy.com` 与 `ghfast.top` 均返回 `5359b9a676cdc6ac6b055a26423a4291d198210b`，与本轮 GitHub 官方 API master 一致，官方 tree 为 `4119ac2a9e8a28024b2f1ce47f2235f0746922a8`。`github.moeyy.xyz` 28 秒超时，未重试。没有实际 clone 公共大仓库。
+
+```sh
+node --test scripts/datamine-git-sync.test.mjs
+```
+
+fixture 仅使用本地临时 Git origin，结束后清理。覆盖完整历史首次 clone、FF 更新、同 commit 无重复对象传输、先 merge 后 diff、历史 pin 读取及 blob/bytes/SHA-256、dirty/本地提交/分叉、镜像滞后、pin/tree mismatch、远端历史改写、验证失败重试、锁、浅仓库、危险配置、路径/缺失/目录/链接与代理隔离。

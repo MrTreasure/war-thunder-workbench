@@ -64,7 +64,8 @@
     "catalog:clean": "node scripts/catalog-source.mjs clean",
     "check:qmuse-runtime": "node scripts/check-qmuse-runtime.mjs current --build --assert",
     "check:gaijin": "node --test scripts/check-gaijin.mjs scripts/check-gaijin-context.mjs",
-    "check:tree-layout": "node scripts/check-tree-layout.mjs"
+    "check:tree-layout": "node scripts/check-tree-layout.mjs",
+    "check:datamine-source": "node --test scripts/datamine-git-sync.test.mjs"
   },
   "dependencies": {
     "@noble/hashes": "2.4.0",
