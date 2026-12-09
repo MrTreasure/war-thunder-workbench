@@ -388,7 +388,21 @@
       }
     ],
     "canonicalStatus": "not-structured",
-    "semantics": "Raw configuration limits and directional tables only. Unit files include non-player definitions; no claim of playable-vehicle coverage or engine interpolation."
+    "semantics": "Raw configuration limits and directional tables only. Unit files include non-player definitions; no claim of playable-vehicle coverage or engine interpolation.",
+    "publication": {
+      "status": "published",
+      "field": "Vehicle.groundFireArcs",
+      "canonical": "vehicle-details.json vehicles[id].groundFireArcs",
+      "catalogCommit": "6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75",
+      "vehicles": 1247,
+      "withBaseDirectionalLimitsTable": 795,
+      "publicSampleCountries": [
+        "china",
+        "ussr",
+        "usa"
+      ],
+      "runtimeComposition": "not-resolved"
+    }
   },
   "display": {
     "localizedNames": 698,

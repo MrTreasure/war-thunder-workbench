@@ -33,8 +33,14 @@
 
 `scripts/collect-ground-fire-arcs.mjs --repository <完整Git仓库> --commit <完整SHA> --output <候选文件>`：仅从本地固定 Git 对象批量读取，核对对象 ID、长度与 SHA-256。按现有陆战目录和有效解包预览筛选，不把内部模型自动上架。
 
-本次候选覆盖 1,247 个载具 ID，均找到源模型和显式限位；795 个包含基础配置分方向表。
+本次正式资料覆盖 1,247 个载具 ID，均找到源模型和显式限位；795 个包含基础配置分方向表。
 
 源记录并入现有 `vehicle-details.json` 的独立 `groundFireArcs` 属性。它属于既有八份维护输入的静态源资源，不随应用源码打包。生成国家包时拆到载具根字段，不混入/复制到 `wikiDetails`。沿用 CSV JS schema 4 的无损扩展能力，不发布 standalone JSON。
 
 自动更新在本地 Git 快进后重新核对射界；射界变化按普通参数累计，不冒充新增/移除/移动载具事件。本次人工补发沿用全十国镜像、公共字节校验和 expected-pointer CAS。
+
+## 已发布验证（2026-12-09）
+
+网页与小程序共用资料 commit `6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75`，游戏版本仍为 `2.62.0.27`。十国文件均已同步小程序镜像并切换共用指针；另从公开中国、苏联、美国包核对传输与 CSV 字节数/SHA-256，确认 96B、T-80UD、M18 的根字段及分段表。
+
+[小程序公开资料索引](https://assets.mrtreasure.cc/war-thunder/github/MrTreasure/oss-files/6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75/war-thunder/catalog/manifest.js)。小程序本地共享类型已同步；旧缓存需按索引哈希更新，不需要新增逐车查询。
