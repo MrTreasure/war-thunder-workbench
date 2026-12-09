@@ -10,3 +10,6 @@ dialog{position:fixed;inset:0;margin:auto;border:0;padding:0;width:min(1140px,ca
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 .photo-credit{font-size:10px;line-height:1.6;color:var(--wt-muted);margin:0 0 12px;overflow-wrap:anywhere}
+
+@media(min-width:1101px){.filters input{width:240px}.filters select{max-width:136px}}
+@media(max-width:650px){.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.search-label{grid-column:1/-1}.filters select{width:100%;max-width:none}.filters label{min-width:0}}

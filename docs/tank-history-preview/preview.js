@@ -3,6 +3,7 @@ import catalog from "history-catalog";
 const gallery = document.querySelector("#gallery");
 const search = document.querySelector("#search");
 const country = document.querySelector("#country");
+const branch = document.querySelector("#branch");
 const dialog = document.querySelector("#detail");
 const descriptions = new Map(catalog.descriptions.map((entry) => [entry.id, entry]));
 let view = "photos";
@@ -14,7 +15,7 @@ const link = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noop
 
 function render() {
   const query = normalized(search.value);
-  const rows = catalog[view].filter((entry) => (country.value === "all" || entry.country === country.value) && normalized([entry.title, entry.aliases || "", countryName(entry)].join(" ")).includes(query));
+  const rows = catalog[view].filter((entry) => (country.value === "all" || entry.country === country.value) && (branch.value === "all" || (entry.branch || "ground") === branch.value) && normalized([entry.title, entry.aliases || "", countryName(entry)].join(" ")).includes(query));
   gallery.classList.toggle("description-view", view === "descriptions");
   gallery.innerHTML = rows.map((entry) => {
     if (view === "descriptions") return `<article class="description-card"><p class="country-label">${escape(countryName(entry))}</p><h2>${escape(entry.title)}</h2><p class="summary">${escape(entry.summary)}</p>${link(entry.source, "英文介绍存档")}</article>`;
@@ -51,11 +52,12 @@ document.querySelectorAll("[data-view]").forEach((button) => button.addEventList
 }));
 search.addEventListener("input", render);
 country.addEventListener("change", render);
+branch.addEventListener("change", render);
 gallery.addEventListener("click", (event) => {
   const button = event.target.closest("[data-photo]");
   if (button) openPhoto(button.dataset.photo);
 });
-document.querySelector("#reset").addEventListener("click", () => { search.value = ""; country.value = "all"; render(); search.focus(); });
+document.querySelector("#reset").addEventListener("click", () => { search.value = ""; country.value = "all"; branch.value = "all"; render(); search.focus(); });
 document.querySelector("#close-detail").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => {
   if (event.target !== dialog) return;

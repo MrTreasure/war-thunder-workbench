@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="浏览坦克历史照片，以及旧游戏介绍整理的中文摘要。">
-  <title>坦克历史档案 · 战雷工作台</title>
+  <meta name="description" content="浏览战雷早期陆空载具的历史照片，以及旧游戏介绍整理的中文摘要。">
+  <title>载具历史档案 · 战雷工作台</title>
   <link rel="stylesheet" href="@@CSS@@">
   <script type="module" src="@@JS@@"></script>
 </head>
@@ -18,7 +18,7 @@
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
         <p class="collection-date">整理于 2026 年 12 月</p>
-        <h1 id="page-title">坦克历史档案</h1>
+        <h1 id="page-title">载具历史档案</h1>
         <p class="intro-description">从旧照片走近那些熟悉的载具。翻阅历史影像，读一段曾经出现在游戏里的介绍。</p>
         <p class="collection-size"><strong>@@PHOTO_COUNT@@</strong> 张历史照片<span aria-hidden="true">/</span><strong>@@DESCRIPTION_COUNT@@</strong> 辆中文摘要</p>
         <a class="browse-link" href="#collection">开始翻阅 <span aria-hidden="true">↓</span></a>
@@ -35,8 +35,9 @@
           <button type="button" data-view="descriptions" aria-pressed="false">载具介绍 <span>@@DESCRIPTION_COUNT@@</span></button>
         </div>
         <div class="filters">
-          <label class="search-label"><span class="sr-only">搜索载具名称</span><input id="search" type="search" placeholder="搜索载具，如：虎王、M18、IS-2" autocomplete="off"></label>
+          <label class="search-label"><span class="sr-only">搜索载具名称</span><input id="search" type="search" placeholder="搜索载具，如：虎王、Bf 109" autocomplete="off"></label>
           <label><span class="sr-only">国家</span><select id="country">@@COUNTRIES@@</select></label>
+          <label><span class="sr-only">军种</span><select id="branch"><option value="all" selected>全部军种</option><option value="ground">陆军</option><option value="aviation">空军</option></select></label>
         </div>
       </div>
       <div class="collection-caption"><p id="view-note">照片可点开放大，载具关联按原图注或家族注明。</p><p id="result-count" role="status" aria-live="polite">@@PHOTO_COUNT@@ 张照片</p></div>
@@ -48,6 +49,7 @@
       <summary>关于这批资料</summary>
       <p>英文介绍来自旧 Wiki 保存的 1.55 之前游戏内介绍，中文为本次整理的现代摘要。照片来自旧 Wiki 备份及对应来源，具体改型和照片关联精度按每项注明。</p>
       <p>这批资料尚未与早期国服客户端逐项对照；原图注中的年代与地点保留来源含义。</p>
+      <p>当前补图范围：2015—2016年前后的苏、德、美科技树，含陆军和空军。家族照片与具体改型的配图分别注明。</p>
       <a href="https://github.com/natgo/wt-wiki-scraper/tree/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground" target="_blank" rel="noopener noreferrer">旧介绍存档</a>
       <a href="https://archive.org/details/wiki-wiki.warthunder.com-20231216" target="_blank" rel="noopener noreferrer">旧 Wiki 图片备份</a>
     </details>

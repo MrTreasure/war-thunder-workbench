@@ -46,8 +46,11 @@ def main():
     parser.add_argument("--source-proof", type=Path, required=True)
     parser.add_argument("--images-from", type=Path, action="append", default=[])
     parser.add_argument("--pages-from", type=Path, action="append", default=[])
+    parser.add_argument("--max-decoded-bytes", type=int, default=1_500_000_000)
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
+    if not 64_000_000 <= args.max_decoded_bytes <= 3_000_000_000:
+        raise ValueError("Decoded source budget must be between 64MB and 3GB")
     proof = json.loads(args.source_proof.read_text())
     body = args.source.read_bytes()
     if len(body) > 64_000_000 or len(body) != proof["bytes"] or hashlib.sha256(body).hexdigest() != proof["sha256"]:
@@ -153,9 +156,11 @@ def main():
         meminfo = Path("/proc/meminfo")
         if meminfo.exists():
             available = re.search(r"^MemAvailable:\s+(\d+) kB", meminfo.read_text(), re.M)
-            if available and int(available.group(1)) * 1024 < 3_000_000_000:
+            if available and int(available.group(1)) * 1024 < max(3_000_000_000, args.max_decoded_bytes * 2):
                 raise RuntimeError("Insufficient available memory for the bounded archive window")
-        if lib.ZSTD_isError(lib.ZSTD_DCtx_setMaxWindowSize(stream, 1_500_000_000)):
+        # The installed libzstd accepts windows through 2GiB; decoded output
+        # may be larger than the frame's window and has its own byte counter.
+        if lib.ZSTD_isError(lib.ZSTD_DCtx_setMaxWindowSize(stream, min(args.max_decoded_bytes, 2_147_483_648))):
             raise RuntimeError("Cannot set bounded zstd window")
         while incoming.pos < incoming.size or remaining:
             out = OutBuffer(c.cast(buffer, c.c_void_p), len(buffer), 0)
@@ -165,7 +170,7 @@ def main():
                 raise RuntimeError("Invalid zstd stream: " + lib.ZSTD_getErrorName(remaining).decode())
             chunk = buffer.raw[:out.pos]
             decoded += len(chunk)
-            if decoded > 1_500_000_000:
+            if decoded > args.max_decoded_bytes:
                 raise RuntimeError("Decoded source exceeds bounded XML budget")
             digest.update(chunk)
             consume(chunk)

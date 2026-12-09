@@ -30,6 +30,7 @@ const put = async (path, body) => {
 const publicPhotos = [];
 for (const photo of catalog.photos) {
   if (!/^[a-z0-9_-]+\.(jpg|png)$/.test(photo.file) || !catalog.countries[photo.country]) throw Error("Invalid photograph metadata");
+  if (photo.branch && !["ground", "aviation"].includes(photo.branch)) throw Error("Invalid photograph branch");
   const body = await readFile(resolve(source, "photos", photo.file));
   const extension = extname(photo.file);
   const signatureMatches = extension === ".jpg" ? body[0] === 255 && body[1] === 216 && body[2] === 255 : body.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
@@ -39,7 +40,7 @@ for (const photo of catalog.photos) {
   const path = `assets/history-${photo.id}.${photo.sha256.slice(0, 16)}${extension}`;
   await put(path, body);
   const { id, title, country, caption, identity, articleSource, photoSource, license, credit, descriptionId } = photo;
-  publicPhotos.push({ id, title, country, caption, identity, articleSource, photoSource, license, credit, descriptionId, aliases: photo.aliases || "", src: "../" + path });
+  publicPhotos.push({ id, title, country, branch: photo.branch || "ground", caption, identity, articleSource, photoSource, license, credit, descriptionId, aliases: photo.aliases || "", src: "../" + path });
 }
 const payload = { title: catalog.title, countries: catalog.countries, descriptions: catalog.descriptions, photos: publicPhotos };
 const javascript = await build({ entryPoints: [resolve(source, "preview.js")], outfile: "history.js", bundle: true, minify: true, format: "esm", platform: "browser", target: "es2022", write: false, legalComments: "none", plugins: [{ name: "reviewed-history-catalog", setup(plugin) { plugin.onResolve({ filter: /^history-catalog$/ }, () => ({ path: "catalog", namespace: "history" })); plugin.onLoad({ filter: /.*/, namespace: "history" }, () => ({ contents: JSON.stringify(payload), loader: "json" })); } }] });
