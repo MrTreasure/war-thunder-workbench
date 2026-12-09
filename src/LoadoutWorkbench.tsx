@@ -1495,7 +1495,11 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
                   )}
                   <details className="wt-mount-weapon-more">
                     <summary>详细参数与来源</summary>
-                    <LoadoutWeaponDetails option={option} />
+                    <LoadoutWeaponDetails
+                      option={option}
+                      vehicleId={data.vehicleId}
+                      sourceHash={loadoutRevision(data)}
+                    />
                   </details>
                 </article>
               );

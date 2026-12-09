@@ -43,7 +43,7 @@
     "build:heybox-preview": "node scripts/build-heybox-static-preview.mjs",
     "refresh:wallpapers": "node scripts/collect-wallpapers.mjs",
     "check:map-routes": "node --experimental-strip-types scripts/check-map-recommendations.mjs",
-    "check:loadouts": "node --experimental-strip-types scripts/check-loadouts.mjs && node --experimental-strip-types --test scripts/check-hover-intent.mjs",
+    "check:loadouts": "node --experimental-strip-types scripts/check-loadouts.mjs && node --experimental-strip-types scripts/check-loadout-equipment.mjs && node --experimental-strip-types --test scripts/check-hover-intent.mjs",
     "check:video-library": "node --experimental-strip-types scripts/check-video-analysis-library.mjs",
     "check:app-update": "node --experimental-strip-types scripts/check-app-update.mjs",
     "check:comparison-purpose": "node --experimental-strip-types scripts/check-comparison-purpose.mjs",

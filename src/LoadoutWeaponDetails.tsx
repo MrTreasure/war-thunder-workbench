@@ -1,6 +1,7 @@
 import type { WikiLoadoutOption } from "./models";
 import { loadoutParameterValue } from "./loadout-presentation";
 import { missileBrief } from "./loadout-weapon-details";
+import { loadoutEquipmentEntry, loadoutEquipmentParameters } from "./loadout-equipment";
 export function LoadoutWeaponBrief({ option }: { option: WikiLoadoutOption }) {
   const fields = missileBrief(option.parameters);
   return (
@@ -16,21 +17,42 @@ export function LoadoutWeaponBrief({ option }: { option: WikiLoadoutOption }) {
 }
 export function LoadoutWeaponDetails({
   option,
+  vehicleId = "",
+  sourceHash = "",
 }: {
   option: Pick<WikiLoadoutOption, "name" | "parameters" | "source">;
+  vehicleId?: string;
+  sourceHash?: string;
 }) {
+  const supplemental = loadoutEquipmentParameters(
+    vehicleId,
+    option.name,
+    sourceHash,
+    option.parameters,
+  );
+  const fields = [...option.parameters, ...supplemental];
+  const entry = loadoutEquipmentEntry(vehicleId, option.name, sourceHash);
   return (
     <>
       <p className="wt-mount-source-name">来源名称：{option.name}</p>
       <dl className="wt-mount-weapon-parameters" aria-label="完整武器参数">
-        {option.parameters.map((parameter) => (
+        {fields.map((parameter) => (
           <div key={parameter.id}>
             <dt>{parameter.label}</dt>
             <dd>{loadoutParameterValue(parameter.value)}</dd>
           </div>
         ))}
       </dl>
-      {!option.parameters.length && <p>来源未提供详细武器参数。</p>}
+      {!fields.length && <p>来源未提供详细武器参数。</p>}
+      {entry && (
+        <a
+          href={`https://github.com/gszabi99/War-Thunder-Datamine/blob/${entry.commit}/${entry.sourcePath}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          查看游戏配置 ↗
+        </a>
+      )}
       {option.source && (
         <a href={option.source} target="_blank" rel="noopener noreferrer">
           查看官方 Wiki 来源 ↗

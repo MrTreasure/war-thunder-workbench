@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { WikiLoadouts, WikiLoadoutOption } from "./models";
 import type { Mount } from "./loadouts";
-import { optionKey, stationLoadoutOptions } from "./loadouts";
+import { optionKey, stationLoadoutOptions, loadoutRevision } from "./loadouts";
 import { loadoutWeaponName } from "./loadout-presentation";
 import { GameTip } from "./components/GameTip";
 import { GameIcon } from "./components/GameIcon";
@@ -96,7 +96,11 @@ export function LoadoutStationBoard({
                       ? "挂载重量未知"
                       : `${mounted.weightKg.toLocaleString()} 千克`}
                   </p>
-                  <LoadoutWeaponDetails option={mounted} />
+                  <LoadoutWeaponDetails
+                    option={mounted}
+                    vehicleId={data.vehicleId}
+                    sourceHash={loadoutRevision(data)}
+                  />
                 </GameTip>
               ) : (
                 <button
