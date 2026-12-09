@@ -4,11 +4,11 @@
     "usa": {
       "key": "country-usa",
       "format": "csv-js-v1",
-      "file": "country-usa.eba8104c9221cbe6.js",
-      "sha256": "9ce59dbfcbd15809d3711831fea1586a362f40e116cc2738d46205b5ace2ac96",
-      "bytes": 3564549,
-      "transportSha256": "eba8104c9221cbe69cff25808d7787807892fe87a25d49f4054fa4cfdbfc8018",
-      "transportBytes": 3630257,
+      "file": "country-usa.16780f7b39f9db3e.js",
+      "sha256": "38f05826766c88c1c3a10e977ed468dafe2d39b444ea98a4fd74585fc0ca0ab8",
+      "bytes": 3647709,
+      "transportSha256": "16780f7b39f9db3e341f84e6502f5ebda4f4608f67e7d1c48e9a4217596781cb",
+      "transportBytes": 3715014,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -33,18 +33,18 @@
         }
       },
       "remote": {
-        "commit": "6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75",
-        "path": "war-thunder/catalog/countries/country-usa.eba8104c9221cbe6.js"
+        "commit": "222a1b1875b1d1f4b247882314c1d3064edde8c2",
+        "path": "war-thunder/catalog/countries/country-usa.16780f7b39f9db3e.js"
       }
     },
     "germany": {
       "key": "country-germany",
       "format": "csv-js-v1",
-      "file": "country-germany.a4cb2c78e7cb5e8b.js",
-      "sha256": "4e2ce1fe74d3f1ed8c14ec5d07294b19d9bc0779f1b0e39171e1b59b8d89eda6",
-      "bytes": 3361048,
-      "transportSha256": "a4cb2c78e7cb5e8bca628050b49132fb7faab9ab30eb239bf360dfbed75a9874",
-      "transportBytes": 3423390,
+      "file": "country-germany.b5d86ca2d9d44364.js",
+      "sha256": "174650b52fc8bd801639a0fd33349468f9e4ee344492c24f5bb919709ef35699",
+      "bytes": 3420176,
+      "transportSha256": "b5d86ca2d9d44364f417b9ac033307a904a2b1b47fa5c2cb582db4f7ed0f71a7",
+      "transportBytes": 3483865,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -69,18 +69,18 @@
         }
       },
       "remote": {
-        "commit": "6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75",
-        "path": "war-thunder/catalog/countries/country-germany.a4cb2c78e7cb5e8b.js"
+        "commit": "222a1b1875b1d1f4b247882314c1d3064edde8c2",
+        "path": "war-thunder/catalog/countries/country-germany.b5d86ca2d9d44364.js"
       }
     },
     "ussr": {
       "key": "country-ussr",
       "format": "csv-js-v1",
-      "file": "country-ussr.6a8dc4ab29275d78.js",
-      "sha256": "d16db1d4f7ce3ae98a215be13dcb830c9ed78642aaf6da3badc6188beb5bbc86",
-      "bytes": 3623504,
-      "transportSha256": "6a8dc4ab29275d78d4b5e648ce19f5b917e344bdacc046ab7d9db130535e806d",
-      "transportBytes": 3690364,
+      "file": "country-ussr.46d182f214da5b85.js",
+      "sha256": "67a6ad62b686ab242cd9ded1dca7776ead770e643c0edcfdd57a43e2685cf75a",
+      "bytes": 3658615,
+      "transportSha256": "46d182f214da5b85e1b41f54e5072875b5b9fafaa255b605eaced642158a8d72",
+      "transportBytes": 3726435,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -105,18 +105,18 @@
         }
       },
       "remote": {
-        "commit": "6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75",
-        "path": "war-thunder/catalog/countries/country-ussr.6a8dc4ab29275d78.js"
+        "commit": "222a1b1875b1d1f4b247882314c1d3064edde8c2",
+        "path": "war-thunder/catalog/countries/country-ussr.46d182f214da5b85.js"
       }
     },
     "britain": {
       "key": "country-britain",
       "format": "csv-js-v1",
-      "file": "country-britain.3517e72c9ddfdfe2.js",
-      "sha256": "cac92ce8c7d1ba1878bc28fd1d3999bdfe37ef4998b1c30433e32db30cd7ccb4",
-      "bytes": 3183727,
-      "transportSha256": "3517e72c9ddfdfe200374286d2de8ca49de25c7ee9f19a6c4b5af9dfbb0745ae",
-      "transportBytes": 3242617,
+      "file": "country-britain.0b974a2cbda7a2d4.js",
+      "sha256": "fd032da303f8f4b85505a8f7eda44f1a2b881dc9b956e6be0a80099682b39a96",
+      "bytes": 3224494,
+      "transportSha256": "0b974a2cbda7a2d46915427a65d3cf069ae7669b886f12f4f16c013d35cbef47",
+      "transportBytes": 3284268,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -141,18 +141,18 @@
         }
       },
       "remote": {
-        "commit": "6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75",
-        "path": "war-thunder/catalog/countries/country-britain.3517e72c9ddfdfe2.js"
+        "commit": "222a1b1875b1d1f4b247882314c1d3064edde8c2",
+        "path": "war-thunder/catalog/countries/country-britain.0b974a2cbda7a2d4.js"
       }
     },
     "japan": {
       "key": "country-japan",
       "format": "csv-js-v1",
-      "file": "country-japan.24806a827e023e5c.js",
-      "sha256": "0f2738e83556e0372862bb248b9dbf2a06de47c54e8669d57f74f38f9e45ad25",
-      "bytes": 2398312,
-      "transportSha256": "24806a827e023e5c01b22417dece257d91817cfe1ab19ceea9f87baa612d76c6",
-      "transportBytes": 2443637,
+      "file": "country-japan.abf75c01bb17b3d1.js",
+      "sha256": "683705aa664330081263da5235a162b1708d0cac1eefe9f64afa2072bd140861",
+      "bytes": 2434336,
+      "transportSha256": "abf75c01bb17b3d196ad6596e341c2bbbbb315249455e91c9d7657577b10c349",
+      "transportBytes": 2480727,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -177,18 +177,18 @@
         }
       },
       "remote": {
-        "commit": "6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75",
-        "path": "war-thunder/catalog/countries/country-japan.24806a827e023e5c.js"
+        "commit": "222a1b1875b1d1f4b247882314c1d3064edde8c2",
+        "path": "war-thunder/catalog/countries/country-japan.abf75c01bb17b3d1.js"
       }
     },
     "china": {
       "key": "country-china",
       "format": "csv-js-v1",
-      "file": "country-china.5065d4aa13b5732d.js",
-      "sha256": "707060b7ec5dcfda080d11c2513590a78d456e9db5728c80021c115eb00a063f",
-      "bytes": 1840417,
-      "transportSha256": "5065d4aa13b5732dc079728c9ced3d499f63101d0dc6d46564ffd0747979b3fa",
-      "transportBytes": 1879429,
+      "file": "country-china.055920d427bf385b.js",
+      "sha256": "850342725478f9da5aed4f7228ba84a5c3d87f73e80cab4eccff823c87bd99d7",
+      "bytes": 1859873,
+      "transportSha256": "055920d427bf385b0255dab5d4d66fb407dcba6055adcf12047bef4ed4a33f6a",
+      "transportBytes": 1899185,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -213,18 +213,18 @@
         }
       },
       "remote": {
-        "commit": "6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75",
-        "path": "war-thunder/catalog/countries/country-china.5065d4aa13b5732d.js"
+        "commit": "222a1b1875b1d1f4b247882314c1d3064edde8c2",
+        "path": "war-thunder/catalog/countries/country-china.055920d427bf385b.js"
       }
     },
     "italy": {
       "key": "country-italy",
       "format": "csv-js-v1",
-      "file": "country-italy.2cdce192c8ab0250.js",
-      "sha256": "83eb4016298f3f1f3ed82574f46d1ae2128c6e8fd61433a46d7830e7dfe71cd8",
-      "bytes": 2416173,
-      "transportSha256": "2cdce192c8ab025096a3ec15caccd54e2fd1c69fcfd2a0b1f22612dffa1b1123",
-      "transportBytes": 2461826,
+      "file": "country-italy.1560a0db547684e7.js",
+      "sha256": "14958b341549ff8f400df7bc71e83df97e60113f540ace816641e53e73da9a74",
+      "bytes": 2416333,
+      "transportSha256": "1560a0db547684e7983a56dfbaee7ad85f5f0ce80d10c07d318f4a20a8b13cf9",
+      "transportBytes": 2461990,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -249,18 +249,18 @@
         }
       },
       "remote": {
-        "commit": "6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75",
-        "path": "war-thunder/catalog/countries/country-italy.2cdce192c8ab0250.js"
+        "commit": "222a1b1875b1d1f4b247882314c1d3064edde8c2",
+        "path": "war-thunder/catalog/countries/country-italy.1560a0db547684e7.js"
       }
     },
     "france": {
       "key": "country-france",
       "format": "csv-js-v1",
-      "file": "country-france.23371b7db02a01ff.js",
-      "sha256": "7369c6ecb8fe8d27d89223639f3ae1510ecff0ad2cafb279ea68ae7be034b3ee",
-      "bytes": 2377006,
-      "transportSha256": "23371b7db02a01ff0105889dc42c21ee9d191187fc852db4b22af929e566ff38",
-      "transportBytes": 2422356,
+      "file": "country-france.c0dc143f4e9912dc.js",
+      "sha256": "f56b0cf6670f07d049232c675411bc332323675b08f224f76535eeef9a82ec83",
+      "bytes": 2379726,
+      "transportSha256": "c0dc143f4e9912dc72174be4a084c50bfe72dda64a76cbad680f1056308ce995",
+      "transportBytes": 2425154,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -285,18 +285,18 @@
         }
       },
       "remote": {
-        "commit": "6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75",
-        "path": "war-thunder/catalog/countries/country-france.23371b7db02a01ff.js"
+        "commit": "222a1b1875b1d1f4b247882314c1d3064edde8c2",
+        "path": "war-thunder/catalog/countries/country-france.c0dc143f4e9912dc.js"
       }
     },
     "sweden": {
       "key": "country-sweden",
       "format": "csv-js-v1",
-      "file": "country-sweden.a254432999615f42.js",
-      "sha256": "5e7184d36c999c0c917e19f464ffb03de99d71268e583f2409b357231c5af33d",
-      "bytes": 1572735,
-      "transportSha256": "a254432999615f427d2138bb806c4651d71fdffdff65dcb41f34aa128d544559",
-      "transportBytes": 1606627,
+      "file": "country-sweden.a09ddb5381e2c6ae.js",
+      "sha256": "d0dd4be1606116f55ab0a4350d2f857093946a5afd4d100407fa449d984811b0",
+      "bytes": 1572892,
+      "transportSha256": "a09ddb5381e2c6ae5b056914a922fbd879d055d0504fadfdafb430e4c6cad2e7",
+      "transportBytes": 1606788,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -321,18 +321,18 @@
         }
       },
       "remote": {
-        "commit": "6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75",
-        "path": "war-thunder/catalog/countries/country-sweden.a254432999615f42.js"
+        "commit": "222a1b1875b1d1f4b247882314c1d3064edde8c2",
+        "path": "war-thunder/catalog/countries/country-sweden.a09ddb5381e2c6ae.js"
       }
     },
     "israel": {
       "key": "country-israel",
       "format": "csv-js-v1",
-      "file": "country-israel.34a8c6b6530577d4.js",
-      "sha256": "ba01d5472fdd911f476d2f3d8f25cf43046125da1803a5762b65bed670d72caa",
-      "bytes": 1279173,
-      "transportSha256": "34a8c6b6530577d403bd66935c7169f56f691d3c5758ec3eb7ed1d24f7945199",
-      "transportBytes": 1304946,
+      "file": "country-israel.e90df18e48210e18.js",
+      "sha256": "b932366a2c1cbd48648274775ed87b75faf38e7a92c2b36fae102ff86ad2a5fb",
+      "bytes": 1361953,
+      "transportSha256": "e90df18e48210e18b32a53c7c396cafd5a0e4700c0bc6f8cce13e627d9718d5a",
+      "transportBytes": 1390074,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -357,8 +357,8 @@
         }
       },
       "remote": {
-        "commit": "6e1ecc4fe09ed018003f02c1b7cfb02d6ea51f75",
-        "path": "war-thunder/catalog/countries/country-israel.34a8c6b6530577d4.js"
+        "commit": "222a1b1875b1d1f4b247882314c1d3064edde8c2",
+        "path": "war-thunder/catalog/countries/country-israel.e90df18e48210e18.js"
       }
     }
   }

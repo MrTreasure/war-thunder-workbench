@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "01a39977b0f026937cca8dedb3a983c45a3b89b1",
-  "sha256": "454fa29c51a20dda0dc67f9425108d56de11fc1d2301eb8a3afbfcf826d5958d",
-  "bytes": 6437771,
-  "path": "catalog-build/v1/catalog-build.454fa29c51a20dda.js",
+  "sourceCommit": "3fdf2ab42eb328df8f20a6b1d8b585eb165694f7",
+  "sha256": "ca65a40a19c6a84ef866da2c93a88247e8d282f7eeec080416c00fca460deb1c",
+  "bytes": 6541211,
+  "path": "catalog-build/v1/catalog-build.ca65a40a19c6a84e.js",
   "files": {
     "trees.json": {
-      "bytes": 4635562,
-      "sha256": "ec643d297a419f67cec21fdd8d7515162b95a910acbaeb03d48080bd070f707e"
+      "bytes": 6486686,
+      "sha256": "323b95d726adb6ac80042dac92d92dbfde448e0524fb94e33012288ea0eb0f3d"
     },
     "research.json": {
       "bytes": 483030,
@@ -18,8 +18,8 @@
       "sha256": "044f014c15708f8d84b67772e93c0d38d0749c758f492b96b16bc01c9dd62e46"
     },
     "localization.json": {
-      "bytes": 2819260,
-      "sha256": "33ad6c82c4bce12c87438694e1aeff938843474cd39f340de7ee9c2ea263327b"
+      "bytes": 2994311,
+      "sha256": "a7981d484cb3c4a995e8c67ececa4804b6c90d603aa11c01a0551be4b83ec227"
     },
     "modifications.json": {
       "bytes": 4280214,
@@ -34,8 +34,8 @@
       "sha256": "f44c5ac29c1d452f9355934c663dde5f84d9f90b62c7c776750607b2ebca8217"
     },
     "vehicle-details.json": {
-      "bytes": 48649865,
-      "sha256": "f525e12d147371e387454436e66befcbfbf31e01a5b9ef564be077944ebbfb6f"
+      "bytes": 48651167,
+      "sha256": "e6a8d78e9acd3751f926ec8a4394f3bd9e89193ecbd46e8501e275578e94a4ac"
     }
   }
 }
