@@ -37,7 +37,7 @@ function openPhoto(id) {
   document.querySelector("#detail-title").textContent = photo.title;
   document.querySelector("#detail-caption").textContent = photo.caption;
   const summary = descriptions.get(photo.descriptionId)?.summary;
-  document.querySelector("#detail-summary").textContent = summary || "本项已收录历史照片。与具体型号对应的旧游戏介绍仍待补齐。";
+  document.querySelector("#detail-summary").textContent = summary || "本图暂按家族或来源标注展示；可在「载具介绍」中查阅已收录的中文摘要。";
   document.querySelector("#detail-identity").textContent = photo.identity;
   document.querySelector("#detail-credit").textContent = photo.credit || `图片来源标记：${photo.license}`;
   document.querySelector("#detail-links").innerHTML = [link(photo.src, "查看原尺寸"), link(photo.articleSource, "载具资料来源"), link(photo.photoSource, "照片来源")].join("");

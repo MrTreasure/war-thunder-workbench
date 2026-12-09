@@ -497,6 +497,166 @@
   ],
   "photos": [
     {
+      "id": "marder-iii-north-africa-1943",
+      "title": "黄鼠狼 III",
+      "country": "germany",
+      "caption": "原图注：1943年在北非被盟军缴获的黄鼠狼III。",
+      "identity": "原俄文Wiki《Marder III》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/Marder%2520III.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "marder-iii-north-africa-1943.jpg",
+      "sha256": "d05a688aa799a337d16672b56591f3fad400282be87805c369c75cd7b260dbda",
+      "bytes": 122121,
+      "descriptionId": "a1e106051f87",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "Marder III",
+        "revisionId": "98395",
+        "revisionTimestamp": "2023-09-22T16:02:44Z",
+        "matchingLines": [
+          " Файл:Marder III in North Africa2 1943 для статьи.jpg|Marder III захваченный войсками союзников в Северной Африке в 1943 году",
+          " Файл:Marder III in North Africa2 1943 для статьи.jpg|Marder III захваченный войсками союзников в Северной Африке в 1943 году"
+        ],
+        "containingArticleVehicleCode": "germ_pzkpfw_38t_Marder_III"
+      },
+      "aliases": "Marder III "
+    },
+    {
+      "id": "jagdpanzer-38t-bmm-assembly",
+      "title": "追猎者 Jagdpanzer 38(t)",
+      "country": "germany",
+      "caption": "原图注：捷克斯洛伐克BMM工厂中的追猎者装配场景。",
+      "identity": "原俄文Wiki《Jagdpanzer 38(t)》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/Jagdpanzer%252038%28t%29.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "jagdpanzer-38t-bmm-assembly.jpg",
+      "sha256": "7d02f97986da0db35a4e9a3e248711151cb1c74f71066e8c9bb65cb4ec3333ad",
+      "bytes": 64987,
+      "descriptionId": "ac8db70f9649",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "Jagdpanzer 38(t)",
+        "revisionId": "101817",
+        "revisionTimestamp": "2023-12-11T18:09:44Z",
+        "matchingLines": [
+          "Файл:Сборка Jagdpanzer 38(t) на заводах BMM в Чехословакии.jpg|Сборка Jagdpanzer 38(t) на заводах BMM в Чехословакии",
+          "Файл:Сборка Jagdpanzer 38(t) на заводах BMM в Чехословакии.jpg|Сборка Jagdpanzer 38(t) на заводах BMM в Чехословакии"
+        ],
+        "containingArticleVehicleCode": "germ_jgdpz_38t"
+      },
+      "aliases": "Jagdpanzer 38(t) 追猎者"
+    },
+    {
+      "id": "panzer-iii-j-inspection",
+      "title": "三号 J 型",
+      "country": "germany",
+      "caption": "原图注：士兵检查一辆被击毁的三号J型坦克。",
+      "identity": "原俄文Wiki《Pz.III J》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "panzer-iii-j-inspection.jpg",
+      "sha256": "03d0a3627ae3db7d5d59d316021cbdca9ebaca8fd50dd09183ca71e6be8a0e8e",
+      "bytes": 125668,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "Pz.III J",
+        "revisionId": "96301",
+        "revisionTimestamp": "2023-07-23T14:26:52Z",
+        "matchingLines": [
+          "Файл:Солдаты осматривают Pz III J.jpg|Солдаты осматривают подбитый Pz III Ausf. J",
+          "Файл:Солдаты осматривают Pz III J.jpg|Солдаты осматривают подбитый Pz III Ausf. J"
+        ],
+        "containingArticleVehicleCode": "germ_pzkpfw_III_ausf_J_L42"
+      },
+      "aliases": "Pz.III J "
+    },
+    {
+      "id": "panzer-iv-h-history-2",
+      "title": "四号 H 型",
+      "country": "germany",
+      "caption": "四号H型文章的历史影像。",
+      "identity": "原俄文Wiki《Pz.IV H》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/Pz.IV%2520H.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "panzer-iv-h-history-2.jpg",
+      "sha256": "941914f465f0cb506e05799fb62da471e8e44ce2faeb37ea49f04761d9f3ddae",
+      "bytes": 146283,
+      "descriptionId": "ca97b66808c2",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "Pz.IV H",
+        "revisionId": "100026",
+        "revisionTimestamp": "2023-11-05T00:46:43Z",
+        "matchingLines": [
+          "[[Файл:Pz.IV.H. Историческая справка № 2.jpg|300px|мини|справа]]"
+        ],
+        "containingArticleVehicleCode": "germ_pzkpfw_IV_ausf_H"
+      },
+      "aliases": "Pz.IV H 四号 Pz4"
+    },
+    {
+      "id": "stug-iii-a-german-assault-gun",
+      "title": "三号突击炮 A 型",
+      "country": "germany",
+      "caption": "原图注：三号突击炮A型乘员站在自己的车辆旁。",
+      "identity": "原俄文Wiki《StuG III A》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/StuG%2520III%2520A.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "stug-iii-a-german-assault-gun.jpg",
+      "sha256": "bda57b18bcfd8fd9bba568196d4dfe253a117f7f7ee40e39325eb42501ce4cd8",
+      "bytes": 120428,
+      "descriptionId": "8e73ce9bfc73",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "StuG III A",
+        "revisionId": "98080",
+        "revisionTimestamp": "2023-09-20T08:39:35Z",
+        "matchingLines": [
+          "Файл:German assault gun StuG III Ausf A.jpg|Боевой экипаж StuG III Ausf. A рядом со своей машиной [https://www.worldwarphotos.info/gallery/germany/tanks-2-3/stug_iii/german-assault-gun-stug-iii-ausf-a/ [источник<nowiki>]</nowiki>]",
+          "Файл:German assault gun StuG III Ausf A.jpg|Боевой экипаж StuG III Ausf. A рядом со своей машиной [https://www.worldwarphotos.info/gallery/germany/tanks-2-3/stug_iii/german-assault-gun-stug-iii-ausf-a/ [источник<nowiki>]</nowiki>]"
+        ],
+        "containingArticleVehicleCode": "germ_stug_III_ausf_A"
+      },
+      "aliases": "StuG III A 三号突击炮 三突"
+    },
+    {
+      "id": "german-m47-exercise",
+      "title": "德军 M47（演习照片）",
+      "country": "germany",
+      "caption": "来源文件标注：1960年联邦德国陆军演习中的KPz M47。",
+      "identity": "图见M47条目画廊，文件标注为德军M47；只作家族照片，不认定具体改型、单位或年份。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "german-m47-exercise.jpg",
+      "sha256": "81e1474c6bbddb1938767f02367060d0ef637ab64ec161b548bdb638d675b544",
+      "bytes": 721218,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "M47",
+        "revisionId": "69962",
+        "revisionTimestamp": "2021-09-15T12:48:10Z",
+        "containingArticleVehicleCode": "us_m47_patton_II",
+        "matchingLines": [
+          "Файл:KPz M47 на учениях Бундесвера, 1960 год.jpg|"
+        ]
+      },
+      "aliases": "KPz M47 Patton 巴顿 德军"
+    },
+    {
       "id": "tiger-i-1942",
       "title": "虎 I（家族照片）",
       "country": "germany",
@@ -614,6 +774,236 @@
       "descriptionId": null,
       "articleReferenceVerified": false,
       "aliases": "三号突击炮 三突"
+    },
+    {
+      "id": "bt-5-history",
+      "title": "BT-5",
+      "country": "ussr",
+      "caption": "新造的BT-5抵达部队。",
+      "identity": "原俄文Wiki《БТ-5》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/BT-5.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "bt-5-history.jpg",
+      "sha256": "eee80eb78e003499ec3cdf5bf486dd340958cea1d1bad22f0facfabb8c5629ff",
+      "bytes": 227542,
+      "descriptionId": "1d9eecc203d0",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "БТ-5",
+        "revisionId": "93455",
+        "revisionTimestamp": "2023-05-07T07:43:27Z",
+        "matchingLines": [
+          "[[Файл:БТ-5 фотогалерея 1.jpg|thumb|300px|right|Новые БТ-5 прибывшие в войска]]"
+        ],
+        "containingArticleVehicleCode": "ussr_bt_5"
+      },
+      "aliases": "BT5 "
+    },
+    {
+      "id": "bt-7-history",
+      "title": "BT-7",
+      "country": "ussr",
+      "caption": "BT-7的历史照片。",
+      "identity": "原俄文Wiki《БТ-7》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/BT-7.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "bt-7-history.jpg",
+      "sha256": "cfe787a31113201893cbfa6c88c627f7078dd565e3c6f3368acba3597b15df3f",
+      "bytes": 23818,
+      "descriptionId": "6fe7215732da",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "БТ-7",
+        "revisionId": "93456",
+        "revisionTimestamp": "2023-05-07T07:45:45Z",
+        "matchingLines": [
+          "Файл:БТ-7 (Gallery1).jpg|",
+          "Файл:БТ-7 (Gallery1).jpg|"
+        ],
+        "containingArticleVehicleCode": "ussr_bt_7_1937"
+      },
+      "aliases": "BT7 "
+    },
+    {
+      "id": "t-26-history",
+      "title": "T-26（锥形炮塔）",
+      "country": "ussr",
+      "caption": "原图注：1940年芬兰，装锥形炮塔的T-26坦克纵队。",
+      "identity": "原俄文Wiki《Т-26》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/T-26.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "t-26-history.png",
+      "sha256": "e7d296e179e3adfe3087e931a066060578081a8c5a2ea045a04bdfb755721f6c",
+      "bytes": 415270,
+      "descriptionId": "75ca3cd1a1c3",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "Т-26",
+        "revisionId": "99660",
+        "revisionTimestamp": "2023-10-31T16:26:21Z",
+        "matchingLines": [
+          "[[Файл:Т-26 историческая справка.png|мини|Советские легкие танки Т-26 с коническими башнями в составе танковой колонны, Финляндия, 1940 год]]"
+        ],
+        "containingArticleVehicleCode": "ussr_t_26_1940"
+      },
+      "aliases": "T26 "
+    },
+    {
+      "id": "t-35-ford-1936",
+      "title": "T-35",
+      "country": "ussr",
+      "caption": "原图注：编号0183-5的T-35涉水，1936年6月。",
+      "identity": "原俄文Wiki《Т-35》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/T-35.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "t-35-ford-1936.jpg",
+      "sha256": "7be5e243a71d305f0a71551a6209a01c10aab3ca0ff43c3b8f4a314a2c15f94d",
+      "bytes": 106060,
+      "descriptionId": "d26052697e8d",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "Т-35",
+        "revisionId": "97820",
+        "revisionTimestamp": "2023-09-13T08:41:40Z",
+        "matchingLines": [
+          "Файл:Т35 Танк Т-35 (No 0183-5) преодолевает брод. Июнь 1936 года.jpg|Танк Т-35 (№0183-5) преодолевает брод. Июнь 1936 года",
+          "Файл:Т35 Танк Т-35 (No 0183-5) преодолевает брод. Июнь 1936 года.jpg|Танк Т-35 (№0183-5) преодолевает брод. Июнь 1936 года"
+        ],
+        "containingArticleVehicleCode": "ussr_t_35"
+      },
+      "aliases": "T35 "
+    },
+    {
+      "id": "is-1-series",
+      "title": "IS-1（家族照片）",
+      "country": "ussr",
+      "caption": "来源文件标为量产IS-1重型坦克。",
+      "identity": "仅有旧Wiki文件记录；家族身份来自来源标注，尚未确认具体改型。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "is-1-series.jpg",
+      "sha256": "4b109184bad8364007c6b9eae96d60072213bda46e383397f85e34f09ab6a262",
+      "bytes": 174661,
+      "descriptionId": null,
+      "articleReferenceVerified": false,
+      "sourceReference": null,
+      "aliases": "IS1 "
+    },
+    {
+      "id": "is-3-parade",
+      "title": "IS-3",
+      "country": "ussr",
+      "caption": "原图注：IS-3参加1945年9月7日的阅兵。",
+      "identity": "原俄文Wiki《ИС-3》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/IS-3.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "is-3-parade.jpg",
+      "sha256": "8e6328811c1e85119104120fb87261282c0cfd88b955e112ec0d7889ef94ab13",
+      "bytes": 78778,
+      "descriptionId": "dc2b376a1f1d",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "ИС-3",
+        "revisionId": "101922",
+        "revisionTimestamp": "2023-12-14T08:22:43Z",
+        "matchingLines": [
+          "Файл:ИС-3 на параде Победы.jpg|ИС-3 на параде 7 сентября 1945 года",
+          "Файл:ИС-3 на параде Победы.jpg|ИС-3 на параде 7 сентября 1945 года"
+        ],
+        "containingArticleVehicleCode": "ussr_is_3"
+      },
+      "aliases": "IS3 斯大林 IS"
+    },
+    {
+      "id": "su-85-history",
+      "title": "SU-85",
+      "country": "ussr",
+      "caption": "原图注：乌拉尔重型机器制造厂车间中的SU-85。",
+      "identity": "原俄文Wiki《СУ-85》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/SU-85.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "su-85-history.jpg",
+      "sha256": "c1a20882508618091cc721856c032487c40be227c56568cea5c221bb727db662",
+      "bytes": 162505,
+      "descriptionId": "a0e2f33dc454",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "СУ-85",
+        "revisionId": "99271",
+        "revisionTimestamp": "2023-10-20T06:52:18Z",
+        "matchingLines": [
+          "[[Файл:СУ-85. Историческая справка № 1.jpg|300px|мини|справа|СУ-85 в цеху Уралмашзавода]]"
+        ],
+        "containingArticleVehicleCode": "ussr_su_85_1943"
+      },
+      "aliases": "SU85 苏式自行火炮"
+    },
+    {
+      "id": "su-100-history",
+      "title": "SU-100",
+      "country": "ussr",
+      "caption": "原图注：运往前线前，停放在乌拉尔厂院内的SU-100。",
+      "identity": "原俄文Wiki《СУ-100》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/SU-100.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "su-100-history.jpg",
+      "sha256": "104ebe43b3557504f221b0cea4329f1559d052dcfcb8a9937fb19991284c8449",
+      "bytes": 200028,
+      "descriptionId": "2c68a6fe7c2d",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "СУ-100",
+        "revisionId": "60396",
+        "revisionTimestamp": "2021-02-27T09:33:19Z",
+        "matchingLines": [
+          "[[Файл:СУ-100. Историческая справка № 1.jpg|300px|мини|САУ СУ-100 во дворе завода «Уралмаш» перед отправкой на фронт]]"
+        ],
+        "containingArticleVehicleCode": "ussr_su_100_1945"
+      },
+      "aliases": "SU100 苏式自行火炮"
+    },
+    {
+      "id": "su-152-history",
+      "title": "SU-152",
+      "country": "ussr",
+      "caption": "SU-152自行火炮的历史照片。",
+      "identity": "原俄文Wiki《СУ-152》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/SU-152.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "su-152-history.jpg",
+      "sha256": "2cd842dfa14c6daf6f9343b5f27647600524b05963791f83389bf715c70f595b",
+      "bytes": 282426,
+      "descriptionId": "02ddca01e2ba",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "СУ-152",
+        "revisionId": "101128",
+        "revisionTimestamp": "2023-11-26T00:22:35Z",
+        "matchingLines": [
+          "Файл:СУ-152 ист 1.jpg|",
+          "Файл:СУ-152 ист 1.jpg|"
+        ],
+        "containingArticleVehicleCode": "ussr_su_152"
+      },
+      "aliases": "SU152 苏式自行火炮"
     },
     {
       "id": "is-2-history",
@@ -750,6 +1140,113 @@
       "descriptionId": "bb2af64978e2",
       "articleReferenceVerified": true,
       "aliases": ""
+    },
+    {
+      "id": "m60-1963",
+      "title": "M60",
+      "country": "usa",
+      "caption": "原图注：1963年，阿伯丁试验场的M60。",
+      "identity": "原俄文Wiki《M60》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/M60.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "m60-1963.jpg",
+      "sha256": "cd2ae4dc488c7d29ef8465b1391cf68ca1313dded2b4a09dd707d59fd2612125",
+      "bytes": 127334,
+      "descriptionId": "4b435cec00d6",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "M60",
+        "revisionId": "90177",
+        "revisionTimestamp": "2023-03-01T13:24:57Z",
+        "matchingLines": [
+          "[[Файл:M60 1963.jpg|мини|М60 на Абердинском полигоне, 1963 год]]"
+        ],
+        "containingArticleVehicleCode": "us_m60"
+      },
+      "aliases": "M60 巴顿"
+    },
+    {
+      "id": "m3a1-usmc-media-1",
+      "title": "M3A1 斯图亚特",
+      "country": "usa",
+      "caption": "旧Wiki M3A1（USMC）文章收录的影像。",
+      "identity": "原俄文Wiki《M3A1 (USMC)》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "m3a1-usmc-media-1.jpg",
+      "sha256": "1adb2bb1e1f1dca3765950fee4a0e210bbe12040ef7de73b39e37f10b6e6c3ab",
+      "bytes": 139201,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "M3A1 (USMC)",
+        "revisionId": "99821",
+        "revisionTimestamp": "2023-11-01T12:28:14Z",
+        "matchingLines": [
+          "Файл:M3A1(USMC). Медиа № 1.jpg",
+          "Файл:M3A1(USMC). Медиа № 1.jpg"
+        ],
+        "containingArticleVehicleCode": "us_m3a1_stuart_usmc"
+      },
+      "aliases": "M3A1 Stuart (USMC) "
+    },
+    {
+      "id": "m4a3-105-13th-armored-24th-hq",
+      "title": "M4A3（105毫米）",
+      "country": "usa",
+      "caption": "原图注：第13装甲师第24坦克营营部的M4A3（105）。",
+      "identity": "原俄文Wiki《M4A3 (105)》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/M4A3%2520%28105%29.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "m4a3-105-13th-armored-24th-hq.jpg",
+      "sha256": "53e8a0e527240191e14857a86ac292f0552972996cfd5ebef27e2a11e39049f9",
+      "bytes": 123655,
+      "descriptionId": "b0b20d6df71e",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "M4A3 (105)",
+        "revisionId": "98393",
+        "revisionTimestamp": "2023-09-22T15:41:18Z",
+        "matchingLines": [
+          "Файл:M4A3-105, 13-й танковой дивизии, штаб 24-го ТБ.jpg|M4A3(105) из 13-й танковой дивизии, штаб 24-го ТБ",
+          "Файл:M4A3-105, 13-й танковой дивизии, штаб 24-го ТБ.jpg|M4A3(105) из 13-й танковой дивизии, штаб 24-го ТБ"
+        ],
+        "containingArticleVehicleCode": "us_m4a3_105_sherman"
+      },
+      "aliases": "M4A3 (105) "
+    },
+    {
+      "id": "m4a3-76w-hvss-easy-eight-1",
+      "title": "M4A3（76）W / HVSS",
+      "country": "usa",
+      "caption": "M4A3（76）W文章中的Easy Eight历史照片。",
+      "identity": "原俄文Wiki《M4A3 (76) W》图注关联；照片中的具体构型未另行鉴定。",
+      "articleSource": "https://github.com/natgo/wt-wiki-scraper/blob/6855fbc65f4fa29ada33a65388ffeb2cf35a995c/wikitext-transpiled/ground/M4A3%2520%2876%29%2520W.md",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "m4a3-76w-hvss-easy-eight-1.jpg",
+      "sha256": "a9ab5422a4ce7e2b134f64d09c2e34282c5ca0af96ee6defcc8df46ad065c889",
+      "bytes": 97680,
+      "descriptionId": "f4deb2c9767f",
+      "articleReferenceVerified": true,
+      "sourceReference": {
+        "pageTitle": "M4A3 (76) W",
+        "revisionId": "84596",
+        "revisionTimestamp": "2022-12-03T09:33:59Z",
+        "matchingLines": [
+          "Файл:M4A3(76)W HVSS Фото Easy-Eight-1.jpg|",
+          "Файл:M4A3(76)W HVSS Фото Easy-Eight-1.jpg|"
+        ],
+        "containingArticleVehicleCode": "us_m4a3e8_76w_sherman"
+      },
+      "aliases": "M4A3 (76) W "
     },
     {
       "id": "m4a1-history",
@@ -974,7 +1471,7 @@
     }
   ],
   "reviewedCounts": {
-    "photos": 28,
+    "photos": 47,
     "descriptions": 48
   }
 }
