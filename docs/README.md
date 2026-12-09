@@ -24,6 +24,8 @@
 
 [前端与资料构建分离](catalog-build-workflow.md)：轻量页面构建、固定静态资料版本、维护输入恢复及发布顺序。
 
+[解包核对结果](datamine-reconciliation.md) · [本地镜像同步](datamine-source-sync.md) · [载具](datamine-vehicle-facts.md) · [挂载](datamine-loadout-facts.md) · [设备](datamine-equipment-facts.md)：固定版本来源、离线维护入口、覆盖范围及待核对差异。
+
 | 文档                                                   | 维护范围                                                |
 | ------------------------------------------------------ | ------------------------------------------------------- |
 | [开发与贡献](contributing.md)                          | 本地启动、检查、数据更新与存储边界                      |

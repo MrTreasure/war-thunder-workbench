@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate-audit",
+  "commit": "5359b9a676cdc6ac6b055a26423a4291d198210b",
+  "gameVersion": "2.62.0.27",
+  "snapshot": {
+    "files": 26745,
+    "bytes": 903863511,
+    "manifestSha256": "5809312f93b2ef361534fc3828e53b2928645cac7062566da502baf28c5f3214"
+  },
+  "candidateArtifacts": {
+    "vehicle": {
+      "path": "data/generated/datamine-vehicle-facts.json",
+      "bytes": 6778151,
+      "sha256": "2d2fa330bbc6ad6c129b08886d65589932450408a08dce9d89d9feba4c6bbf61"
+    },
+    "loadout": {
+      "path": "data/generated/datamine-loadout-facts.json",
+      "bytes": 164740679,
+      "sha256": "b16f453a5e93e6e47b4c8c11b7affb193159429398a9cf8e78769ceeac3b2a6c"
+    },
+    "equipment": {
+      "path": "data/generated/datamine-equipment-facts.json",
+      "bytes": 7286774,
+      "sha256": "c9644a585f755563ec6a75cbe06dd25737b596d07753ca300046ae18d813f998"
+    }
+  },
+  "vehicles": {
+    "baselineVehicles": 3307,
+    "vehicles": 3624,
+    "inWpcost": 3516,
+    "inShop": 3380,
+    "baselineMatchedWpcost": 3199,
+    "categories": {
+      "aviation": 1396,
+      "boats": 253,
+      "ground": 1266,
+      "helicopters": 119,
+      "ships": 346,
+      "unknown": 244
+    },
+    "changes": {
+      "absent-from-pinned-shop": 108,
+      "absent-from-pinned-wpcost": 108,
+      "column-coordinate-system-difference": 927,
+      "field-difference": 832,
+      "new-shop-vehicle": 181,
+      "new-wpcost-only-candidate": 136,
+      "structure-difference": 66
+    },
+    "unresolved": {
+      "country-conflict": 11,
+      "missing-localized-shop-name": 161,
+      "missing-shop-position": 244,
+      "missing-unittags": 108,
+      "missing-wpcost": 108,
+      "prerequisite-not-specified": 398
+    },
+    "missing": {
+      "rp": 190,
+      "silverCost": 108,
+      "names": 161
+    }
+  },
+  "loadouts": {
+    "vehicles": 1592,
+    "flightmodelsParsed": 1592,
+    "legacyVehicles": 1446,
+    "vehiclesWithConfigurableSlots": 839,
+    "slots": 6323,
+    "slotOptions": 36708,
+    "presets": 11973,
+    "presetSourcesParsed": 11973,
+    "unknownDisplayNumbers": 5510,
+    "unknownSides": 5510,
+    "legacyOptions": 9987,
+    "verifiedAutomaticMigrations": 0,
+    "legacyUnmatchedOptions": 2207,
+    "legacyIdentifierCandidates": 7780,
+    "changedLimitFields": 39,
+    "sources": 12968,
+    "sourceCoverage": {
+      "complete": true,
+      "sourceAbsent": 0,
+      "source404": 0,
+      "offlineMissing": 0,
+      "networkErrors": 0
+    },
+    "unresolved": 13,
+    "unresolvedByKind": {
+      "duplicate-identical-option": 13
+    }
+  },
+  "equipment": {
+    "acquisitionComplete": true,
+    "source404s": 0,
+    "networkGaps": 0,
+    "directoryFiles": 78,
+    "equipmentRecords": 49,
+    "opticsConfigurations": 29,
+    "parsedEquipmentFiles": 78,
+    "weaponryNames": 7821,
+    "modificationNames": 4314,
+    "flightmodels": 132,
+    "sensorFiles": 166,
+    "withMass": 49,
+    "withLocalizedNames": 49,
+    "withSensors": 21,
+    "vehicleBindings": 161,
+    "currentLoadoutNames": 39,
+    "matchedCurrentLoadoutNames": 39
+  },
+  "groundFireArcs": {
+    "commit": "5359b9a676cdc6ac6b055a26423a4291d198210b",
+    "version": "2.62.0.27",
+    "rawFileCoverage": {
+      "unitFiles": 1401,
+      "withExplicitLimits": 1339,
+      "withDirectionalLimitsTable": 819
+    },
+    "samples": [
+      {
+        "vehicleId": "cn_ztz_96b",
+        "source": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "5359b9a676cdc6ac6b055a26423a4291d198210b",
+          "path": "aces.vromfs.bin_u/gamedata/units/tankmodels/cn_ztz_96b.blkx",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/5359b9a676cdc6ac6b055a26423a4291d198210b/aces.vromfs.bin_u/gamedata/units/tankmodels/cn_ztz_96b.blkx",
+          "checkedAt": "2026-12-09T01:22:04.279693Z",
+          "bytes": 120286,
+          "sha256": "e8fabae446a004b2f56eb1d10ad2f3d06044c4a0ed4c0486132a014981f54ad7",
+          "gitBlobSha1": "c7a657292646a56aadef3efa133ef7a842bf990b",
+          "sourceKind": "datamine",
+          "parserVersion": "sync-datamine-source-v1"
+        },
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/groundModels_weapons/125mm_Type_99A_user_cannon.blk",
+            "trigger": "gunner0",
+            "limits": {
+              "yaw": [
+                -180.0,
+                180.0
+              ],
+              "pitch": [
+                -6.0,
+                13.0
+              ]
+            },
+            "limitsTable": {
+              "lim1": [
+                -180.0,
+                -140.0,
+                -4.0,
+                14.0
+              ],
+              "lim2": [
+                -140.0,
+                140.0,
+                -6.0,
+                14.0
+              ],
+              "lim3": [
+                140.0,
+                180.0,
+                -4.0,
+                14.0
+              ]
+            }
+          },
+          {
+            "blk": "gamedata/weapons/groundModels_weapons/7_62mm_Type86_user_machinegun.blk",
+            "trigger": "gunner1",
+            "limits": {
+              "yaw": [
+                -0.0,
+                0.0
+              ],
+              "pitch": [
+                -0.0,
+                0.0
+              ]
+            },
+            "limitsTable": null
+          },
+          {
+            "blk": "gamedata/weapons/groundModels_weapons/12_7mm_QJC_88A_user_machinegun.blk",
+            "trigger": "gunner2",
+            "limits": {
+              "yaw": [
+                -180.0,
+                180.0
+              ],
+              "pitch": [
+                -6.0,
+                85.0
+              ]
+            },
+            "limitsTable": {
+              "lim1": [
+                -180.0,
+                -110.0,
+                5.0,
+                85.0
+              ],
+              "lim2": [
+                -110.0,
+                180.0,
+                -6.0,
+                85.0
+              ]
+            }
+          },
+          {
+            "blk": "gamedata/weapons/dummy_weapon.blk",
+            "trigger": "gunner3",
+            "limits": {
+              "yaw": [
+                -180.0,
+                180.0
+              ],
+              "pitch": [
+                -5.0,
+                10.0
+              ]
+            },
+            "limitsTable": null
+          }
+        ]
+      },
+      {
+        "vehicleId": "us_m18_hellcat",
+        "source": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "5359b9a676cdc6ac6b055a26423a4291d198210b",
+          "path": "aces.vromfs.bin_u/gamedata/units/tankmodels/us_m18_hellcat.blkx",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/5359b9a676cdc6ac6b055a26423a4291d198210b/aces.vromfs.bin_u/gamedata/units/tankmodels/us_m18_hellcat.blkx",
+          "checkedAt": "2026-12-09T01:22:05.421586Z",
+          "bytes": 103186,
+          "sha256": "c9c8eb3c6d4f1871f7f8db243e3a3b6f1aeb7dc68a232971c2f04748633563ba",
+          "gitBlobSha1": "6676a8140c8c894712544fabb9a7dcd61c20420d",
+          "sourceKind": "datamine",
+          "parserVersion": "sync-datamine-source-v1"
+        },
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/groundModels_weapons/76mm_M1_open_turret_user_cannon.blk",
+            "trigger": "gunner0",
+            "limits": {
+              "yaw": [
+                -180.0,
+                180.0
+              ],
+              "pitch": [
+                -10.0,
+                20.0
+              ]
+            },
+            "limitsTable": {
+              "lim1": [
+                -180.0,
+                -140.0,
+                -5.0,
+                20.0
+              ],
+              "lim2": [
+                -140.0,
+                140.0,
+                -10.0,
+                20.0
+              ],
+              "lim3": [
+                140.0,
+                180.0,
+                -5.0,
+                20.0
+              ]
+            }
+          },
+          {
+            "blk": "gamedata/weapons/groundModels_weapons/12_7mm_M2_HB_user_machinegun.blk",
+            "trigger": "gunner1",
+            "limits": {
+              "yaw": [
+                -180.0,
+                180.0
+              ],
+              "pitch": [
+                -10.0,
+                70.0
+              ]
+            },
+            "limitsTable": null
+          }
+        ]
+      },
+      {
+        "vehicleId": "ussr_t_80ud",
+        "source": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "5359b9a676cdc6ac6b055a26423a4291d198210b",
+          "path": "aces.vromfs.bin_u/gamedata/units/tankmodels/ussr_t_80ud.blkx",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/5359b9a676cdc6ac6b055a26423a4291d198210b/aces.vromfs.bin_u/gamedata/units/tankmodels/ussr_t_80ud.blkx",
+          "checkedAt": "2026-12-09T01:22:05.854864Z",
+          "bytes": 132118,
+          "sha256": "d7c2790b870bcdf48ef6ce3a34ce0d2cf56bff585f8b8ff8c911cdb567aa1d67",
+          "gitBlobSha1": "b15af516ef78e85c1d9d6d633378a4dcf1affd0f",
+          "sourceKind": "datamine",
+          "parserVersion": "sync-datamine-source-v1"
+        },
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/groundModels_weapons/125mm_2A46_M1_T_80UD_user_cannon.blk",
+            "trigger": "gunner0",
+            "limits": {
+              "yaw": [
+                -180.0,
+                180.0
+              ],
+              "pitch": [
+                -5.0,
+                15.0
+              ]
+            },
+            "limitsTable": {
+              "lim1": [
+                -180.0,
+                -150.0,
+                -4.0,
+                16.0
+              ],
+              "lim2": [
+                -150.0,
+                150.0,
+                -5.0,
+                14.0
+              ],
+              "lim3": [
+                150.0,
+                180.0,
+                -4.0,
+                16.0
+              ]
+            }
+          },
+          {
+            "blk": "gamedata/weapons/groundModels_weapons/7_62mm_PKT_user_machinegun.blk",
+            "trigger": "gunner1",
+            "limits": {
+              "yaw": [
+                -0.0,
+                0.0
+              ],
+              "pitch": [
+                -0.0,
+                0.0
+              ]
+            },
+            "limitsTable": null
+          },
+          {
+            "blk": "gamedata/weapons/groundModels_weapons/12_7mm_NSV_user_cannon.blk",
+            "trigger": "gunner2",
+            "limits": {
+              "yaw": [
+                -40.0,
+                55.0
+              ],
+              "pitch": [
+                -3.0,
+                66.0
+              ]
+            },
+            "limitsTable": null
+          },
+          {
+            "blk": "gamedata/weapons/dummy_weapon.blk",
+            "trigger": "gunner3",
+            "limits": {
+              "yaw": [
+                -180.0,
+                180.0
+              ],
+              "pitch": [
+                -20.0,
+                30.0
+              ]
+            },
+            "limitsTable": null
+          }
+        ]
+      }
+    ],
+    "canonicalStatus": "not-structured",
+    "semantics": "Raw configuration limits and directional tables only. Unit files include non-player definitions; no claim of playable-vehicle coverage or engine interpolation."
+  },
+  "display": {
+    "localizedNames": 698,
+    "equipmentBindings": 154,
+    "state": "preview",
+    "savedLoadoutMigration": "none"
+  }
+}
