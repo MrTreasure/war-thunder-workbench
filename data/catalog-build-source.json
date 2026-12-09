@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "290e9d018bcec53f03f8d101b2696624946576e8",
-  "sha256": "6c192f0353744be6eff6d4e3932f300bfcd8a02b4f138a985309848e47281ccf",
-  "bytes": 5747223,
-  "path": "catalog-build/v1/catalog-build.6c192f0353744be6.js",
+  "sourceCommit": "01a39977b0f026937cca8dedb3a983c45a3b89b1",
+  "sha256": "454fa29c51a20dda0dc67f9425108d56de11fc1d2301eb8a3afbfcf826d5958d",
+  "bytes": 6437771,
+  "path": "catalog-build/v1/catalog-build.454fa29c51a20dda.js",
   "files": {
     "trees.json": {
       "bytes": 4635562,
@@ -34,8 +34,8 @@
       "sha256": "f44c5ac29c1d452f9355934c663dde5f84d9f90b62c7c776750607b2ebca8217"
     },
     "vehicle-details.json": {
-      "bytes": 44285825,
-      "sha256": "77a3cf1d3837218724db0ac3b19b6d5aaf9d6aff794f250215a99d48e9757b6b"
+      "bytes": 48649865,
+      "sha256": "f525e12d147371e387454436e66befcbfbf31e01a5b9ef564be077944ebbfb6f"
     }
   }
 }
