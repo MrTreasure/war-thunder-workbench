@@ -1,4 +1,5 @@
 import { readFactSource } from "./datamine-facts-git.mjs";
+import { datamineResearchCost } from "./datamine-research-cost.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
@@ -314,7 +315,7 @@ async function generate(repositoryPath) {
         .filter(([k, v]) => k.startsWith("type_") && v === true)
         .map(([k]) => k),
       br,
-      rp: integer(cost?.reqExp),
+      rp: datamineResearchCost(cost),
       silverCost: integer(cost?.value),
       prerequisite: prereq,
       names,

@@ -5,6 +5,8 @@ export function remainingResearchPoints(
   owned = false,
 ) {
   if (owned) return 0;
+  // A verified zero requirement is complete even without account progress.
+  if (required === 0) return 0;
   if (
     required == null ||
     progress == null ||

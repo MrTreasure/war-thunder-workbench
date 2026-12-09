@@ -233,25 +233,29 @@ export function calculate(
     (a, b) => units.get(a)!.rankNumber - units.get(b)!.rankNumber,
   ))
     emit(id);
-  const rows = ordered.map((id) => ({
-    unit: units.get(id)!,
-    rp: remaining(id),
-    baseRp: cost(id),
-    reason: mandatory.has(id)
-      ? id === target.id
-        ? "目标载具"
-        : "目标前置"
-      : pinned.has(id)
-        ? "指定补研"
-        : "等级补位",
-  }));
+  // Keep zero-cost units in the internal gate calculation, without billing
+  // or presenting them as research work. Unknown costs stay in the list.
+  const rows = ordered
+    .filter((id) => units.get(id)?.rp !== 0 || cost(id) !== 0)
+    .map((id) => ({
+      unit: units.get(id)!,
+      rp: remaining(id),
+      baseRp: cost(id),
+      reason: mandatory.has(id)
+        ? id === target.id
+          ? "目标载具"
+          : "目标前置"
+        : pinned.has(id)
+          ? "指定补研"
+          : "等级补位",
+    }));
   const gates = tree.ranks
     .filter((rank) => rankNumber(rank.rank) < target.rankNumber)
     .map((rank) => {
       const number = rankNumber(rank.rank),
         ownedAtRank = [...owned].filter((id) => units.get(id)!.rankNumber === number),
         have = ownedAtRank.length;
-      const added = rows.filter((row) => row.unit.rankNumber === number).length;
+      const added = ordered.filter((id) => units.get(id)!.rankNumber === number).length;
       const required = options.gates?.[rank.rank];
       return {
         rank: rank.rank,

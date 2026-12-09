@@ -172,3 +172,18 @@ assert.equal(
 console.log(
   "Research ranks verified: remaining RP subtotals, unknown costs, stable snapshots, pack/GE ownership, alias deduplication and rank gates.",
 );
+
+const starterTree = structuredClone(tree);
+starterTree.ranks[0].research[0].members[0].rp = 0;
+const starterPlan = calculate(starterTree, { target: "target", gates: { I: 1 } });
+assert.deepEqual(starterPlan.errors, []);
+assert.deepEqual(
+  starterPlan.rows.map((row) => row.unit.id),
+  ["target"],
+);
+assert.equal(starterPlan.total, 1000);
+assert.equal(calculate(starterTree, { target: "extra1" }).total, 100);
+const { remainingResearchPoints } = await import("../src/vehicle-research-display.ts");
+assert.equal(remainingResearchPoints(0, null), 0);
+assert.equal(remainingResearchPoints(0, undefined), 0);
+assert.equal(remainingResearchPoints(null, null), undefined);

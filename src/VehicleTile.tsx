@@ -174,9 +174,13 @@ export function VehicleTile({
   const exact = research
     ? pendingPurchaseSl != null
       ? `待购买 ${format(pendingPurchaseSl)} 银狮`
-      : displayedRp == null
-        ? "研发点 —"
-        : `${remainingRp != null ? "剩余 " : ""}${format(displayedRp)} RP`
+      : unit.rp === 0
+        ? "无需研发"
+        : displayedRp === 0
+          ? "已研发"
+          : displayedRp == null
+            ? "研发点 —"
+            : `${remainingRp != null ? "剩余 " : ""}${format(displayedRp)} RP`
     : unit.kind === "gold"
       ? unit.price == null && unit.ge == null
         ? "暂无报价"
@@ -287,13 +291,15 @@ export function VehicleTile({
               <>
                 {pendingPurchaseSl != null
                   ? compactResearchPoints(pendingPurchaseSl)
-                  : displayedRp == null
-                    ? "—"
-                    : displayedRp === 0
-                      ? remainingRp === 0
-                        ? "已研发"
-                        : "初始"
-                      : compactResearchPoints(displayedRp)}
+                  : unit.rp === 0
+                    ? "无需研发"
+                    : displayedRp == null
+                      ? "—"
+                      : displayedRp === 0
+                        ? remainingRp === 0
+                          ? "已研发"
+                          : "初始"
+                        : compactResearchPoints(displayedRp)}
                 {(pendingPurchaseSl != null || displayedRp !== 0) && (
                   <img
                     className="wt-game-currency"
