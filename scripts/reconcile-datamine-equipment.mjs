@@ -13,9 +13,8 @@ import {
 import { localization, parameters, sensorKind, bindings } from "./datamine-equipment-parse.mjs";
 const target = new URL("../data/generated/datamine-equipment-facts.json", import.meta.url);
 const check = process.argv.includes("--check");
-const { records, details, missing, directoryEntries } = await collect({
+const { records, details, missing, directoryEntries, directoryProof } = await collect({
   ...localOptionsFromArgs(),
-  offline: true,
 });
 const sources = Object.fromEntries(
   [...records].sort(([a], [b]) => a.localeCompare(b)).map(([p, r]) => [p, r.source]),
@@ -201,7 +200,8 @@ const digest = (body) => createHash("sha256").update(body).digest("hex");
 const inputBody = await readFile(new URL("../data/vehicle-details.json", import.meta.url));
 const coverage = {
   acquisitionComplete: missing.length === 0,
-  source404s: missing.length,
+  source404s: 0,
+  sourceAbsent: missing.length,
   networkGaps: 0,
   directoryFiles: directoryEntries.length,
   equipmentRecords: Object.values(equipment).filter((e) => e.recordType === "equipment").length,
@@ -236,24 +236,31 @@ const output = {
   parserVersion,
   sourceKind: "datamine",
   sources,
+  directoryProof,
   localization: localizations,
   equipment,
   coverage,
   unresolved,
 };
-function withoutTimes(v) {
-  if (Array.isArray(v)) return v.map(withoutTimes);
-  if (v && typeof v === "object")
-    return Object.fromEntries(
-      Object.entries(v)
-        .filter(([k]) => !["checkedAt", "readAt"].includes(k))
-        .map(([k, c]) => [k, withoutTimes(c)]),
+function comparable(input) {
+  const result = structuredClone(input);
+  delete result.checkedAt;
+  delete result.directoryProof;
+  for (const [path, proof] of Object.entries(result.sources))
+    result.sources[path] = Object.fromEntries(
+      ["repository", "commit", "path", "url", "bytes", "sha256", "parserVersion"].map((key) => [
+        key,
+        proof[key],
+      ]),
     );
-  return v;
+  // Historical API directory listings were acquisition metadata, never parameter evidence.
+  delete result.sources["_directory/equipment.json"];
+  result.coverage.sourceAbsent ??= 0;
+  return result;
 }
 if (check) {
   const existing = JSON.parse(await readFile(target, "utf8"));
-  assert.deepEqual(withoutTimes(existing), withoutTimes(output));
+  assert.deepEqual(comparable(existing), comparable(output));
   console.log("PASS: candidate equals offline reconciliation (excluding read timestamps)");
 } else {
   await writeFile(target, JSON.stringify(output, null, 2) + "\n");

@@ -3,26 +3,21 @@
   "status": "candidate-audit",
   "commit": "5359b9a676cdc6ac6b055a26423a4291d198210b",
   "gameVersion": "2.62.0.27",
-  "snapshot": {
-    "files": 26745,
-    "bytes": 903863511,
-    "manifestSha256": "5809312f93b2ef361534fc3828e53b2928645cac7062566da502baf28c5f3214"
-  },
   "candidateArtifacts": {
     "vehicle": {
       "path": "data/generated/datamine-vehicle-facts.json",
-      "bytes": 6778151,
-      "sha256": "2d2fa330bbc6ad6c129b08886d65589932450408a08dce9d89d9feba4c6bbf61"
+      "bytes": 6779004,
+      "sha256": "61669e1726d0f9e6efc0298e3b5f819967fa705d9af7836b7368bb460b690540"
     },
     "loadout": {
       "path": "data/generated/datamine-loadout-facts.json",
-      "bytes": 164740679,
-      "sha256": "b16f453a5e93e6e47b4c8c11b7affb193159429398a9cf8e78769ceeac3b2a6c"
+      "bytes": 165451161,
+      "sha256": "78cd7b4c2e3025da5103db07ca7c9be10dae7c7beca1abc651ceff278b9c9d96"
     },
     "equipment": {
       "path": "data/generated/datamine-equipment-facts.json",
-      "bytes": 7286774,
-      "sha256": "c9644a585f755563ec6a75cbe06dd25737b596d07753ca300046ae18d813f998"
+      "bytes": 7340513,
+      "sha256": "70897049aaa4fa8a7a97175366327630424dd91bb60ecdc9209b37c64cebcf04"
     }
   },
   "vehicles": {
@@ -94,6 +89,7 @@
   "equipment": {
     "acquisitionComplete": true,
     "source404s": 0,
+    "sourceAbsent": 0,
     "networkGaps": 0,
     "directoryFiles": 78,
     "equipmentRecords": 49,
@@ -399,5 +395,67 @@
     "equipmentBindings": 154,
     "state": "preview",
     "savedLoadoutMigration": "none"
+  },
+  "gitSource": {
+    "mode": "git-repository",
+    "repository": "gszabi99/War-Thunder-Datamine",
+    "commit": "5359b9a676cdc6ac6b055a26423a4291d198210b",
+    "gitTreeSha1": "4119ac2a9e8a28024b2f1ce47f2235f0746922a8",
+    "files": 58531,
+    "bytes": 4461906476,
+    "shallow": false,
+    "dirty": false,
+    "checkedAt": "2026-12-09T02:20:41.337129+00:00"
+  },
+  "gitVerification": {
+    "checkedAt": "2026-12-09T02:35:58.424998+00:00",
+    "generationSeconds": {
+      "vehicle": 1.327,
+      "loadout": 465.309,
+      "equipment": 9.081
+    },
+    "sourceProofs": {
+      "vehicle": 6,
+      "loadout": 12968,
+      "equipment": 379
+    },
+    "vehicleReplay": {
+      "status": "passed",
+      "seconds": 1.893
+    },
+    "loadoutRepeatedReplay": {
+      "status": "stopped-as-redundant-after-equivalence-check",
+      "seconds": 359.367,
+      "signal": "SIGTERM",
+      "reason": "Mainline stopped redundant repeated replay after equivalence checks. Replay incomplete; no assertion failure observed before SIGTERM."
+    },
+    "loadoutArtifactGate": {
+      "status": "passed",
+      "seconds": 9.074,
+      "vehicles": 1592,
+      "options": 36708,
+      "sourceProofs": 12968,
+      "sourceBytesReRead": false
+    },
+    "equipmentPointerGate": {
+      "status": "passed",
+      "seconds": 4.825,
+      "tests": 7,
+      "parameterPointers": 3737,
+      "sourceDocuments": 221
+    },
+    "semanticComparison": {
+      "vehicleFacts": "unchanged",
+      "loadoutFacts": "unchanged",
+      "equipmentFacts": "unchanged",
+      "sourceContentChanges": 0,
+      "canonicalFilesUnchanged": 8,
+      "displayConfigurationFilesUnchanged": 3,
+      "auditOnlyChanges": [
+        "Git object provenance and actual read times",
+        "vehicle inputProofs reflect refreshed canonical inputs",
+        "equipment coverage adds sourceAbsent=0; obsolete API directory proof replaced by Git tree proof"
+      ]
+    }
   }
 }

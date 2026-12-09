@@ -14,7 +14,7 @@
     "refresh": "node scripts/refresh.mjs",
     "publish": "python3 scripts/publish.py",
     "release": "pnpm run build && pnpm run publish",
-    "check:data": "node scripts/catalog-source.mjs hydrate && node scripts/prepare-data.mjs && node scripts/check-data.mjs",
+    "check:data": "node scripts/catalog-source.mjs hydrate && node scripts/prepare-data.mjs && node scripts/check-data.mjs && node --test scripts/ground-fire-arcs.test.mjs",
     "format": "oxfmt src scripts/*.mjs vite.config.ts",
     "format:check": "oxfmt --check src scripts/*.mjs vite.config.ts",
     "refresh:branding": "python3 scripts/branding.py",
@@ -65,7 +65,8 @@
     "check:qmuse-runtime": "node scripts/check-qmuse-runtime.mjs current --build --assert",
     "check:gaijin": "node --test scripts/check-gaijin.mjs scripts/check-gaijin-context.mjs",
     "check:tree-layout": "node scripts/check-tree-layout.mjs",
-    "check:datamine-source": "node --test scripts/datamine-git-sync.test.mjs"
+    "check:datamine-source": "node --test scripts/datamine-git-sync.test.mjs",
+    "check:ground-fire-arcs": "node --test scripts/ground-fire-arcs.test.mjs"
   },
   "dependencies": {
     "@noble/hashes": "2.4.0",

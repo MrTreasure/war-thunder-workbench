@@ -11,6 +11,7 @@ import "./check-map-atlas.mjs";
 import "./check-ground-maps.mjs";
 import "./check-player-medal-details.mjs";
 import { checkVehicleReference } from "./check-vehicle-reference.mjs";
+import { checkGroundFireArcsInCatalog } from "./check-ground-fire-arcs.mjs";
 import { applyValuationPriceReferences } from "./valuation-price-references.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
@@ -115,6 +116,7 @@ const purchases = await read("data/purchases.json");
 const vehicleDetails = await read("data/vehicle-details.json");
 assert.equal(vehicleDetails.schemaVersion, 1);
 checkVehicleReference(vehicleDetails.vehicles);
+checkGroundFireArcsInCatalog(catalog, vehicleDetails);
 for (const [id, details] of Object.entries(vehicleDetails.vehicles)) {
   assert.match(id, /^[a-zA-Z0-9_-]+$/);
   for (const source of [details.purchase, details.rewards].filter(Boolean)) {

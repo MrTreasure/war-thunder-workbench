@@ -158,7 +158,48 @@ export interface PackPrice {
   checkedAt: string;
   sha256: string;
 }
+export interface GroundFireArcWeapon {
+  id: string;
+  configIndex: number;
+  trigger: string | null;
+  triggerGroup: string | null;
+  weaponPath: string | null;
+  turret: { head: string | null; gun: string | null };
+  defaultYaw: number | null;
+  defaultPitch: number | null;
+  isDummy: boolean;
+  limits: { yaw: [number, number] | null; pitch: [number, number] | null };
+  limitsTable: { id: string; yaw: [number, number]; pitch: [number, number] }[];
+  unparsedLimits: unknown;
+  unparsedLimitsTable: unknown;
+  sourcePointer: string;
+}
+export interface GroundFireArcs {
+  schemaVersion: 1;
+  sourceKind: "datamine";
+  vehicleId: string;
+  status: "available" | "not_provided" | "source_absent";
+  baseStatus: "available" | "not_provided" | "source_absent";
+  commit: string;
+  gameVersion: string;
+  checkedAt: string;
+  angleUnit: "degrees";
+  coordinateBasis: "source-node-local";
+  runtimeComposition: "not-resolved";
+  source: {
+    path: string;
+    url: string;
+    bytes: number;
+    sha256: string;
+    gitBlobSha1: string;
+    checkedAt: string;
+  } | null;
+  expectedSourcePath?: string;
+  weapons: GroundFireArcWeapon[];
+  variants: { modificationId: string; sourcePointer: string; weapons: GroundFireArcWeapon[] }[];
+}
 export interface Vehicle {
+  groundFireArcs?: GroundFireArcs;
   datamineConfig?: {
     schemaVersion: 1;
     commit: string;

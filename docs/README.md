@@ -26,6 +26,8 @@
 
 [解包核对结果](datamine-reconciliation.md) · [本地镜像同步](datamine-source-sync.md) · [载具](datamine-vehicle-facts.md) · [挂载](datamine-loadout-facts.md) · [设备](datamine-equipment-facts.md)：固定版本来源、离线维护入口、覆盖范围及待核对差异。
 
+[陆战射界字段](ground-fire-arcs.md)：国家包 `vehicle.groundFireArcs` 的结构、基础限位、分方向表、改装配置和来源证明。
+
 | 文档                                                   | 维护范围                                                |
 | ------------------------------------------------------ | ------------------------------------------------------- |
 | [开发与贡献](contributing.md)                          | 本地启动、检查、数据更新与存储边界                      |

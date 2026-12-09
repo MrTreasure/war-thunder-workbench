@@ -18,9 +18,10 @@ interface Output {
 }
 interface Proof {
  repository: string; commit: string; path: string; url: string;
- checkedAt: string; // actual original acquisition time, preserved on cache reuse
- readAt: string; // actual verified cache read time in this run
- bytes: number; sha256: string; parserVersion: string;
+ checkedAt: string; // actual Git object read/verification time
+ readAt: string; // actual verified Git object read time in this run
+ bytes: number; sha256: string; gitBlobSha1: string;
+ verification: "git-object-blob"; parserVersion: string;
 }
 interface Facts {
  sourceKind: 'datamine'; source: string; sourceSha256: string | null;
@@ -79,23 +80,18 @@ interface Preset {
 ## 运行
 
 ```sh
-node scripts/reconcile-datamine-loadouts.mjs # 默认只读已验证本地缓存
-node scripts/reconcile-datamine-loadouts.mjs --offline
-node scripts/reconcile-datamine-loadouts.mjs --snapshot <已验证快照根目录>
-node scripts/reconcile-datamine-loadouts.mjs --source-cache <显式原件导入目录>
-node scripts/reconcile-datamine-loadouts.mjs --offline --check
-node scripts/datamine-loadout-check.mjs
+node scripts/reconcile-datamine-loadouts.mjs --repository /path/to/War-Thunder-Datamine
+node scripts/reconcile-datamine-loadouts.mjs --repository /path/to/War-Thunder-Datamine --check
+node scripts/datamine-loadout-check.mjs # 结构 fixture，无共享缓存依赖
+node scripts/datamine-loadout-check.mjs --repository /path/to/War-Thunder-Datamine # 全量原件核验
+node --test scripts/datamine-equipment-check.mjs # 本地 Git fixture 同时检查挂载读取器
 ```
 
-公共原件缓存统一 `artifacts/private-datamine-cache/<commit>/`。先验证已有文件字节数、SHA-256、commit、path、URL、时间；本机既有 wpcost envelope 只读校验后复制到公共缓存。本解析器无网络请求入口；读取历史状态时保持真实 404 与本地缺失有别。脚本不探测 master、不抓 Wiki、不写业务存储、不发布。
+也可设置 `WT_DATAMINE_REPOSITORY`。仓库必须具有固定完整 commit 的本地 Git 对象；不读取 HEAD 工作树字节，不自动选择 latest。clone、fetch + merge 由主同步入口负责。所有原件通过公共 Git helper 读取并记录 commit、精确大小写路径、来源 URL、实际读取时间、字节数、SHA-256 和 Git blob ID。
 
-## 本地优先与镜像校验入口
+不再接受 snapshot、source-cache 或网络参数，没有旧 raw 缓存回退或重复落盘。`--offline` 仅兼容既有调用，读取始终离线。只有 Git tree 证实路径不存在才记录 `SOURCE_ABSENT`；缺少 commit、损坏对象、解析失败和未知错误立即停止，不能生成为部分候选中的网络缺口。真实源缺失仍可形成带 `*-source-absent` 的候选；不伪造 HTTP 404。
 
-默认离线，只读取共享缓存。`--source-cache <dir>` 仅在缺少 wpcost 时显式导入该目录的 `costs.json` envelope，公开脚本无 NAS 后端硬编码路径。解析器已移除逐文件远程采集入口；`--allow-network` 会报错。未来更新同样先由主同步器更新 snapshot，再离线消费。
-
-`--snapshot <dir>` / `WT_DATAMINE_SNAPSHOT` 为备用本地入口：根目录直接包含仓库路径及 `metadata/` 官方完整树；可用 `--snapshot-tree-dir` 指定其它官方树位置。helper 核对 Git `blob <bytes>\0<body>` SHA-1 和 SHA-256/字节数，拒绝未经验证的镜像字节。主 agent 若已将验证结果导入共享 cache，则无需额外参数。更新检查的 archive 同步由主 agent 负责；本解析器不自行选新版。
-
-采集尚未完成时也可以生成部分离线候选；`unresolved` 必须区分 `*-source-404`、`*-network-error`、`*-offline-missing`，不能将本地缺失称为远程 404。预设缺失同时记录 `failureKind`。`status:parsed` 仅表示该飞行模型已解析，完整覆盖须结合 `summary` 和 `unresolved` 判断。
+`--check` 不写候选，比较所有事实及稳定来源身份（repository、commit、path、URL、bytes、SHA-256、parserVersion）；实际时间及验证机制的迁移不构成事实变化。每次 Git 读取独立核验 blob ID，新生成审计保留完整 Git 证明。历史候选仍保留历史来源，不将旧采集时间改称 Git 读取时间。
 
 ## 去重与大小
 
@@ -111,23 +107,13 @@ node scripts/datamine-loadout-check.mjs
 
 迁移候选现在也纳入旧选项名称（仅移除显式数量前缀）与游戏英文全称完全相等的情况；`candidateTargets[].basis` 标明 `exact-game-localization-label; quantity-and-station-unverified`。名称对应不证明数量、挂架质量或挂点编号，仍需审核，verifiedTargets 不自动填充。
 
-## 官方 tree 驱动的 snapshot 导入
-
-快照没有逐文件 `.source.json` 时可显式传：
-
-```sh
-node scripts/reconcile-datamine-loadouts.mjs --offline --snapshot <snapshot-root> --snapshot-tree-dir <official-tree-dir>
-```
-
-树目录包含 `root.json` 和 `aces.vromfs.bin_u.json`、`char.vromfs.bin_u.json`、`lang.vromfs.bin_u.json` 等官方 API 完整树。验证 root 的固定 commit/官方 URL、子树与根目录 entry SHA、未截断状态，以及每个文件的字节数和 Git blob SHA-1；通过后补记 SHA-256、实际读取时间并导入共享缓存。原件证明增加 `gitBlobSha1,gitTreeSha1,verification:'official-git-tree-blob'`。不请求镜像、不请求 GitHub，下载及整包校验仍由主同步器承担。镜像请求须由主同步器按用户约定直连，强制 `--noproxy '*'`。
-
 ## 维护产物边界
 
-完整 facts 固定写入被忽略的 `data/generated/datamine-loadout-facts.json`，不进入 Git、公开源码包或运行国家包。Git 仅保留生成/检查脚本、schema 文档和精简统计；集成器按需读取维护产物生成现有正式结构。旧根目录 facts 为本 agent 临时创建，已移除。`--check` 全量离线重放并比对已生成候选（只忽略实际读取时间），不写文件。
+完整 facts 固定写入被忽略的 `data/generated/datamine-loadout-facts.json`，不进入 Git、公开源码包或运行国家包。Git 仅保留生成/检查脚本、schema 文档和精简统计；集成器按需读取维护产物生成现有正式结构。旧根目录 facts 为本 agent 临时创建，已移除。`--check` 全量离线重放并比对已生成候选（稳定来源字段和完整事实比较），不写文件。
 
 ## 最终离线核对摘要（2026-12-09）
 
-固定 `5359b9a676cdc6ac6b055a26423a4291d198210b` / `2.62.0.27`。由已验证 snapshot 补齐后，全量来源无缺口。供主 agent 合入 `data/datamine-reconciliation.json` 的小统计：
+固定 `5359b9a676cdc6ac6b055a26423a4291d198210b` / `2.62.0.27`。历史候选由已验证 snapshot 补齐后，全量来源无缺口；此段是此前结果；当前 Git 实测见文末。供主 agent 合入 `data/datamine-reconciliation.json` 的小统计：
 
 ```json
 {
@@ -165,8 +151,24 @@ node scripts/reconcile-datamine-loadouts.mjs --offline --snapshot <snapshot-root
 
 13 条 unresolved 均为源配置的完全重复选项，已按内容合并并保留 additionalSourcePointers，不是采集缺失。5,510 个配置挂点没有显式展示编号及翼侧，保持 null；旧 Wiki 有 7,780 个名称相符候选、2,207 个无名称对应，未自动迁移任何用户方案。39 项载重限制字段与旧 Wiki 不同。Su-39 的 slot 6 明确为 hod/Kopyo，HOD payload.mass=265 kg；旧 Mercury identity 保留且无 HOD 迁移目标，Su-25T Mercury 独立核对。
 
-检查：来源字节数/SHA-256、身份重算、编号/数量不推断、禁配/依赖及 Mercury/HOD 回归专项检查通过；脚本 oxlint 与 oxfmt 检查通过。完整 `--offline --check` 重放一致性检查通过。
+历史 snapshot 核对记录（非本轮 Git 验证）：来源字节数/SHA-256、身份重算、编号/数量不推断、禁配/依赖及 Mercury/HOD 回归专项检查、脚本 oxlint/oxfmt 与当时的完整 `--offline --check` 通过。本轮 Git 验证范围及重复 replay 中止情况见文末。
 
 路径规范化只处理配置文件引用的大小写、重复斜杠、`.blk` → `.blkx` 和无扩展名引用的 `.blkx` 查找；保留原始 blk 字符串，最终字节仍须由同 commit 的完整官方树核验，不作改型或武器身份猜测。
 
-标准 ready snapshot 自动读取 root 内 `metadata/` 官方树，无需额外树目录参数；`--snapshot-tree-dir` 可覆盖树目录位置。所有来源仍优先复用已验证 cache。
+当前读取入口仅为完整 Git 仓库，旧 snapshot / cache 不再作为解析输入。
+
+完整仓库保护由 consumer 公共模块 `scripts/datamine-facts-git.mjs` 执行：拒绝 shallow 和 partial/promisor 仓库，防止缺对象时 Git 隐式联网取件。该模块调用既有公共 Git helper，不修改同步 CLI。
+
+## 完整 Git 仓库实测（2026-12-09）
+
+固定 `5359b9a676cdc6ac6b055a26423a4291d198210b` / `2.62.0.27`。完整仓库工作树干净、非 shallow；该 pin 根 tree 为 `4119ac2a9e8a28024b2f1ce47f2235f0746922a8`（58,531 个 blob，合计 4,461,906,476 字节，为该版本文件总量，不是历史仓库磁盘占用）。三份候选均已从真实本地 Git 对象完整生成，来源含 Git blob ID、字节数、SHA-256、精确路径、URL 与本轮读取时间，没有读取旧 snapshot/cache 或联网补采。
+
+独立语义指纹比较确认：载具、挂载、设备及本地化/武器定义均未变化，共同来源字节数和 SHA-256 零差异。8 份 canonical 与 3 份展示配置哈希保持不变，没有更新 UI 或展示时间。差异仅为 Git 审计证明、载具 inputProofs 对应的新 canonical 输入，以及设备 `sourceAbsent: 0` 与目录 tree 证明。
+
+主线基于已完成的等价性验证，用精确 PID 停止了冗余的挂载重复 `--check`。该 replay 未完成，停止前未出现断言失败，不记为通过。本轮首次完整 Git 生成、独立语义比较及生成物/来源专项门槛均通过；不宣称整轮完整 `--check` 全部通过。完整候选仍在被忽略的 `data/generated/`；精简统计和哈希见 `data/datamine-reconciliation.json`。
+
+挂载候选生成耗时 465.309 秒：1,592 架模型、9,078 份独立预设文件、2,295 个显式武器引用；共 12,968 份来源、6,323 个配置槽、36,708 个选项、11,973 个逐机预设，来源缺口为零。
+
+`node scripts/datamine-loadout-check.mjs --artifact-only` 通过（9.074 秒）：核对全部 12,968 份 Git 证明、来源引用/武器定义关联、1,592 架与 36,708 个选项、旧身份重算、禁配/依赖、Mercury/HOD 隔离及汇总一致性。该模式明确不重读原件字节，须结合本次真实完整生成与独立语义比较使用；不冒充第二次全量重放。
+
+原有 13 条重复配置和 5,510 个未知编号/翼侧保持原状；名称候选仍不自动迁移用户方案。

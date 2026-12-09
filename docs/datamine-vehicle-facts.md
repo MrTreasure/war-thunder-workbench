@@ -5,14 +5,14 @@
 ## 运行
 
 ```sh
-node scripts/reconcile-datamine-vehicles.mjs
+node scripts/reconcile-datamine-vehicles.mjs --repository /path/to/War-Thunder-Datamine
 node scripts/reconcile-datamine-vehicles.mjs --self-test
-node scripts/reconcile-datamine-vehicles.mjs --check
+node scripts/reconcile-datamine-vehicles.mjs --repository /path/to/War-Thunder-Datamine --check
 ```
 
 版本严格固定 `5359b9a676cdc6ac6b055a26423a4291d198210b` / `2.62.0.27`；无 master 查询或自动升级。输入是本地 trees.json、research.json、datamine-vehicle-preview.json，以及同 commit 的 version、wpcost、shop、unittags、rank、units.csv 六份原件。
 
-默认优先读取本项目公共缓存；缺失时仅在显式传入 `--source-cache /path/to/source-cache/<commit>` 后只读导入原件包装 `{text,sha256,checkedAt}`，验证 UTF-8 字节 SHA-256 后复用到本项目公共缓存 `artifacts/private-datamine-cache/<commit>/`。原包装不修改。公开脚本没有 NAS/私有后端路径，不读取私有后端实现。已有缓存与同版原件不一致时停止，不覆盖；缺失来源时停止，不联网补采。包装没有独立 bytes 字段，公开的 bytes 为实际 UTF-8 原件长度，不把 JS 字符数当字节数。
+通过 `--repository <完整 Git 仓库>` 或 `WT_DATAMINE_REPOSITORY` 显式指定来源。仅由公共 `datamine-git-source.mjs` 读取固定 commit 的 Git blob，不读取可变工作树。保留路径大小写；真实路径不存在才返回 `SOURCE_ABSENT`，缺少 commit、损坏对象或未知读取错误停止。没有网络、snapshot、source-cache 或 raw 缓存回退，不读取 NAS 私有后端。仓库的 clone / fetch + merge 由主同步入口负责，解析器不选择 latest、不更新仓库。
 
 ## 输出协议（schemaVersion 1）
 
@@ -41,10 +41,12 @@ interface SourceProof {
   commit: string;
   path: string;
   url: string; // 完整 commit raw URL
-  checkedAt: string; // 原件最初获取时间，保留包装值
+  checkedAt: string; // 本轮 Git 对象实际读取/校验时间
   readAt: string; // 本轮实际读取并校验时间
   bytes: number;
   sha256: string;
+  gitBlobSha1: string;
+  verification: "git-object-blob";
   parserVersion: string;
 }
 interface VehicleFact {
@@ -124,7 +126,19 @@ interface VehicleFact {
 - shop 分类：陆军 1,266、空军 1,396、直升机 119、远洋海军 346、近岸海军 253；无 shop 分类 244。
 - 66 条可比结构差异；927 个 ID 为 special 列坐标系差异；832 条已有字段差异。
 - 未知：RP 190、银狮费 108、至少一种 `_shop` 译名缺失 161、前置未明确 398；缺席 unittags 108、缺席 shop 244。发现 11 个 wpcost/shop 与 unittags 国家标签冲突，country 保持 null 并保留各源原值；无等级/多位置/前置值冲突及前置环路。
-- 本轮六份原件均完整验证，零网络请求，networkGaps/http404/missingLocalSources 均为空；本地缓存缺失会失败，不把未请求称作真实 404。脚本完全离线，缺失来源不会写出部分候选。
-- `--check` 重新验证全部原件及三个输入哈希，重算并比较整个输出（只排除每轮变化的读取/检查时间）；不会写输出或 canonical。相同原件和输入可语义重现，来源采集时间保留在输出中。
+- 本轮六份原件均完整验证，零网络请求，networkGaps/http404/missingLocalSources 均为空；Git commit/对象读取失败会停止，不把本地错误称作真实 404。脚本完全离线，缺失来源不会写出部分候选。
+- `--check` 重新验证全部原件及三个输入哈希，重算并比较整个输出（来源比较固定 repository、commit、path、URL、bytes、SHA-256 和 parserVersion；Git blob 每次读取另行验证）；不会写输出或 canonical。相同原件和输入可语义重现，本轮实际读取时间与 Git blob 证明保留在输出中。
 
 产物默认位于 Git 忽略的 `data/generated/`，不进入公开源码包；本轮原未跟踪的大 JSON 已搬迁到此处，未修改 canonical。
+
+完整仓库保护由 consumer 公共模块 `scripts/datamine-facts-git.mjs` 执行：拒绝 shallow 和 partial/promisor 仓库，防止缺对象时 Git 隐式联网取件。该模块调用既有公共 Git helper，不修改同步 CLI。
+
+## 完整 Git 仓库实测（2026-12-09）
+
+固定 `5359b9a676cdc6ac6b055a26423a4291d198210b` / `2.62.0.27`。完整仓库工作树干净、非 shallow；该 pin 根 tree 为 `4119ac2a9e8a28024b2f1ce47f2235f0746922a8`（58,531 个 blob，合计 4,461,906,476 字节，为该版本文件总量，不是历史仓库磁盘占用）。三份候选均已从真实本地 Git 对象完整生成，来源含 Git blob ID、字节数、SHA-256、精确路径、URL 与本轮读取时间，没有读取旧 snapshot/cache 或联网补采。
+
+独立语义指纹比较确认：载具、挂载、设备及本地化/武器定义均未变化，共同来源字节数和 SHA-256 零差异。8 份 canonical 与 3 份展示配置哈希保持不变，没有更新 UI 或展示时间。差异仅为 Git 审计证明、载具 inputProofs 对应的新 canonical 输入，以及设备 `sourceAbsent: 0` 与目录 tree 证明。
+
+主线基于已完成的等价性验证，用精确 PID 停止了冗余的挂载重复 `--check`。该 replay 未完成，停止前未出现断言失败，不记为通过。本轮首次完整 Git 生成、独立语义比较及生成物/来源专项门槛均通过；不宣称整轮完整 `--check` 全部通过。完整候选仍在被忽略的 `data/generated/`；精简统计和哈希见 `data/datamine-reconciliation.json`。
+
+载具候选生成耗时 1.327 秒；6 份原件全部带 Git 对象证明。载具完整 `--check` 通过（1.893 秒），3,624 个候选 ID、来源内容及全部原有缺失/冲突统计未变化。原有缺失不补零，国家冲突保持未知。

@@ -41,6 +41,10 @@ const lineupCodebook = await json("lineup-codebook.json");
 const storePrices = await json("store-prices.json");
 const vehicleDetails = await json("vehicle-details.json");
 const dataminePreview = await json("datamine-vehicle-preview.json");
+function applyGroundFireArcs(unit) {
+  const row = vehicleDetails.vehicles[unit.id]?.groundFireArcs;
+  if (row) unit.groundFireArcs = row;
+}
 const storeOffers = await json("store-vehicle-offers.json");
 const localized = (value, proof) => {
   value.nameEn = value.name;
@@ -123,6 +127,7 @@ function applyPurchaseFacts(unit) {
   }
 }
 for (const { unit } of dataminePreview.vehicles) {
+  applyGroundFireArcs(unit);
   const media = settings.vehicleMediaOverrides?.[unit.id];
   if (media) {
     unit.imageUrl = media.imageUrl;
@@ -140,9 +145,14 @@ for (const [category, values] of Object.entries(catalog.trees))
     for (const rank of tree.ranks)
       for (const node of [...rank.research, ...rank.special])
         for (const unit of node.members) {
+          if (category === "ground") applyGroundFireArcs(unit);
           localized(unit, localization.vehicles[unit.id]);
           if (acquisition.vehicles[unit.id]) unit.acquisition = acquisition.vehicles[unit.id];
-          if (vehicleDetails.vehicles[unit.id]) unit.wikiDetails = vehicleDetails.vehicles[unit.id];
+          if (vehicleDetails.vehicles[unit.id]) {
+            const details = { ...vehicleDetails.vehicles[unit.id] };
+            delete details.groundFireArcs;
+            if (Object.keys(details).length) unit.wikiDetails = details;
+          }
           unit.imageUrl =
             settings.vehicleMediaOverrides?.[unit.id]?.imageUrl ||
             settings.vehicleImageTemplate.replace("{id}", encodeURIComponent(unit.id));
@@ -340,7 +350,9 @@ for (const country of Object.keys(catalog.countries)) {
     trees: nationTrees,
     modifications: units,
     lineupCodes: lineupCodebook.countries[country],
-    previewVehicles: dataminePreview.vehicles.filter((entry) => entry.country === country && !entry.removedFromGame),
+    previewVehicles: dataminePreview.vehicles.filter(
+      (entry) => entry.country === country && !entry.removedFromGame,
+    ),
   };
   manifest.countries[country] = await emit(country, payload);
 }

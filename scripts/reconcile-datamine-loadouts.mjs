@@ -5,35 +5,30 @@ import {
   GAME_VERSION,
   PARSER_VERSION,
   importCosts,
+  acquireWeapons,
   readSource,
   normalizePath,
   pool,
-  useSnapshot,
+  useRepository,
   sha256,
 } from "./datamine-loadout-source.mjs";
 const offline = true;
-if (process.argv.includes("--allow-network"))
-  throw new Error(
-    "Network acquisition belongs to the snapshot synchronizer; this parser is offline only.",
-  );
-const snapshotArg = process.argv.indexOf("--snapshot");
-if (snapshotArg !== -1) {
-  if (!process.argv[snapshotArg + 1]) throw new Error("--snapshot requires a directory");
-  const treeArg = process.argv.indexOf("--snapshot-tree-dir");
-  if (treeArg !== -1 && !process.argv[treeArg + 1])
-    throw new Error("--snapshot-tree-dir requires a directory");
-  useSnapshot(process.argv[snapshotArg + 1], treeArg === -1 ? null : process.argv[treeArg + 1]);
+const args = process.argv.slice(2);
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === "--repository") {
+    if (!args[i + 1] || args[i + 1].startsWith("--"))
+      throw new Error("--repository requires a directory");
+    useRepository(args[++i]);
+  } else if (!["--offline", "--check"].includes(args[i]))
+    throw new Error(`Unsupported argument: ${args[i]}; use --repository <Git repository>`);
 }
-const cacheArg = process.argv.indexOf("--source-cache");
-if (cacheArg !== -1 && !process.argv[cacheArg + 1])
-  throw new Error("--source-cache requires a directory");
 const versionSource = await readSource("version", { offline });
 assert.equal(
   versionSource.body.toString("utf8").trim(),
   GAME_VERSION,
   "Pinned commit game version mismatch",
 );
-const costs = await importCosts(cacheArg === -1 ? null : process.argv[cacheArg + 1], { offline });
+const costs = await importCosts();
 const details = JSON.parse(await readFile("data/vehicle-details.json", "utf8")).vehicles;
 const previews = JSON.parse(await readFile("data/datamine-vehicle-preview.json", "utf8")).vehicles;
 const ids = new Set(
@@ -76,7 +71,6 @@ const prs = await pool(paths, async (path, i) => {
   return r;
 });
 const presetSources = new Map(paths.map((p, i) => [p, prs[i]]));
-const { acquireWeapons } = await import("./datamine-loadout-assets.mjs");
 const assetSources = await acquireWeapons(
   [...fms, ...prs].map((r) => r.data).filter(Boolean),
   offline,
@@ -125,14 +119,7 @@ for (let i = 0; i < sorted.length; i++) {
   if (fm.error)
     unresolved.push({
       vehicleId: id,
-      kind:
-        fm.code === "SOURCE_ABSENT"
-          ? "flightmodel-source-absent"
-          : fm.status === 404
-            ? "flightmodel-source-404"
-            : fm.code === "ABSENT"
-              ? "flightmodel-offline-missing"
-              : "flightmodel-network-error",
+      kind: "flightmodel-source-absent",
       ...fm,
     });
   for (const issue of vehicles[id].issues) unresolved.push({ vehicleId: id, ...issue });
@@ -141,14 +128,7 @@ for (const [path, r] of assetSources)
   if (r.error)
     unresolved.push({
       vehicleId: null,
-      kind:
-        r.code === "SOURCE_ABSENT"
-          ? "weapon-source-absent"
-          : r.status === 404
-            ? "weapon-source-404"
-            : r.code === "ABSENT"
-              ? "weapon-offline-missing"
-              : "weapon-network-error",
+      kind: "weapon-source-absent",
       path,
       ...r,
     });
@@ -176,7 +156,13 @@ if (process.argv.includes("--check")) {
   function comparable(input) {
     const result = structuredClone(input);
     delete result.checkedAt;
-    for (const proof of Object.values(result.sources)) delete proof.readAt;
+    for (const [path, proof] of Object.entries(result.sources))
+      result.sources[path] = Object.fromEntries(
+        ["repository", "commit", "path", "url", "bytes", "sha256", "parserVersion"].map((key) => [
+          key,
+          proof[key],
+        ]),
+      );
     return result;
   }
   assert.equal(

@@ -1,3 +1,4 @@
+import { readFactSource } from "./datamine-facts-git.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
@@ -9,8 +10,6 @@ export const GAME_VERSION = "2.62.0.27";
 export const PARSER_VERSION = "datamine-vehicle-facts-v1";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const OUTPUT = resolve(ROOT, "data/generated/datamine-vehicle-facts.json");
-const CACHE = resolve(ROOT, "artifacts/private-datamine-cache", COMMIT);
-const REPO = "gszabi99/War-Thunder-Datamine";
 const PATHS = {
   version: "version",
   costs: "char.vromfs.bin_u/config/wpcost.blkx",
@@ -27,92 +26,16 @@ const roman = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 const stable = (v) => JSON.stringify(v);
 const unique = (a) => [...new Set(a)];
 
-// This candidate generator is intentionally offline. It never writes to the service cache.
-async function source(key, readAt, sourceCache) {
-  const path = PATHS[key],
-    url = `https://raw.githubusercontent.com/${REPO}/${COMMIT}/${path}`;
-  let body, proof;
-  try {
-    body = await readFile(resolve(CACHE, path));
-    const metadata = json(await readFile(resolve(CACHE, `${path}.source.json`)));
-    for (const [k, v] of Object.entries({
-      repository: REPO,
-      commit: COMMIT,
-      path,
-      url,
-      sha256: hash(body),
-      bytes: body.length,
-    }))
-      assert.equal(metadata[k], v, `Invalid shared cache ${k}: ${path}`);
-    assert(Number.isFinite(Date.parse(metadata.checkedAt)), `Invalid checkedAt: ${path}`);
-    proof = {
-      repository: REPO,
-      commit: COMMIT,
-      path,
-      url,
-      checkedAt: metadata.checkedAt,
-      bytes: body.length,
-      sha256: hash(body),
-    };
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-    if (!sourceCache) {
-      const failure = new Error(
-        `Missing verified local source: ${path}; provide --source-cache <directory>. No HTTP request was made; source existence on GitHub is unknown.`,
-      );
-      failure.diagnostics = {
-        missingLocalSources: [path],
-        networkRequests: 0,
-        networkGaps: [],
-        http404: [],
-      };
-      throw failure;
-    }
-    const wrapper = json(await readFile(resolve(sourceCache, `${key}.json`)));
-    assert.equal(typeof wrapper.text, "string", `Missing source text: ${path}`);
-    body = Buffer.from(wrapper.text, "utf8");
-    assert.equal(hash(body), wrapper.sha256, `Source wrapper SHA-256 mismatch: ${path}`);
-    assert(Number.isFinite(Date.parse(wrapper.checkedAt)), `Invalid checkedAt: ${path}`);
-    proof = {
-      repository: REPO,
-      commit: COMMIT,
-      path,
-      url,
-      checkedAt: wrapper.checkedAt,
-      bytes: body.length,
-      sha256: wrapper.sha256,
-    };
-  }
-  const target = resolve(CACHE, path);
-  // A shared verified source is immutable; do not overwrite another agent's evidence.
-  try {
-    assert.equal(hash(await readFile(target)), proof.sha256, `Shared cache conflict: ${path}`);
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-    await mkdir(dirname(target), { recursive: true, mode: 0o700 });
-    try {
-      await writeFile(target, body, { flag: "wx", mode: 0o600 });
-    } catch (e) {
-      if (e.code !== "EEXIST") throw e;
-      assert.equal(hash(await readFile(target)), proof.sha256);
-    }
-  }
-  try {
-    const existing = json(await readFile(`${target}.source.json`));
-    for (const k of ["repository", "commit", "path", "url", "sha256", "bytes"])
-      assert.equal(existing[k], proof[k]);
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-    try {
-      await writeFile(`${target}.source.json`, `${JSON.stringify(proof, null, 2)}\n`, {
-        flag: "wx",
-        mode: 0o600,
-      });
-    } catch (e) {
-      if (e.code !== "EEXIST") throw e;
-    }
-  }
-  return { body, proof: { ...proof, readAt, parserVersion: PARSER_VERSION } };
+// Read pinned Git objects without writing duplicate raw sources.
+async function source(key, readAt, repositoryPath) {
+  if (!repositoryPath) throw new Error("Provide --repository or WT_DATAMINE_REPOSITORY.");
+  const { body, provenance } = await readFactSource({
+    repositoryPath,
+    commit: COMMIT,
+    path: PATHS[key],
+    parserVersion: PARSER_VERSION,
+  });
+  return { body, proof: { ...provenance, readAt, parserVersion: PARSER_VERSION } };
 }
 
 // Handles CSV quoted separators, escaped quotes, CRLF and multiline translations.
@@ -210,12 +133,12 @@ function shopIndex(shop) {
   return index;
 }
 
-async function generate(sourceCache) {
+async function generate(repositoryPath) {
   const readAt = new Date().toISOString(),
     sources = {},
     inputs = {};
   for (const key of Object.keys(PATHS)) {
-    const s = await source(key, readAt, sourceCache);
+    const s = await source(key, readAt, repositoryPath);
     sources[PATHS[key]] = s.proof;
     inputs[key] = s.body;
   }
@@ -570,21 +493,27 @@ async function generate(sourceCache) {
 function comparable(value) {
   const result = structuredClone(value);
   delete result.checkedAt;
-  for (const proof of Object.values(result.sources)) delete proof.readAt;
+  for (const [path, proof] of Object.entries(result.sources))
+    result.sources[path] = Object.fromEntries(
+      ["repository", "commit", "path", "url", "bytes", "sha256", "parserVersion"].map((key) => [
+        key,
+        proof[key],
+      ]),
+    );
   return result;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
-  let sourceCache;
+  let repositoryPath = process.env.WT_DATAMINE_REPOSITORY;
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === "--source-cache") {
-      assert(args[i + 1] && !args[i + 1].startsWith("--"), "Missing --source-cache directory");
-      sourceCache = resolve(args[++i]);
+    if (args[i] === "--repository") {
+      assert(args[i + 1] && !args[i + 1].startsWith("--"), "Missing --repository directory");
+      repositoryPath = resolve(args[++i]);
     } else
       assert(
         ["--check", "--self-test"].includes(args[i]),
-        "Usage: node scripts/reconcile-datamine-vehicles.mjs [--source-cache <directory>] [--check|--self-test]",
+        "Usage: node scripts/reconcile-datamine-vehicles.mjs [--repository <directory>] [--check|--self-test]",
       );
   }
   if (args.includes("--self-test")) {
@@ -598,7 +527,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       "CSV escaping/multiline and explicit/unknown/conflicting prerequisite checks passed.",
     );
   } else {
-    const result = await generate(sourceCache).catch((error) => {
+    const result = await generate(repositoryPath).catch((error) => {
       if (error.diagnostics) console.error(JSON.stringify(error.diagnostics));
       throw error;
     });

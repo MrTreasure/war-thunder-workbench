@@ -4,8 +4,8 @@
 
 ## 集成契约（schemaVersion 1）
 
-- 顶层：`schemaVersion`, `status: "candidate"`, `commit`, `gameVersion`, `checkedAt`, `parserVersion`, `sourceKind: "datamine"`, `sources`, `localization`, `equipment`, `coverage`, `unresolved`。
-- `sources[path]`：`repository`, `commit`, `path`, `url`, `checkedAt`（原件实际获取时间）, `readAt`（此次校验读取时间）, `bytes`, `sha256`, `parserVersion`。
+- 顶层：`schemaVersion`, `status: "candidate"`, `commit`, `gameVersion`, `checkedAt`, `parserVersion`, `sourceKind: "datamine"`, `sources`, `directoryProof`, `localization`, `equipment`, `coverage`, `unresolved`。
+- `sources[path]`：`repository`, `commit`, `path`, `url`, `checkedAt`（本轮 Git 对象实际读取时间）, `readAt`（此次校验读取时间）, `bytes`, `sha256`, `gitBlobSha1`, `verification: "git-object-blob"`, `parserVersion`。
 - `localization.weaponry` / `localization.modifications`：完整 CSV 逐 ID 索引；值为 `{names: {zh,en,ru,ja},sourcePath,row}`。空译文为 null，原文不替换为自拟翻译。
 - `equipment[id]`：完整游戏文件 ID（不含 `.blkx`），字段 `id`, `names: {zh,en,ru,ja}`, `nameKeys: string[]`, `kind`, `massKg: number|null`, `sourceKind: "datamine"`, `sourcePath`, `sourceSha256`, `sources: string[]`, `parameters: Parameter[]`, `sensors: Sensor[]`, `vehicleBindings: Binding[]`。
 - `Parameter`：`{id,label,value,sourcePath,jsonPath,sourceSha256,sourceKind:"datamine",sources:string[]}`；value 保留原始类型，可附 `unit`, `conditions`, `note`。
@@ -19,11 +19,22 @@
 
 ## 运行
 
-`node scripts/reconcile-datamine-equipment.mjs` 默认仅离线读取；由主同步入口先同步固定 commit 的解包快照并核验官方 Git 树，再调用本脚本。`--offline` 继续兼容；`--check` 离线核对输出与原件，不写文件。公共缓存位于 `artifacts/private-datamine-cache/<commit>/`。可传 `--snapshot-cache <已核验缓存根目录>` / `WT_DATAMINE_SNAPSHOT_CACHE`，优先于 `--cache-dir <目录>` / `WT_DATAMINE_CACHE_DIR` 和默认公共缓存。snapshot 入口要求相同 `<commit>/<path>` 加 `.source.json` 证明布局，必须由主同步入口先验官方 Git 树导入；没有来源 sidecar 的镜像原件不读取。若 sidecar 提供 `gitBlobSha1`，也重新核对 Git blob 哈希。缺失或损坏停止，不自行切镜像。只有独立采集工具明确传 `--fetch-missing` 才允许逐件公共读取。403/429 立即停止。当前 canonical 和旧 Wiki 记录只用于确定覆盖/差异，不提升为解包事实。
+```sh
+node scripts/reconcile-datamine-equipment.mjs --repository /path/to/War-Thunder-Datamine
+node scripts/reconcile-datamine-equipment.mjs --repository /path/to/War-Thunder-Datamine --check
+node --test scripts/datamine-equipment-check.mjs
+WT_DATAMINE_REPOSITORY=/path/to/War-Thunder-Datamine node --test scripts/datamine-equipment-check.mjs
+```
+
+通过 `--repository` 或 `WT_DATAMINE_REPOSITORY` 指定完整 Git 仓库。固定完整 commit；使用公共 helper 读取 Git 对象与设备目录 tree，`directoryProof` 单独保留目录 tree ID、条目数及实际读取时间，设备目录不再依赖 `_directory/equipment.json` API 缓存。精确路径区分大小写，不用当前工作树字节代替 pin。
+
+读取无网络操作，不写重复原件缓存；不接受旧 snapshot/cache/fetch 参数。`--offline` 保留为兼容参数。只有 tree 证实路径不存在才记录 `SOURCE_ABSENT`；缺少 commit、损坏对象及未知错误停止。真实缺失单列 `sourceAbsent`，不冒充 HTTP 404。clone / fetch + merge 仅由主同步入口负责，本解析器不选 latest、不更新仓库。canonical 和旧 Wiki 记录仅用于覆盖/差异，不提升为解包事实。
 
 ## 检查
 
-`node scripts/reconcile-datamine-equipment.mjs --check` 离线复算对比（忽略读取时间）；`node --test scripts/datamine-equipment-check.mjs` 检查分类、质量、机型隔离、CSV、来源指针和拒绝未验证本地镜像。已通过 6 项验证，3,737 个参数指针对应 221 份来源 JSON。
+默认检查执行本地 Git fixture 和 CSV fixture；完整候选分类、质量、机型隔离及参数指针检查需显式提供仓库。Git fixture 覆盖历史 pin、HEAD/dirty 字节隔离、精确路径大小写、目录枚举、证明字段、真实缺失、坏 commit、损坏对象和解析错误停止。
+
+`--check` 离线复算完整事实与稳定来源身份（repository、commit、path、URL、bytes、SHA-256、parserVersion）；读取时间和验证机制的差异单独处理，旧目录 API 证明不参与参数比较。每次读取重新核验 Git blob。下面统计是历史候选结果，当前 Git 来源专项检查结果见文末。
 
 <!-- GENERATED COVERAGE -->
 
@@ -32,6 +43,7 @@
 | 字段 | 数量 |
 |---|---:|
 | source404s | 0 |
+| sourceAbsent | 0 |
 | networkGaps | 0 |
 | directoryFiles | 78 |
 | equipmentRecords | 49 |
@@ -101,3 +113,15 @@
 - legacy-equipment-not-present-in-current-vehicle-presets: 1
 
 完整明细见 JSON 的 unresolved。未有传感器的设备保留原始质量、类型及挂载配置，不推断能力。
+
+## 完整 Git 仓库实测（2026-12-09）
+
+固定 `5359b9a676cdc6ac6b055a26423a4291d198210b` / `2.62.0.27`。完整仓库工作树干净、非 shallow；该 pin 根 tree 为 `4119ac2a9e8a28024b2f1ce47f2235f0746922a8`（58,531 个 blob，合计 4,461,906,476 字节，为该版本文件总量，不是历史仓库磁盘占用）。三份候选均已从真实本地 Git 对象完整生成，来源含 Git blob ID、字节数、SHA-256、精确路径、URL 与本轮读取时间，没有读取旧 snapshot/cache 或联网补采。
+
+独立语义指纹比较确认：载具、挂载、设备及本地化/武器定义均未变化，共同来源字节数和 SHA-256 零差异。8 份 canonical 与 3 份展示配置哈希保持不变，没有更新 UI 或展示时间。差异仅为 Git 审计证明、载具 inputProofs 对应的新 canonical 输入，以及设备 `sourceAbsent: 0` 与目录 tree 证明。
+
+主线基于已完成的等价性验证，用精确 PID 停止了冗余的挂载重复 `--check`。该 replay 未完成，停止前未出现断言失败，不记为通过。本轮首次完整 Git 生成、独立语义比较及生成物/来源专项门槛均通过；不宣称整轮完整 `--check` 全部通过。完整候选仍在被忽略的 `data/generated/`；精简统计和哈希见 `data/datamine-reconciliation.json`。
+
+设备候选生成耗时 9.081 秒，379 份文件来源均带 Git 对象证明，另存设备目录 tree 证明。78 份设备配置全部解析，49 件设备与 29 份光学配置覆盖统计未变化，真实来源缺口为零。
+
+`WT_DATAMINE_REPOSITORY=<repo> node --test scripts/datamine-equipment-check.mjs` 实测 7/7 通过、无跳过（4.825 秒）；3,737 个参数指针逐一对应 221 份真实 Git JSON 原件。同时通过光学/radar 分类、明确质量、机型隔离、CSV、历史 pin/dirty 工作树、大小写、真实缺失、坏对象及拒绝 partial/shallow 仓库的 fixture。

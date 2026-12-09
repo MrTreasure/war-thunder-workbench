@@ -1,10 +1,9 @@
-import { fetchDatamineSource } from "./datamine-equipment-source.mjs";
+import { readDatamineSource, listGitDirectory } from "./datamine-equipment-source.mjs";
 import { readFile } from "node:fs/promises";
 export const commit = "5359b9a676cdc6ac6b055a26423a4291d198210b";
 export const gameVersion = "2.62.0.27";
 export const parserVersion = "datamine-equipment-v1";
 export const root = "aces.vromfs.bin_u/gamedata/";
-export const cacheDir = new URL("../artifacts/private-datamine-cache/", import.meta.url).pathname;
 export const equipmentOption = (o) =>
   /pod|mercury|litening|pave spike|pave tack|atl[ií]s|damocles|sniper|tiald|pdlct|kopyo|kopio|hod/i.test(
     o.name || "",
@@ -22,42 +21,27 @@ export function walk(value, fn, path = "$") {
 }
 export function localOptionsFromArgs() {
   const result = {};
-  for (const [flag, key] of [
-    ["--snapshot-cache", "snapshotCacheDir"],
-    ["--cache-dir", "sourceCacheDir"],
-  ]) {
-    const i = process.argv.indexOf(flag);
-    if (i < 0) continue;
-    if (!process.argv[i + 1] || process.argv[i + 1].startsWith("--"))
-      throw new Error(`Missing directory for ${flag}`);
-    result[key] = process.argv[i + 1];
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === "--repository") {
+      if (!args[i + 1] || args[i + 1].startsWith("--"))
+        throw new Error("--repository requires a directory");
+      result.repositoryPath = args[++i];
+    } else if (!["--offline", "--check"].includes(args[i]))
+      throw new Error(`Unsupported argument: ${args[i]}; use --repository <Git repository>`);
   }
   return result;
 }
 export async function collect({
-  offline = true,
   onProgress = () => {},
-  sourceCacheDir,
-  snapshotCacheDir,
+  repositoryPath = process.env.WT_DATAMINE_REPOSITORY,
 } = {}) {
-  const options = {
-    commit,
-    parserVersion,
-    cacheDir: sourceCacheDir || process.env.WT_DATAMINE_CACHE_DIR || cacheDir,
-    snapshotCacheDir,
-    offline,
-    proxy: process.env.WT_DATAMINE_PROXY,
-  };
+  if (!repositoryPath) throw new Error("Provide --repository or WT_DATAMINE_REPOSITORY.");
+  const options = { commit, parserVersion, repositoryPath };
   const records = new Map();
   async function get(path, extra = {}) {
     if (records.has(path)) return records.get(path);
-    let r;
-    try {
-      r = await fetchDatamineSource(path, { ...options, ...extra });
-    } catch (error) {
-      error.message = `${error.status === 404 ? "SOURCE_404" : error.status === 403 || error.status === 429 ? "ACCESS_STOP" : "NETWORK_OR_CACHE_GAP"}: ${error.message}`;
-      throw error;
-    }
+    const r = await readDatamineSource(path, { ...options, ...extra });
     records.set(path, r);
     onProgress(path);
     return r;
@@ -67,12 +51,12 @@ export async function collect({
   for (const n of ["units_weaponry", "units_modifications"])
     await get(`lang.vromfs.bin_u/lang/${n}.csv`);
   const directory = `${root}weapons/equipment`;
-  const index = await get("_directory/equipment.json", { directory });
-  const entries = JSON.parse(index.body);
-  if (
-    !Array.isArray(entries) ||
-    entries.some((x) => x.type !== "file" || !x.path.startsWith(`${directory}/`))
-  )
+  const { entries, provenance: directoryProof } = await listGitDirectory({
+    repositoryPath,
+    commit,
+    path: directory,
+  });
+  if (entries.some((x) => x.type !== "blob" || !x.path.startsWith(`${directory}/`)))
     throw new Error("Unexpected equipment directory structure");
   for (const entry of entries) if (entry.path.endsWith(".blkx")) await get(entry.path);
   const details = JSON.parse(
@@ -91,12 +75,12 @@ export async function collect({
     try {
       await get(path);
     } catch (error) {
-      if (error.status === 404) {
+      if (error.code === "SOURCE_ABSENT") {
         missing.push({
           vehicleId: id,
           sourcePath: path,
           reason: "flightmodel-not-found",
-          httpStatus: 404,
+          code: "SOURCE_ABSENT",
         });
         continue;
       }
@@ -118,8 +102,12 @@ export async function collect({
     try {
       r = await get(path);
     } catch (error) {
-      if (error.status === 404) {
-        missing.push({ sourcePath: path, reason: "referenced-source-http-404", httpStatus: 404 });
+      if (error.code === "SOURCE_ABSENT") {
+        missing.push({
+          sourcePath: path,
+          reason: "referenced-source-absent",
+          code: "SOURCE_ABSENT",
+        });
         continue;
       }
       throw error;
@@ -135,13 +123,13 @@ export async function collect({
     records,
     details,
     missing,
+    directoryProof,
     directoryEntries: entries.filter((x) => x.path.endsWith(".blkx")).map((x) => x.path),
   };
 }
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const r = await collect({
     ...localOptionsFromArgs(),
-    offline: !process.argv.includes("--fetch-missing"),
     onProgress: (p) => console.log(p),
   });
   console.log(
