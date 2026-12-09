@@ -9,6 +9,7 @@ const releases = await read("vehicle-releases.json");
 const catalog = await read("generated/catalog.json");
 const storeOffers = await read("store-vehicle-offers.json");
 const storePrices = await read("store-prices.json");
+const vehicleDetails = await read("vehicle-details.json");
 for (const country of Object.keys(catalog.countries)) {
   const payload = await read(`generated/countries/country-${country}.json`);
   const expected = preview.vehicles.filter((entry) => entry.country === country && !entry.removedFromGame);
@@ -19,8 +20,12 @@ for (const country of Object.keys(catalog.countries)) {
   for (const entry of expected) {
     const actual = payload.previewVehicles.find((row) => row.unit.id === entry.unit.id);
     const offer = storeOffers.vehicles[entry.unit.id];
+    const enriched = structuredClone(entry);
+    const arcs = vehicleDetails.vehicles[entry.unit.id]?.groundFireArcs;
+    if (arcs) enriched.unit.groundFireArcs = arcs;
+    assert.deepEqual(actual.unit.groundFireArcs, enriched.unit.groundFireArcs);
     if (!offer) {
-      assert.deepEqual(actual, entry);
+      assert.deepEqual(actual, enriched);
       continue;
     }
     assert.deepEqual(
