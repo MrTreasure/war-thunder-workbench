@@ -1,6 +1,6 @@
 /** Build only the public history exhibit; private research never enters the upload. */
 import { readFile, writeFile, mkdir, copyFile, stat, rename, chmod } from "node:fs/promises";
-import { resolve, dirname } from "node:path";
+import { resolve, dirname, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { build } from "esbuild";
@@ -14,9 +14,10 @@ const source = resolve(root, "docs/tank-history-preview");
 const catalog = JSON.parse(await readFile(resolve(root, "data/vehicle-history-preview.json"), "utf8"));
 const sha = (body) => createHash("sha256").update(body).digest("hex");
 const esc = (text) => String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-if (catalog.descriptions.length !== 48 || catalog.photos.length !== 14) throw Error("Expected the reviewed 48 descriptions and 14 photographs");
+const expected = catalog.reviewedCounts;
+if (!expected || !Number.isInteger(expected.photos) || !Number.isInteger(expected.descriptions) || expected.photos < 1 || expected.photos > 500 || expected.descriptions < 1 || expected.descriptions > 500 || catalog.descriptions.length !== expected.descriptions || catalog.photos.length !== expected.photos) throw Error("History contents differ from the reviewed counts");
 const ids = new Set(catalog.descriptions.map((item) => item.id));
-if (ids.size !== 48 || new Set(catalog.photos.map((item) => item.id)).size !== 14) throw Error("Duplicate identities");
+if (ids.size !== expected.descriptions || new Set(catalog.photos.map((item) => item.id)).size !== expected.photos) throw Error("Duplicate identities");
 for (const entry of catalog.descriptions) {
   if (!entry.summary || !catalog.countries[entry.country] || !entry.source.includes(catalog.sourceCommit)) throw Error("Invalid description: " + entry.title);
 }
@@ -28,12 +29,14 @@ const put = async (path, body) => {
 };
 const publicPhotos = [];
 for (const photo of catalog.photos) {
-  if (!/^[a-z0-9_-]+\.jpg$/.test(photo.file) || !catalog.countries[photo.country]) throw Error("Invalid photograph metadata");
+  if (!/^[a-z0-9_-]+\.(jpg|png)$/.test(photo.file) || !catalog.countries[photo.country]) throw Error("Invalid photograph metadata");
   const body = await readFile(resolve(source, "photos", photo.file));
-  if (body.length !== photo.bytes || sha(body) !== photo.sha256 || body.length > 2_000_000 || body[0] !== 255 || body[1] !== 216) throw Error("Unverified photo: " + photo.file);
+  const extension = extname(photo.file);
+  const signatureMatches = extension === ".jpg" ? body[0] === 255 && body[1] === 216 && body[2] === 255 : body.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
+  if (body.length !== photo.bytes || sha(body) !== photo.sha256 || body.length > 2_000_000 || !signatureMatches) throw Error("Unverified photo: " + photo.file);
   if (photo.descriptionId && !ids.has(photo.descriptionId)) throw Error("Missing linked description");
   for (const url of [photo.articleSource, photo.photoSource]) if (new URL(url).protocol !== "https:") throw Error("HTTPS source required");
-  const path = `assets/history-${photo.id}.${photo.sha256.slice(0, 16)}.jpg`;
+  const path = `assets/history-${photo.id}.${photo.sha256.slice(0, 16)}${extension}`;
   await put(path, body);
   const { id, title, country, caption, identity, articleSource, photoSource, license, credit, descriptionId } = photo;
   publicPhotos.push({ id, title, country, caption, identity, articleSource, photoSource, license, credit, descriptionId, aliases: photo.aliases || "", src: "../" + path });
@@ -50,10 +53,10 @@ const descriptionById = new Map(catalog.descriptions.map((entry) => [entry.id, e
 const initial = publicPhotos.map((photo) => `<article class="archive-card"><a class="photo-button" href="${esc(photo.src)}" data-photo="${esc(photo.id)}" aria-label="放大${esc(photo.title)}的历史照片"><img src="${esc(photo.src)}" alt="${esc(photo.title)}：${esc(photo.caption)}" loading="lazy" decoding="async" width="640" height="420"><span class="zoom-mark">放大照片</span></a><div class="card-copy"><p class="country-label">${esc(catalog.countries[photo.country])}</p><h2>${esc(photo.title)}</h2><p class="card-summary">${esc(descriptionById.get(photo.descriptionId)?.summary || photo.caption)}</p>${photo.credit ? `<p class="photo-credit">${esc(photo.credit)}</p>` : ""}<div class="card-actions"><button data-photo="${esc(photo.id)}">照片与介绍</button><a href="${esc(photo.photoSource)}" target="_blank" rel="noopener noreferrer">图片来源</a></div></div></article>`).join("");
 let html = await readFile(resolve(source, "index.html"), "utf8");
 const cover = publicPhotos.find((photo) => photo.id === "m18-hellcat-wiesloch-19450401");
-const replacements = { CSS: "../" + cssPath, JS: "../" + jsPath, COVER: cover.src, INITIAL: initial, PHOTO_COUNT: "14", DESCRIPTION_COUNT: "48", COUNTRIES: Object.entries(catalog.countries).map(([value, label]) => `<option value="${esc(value)}"${value === "all" ? " selected" : ""}>${esc(label)}</option>`).join("") };
+const replacements = { CSS: "../" + cssPath, JS: "../" + jsPath, COVER: cover.src, INITIAL: initial, PHOTO_COUNT: String(expected.photos), DESCRIPTION_COUNT: String(expected.descriptions), COUNTRIES: Object.entries(catalog.countries).map(([value, label]) => `<option value="${esc(value)}"${value === "all" ? " selected" : ""}>${esc(label)}</option>`).join("") };
 html = html.replace(/@@([A-Z_]+)@@/g, (_, key) => { if (!(key in replacements)) throw Error("Unknown HTML token"); return replacements[key]; });
 if (/@@|artifacts\/|private-|\/vol1\/|\/home\/|-----BEGIN .*PRIVATE KEY/.test(html + new TextDecoder().decode(js))) throw Error("Private or unfinished content in output");
-if ((html.match(/class="archive-card"/g) || []).length !== 14) throw Error("Incomplete initial exhibit");
+if ((html.match(/class="archive-card"/g) || []).length !== expected.photos) throw Error("Incomplete initial exhibit");
 await put("tank-history/index.html", Buffer.from(html));
 for (const file of published) if (file.path.endsWith(".json")) throw Error("Do not publish standalone source JSON");
 const report = { builtAt: new Date().toISOString(), url: "https://render.mrtreasure.cc/war-thunder-trees/tank-history/", photos: publicPhotos.length, descriptions: ids.size, files: published };
