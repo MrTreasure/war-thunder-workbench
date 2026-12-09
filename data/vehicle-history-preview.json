@@ -1,6 +1,6 @@
 {
   "title": "坦克历史档案",
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-09T11:05:49.006019+00:00",
   "sourceCommit": "6855fbc65f4fa29ada33a65388ffeb2cf35a995c",
   "descriptionBasis": "旧Wiki保存的1.55之前游戏内英文介绍；中文为本次整理的现代摘要。",
   "photoBasis": "英文与俄文旧Wiki图片备份及对应的历史照片来源。",
@@ -497,6 +497,223 @@
   ],
   "photos": [
     {
+      "id": "jagdpanther-history",
+      "title": "猎豹（来源标注）",
+      "country": "germany",
+      "caption": "旧俄文Wiki《Jagdpanther G1》历史段落配图。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "jagdpanther-history.jpg",
+      "sha256": "748418353f9e2851269da96fe86e03104d3ffdb2e3fe77221ca86dedf87b2ecd",
+      "bytes": 72678,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "aliases": "Jagdpanther",
+      "sourceReference": {
+        "pageTitle": "Jagdpanther G1",
+        "revisionId": "100415",
+        "revisionTimestamp": "2023-11-12T20:28:54Z",
+        "matchingLines": [
+          "[[Файл:Jagdpanther. Историческая справка.jpg|300px|мини|справа]]"
+        ],
+        "containingArticleVehicleCode": "germ_panzerjager_panther",
+        "originalFilename": "Jagdpanther._Историческая_справка.jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/b/b9/Jagdpanther._%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:51:31.650612+00:00",
+        "sha1": "23b799c8316a98b5dd791fc3cfec402660852f0f"
+      }
+    },
+    {
+      "id": "ferdinand-towing",
+      "title": "斐迪南（来源标注）",
+      "country": "germany",
+      "caption": "原图注：库默斯多夫牵引试验。原文件名标注Ferdinand，图片出现在保时捷虎指挥型条目。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。文件名与所属文章分开记录，不将牵引试验车自动认定为游戏中的量产改型。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "ferdinand-towing.png",
+      "sha256": "530013c28e8e0a8ca1126a0b515404ca1d7a6a6889752453f4fea930cb1f4a2b",
+      "bytes": 541144,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "aliases": "Ferdinand",
+      "sourceReference": {
+        "pageTitle": "Pz.Bef.Wg.VI P",
+        "revisionId": "51713",
+        "revisionTimestamp": "2020-11-19T19:03:54Z",
+        "matchingLines": [
+          "[[Файл:Буксировка Ferdinand.png|Буксировочные испытания в Куммерсдорфе|250px|мини|справа]]"
+        ],
+        "containingArticleVehicleCode": "germ_panzerbefelhswagen_VI_P",
+        "originalFilename": "Буксировка_Ferdinand.png",
+        "originalUrl": "https://wiki.warthunder.ru/images/2/20/%D0%91%D1%83%D0%BA%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0_Ferdinand.png",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:51:31.650612+00:00",
+        "sha1": "93d7a768ac5346511e202098a59648011af02c39"
+      }
+    },
+    {
+      "id": "panzer-iv-f2-bundesarchiv",
+      "title": "四号 F2（来源标注）",
+      "country": "germany",
+      "caption": "原图注：1942年7月，法国的Pz.Kpfw.IV Ausf.F2。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "原文件名：Bundesarchiv Bild 101III-Zschaeckel-167-22；作者与授权未另行核实。",
+      "file": "panzer-iv-f2-bundesarchiv.jpg",
+      "sha256": "7b88f59d2a9992f7c2b462c40ae70576839911086aa855543b021999892db2ed",
+      "bytes": 56588,
+      "descriptionId": "fde115153b8e",
+      "articleReferenceVerified": true,
+      "aliases": "Pz.IV F2",
+      "sourceReference": {
+        "pageTitle": "KwK 40 (75-мм)",
+        "revisionId": "32237",
+        "revisionTimestamp": "2019-11-20T13:39:36Z",
+        "matchingLines": [
+          "Panzer_IV_F2_img_7_Bundesarchiv_Bild_101III-Zschaeckel-167-22,_Frankreich,_Panzer_bei_Fahrt_durch_eine_Ortschaft.jpg | Pz.Kpfw.IV Ausf.F2. Франция, июль 1942 года."
+        ],
+        "containingArticleVehicleCode": null,
+        "originalFilename": "Panzer_IV_F2_img_7_Bundesarchiv_Bild_101III-Zschaeckel-167-22,_Frankreich,_Panzer_bei_Fahrt_durch_eine_Ortschaft.jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/a/a9/Panzer_IV_F2_img_7_Bundesarchiv_Bild_101III-Zschaeckel-167-22%2C_Frankreich%2C_Panzer_bei_Fahrt_durch_eine_Ortschaft.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:51:31.650612+00:00",
+        "sha1": "0df75b50d12089a04a20c97851af76b82473b5c5"
+      }
+    },
+    {
+      "id": "panzer-ii-c-africa",
+      "title": "二号 C（来源标注）",
+      "country": "germany",
+      "caption": "原图注：德国非洲军所属的Pz.Kpfw.II Ausf.C。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "panzer-ii-c-africa.jpg",
+      "sha256": "bf8a5bc291aade743ec193f28e689ba93e7d6fc93a568caba7271a772b13d5e7",
+      "bytes": 38950,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "aliases": "Pz.II C",
+      "sourceReference": {
+        "pageTitle": "Pz.II C",
+        "revisionId": "99849",
+        "revisionTimestamp": "2023-11-01T15:39:54Z",
+        "matchingLines": [
+          "Файл:Пз 2 С в Афирике(для статьи).jpg|Pz.Kpfw. II Ausf. C из состава немецкого Африканского корпуса"
+        ],
+        "containingArticleVehicleCode": "germ_pzkpfw_II_ausf_C",
+        "originalFilename": "Пз_2_С_в_Афирике(для_статьи).jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/3/3f/%D0%9F%D0%B7_2_%D0%A1_%D0%B2_%D0%90%D1%84%D0%B8%D1%80%D0%B8%D0%BA%D0%B5%28%D0%B4%D0%BB%D1%8F_%D1%81%D1%82%D0%B0%D1%82%D1%8C%D0%B8%29.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:51:31.650612+00:00",
+        "sha1": "a51a2d25366d7db7ca28739d79e3754eb497804b"
+      }
+    },
+    {
+      "id": "panzer-iv-f1-gallery-013",
+      "title": "四号 F1（来源标注）",
+      "country": "germany",
+      "caption": "原图注：装备短身管火炮的Pz.Kpfw.IV Ausf.F1；配于F2条目的发展历史部分。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "panzer-iv-f1-gallery-013.jpg",
+      "sha256": "b89324220632b3ac9446a0c239ccfd865e116c5d5ad6d4c258998f8a8c4332dd",
+      "bytes": 85740,
+      "descriptionId": "f66c99201b51",
+      "articleReferenceVerified": true,
+      "aliases": "Pz.IV F1",
+      "sourceReference": {
+        "pageTitle": "Pz.IV F2",
+        "revisionId": "100991",
+        "revisionTimestamp": "2023-11-21T15:45:19Z",
+        "matchingLines": [
+          "[[Файл:Pz.Kpfw. IV Ausf. F1 Фотогалерея 013.jpg|thumb|380px|right|Pz.Kpfw. IV Ausf. F1 с короткоствольным орудием]]"
+        ],
+        "containingArticleVehicleCode": "germ_pzkpfw_IV_ausf_F2",
+        "originalFilename": "Pz.Kpfw._IV_Ausf._F1_Фотогалерея_013.jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/7/7c/Pz.Kpfw._IV_Ausf._F1_%D0%A4%D0%BE%D1%82%D0%BE%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B5%D1%8F_013.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:51:31.650612+00:00",
+        "sha1": "96e4c9b4c2a8d9dca47a6cfe703cb95108f2d398"
+      }
+    },
+    {
+      "id": "panther-d-gallery-1",
+      "title": "黑豹 D（来源标注）",
+      "country": "germany",
+      "caption": "原图注：Pz.Kpfw.Panther Ausf.D。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "panther-d-gallery-1.jpg",
+      "sha256": "66e0267b4d66770be0c77cafac2c1b488166216cd64bff225716daeca9beafb9",
+      "bytes": 111245,
+      "descriptionId": "803db2b7ac06",
+      "articleReferenceVerified": true,
+      "aliases": "Panther D",
+      "sourceReference": {
+        "pageTitle": "Panther D",
+        "revisionId": "101806",
+        "revisionTimestamp": "2023-12-11T08:24:40Z",
+        "matchingLines": [
+          "[[Файл:Pz.Kpfw. Panther Ausf. D фотогалерея 1.jpg|thumb|300px|right|Pz.Kpfw. Panther Ausf. D]]"
+        ],
+        "containingArticleVehicleCode": "germ_pzkpfw_V_ausf_d_panther",
+        "originalFilename": "Pz.Kpfw._Panther_Ausf._D_фотогалерея_1.jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/c/c3/Pz.Kpfw._Panther_Ausf._D_%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B5%D1%8F_1.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:51:31.650612+00:00",
+        "sha1": "17c4ad5161b96cbeec5c223f1c455b4554f450fb"
+      }
+    },
+    {
+      "id": "panther-g-gallery-20",
+      "title": "黑豹 G（来源标注）",
+      "country": "germany",
+      "caption": "原图注：一名美军士兵站在被遗弃的Pz.Kpfw.V Ausf.G旁。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "panther-g-gallery-20.jpg",
+      "sha256": "675d6929d7186dd3d8866e220db1ed7f0206de801bbde5e1c724de690e56d02c",
+      "bytes": 147210,
+      "descriptionId": "62284e17be20",
+      "articleReferenceVerified": true,
+      "aliases": "Panther G",
+      "sourceReference": {
+        "pageTitle": "Panther G",
+        "revisionId": "101099",
+        "revisionTimestamp": "2023-11-25T14:28:48Z",
+        "matchingLines": [
+          "Файл:Pz.Kpfw. V Ausf. G фотогалерея 20.jpg|Американский солдат рядом с брошенной Pz.Kpfw. V Ausf. G"
+        ],
+        "containingArticleVehicleCode": "germ_pzkpfw_V_ausf_g_panther",
+        "originalFilename": "Pz.Kpfw._V_Ausf._G_фотогалерея_20.jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/1/19/Pz.Kpfw._V_Ausf._G_%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B5%D1%8F_20.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:51:31.650612+00:00",
+        "sha1": "471eb99c33b64331084c7269159db1835061998f"
+      }
+    },
+    {
       "id": "marder-iii-north-africa-1943",
       "title": "黄鼠狼 III",
       "country": "germany",
@@ -774,6 +991,193 @@
       "descriptionId": null,
       "articleReferenceVerified": false,
       "aliases": "三号突击炮 三突"
+    },
+    {
+      "id": "t-28-kirov-assembly-1935",
+      "title": "T-28",
+      "country": "ussr",
+      "caption": "原图注：1935年，基洛夫工厂车间内装配的T-28。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "t-28-kirov-assembly-1935.jpg",
+      "sha256": "93ee58937505113060cd5e391893acdbc4137058c2c01f2ad28b534f7af412ee",
+      "bytes": 22961,
+      "descriptionId": "9c62795add0c",
+      "articleReferenceVerified": true,
+      "aliases": "T28",
+      "sourceReference": {
+        "pageTitle": "Т-28",
+        "revisionId": "97814",
+        "revisionTimestamp": "2023-09-13T08:30:28Z",
+        "matchingLines": [
+          "Файл:Т-28 (Gallery2).jpg|Сборка танков Т-28 в цехе Кировского завода. 1935 год",
+          "Файл:Т-28 (Gallery2).jpg|"
+        ],
+        "containingArticleVehicleCode": "ussr_t_28",
+        "originalFilename": "Т-28_(Gallery2).jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/4/40/%D0%A2-28_%28Gallery2%29.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:52:53.400606+00:00",
+        "sha1": "f51a13206750eea72f63872edea0a387208c59d8"
+      }
+    },
+    {
+      "id": "kv-2-rail-platform",
+      "title": "KV-2（1940，来源标注）",
+      "country": "ussr",
+      "caption": "原图注：铁路平板车上的KV-2。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。来源为1940型条目，不关联现有1939型中文摘要。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "kv-2-rail-platform.jpg",
+      "sha256": "c263649056d2b9edae0533d72326815457375ffeded8fd31aa20afac408f9bd7",
+      "bytes": 247360,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "aliases": "KV2",
+      "sourceReference": {
+        "pageTitle": "КВ-2 (1940)",
+        "revisionId": "51470",
+        "revisionTimestamp": "2020-11-19T13:49:46Z",
+        "matchingLines": [
+          " Файл:КВ-2 1940 года на ЖД платформе.jpg|КВ-2 на Ж/Д платформе"
+        ],
+        "containingArticleVehicleCode": "ussr_kv_2_1940",
+        "originalFilename": "КВ-2_1940_года_на_ЖД_платформе.jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/d/db/%D0%9A%D0%92-2_1940_%D0%B3%D0%BE%D0%B4%D0%B0_%D0%BD%D0%B0_%D0%96%D0%94_%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B5.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:52:53.400606+00:00",
+        "sha1": "8911604430860688eb1ecf20aefdd261c3cf6492"
+      }
+    },
+    {
+      "id": "t-50-photo-3",
+      "title": "T-50",
+      "country": "ussr",
+      "caption": "旧俄文Wiki《Т-50》画廊配图，坦克停于坡地。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "t-50-photo-3.jpg",
+      "sha256": "20eca31ce5405d37a05b5c7702646dd9b62b281226ef39ec8ce2ab5d4e301395",
+      "bytes": 46003,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "aliases": "T50",
+      "sourceReference": {
+        "pageTitle": "Т-50",
+        "revisionId": "11444",
+        "revisionTimestamp": "2018-08-26T16:09:02Z",
+        "matchingLines": [
+          "Файл:Т-50 фото 3.jpg|"
+        ],
+        "containingArticleVehicleCode": "ussr_t_50",
+        "originalFilename": "Т-50_фото_3.jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/0/06/%D0%A2-50_%D1%84%D0%BE%D1%82%D0%BE_3.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:52:53.400606+00:00",
+        "sha1": "0862fbf435f75589af54cd5f0eb893c0ea20d851"
+      }
+    },
+    {
+      "id": "t-60-gorky-factory",
+      "title": "T-60",
+      "country": "ussr",
+      "caption": "原图注：1942年2月，高尔基汽车厂院内的T-60。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "t-60-gorky-factory.jpg",
+      "sha256": "793fab0b6aa54d4599f0b38ea775e89df0631e4fce84e574b7cfe8a4a5d2e82a",
+      "bytes": 200221,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "aliases": "T60",
+      "sourceReference": {
+        "pageTitle": "Т-60",
+        "revisionId": "97564",
+        "revisionTimestamp": "2023-09-02T10:08:11Z",
+        "matchingLines": [
+          "[[Файл:Т-60 Горьковский завод.jpg|thumb|300px|right|Т-60 во дворе Горьковского автозавода, февраль 1942 года]]"
+        ],
+        "containingArticleVehicleCode": "ussr_t_60_1941",
+        "originalFilename": "Т-60_Горьковский_завод.jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/6/60/%D0%A2-60_%D0%93%D0%BE%D1%80%D1%8C%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:52:53.400606+00:00",
+        "sha1": "3140d01699a6e770d4dccfaca3356304bf223c85"
+      }
+    },
+    {
+      "id": "t-70-leningrad-1944",
+      "title": "T-70",
+      "country": "ussr",
+      "caption": "旧俄文Wiki《Т-70》配图，实车与乘员；文件名提及列宁格勒方面军及1944年1月，尚未独立核实。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "t-70-leningrad-1944.jpg",
+      "sha256": "afe581cad8488c61044d7fbbae5ae8a877f682843ba3207de62421e14d97b81f",
+      "bytes": 212283,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "aliases": "T70",
+      "sourceReference": {
+        "pageTitle": "Т-70",
+        "revisionId": "97565",
+        "revisionTimestamp": "2023-09-02T11:07:33Z",
+        "matchingLines": [
+          "[[Файл:War-book.ru Т-70, Ленинградский фронт, январь 1944 г. Пожаловаться.jpg|мини]]"
+        ],
+        "containingArticleVehicleCode": "ussr_t_70_1942",
+        "originalFilename": "War-book.ru_Т-70,_Ленинградский_фронт,_январь_1944_г._Пожаловаться.jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/d/d4/War-book.ru_%D0%A2-70%2C_%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D1%84%D1%80%D0%BE%D0%BD%D1%82%2C_%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C_1944_%D0%B3._%D0%9F%D0%BE%D0%B6%D0%B0%D0%BB%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:52:53.400606+00:00",
+        "sha1": "dd2e186bcd337634e8d4740abfe295c8aab8dd8e"
+      }
+    },
+    {
+      "id": "kv-220-workshop",
+      "title": "KV-220",
+      "country": "ussr",
+      "caption": "原图注：车间内的KV-220。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "kv-220-workshop.jpg",
+      "sha256": "3edff8a6a211cede063594887e8149094ef1d338e5f72d65db070450a118b7ce",
+      "bytes": 217741,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "aliases": "KV220",
+      "sourceReference": {
+        "pageTitle": "КВ-220",
+        "revisionId": "88307",
+        "revisionTimestamp": "2023-01-18T12:26:21Z",
+        "matchingLines": [
+          "[[Файл:КВ-220 в цеху.jpg|thumb|right|300px|КВ-220 в цеху]]"
+        ],
+        "containingArticleVehicleCode": "ussr_kv_220",
+        "originalFilename": "КВ-220_в_цеху.jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/0/01/%D0%9A%D0%92-220_%D0%B2_%D1%86%D0%B5%D1%85%D1%83.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:52:53.400606+00:00",
+        "sha1": "f3e12fd05369a122b008afd6818bf5c96ef6115f"
+      }
     },
     {
       "id": "bt-5-history",
@@ -1142,6 +1546,37 @@
       "aliases": ""
     },
     {
+      "id": "t34-heavy-gallery-1",
+      "title": "T34 重型坦克（来源标注）",
+      "country": "usa",
+      "caption": "旧俄文Wiki美军《T34》条目配图，非苏联T-34。",
+      "identity": "原俄文Wiki图注或正文配图关联；具体构型与拍摄时间未另行鉴定，图注中的时间、地点仅为来源记载。",
+      "articleSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "photoSource": "https://archive.org/details/wiki-wiki.warthunder.ru-20231216",
+      "license": "来源未注明授权",
+      "credit": "",
+      "file": "t34-heavy-gallery-1.jpg",
+      "sha256": "ed693b085b1b743feecfd610df09e948d24e3d6fc47282a94cdfa9576086d7c3",
+      "bytes": 148812,
+      "descriptionId": null,
+      "articleReferenceVerified": true,
+      "aliases": "T34 heavy tank (unconfirmed)",
+      "sourceReference": {
+        "pageTitle": "T34",
+        "revisionId": "84279",
+        "revisionTimestamp": "2022-11-27T12:09:17Z",
+        "matchingLines": [
+          "[[Файл:T34 (Gallery1).jpg|мини]]"
+        ],
+        "containingArticleVehicleCode": "us_t34",
+        "originalFilename": "T34_(Gallery1).jpg",
+        "originalUrl": "https://wiki.warthunder.ru/images/f/fe/T34_%28Gallery1%29.jpg",
+        "archiveUrl": "https://archive.org/download/wiki-wiki.warthunder.ru-20231216/wiki.warthunder.ru-20231216-images.7z",
+        "readAt": "2026-12-09T10:51:31.650612+00:00",
+        "sha1": "8f35c89f3d6d94a2839af53cf23007b594746585"
+      }
+    },
+    {
       "id": "m60-1963",
       "title": "M60",
       "country": "usa",
@@ -1471,7 +1906,7 @@
     }
   ],
   "reviewedCounts": {
-    "photos": 47,
+    "photos": 61,
     "descriptions": 48
   }
 }
