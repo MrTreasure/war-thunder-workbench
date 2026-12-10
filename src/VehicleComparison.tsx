@@ -19,7 +19,7 @@ import {
   comparedVehicleKey,
   comparisonMetricRows,
   groundShells,
-  groundFireArcOptions,
+  mainGunFireArc,
   groundFireArcRange,
   shellPenetration,
   spadedValue,
@@ -100,7 +100,6 @@ export function VehicleComparison({
 }) {
   const [mode, setMode] = useState(initialMode);
   const [choices, setChoices] = useState<Record<string, string>>({});
-  const [arcChoices, setArcChoices] = useState<Record<string, string>>({});
   const [angle, setAngle] = useState("source");
   const category = entries[0]?.category;
   const [purposeId, setPurposeId] = useState("");
@@ -128,15 +127,10 @@ export function VehicleComparison({
       available.find((item) => item.key === choices[comparedVehicleKey(entry)]) || available[0]
     );
   });
-  const arcOptions = entries.map((entry) => groundFireArcOptions(entry.unit));
-  const selectedArcs = arcOptions.map(
-    (options, index) =>
-      options.find((option) => option.key === arcChoices[keys[index]]) || options[0],
-  );
+  const mainGuns = entries.map((entry) => mainGunFireArc(entry.unit));
   function removeEntry(key: string) {
     onRemove(new Set([key]));
     setChoices((old) => Object.fromEntries(Object.entries(old).filter(([value]) => value !== key)));
-    setArcChoices((old) => Object.fromEntries(Object.entries(old).filter(([value]) => value !== key)));
   }
   const section = (title: string, control?: ReactNode) => (
     <tr className="wt-vehicle-compare-section">
@@ -342,94 +336,19 @@ export function VehicleComparison({
                   )}
                   {category === "ground" && (
                     <>
-                      {section("武器射界")}
-                      <tr className="wt-vehicle-compare-arc-note">
-                        <td colSpan={entries.length + 1}>
-                          解包节点局部角度；不合成车体射界。分区限制按对应水平区间读取，配件配置单独选择。
-                        </td>
-                      </tr>
-                      <tr>
-                        <th scope="row">射界武器／配置</th>
-                        {entries.map((entry, index) => (
-                          <td key={keys[index]}>
-                            {selectedArcs[index] ? (
-                              <GameSelect
-                                aria-label={`${entry.unit.name} 射界武器／配置`}
-                                value={selectedArcs[index].key}
-                                onValueChange={(value) =>
-                                  setArcChoices((old) => ({ ...old, [keys[index]]: value }))
-                                }
-                              >
-                                {arcOptions[index].map((option) => (
-                                  <option key={option.key} value={option.key}>
-                                    {option.modificationId
-                                      ? loadoutWeaponName(option.modificationId)
-                                      : "基础配置"}
-                                    {" · "}
-                                    {option.weapon.trigger ||
-                                      `武器 ${option.weapon.configIndex + 1}`}
-                                    {" · "}
-                                    {groundWeaponName(
-                                      loadoutWeaponName(
-                                        option.weapon.weaponPath
-                                          ?.split("/")
-                                          .pop()
-                                          ?.replace(/\.blk$/, "")
-                                          .replace(/_user_/g, " ")
-                                          .replace(/_/g, " ") || "武器名称未提供",
-                                      ),
-                                    )}
-                                  </option>
-                                ))}
-                              </GameSelect>
-                            ) : entry.unit.groundFireArcs?.status === "not_provided" ? (
-                              "来源未提供射界"
-                            ) : (
-                              "暂无射界资料"
-                            )}
-                          </td>
-                        ))}
-                      </tr>
+                      {section("主炮射界")}
                       <ComparisonRow
                         label="水平射界"
-                        values={selectedArcs.map((option) =>
-                          groundFireArcRange(option?.weapon.limits.yaw),
-                        )}
+                        values={mainGuns.map((weapon) => groundFireArcRange(weapon?.limits.yaw))}
+                        notes={mainGuns.map((weapon) => (weapon ? null : "主炮射界未提供"))}
                       />
                       <ComparisonRow
                         label="俯仰射界"
-                        values={selectedArcs.map((option) =>
-                          groundFireArcRange(option?.weapon.limits.pitch),
+                        values={mainGuns.map((weapon) => groundFireArcRange(weapon?.limits.pitch))}
+                        notes={mainGuns.map((weapon) =>
+                          weapon ? "主炮节点角度，实际范围可能随炮塔朝向变化" : null,
                         )}
                       />
-                      <tr>
-                        <th scope="row">
-                          分区俯仰限制<small>水平区间 → 俯仰区间</small>
-                        </th>
-                        {selectedArcs.map((option, index) => (
-                          <td key={keys[index]}>
-                            {option?.weapon.limitsTable.length ? (
-                              <ul className="wt-vehicle-compare-arc-limits">
-                                {option.weapon.limitsTable.map((limit) => (
-                                  <li key={limit.id}>
-                                    {groundFireArcRange(limit.yaw)} →{" "}
-                                    {groundFireArcRange(limit.pitch)}
-                                  </li>
-                                ))}
-                              </ul>
-                            ) : option ? (
-                              "来源未列出分区限制"
-                            ) : (
-                              "—"
-                            )}
-                            {option &&
-                              (option.weapon.unparsedLimits != null ||
-                                option.weapon.unparsedLimitsTable != null) && (
-                                <small>存在未解析限制，已列范围不代表完整射界。</small>
-                              )}
-                          </td>
-                        ))}
-                      </tr>
                       {section("装甲与防护")}
                       <ComparisonRow
                         label="装甲类型"

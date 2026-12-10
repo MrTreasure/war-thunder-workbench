@@ -162,30 +162,29 @@ export function shellPenetration(
       )?.mm ?? null);
 }
 
-/** Keep base and modification configurations separate; never compose local-node limits. */
-export function groundFireArcOptions(unit: Vehicle) {
+/** Select only a source-identified main cannon in the base configuration. */
+export function mainGunFireArc(unit: Vehicle) {
   const arcs = unit.groundFireArcs;
-  if (arcs?.status !== "available") return [];
-  return [
-    ...(arcs.baseStatus === "available"
-      ? arcs.weapons
-          .filter((weapon) => !weapon.isDummy)
-          .map((weapon) => ({
-            key: `base:${weapon.id}`,
-            modificationId: null as string | null,
-            weapon,
-          }))
-      : []),
-    ...arcs.variants.flatMap((variant) =>
-      variant.weapons
-        .filter((weapon) => !weapon.isDummy)
-        .map((weapon) => ({
-          key: `variant:${variant.modificationId}:${weapon.id}`,
-          modificationId: variant.modificationId,
-          weapon,
-        })),
-    ),
-  ];
+  if (arcs?.status !== "available" || arcs.baseStatus !== "available") return undefined;
+  const cannons = arcs.weapons.filter(
+    (weapon) => !weapon.isDummy && /_cannon(?:_[^/]*)?\.blk$/i.test(weapon.weaponPath || ""),
+  );
+  const primary = cannons.filter((weapon) => weapon.triggerGroup === "primary");
+  const candidates = primary.length
+    ? primary
+    : cannons.filter((weapon) => weapon.trigger === "gunner0" && weapon.triggerGroup === null);
+  const first = candidates[0];
+  // Multiple mounts with different limits cannot be collapsed into one cannon's range.
+  return first &&
+    candidates.every(
+      (weapon) =>
+        JSON.stringify(weapon.limits) === JSON.stringify(first.limits) &&
+        JSON.stringify(weapon.limitsTable) === JSON.stringify(first.limitsTable) &&
+        weapon.turret.head === first.turret.head &&
+        weapon.turret.gun === first.turret.gun,
+    )
+    ? first
+    : undefined;
 }
 
 export function groundFireArcRange(limits: [number, number] | null | undefined) {

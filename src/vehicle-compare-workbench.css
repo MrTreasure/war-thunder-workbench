@@ -259,18 +259,6 @@
   color: var(--wt-muted);
   line-height: 1.6;
 }
-.wt-vehicle-compare-arc-limits {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 5px;
-  font-size: 12px;
-}
-.wt-vehicle-compare-table .wt-vehicle-compare-arc-note td {
-  color: var(--wt-muted);
-  font-size: 12px;
-}
 .wt-vehicle-compare-note {
   flex-shrink: 0;
   margin: 0;
@@ -317,7 +305,11 @@
   position: sticky;
   top: 0;
   z-index: 3;
-  background: var(--wt-panel);
+}
+/* Sticky vehicle headings must fully cover the scrolling data beneath them. */
+.wt-vehicle-compare-table thead th,
+.wt-vehicle-compare-table thead th:first-child {
+  background: #2b4254;
 }
 .wt-vehicle-compare-table thead th:first-child {
   z-index: 4;

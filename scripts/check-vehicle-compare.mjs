@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import display from "../data/ground-combat-display.json" with { type: "json" };
 import { equipmentLabel, equipmentValue, equipmentParameter } from "../src/vehicle-equipment.ts";
 import {
-  groundFireArcOptions,
+  mainGunFireArc,
   groundFireArcRange,
   addComparedVehicle,
   comparedVehicleKey,
@@ -294,49 +294,39 @@ console.log(
   "Vehicle comparison verified: branch/cap/identity, direct deletion, baseline switching, spaded values, penetration angles, equipment, supported weapons and weapon-role metric alignment.",
 );
 
-// Exercise actual published-source shapes, including zero-valued local coaxial limits.
+// Main-cannon selection must never substitute an MG, secondary gun or modification.
 const arcRecords = JSON.parse(
   await readFile(new URL("../data/vehicle-details.json", import.meta.url), "utf8"),
 ).vehicles;
 const ztzArcs = arcRecords.cn_ztz_99a.groundFireArcs;
 const arcUnit = { groundFireArcs: ztzArcs };
 const arcSnapshot = JSON.stringify(arcUnit);
-const arcOptions = groundFireArcOptions(arcUnit);
-assert(arcOptions.length > 1);
-assert(arcOptions.every((option) => !option.weapon.isDummy));
-const baseArc = arcOptions.find(
-  (option) => option.modificationId === null && option.weapon.trigger === "gunner0",
-);
-assert.equal(groundFireArcRange(baseArc.weapon.limits.yaw), "-180° ~ 180°");
-assert.equal(groundFireArcRange(baseArc.weapon.limits.pitch), "-5° ~ 13°");
-assert.equal(
-  baseArc.weapon.limitsTable.length,
-  5,
-  "Conditional sectors must not be flattened into the base pitch range",
-);
-const coaxArc = arcOptions.find((option) => option.weapon.triggerGroup === "coaxial");
-assert.equal(
-  groundFireArcRange(coaxArc.weapon.limits.pitch),
-  "0° ~ 0°",
-  "Local zero is known, not missing or inherited from the main turret",
-);
+const mainArc = mainGunFireArc(arcUnit);
+assert.equal(mainArc.trigger, "gunner0");
+assert.equal(groundFireArcRange(mainArc.limits.yaw), "-180° ~ 180°");
+assert.equal(groundFireArcRange(mainArc.limits.pitch), "-5° ~ 13°");
+assert.equal(mainArc.limitsTable.length, 5, "Hiding sectors must preserve the source data");
+assert.equal(groundFireArcRange([0, 0]), "0° ~ 0°");
 assert.equal(groundFireArcRange(null), null);
 assert.equal(groundFireArcRange([NaN, 13]), null);
-assert.equal(groundFireArcOptions({}).length, 0);
-assert.equal(
-  groundFireArcOptions({ groundFireArcs: { ...ztzArcs, status: "not_provided" } }).length,
-  0,
+assert.equal(mainGunFireArc({}), undefined);
+for (const patch of [
+  { status: "not_provided" },
+  { baseStatus: "not_provided" },
+  { weapons: ztzArcs.weapons.filter((weapon) => weapon.trigger !== "gunner0") },
+  { weapons: [{ ...mainArc, isDummy: true }] },
+  { weapons: [{ ...mainArc, weaponPath: "gamedata/weapons/test_user_machinegun.blk" }] },
+  { weapons: [mainArc, { ...mainArc, limits: { yaw: [0, 0], pitch: [0, 0] } }] },
+])
+  assert.equal(mainGunFireArc({ groundFireArcs: { ...ztzArcs, ...patch } }), undefined);
+const leeArc = mainGunFireArc({ groundFireArcs: arcRecords.us_m3_lee.groundFireArcs });
+assert.equal(leeArc.triggerGroup, "primary");
+assert.match(
+  leeArc.weaponPath,
+  /37mm_M5/,
+  "Use the source primary role rather than the larger secondary gun",
 );
-const variantsOnly = groundFireArcOptions({
-  groundFireArcs: { ...ztzArcs, baseStatus: "not_provided" },
-});
-assert(variantsOnly.length > 0);
-assert(
-  variantsOnly.every((option) => option.modificationId !== null),
-  "Never promote modification-only limits into the base configuration",
-);
-assert.equal(new Set(arcOptions.map((option) => option.key)).size, arcOptions.length);
 assert.equal(JSON.stringify(arcUnit), arcSnapshot, "Comparison preserves the sourced snapshot");
 console.log(
-  "Ground firing arc comparison verified: base/variant separation, conditional sectors, dummy exclusion and explicit local zeros.",
+  "Main-cannon firing arcs verified: source roles, base configuration, missing data, ambiguous mounts and explicit zero limits.",
 );
