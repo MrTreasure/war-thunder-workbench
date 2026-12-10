@@ -19,6 +19,8 @@ import {
   comparedVehicleKey,
   comparisonMetricRows,
   groundShells,
+  groundFireArcOptions,
+  groundFireArcRange,
   shellPenetration,
   spadedValue,
 } from "./vehicle-compare";
@@ -98,6 +100,7 @@ export function VehicleComparison({
 }) {
   const [mode, setMode] = useState(initialMode);
   const [choices, setChoices] = useState<Record<string, string>>({});
+  const [arcChoices, setArcChoices] = useState<Record<string, string>>({});
   const [angle, setAngle] = useState("source");
   const category = entries[0]?.category;
   const [purposeId, setPurposeId] = useState("");
@@ -125,9 +128,15 @@ export function VehicleComparison({
       available.find((item) => item.key === choices[comparedVehicleKey(entry)]) || available[0]
     );
   });
+  const arcOptions = entries.map((entry) => groundFireArcOptions(entry.unit));
+  const selectedArcs = arcOptions.map(
+    (options, index) =>
+      options.find((option) => option.key === arcChoices[keys[index]]) || options[0],
+  );
   function removeEntry(key: string) {
     onRemove(new Set([key]));
     setChoices((old) => Object.fromEntries(Object.entries(old).filter(([value]) => value !== key)));
+    setArcChoices((old) => Object.fromEntries(Object.entries(old).filter(([value]) => value !== key)));
   }
   const section = (title: string, control?: ReactNode) => (
     <tr className="wt-vehicle-compare-section">
@@ -141,18 +150,18 @@ export function VehicleComparison({
     <Modal
       className="wt-vehicle-compare-modal"
       style={{
-        width: `min(${entries.length ? 170 + entries.length * 300 : 640}px, calc(100vw - 24px))`,
+        width: `min(${entries.length ? Math.max(760, 170 + entries.length * 300) : 760}px, calc(100vw - 24px))`,
       }}
-      title="载具对比"
-      subtitle="完全体数据 · 可切换基准 · 最多 5 辆"
-      close={close}
-    >
-      <div className="wt-vehicle-compare-body">
-        <div className="wt-vehicle-compare-toolbar">
-          <div>
-            <strong>{category ? catalog.categories[category] : "尚未选择载具"}</strong>
-            <span>{entries.length} / 5 辆</span>
-          </div>
+      title={
+        <span className="wt-vehicle-compare-heading">
+          <span>载具对比</span>
+          <small>
+            {category ? catalog.categories[category] : "尚未选择载具"} · {entries.length}/5
+          </small>
+        </span>
+      }
+      headerActions={
+        <div className="wt-vehicle-compare-controls">
           <GameTabs
             id="vehicle-compare-mode"
             label="载具对比数据模式"
@@ -163,35 +172,25 @@ export function VehicleComparison({
               { value: "rb", label: "历史 RB" },
             ]}
           />
+          {!!entries.length && !!purposes.length && (
+            <GameSelect
+              aria-label="比较用途"
+              value={purpose?.id || ""}
+              onValueChange={setPurposeId}
+            >
+              <option value="">全部指标</option>
+              {purposes.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </GameSelect>
+          )}
         </div>
-        {!!entries.length && !!purposes.length && (
-          <section className="wt-purpose-panel" aria-label="按用途比较载具">
-            <label>
-              比较用途
-              <GameSelect value={purpose?.id || ""} onValueChange={setPurposeId}>
-                <option value="">全部指标</option>
-                {purposes.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.label}
-                  </option>
-                ))}
-              </GameSelect>
-            </label>
-            {purpose && (
-              <>
-                <p>{purpose.note} 相关指标已移至性能表前列。</p>
-                <div className="wt-purpose-summaries">
-                  {entries.map((entry, index) => (
-                    <article key={comparedVehicleKey(entry)}>
-                      <strong>{entry.unit.name}</strong>
-                      <p>{vehiclePurposeSummary(focusedRows, index, mode)}</p>
-                    </article>
-                  ))}
-                </div>
-              </>
-            )}
-          </section>
-        )}
+      }
+      close={close}
+    >
+      <div className="wt-vehicle-compare-body">
         {entries.length ? (
           <>
             <div
@@ -199,6 +198,20 @@ export function VehicleComparison({
               tabIndex={0}
               aria-label="载具数据对比，可横向滚动"
             >
+              {purpose && (
+                <details className="wt-vehicle-compare-purpose">
+                  <summary>{purpose.label} · 比较摘要</summary>
+                  <p>{purpose.note} 相关指标已移至性能表前列。</p>
+                  <div className="wt-purpose-summaries">
+                    {entries.map((entry, index) => (
+                      <article key={comparedVehicleKey(entry)}>
+                        <strong>{entry.unit.name}</strong>
+                        <p>{vehiclePurposeSummary(focusedRows, index, mode)}</p>
+                      </article>
+                    ))}
+                  </div>
+                </details>
+              )}
               <table
                 className="wt-vehicle-compare-table"
                 style={{ minWidth: 148 + entries.length * 300, width: 148 + entries.length * 300 }}
@@ -329,6 +342,94 @@ export function VehicleComparison({
                   )}
                   {category === "ground" && (
                     <>
+                      {section("武器射界")}
+                      <tr className="wt-vehicle-compare-arc-note">
+                        <td colSpan={entries.length + 1}>
+                          解包节点局部角度；不合成车体射界。分区限制按对应水平区间读取，配件配置单独选择。
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">射界武器／配置</th>
+                        {entries.map((entry, index) => (
+                          <td key={keys[index]}>
+                            {selectedArcs[index] ? (
+                              <GameSelect
+                                aria-label={`${entry.unit.name} 射界武器／配置`}
+                                value={selectedArcs[index].key}
+                                onValueChange={(value) =>
+                                  setArcChoices((old) => ({ ...old, [keys[index]]: value }))
+                                }
+                              >
+                                {arcOptions[index].map((option) => (
+                                  <option key={option.key} value={option.key}>
+                                    {option.modificationId
+                                      ? loadoutWeaponName(option.modificationId)
+                                      : "基础配置"}
+                                    {" · "}
+                                    {option.weapon.trigger ||
+                                      `武器 ${option.weapon.configIndex + 1}`}
+                                    {" · "}
+                                    {groundWeaponName(
+                                      loadoutWeaponName(
+                                        option.weapon.weaponPath
+                                          ?.split("/")
+                                          .pop()
+                                          ?.replace(/\.blk$/, "")
+                                          .replace(/_user_/g, " ")
+                                          .replace(/_/g, " ") || "武器名称未提供",
+                                      ),
+                                    )}
+                                  </option>
+                                ))}
+                              </GameSelect>
+                            ) : entry.unit.groundFireArcs?.status === "not_provided" ? (
+                              "来源未提供射界"
+                            ) : (
+                              "暂无射界资料"
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                      <ComparisonRow
+                        label="水平射界"
+                        values={selectedArcs.map((option) =>
+                          groundFireArcRange(option?.weapon.limits.yaw),
+                        )}
+                      />
+                      <ComparisonRow
+                        label="俯仰射界"
+                        values={selectedArcs.map((option) =>
+                          groundFireArcRange(option?.weapon.limits.pitch),
+                        )}
+                      />
+                      <tr>
+                        <th scope="row">
+                          分区俯仰限制<small>水平区间 → 俯仰区间</small>
+                        </th>
+                        {selectedArcs.map((option, index) => (
+                          <td key={keys[index]}>
+                            {option?.weapon.limitsTable.length ? (
+                              <ul className="wt-vehicle-compare-arc-limits">
+                                {option.weapon.limitsTable.map((limit) => (
+                                  <li key={limit.id}>
+                                    {groundFireArcRange(limit.yaw)} →{" "}
+                                    {groundFireArcRange(limit.pitch)}
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : option ? (
+                              "来源未列出分区限制"
+                            ) : (
+                              "—"
+                            )}
+                            {option &&
+                              (option.weapon.unparsedLimits != null ||
+                                option.weapon.unparsedLimitsTable != null) && (
+                                <small>存在未解析限制，已列范围不代表完整射界。</small>
+                              )}
+                          </td>
+                        ))}
+                      </tr>
                       {section("装甲与防护")}
                       <ComparisonRow
                         label="装甲类型"

@@ -208,26 +208,68 @@
   min-width: 0;
   overflow: hidden;
 }
-.wt-vehicle-compare-toolbar {
-  display: flex;
-  align-items: center;
+.calculator.wt-vehicle-compare-modal > .calc-header {
+  padding: 8px 14px;
+  gap: 12px;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  padding: 10px 14px 6px;
 }
-.wt-vehicle-compare-toolbar > div:first-child {
+.wt-vehicle-compare-modal > .calc-header h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.wt-vehicle-compare-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  white-space: nowrap;
+}
+.wt-vehicle-compare-heading small {
+  color: var(--wt-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.wt-vehicle-compare-controls {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-right: auto;
-  font-size: 13px;
+  margin-inline-start: auto;
+  min-width: 0;
 }
-.wt-vehicle-compare-toolbar > div:first-child > span {
-  color: var(--wt-muted);
-  font-family: var(--wt-mono);
+.wt-vehicle-compare-controls .wt-select {
+  width: 168px;
+  min-height: 36px;
+  height: 36px;
 }
-.wt-vehicle-compare-toolbar .wt-game-button {
+.wt-vehicle-compare-controls .wt-game-tabs > button {
   min-height: 40px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.wt-vehicle-compare-purpose {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--wt-line);
+  font-size: 12px;
+}
+.wt-vehicle-compare-purpose summary {
+  cursor: pointer;
+  color: var(--wt-gold);
+}
+.wt-vehicle-compare-purpose p {
+  color: var(--wt-muted);
+  line-height: 1.6;
+}
+.wt-vehicle-compare-arc-limits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+.wt-vehicle-compare-table .wt-vehicle-compare-arc-note td {
+  color: var(--wt-muted);
+  font-size: 12px;
 }
 .wt-vehicle-compare-note {
   flex-shrink: 0;
@@ -563,11 +605,16 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
-.wt-supported-weapons.is-compact .wt-supported-weapon-section.is-primary > .wt-supported-weapon-group {
+.wt-supported-weapons.is-compact
+  .wt-supported-weapon-section.is-primary
+  > .wt-supported-weapon-group {
   flex-basis: 100%;
 }
 .wt-supported-weapons.is-compact .wt-supported-weapon-section,
-.wt-supported-weapons.is-compact .wt-supported-weapon-section.is-primary .wt-supported-weapon-group ul {
+.wt-supported-weapons.is-compact
+  .wt-supported-weapon-section.is-primary
+  .wt-supported-weapon-group
+  ul {
   grid-template-columns: minmax(0, 1fr);
 }
 .wt-equipment-properties {

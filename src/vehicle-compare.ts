@@ -161,3 +161,35 @@ export function shellPenetration(
         (point) => point.distanceM === distanceM && point.angleDeg === Number(angle),
       )?.mm ?? null);
 }
+
+/** Keep base and modification configurations separate; never compose local-node limits. */
+export function groundFireArcOptions(unit: Vehicle) {
+  const arcs = unit.groundFireArcs;
+  if (arcs?.status !== "available") return [];
+  return [
+    ...(arcs.baseStatus === "available"
+      ? arcs.weapons
+          .filter((weapon) => !weapon.isDummy)
+          .map((weapon) => ({
+            key: `base:${weapon.id}`,
+            modificationId: null as string | null,
+            weapon,
+          }))
+      : []),
+    ...arcs.variants.flatMap((variant) =>
+      variant.weapons
+        .filter((weapon) => !weapon.isDummy)
+        .map((weapon) => ({
+          key: `variant:${variant.modificationId}:${weapon.id}`,
+          modificationId: variant.modificationId,
+          weapon,
+        })),
+    ),
+  ];
+}
+
+export function groundFireArcRange(limits: [number, number] | null | undefined) {
+  return limits?.length === 2 && limits.every(Number.isFinite)
+    ? `${limits[0]}° ~ ${limits[1]}°`
+    : null;
+}

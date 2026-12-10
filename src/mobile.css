@@ -3497,10 +3497,12 @@
 }
 @media (max-width: 800px) {
   .calculator.wt-vehicle-compare-modal { width: calc(100vw - 16px); height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); }
-  .wt-vehicle-compare-toolbar { gap: 10px; padding: 12px; }
-  .wt-vehicle-compare-toolbar > div:first-child { flex-basis: 100%; }
-  .wt-vehicle-compare-toolbar .wt-game-tabs { margin-right: auto; }
-  .wt-vehicle-compare-toolbar .wt-game-tabs > button, .wt-vehicle-compare-toolbar .wt-game-button { min-height: 44px; padding-inline: 12px; font-size: 12px; }
+  .calculator.wt-vehicle-compare-modal > .calc-header { align-items: center; gap: 8px; padding: 8px 12px; }
+  .wt-vehicle-compare-modal > .calc-header > .wt-game-button { margin-inline-start: auto; }
+  .wt-vehicle-compare-controls { order: 2; flex: 1 0 100%; gap: 8px; }
+  .wt-vehicle-compare-controls .wt-select { flex: 1; min-width: 0; width: auto; }
+  .wt-vehicle-compare-controls .wt-game-tabs > button { min-height: 44px; padding-inline: 10px; }
+
   .wt-vehicle-compare-note { padding: 0 12px 10px; font-size: 11px; }
   .wt-vehicle-compare-table th:first-child { width: 130px; }
   .wt-vehicle-compare-table th, .wt-vehicle-compare-table td { padding: 10px; }

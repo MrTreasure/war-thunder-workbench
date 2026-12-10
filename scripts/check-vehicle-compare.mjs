@@ -1,8 +1,11 @@
 /** Comparison-pool and sourced-value invariants; no network or browser. */
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import display from "../data/ground-combat-display.json" with { type: "json" };
 import { equipmentLabel, equipmentValue, equipmentParameter } from "../src/vehicle-equipment.ts";
 import {
+  groundFireArcOptions,
+  groundFireArcRange,
   addComparedVehicle,
   comparedVehicleKey,
   removeComparedVehicles,
@@ -289,4 +292,51 @@ assert.equal(supportedLoadoutWeapons({ ...loadout, status: "parse_failed" }).len
 assert.equal(supportedLoadoutWeapons(undefined).length, 0);
 console.log(
   "Vehicle comparison verified: branch/cap/identity, direct deletion, baseline switching, spaded values, penetration angles, equipment, supported weapons and weapon-role metric alignment.",
+);
+
+// Exercise actual published-source shapes, including zero-valued local coaxial limits.
+const arcRecords = JSON.parse(
+  await readFile(new URL("../data/vehicle-details.json", import.meta.url), "utf8"),
+).vehicles;
+const ztzArcs = arcRecords.cn_ztz_99a.groundFireArcs;
+const arcUnit = { groundFireArcs: ztzArcs };
+const arcSnapshot = JSON.stringify(arcUnit);
+const arcOptions = groundFireArcOptions(arcUnit);
+assert(arcOptions.length > 1);
+assert(arcOptions.every((option) => !option.weapon.isDummy));
+const baseArc = arcOptions.find(
+  (option) => option.modificationId === null && option.weapon.trigger === "gunner0",
+);
+assert.equal(groundFireArcRange(baseArc.weapon.limits.yaw), "-180° ~ 180°");
+assert.equal(groundFireArcRange(baseArc.weapon.limits.pitch), "-5° ~ 13°");
+assert.equal(
+  baseArc.weapon.limitsTable.length,
+  5,
+  "Conditional sectors must not be flattened into the base pitch range",
+);
+const coaxArc = arcOptions.find((option) => option.weapon.triggerGroup === "coaxial");
+assert.equal(
+  groundFireArcRange(coaxArc.weapon.limits.pitch),
+  "0° ~ 0°",
+  "Local zero is known, not missing or inherited from the main turret",
+);
+assert.equal(groundFireArcRange(null), null);
+assert.equal(groundFireArcRange([NaN, 13]), null);
+assert.equal(groundFireArcOptions({}).length, 0);
+assert.equal(
+  groundFireArcOptions({ groundFireArcs: { ...ztzArcs, status: "not_provided" } }).length,
+  0,
+);
+const variantsOnly = groundFireArcOptions({
+  groundFireArcs: { ...ztzArcs, baseStatus: "not_provided" },
+});
+assert(variantsOnly.length > 0);
+assert(
+  variantsOnly.every((option) => option.modificationId !== null),
+  "Never promote modification-only limits into the base configuration",
+);
+assert.equal(new Set(arcOptions.map((option) => option.key)).size, arcOptions.length);
+assert.equal(JSON.stringify(arcUnit), arcSnapshot, "Comparison preserves the sourced snapshot");
+console.log(
+  "Ground firing arc comparison verified: base/variant separation, conditional sectors, dummy exclusion and explicit local zeros.",
 );
