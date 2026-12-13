@@ -4,320 +4,320 @@
     "usa": {
       "key": "country-usa",
       "format": "csv-js-v1",
-      "file": "country-usa.23e4b3d73214a5fc.js",
-      "sha256": "870baf74023469fd1e86113fa16f58b7733ef832468a7f4ea0da39f54f92945d",
-      "bytes": 3238829,
-      "transportSha256": "23e4b3d73214a5fc7b8c9954cede750431522801f6aba66371442454542952ae",
-      "transportBytes": 3298107,
-      "checkedAt": "2026-10-20T09:15:28.530Z",
+      "file": "country-usa.e15aa3a00b304962.js",
+      "sha256": "fd9be95dce4ff45e35a1e952d4b9d469e1758c5e2cb353cf6abb7a0ec9714e2e",
+      "bytes": 3634368,
+      "transportSha256": "e15aa3a00b304962131517f45fcb3e4d110b71a6e38f614ced99cc7281823480",
+      "transportBytes": 3700340,
+      "checkedAt": "2026-11-29T16:34:00.194998+00:00",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
+          "sha256": "96e78893abc0c82e0085b288b5501ad2880a17e1e19f8ad72073658b260d82a7"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
+          "sha256": "ec4b7fa9dd31c085f1c9736ac2a0060f4888fe5cff47d073aa146ad265e31768"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
+          "sha256": "7097b8e706132108ec49985076e330972bcb5ba4e099456868f51baf3cf0a418"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
+          "sha256": "23d9af85ea0634e2ac21752e4a6dc55a5038f75dbd2dded145c1abf15b382a06"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
+          "sha256": "d012bfabc8af23b1650bb364f2c2554ccfac87308638dd78cd0d7581a5a01c81"
         }
       }
     },
     "germany": {
       "key": "country-germany",
       "format": "csv-js-v1",
-      "file": "country-germany.7f38b8477f3b1af4.js",
-      "sha256": "ebb8d50893ee0416709de135bd39d0a46e39bdd2750d4996bee212726f1d8381",
-      "bytes": 3033995,
-      "transportSha256": "7f38b8477f3b1af4dd9464edd5921c6ffa309a0de16cc9c40d20dd3d7316b197",
-      "transportBytes": 3090511,
-      "checkedAt": "2026-10-20T09:15:28.530Z",
+      "file": "country-germany.2b3f4c3311ee38ff.js",
+      "sha256": "2032ee32203072c10f7b29bed8856fe1c42ad9106046a57071c65a3cbdf08f11",
+      "bytes": 3433050,
+      "transportSha256": "2b3f4c3311ee38ff7215b0d397fdea8f858251e38ddb601eabd1ed8dce68ee49",
+      "transportBytes": 3496501,
+      "checkedAt": "2026-11-29T16:34:00.194998+00:00",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
+          "sha256": "96e78893abc0c82e0085b288b5501ad2880a17e1e19f8ad72073658b260d82a7"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
+          "sha256": "ec4b7fa9dd31c085f1c9736ac2a0060f4888fe5cff47d073aa146ad265e31768"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
+          "sha256": "7097b8e706132108ec49985076e330972bcb5ba4e099456868f51baf3cf0a418"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
+          "sha256": "23d9af85ea0634e2ac21752e4a6dc55a5038f75dbd2dded145c1abf15b382a06"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
+          "sha256": "d012bfabc8af23b1650bb364f2c2554ccfac87308638dd78cd0d7581a5a01c81"
         }
       }
     },
     "ussr": {
       "key": "country-ussr",
       "format": "csv-js-v1",
-      "file": "country-ussr.d1ae3703864679ed.js",
-      "sha256": "33ec88c4b1f8173acba974ec8e540b4f865e3726cf41257b75e4f5a2856af5da",
-      "bytes": 3290182,
-      "transportSha256": "d1ae3703864679edee68e7e287ee6be4432bc331cf66587bb86ef99e3a3a124d",
-      "transportBytes": 3351488,
-      "checkedAt": "2026-10-20T09:15:28.530Z",
+      "file": "country-ussr.78a4c24eedac862c.js",
+      "sha256": "21b049348ddba184bc2a4a90aef639753be695c67f7885af723b53ce32d5a729",
+      "bytes": 3715081,
+      "transportSha256": "78a4c24eedac862c667fc28770bcb369f5cd6a82d85cbb89a1b2eb2b73b202b7",
+      "transportBytes": 3783764,
+      "checkedAt": "2026-11-29T16:34:00.194998+00:00",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
+          "sha256": "96e78893abc0c82e0085b288b5501ad2880a17e1e19f8ad72073658b260d82a7"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
+          "sha256": "ec4b7fa9dd31c085f1c9736ac2a0060f4888fe5cff47d073aa146ad265e31768"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
+          "sha256": "7097b8e706132108ec49985076e330972bcb5ba4e099456868f51baf3cf0a418"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
+          "sha256": "23d9af85ea0634e2ac21752e4a6dc55a5038f75dbd2dded145c1abf15b382a06"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
+          "sha256": "d012bfabc8af23b1650bb364f2c2554ccfac87308638dd78cd0d7581a5a01c81"
         }
       }
     },
     "britain": {
       "key": "country-britain",
       "format": "csv-js-v1",
-      "file": "country-britain.92b8e8facffc0526.js",
-      "sha256": "779886555a1b289e7eef3f1b01b4e31812f25a665c72f806bd0164dc2fedf245",
-      "bytes": 2869890,
-      "transportSha256": "92b8e8facffc052604f30c789ca20e2aa74854ec1ebb0e6229e010205983bd26",
-      "transportBytes": 2922898,
-      "checkedAt": "2026-10-20T09:15:28.530Z",
+      "file": "country-britain.56290de198ab61ee.js",
+      "sha256": "30f5ba9dae7e7f6c573e7a99f7c12249a84dfb0400091d06269c51cf49bd1065",
+      "bytes": 3224877,
+      "transportSha256": "56290de198ab61eeb9738d81f1dd42301214d75ae1ef47cb2a82a4a84e485d25",
+      "transportBytes": 3283919,
+      "checkedAt": "2026-11-29T16:34:00.194998+00:00",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
+          "sha256": "96e78893abc0c82e0085b288b5501ad2880a17e1e19f8ad72073658b260d82a7"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
+          "sha256": "ec4b7fa9dd31c085f1c9736ac2a0060f4888fe5cff47d073aa146ad265e31768"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
+          "sha256": "7097b8e706132108ec49985076e330972bcb5ba4e099456868f51baf3cf0a418"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
+          "sha256": "23d9af85ea0634e2ac21752e4a6dc55a5038f75dbd2dded145c1abf15b382a06"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
+          "sha256": "d012bfabc8af23b1650bb364f2c2554ccfac87308638dd78cd0d7581a5a01c81"
         }
       }
     },
     "japan": {
       "key": "country-japan",
       "format": "csv-js-v1",
-      "file": "country-japan.30e7f0de8ffcd399.js",
-      "sha256": "94c6826a01eb3286b087c51f544798f364e93e755534d7171f23ba2d16ea7006",
-      "bytes": 2229805,
-      "transportSha256": "30e7f0de8ffcd399f9c4e7066e4983013a858486a047a491c29e008fe689a025",
-      "transportBytes": 2271822,
-      "checkedAt": "2026-10-20T09:15:28.530Z",
+      "file": "country-japan.57a88cefd4d651df.js",
+      "sha256": "5fa60014c21deb25f8b2b727591b71cc14bc1a37386cebe4eb15416dde950b66",
+      "bytes": 2514377,
+      "transportSha256": "57a88cefd4d651dfd775486c9a20a92b87e136b7c11f11aaf664fb183e08b918",
+      "transportBytes": 2561471,
+      "checkedAt": "2026-11-29T16:34:00.194998+00:00",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
+          "sha256": "96e78893abc0c82e0085b288b5501ad2880a17e1e19f8ad72073658b260d82a7"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
+          "sha256": "ec4b7fa9dd31c085f1c9736ac2a0060f4888fe5cff47d073aa146ad265e31768"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
+          "sha256": "7097b8e706132108ec49985076e330972bcb5ba4e099456868f51baf3cf0a418"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
+          "sha256": "23d9af85ea0634e2ac21752e4a6dc55a5038f75dbd2dded145c1abf15b382a06"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
+          "sha256": "d012bfabc8af23b1650bb364f2c2554ccfac87308638dd78cd0d7581a5a01c81"
         }
       }
     },
     "china": {
       "key": "country-china",
       "format": "csv-js-v1",
-      "file": "country-china.4cf10c726a3109b8.js",
-      "sha256": "5c7993997b98fe68b8355b0add46767c7bf0a3a0ceef9bac1c1df90feb8bf7a1",
-      "bytes": 1645635,
-      "transportSha256": "4cf10c726a3109b88c10067bbdc7569ba9433079ca54b457973e8b96a0a34514",
-      "transportBytes": 1680887,
-      "checkedAt": "2026-10-20T09:15:28.530Z",
+      "file": "country-china.6764d07a5061894c.js",
+      "sha256": "7103af4dba01cffcbdd485a34439f56e6c52d3d1cc10375b030d20ac21374c81",
+      "bytes": 1811810,
+      "transportSha256": "6764d07a5061894c1d56135bd58b7b37aaa443064ee3994615d5325cf063b3fe",
+      "transportBytes": 1850182,
+      "checkedAt": "2026-11-29T16:34:00.194998+00:00",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
+          "sha256": "96e78893abc0c82e0085b288b5501ad2880a17e1e19f8ad72073658b260d82a7"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
+          "sha256": "ec4b7fa9dd31c085f1c9736ac2a0060f4888fe5cff47d073aa146ad265e31768"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
+          "sha256": "7097b8e706132108ec49985076e330972bcb5ba4e099456868f51baf3cf0a418"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
+          "sha256": "23d9af85ea0634e2ac21752e4a6dc55a5038f75dbd2dded145c1abf15b382a06"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
+          "sha256": "d012bfabc8af23b1650bb364f2c2554ccfac87308638dd78cd0d7581a5a01c81"
         }
       }
     },
     "italy": {
       "key": "country-italy",
       "format": "csv-js-v1",
-      "file": "country-italy.e17bfbad8c4eef21.js",
-      "sha256": "a5b3d365bbacee47aca48b33b6bb069e369627a20712bec692bb402c1a0668e7",
-      "bytes": 2197825,
-      "transportSha256": "e17bfbad8c4eef21a526e7d52184dc561e31ad4ce0d79ee8b7292ff52487a22c",
-      "transportBytes": 2239610,
-      "checkedAt": "2026-10-20T09:15:28.530Z",
+      "file": "country-italy.bb9a7410ea9bcf69.js",
+      "sha256": "d8bc5e5c9e1caaf67a621029932ce6566b89ae268c1fcc2f8e104529866042d9",
+      "bytes": 2450430,
+      "transportSha256": "bb9a7410ea9bcf69e13768e0576af285e4e501d88b5c932124937995bf6730d3",
+      "transportBytes": 2496772,
+      "checkedAt": "2026-11-29T16:34:00.194998+00:00",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
+          "sha256": "96e78893abc0c82e0085b288b5501ad2880a17e1e19f8ad72073658b260d82a7"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
+          "sha256": "ec4b7fa9dd31c085f1c9736ac2a0060f4888fe5cff47d073aa146ad265e31768"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
+          "sha256": "7097b8e706132108ec49985076e330972bcb5ba4e099456868f51baf3cf0a418"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
+          "sha256": "23d9af85ea0634e2ac21752e4a6dc55a5038f75dbd2dded145c1abf15b382a06"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
+          "sha256": "d012bfabc8af23b1650bb364f2c2554ccfac87308638dd78cd0d7581a5a01c81"
         }
       }
     },
     "france": {
       "key": "country-france",
       "format": "csv-js-v1",
-      "file": "country-france.f6ddcf772eb3b5f3.js",
-      "sha256": "5987108cd47c725bacdc0389165049245e1a7e841dd46b07cd666cbd49cc1ef8",
-      "bytes": 2163579,
-      "transportSha256": "f6ddcf772eb3b5f3d056386be0df70997c7041612bdf3a030adc7d23cdbfd06d",
-      "transportBytes": 2204859,
-      "checkedAt": "2026-10-20T09:15:28.530Z",
+      "file": "country-france.7978fc08ff0b5abb.js",
+      "sha256": "19c6357afaeaf9c583302188da4ba36cd2e913b2d5f85d2277ddea7a8e0d950d",
+      "bytes": 2426353,
+      "transportSha256": "7978fc08ff0b5abba47736834b188389422f29d402d63ec1454dfb7bb129c5f2",
+      "transportBytes": 2472397,
+      "checkedAt": "2026-11-29T16:34:00.194998+00:00",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
+          "sha256": "96e78893abc0c82e0085b288b5501ad2880a17e1e19f8ad72073658b260d82a7"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
+          "sha256": "ec4b7fa9dd31c085f1c9736ac2a0060f4888fe5cff47d073aa146ad265e31768"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
+          "sha256": "7097b8e706132108ec49985076e330972bcb5ba4e099456868f51baf3cf0a418"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
+          "sha256": "23d9af85ea0634e2ac21752e4a6dc55a5038f75dbd2dded145c1abf15b382a06"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
+          "sha256": "d012bfabc8af23b1650bb364f2c2554ccfac87308638dd78cd0d7581a5a01c81"
         }
       }
     },
     "sweden": {
       "key": "country-sweden",
       "format": "csv-js-v1",
-      "file": "country-sweden.94392332c9db46b3.js",
-      "sha256": "ca96932003143718ec25184d7722a10436f91c425af2595b3e7c59c6d16f214e",
-      "bytes": 1369222,
-      "transportSha256": "94392332c9db46b32ca2a7bea79e0cde36fde00669f455b04360ae6abdf225bb",
-      "transportBytes": 1399250,
-      "checkedAt": "2026-10-20T09:15:28.530Z",
+      "file": "country-sweden.3c7ce65f9b3ce2dc.js",
+      "sha256": "3f7210261699576e6af050584c268a3d672e3f6a093b6a29fa9bb0e328f66ea7",
+      "bytes": 1512138,
+      "transportSha256": "3c7ce65f9b3ce2dc81cbf257cb0bc6cbb596c7c8336e90acb4456ce136580c16",
+      "transportBytes": 1544941,
+      "checkedAt": "2026-11-29T16:34:00.194998+00:00",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
+          "sha256": "96e78893abc0c82e0085b288b5501ad2880a17e1e19f8ad72073658b260d82a7"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
+          "sha256": "ec4b7fa9dd31c085f1c9736ac2a0060f4888fe5cff47d073aa146ad265e31768"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
+          "sha256": "7097b8e706132108ec49985076e330972bcb5ba4e099456868f51baf3cf0a418"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
+          "sha256": "23d9af85ea0634e2ac21752e4a6dc55a5038f75dbd2dded145c1abf15b382a06"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
+          "sha256": "d012bfabc8af23b1650bb364f2c2554ccfac87308638dd78cd0d7581a5a01c81"
         }
       }
     },
     "israel": {
       "key": "country-israel",
       "format": "csv-js-v1",
-      "file": "country-israel.d180da0741f7aee2.js",
-      "sha256": "d0c624cf78a3f5aac37f479f7a1508e4b9210ff70593d94dfede04259d382f73",
-      "bytes": 1070207,
-      "transportSha256": "d180da0741f7aee25c3d379eab93206fef1c7b2df251a93c944be793d3753c30",
-      "transportBytes": 1091314,
-      "checkedAt": "2026-10-20T09:15:28.530Z",
+      "file": "country-israel.86bee9cdb948b89b.js",
+      "sha256": "f9a2bdc7f914303f81ac2d0b6c7cd277f942cc277abaf7eecffa90bd093db3ab",
+      "bytes": 1168861,
+      "transportSha256": "86bee9cdb948b89bfc1edabcf6843a117232fd2fd4b16bfc65aaf064a1a04497",
+      "transportBytes": 1191657,
+      "checkedAt": "2026-11-29T16:34:00.194998+00:00",
       "sources": {
         "ground": {
           "url": "https://wiki.warthunder.com/ground",
-          "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64"
+          "sha256": "96e78893abc0c82e0085b288b5501ad2880a17e1e19f8ad72073658b260d82a7"
         },
         "aviation": {
           "url": "https://wiki.warthunder.com/aviation",
-          "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01"
+          "sha256": "ec4b7fa9dd31c085f1c9736ac2a0060f4888fe5cff47d073aa146ad265e31768"
         },
         "ships": {
           "url": "https://wiki.warthunder.com/ships",
-          "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3"
+          "sha256": "7097b8e706132108ec49985076e330972bcb5ba4e099456868f51baf3cf0a418"
         },
         "boats": {
           "url": "https://wiki.warthunder.com/boats",
-          "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f"
+          "sha256": "23d9af85ea0634e2ac21752e4a6dc55a5038f75dbd2dded145c1abf15b382a06"
         },
         "helicopters": {
           "url": "https://wiki.warthunder.com/helicopters",
-          "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c"
+          "sha256": "d012bfabc8af23b1650bb364f2c2554ccfac87308638dd78cd0d7581a5a01c81"
         }
       }
     }

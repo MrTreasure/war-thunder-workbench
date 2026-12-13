@@ -35,6 +35,10 @@ artifacts/
 # Generated standalone design review
 public/design/player-stats/
 
+# Repository documentation images are not QMuse runtime assets.
+/docs/screenshots/
+/docs/readme-preview.png
+
 # Private efficiency and reward analysis: local only, including source material.
 /docs/player-stats-efficiency-comparison.md
 /docs/player-stats-efficiency-inference.md

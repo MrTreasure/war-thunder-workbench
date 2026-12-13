@@ -1,5 +1,6 @@
 import { AppUpdateNotice } from "./components/AppUpdateNotice";
 import { vehicleStore } from "./vehicle-store";
+import { visibleCountryTrees } from "./owned-only-vehicles";
 import { VehicleComparison } from "./VehicleComparison";
 import {
   addComparedVehicle,
@@ -91,6 +92,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const [loadedCountry, setLoadedCountry] = useState<{
     key: string;
     value: CountryPayload;
+    complete: CountryPayload;
     cache: CacheBackend;
   } | null>(null);
   const [countryProgress, setCountryProgress] = useState<{
@@ -100,6 +102,14 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   } | null>(null);
   const [countryError, setCountryError] = useState<{ key: string; message: string } | null>(null);
   const [countryRetry, setCountryRetry] = useState(0);
+  const ownedIds =
+    accountId && workspace?.userId === accountId ? workspace.ownedVehicleIds : undefined;
+  const visibleTrees = useMemo(() => {
+    if (loadedCountry?.key !== currentKey) return null;
+    return ownedIds?.size
+      ? visibleCountryTrees(loadedCountry.complete, ownedIds)
+      : loadedCountry.value.trees;
+  }, [currentKey, loadedCountry, ownedIds]);
   const P = useMemo<Catalog>(
     () => ({
       ...bootstrap,
@@ -115,15 +125,13 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
           Object.fromEntries(
             Object.keys(bootstrap.countries).map((nation) => [
               nation,
-              loadedCountry?.key === currentKey && nation === country
-                ? loadedCountry.value.trees[kind]
-                : null,
+              nation === country ? visibleTrees?.[kind] ?? null : null,
             ]),
           ),
         ]),
       ),
     }),
-    [bootstrap, loadedCountry, currentKey, country],
+    [bootstrap, loadedCountry, currentKey, country, visibleTrees],
   );
   useEffect(() => {
     if (
@@ -131,6 +139,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       [
         "home",
         "maps",
+        "replays",
         "training",
         "stats",
         "sales",
@@ -151,7 +160,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
         setLoadedCountry((previous) =>
           previous?.value === next.value
             ? previous
-            : { key: country, value: next.value, cache: next.saved },
+            : { key: country, value: next.value, complete: next.complete, cache: next.saved },
         );
     };
     const unsubscribe = vehicleStore.subscribe(receive);
@@ -339,6 +348,8 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
     return () => observer.disconnect();
   }, [tree, expanded, autoZoom, page]);
   const indexed = useMemo(() => indexTree(tree), [tree]);
+  const researchTree =
+    loadedCountry?.key === currentKey ? loadedCountry.complete.trees[category] ?? tree : tree;
   const all =
     tree?.ranks
       .flatMap((rank) => [...rank.research, ...rank.special])
@@ -976,7 +987,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
         />
       )}{" "}
       {modal === "vehicle" &&
-        tree &&
+        researchTree &&
         (accountId && (workspace?.userId !== accountId || !workspace.ready) ? (
           <Modal title="正在读取云端研发计划" close={() => setModal(null)}>
             <p className="calc-note">
@@ -986,7 +997,9 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
         ) : (
           <VehicleCalculator
             key={`${accountId || "guest"}:${country}:${category}:${selected || "saved"}`}
-            {...{ catalog: P, tree, country, category, selected, add }}
+            {...{ catalog: P, country, category, selected, add }}
+            tree={researchTree}
+            visibleTree={tree ?? researchTree}
             close={() => setModal(null)}
           />
         ))}{" "}

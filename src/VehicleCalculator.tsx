@@ -32,6 +32,7 @@ const valid = (v: unknown): v is Profile =>
 export function VehicleCalculator({
   catalog,
   tree,
+  visibleTree,
   country,
   category,
   selected,
@@ -40,6 +41,7 @@ export function VehicleCalculator({
 }: {
   catalog: Catalog;
   tree: Tree;
+  visibleTree: Tree;
   country: string;
   category: string;
   selected: string | null;
@@ -50,6 +52,7 @@ export function VehicleCalculator({
   const binding = workspace?.binding;
   const index = useMemo(() => indexTree(tree), [tree]);
   const all = [...index.units.values()];
+  const visibleUnits = useMemo(() => indexTree(visibleTree).units, [visibleTree]);
   const fallback = all.find((unit) => unit.side === "research")!.id;
   const gates = catalog.planning.gates[category][country];
   const profileKey = `wt-planner-v1:${category}:${country}`;
@@ -215,6 +218,7 @@ export function VehicleCalculator({
   const targetRank = index.units.get(state.target)!.rankNumber;
   const visible = all.filter(
     (unit) =>
+      visibleUnits.has(unit.id) &&
       (tab === "owned" || unit.side === "research") &&
       (rankFilter === "all" || unit.rank === rankFilter) &&
       (filter === "all" ||
@@ -278,7 +282,7 @@ export function VehicleCalculator({
                 {tree.ranks.map((rank) => (
                   <optgroup key={rank.rank} label={`Rank ${rank.rank}`}>
                     {all
-                      .filter((unit) => unit.side === "research" && unit.rank === rank.rank)
+                      .filter((unit) => unit.side === "research" && unit.rank === rank.rank && visibleUnits.has(unit.id))
                       .map((unit) => (
                         <option key={unit.id} value={unit.id}>
                           {vehicleDisplayName(unit.name)}

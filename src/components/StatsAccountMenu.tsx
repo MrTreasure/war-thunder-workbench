@@ -1,6 +1,9 @@
 import { Chevron } from "./Chevron";
 import { useAccountWorkspace } from "../workspace-context";
-import { UnlinkGameAccount } from "../GameAccountBinding";
+import { UnlinkGameAccountForm } from "../GameAccountBinding";
+import { Link } from "@tanstack/react-router";
+import { GameTabs } from "./GameTabs";
+import { HeyboxAccountPanel } from "./HeyboxAccountDialog";
 import { statsRequest, notifyStatsAccountLogin, type StatsUser } from "../player-stats-api";
 import { useWorkbenchAccount } from "../WorkbenchAccount";
 import { Modal } from "../Modal";
@@ -12,18 +15,14 @@ const AccountAvatarPicker = lazy(() => import("./AccountAvatarPicker"));
 export function StatsAccountMenu({
   name,
   onLogout,
-  onHeyboxLink,
 }: {
   name: string;
   onLogout: () => Promise<void>;
-  onHeyboxLink: () => void;
 }) {
   const workspace = useAccountWorkspace();
+  const [accountTab, setAccountTab] = useState<"heybox" | "game" | null>(null);
   const [unlinking, setUnlinking] = useState(false);
   const { session, user, updateUser } = useWorkbenchAccount();
-  const heyboxIdentity = user?.linkedAccounts?.find(
-    (identity) => identity.provider === "heybox",
-  );
   const [avatarEditor, setAvatarEditor] = useState(false),
     [linkedAvatars, setLinkedAvatars] = useState<AvatarOption[]>([]),
     [avatarError, setAvatarError] = useState("");
@@ -52,7 +51,13 @@ export function StatsAccountMenu({
   }, [editing]);
   const closeEditor = () => {
     setEditing(false);
+    setAvatarEditor(false);
     setError("");
+    requestAnimationFrame(() => trigger.current?.focus());
+  };
+  const closeAccount = () => {
+    setAccountTab(null);
+    setUnlinking(false);
     requestAnimationFrame(() => trigger.current?.focus());
   };
   const panel = useRef<HTMLDivElement>(null);
@@ -97,25 +102,23 @@ export function StatsAccountMenu({
           type="button"
           onClick={() => {
             panel.current?.hidePopover();
-            setAvatarError("");
-            setAvatarEditor(true);
-          }}
-        >
-          修改头像
-        </button>
-        <button
-          type="button"
-          disabled={busy || saving}
-          onClick={() => {
-            panel.current?.hidePopover();
             setDraft(name);
             setError("");
             setEditing(true);
           }}
         >
-          修改用户名
+          头像与资料
         </button>
 
+        <button
+          type="button"
+          onClick={() => {
+            panel.current?.hidePopover();
+            setAccountTab("game");
+          }}
+        >
+          账号关联
+        </button>
         <button
           type="button"
           onClick={() => {
@@ -123,28 +126,8 @@ export function StatsAccountMenu({
             workspace?.open();
           }}
         >
-          云端数据
+          云端与本机数据
         </button>
-        <button
-          type="button"
-          onClick={() => {
-            panel.current?.hidePopover();
-            onHeyboxLink();
-          }}
-        >
-          {heyboxIdentity ? "小黑盒 · 已关联" : "关联小黑盒账号"}
-        </button>
-        {workspace?.binding && (
-          <button
-            type="button"
-            onClick={() => {
-              panel.current?.hidePopover();
-              setUnlinking(true);
-            }}
-          >
-            解除游戏账号关联
-          </button>
-        )}
 
         <button
           disabled={busy || saving}
@@ -165,9 +148,35 @@ export function StatsAccountMenu({
         </button>
         {error && !editing && <small role="alert">{error}</small>}
       </div>
-      {unlinking && <UnlinkGameAccount close={() => setUnlinking(false)} />}
-      {avatarEditor && (
-        <Modal title="选择头像" close={() => setAvatarEditor(false)} className="wt-avatar-dialog">
+      {accountTab && (
+        <Modal title="账号关联" close={closeAccount} className="wt-account-dialog">
+          <GameTabs id={`${id}-account`} label="账号关联" value={accountTab}
+            panelId={`${id}-account-panel`}
+            items={[{ value: "game", label: "游戏账号" }, { value: "heybox", label: "小黑盒" }]}
+            onValueChange={(tab) => { setUnlinking(false); setAccountTab(tab); }} />
+          <div id={`${id}-account-panel`} role="tabpanel" aria-labelledby={`${id}-account-${accountTab}-tab`}>
+            {accountTab === "heybox" ? <HeyboxAccountPanel purpose="bind" close={closeAccount} />
+              : unlinking ? <UnlinkGameAccountForm close={() => setUnlinking(false)} />
+              : <div className="wt-account-form">
+                {workspace?.binding ? <>
+                  <p>{workspace.binding.nickname} · UID {workspace.binding.uid}</p>
+                  <button type="button" onClick={() => setUnlinking(true)}>解除游戏账号关联</button>
+                </> : <>
+                  <p>尚未绑定游戏账号。查询自己的战绩后，可在玩家档案验证并绑定。</p>
+                  <Link className="wt-red-tickets-cta" to="/stats" onClick={closeAccount}>前往战绩查询</Link>
+                </>}
+              </div>}
+          </div>
+        </Modal>
+      )}
+      {editing && (
+        <Modal title="头像与资料" close={closeEditor} className={avatarEditor ? "wt-avatar-dialog" : "wt-username-dialog"}>
+          <GameTabs id={`${id}-profile`} label="头像与资料" value={avatarEditor ? "avatar" : "name"}
+            panelId={`${id}-profile-panel`}
+            items={[{ value: "name", label: "用户名" }, { value: "avatar", label: "头像", disabled: saving }]}
+            onValueChange={(tab) => { setAvatarError(""); setAvatarEditor(tab === "avatar"); }} />
+          <div id={`${id}-profile-panel`} role="tabpanel" aria-labelledby={`${id}-profile-${avatarEditor ? "avatar" : "name"}-tab`}>
+          {avatarEditor ? <>
           {avatarError && <p role="alert">{avatarError}</p>}
           <Suspense fallback={<p>正在准备头像…</p>}>
             <AccountAvatarPicker
@@ -178,14 +187,11 @@ export function StatsAccountMenu({
                 const result = await statsRequest<{ user: StatsUser }>("auth/avatar", { avatarId });
                 updateUser(result.user);
                 notifyStatsAccountLogin();
-                setAvatarEditor(false);
+                closeEditor();
               }}
             />
           </Suspense>
-        </Modal>
-      )}
-      {editing && (
-        <Modal title="修改用户名" close={closeEditor} className="wt-username-dialog">
+          </> : (
           <form
             className="wt-username-form"
             onSubmit={async (event) => {
@@ -232,7 +238,8 @@ export function StatsAccountMenu({
                 取消
               </button>
             </div>
-          </form>
+          </form>)}
+          </div>
         </Modal>
       )}
     </>

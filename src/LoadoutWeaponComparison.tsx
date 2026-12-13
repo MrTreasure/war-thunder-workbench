@@ -5,6 +5,7 @@ import { missilePurposes } from "./comparison-purpose";
 import "./comparison-purpose.css";
 import { Modal } from "./Modal";
 import { loadoutWeaponName, loadoutParameterValue } from "./loadout-presentation";
+import { datamineWeaponRows, datamineWeaponNotice } from "./datamine-weapon-parameters";
 import {
   missileComparisonLimit,
   missileComparisonRows,
@@ -46,7 +47,13 @@ export function LoadoutWeaponComparison({
   onClear: () => void;
   close: () => void;
 }) {
-  const allRows = missileComparisonRows(items);
+  const configurationRows = items.some((item) => item.datamine)
+    ? datamineWeaponRows(null).map((field, index) => ({
+        ...field,
+        values: items.map((item) => datamineWeaponRows(item.datamine)[index].value),
+      }))
+    : [];
+  const allRows = [...missileComparisonRows(items), ...configurationRows];
   const [purposeId, setPurposeId] = useState("");
   const purposes = missilePurposes.filter((purpose) =>
     allRows.some((row) => purpose.fields.includes(row.id) && row.values.some(Boolean)),
@@ -61,7 +68,7 @@ export function LoadoutWeaponComparison({
   return (
     <Modal
       title={`导弹对比 · ${items.length}/${missileComparisonLimit}`}
-      subtitle="保留选中时的 Wiki 参数，未知值不补零；弹体质量与整组挂载重量分别记录。"
+      subtitle="保留选中时的 Wiki 参数与独立游戏配置快照，未知值不补零；弹体质量与整组挂载重量分别记录。"
       close={close}
       className="wt-mount-compare"
     >
@@ -69,6 +76,7 @@ export function LoadoutWeaponComparison({
         <span>最多对比6个型号，可跨机型选择。</span>
         <button onClick={onClear}>清空对比</button>
       </div>
+      {configurationRows.length > 0 && <p className="wt-mount-note">{datamineWeaponNotice}</p>}
       {!!items.length && (
         <section className="wt-purpose-panel" aria-label="导弹比较用途">
           <label>
@@ -131,6 +139,30 @@ export function LoadoutWeaponComparison({
                   </td>
                 ))}
               </tr>
+              {configurationRows.length > 0 && (
+                <tr>
+                  <th scope="row">游戏配置版本与来源</th>
+                  {items.map((item) => (
+                    <td key={item.key}>
+                      {item.datamine ? (
+                        <>
+                          <a
+                            href={item.datamine.source.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {item.datamine.gameVersion} · {item.datamine.source.commit.slice(0, 12)}{" "}
+                            ↗
+                          </a>
+                          <div>采集：{item.datamine.source.checkedAt.slice(0, 10)}</div>
+                        </>
+                      ) : (
+                        "未知"
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              )}
             </tbody>
           </table>
         </section>

@@ -1,4 +1,5 @@
 import type bundledAtlas from "../data/ground-maps.json";
+import heatmapCatalog from "../data/map-heatmaps.json";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import settings from "./config/player-stats.json";
@@ -88,6 +89,9 @@ function routeReadQuery(query: URLSearchParams) {
   return reviewQuery(query);
 }
 const hash = (bytes: Uint8Array) => bytesToHex(sha256(bytes));
+const heatmaps = new Map(Object.entries(heatmapCatalog.maps));
+export const hasMapHeatmap = (mapId: string) => heatmaps.has(mapId);
+export const getMapHeatmapSHA256 = (mapId: string) => heatmaps.get(mapId)?.sha256;
 const record = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === "object" && !Array.isArray(v);
 const id = (v: unknown): v is string => typeof v === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(v);
@@ -400,18 +404,35 @@ export async function fetchMapRouteSVG(
 export async function fetchMapHeatmap(mapId: string, signal: AbortSignal): Promise<Blob> {
   const authorization = statsHeaders().Authorization;
   if (!isRegisteredMapPreview() || !authorization) throw new Error("请先登录后查看热力图");
-  const response = await fetch(`${mapAPIBase}/map-heatmaps/${encodeURIComponent(mapId)}.png`, {
-    credentials: "omit",
-    cache: "no-store",
-    headers: { Authorization: authorization },
-    signal,
-  });
-  if (response.status === 401 || response.status === 403)
-    throw new Error("登录或热力图读取权限已失效");
-  if (!response.ok || response.headers.get("Content-Type") !== "image/png")
-    throw new Error("热力图暂时无法读取");
-  const image = await response.blob();
-  if (!image.size || image.size > 8 * 1024 * 1024 || statsHeaders().Authorization !== authorization)
-    throw new Error("热力图无效或登录身份已变化");
-  return image;
+  const asset = heatmaps.get(mapId);
+  if (!asset) throw new Error("没有收录这张地图的热力图");
+  const { commit, directory } = heatmapCatalog;
+  const path = `${directory}/${encodeURIComponent(mapId)}.png`;
+  const sources = [
+    `https://cdn.jsdelivr.net/gh/MrTreasure/oss-files@${commit}/${path}`,
+    `https://raw.githubusercontent.com/MrTreasure/oss-files/${commit}/${path}`,
+  ];
+  for (const url of sources) {
+    signal.throwIfAborted();
+    if (statsHeaders().Authorization !== authorization) throw new Error("登录身份已变化");
+    try {
+      const response = await fetch(url, {
+        credentials: "omit",
+        signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
+      });
+      if (!response.ok || response.headers.get("Content-Type")?.split(";")[0] !== "image/png") {
+        await response.body?.cancel();
+        continue;
+      }
+      const body = await response.arrayBuffer();
+      if (body.byteLength !== asset.bytes || hash(new Uint8Array(body)) !== asset.sha256) continue;
+      signal.throwIfAborted();
+      if (statsHeaders().Authorization === authorization)
+        return new Blob([body], { type: "image/png" });
+    } catch {
+      signal.throwIfAborted();
+    }
+  }
+  if (statsHeaders().Authorization !== authorization) throw new Error("登录身份已变化");
+  throw new Error("热力图暂时无法从图床读取");
 }

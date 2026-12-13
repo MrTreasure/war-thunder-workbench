@@ -468,7 +468,10 @@
       "7U": "f_15ex",
       "7V": "fa_18d_late",
       "7W": "us_erie_class",
-      "7X": "us_stingray_2"
+      "7X": "us_stingray_2",
+      "7Y": "f2a-1_nvidia",
+      "7Z": "us_m3a1_stuart_nvidia",
+      "7a": "us_pce_842_class"
     },
     "germany": {
       "10": "fa_18c_switzerland",
@@ -932,7 +935,12 @@
       "7P": "tiger_uht",
       "7Q": "uh_1d",
       "7R": "germ_battleship_pr_h39",
-      "7S": "germ_leopard_2a8"
+      "7S": "germ_leopard_2a8",
+      "7T": "bf-109e-3_tl",
+      "7U": "fokker_d7",
+      "7V": "fw_190a_8_mistel",
+      "7W": "germ_panzerjager_panther_g2",
+      "7X": "germ_s_700_s_706"
     },
     "ussr": {
       "10": "la_174",
@@ -1011,6 +1019,7 @@
       "83": "ussr_battleship_imperator_nikolai_pervyi",
       "84": "ussr_btr_90_2004",
       "85": "ussr_destroyer_vifor_class_lyogkiy",
+      "86": "ussr_bt_7_m_816",
       "01": "a_20g_30_ussr",
       "02": "ar_2",
       "03": "b_25j_30_vvs_ussr",
@@ -2987,7 +2996,8 @@
       "4l": "fr_destroyer_le_hardi_class_le_hardi",
       "4m": "fr_l990_monitor",
       "4n": "fr_prtl",
-      "4o": "fr_vc1"
+      "4o": "fr_vc1",
+      "4p": "spad_13"
     },
     "sweden": {
       "10": "saab_ja37",

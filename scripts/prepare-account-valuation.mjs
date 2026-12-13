@@ -1,5 +1,9 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import { applyValuationPriceReferences } from "./valuation-price-references.mjs";
+const { values } = parseArgs({ options: { output: { type: "string" } } });
 const read = async (p) => JSON.parse(await readFile(new URL("../" + p, import.meta.url), "utf8"));
 const catalog = await read("data/generated/catalog.json");
 const research = await read("data/research.json");
@@ -55,7 +59,8 @@ for (const [category, countries] of Object.entries(catalog.trees)) {
       }
   }
 }
-const output = new URL("../../war-thunder-stats-service/data/", import.meta.url);
+const output =
+  values.output ?? fileURLToPath(new URL("../../war-thunder-stats-service/data/", import.meta.url));
 const valuationCatalog = applyValuationPriceReferences(
   { schemaVersion: 1, units, aliases },
   await read("data/account-valuation-price-references.json"),
@@ -74,18 +79,18 @@ for (const unit of Object.values(units)) {
       method: null,
     });
 }
-await writeFile(new URL("valuation-catalog.json", output), JSON.stringify(valuationCatalog));
+await writeFile(join(output, "valuation-catalog.json"), JSON.stringify(valuationCatalog));
 await writeFile(
-  new URL("valuation-rules.json", output),
+  join(output, "valuation-rules.json"),
   JSON.stringify(await read("data/account-valuation-rules.json")),
 );
 // Acquisition metadata is versioned independently of financial basis/cache keys.
 await writeFile(
-  new URL("valuation-vehicle-policies.json", output),
+  join(output, "valuation-vehicle-policies.json"),
   JSON.stringify(await read("data/account-vehicle-policies.json")),
 );
 // Initial unknown quotes remain null. The database is authoritative for maintained market averages.
-await writeFile(new URL("valuation-market-seed.json", output), JSON.stringify(markets));
+await writeFile(join(output, "valuation-market-seed.json"), JSON.stringify(markets));
 console.log(
   `Prepared valuation catalog: ${Object.keys(units).length} vehicles, ${markets.length} market entries`,
 );

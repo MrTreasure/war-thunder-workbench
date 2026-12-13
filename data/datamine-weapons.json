@@ -1,0 +1,1244 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "2.61.0.58",
+  "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+  "parserVersion": "datamine-weapons-v1",
+  "notice": "固定版本游戏配置补充；原始锁定距离不是 Wiki 发射距离，也不表示实战有效射程或不可逃逸区。",
+  "weapons": [
+    {
+      "id": "su_r_77",
+      "weaponId": "r_77",
+      "name": "R-77 air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_77.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_77.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_77.blkx",
+        "checkedAt": "2026-12-03T03:45:25.381Z",
+        "bytes": 25524,
+        "sha256": "64983d205783dbe56bed838f45bb8c1f612cd38806f27659987c90c0a2b27d12",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_77",
+        "localOptions": [
+          {
+            "vehicleId": "mig_29kr_9_41r",
+            "weaponId": "r_77",
+            "name": "R-77 air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r_77",
+            "checkedAt": "2026-11-29T17:07:59.372651+00:00",
+            "sha256": "51941da8347e4c9b58829b1e79ddb9f3a29de504ed61c6a7545e2c6021a342a8"
+          }
+        ],
+        "matchedVehicleIds": [
+          "mig_29kr_9_41r",
+          "mig_29m_9_15",
+          "mig_29smt_9_19",
+          "su_27sm",
+          "su_34",
+          "yak_141",
+          "su_25tm"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": true,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 6,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": 16000
+      }
+    },
+    {
+      "id": "su_r_77_1",
+      "weaponId": "r_77",
+      "name": "R-77-1 air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_77_1.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_77_1.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_77_1.blkx",
+        "checkedAt": "2026-12-03T03:45:26.226Z",
+        "bytes": 25614,
+        "sha256": "985f7d9bfd678fd8c6f1bf5c5ac73be04360154ff1da7229ff2ff36f182bcc47",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_77_1",
+        "localOptions": [
+          {
+            "vehicleId": "mig_35",
+            "weaponId": "r_77",
+            "name": "R-77-1 air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r_77",
+            "checkedAt": "2026-11-29T17:08:04.245559+00:00",
+            "sha256": "9ebde21775399e5741b8cca6ec1a618d00c81d7aaaa61e75ddf0cc00209fe987"
+          }
+        ],
+        "matchedVehicleIds": [
+          "mig_35",
+          "su_30sm",
+          "su_30sm2"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": true,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 7,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": 16000
+      }
+    },
+    {
+      "id": "su_r_73",
+      "weaponId": "r73",
+      "name": "R-73 air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_73.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_73.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_73.blkx",
+        "checkedAt": "2026-12-03T03:45:26.958Z",
+        "bytes": 24489,
+        "sha256": "3be38151c19b089e180aa947d81d9f509eefe2c687bf60b5efdd7d04691814f3",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_73",
+        "localOptions": [
+          {
+            "vehicleId": "mig_29kr_9_41r",
+            "weaponId": "r73",
+            "name": "R-73 air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r73",
+            "checkedAt": "2026-11-29T17:07:59.372651+00:00",
+            "sha256": "51941da8347e4c9b58829b1e79ddb9f3a29de504ed61c6a7545e2c6021a342a8"
+          }
+        ],
+        "matchedVehicleIds": [
+          "mig_29kr_9_41r",
+          "mig_29m_9_15",
+          "mig_29smt_9_19",
+          "mig_29_9_13",
+          "mig_35",
+          "su_25sm3",
+          "su_25t",
+          "su_27",
+          "su_27sm",
+          "su_30sm",
+          "su_30sm2",
+          "su_33",
+          "su_34",
+          "yak_141",
+          "su_25_558arz",
+          "su_25tm"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "optical",
+        "seekerKind": "optical",
+        "radarActive": null,
+        "datalink": null,
+        "inertialNavigation": null,
+        "lockAfterLaunch": null,
+        "motorDurationSeconds": 4.8,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": null
+      }
+    },
+    {
+      "id": "su_r_73e",
+      "weaponId": "r73",
+      "name": "R-73E air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_73e.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_73e.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_73e.blkx",
+        "checkedAt": "2026-12-03T03:45:27.750Z",
+        "bytes": 24490,
+        "sha256": "c4c00001e90289aa5c9e41f4794f3a0632b0196e09826bcc9d3279e49d8addae",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_73e",
+        "localOptions": [
+          {
+            "vehicleId": "j_11",
+            "weaponId": "r73",
+            "name": "R-73E air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r73",
+            "checkedAt": "2026-11-29T17:00:23.259879+00:00",
+            "sha256": "0e03cbbca5d39edc8608805dba0a66d097c2a05fb9313b7ddb8977cf1527c7f5"
+          }
+        ],
+        "matchedVehicleIds": [
+          "j_11",
+          "j_11a",
+          "mig-21_bison",
+          "mig_29n",
+          "mig_29_9_12g",
+          "su_30mkm",
+          "su_30mk2v_venezuela",
+          "su_30mkk"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "optical",
+        "seekerKind": "optical",
+        "radarActive": null,
+        "datalink": null,
+        "inertialNavigation": null,
+        "lockAfterLaunch": null,
+        "motorDurationSeconds": 4.8,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": null
+      }
+    },
+    {
+      "id": "su_r_27r",
+      "weaponId": "r27",
+      "name": "R-27R air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27r.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27r.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27r.blkx",
+        "checkedAt": "2026-12-03T03:45:28.664Z",
+        "bytes": 25257,
+        "sha256": "c9a79cbc615a7ff43d7031048ca5a2884cb5d93e07fcfaab0875e9b33418e2a4",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_27r",
+        "localOptions": [
+          {
+            "vehicleId": "mig_29m_9_15",
+            "weaponId": "r27",
+            "name": "R-27R air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r27",
+            "checkedAt": "2026-11-29T17:08:00.851740+00:00",
+            "sha256": "f83522a0517f9c65ac52f1a373b9b957319f5276b86925e87782569912306068"
+          }
+        ],
+        "matchedVehicleIds": [
+          "mig_29m_9_15",
+          "mig_29smt_9_19",
+          "mig_29_9_12",
+          "mig_29_9_13",
+          "mig_35",
+          "su_27",
+          "su_27sm",
+          "su_34",
+          "yak_141",
+          "su_25tm"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": null,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 6,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": 25000
+      }
+    },
+    {
+      "id": "su_r_27r1",
+      "weaponId": "r27",
+      "name": "R-27R1 air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27r1.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27r1.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27r1.blkx",
+        "checkedAt": "2026-12-03T03:45:29.411Z",
+        "bytes": 25258,
+        "sha256": "949ee220498fdb499d3df6431a26cfa6f53ff2b509a58141e0e7117e3c30505c",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_27r1",
+        "localOptions": [
+          {
+            "vehicleId": "j_11",
+            "weaponId": "r27",
+            "name": "R-27R1 air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r27",
+            "checkedAt": "2026-11-29T17:00:23.259879+00:00",
+            "sha256": "0e03cbbca5d39edc8608805dba0a66d097c2a05fb9313b7ddb8977cf1527c7f5"
+          }
+        ],
+        "matchedVehicleIds": [
+          "j_11",
+          "j_11a",
+          "mig-21_bison",
+          "mig_29n",
+          "mig_29_9_12b_hungary",
+          "mig_29_9_12g",
+          "mig_29_9_12_germany",
+          "f_14a_iriaf",
+          "mig_29_9_12_sniper"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": null,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 6,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": 25000
+      }
+    },
+    {
+      "id": "su_r_27er",
+      "weaponId": "r27",
+      "name": "R-27ER air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27er.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27er.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27er.blkx",
+        "checkedAt": "2026-12-03T03:45:30.233Z",
+        "bytes": 29195,
+        "sha256": "0c5316851d8cdc5aefc96bbd8178e12d7c0258ea2c5cd5ac5e15252061f608f3",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_27er",
+        "localOptions": [
+          {
+            "vehicleId": "mig_29m_9_15",
+            "weaponId": "r27",
+            "name": "R-27ER air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r27",
+            "checkedAt": "2026-11-29T17:08:00.851740+00:00",
+            "sha256": "f83522a0517f9c65ac52f1a373b9b957319f5276b86925e87782569912306068"
+          }
+        ],
+        "matchedVehicleIds": [
+          "mig_29m_9_15",
+          "mig_29smt_9_19",
+          "mig_29_9_12",
+          "mig_29_9_13",
+          "mig_35",
+          "su_27",
+          "su_27sm",
+          "su_30sm",
+          "su_30sm2",
+          "su_33",
+          "su_34",
+          "yak_141",
+          "su_25tm"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": null,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 3.2,
+        "sustainDurationSeconds": 4.8,
+        "lockDistanceMetres": 25000
+      }
+    },
+    {
+      "id": "su_r_27er1",
+      "weaponId": "r27",
+      "name": "R-27ER1 air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27er1.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27er1.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27er1.blkx",
+        "checkedAt": "2026-12-03T03:45:31.072Z",
+        "bytes": 29196,
+        "sha256": "b3c586cf46835354ba7fc2999ece88ece86288666635c54d88eb8a7d08e87045",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_27er1",
+        "localOptions": [
+          {
+            "vehicleId": "j_11",
+            "weaponId": "r27",
+            "name": "R-27ER1 air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r27",
+            "checkedAt": "2026-11-29T17:00:23.259879+00:00",
+            "sha256": "0e03cbbca5d39edc8608805dba0a66d097c2a05fb9313b7ddb8977cf1527c7f5"
+          }
+        ],
+        "matchedVehicleIds": [
+          "j_11",
+          "j_11a",
+          "mig_29n",
+          "mig_29_9_12b_hungary",
+          "mig_29_9_12g",
+          "mig_29_9_12_germany",
+          "su_30mkm",
+          "mig_29_9_12_sniper",
+          "su_30mk2v_venezuela",
+          "su_30mkk"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": null,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 3.2,
+        "sustainDurationSeconds": 4.8,
+        "lockDistanceMetres": 25000
+      }
+    },
+    {
+      "id": "su_r_27t",
+      "weaponId": "r27",
+      "name": "R-27T air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27t.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27t.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27t.blkx",
+        "checkedAt": "2026-12-03T03:45:31.949Z",
+        "bytes": 23902,
+        "sha256": "aea25a494ecf1049052f3c99667deb310c86fae62556fa5aac25f1b58bb6a6fe",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_27t",
+        "localOptions": [
+          {
+            "vehicleId": "mig_29m_9_15",
+            "weaponId": "r27",
+            "name": "R-27T air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r27",
+            "checkedAt": "2026-11-29T17:08:00.851740+00:00",
+            "sha256": "f83522a0517f9c65ac52f1a373b9b957319f5276b86925e87782569912306068"
+          }
+        ],
+        "matchedVehicleIds": [
+          "mig_29m_9_15",
+          "mig_29smt_9_19",
+          "mig_29_9_12",
+          "mig_29_9_13",
+          "mig_35",
+          "su_27",
+          "su_27sm",
+          "su_34",
+          "yak_141",
+          "su_25tm"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "optical",
+        "seekerKind": "optical",
+        "radarActive": null,
+        "datalink": null,
+        "inertialNavigation": null,
+        "lockAfterLaunch": null,
+        "motorDurationSeconds": 6,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": null
+      }
+    },
+    {
+      "id": "su_r_27t1",
+      "weaponId": "r27",
+      "name": "R-27T1 air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27t1.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27t1.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27t1.blkx",
+        "checkedAt": "2026-12-03T03:45:32.815Z",
+        "bytes": 23903,
+        "sha256": "b7d49df5c7b0fc486a6c26f24a57dcafefa2dabdd484f31f5c6feb54560a2330",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_27t1",
+        "localOptions": [
+          {
+            "vehicleId": "j_11",
+            "weaponId": "r27",
+            "name": "R-27T1 air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r27",
+            "checkedAt": "2026-11-29T17:00:23.259879+00:00",
+            "sha256": "0e03cbbca5d39edc8608805dba0a66d097c2a05fb9313b7ddb8977cf1527c7f5"
+          }
+        ],
+        "matchedVehicleIds": [
+          "j_11",
+          "j_11a",
+          "mig-21_bison",
+          "mig_29n",
+          "mig_29_9_12b_hungary",
+          "mig_29_9_12g",
+          "mig_29_9_12_germany",
+          "mig_29_9_12_sniper"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "optical",
+        "seekerKind": "optical",
+        "radarActive": null,
+        "datalink": null,
+        "inertialNavigation": null,
+        "lockAfterLaunch": null,
+        "motorDurationSeconds": 6,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": null
+      }
+    },
+    {
+      "id": "su_r_27et",
+      "weaponId": "r27",
+      "name": "R-27ET air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27et.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27et.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27et.blkx",
+        "checkedAt": "2026-12-03T03:45:33.605Z",
+        "bytes": 27839,
+        "sha256": "26b2ec606517d2e286691532f02cf488db3d5f1d6ddff7dfd5775b32dc190fe2",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_27et",
+        "localOptions": [
+          {
+            "vehicleId": "mig_29m_9_15",
+            "weaponId": "r27",
+            "name": "R-27ET air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r27",
+            "checkedAt": "2026-11-29T17:08:00.851740+00:00",
+            "sha256": "f83522a0517f9c65ac52f1a373b9b957319f5276b86925e87782569912306068"
+          }
+        ],
+        "matchedVehicleIds": [
+          "mig_29m_9_15",
+          "mig_29smt_9_19",
+          "mig_29_9_13",
+          "mig_35",
+          "su_27",
+          "su_27sm",
+          "su_30sm",
+          "su_30sm2",
+          "su_33",
+          "su_34",
+          "yak_141",
+          "su_25tm"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "optical",
+        "seekerKind": "optical",
+        "radarActive": null,
+        "datalink": null,
+        "inertialNavigation": null,
+        "lockAfterLaunch": null,
+        "motorDurationSeconds": 3.2,
+        "sustainDurationSeconds": 4.8,
+        "lockDistanceMetres": null
+      }
+    },
+    {
+      "id": "su_r_27et1",
+      "weaponId": "r27",
+      "name": "R-27ET1 air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27et1.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27et1.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/su_r_27et1.blkx",
+        "checkedAt": "2026-12-03T03:45:34.437Z",
+        "bytes": 27840,
+        "sha256": "48b17c9af624bd0bc94847bce5f20733ae9e013ee7202284f480057cf91862c3",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "su_r_27et1",
+        "localOptions": [
+          {
+            "vehicleId": "j_11",
+            "weaponId": "r27",
+            "name": "R-27ET1 air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/r27",
+            "checkedAt": "2026-11-29T17:00:23.259879+00:00",
+            "sha256": "0e03cbbca5d39edc8608805dba0a66d097c2a05fb9313b7ddb8977cf1527c7f5"
+          }
+        ],
+        "matchedVehicleIds": [
+          "j_11",
+          "j_11a",
+          "mig_29n",
+          "mig_29_9_12g",
+          "su_30mkm",
+          "su_30mk2v_venezuela",
+          "su_30mkk"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "optical",
+        "seekerKind": "optical",
+        "radarActive": null,
+        "datalink": null,
+        "inertialNavigation": null,
+        "lockAfterLaunch": null,
+        "motorDurationSeconds": 3.2,
+        "sustainDurationSeconds": 4.8,
+        "lockDistanceMetres": null
+      }
+    },
+    {
+      "id": "us_aim_120a",
+      "weaponId": "aim120_amraam",
+      "name": "AIM-120A AMRAAM air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120a.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120a.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120a.blkx",
+        "checkedAt": "2026-12-03T03:45:35.128Z",
+        "bytes": 25582,
+        "sha256": "539fa5f9d7eb907b66d5bd6eee1d393fd6c85d5faee019b35651e20cc6eb76b3",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "us_aim_120a",
+        "localOptions": [
+          {
+            "vehicleId": "av_8b_plus",
+            "weaponId": "aim120_amraam",
+            "name": "AIM-120A AMRAAM air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/aim120_amraam",
+            "checkedAt": "2026-11-29T16:37:57.806302+00:00",
+            "sha256": "0f86781a8fc1e6ddb4e6c72ea6cd66970929a88b2aaceedeaa43083a6fec5abd"
+          }
+        ],
+        "matchedVehicleIds": [
+          "av_8b_plus",
+          "av_8b_plus_italy",
+          "f-4f_kws_lv",
+          "f_15c_baz_msip",
+          "f_15c_golden_eagle",
+          "f_15c_msip2",
+          "f_15j_kai",
+          "f_16am_block_15_mlu_belgium",
+          "f_16a_block_15_adf",
+          "f_16a_block_15_adf_italy",
+          "f_16a_block_15_ocu_thailand",
+          "f_16a_block_20_mlu",
+          "f_16c_block_40_barak_2",
+          "f_16c_block_50",
+          "f_4e_aup_greece",
+          "saab_jas39c_hungary",
+          "f_16am_block_20_mlu_netherlands",
+          "f_16xl"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": true,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 1.4,
+        "sustainDurationSeconds": 5.3,
+        "lockDistanceMetres": 20000
+      }
+    },
+    {
+      "id": "us_aim_120b",
+      "weaponId": "aim120_amraam",
+      "name": "AIM-120B AMRAAM air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120b.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120b.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120b.blkx",
+        "checkedAt": "2026-12-03T03:45:35.977Z",
+        "bytes": 25582,
+        "sha256": "e4f41740635e64cb9ddab8be3286f6b370ac234bd1a4c796a4f9781adeccf420",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "us_aim_120b",
+        "localOptions": [
+          {
+            "vehicleId": "ef_2000a",
+            "weaponId": "aim120_amraam",
+            "name": "AIM-120B AMRAAM air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/aim120_amraam",
+            "checkedAt": "2026-11-29T16:42:18.440868+00:00",
+            "sha256": "0e7d6e281e1a8ff04ba15c92ab13b3b254b81cfc8eea8d72fa61dec7a9d81e2b"
+          }
+        ],
+        "matchedVehicleIds": [
+          "ef_2000a",
+          "ef_2000a_aesa",
+          "ef_2000_aesa",
+          "ef_2000_block_10",
+          "ef_2000_fgr4",
+          "ef_2000_typhoon_aesa",
+          "fa_18a_hug_2_raaf",
+          "fa_18c_finland",
+          "fa_18c_late",
+          "fa_18c_mlu_2_finland",
+          "fa_18d_late_malaysia",
+          "fa_18e_block_2",
+          "fa_18f_block_2_raaf",
+          "f_15e",
+          "f_15i_raam",
+          "f_16am_block_20_mlu_norway",
+          "f_16a_block_72v_china",
+          "f_16c_block_52_aesa",
+          "f_16i_sufa",
+          "saab_jas39c_thailand",
+          "sea_harrier_fa2",
+          "tornado_f3_late",
+          "f_15ex",
+          "f_15ia",
+          "fa_18d_late"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": true,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 1.4,
+        "sustainDurationSeconds": 5.3,
+        "lockDistanceMetres": 20000
+      }
+    },
+    {
+      "id": "us_aim_120c_5",
+      "weaponId": "aim120_amraam",
+      "name": "AIM-120C-5 AMRAAM air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120c_5.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120c_5.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120c_5.blkx",
+        "checkedAt": "2026-12-03T03:45:36.712Z",
+        "bytes": 25523,
+        "sha256": "f10262fffc80281d770fad7dd023201d0c8910b70e887275c0874021161ca87f",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "us_aim_120c_5",
+        "localOptions": [
+          {
+            "vehicleId": "ef_2000a",
+            "weaponId": "aim120_amraam",
+            "name": "AIM-120C-5 AMRAAM air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/aim120_amraam",
+            "checkedAt": "2026-11-29T16:42:18.440868+00:00",
+            "sha256": "0e7d6e281e1a8ff04ba15c92ab13b3b254b81cfc8eea8d72fa61dec7a9d81e2b"
+          }
+        ],
+        "matchedVehicleIds": [
+          "ef_2000a",
+          "ef_2000a_aesa",
+          "ef_2000_aesa",
+          "ef_2000_block_10",
+          "ef_2000_fgr4",
+          "ef_2000_typhoon_aesa",
+          "fa_18a_hug_2_raaf",
+          "fa_18c_late",
+          "fa_18c_mlu_2_finland",
+          "fa_18d_late_malaysia",
+          "fa_18e_block_2",
+          "fa_18f_block_2_raaf",
+          "f_15c_golden_eagle",
+          "f_15e",
+          "f_15i_raam",
+          "f_16a_block_72v_china",
+          "f_16c_block_52_aesa",
+          "f_16i_sufa",
+          "saab_jas39e",
+          "f_15ex",
+          "f_15ia"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": true,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 7.75,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": 20000
+      }
+    },
+    {
+      "id": "us_aim_120d",
+      "weaponId": "aim120_amraam",
+      "name": "AIM-120D AMRAAM air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120d.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120d.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim_120d.blkx",
+        "checkedAt": "2026-12-03T03:45:37.625Z",
+        "bytes": 25628,
+        "sha256": "2c659f914d0f6ff2f9a470cb758ac74e64309449c72ad4b901e240490060fc25",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "us_aim_120d",
+        "localOptions": [
+          {
+            "vehicleId": "fa_18e_block_2",
+            "weaponId": "aim120_amraam",
+            "name": "AIM-120D AMRAAM air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/aim120_amraam",
+            "checkedAt": "2026-11-29T16:45:33.550134+00:00",
+            "sha256": "0cdb784b1141b6d14bfc97d13b79d6e35e293a8252c13a27e0d71e6a9f2481fa"
+          }
+        ],
+        "matchedVehicleIds": [
+          "fa_18e_block_2",
+          "fa_18f_block_2_raaf",
+          "f_15c_golden_eagle",
+          "f_16a_block_72v_china",
+          "f_16c_block_52_aesa",
+          "f_15ex",
+          "f_15ia"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": true,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 7.75,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": 20000
+      }
+    },
+    {
+      "id": "cn_pl12",
+      "weaponId": "pl_12",
+      "name": "PL-12 air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/cn_pl12.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/cn_pl12.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/cn_pl12.blkx",
+        "checkedAt": "2026-12-03T03:45:38.492Z",
+        "bytes": 29345,
+        "sha256": "0aca5cbc554989e8632ead3535a02d15adb9ed7319a348c44b69fdd1d04968ec",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "cn_pl12",
+        "localOptions": [
+          {
+            "vehicleId": "jh_7a2",
+            "weaponId": "pl_12",
+            "name": "PL-12 air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/pl_12",
+            "checkedAt": "2026-11-29T17:00:42.594017+00:00",
+            "sha256": "63bded06e859f95f971f4aa2f1808da479df9460eb822ec12a2ee4893e752ce5"
+          }
+        ],
+        "matchedVehicleIds": [
+          "jh_7a2",
+          "j_10a",
+          "j_10c",
+          "j_11b",
+          "j_15t",
+          "j_16",
+          "j_8f",
+          "su_30mkk"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": true,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 2.5,
+        "sustainDurationSeconds": 5,
+        "lockDistanceMetres": 16000
+      }
+    },
+    {
+      "id": "cn_pl12a",
+      "weaponId": "pl_12",
+      "name": "PL-12A air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/cn_pl12a.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/cn_pl12a.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/cn_pl12a.blkx",
+        "checkedAt": "2026-12-03T03:45:39.329Z",
+        "bytes": 29456,
+        "sha256": "36feaa99d4ccca8f008f1188f26a1b3ca3c55b61e055e8513475816fdc992e22",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "cn_pl12a",
+        "localOptions": [
+          {
+            "vehicleId": "j_10c",
+            "weaponId": "pl_12",
+            "name": "PL-12A air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/pl_12",
+            "checkedAt": "2026-11-29T17:00:22.582426+00:00",
+            "sha256": "f6e20d2f068e47de90588be431bb4f35e1cc748f72e3509a7092eb0c60ae8ab8"
+          }
+        ],
+        "matchedVehicleIds": [
+          "j_10c",
+          "j_15t",
+          "j_16"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "radar",
+        "seekerKind": "radar",
+        "radarActive": true,
+        "datalink": true,
+        "inertialNavigation": true,
+        "lockAfterLaunch": true,
+        "motorDurationSeconds": 2.5,
+        "sustainDurationSeconds": 6,
+        "lockDistanceMetres": 16000
+      }
+    },
+    {
+      "id": "us_aim9l_sidewinder",
+      "weaponId": "aim9l_sidewinder",
+      "name": "AIM-9L Sidewinder air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim9l_sidewinder.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim9l_sidewinder.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim9l_sidewinder.blkx",
+        "checkedAt": "2026-12-03T03:45:40.379Z",
+        "bytes": 23588,
+        "sha256": "78e64b9f31efdd6e1ec57eb6a7639f59bc06715d79aac2e8b9f73dbea7dba642",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "us_aim9l_sidewinder",
+        "localOptions": [
+          {
+            "vehicleId": "amx",
+            "weaponId": "aim9l_sidewinder",
+            "name": "AIM-9L Sidewinder air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/aim9l_sidewinder",
+            "checkedAt": "2026-11-29T16:37:44.831783+00:00",
+            "sha256": "867e274340c547e351da9c6e106b03491b1efb3df64c5c1727379cdbb6a63eef"
+          }
+        ],
+        "matchedVehicleIds": [
+          "amx",
+          "av_8b_na",
+          "av_8b_plus",
+          "av_8b_plus_italy",
+          "av_8s_late_thailand",
+          "a_10a_late",
+          "a_10c",
+          "a_6e_tram",
+          "buccaneer_s2b",
+          "f-104s_asa",
+          "f-4ej_kai",
+          "f-4e_kurnass_2000",
+          "f-5th_thailand",
+          "f-5t_thailand",
+          "fa_18a",
+          "fa_18a_hug_2_raaf",
+          "fa_18a_raaf",
+          "fa_18c_finland",
+          "fa_18c_late",
+          "fa_18c_late_switzerland",
+          "fa_18c_mlu_2_finland",
+          "fa_18d_late_malaysia",
+          "f_111c_raaf",
+          "f_111f",
+          "f_14a_early",
+          "f_14b",
+          "f_14d_vf_11",
+          "f_15a",
+          "f_15a_iaf",
+          "f_15c_baz_msip",
+          "f_15c_golden_eagle",
+          "f_15c_msip2",
+          "f_15e",
+          "f_15i_raam",
+          "f_15j",
+          "f_15j_kai",
+          "f_16aj",
+          "f_16am_block_15_mlu_belgium",
+          "f_16am_block_20_mlu_norway",
+          "f_16a_block_10",
+          "f_16a_block_10_iaf",
+          "f_16a_block_10_norway",
+          "f_16a_block_15_adf",
+          "f_16a_block_15_adf_italy",
+          "f_16a_block_15_belgium",
+          "f_16a_block_15_ocu_belgium",
+          "f_16a_block_15_ocu_thailand",
+          "f_16a_block_20_mlu",
+          "f_16c_block_40_barak_2",
+          "f_16c_block_50",
+          "f_16d_block_40_barak_2",
+          "f_16i_sufa",
+          "f_20a",
+          "f_2a",
+          "f_4e_aup_greece",
+          "harrier_frs1",
+          "harrier_frs1_early",
+          "harrier_gr7",
+          "harrier_t10",
+          "hawk_200",
+          "hawk_200_rda",
+          "m_346fa",
+          "saab_jas39c_hungary",
+          "saab_jas39c_south_africa",
+          "saab_jas39c_thailand",
+          "sea_harrier_fa2",
+          "tornado_adv",
+          "tornado_f3",
+          "tornado_f3_late",
+          "tornado_gr1",
+          "tornado_gr4",
+          "tornado_ids_de_assta1",
+          "tornado_ids_it",
+          "tornado_ids_it_mod95",
+          "tornado_ids_it_ret8",
+          "ah_1w_china",
+          "ah_1w",
+          "ah_1z",
+          "ah_64a",
+          "a_10a_early",
+          "a_7k",
+          "ah_64a_greece_usa",
+          "cf_188a_canada",
+          "f-5ag_norway",
+          "f_14d",
+          "f_16a_block_10_netz_mod",
+          "f_16a_block_5_netherlands",
+          "f_16am_block_20_mlu_netherlands",
+          "f_16xl",
+          "f_2a_adtw",
+          "fa_18c_early",
+          "fa_18c_switzerland",
+          "tornado_ids_de_mfg",
+          "tornado_ids_de_wtd61"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "optical",
+        "seekerKind": "optical",
+        "radarActive": null,
+        "datalink": null,
+        "inertialNavigation": null,
+        "lockAfterLaunch": null,
+        "motorDurationSeconds": 5.3,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": null
+      }
+    },
+    {
+      "id": "us_aim9m_sidewinder",
+      "weaponId": "aim9m_sidewinder",
+      "name": "AIM-9M Sidewinder air-to-air missiles",
+      "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim9m_sidewinder.blkx",
+      "status": "available",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim9m_sidewinder.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/gamedata/weapons/rocketguns/us_aim9m_sidewinder.blkx",
+        "checkedAt": "2026-12-03T03:45:41.126Z",
+        "bytes": 23698,
+        "sha256": "c6c1b91effce70b39d2c3c4f886502acb18e51f1dbef7b0350b1b0bdf002a711",
+        "parserVersion": "datamine-weapons-v1"
+      },
+      "mappingEvidence": {
+        "method": "exact-weapon-id-and-full-variant-name",
+        "bulletName": "us_aim9m_sidewinder",
+        "localOptions": [
+          {
+            "vehicleId": "av_8b_plus",
+            "weaponId": "aim9m_sidewinder",
+            "name": "AIM-9M Sidewinder air-to-air missiles",
+            "source": "https://wiki.warthunder.com/collections/weapon/aim9m_sidewinder",
+            "checkedAt": "2026-11-29T16:37:57.806302+00:00",
+            "sha256": "0f86781a8fc1e6ddb4e6c72ea6cd66970929a88b2aaceedeaa43083a6fec5abd"
+          }
+        ],
+        "matchedVehicleIds": [
+          "av_8b_plus",
+          "av_8b_plus_italy",
+          "a_10c",
+          "ef_2000a",
+          "ef_2000a_aesa",
+          "ef_2000_aesa",
+          "ef_2000_block_10",
+          "ef_2000_fgr4",
+          "ef_2000_typhoon_aesa",
+          "f-5th_thailand",
+          "fa_18a_hug_2_raaf",
+          "fa_18c_finland",
+          "fa_18c_late",
+          "fa_18c_late_switzerland",
+          "fa_18c_mlu_2_finland",
+          "fa_18d_late_malaysia",
+          "fa_18e_block_2",
+          "fa_18f_block_2_raaf",
+          "f_14b",
+          "f_14d_vf_11",
+          "f_15a",
+          "f_15a_iaf",
+          "f_15c_baz_msip",
+          "f_15c_golden_eagle",
+          "f_15c_msip2",
+          "f_15e",
+          "f_15i_raam",
+          "f_15j",
+          "f_15j_kai",
+          "f_16am_block_15_mlu_belgium",
+          "f_16am_block_20_mlu_norway",
+          "f_16a_block_15_belgium",
+          "f_16a_block_15_ocu_belgium",
+          "f_16a_block_15_ocu_thailand",
+          "f_16a_block_72v_china",
+          "f_16c_block_40_barak_2",
+          "f_16c_block_50",
+          "f_16c_block_52_aesa",
+          "f_16d_block_40_barak_2",
+          "f_16i_sufa",
+          "f_2a",
+          "f_4e_aup_greece",
+          "harrier_gr7",
+          "saab_jas39c_hungary",
+          "saab_jas39c_south_africa",
+          "saab_jas39c_thailand",
+          "sea_harrier_fa2",
+          "tornado_f3_late",
+          "tornado_gr4",
+          "ah_1z",
+          "f_14d",
+          "f_16am_block_20_mlu_netherlands",
+          "f_2a_adtw",
+          "f_15ex",
+          "f_15ia",
+          "fa_18d_late"
+        ]
+      },
+      "parameters": {
+        "guidanceType": "optical",
+        "seekerKind": "optical",
+        "radarActive": null,
+        "datalink": null,
+        "inertialNavigation": null,
+        "lockAfterLaunch": null,
+        "motorDurationSeconds": 5.3,
+        "sustainDurationSeconds": null,
+        "lockDistanceMetres": null
+      }
+    }
+  ],
+  "versionSource": {
+    "repository": "gszabi99/War-Thunder-Datamine",
+    "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+    "path": "version",
+    "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/version",
+    "checkedAt": "2026-12-03T03:50:48.053Z",
+    "bytes": 10,
+    "sha256": "2fcf5b9af65dc4ec02b15fb42346e64cfc76b79ee0a239593b7ec066fdece61b",
+    "parserVersion": "datamine-weapons-v1"
+  }
+}

@@ -67,17 +67,129 @@ assert.equal(bmpt.req, btr90.id);
 assert(sovietGround.edges.some((edge) => edge.from === btr90.id && edge.to === bmpt.id));
 assert(prerequisitePath(sovietIndex, bmpt.id).some((unit) => unit.id === btr90.id));
 const valuationUnits = {};
-for (const countries of Object.values(catalog.trees))
+const valuationReferences = await read("data/account-valuation-price-references.json");
+const sameModelReferences = valuationReferences.vehicles.filter(
+  ({ priceBasis }) => priceBasis === "same_model_research_estimate",
+);
+const sameModelIds = new Set(sameModelReferences.map(({ sameModelId }) => sameModelId));
+const researchEvidence = await read("data/research.json");
+for (const [category, countries] of Object.entries(catalog.trees))
   for (const tree of Object.values(countries))
     for (const rank of tree?.ranks || [])
       for (const node of [...rank.research, ...rank.special])
-        for (const vehicle of node.members) valuationUnits[vehicle.id] = { id: vehicle.id };
-applyValuationPriceReferences(
-  { units: valuationUnits },
-  await read("data/account-valuation-price-references.json"),
-);
+        for (const { id, name, side, kind, rp } of node.members) {
+          valuationUnits[id] = { id, name, category };
+          if (sameModelIds.has(id))
+            Object.assign(valuationUnits[id], {
+              side,
+              kind,
+              rp,
+              rpSource: researchEvidence[id]?.source,
+            });
+        }
+applyValuationPriceReferences({ units: valuationUnits }, valuationReferences);
+for (const reference of sameModelReferences) {
+  const target = valuationUnits[reference.id];
+  const donor = valuationUnits[reference.sameModelId];
+  assert.equal(target.side, "research");
+  assert.equal(target.rp, donor.rp);
+  assert.equal(target.parent, null);
+  assert.equal(target.rpSource, donor.rpSource);
+  assert.equal(target.valuationPriceReference.priceBasis, "same_model_research_estimate");
+  const estimateWith = (donorOverride, targetOverride = {}) =>
+    applyValuationPriceReferences(
+      {
+        units: {
+          [target.id]: {
+            id: target.id,
+            name: target.name,
+            category: target.category,
+            ...targetOverride,
+          },
+          [donor.id]: { ...donor, ...donorOverride },
+        },
+      },
+      { schemaVersion: 1, vehicles: [reference] },
+    ).units[target.id];
+  assert.throws(() => estimateWith({ rp: donor.rp + 1 }), /Invalid same-model research reference/);
+  assert.throws(
+    () => estimateWith({ name: `${donor.name} II` }),
+    /Invalid same-model research reference/,
+  );
+  assert.throws(() => estimateWith({ side: "special" }), /Invalid same-model research reference/);
+  const original = estimateWith({}, { side: "research", rp: 1234 });
+  assert.equal(original.rp, 1234);
+  assert.equal(original.valuationPriceReference, undefined);
+}
+for (const reference of valuationReferences.vehicles.filter(
+  ({ priceBasis }) => priceBasis === "sale_period_game_config_ge_reference",
+)) {
+  assert.equal(valuationUnits[reference.id].ge, reference.ge);
+  assert.throws(
+    () =>
+      applyValuationPriceReferences(
+        { units: { [reference.id]: { id: reference.id } } },
+        {
+          schemaVersion: 1,
+          vehicles: [
+            {
+              ...reference,
+              geConfig: { ...reference.geConfig, capturedAt: reference.salePeriod.end },
+            },
+          ],
+        },
+      ),
+    /Invalid in-period historical GE price evidence/,
+  );
+}
 const marketPrices = await read("data/market-prices.json");
 assert.equal(marketPrices.schemaVersion, 1);
+const invader = valuationUnits["a-26c-45-dt"];
+const invaderReference = invader.valuationPriceReference;
+assert.equal(invader.pack.productId, "UP4432-CUSA00224_00-UU00020000000000");
+assert.equal(invader.pack.regularAmountCents, 13400);
+assert.equal(invader.store, invaderReference.source);
+for (const source of [
+  invader.store.replace("/en-us/", "/en-gb/"),
+  invader.store.replace("UU000200", "UU000300"),
+]) {
+  assert.throws(
+    () =>
+      applyValuationPriceReferences(
+        { units: { [invader.id]: { id: invader.id } } },
+        { schemaVersion: 1, vehicles: [{ ...invaderReference, source }] },
+      ),
+    /Invalid valuation price evidence/,
+  );
+}
+const greekApache = valuationUnits.ah_64a_greece_usa;
+assert.equal(greekApache.pack.productId, "11587");
+assert.equal(greekApache.pack.regularAmountCents, 33600);
+assert.equal(
+  greekApache.valuationPriceReference.originalPrice.currencyBasis.kind,
+  "user_directed_estimate",
+);
+for (const [id, productId, amountCents] of [
+  ["us_xm1_chrysler", "BXNTJDJGSK54", 40300],
+  ["f4u-4b_vmf_214", "BPP057VJNHKB", 20100],
+]) {
+  const unit = valuationUnits[id];
+  const reference = unit.valuationPriceReference;
+  assert.equal(unit.pack.productId, productId);
+  assert.equal(unit.pack.regularAmountCents, amountCents);
+  assert.equal(new URL(unit.store).hostname, "www.xbox.com");
+  assert.throws(
+    () =>
+      applyValuationPriceReferences(
+        { units: { [id]: { id } } },
+        {
+          schemaVersion: 1,
+          vehicles: [{ ...reference, source: reference.source.replace("market=US", "market=GB") }],
+        },
+      ),
+    /Invalid valuation price evidence/,
+  );
+}
 const marketFxDenominator = 100n * BigInt(marketPrices.fx.rateDenominator);
 for (const [id, quote] of Object.entries(marketPrices.quotes)) {
   assert(valuationUnits[id], `Unknown market vehicle ${id}`);
@@ -111,6 +223,7 @@ const localization = await read("data/localization.json");
 const lineupRules = await read("data/lineup-rules.json");
 const codebook = await read("data/lineup-codebook.json");
 const storePrices = await read("data/store-prices.json");
+assert.equal(storePrices.products["11587"].status, "unavailable");
 const purchases = await read("data/purchases.json");
 const vehicleDetails = await read("data/vehicle-details.json");
 assert.equal(vehicleDetails.schemaVersion, 1);
@@ -279,9 +392,12 @@ for (const id of ["us_m4_sherman_promo", "jp_destroyer_hatsuzuki"])
 for (const id of [
   "germ_panther_ii",
   "germ_pzkpfw_vi_ausf_b_tiger_iih_kwk46",
-  "germ_pzkpfw_maus",
-  "germ_pzkpfw_e_100",
-])
+  "germ_flakpanzer_v_coelian",
+]) {
+  assert.equal(vehiclePolicies.vehicles.find((v) => v.id === id)?.defaultMode, "auto");
+  assert.equal(valuationUnits[id].valuationPriceReference?.channel, "research");
+}
+for (const id of ["germ_pzkpfw_maus", "germ_pzkpfw_e_100"])
   assert.equal(vehiclePolicies.vehicles.find((v) => v.id === id)?.defaultMode, "unpriced");
 assert.equal(storePrices.schemaVersion, 1);
 assert.equal(priceReport.errors.length, 0, "Resolve store price refresh errors before publishing");

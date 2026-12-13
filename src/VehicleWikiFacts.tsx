@@ -26,6 +26,7 @@ function Reward({ value, mode }: { value: RewardPercent | undefined; mode: "ab" 
 export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
   const details = unit.wikiDetails,
     rewards = details?.rewards;
+  const datamine = unit.datamineRewards;
   const purchase = details?.purchase;
   return (
     <div className="wt-vehicle-wiki">
@@ -99,7 +100,57 @@ export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
       </section>
       <section aria-labelledby="wt-vehicle-rewards-title">
         <h3 id="wt-vehicle-rewards-title">收益倍率</h3>
-        {rewards ? (
+        {datamine ? (
+          <>
+            <table className="wt-vehicle-reward-table">
+              <thead>
+                <tr>
+                  <th scope="col">模式</th>
+                  <th scope="col">研发点</th>
+                  <th scope="col">银狮</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(["ab", "rb", "sb"] as const).map((mode) => (
+                  <tr key={mode}>
+                    <th scope="row">{modeLabels[mode]}</th>
+                    <td
+                      title={
+                        datamine.rp
+                          ? `基础系数 ${datamine.rp.raw} × 载具固有加成 ${datamine.rp.factor}`
+                          : undefined
+                      }
+                    >
+                      {percent(datamine.rp?.percent)}
+                    </td>
+                    <td
+                      title={
+                        datamine.sl?.[mode]
+                          ? `原始系数 ${datamine.sl[mode].raw}，按客户端显示规则取整`
+                          : undefined
+                      }
+                    >
+                      {percent(datamine.sl?.[mode]?.percent)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {datamine.status === "not_present" && (
+              <p className="wt-vehicle-facts-note">此版本解包未找到该载具的收益配置，数值未知。</p>
+            )}
+            <small className="wt-vehicle-facts-source">
+              <a href={datamine.source} target="_blank" rel="noreferrer">
+                客户端解包资料 · {datamine.version}
+              </a>
+              {" · "}
+              {datamine.checkedAt.slice(0, 10)}
+            </small>
+            {datamine.premium && (
+              <p className="wt-vehicle-facts-note">已包含金币载具的固有收益加成。</p>
+            )}
+          </>
+        ) : rewards ? (
           <>
             <table className="wt-vehicle-reward-table">
               <thead>
@@ -135,7 +186,9 @@ export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
           </p>
         )}
         <p className="wt-vehicle-facts-note">
-          展示载具资料中的获取百分比，非单局最终收益；账号和活动加成以实际结算为准。
+          {datamine
+            ? "按客户端规则展示载具收益百分比，不包含高级账号、额外购买的护符、增益卡及活动加成；非单局最终收益。"
+            : "展示载具资料中的获取百分比，非单局最终收益；账号和活动加成以实际结算为准。"}
         </p>
       </section>
     </div>

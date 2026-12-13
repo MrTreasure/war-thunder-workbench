@@ -14,6 +14,7 @@
 | [使用说明](usage.zh-CN.md) · [English](usage.en.md) · [Русский](usage.ru.md) · [日本語](usage.ja.md) | 玩家操作说明                                                  |
 | [移动端操作](mobile.md)                                                                              | 网页响应式行为与人工检查要点                                  |
 | [战绩与个人战报](player-stats.md)                                                                    | 当前能力、数据含义、查询及导出限制                            |
+| [战绩与地图回放](battle-replays.md) | 浏览器 Worker／WASM 主链路、操作流程、事件边界与缓存 |
 | [模拟挂载](loadouts.md)                                                                             | 挂点编辑、武器反查、方案保存分享与来源边界                    |
 | [载具对比](vehicle-comparison.md) | 完全体对比、装甲与弹药、同军种限制及资料来源 |
 | [弹药原理动图](shell-animations.md) | 详情内 AVIF、弹种匹配、原件与兼容回退 |
@@ -44,6 +45,7 @@
 | 国家包与缓存    | [国家载具资料加载](vehicle-catalog-loading.md)、[科技树资料资源](catalog-resources.md)、[直升机](helicopters.md)                                          |
 | Git 与 CDN 限制 | [GitHub／jsDelivr 限制与回退机制](git-cdn-limits.md)                                                                                                      |
 | Wiki 采集       | [性能与挂载采集](wiki-collection-next-run.md)，保留手动采集与发布门控                                                                                     |
+| 游戏配置更新    | [Datamine 更新工作流](datamine-update-workflow.md)、[地图坐标核验](datamine-map-projection.md)、[武器配置补充](datamine-weapons.md) |
 | 地图与攻略      | [地图维护](ground-maps.md)、[压缩与等高线数据化](map-image-compression.md)、[攻略来源与提取](route-guides.md)、[采集停点](guide-collection-checkpoint.md) |
 | 战绩            | [效率评分说明](player-stats-efficiency.md)、[近期记录限制](player-stats-recent-matches.md)、[勋章](player-medals.md)                                      |
 | 折扣            | [日历维护](sales-calendar.md)、[价格与购物车](sale-price-history.md)                                                                                      |

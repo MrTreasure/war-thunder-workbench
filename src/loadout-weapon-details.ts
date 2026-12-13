@@ -1,5 +1,9 @@
 import type { WikiLoadoutOption, WikiWeaponParameter } from "./models";
 import { weaponKey } from "./loadouts.ts";
+import {
+  datamineWeaponSnapshot,
+  type DatamineWeaponSnapshot,
+} from "./datamine-weapon-parameters.ts";
 export const missileComparisonLimit = 6;
 export const missileBriefFields = [
   { id: "guidance", label: "制导方式" },
@@ -27,6 +31,7 @@ export type ComparedMissile = {
   parameters: WikiWeaponParameter[];
   source: string;
   checkedAt: string;
+  datamine?: DatamineWeaponSnapshot | null;
 };
 export function comparedMissile(
   option: WikiLoadoutOption,
@@ -39,6 +44,7 @@ export function comparedMissile(
     parameters: structuredClone(option.parameters),
     source: source.source,
     checkedAt: source.checkedAt,
+    datamine: datamineWeaponSnapshot(option),
   };
 }
 /** One specific missile model, irrespective of rack count. Unknown values stay unknown. */

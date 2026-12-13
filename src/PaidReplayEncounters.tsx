@@ -1,15 +1,10 @@
-import { RedTicketAmount } from "./QueryPointsBalance";
 import { useEffect, useRef, useState } from "react";
 import { StatsError, statsRequest } from "./player-stats-api";
 
-type EncounterCredits = { enabled: boolean; remaining: number | null };
 type EncounterOptions = {
-  cost: number;
   maxDays: number | null;
-  pageSize: number;
-  maxPages: number;
+  matchLimits: number[];
   preview: true;
-  credits: EncounterCredits;
 };
 type EncounterRow = { key: string; matches: number; lastAt: string | null };
 type EncounterResult = {
@@ -19,22 +14,19 @@ type EncounterResult = {
   truncated: boolean;
   teammates: EncounterRow[];
   opponents: EncounterRow[];
-  credits: EncounterCredits;
 };
 type EncounterReceipt =
-  | { status: "pending"; requestId: string; matchLimit: number | null; charged: 0 }
+  | { status: "pending"; requestId: string; matchLimit: number | null }
   | {
       status: "failed";
       requestId: string;
       matchLimit: number | null;
-      charged: 0;
       errorCode: string;
     }
   | {
       status: "ready";
       requestId: string;
       matchLimit: number | null;
-      charged: number;
       result: EncounterResult;
     };
 type Submission = { requestId: string; matchLimit: number | null; readOnly?: true };
@@ -75,11 +67,11 @@ function keepPreviousQuery(key: string, submission: Submission | null) {
 
 const matchLabel = (limit: number) => `最近 ${limit} 条`;
 const failureMessage = (code: string) => {
-  if (code === "QUOTA_EXCEEDED") return "红票余额不足，本次未扣费。";
-  if (code === "REPLAY_TOO_FEW_MATCHES") return "可核验对局不足 2 场，本次未扣费。";
-  if (code === "REPLAY_ROSTER_UNAVAILABLE") return "未能核验对局名单，本次未扣费。";
-  if (code === "REPLAY_LIMITED") return "官方回放暂时限流，本次未扣费。";
-  return "查询未完成，本次未扣费。可稍后重新查询。";
+  if (code === "QUOTA_EXCEEDED") return "当前无法发起相遇查询。";
+  if (code === "REPLAY_TOO_FEW_MATCHES") return "可核验对局不足 2 场。";
+  if (code === "REPLAY_ROSTER_UNAVAILABLE") return "未能核验对局名单。";
+  if (code === "REPLAY_LIMITED") return "官方回放暂时限流。";
+  return "查询未完成，可稍后重新查询。";
 };
 
 export function PaidReplayEncounters({
@@ -106,11 +98,9 @@ export function PaidReplayEncounters({
       (reply) => {
         if (controller.signal.aborted) return;
         if (
-          !Number.isSafeInteger(reply.pageSize) ||
-          reply.pageSize <= 0 ||
-          !Number.isSafeInteger(reply.maxPages) ||
-          reply.maxPages < 1 ||
-          reply.maxPages > 100
+          !Array.isArray(reply.matchLimits) ||
+          reply.matchLimits.length === 0 ||
+          reply.matchLimits.some((limit) => !Number.isSafeInteger(limit) || limit <= 0)
         ) {
           setPolicyError("相遇查询正在更新，请稍后重试。");
           return;
@@ -122,7 +112,7 @@ export function PaidReplayEncounters({
           setPolicyError(
             reason instanceof StatsError &&
               ["LOGIN_REQUIRED", "INVALID_TICKET"].includes(reason.code)
-              ? "登录后可用红票查询重复遇到的队友和对手。"
+              ? "登录后可查询重复遇到的队友和对手。"
               : "相遇查询暂不可用，请稍后重试。",
           );
         }
@@ -207,11 +197,9 @@ export function PaidReplayEncounters({
 
   const completed = receipt?.status === "ready" ? receipt : null;
   const result = completed?.result;
-  const credits = result?.credits ?? options?.credits;
-  const limits = options
-    ? Array.from({ length: options.maxPages }, (_, index) => (index + 1) * options.pageSize)
-    : [];
-  const matchLimit = selectedLimit ?? limits.at(-1) ?? 0;
+  const limits = options?.matchLimits ?? [];
+  const matchLimit = selectedLimit ?? (limits.includes(20) ? 20 : limits[0]) ?? 0;
+  const pendingLimit = active?.matchLimit ?? paused?.matchLimit ?? matchLimit;
   function submit() {
     if (busyRef.current || !options) return;
     busyRef.current = true;
@@ -234,7 +222,7 @@ export function PaidReplayEncounters({
             <label>
               对局条数{" "}
               <select
-                value={active?.matchLimit ?? paused?.matchLimit ?? matchLimit}
+                value={limits.includes(pendingLimit) ? pendingLimit : matchLimit}
                 onChange={(event) => setSelectedLimit(Number(event.target.value))}
                 disabled={!!active || !!paused}
               >
@@ -246,18 +234,13 @@ export function PaidReplayEncounters({
               </select>
             </label>
             <button type="button" className="quiet-button" disabled={!!active} onClick={submit}>
-              {active ? "查询中…" : paused ? "恢复同一次查询" : options.cost === 0 ? "查询 · 不扣红票" : <>查询 · <RedTicketAmount value={options.cost} /></>}
+              {active ? "查询中…" : paused ? "恢复同一次查询" : "查询"}
             </button>
           </div>
         )}
       </div>
-      {options && (options.maxDays !== null || credits?.enabled) && (
-        <p className="wt-recent-note">
-          {options.maxDays !== null ? `限近 ${options.maxDays} 天` : ""}
-          {credits?.enabled
-            ? `${options.maxDays !== null ? " · " : ""}预览余额：${credits.remaining ?? "不限"}`
-            : ""}
-        </p>
+      {options?.maxDays != null && (
+        <p className="wt-recent-note">限近 {options.maxDays} 天</p>
       )}
       {policyError && <p className="wt-recent-note">{policyError}</p>}
       {active && <output className="wt-recent-note wt-replay-status">正在查询…</output>}
@@ -271,7 +254,7 @@ export function PaidReplayEncounters({
         <>
           <p className="wt-recent-note">
             {completed.matchLimit ? matchLabel(completed.matchLimit) : "历史查询"} · 名单已核验{" "}
-            {result.verified}/{result.eligible} 场 · {completed.charged === 0 ? "未扣红票" : <>已扣 <RedTicketAmount value={completed.charged} /></>}
+            {result.verified}/{result.eligible} 场
             {result.truncated ? " · 只展示已读取部分" : ""}
             {result.unknownTimes ? ` · ${result.unknownTimes} 场时间未知` : ""}
           </p>

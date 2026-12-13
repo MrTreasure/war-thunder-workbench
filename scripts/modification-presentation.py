@@ -26,9 +26,13 @@ class Presentation(HTMLParser):
   if t=='table':self.on=False
 
 def extract(page):
- s=gzip.decompress(page.read_bytes()).decode("utf-8") if page.name.endswith(".gz") else page.read_text();p=Presentation();p.feed(s)
+ s=gzip.decompress(page.read_bytes()).decode("utf-8") if page.name.endswith(".gz") else page.read_text()
+ return extract_html(s,page.stem)
+
+def extract_html(s, fallback_id):
+ p=Presentation();p.feed(s)
  match=re.search(r'<link[^>]*rel="canonical"[^>]*href="https://wiki\.warthunder\.com/unit/([^"/?]+)',s) or re.search(r'https://wiki\.warthunder\.com/unit/([^"/?<> ]+)',s)
- uid=match[1] if match else page.stem
+ uid=match[1] if match else fallback_id
  uid=CANONICAL_IDS.get(uid.casefold(),uid)
  if not p.items:return None
  return uid,{'groups':p.groups,'items':p.items,'source':'https://wiki.warthunder.com/unit/'+uid,'checkedAt':datetime.now(timezone.utc).isoformat(),'htmlSha256':hashlib.sha256(s.encode()).hexdigest()}

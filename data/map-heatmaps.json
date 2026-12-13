@@ -1,0 +1,222 @@
+{
+  "commit": "fdd553ef929d3cfbfebe5b27af4b75743f00bc77",
+  "directory": "war-thunder/ground-maps/heatmaps/2026-12",
+  "maps": {
+    "avg_abandoned_factory": {
+      "bytes": 1133561,
+      "sha256": "af085f5f9cff342d23458fe6ff73a7f4ee74c7cea8f3f65e6e2d5e1945ce9f72"
+    },
+    "avg_abandoned_town": {
+      "bytes": 1689958,
+      "sha256": "880b765f7dc78f4f3dc34b7169273ec6d900e00e184cd32b117964530e0c0c3c"
+    },
+    "avg_africa_desert": {
+      "bytes": 2142343,
+      "sha256": "203a095447a21143c72268ad30d2d4793e99499310155ea1323f59a9331a1087"
+    },
+    "avg_alaska_town": {
+      "bytes": 1558616,
+      "sha256": "cc71b381578f22465498ba3f6f7bcae1b412ded0ce1c3205cb8397de73e3a548"
+    },
+    "avg_american_valley": {
+      "bytes": 1205853,
+      "sha256": "795d710058daf62cac192944455cae3569cf3ea99186933d370ba79997072fa5"
+    },
+    "avg_aral_sea": {
+      "bytes": 2044013,
+      "sha256": "c0170e681cb6cfedeb8f5eadca48f35e7ff1029ceea9386b641ee99a523836f6"
+    },
+    "avg_arctic": {
+      "bytes": 3246591,
+      "sha256": "fe577f4dea5f98b635510c4154ac9acfa5b130ceec5d55102b1aab3c94da3650"
+    },
+    "avg_ardennes": {
+      "bytes": 1620593,
+      "sha256": "1700c2b55e4b9ceb4dc9d4b38c02afcf0d3e51a29f998a74f6eb7ded5542cafe"
+    },
+    "avg_ardennes_snow": {
+      "bytes": 1606183,
+      "sha256": "67228699610d8b6bd73ebc86ff1f0e189f72d66fa42964dbc9d27fa72031a803"
+    },
+    "avg_berlin": {
+      "bytes": 822334,
+      "sha256": "f756ac8da372232823ce0e6fe873b1ea0d822d7ea8c92e9718c476f181820d97"
+    },
+    "avg_breslau": {
+      "bytes": 1851111,
+      "sha256": "5484bd249704135c5d3f28223c0e011c875c1498ca8379f70fcd8020478ec9a0"
+    },
+    "avg_container_port": {
+      "bytes": 1986711,
+      "sha256": "bfe927fda7aab3bc9d225c1b8bc5ff849b92f564a9851d1325da49b3cf33d743"
+    },
+    "avg_eastern_europe": {
+      "bytes": 2913137,
+      "sha256": "19eedb78c0697f1399ef334d9d774f166dad7812d00faeb1557229c278abf92f"
+    },
+    "avg_egypt_sinai": {
+      "bytes": 3040084,
+      "sha256": "149da251fadaa15b8dd392da5e13be643154d669a8cd3744aa0f1a3030ac9966"
+    },
+    "avg_european_fortress": {
+      "bytes": 1554380,
+      "sha256": "efbacfb907771207a07a932fea687008480c118a78fa5e789ca72223f6e1a067"
+    },
+    "avg_falklands": {
+      "bytes": 1894780,
+      "sha256": "83e68b4dbf62811dfdb17c80ddb108ce1cfb0cf83c4d13f506cca98f4fa1b7c9"
+    },
+    "avg_finland": {
+      "bytes": 1188502,
+      "sha256": "82686054ebc9041663ed3c8426ca103143c8fd2786384b4df8bfc998e5c741a3"
+    },
+    "avg_fulda": {
+      "bytes": 1848847,
+      "sha256": "857ae9ab5308fd715ba19390982c9b40ca5755a9534dcbf5748a9f9dd9dca289"
+    },
+    "avg_greece": {
+      "bytes": 1186781,
+      "sha256": "7a638c53ba653e3a9bb6c895a15d07c58e5895cefdc2fa9bf87c38c54d1d1a4b"
+    },
+    "avg_guadalcanal": {
+      "bytes": 966796,
+      "sha256": "b3834346d82da10f40588e206e246ece3cbb242ef619aa7309b8cf8183286c54"
+    },
+    "avg_hurtgen": {
+      "bytes": 2050935,
+      "sha256": "9b3bfddefdc96b6081eaf15bc6dfb6a8a4d6a395dc025e5a025356e6968d2c04"
+    },
+    "avg_iberian_castle": {
+      "bytes": 1923604,
+      "sha256": "ac133d19e8fcc74ad307133bb3f26682fef1d316b6ed4465dd4efa2fd290952f"
+    },
+    "avg_ireland": {
+      "bytes": 825217,
+      "sha256": "57a8548c9db0c8ffe74f2c5d7cdf6eee8ad8e620257cd56ed1b41bdb06192579"
+    },
+    "avg_israel": {
+      "bytes": 1943363,
+      "sha256": "3e6df5433cb27e4f26e22c6a9ecb61036f96a5b9c40279ce8db576249e34baee"
+    },
+    "avg_japan": {
+      "bytes": 1883233,
+      "sha256": "a1e7df3a70c0107e5a426b7de7214ca0491335e0bc8eecfd7a57edfe2f50bed2"
+    },
+    "avg_karelia_forest_a": {
+      "bytes": 867859,
+      "sha256": "6c6773286d207245b42194d477b56d09117907655955939513884e8ed1c3c44f"
+    },
+    "avg_karpaty_passage": {
+      "bytes": 1341574,
+      "sha256": "583ad79a78cbfb5a0b5aed2236433cee2b7d89c8404d494f23467b164b2f0399"
+    },
+    "avg_krymsk": {
+      "bytes": 1861205,
+      "sha256": "59d943635f5f457ac280c11d6c6b65defe1faef3c8753e6cc9d902e310b9d871"
+    },
+    "avg_kursk_villages": {
+      "bytes": 2870195,
+      "sha256": "ad0d9e556f13b411433f93f22c98a0ccc62241d526aac9865949cdeca1642957"
+    },
+    "avg_lazzaro_italy_new_city": {
+      "bytes": 2951346,
+      "sha256": "a23a3c434aab1c3ce9c20357d8111e3417f4ade264ca198796acd32e0399e7b8"
+    },
+    "avg_mozdok": {
+      "bytes": 1945852,
+      "sha256": "3b2d67f63bfaa4deca587f3db6de7f419a0e1dbb6ed8372a33d1c846ab84edc7"
+    },
+    "avg_netherlands": {
+      "bytes": 1952724,
+      "sha256": "4d7fceb3fce470cea4327b949ee359fb86cd7881389780fefdc85fcfb5a7898c"
+    },
+    "avg_normandy": {
+      "bytes": 2932555,
+      "sha256": "74be563ef96518d27ccafe5da85089d4b1e657ef6da505cbfb9ee756f8876b5c"
+    },
+    "avg_northern_india": {
+      "bytes": 2205193,
+      "sha256": "4b186614a4336f1f55667e93dcf0c2058fbb4f0c82b861b742843fda67b15295"
+    },
+    "avg_northern_valley": {
+      "bytes": 2551798,
+      "sha256": "bda03b5e89f52641f2e0af0defbd174403924473d82176f019e883b8b327eba2"
+    },
+    "avg_nuclear_incident": {
+      "bytes": 708076,
+      "sha256": "615530a7e0fd00fdebbd5ce5449286045a135dc6ddccd4c6dcefe060d079fdf9"
+    },
+    "avg_poland": {
+      "bytes": 2663354,
+      "sha256": "82139f9382f557292c19faf96b6caecde0434a3cc1b9bca109b4bc4db007e1f8"
+    },
+    "avg_poland_snow": {
+      "bytes": 2529747,
+      "sha256": "fd03e234e9148359042dd25e3b5fa738c10a28a016624ef410e78d1a44ed9396"
+    },
+    "avg_port_novorossiysk": {
+      "bytes": 1074209,
+      "sha256": "0950618463026cf89cadc238a416df7eed879ef20b7262763d195885143e3c00"
+    },
+    "avg_red_desert": {
+      "bytes": 3239095,
+      "sha256": "472e05714d602db974659891c6d40df774980880b9e9cca751e7c1eb872ab153"
+    },
+    "avg_rheinland": {
+      "bytes": 626719,
+      "sha256": "5f6277100aeb393e848b60a4fc81e9eddfd0c947a5012e8b96d89d13356d3ab9"
+    },
+    "avg_sector_montmedy": {
+      "bytes": 3161103,
+      "sha256": "da9c979a327b4ff337801d0b2d017dc44a0aa6b04f6b1324c1264ac956d408c2"
+    },
+    "avg_sector_montmedy_snow": {
+      "bytes": 3243261,
+      "sha256": "a7e77cccf580d1cc5be6e57760a71801e980b4e0aead68fdf5b173f127438f9a"
+    },
+    "avg_snow_alps": {
+      "bytes": 976257,
+      "sha256": "a97d4472b1f7b257385b5d8b9f5c6fba692a252c043e8a8cbaa4286835f80cfc"
+    },
+    "avg_soviet_suburban": {
+      "bytes": 2211783,
+      "sha256": "f68c6256dfd9a79387acec5cfdca5f3a7f294f12c487b776304e07d5779dc8e1"
+    },
+    "avg_soviet_suburban_snow": {
+      "bytes": 2225928,
+      "sha256": "7b428ec914cc1712002afce546f99a6026ac0175ac41852c22d9c637d5c8694e"
+    },
+    "avg_stalingrad_factory": {
+      "bytes": 1648079,
+      "sha256": "8aefc905fe60cf2476a5e9f5a455e334fe14db2afde0d78ea044fc8d36506868"
+    },
+    "avg_sweden": {
+      "bytes": 1619862,
+      "sha256": "f698f290e0c8eda46925a782fb63f338212223fac03123317ccb98bff9165bb1"
+    },
+    "avg_syria": {
+      "bytes": 1269184,
+      "sha256": "4203ec87f63c4ad78f04244419aa3cc804dcee09c9cbe282632cfaa595d4dde4"
+    },
+    "avg_tunisia_desert": {
+      "bytes": 2267886,
+      "sha256": "8b32446b074354edb8cbe6ac83fb29cd2e025a42eb9ba032b7506e036f03d3d0"
+    },
+    "avg_vietnam_hills": {
+      "bytes": 1719877,
+      "sha256": "2820765de374118df06a077b932e3ad3a214813cb30425ed61b7f5ac379f6819"
+    },
+    "avg_vlaanderen": {
+      "bytes": 2070433,
+      "sha256": "5ddc505fb736f5243b08521f2a82396a848a4fc61df6fea0598a30ee5d088483"
+    },
+    "avg_volokolamsk": {
+      "bytes": 3521390,
+      "sha256": "9224108b2f2ff3fa5a06025457d89ecba838c6c154df021f9c4216cdefe7c935"
+    },
+    "avg_western_europe": {
+      "bytes": 3000900,
+      "sha256": "e2a1c94b6e41505daebbbb6db9fd91ee8b540757a7d6abdd6e5e9f0da8fa86d0"
+    }
+  }
+}

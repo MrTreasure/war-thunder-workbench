@@ -3487,37 +3487,109 @@
 
 /* Vehicle performance and loadout dossier: one vertical scroller, contained horizontal tables. */
 @media (max-height: 620px) {
-  .wt-vehicle-compare-table thead th { position: static; top: auto; }
-  .wt-vehicle-compare-table thead th:first-child { position: sticky; left: 0; top: auto; }
+  .wt-vehicle-compare-table thead th {
+    position: static;
+    top: auto;
+  }
+  .wt-vehicle-compare-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    top: auto;
+  }
 }
 @media (max-width: 800px) {
-  .calculator.wt-vehicle-compare-modal { width: calc(100vw - 16px); height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); }
-  .wt-vehicle-compare-toolbar { gap: 10px; padding: 12px; }
-  .wt-vehicle-compare-toolbar > div:first-child { flex-basis: 100%; }
-  .wt-vehicle-compare-toolbar .wt-game-tabs { margin-right: auto; }
-  .wt-vehicle-compare-toolbar .wt-game-tabs > button, .wt-vehicle-compare-toolbar .wt-game-button { min-height: 44px; padding-inline: 12px; font-size: 12px; }
-  .wt-vehicle-compare-note { padding: 0 12px 10px; font-size: 11px; }
-  .wt-vehicle-compare-table th:first-child { width: 130px; }
-  .wt-vehicle-compare-table th, .wt-vehicle-compare-table td { padding: 10px; }
-  .wt-vehicle-compare-remove { min-height:44px; }
-  .wt-vehicle-compare-set-baseline { min-height:44px; }
-  .wt-supported-weapon-groups { grid-template-columns:minmax(0,1fr); }
-  .wt-supported-weapon-section.is-primary > .wt-supported-weapon-group { flex-basis:100%; }
+  .calculator.wt-vehicle-compare-modal {
+    width: calc(100vw - 16px);
+    height: calc(100dvh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .wt-vehicle-compare-toolbar {
+    gap: 10px;
+    padding: 12px;
+  }
+  .wt-vehicle-compare-toolbar > div:first-child {
+    flex-basis: 100%;
+  }
+  .wt-vehicle-compare-toolbar .wt-game-tabs {
+    margin-right: auto;
+  }
+  .wt-vehicle-compare-toolbar .wt-game-tabs > button,
+  .wt-vehicle-compare-toolbar .wt-game-button {
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+  .wt-vehicle-compare-note {
+    padding: 0 12px 10px;
+    font-size: 11px;
+  }
+  .wt-vehicle-compare-table th:first-child {
+    width: 130px;
+  }
+  .wt-vehicle-compare-table th,
+  .wt-vehicle-compare-table td {
+    padding: 10px;
+  }
+  .wt-vehicle-compare-remove {
+    min-height: 44px;
+  }
+  .wt-vehicle-compare-set-baseline {
+    min-height: 44px;
+  }
+  .wt-supported-weapon-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-supported-weapon-section.is-primary > .wt-supported-weapon-group {
+    flex-basis: 100%;
+  }
   .wt-supported-weapon-section.is-primary,
   .wt-supported-weapon-section.is-secondary,
-  .wt-supported-weapon-section.is-primary .wt-supported-weapon-group ul { grid-template-columns:minmax(0,1fr); }
-  .wt-equipment-properties { gap:8px 16px; }
-  .wt-equipment-properties > div { min-width:140px; }
-  .wt-supported-weapons .wt-game-tip-trigger.wt-supported-weapon-trigger { min-height:44px; }
-  .wt-equipment-features { grid-template-columns:minmax(0,1fr); }
-  .wt-vehicle-compare-body > .calc-note { padding: 8px 12px; font-size: 11px; }
-  .wt-ground-combat { margin-top: 20px; padding-top: 18px; }
-  .wt-ground-shell-select { display: grid; gap: 8px; }
-  .wt-ground-shell-select .wt-select { width: 100%; max-width: none; min-width: 0; }
-  .wt-ground-shell-select .wt-select, .wt-ground-shell-button { min-height: 44px; }
-  .wt-ground-shell-parameters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-  .wt-ground-shell-detail { padding: 12px; }
-  .wt-vehicle-compare-trigger { min-height: 44px; }
+  .wt-supported-weapon-section.is-primary .wt-supported-weapon-group ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-equipment-properties {
+    gap: 8px 16px;
+  }
+  .wt-equipment-properties > div {
+    min-width: 140px;
+  }
+  .wt-supported-weapons .wt-game-tip-trigger.wt-supported-weapon-trigger {
+    min-height: 44px;
+  }
+  .wt-equipment-features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-vehicle-compare-body > .calc-note {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+  .wt-ground-combat {
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+  .wt-ground-shell-select {
+    display: grid;
+    gap: 8px;
+  }
+  .wt-ground-shell-select .wt-select {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  .wt-ground-shell-select .wt-select,
+  .wt-ground-shell-button {
+    min-height: 44px;
+  }
+  .wt-ground-shell-parameters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .wt-ground-shell-detail {
+    padding: 12px;
+  }
+  .wt-vehicle-compare-trigger {
+    min-height: 44px;
+  }
 }
 @media (max-width: 800px) {
   .calculator.vehicle-detail-dialog[open] {
@@ -4468,47 +4540,65 @@
   }
 }
 
-@media (max-width: 800px) {
-  .calculator.wt-recent-details-modal { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
-  .wt-recent-details-modal > .calc-header { padding: 16px; gap: 12px; }
-  .wt-recent-details-modal > .calc-header h2 { font-size: 17px; }
-  .wt-recent-details-body { padding: 16px; }
-  .wt-recent-details-footer { padding: 8px 16px; flex-wrap: wrap; gap: 4px 12px; }
-  .wt-recent-details-footer a { margin-left: auto; }
-  .wt-recent-loading-scoreboard { gap: 8px; }
-}
-
 /* Red action surfaces inherit desktop density; touch layouts retain their target size. */
 @media (max-width: 800px), (max-width: 1100px) and (pointer: coarse) {
-  :root :is(
-    .wt-game-red-button,
-    .wt-game-button.is-primary,
-    .wt-game-button.is-battle,
-    .quiet-button.calc-open,
-    .wt-mount-page button.primary-button,
-    .wt-heybox-content .wt-heybox-primary,
-    .wt-avatar-picker .wt-avatar-save,
-    .wt-vehicle-record-actions button,
-    .wt-vehicle-share-actions .wt-vehicle-share-primary,
-    .wt-loading-retry
-  ) {
+  :root
+    :is(
+      .wt-game-red-button,
+      .wt-game-button.is-primary,
+      .wt-game-button.is-battle,
+      .quiet-button.calc-open,
+      .wt-mount-page button.primary-button,
+      .wt-heybox-content .wt-heybox-primary,
+      .wt-avatar-picker .wt-avatar-save,
+      .wt-vehicle-record-actions button,
+      .wt-vehicle-share-actions .wt-vehicle-share-primary,
+      .wt-loading-retry
+    ) {
     min-height: 44px;
   }
 }
 
 /* Compact player BR details and valuation rankings. */
-@media(max-width:800px) {
-  .wt-analysis-toolbar { gap:10px; }
-  .wt-analysis-toolbar h2 { flex-basis:100%; }
-  .wt-heat-table th:first-child { min-width:72px; }
-  .calculator.wt-analysis-vehicles-dialog { width:calc(100vw - 20px); max-height:calc(100dvh - 24px); }
-  .calculator.wt-analysis-vehicles-dialog>.calc-header { padding:12px 16px; }
-  .wt-analysis-dialog-body { padding:0 16px 16px; }
-  .wt-analysis-totals { gap:12px; padding-block:14px; }
-  .wt-analysis-totals dd { font-size:18px; }
-  .wt-analysis-row { grid-template-columns:minmax(0,1fr); gap:6px; padding-block:16px; }
-  .wt-analysis-row-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 18px; }
-  .wt-analysis-pages button { min-height:44px; }
+@media (max-width: 800px) {
+  .wt-analysis-toolbar {
+    gap: 10px;
+  }
+  .wt-analysis-toolbar h2 {
+    flex-basis: 100%;
+  }
+  .wt-heat-table th:first-child {
+    min-width: 72px;
+  }
+  .calculator.wt-analysis-vehicles-dialog {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 24px);
+  }
+  .calculator.wt-analysis-vehicles-dialog > .calc-header {
+    padding: 12px 16px;
+  }
+  .wt-analysis-dialog-body {
+    padding: 0 16px 16px;
+  }
+  .wt-analysis-totals {
+    gap: 12px;
+    padding-block: 14px;
+  }
+  .wt-analysis-totals dd {
+    font-size: 18px;
+  }
+  .wt-analysis-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-block: 16px;
+  }
+  .wt-analysis-row-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 18px;
+  }
+  .wt-analysis-pages button {
+    min-height: 44px;
+  }
 }
 
 @media (max-width: 800px) {
@@ -4548,7 +4638,6 @@
     min-height: 44px;
   }
 }
-
 
 /* CAS training reuses the shared workspace; keep mobile rules above lazy page CSS. */
 @media (max-width: 800px), (max-width: 1100px) and (pointer: coarse) {

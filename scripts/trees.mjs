@@ -1,8 +1,9 @@
-import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { resolve } from "node:path";
+import { readFile, realpath, writeFile } from "node:fs/promises";
+import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 import { parseHTML } from "linkedom";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -20,15 +21,24 @@ const sourceDir = process.argv
   ?.split("=")
   .slice(1)
   .join("=");
-const refresh = process.argv.includes("--refresh") || Boolean(sourceDir);
+const collectionDir = process.argv.find((value) => value.startsWith("--collection="))?.slice(13);
+const output = process.argv.find((value) => value.startsWith("--output="))?.slice(9);
+if (sourceDir && collectionDir) throw Error("Select only one saved tree source");
+if (collectionDir) {
+  if (!output) throw Error("Collection snapshots require --output under ignored artifacts");
+  const within = relative(
+    await realpath(resolve(root, "artifacts")),
+    await realpath(dirname(resolve(output))),
+  );
+  if (within === ".." || within.startsWith("../") || isAbsolute(within))
+    throw Error("Collection snapshots must be written under ignored artifacts");
+}
+const collection =
+  collectionDir && JSON.parse(await readFile(resolve(collectionDir, "manifest.json"), "utf8"));
+if (collection && collection.state !== "complete") throw Error("Tree collection is incomplete");
+const refresh = process.argv.includes("--refresh") || Boolean(sourceDir || collection);
 const clean = (text) => text.replaceAll("\u00a0", " ").trim();
 const purchasesPath = resolve(root, "data/purchases.json");
-let research = {};
-try {
-  research = JSON.parse(await readFile(resolve(root, "data/research.json"), "utf8"));
-} catch (error) {
-  if (error.code !== "ENOENT") throw error;
-}
 let purchases = {};
 try {
   purchases = JSON.parse(await readFile(purchasesPath, "utf8"));
@@ -43,7 +53,7 @@ async function snapshot() {
   const payload = {
     countries,
     categories,
-    checkedAt: new Date().toISOString(),
+    checkedAt: collection ? collection.updatedAt : new Date().toISOString(),
     sources: previous?.sources || {},
     trees: previous?.trees || {},
     audit: previous?.audit.filter((row) => row.category !== selectedCategory) || [],
@@ -51,12 +61,28 @@ async function snapshot() {
   for (const category of Object.keys(categories)) {
     if (selectedCategory && category !== selectedCategory) continue;
     const url = `https://wiki.warthunder.com/${category}`;
-    const html = sourceDir
-      ? await readFile(resolve(sourceDir, `${category}.html`), "utf8")
-      : await fetch(url, { signal: AbortSignal.timeout(45_000) }).then((response) => {
-          if (!response.ok) throw new Error(`Official Wiki: ${response.status}`);
-          return response.text();
-        });
+    const proof = collection?.sources?.[`trees/${category}`];
+    if (
+      collection &&
+      (proof?.url !== url || (proof.finalUrl || proof.url) !== url || !proof.checkedAt)
+    )
+      throw Error(`Unverified tree capture: ${category}`);
+    const raw =
+      proof && gunzipSync(await readFile(resolve(collectionDir, "trees", `${category}.html.gz`)));
+    if (
+      proof &&
+      (raw.length !== proof.bytes ||
+        createHash("sha256").update(raw).digest("hex") !== proof.sha256)
+    )
+      throw Error(`Tree capture byte/hash mismatch: ${category}`);
+    const html = raw
+      ? raw.toString("utf8")
+      : sourceDir
+        ? await readFile(resolve(sourceDir, `${category}.html`), "utf8")
+        : await fetch(url, { signal: AbortSignal.timeout(45_000) }).then((response) => {
+            if (!response.ok) throw new Error(`Official Wiki: ${response.status}`);
+            return response.text();
+          });
     const { document } = parseHTML(html);
     const encoded = html.match(/window\.WT_UnitList\s*=\s*('(?:\\.|[^'\\])*')/)?.[1];
     if (!encoded) throw new Error(`Missing official metadata: ${category}`);
@@ -70,7 +96,7 @@ async function snapshot() {
     payload.sources[category] = {
       url,
       sha256: createHash("sha256").update(html).digest("hex"),
-      checkedAt: payload.checkedAt,
+      checkedAt: proof?.checkedAt ?? payload.checkedAt,
     };
     payload.trees[category] = {};
     for (const country of Object.keys(countries)) {
@@ -173,7 +199,10 @@ async function snapshot() {
             });
           });
         });
-        rank.rows = Math.max(rank.rows, ...[...rank.research, ...rank.special].map((node) => node.row + 1));
+        rank.rows = Math.max(
+          rank.rows,
+          ...[...rank.research, ...rank.special].map((node) => node.row + 1),
+        );
         tree.ranks.push(rank);
       }
       for (const rank of tree.ranks) {
@@ -219,5 +248,10 @@ async function snapshot() {
 const data = refresh
   ? await snapshot()
   : JSON.parse(await readFile(resolve(root, "data/trees.json"), "utf8"));
-if (refresh) await writeFile(resolve(root, "data/trees.json"), `${JSON.stringify(data)}\n`);
+if (refresh)
+  await writeFile(
+    output ? resolve(output) : resolve(root, "data/trees.json"),
+    `${JSON.stringify(data)}\n`,
+    collection ? { flag: "wx" } : undefined,
+  );
 console.log("Tree JSON snapshot ready.");

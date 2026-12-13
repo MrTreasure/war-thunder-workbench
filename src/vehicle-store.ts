@@ -1,5 +1,7 @@
 import bundledManifest from "./generated/manifest.json";
 import bootstrap from "./generated/bootstrap.json";
+import ownedOnlyCatalog from "../data/owned-only-vehicles.json";
+import { supplementalVehicle, visibleCountryTrees } from "./owned-only-vehicles";
 import { CountryIndexedDB } from "./country-indexed-db";
 import { loadCountryResource } from "./country-resource-loader";
 import { restoreCountry } from "./country-csv.mjs";
@@ -14,6 +16,7 @@ export type VehicleFacts = Partial<Vehicle> & {
 };
 export type CountryState = {
   value: CountryPayload;
+  complete: CountryPayload;
   entry: DataFile;
   saved: "indexedDB" | "memory";
   full: true;
@@ -85,17 +88,43 @@ export class VehicleStore {
   private emit() {
     for (const listener of this.listeners) listener();
   }
-  private activate(country: string, state: CountryState) {
-    this.states.set(country, state);
+  private activate(country: string, state: Omit<CountryState, "complete">) {
+    const ownedOnlyVehicles = [
+      ...(state.value.ownedOnlyVehicles ??
+        ownedOnlyCatalog.vehicles.filter((entry) => entry.country === country)),
+    ];
+    const registeredIds = new Set(ownedOnlyVehicles.map(({ unit }) => unit.id.toLowerCase()));
+    for (const entry of state.value.previewVehicles ?? [])
+      if (entry.hiddenInGame && !registeredIds.has(entry.unit.id.toLowerCase()))
+        ownedOnlyVehicles.push(entry);
+    const complete = { ...state.value, ownedOnlyVehicles };
+    const active = {
+      ...state,
+      complete,
+      value: { ...complete, trees: visibleCountryTrees(complete) },
+    };
+    this.states.set(country, active);
     const next = new Map(this.facts);
     for (const [id, unit] of next) if (unit.country === country) next.delete(id);
-    for (const [category, tree] of Object.entries(state.value.trees))
+    const registered = new Set<string>();
+    for (const [category, tree] of Object.entries(complete.trees))
       for (const rank of tree?.ranks || [])
         for (const node of [...rank.research, ...rank.special])
-          for (const unit of node.members) next.set(unit.id, { ...unit, country, category });
+          for (const unit of node.members) {
+            registered.add(unit.id.toLowerCase());
+            next.set(unit.id, { ...unit, country, category });
+          }
+    for (const entry of complete.ownedOnlyVehicles ?? []) {
+      if (!registered.has(entry.unit.id.toLowerCase()))
+        next.set(entry.unit.id, {
+          ...supplementalVehicle(entry),
+          country,
+          category: entry.category,
+        });
+    }
     this.facts = next;
     this.emit();
-    return state;
+    return active;
   }
   private update(country: string, entry: DataFile): Promise<CountryState> {
     const key = country + ":" + entry.sha256;

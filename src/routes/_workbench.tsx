@@ -13,13 +13,14 @@ export const Route = createFileRoute("/_workbench")({
 });
 function WorkbenchLayout() {
   const identityOnly = useRouterState({ select: (state) => workbenchPage(state.location.pathname) === "weakpoints" });
+  const immersiveReplay = useRouterState({ select: (state) => state.matches.some((match) => match.routeId === "/_workbench/replays_/$roomId") });
   return (
     <div className="workbench-layout">
       <ErrorBoundary>
         <WorkbenchAccountProvider identityOnly={identityOnly}>
           <AccountWorkspaceProvider>
             <WorkbenchProvider>
-              <AppHeader />
+              {!immersiveReplay && <AppHeader />}
               <div
                 className="workbench-content"
                 id="workbench-content"
@@ -27,7 +28,7 @@ function WorkbenchLayout() {
               >
                 <Outlet />
               </div>
-              <AppFooter />
+              {!immersiveReplay && <AppFooter />}
             </WorkbenchProvider>
           </AccountWorkspaceProvider>
         </WorkbenchAccountProvider>

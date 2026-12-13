@@ -10,6 +10,15 @@ assert.equal(atlas.projection.revision, 2);
 assert.equal(atlas.projection.worldZDirection, "up");
 assert.equal(atlas.projection.contourSvgTransform, "matrix(1 0 0 -1 0 1000)");
 const ids = new Set();
+const heatmaps = JSON.parse(await readFile(new URL("../data/map-heatmaps.json", import.meta.url), "utf8"));
+assert.match(heatmaps.commit, /^[a-f0-9]{40}$/);
+assert.match(heatmaps.directory, /^war-thunder\/ground-maps\/heatmaps\/\d{4}-\d{2}$/);
+assert(Object.keys(heatmaps.maps).length > 0);
+for (const [mapId, asset] of Object.entries(heatmaps.maps)) {
+  assert(atlas.maps.some((map) => map.id === mapId), `Unmatched heatmap: ${mapId}`);
+  assert(Number.isSafeInteger(asset.bytes) && asset.bytes > 0 && asset.bytes <= 8 * 1024 * 1024);
+  assert.match(asset.sha256, /^[a-f0-9]{64}$/);
+}
 function asset(a, fallbackRequired = true, imageReference = false) {
   const commit = a.url.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/MrTreasure\/oss-files@([a-f0-9]{40})\/war-thunder\//)?.[1];
   assert(commit, "Asset must pin its own full commit");

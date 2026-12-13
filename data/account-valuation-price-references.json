@@ -1,7 +1,463 @@
 {
   "schemaVersion": 1,
-  "notice": "曾参与促销联包的载具优先采用已核实的官方单卖价格；联包总价不拆分、不作为单车报价。仅整包出售的商品保留已核实的官方人民币整包报价并按商品ID去重。明确促销折扣可精确推导常规金鹰参考价，并保留历史活动价。历史渠道状态不等于当前所有渠道状态。",
+  "notice": "曾参与促销联包的载具优先采用已核实的官方单卖价格；联包总价不拆分、不作为单车报价。仅整包出售的商品按官方整包报价和商品ID去重，美元报价或经用户指定按美元估算的历史报价保留原币和依据，人民币折算仅供估值，不是国区售价。明确促销折扣可精确推导常规金鹰参考价，并保留历史活动价。官方确认金鹰单卖而未刊登具体金额时，同期游戏标价仅作为历史估值参考，不作为实际成交价或当前售价。缺历史研发点的旧科技树载具可参照同名同改型的官方研发点，仅用于账号估值，不是历史原价。",
   "vehicles": [
+    {
+      "id": "fiat_cr42",
+      "channel": "research",
+      "rp": 2900,
+      "sameModelId": "fiat_cr42_italy",
+      "priceBasis": "same_model_research_estimate",
+      "source": "https://wiki.warthunder.com/unit/fiat_cr42_italy",
+      "sha256": "1da2e9d0e72b86e97575ee57b6660cee4e4d7c82c673504f1d9555a9b198e3a1",
+      "checkedAt": "2026-11-26T09:56:21Z"
+    },
+    {
+      "id": "fiat_g50_seria2",
+      "channel": "research",
+      "rp": 4000,
+      "sameModelId": "fiat_g50_seria2_italy",
+      "priceBasis": "same_model_research_estimate",
+      "source": "https://wiki.warthunder.com/unit/fiat_g50_seria2_italy",
+      "sha256": "d8afb98da68b6b46a0a060027839b7c6c4c44044cd4740a82a11f3f9b6a1f279",
+      "checkedAt": "2026-11-26T09:56:24Z"
+    },
+    {
+      "id": "mc200_serie3",
+      "channel": "research",
+      "rp": 7900,
+      "sameModelId": "mc200_serie3_italy",
+      "priceBasis": "same_model_research_estimate",
+      "source": "https://wiki.warthunder.com/unit/mc200_serie3_italy",
+      "sha256": "69aa290d7214b01ec020ebeee301e600bb7a79989e36aeb8dc7bc1b91b577b67",
+      "checkedAt": "2026-11-26T09:56:26Z"
+    },
+    {
+      "id": "mc200_serie7",
+      "channel": "research",
+      "rp": 4600,
+      "sameModelId": "mc200_serie7_italy",
+      "priceBasis": "same_model_research_estimate",
+      "source": "https://wiki.warthunder.com/unit/mc200_serie7_italy",
+      "sha256": "a8a9c6ba66f277a1570c95fc56a814317f5f04af96e6af51c7199b065b8ea513",
+      "checkedAt": "2026-11-26T09:56:28Z"
+    },
+    {
+      "id": "mc-202",
+      "channel": "research",
+      "rp": 9200,
+      "sameModelId": "mc-202_italy",
+      "priceBasis": "same_model_research_estimate",
+      "source": "https://wiki.warthunder.com/unit/mc-202_italy",
+      "sha256": "96c2da5aeef9cc7fb1a31eb7d0160ca4accfec4d7690f1f5cc8b6e7a619fbe58",
+      "checkedAt": "2026-11-26T09:56:31Z"
+    },
+    {
+      "id": "sm_79_1936",
+      "channel": "research",
+      "rp": 5900,
+      "sameModelId": "sm_79_1936_italy",
+      "priceBasis": "same_model_research_estimate",
+      "source": "https://wiki.warthunder.com/unit/sm_79_1936_italy",
+      "sha256": "6835a35b252e73416c100f6bf10607ca2058c7a9fb2b37874afffed1eb22eaa6",
+      "checkedAt": "2026-11-26T09:56:33Z"
+    },
+    {
+      "id": "sm_79_1939",
+      "channel": "research",
+      "rp": 3000,
+      "sameModelId": "sm_79_1939_italy",
+      "priceBasis": "same_model_research_estimate",
+      "source": "https://wiki.warthunder.com/unit/sm_79_1939_italy",
+      "sha256": "03269568777990ad0450d95c98298e1f4e1d2a36700c7035823106ac3fbcb78f",
+      "checkedAt": "2026-11-26T09:56:35Z"
+    },
+    {
+      "id": "sm_79_1941",
+      "channel": "research",
+      "rp": 9200,
+      "sameModelId": "sm_79_1941_italy",
+      "priceBasis": "same_model_research_estimate",
+      "source": "https://wiki.warthunder.com/unit/sm_79_1941_italy",
+      "sha256": "2fb60a2158aac00143ae5dd1cd8da2434589a7a29852aad6073419dc509001c7",
+      "checkedAt": "2026-11-26T09:56:37Z"
+    },
+    {
+      "id": "sm_79_1943",
+      "channel": "research",
+      "rp": 5600,
+      "sameModelId": "sm_79_1943_italy",
+      "priceBasis": "same_model_research_estimate",
+      "source": "https://wiki.warthunder.com/unit/sm_79_1943_italy",
+      "sha256": "239708ecbe3d8e101b7560aa1fc8ae6ecb8be2c92f102f771e20fb6a6f3d82d7",
+      "checkedAt": "2026-11-26T09:56:39Z"
+    },
+    {
+      "id": "sm_79_iar",
+      "channel": "research",
+      "rp": 6900,
+      "sameModelId": "sm_79_iar_italy",
+      "priceBasis": "same_model_research_estimate",
+      "source": "https://wiki.warthunder.com/unit/sm_79_iar_italy",
+      "sha256": "1cd5a7a1fad3387d81cd656cc2a055e2b74c3c0a27ece173bee53cf00e15d32e",
+      "checkedAt": "2026-11-26T09:56:42Z"
+    },
+    {
+      "id": "sb_2m_103u",
+      "channel": "research",
+      "rp": 4600,
+      "sameModelId": "sb_2m_103u_china",
+      "priceBasis": "same_model_research_estimate",
+      "source": "https://wiki.warthunder.com/unit/sb_2m_103u_china",
+      "sha256": "206ee3927d8afb3aa00748dcc33c096597c72f789c00ca4c4a894f31e99a6fa8",
+      "checkedAt": "2026-11-26T09:56:44Z"
+    },
+    {
+      "id": "a-26c-45-dt",
+      "channel": "pack",
+      "source": "https://store.playstation.com/en-us/product/UP4432-CUSA00224_00-UU00020000000000",
+      "sha256": "a4d86bc251e5e6550a02185de24c1d41e96ac245d7a28bb501650fb04fda1a86",
+      "checkedAt": "2026-11-26T09:43:16Z",
+      "priceBasis": "playstation_usd_cny_reference",
+      "originalPrice": {
+        "currency": "USD",
+        "regularAmountCents": 1999
+      },
+      "fx": {
+        "pair": "USD/CNY",
+        "rateNumerator": 67168,
+        "rateDenominator": 10000,
+        "publicationDate": "2026-11-06",
+        "sourceUrl": "https://www.chinamoney.com.cn/chinese/bkccpr/",
+        "sourceSha256": "14a682cf3eb862a2da78dd95560b3b84655285a91094ed0f3fc24717736dec6f"
+      },
+      "pack": {
+        "platform": "playstation",
+        "productId": "UP4432-CUSA00224_00-UU00020000000000",
+        "title": "War Thunder - Invader（PlayStation 美区美元折算参考）",
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "ah_64a_greece_usa",
+      "channel": "pack",
+      "source": "https://warthunder.com/en/news/8811-development-ah-1w-super-cobra-the-venomous-marine-en",
+      "sha256": "7ef1edf19111f777f5b1e5a7901bd6310d8cccedd62c5f7c7a2b759c7983a2c0",
+      "checkedAt": "2026-11-26T09:17:15Z",
+      "observedAt": "2024-03-12",
+      "priceBasis": "historical_usd_cny_reference",
+      "originalPrice": {
+        "currency": "USD",
+        "amountCents": 4999,
+        "currencyBasis": {
+          "kind": "user_directed_estimate",
+          "confirmedAt": "2026-11-26",
+          "statement": "官方英文公告仅列 49.99，未标币种；按用户指定作美元估值换算，不视作官方 USD 币种声明。"
+        }
+      },
+      "fx": {
+        "pair": "USD/CNY",
+        "rateNumerator": 67168,
+        "rateDenominator": 10000,
+        "publicationDate": "2026-11-06",
+        "sourceUrl": "https://www.chinamoney.com.cn/chinese/bkccpr/",
+        "sourceSha256": "14a682cf3eb862a2da78dd95560b3b84655285a91094ed0f3fc24717736dec6f"
+      },
+      "pack": {
+        "productId": "11587",
+        "title": "AH-64A Apache Pack（希腊 · 历史美元折算参考）",
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "ussr_destroyer_pr41_neustrashimy",
+      "channel": "ge",
+      "ge": 6090,
+      "source": "https://warthunder.com/en/news/8377-special-stroyny-and-neustrashimy-for-golden-eagles-en",
+      "sha256": "e6a3bc704941746240af74bcac12b73e920948b321ed833becd9dbf155c2760e",
+      "checkedAt": "2026-11-26T09:06:10Z",
+      "priceBasis": "sale_period_game_config_ge_reference",
+      "salePeriod": {
+        "start": "2023-07-28T12:00:00Z",
+        "end": "2023-07-31T12:00:00Z"
+      },
+      "geConfig": {
+        "version": "2.27.1.67",
+        "capturedAt": "2023-07-31T09:33:01Z",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/500f75c21a23aadc9494020f063ab7066e5c38a0/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "637e83bec57e7010b4120b0494476870bece2480f607e513f347ec91e9e8922d",
+        "field": "ussr_destroyer_pr41_neustrashimy.costGold"
+      }
+    },
+    {
+      "id": "us_xm1_chrysler",
+      "channel": "pack",
+      "source": "https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=BXNTJDJGSK54&market=US&languages=en-us",
+      "sha256": "569cb43a59583155415b1110288a1d22f329a268a1b30307841ec21a5f0cc728",
+      "checkedAt": "2026-11-26T09:06:10Z",
+      "priceBasis": "xbox_us_list_price_cny_reference",
+      "originalPrice": { "currency": "USD", "amountCents": 5999 },
+      "fx": {
+        "pair": "USD/CNY",
+        "rateNumerator": 67168,
+        "rateDenominator": 10000,
+        "publicationDate": "2026-11-06",
+        "sourceUrl": "https://www.chinamoney.com.cn/chinese/bkccpr/",
+        "sourceSha256": "14a682cf3eb862a2da78dd95560b3b84655285a91094ed0f3fc24717736dec6f"
+      },
+      "pack": {
+        "productId": "BXNTJDJGSK54",
+        "title": "XM-1 Chrysler（Xbox 美区 · 美元参考）",
+        "platform": "xbox",
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "f4u-4b_vmf_214",
+      "channel": "pack",
+      "source": "https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=BPP057VJNHKB&market=US&languages=en-us",
+      "sha256": "cf384335eb550a07b6927cb24ec02e56193714184e280b9dcfbbfeb623ef91e4",
+      "checkedAt": "2026-11-26T09:06:10Z",
+      "priceBasis": "xbox_us_list_price_cny_reference",
+      "originalPrice": { "currency": "USD", "amountCents": 2999 },
+      "fx": {
+        "pair": "USD/CNY",
+        "rateNumerator": 67168,
+        "rateDenominator": 10000,
+        "publicationDate": "2026-11-06",
+        "sourceUrl": "https://www.chinamoney.com.cn/chinese/bkccpr/",
+        "sourceSha256": "14a682cf3eb862a2da78dd95560b3b84655285a91094ed0f3fc24717736dec6f"
+      },
+      "pack": {
+        "productId": "BPP057VJNHKB",
+        "title": "F4U-4B Corsair（Xbox 美区 · 美元参考）",
+        "platform": "xbox",
+        "currency": "CNY"
+      }
+    },
+    {
+      "id": "ussr_destroyer_7y_stroyny",
+      "channel": "ge",
+      "ge": 4880,
+      "source": "https://warthunder.com/en/news/8377-special-stroyny-and-neustrashimy-for-golden-eagles-en",
+      "sha256": "e6a3bc704941746240af74bcac12b73e920948b321ed833becd9dbf155c2760e",
+      "checkedAt": "2026-11-26T08:45:05Z",
+      "priceBasis": "sale_period_game_config_ge_reference",
+      "salePeriod": {
+        "start": "2023-07-28T12:00:00Z",
+        "end": "2023-07-31T12:00:00Z"
+      },
+      "geConfig": {
+        "version": "2.27.1.67",
+        "capturedAt": "2023-07-31T09:33:01Z",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/500f75c21a23aadc9494020f063ab7066e5c38a0/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "637e83bec57e7010b4120b0494476870bece2480f607e513f347ec91e9e8922d",
+        "field": "ussr_destroyer_7y_stroyny.costGold"
+      }
+    },
+    {
+      "id": "mig-17_cuba",
+      "channel": "ge",
+      "ge": 8730,
+      "source": "https://warthunder.com/en/news/8396-s",
+      "sha256": "9519db1bbceb83446c5d6fde59926c07d8a23a2f14338078452de45e0e2b993d",
+      "checkedAt": "2026-11-26T08:45:05Z",
+      "priceBasis": "sale_period_game_config_ge_reference",
+      "salePeriod": {
+        "start": "2023-08-11T12:00:00Z",
+        "end": "2023-08-14T12:00:00Z"
+      },
+      "geConfig": {
+        "version": "2.27.2.22",
+        "capturedAt": "2023-08-11T13:23:46Z",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/a45cdfb0b0846f6bb21b5f1b8946ba69152a7c68/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "43ad5b0c1df3e9d259219f4979bc344aefa73fd80d54e922697af8097cc880b6",
+        "field": "mig-17_cuba.costGold"
+      }
+    },
+    {
+      "id": "uk_a_43_black_prince",
+      "channel": "ge",
+      "ge": 6090,
+      "source": "https://warthunder.com/en/news/10016",
+      "sha256": "567cbe02cdd9f5e0a1c69c3187904ce5ce82f4c948b391cb37a154dcacf919e8",
+      "checkedAt": "2026-11-26T08:48:22Z",
+      "priceBasis": "sale_period_game_config_ge_reference",
+      "promotionPercent": 30,
+      "salePeriod": {
+        "start": "2026-05-07T11:00:00Z",
+        "end": "2026-05-14T11:00:00Z"
+      },
+      "geConfig": {
+        "version": "2.55.1.105",
+        "capturedAt": "2026-05-08T12:52:31Z",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/fbce3ff8ebb07e554011160e171daf66fde12ecc/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "b026ac5ca19131ab8aa167dc2291b964ec75c36c1481a812dcd40bd7cdd20089",
+        "field": "uk_a_43_black_prince.costGold"
+      }
+    },
+    {
+      "id": "ussr_t_34_85e",
+      "channel": "ge",
+      "ge": 4880,
+      "source": "https://warthunder.com/en/news/10016",
+      "sha256": "567cbe02cdd9f5e0a1c69c3187904ce5ce82f4c948b391cb37a154dcacf919e8",
+      "checkedAt": "2026-11-26T08:48:22Z",
+      "priceBasis": "sale_period_game_config_ge_reference",
+      "promotionPercent": 30,
+      "salePeriod": {
+        "start": "2026-05-07T11:00:00Z",
+        "end": "2026-05-14T11:00:00Z"
+      },
+      "geConfig": {
+        "version": "2.55.1.105",
+        "capturedAt": "2026-05-08T12:52:31Z",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/fbce3ff8ebb07e554011160e171daf66fde12ecc/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "b026ac5ca19131ab8aa167dc2291b964ec75c36c1481a812dcd40bd7cdd20089",
+        "field": "ussr_t_34_85E.costGold"
+      }
+    },
+    {
+      "id": "uk_17_pdr_m10_achilles_norfolk_yeomanry",
+      "channel": "ge",
+      "ge": 1300,
+      "source": "https://warthunder.com/en/news/8306-special-vehicles-of-d-day-for-golden-eagles-en",
+      "sha256": "d2f7e5111308d5e472067fba38728602c201a995119ddb9f1d90957b2f00a666",
+      "checkedAt": "2026-11-26T08:48:22Z",
+      "priceBasis": "sale_period_game_config_ge_reference",
+      "salePeriod": {
+        "start": "2023-06-06T12:00:00Z",
+        "end": "2023-06-12T12:00:00Z"
+      },
+      "geConfig": {
+        "version": "2.26.0.42",
+        "capturedAt": "2023-06-08T15:43:56Z",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/1efb5a9998cd8c01089801154057b33ada82921b/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "83ffe32108dea647f28b9dfc6683b5c3a71734e4f78bc596988739e50f876100",
+        "field": "uk_17_pdr_m10_achilles_norfolk_yeomanry.costGold"
+      }
+    },
+    {
+      "id": "jh_7a_prototype",
+      "channel": "ge",
+      "ge": 9800,
+      "source": "https://warthunder.com/en/news/10246-special-shop-discounts-and-a-decal-for-the-founding-day-of-the-prc-en",
+      "sha256": "405bde823a085fe35b9409d9384e5b9c3df1e7b73262aa889d8b234a718cf41a",
+      "checkedAt": "2026-11-26T08:45:05Z",
+      "priceBasis": "derived_from_explicit_discount",
+      "historicalSaleGe": 6860,
+      "promotionPercent": 30,
+      "salePeriod": {
+        "start": "2026-10-01T11:00:00Z",
+        "end": "2026-10-08T11:00:00Z"
+      }
+    },
+    {
+      "id": "germ_panther_ii",
+      "channel": "research",
+      "rp": 95000,
+      "source": "https://warthunder.com/en/news/6317-development-changes-and-optimization-in-the-german-tech-tree-en",
+      "sha256": "98db8ed5fa20ecfa60779554f91baab8b958906054be17496a591fb2554badd3",
+      "checkedAt": "2026-11-26T08:45:05Z",
+      "priceBasis": "archived_ordinary_research_reference",
+      "researchConfig": {
+        "date": "2026-11-25",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/33749d26ece73c11486a741cec1f69c72869187b/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "9bd89bb3396db13270c6d9ff4be57274ac515c285603f4b83c3e86a24906c9fb",
+        "field": "germ_panther_II.reqExp"
+      }
+    },
+    {
+      "id": "germ_pzkpfw_vi_ausf_b_tiger_iih_kwk46",
+      "channel": "research",
+      "rp": 71000,
+      "source": "https://warthunder.com/en/news/6317-development-changes-and-optimization-in-the-german-tech-tree-en",
+      "sha256": "98db8ed5fa20ecfa60779554f91baab8b958906054be17496a591fb2554badd3",
+      "checkedAt": "2026-11-26T08:45:05Z",
+      "priceBasis": "archived_ordinary_research_reference",
+      "researchConfig": {
+        "date": "2026-11-25",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/33749d26ece73c11486a741cec1f69c72869187b/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "9bd89bb3396db13270c6d9ff4be57274ac515c285603f4b83c3e86a24906c9fb",
+        "field": "germ_pzkpfw_VI_ausf_b_tiger_IIh_kwk46.reqExp"
+      }
+    },
+    {
+      "id": "germ_flakpanzer_v_coelian",
+      "channel": "research",
+      "rp": 71000,
+      "source": "https://warthunder.com/en/news/6317-development-changes-and-optimization-in-the-german-tech-tree-en",
+      "sha256": "98db8ed5fa20ecfa60779554f91baab8b958906054be17496a591fb2554badd3",
+      "checkedAt": "2026-11-26T08:45:05Z",
+      "priceBasis": "archived_ordinary_research_reference",
+      "researchConfig": {
+        "date": "2026-11-25",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/33749d26ece73c11486a741cec1f69c72869187b/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "9bd89bb3396db13270c6d9ff4be57274ac515c285603f4b83c3e86a24906c9fb",
+        "field": "germ_flakpanzer_V_Coelian.reqExp"
+      }
+    },
+    {
+      "id": "jp_type_5_ho_ri_production",
+      "channel": "research",
+      "rp": 95000,
+      "source": "https://forum.warthunder.com/t/removal-of-japanese-ho-ri-spgs-from-the-research-tree-and-sale/345111",
+      "sha256": "f70528acf83192512387c78f4c4a2105f4aa91ab86d9902d0fa40d67a491316a",
+      "checkedAt": "2026-11-26T08:45:05Z",
+      "priceBasis": "verified_research_price_before_removal",
+      "researchConfig": {
+        "version": "2.57.1.123",
+        "date": "2026-08-31",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9a2341ab327762435148b30e11c5fbd048235252/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "cf90054c4f7199042b202b9cce7b401cc1b65e3f7b39d0072c6f9b76ca544701",
+        "field": "jp_type_5_ho_ri_production.reqExp"
+      }
+    },
+    {
+      "id": "r2y2_v1",
+      "channel": "research",
+      "rp": 95000,
+      "source": "https://warthunder.com/en/news/9358-development-announcing-the-removal-of-the-r2y2-from-research-en",
+      "sha256": "d915ce53a2d955fc7bcb46ae959a1564f53b709b3a8d488fe05adc6819517126",
+      "checkedAt": "2026-11-26T08:45:05Z",
+      "priceBasis": "verified_research_price_before_removal",
+      "researchConfig": {
+        "date": "2025-04-28",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/5b1db40e6fe50015b3b653a72340eec2d970428d/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "f2b913cae7b557b2daf870e262f164b08ba1d42a00dfe5b165ab78c3edf0d5f8",
+        "field": "r2y2_v1.reqExp"
+      }
+    },
+    {
+      "id": "r2y2_v2",
+      "channel": "research",
+      "rp": 53000,
+      "source": "https://warthunder.com/en/news/9358-development-announcing-the-removal-of-the-r2y2-from-research-en",
+      "sha256": "d915ce53a2d955fc7bcb46ae959a1564f53b709b3a8d488fe05adc6819517126",
+      "checkedAt": "2026-11-26T08:45:05Z",
+      "priceBasis": "verified_research_price_before_removal",
+      "researchConfig": {
+        "date": "2025-04-28",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/5b1db40e6fe50015b3b653a72340eec2d970428d/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "f2b913cae7b557b2daf870e262f164b08ba1d42a00dfe5b165ab78c3edf0d5f8",
+        "field": "r2y2_v2.reqExp"
+      }
+    },
+    {
+      "id": "r2y2_kai",
+      "channel": "research",
+      "rp": 61000,
+      "source": "https://warthunder.com/en/news/9358-development-announcing-the-removal-of-the-r2y2-from-research-en",
+      "sha256": "d915ce53a2d955fc7bcb46ae959a1564f53b709b3a8d488fe05adc6819517126",
+      "checkedAt": "2026-11-26T08:45:05Z",
+      "priceBasis": "verified_research_price_before_removal",
+      "researchConfig": {
+        "date": "2025-04-28",
+        "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/5b1db40e6fe50015b3b653a72340eec2d970428d/char.vromfs.bin_u/config/wpcost.blkx",
+        "sha256": "f2b913cae7b557b2daf870e262f164b08ba1d42a00dfe5b165ab78c3edf0d5f8",
+        "field": "r2y2_kai.reqExp"
+      }
+    },
     {
       "id": "cn_pt_76",
       "channel": "research",
@@ -2304,26 +2760,6 @@
       "fxDate": "2026-11-06"
     },
     {
-      "id": "a-26c-45-dt",
-      "channel": "pack",
-      "productIds": [],
-      "source": "https://wiki.warthunder.com/unit/a-26c-45-dt",
-      "sha256": "19e4fbebbcc5e82fd4fd92477d34af5cc010139bb0c8d951e31108ed785d6652",
-      "checkedAt": "2026-11-06T09:35:18.156766+00:00",
-      "regularAmountCents": null,
-      "status": "no_verified_price"
-    },
-    {
-      "id": "f4u-4b_vmf_214",
-      "channel": "pack",
-      "productIds": [],
-      "source": "https://wiki.warthunder.com/unit/f4u-4b_vmf_214",
-      "sha256": "74eb2f6702eb78b1f328c488e6d3db671948b228491b3946535adeaaa3a25e28",
-      "checkedAt": "2026-11-06T09:35:22.147834+00:00",
-      "regularAmountCents": null,
-      "status": "no_verified_price"
-    },
-    {
       "id": "he_112b_1",
       "channel": "pack",
       "productIds": [
@@ -2398,10 +2834,11 @@
     {
       "id": "so_4050_vautour_2a_iaf",
       "channel": "pack",
-      "productIds": [],
-      "source": "https://wiki.warthunder.com/unit/so_4050_vautour_2a_iaf",
-      "sha256": "bcd0c33f5dcd834a0ad64b6f22e0e059fdec3d7596b43d71815c564c4664394d",
-      "checkedAt": "2026-11-06T09:36:28.449180+00:00",
+      "productIds": ["6678"],
+      "source": "https://warthunder.com/en/news/6072-",
+      "sha256": "4ee075098fff5e825c8221759d7d528078e65e5621849020d1a2a7dfb8cf3705",
+      "checkedAt": "2026-11-26T09:46:02Z",
+      "originalPrice": { "amountCents": 4999, "currency": null },
       "regularAmountCents": null,
       "status": "no_verified_price"
     },
@@ -2418,10 +2855,11 @@
     {
       "id": "us_destroyer_fletcher_bennion",
       "channel": "pack",
-      "productIds": [],
-      "source": "https://wiki.warthunder.com/unit/us_destroyer_fletcher_bennion",
-      "sha256": "bec2b6d8b94b23fe269462f55c030e240cb39c265c81239f0fa0ad228a939511",
-      "checkedAt": "2026-11-06T09:36:35.619619+00:00",
+      "productIds": ["15607"],
+      "source": "https://warthunder.com/en/news/10123",
+      "sha256": "34535bced0d4b94266e5863defa6a9b36b81ad4956e7eee16338a9040448f95c",
+      "checkedAt": "2026-11-26T09:43:14Z",
+      "originalPrice": { "amountCents": 4999, "currency": null },
       "regularAmountCents": null,
       "status": "no_verified_price"
     },
@@ -2472,18 +2910,6 @@
       "source": "https://store.gaijin.net/story.php?id=14837&skin_lang=zh",
       "sha256": "6d847744f4db18dd1a4b21d375f098467e7b6bf3e32622c6e612f8fd13ab9d51",
       "checkedAt": "2026-11-06T09:40:17.148815+00:00",
-      "regularAmountCents": null,
-      "status": "no_verified_price"
-    },
-    {
-      "id": "ah_64a_greece_usa",
-      "channel": "pack",
-      "productIds": [
-        "11587"
-      ],
-      "source": "https://store.gaijin.net/story.php?id=11587&skin_lang=zh",
-      "sha256": "6d847744f4db18dd1a4b21d375f098467e7b6bf3e32622c6e612f8fd13ab9d51",
-      "checkedAt": "2026-11-06T09:40:20.188455+00:00",
       "regularAmountCents": null,
       "status": "no_verified_price"
     }

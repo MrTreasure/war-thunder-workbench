@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Modal } from "../Modal";
 import { AccountAvatar } from "../AccountAvatar";
 import { useWorkbenchAccount } from "../WorkbenchAccount";
 import {
@@ -12,7 +11,7 @@ import { statsRequest, StatsError } from "../player-stats-api";
 import "../heybox-account.css";
 
 type Props = { purpose: "bind"; close: () => void };
-export function HeyboxAccountDialog({ purpose, close }: Props) {
+export function HeyboxAccountPanel({ purpose, close }: Props) {
   const { user, acceptLogin } = useWorkbenchAccount();
   const currentUserId = user?.id || "";
   const linkedIdentity = user?.linkedAccounts?.find(
@@ -132,11 +131,6 @@ export function HeyboxAccountDialog({ purpose, close }: Props) {
   }
   const seconds = Math.max(0, Math.ceil((expiresAt - now) / 1000));
   return (
-    <Modal
-      title={linkedIdentity ? "已关联的小黑盒账号" : "关联小黑盒账号"}
-      close={close}
-      className="wt-heybox-dialog"
-    >
       <div className="wt-heybox-content">
         {linkedIdentity ? (
           <>
@@ -243,6 +237,5 @@ export function HeyboxAccountDialog({ purpose, close }: Props) {
           </>
         )}
       </div>
-    </Modal>
   );
 }

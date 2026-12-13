@@ -7,6 +7,7 @@ import { resolve } from "node:path";
 import { countryBody, encodeCsv } from "../src/country-csv.mjs";
 import { validateTreeRows } from "./tree-row-layout.mjs";
 import { applyTreePlacementOverrides } from "./tree-placement-overrides.mjs";
+import { attachDatamineRewards, validateDatamineRewards } from "./prepare-datamine-rewards.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 await prepareAppearance(root);
 const json = async (name) => JSON.parse(await readFile(resolve(root, "data", name), "utf8"));
@@ -40,6 +41,10 @@ const lineup = await json("lineup-rules.json");
 const lineupCodebook = await json("lineup-codebook.json");
 const storePrices = await json("store-prices.json");
 const vehicleDetails = await json("vehicle-details.json");
+const ownedOnly = await json("owned-only-vehicles.json");
+const datamineRewards = await json("datamine-rewards.json");
+validateDatamineRewards(datamineRewards);
+for (const { unit } of ownedOnly.vehicles) attachDatamineRewards(unit, datamineRewards);
 const localized = (value, proof) => {
   value.nameEn = value.name;
   value.nameZhCN = proof?.nameZhCN || null;
@@ -91,6 +96,7 @@ for (const [category, values] of Object.entries(catalog.trees))
           localized(unit, localization.vehicles[unit.id]);
           if (acquisition.vehicles[unit.id]) unit.acquisition = acquisition.vehicles[unit.id];
           if (vehicleDetails.vehicles[unit.id]) unit.wikiDetails = vehicleDetails.vehicles[unit.id];
+          attachDatamineRewards(unit, datamineRewards);
           unit.imageUrl =
             settings.vehicleMediaOverrides?.[unit.id]?.imageUrl ||
             settings.vehicleImageTemplate.replace("{id}", encodeURIComponent(unit.id));
@@ -308,6 +314,7 @@ for (const country of Object.keys(catalog.countries)) {
     checkedAt: catalog.checkedAt,
     sources: catalog.sources,
     trees: nationTrees,
+    ownedOnlyVehicles: ownedOnly.vehicles.filter((entry) => entry.country === country),
     modifications: units,
     lineupCodes: lineupCodebook.countries[country],
   };

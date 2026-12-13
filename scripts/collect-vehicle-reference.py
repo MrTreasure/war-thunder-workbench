@@ -95,6 +95,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--ids-file', type=Path, help='JSON array or newVehicleIds object; only these vehicle pages, no tree pages')
+    parser.add_argument('--trees-file', type=Path, help='Candidate tree JSON used to include newly discovered vehicles')
+    parser.add_argument('--full-refresh', action='store_true', help='Recheck every scoped detail page instead of skipping complete canonical cards')
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--trees-only', action='store_true')
+    scope.add_argument('--units-only', action='store_true')
     parser.add_argument('--reuse-from', type=Path, action='append', default=[], help='Reuse every byte/hash-verified anonymous snapshot with original source time')
     parser.add_argument('--concurrency', type=int, default=10, choices=range(1, 11))
     parser.add_argument('--min-interval', type=float, default=6)
@@ -102,26 +107,39 @@ def main():
     args = parser.parse_args()
     if not 6 <= args.min_interval <= args.max_interval <= 60:
         parser.error('Each worker uses 6 <= min-interval <= max-interval <= 60 seconds')
+    if args.trees_only and args.ids_file:
+        parser.error('A tree-only collection cannot also have a vehicle scope')
+    if args.full_refresh and args.reuse_from:
+        parser.error('A full refresh can resume its own checkpoint, not reuse previous collections')
     directory = args.output.resolve()
     if ROOT / 'artifacts' not in directory.parents:
         parser.error('Raw captures must remain in this checkout ignored artifacts directory')
     directory.mkdir(parents=True, exist_ok=True)
     lock = (directory / '.collection.lock').open('a')
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    trees = json.loads((ROOT / 'data/trees.json').read_text())
-    ids = list(dict.fromkeys(u['id'] for categories in trees['trees'].values()
-               for tree in categories.values() if tree for rank in tree['ranks']
-               for node in rank['research'] + rank['special'] for u in node['members']))
+    def categories_from(path):
+        trees = json.loads(path.read_text())
+        return {unit['id']: category for category, countries in trees['trees'].items()
+                for tree in countries.values() if tree for rank in tree['ranks']
+                for node in rank['research'] + rank['special'] for unit in node['members']}
+    categories = categories_from(ROOT / 'data/trees.json')
+    new_ids = []
+    if args.trees_file:
+        candidate = categories_from(args.trees_file)
+        new_ids = sorted(candidate.keys() - categories.keys())
+        categories.update(candidate)
+    ids = list(categories)
     if args.ids_file:
         scope = json.loads(args.ids_file.read_text())
         scope = scope.get('newVehicleIds') if isinstance(scope, dict) else scope
         if not isinstance(scope,list) or not scope or len(scope)!=len(set(scope)) or any(uid not in ids for uid in scope):
             parser.error('Invalid explicit vehicle scope')
         ids = scope
+    if args.trees_only:
+        ids = []
     modifications = json.loads((ROOT / 'data/modifications.json').read_text())
     presentation = json.loads((ROOT / 'data/modification-presentation.json').read_text())
     details = json.loads((ROOT / 'data/vehicle-details.json').read_text())
-    categories = {unit['id']:category for category,countries in trees['trees'].items() for tree in countries.values() if tree for rank in tree['ranks'] for node in rank['research']+rank['special'] for unit in node['members']}
     complete_ids = set()
     for uid in ids:
         row = modifications.get(uid, {})
@@ -137,23 +155,30 @@ def main():
             return (value.get('parserVersion') == 'wiki-performance-loadouts-v3' and value.get('status') in ('available', 'none', 'not_provided', 'not_applicable') and value.get('checkedAt') and value.get('htmlSha256'))
         category = categories[uid]
         complete_reference = reference_complete(performance) and performance.get('equipment',{}).get('parserVersion') == 'wiki-vehicle-equipment-v1' and (category not in ('aviation','helicopters') or reference_complete(loadouts))
+        angles = performance.get('firingAngles', {})
+        complete_reference = complete_reference and angles.get('parserVersion') == 'wiki-firing-angles-v1' and angles.get('status') in ('available', 'not_provided')
         if category == 'ground':
             combat = performance.get('groundCombat', {})
             complete_reference = complete_reference and combat.get('parserVersion') == 'wiki-ground-combat-v2' and combat.get('status') in ('available','not_provided')
-        if complete_reference and complete_layout and reward.get('rp') and reward.get('sl') and (row.get('itemCostsComplete') or row.get('status') == 'unavailable'):
+        if not args.full_refresh and complete_reference and complete_layout and reward.get('rp') and reward.get('sl') and (row.get('itemCostsComplete') or row.get('status') == 'unavailable'):
             complete_ids.add(uid)
-    priority = ['ussr_buk_m3_fcs' , 'germ_pzkpfw_iv_ausf_e', 'germ_pzkpfw_maus', 'germ_leopard_2a7v', 'ussr_t_80ud']
-    ids.sort(key=lambda uid: (priority.index(uid) if uid in priority else len(priority), uid))
+    priority = {uid: index for index, uid in enumerate(dict.fromkeys(new_ids + ['ussr_buk_m3_fcs', 'germ_pzkpfw_iv_ausf_e', 'germ_pzkpfw_maus', 'germ_leopard_2a7v', 'ussr_t_80ud']))}
+    ids.sort(key=lambda uid: (priority.get(uid, len(priority)), uid))
     queue = [('trees', category, f'https://wiki.warthunder.com/{category}')
              for category in ['ground', 'aviation', 'helicopters', 'ships', 'boats']]
-    if args.ids_file: queue = []
+    if args.ids_file or args.units_only: queue = []
+    tree_count = len(queue)
     queue += [('units', uid, f'https://wiki.warthunder.com/unit/{uid}') for uid in ids if uid not in complete_ids]
     checkpoint = directory / 'manifest.json'
+    collection_mode = 'trees' if args.trees_only else 'units' if args.units_only or args.ids_file else 'all'
+    scope_ids = ids if args.ids_file or args.trees_file else None
     state = json.loads(checkpoint.read_text()) if checkpoint.exists() else {
         'schemaVersion': 1, 'startedAt': now(), 'sources': {}, 'failures': {},
-        'unitCount': len(ids), 'total': len(ids) if args.ids_file else len(ids) + 5, 'scopeVehicleIds': ids if args.ids_file else None,
+        'unitCount': len(ids), 'total': len(ids) + tree_count, 'scopeVehicleIds': scope_ids,
+        'collectionMode': collection_mode, 'fullRefresh': args.full_refresh,
     }
-    if state.get('scopeVehicleIds') != (ids if args.ids_file else None):
+    if (state.get('scopeVehicleIds') != scope_ids or state.get('fullRefresh', False) != args.full_refresh or
+            state.get('collectionMode', 'units' if state.get('scopeVehicleIds') else 'all') != collection_mode):
         parser.error('Existing collection scope differs from this run')
     if state.get('state') in ['challenge', 'rate_limited']:
         raise SystemExit('Collection is paused at an official restriction; do not resume around it')
@@ -182,7 +207,7 @@ def main():
             state['sources'][key] = proof
             reused += 1
     state['reusedVerifiedSnapshots'] = state.get('reusedVerifiedSnapshots', 0) + reused
-    state['includes'] = ['modifications','modificationPresentation','rpRewards','slRewards','stockSpadedPerformanceABRB','crewEndpoints','aircraftLoadouts','groundArmor','groundAmmunition','vehicleEquipment','radarAndOptics']
+    state['includes'] = ['modifications','modificationPresentation','rpRewards','slRewards','stockSpadedPerformanceABRB','crewEndpoints','aircraftLoadouts','groundArmor','groundAmmunition','vehicleEquipment','radarAndOptics','weaponFiringAngles']
     pending = []
     for entry in queue:
         kind, uid, _ = entry

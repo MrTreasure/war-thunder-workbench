@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { calculate } from "../src/planner.ts";
 import { researchRankGroups } from "../src/research-ranks.ts";
 import { refreshWorkspaceDocuments } from "../src/workspace-documents.ts";
+import { visibleCountryTrees } from "../src/owned-only-vehicles.ts";
+import hiddenCatalog from "../data/owned-only-vehicles.json" with { type: "json" };
 
 const planKey = "wt-planner-v1:ground:ussr";
 const browserA = [{ key: planKey, value: { target: "old-target" }, revision: 1 }];
@@ -45,6 +47,33 @@ const tree = {
   ],
 };
 const options = { target: "target", gates: { I: 3, II: 1 } };
+const hiddenVehicle = hiddenCatalog.vehicles.find(
+  ({ unit }) => unit.id === "germ_panzerjager_panther_g2",
+);
+const hiddenPayload = {
+  trees: { ground: { ...tree, columns: 1, specialColumns: 1, edges: [] } },
+  ownedOnlyVehicles: [
+    hiddenVehicle,
+    { ...hiddenVehicle, unit: { ...hiddenVehicle.unit, id: "not_owned_pack" } },
+  ],
+};
+const listedVehicles = (owned) =>
+  visibleCountryTrees(hiddenPayload, owned).ground.ranks.flatMap((rank) =>
+    rank.special.flatMap((row) => row.members.map((unit) => unit.id)),
+  );
+assert.deepEqual(listedVehicles(), ["pack", "gold", "high_pack"]);
+assert.deepEqual(listedVehicles(new Set([hiddenVehicle.unit.id])), [
+  "pack",
+  "gold",
+  "high_pack",
+  hiddenVehicle.unit.id,
+]);
+assert.deepEqual(listedVehicles(new Set(["not_owned_pack"])), [
+  "pack",
+  "gold",
+  "not_owned_pack",
+  "high_pack",
+]);
 const withPremiums = calculate(tree, {
   ...options,
   owned: ["starter", "pack", "gold", "gold_alias", "pack", "foreign_country_vehicle"],

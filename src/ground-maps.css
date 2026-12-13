@@ -448,6 +448,24 @@
 .ground-heatmap-status strong {
   color: var(--wt-gold);
 }
+.ground-projection-audit {
+  margin-block: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--wt-line);
+  color: var(--wt-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ground-projection-audit summary {
+  cursor: pointer;
+  color: var(--wt-ink);
+}
+.ground-projection-audit p {
+  margin-block: 8px;
+}
+.ground-projection-audit a {
+  color: var(--wt-gold);
+}
 .ground-grid-lines {
   stroke: #f7edcb9c;
   fill: #f7edcb;

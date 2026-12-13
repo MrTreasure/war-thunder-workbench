@@ -12,8 +12,11 @@ import { renderMapPng } from "./map-editor-export";
 import { mapView, zoomMapCamera } from "./map-editor-model";
 import { CONTOUR_IMAGE_TRANSFORM, referenceGrid } from "./ground-map-projection";
 import { displayMapMarks } from "./ground-map-marks";
+import projectionCatalog from "../data/map-datamine-projections.json";
+import { projectHeatmapImage } from "./map-heatmap-projection";
+import { confirmedHeatmapPlacement } from "./map-heatmap-alignment";
 import { Link, Navigate, useNavigate } from "@tanstack/react-router";
-import { fetchMapHeatmap, routeIdentity } from "./map-data-api";
+import { fetchMapHeatmap, hasMapHeatmap, getMapHeatmapSHA256, routeIdentity } from "./map-data-api";
 import { isRegisteredMapPreview } from "./map-preview-location";
 import type { GroundAtlas, GroundMap, MapSnapshot, MapRoute } from "./map-data-api";
 import { useMapCatalog, useMapRouteCoverage, useMapRoute } from "./map-data-store";
@@ -26,7 +29,6 @@ import { Route } from "./routes/_workbench.maps";
 import { Route as DetailRoute } from "./routes/_workbench.maps_.$mapId";
 
 const fullMapCrop = [0, 0, 1, 1];
-const heatmapIds = new Set<string>((import.meta.env.VITE_WT_MAP_HEATMAP_IDS || "").split(","));
 
 function canReadMapRoutes(session: StatsSession | null) {
   return canUseTestFeatures(session) || (isRegisteredMapPreview() && !!session?.user?.id);
@@ -343,7 +345,24 @@ function GroundDetail({
     [points, setPoints] = useState(true),
     [grid, setGrid] = useState(false),
     [cropped, setCropped] = useState(true);
-  const hasHeatmap = registeredPreview && heatmapIds.has(map.id);
+  const hasHeatmap = registeredPreview && hasMapHeatmap(map.id);
+  const projectionRecord = projectionCatalog.maps[map.id as keyof typeof projectionCatalog.maps];
+  const heatmapProjection = projectHeatmapImage(projectionRecord?.textureBounds, map.bounds);
+  const confirmation = confirmedHeatmapPlacement(
+    map.id,
+    getMapHeatmapSHA256(map.id),
+    projectionRecord?.source,
+    projectionRecord?.textureBounds,
+    map.bounds,
+  );
+  const [trialProjection, setTrialProjection] = useState<boolean | null>(null);
+  const useNewProjection = trialProjection ?? confirmation?.mode === "datamine-bounds";
+  const alignmentConfirmed =
+    confirmation?.mode === (useNewProjection ? "datamine-bounds" : "full-map");
+  const heatmapRect =
+    useNewProjection && heatmapProjection.status === "mismatch"
+      ? heatmapProjection.rect
+      : { x: 0, y: 0, width: 1000, height: 1000 };
   const heatmapAuthorization = hasHeatmap && session?.user?.id ? statsHeaders().Authorization : "";
   const [heatmapOwner, setHeatmapOwner] = useState("");
   const [heatmapStatus, setHeatmapStatus] = useState<"off" | "loading" | "loaded" | "error">("off");
@@ -436,6 +455,9 @@ function GroundDetail({
   const startPan = (e: { pointerId: number; clientX: number; clientY: number }) => {
     svg?.setPointerCapture(e.pointerId);
     drag.current = { x: e.clientX, y: e.clientY, ox: x - originX, oy: y - originY };
+  };
+  const stopPan = () => {
+    drag.current = null;
   };
   const reset = () => setCamera({ zoom: 1, offset: { x: 0, y: 0 } });
   const panMap = (next: MapPoint | ((offset: MapPoint) => MapPoint)) =>
@@ -665,6 +687,16 @@ function GroundDetail({
             热力图
           </label>
         )}
+        {showHeatmap && heatmapProjection.status === "mismatch" && (
+          <label>
+            <input
+              type="checkbox"
+              checked={useNewProjection}
+              onChange={(event) => setTrialProjection(event.currentTarget.checked)}
+            />
+            {confirmation?.mode === "datamine-bounds" ? "使用已核对的新范围" : "按新版本范围试叠"}
+          </label>
+        )}
         {hasRouteAccess && recommendations && routeStatus === "error" && (
           <button
             type="button"
@@ -779,12 +811,8 @@ function GroundDetail({
                   y: d.oy - (e.clientY - d.y) / scale,
                 });
               }}
-              onPointerUp={() => {
-                drag.current = null;
-              }}
-              onPointerCancel={() => {
-                drag.current = null;
-              }}
+              onPointerUp={stopPan}
+              onPointerCancel={stopPan}
             >
               <defs>
                 <clipPath id={clipId}>
@@ -806,8 +834,10 @@ function GroundDetail({
                 {showHeatmap && heatmapUrl && (
                   <image
                     href={heatmapUrl}
-                    width={1000}
-                    height={1000}
+                    x={heatmapRect.x}
+                    y={heatmapRect.y}
+                    width={heatmapRect.width}
+                    height={heatmapRect.height}
                     preserveAspectRatio="none"
                     pointerEvents="none"
                     aria-label={`${map.name}击杀／死亡热力图`}
@@ -906,9 +936,18 @@ function GroundDetail({
               <output className="ground-heatmap-status">
                 {showHeatmap && (
                   <>
-                    <strong>{map.id === "avg_vietnam_hills" ? "叠图已核对" : "配准待确认"}</strong>
+                    <strong>
+                      {alignmentConfirmed
+                        ? "叠图已核对"
+                        : useNewProjection && heatmapProjection.status === "mismatch"
+                          ? "按新版本范围试叠 · 配准待确认"
+                          : "配准待确认"}
+                    </strong>
                     <span>击杀／死亡热力图 · MaX（FlexCoral）</span>
-                    <span>按整图试叠；统计时段与 BR 分组未知</span>
+                    <span>
+                      {alignmentConfirmed ? "按已核对的范围叠图" : "试叠范围待核验"}；统计时段与 BR
+                      分组未知
+                    </span>
                     {heatmapStatus === "loading" && <span>正在加载热力图…</span>}
                     {heatmapStatus === "error" && (
                       <span>{heatmapError || "热力图显示失败"}，请重开图层。</span>
@@ -1019,6 +1058,33 @@ function GroundDetail({
             </div>
           </div>
         </div>
+        {projectionRecord && (
+          <details className="ground-projection-audit">
+            <summary>
+              地图坐标核验：
+              {alignmentConfirmed
+                ? "叠图范围已确认"
+                : heatmapProjection.status === "known"
+                  ? "配置边界一致"
+                  : heatmapProjection.status === "mismatch"
+                    ? "新旧配置范围不同"
+                    : "当前底图范围不可核验"}
+            </summary>
+            <p>
+              {confirmation?.mode === "datamine-bounds"
+                ? "新范围已由用户核对并默认使用。确认仅适用于当前热力图、配置版本与底图范围。"
+                : heatmapProjection.status === "mismatch"
+                  ? "新版本配置与当前底图的坐标范围不同。开启热力图后可试叠新范围，原有标注坐标保持不变。"
+                  : "已对照固定版本的游戏关卡配置。边界一致不代表热力图已经完成视觉配准。"}
+            </p>
+            <p>热力图未提供生成时的游戏版本与独立边界；统计时段和 BR 分组仍未知。</p>
+            {projectionRecord.source && (
+              <a href={projectionRecord.source.url} target="_blank" rel="noopener noreferrer">
+                游戏配置来源 · {projectionRecord.source.commit.slice(0, 8)} ↗
+              </a>
+            )}
+          </details>
+        )}
         <div className="ground-map-meta">
           <span>
             <i className="ground-ally" />{" "}
