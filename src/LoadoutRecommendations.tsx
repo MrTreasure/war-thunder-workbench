@@ -2,7 +2,7 @@
 /* oxlint-disable react/set-state-in-effect */
 import { useEffect, useState } from "react";
 import type { Vehicle } from "./models";
-import { assertQualitySort, qualityExplanation, qualitySummary } from "./hall-quality";
+import { assertQualitySort, qualityExplanation } from "./hall-quality";
 import { loadoutRequest } from "./loadout-api";
 import type { LoadoutShare } from "./loadout-shares";
 import { loadoutRevision } from "./loadouts";
@@ -110,7 +110,7 @@ function LoadoutRecommendationsView({ unit, country }: { unit: Vehicle; country:
               title={item.plan.name}
               preview={item.preview}
               tags={item.tags}
-              meta={`资料 ${item.plan.sourceDate?.slice(0, 10) || "未知"} · ${qualitySummary(item.quality, item.up, item.down)}`}
+              meta={`资料 ${item.plan.sourceDate?.slice(0, 10) || "未知"}`}
             >
               <LoadoutVoteButtons
                 item={item}

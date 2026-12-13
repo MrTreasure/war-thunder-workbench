@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useGaijin } from "./GaijinContext";
 import { Link } from "@tanstack/react-router";
 import { ResearchPoints } from "./ResearchPoints";
 import { compactResearchPoints } from "./research-number-format";
@@ -9,7 +10,7 @@ import {
   homeResearchPrerequisites,
   homeResearchStatus,
   homeResearchProgress,
-  homeResearchTotalPoints,
+  homeResearchRemainingPoints,
   homeVehiclePresentation,
   type homeDashboardSummary,
 } from "./home-dashboard-model";
@@ -25,6 +26,8 @@ export function HomeResearchPlans({
   ownedIds: ReadonlySet<string> | null;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
+  const gaijin = useGaijin();
+  const profile = gaijin.status?.status === "connected" ? gaijin.profile : null;
   const [requestedPage, setRequestedPage] = useState(1);
   const pages = Math.max(1, Math.ceil(plans.length / PAGE_SIZE));
   const page = Math.min(requestedPage, pages);
@@ -38,12 +41,37 @@ export function HomeResearchPlans({
         {plans.slice(offset, offset + PAGE_SIZE).map((plan) => {
           const entry = homeVehiclePresentation(plan.targetId);
           const status = homeResearchStatus(plan.targetId, ownedIds);
-          const progress = homeResearchProgress(plan.targetId, ownedIds);
-          const totalPoints = homeResearchTotalPoints(plan.targetId, ownedIds);
+          const researched = homeCanonicalOwned([
+            ...plan.researchedIds,
+            ...(ownedIds || []),
+            ...(profile?.owned || []),
+          ]);
+          for (const row of profile?.units || []) {
+            const entry = homeVehiclePresentation(row.id);
+            const rp = entry?.card?.rp;
+            if (
+              rp != null &&
+              row.progress != null &&
+              Number.isSafeInteger(row.progress) &&
+              row.progress >= rp
+            )
+              researched.add(entry!.canonicalId);
+          }
+          const progressById = new Map(profile ? gaijin.progressById : []);
+          const reported = entry ? progressById.get(entry.canonicalId) : undefined;
+          if (reported == null && plan.targetProgress > 0)
+            progressById.set(entry?.canonicalId || plan.targetId, plan.targetProgress);
+          const progress = homeResearchProgress(plan.targetId, researched, progressById);
+          const remainingPoints = homeResearchRemainingPoints(
+            plan.targetId,
+            researched,
+            progressById,
+          );
           return (
             <article className="wt-home-research-item" key={plan.key}>
               {entry?.card ? (
                 <VehicleTile
+                  showResearchProgress
                   unit={entry.card}
                   country={entry.country}
                   countryFlag={entry.flag}
@@ -57,41 +85,40 @@ export function HomeResearchPlans({
                 {progress ? (
                   <div className="wt-home-research-progress">
                     <div>
-                      <span>前置完成度</span>
+                      <span>研发完成度</span>
                       <strong>{progress.percent}%</strong>
                     </div>
                     <div className="wt-home-research-progress-row">
                       <progress
                         max={100}
                         value={progress.percent}
-                        aria-label={`${plan.targetName || "研发目标"}前置完成度`}
+                        aria-label={`${plan.targetName || "研发目标"}研发完成度`}
                       />
                       <span
                         className="wt-home-research-cost"
                         title={
-                          totalPoints === null
-                            ? "总研发点数待核验"
-                            : `目标及尚未拥有的前置载具合计：${totalPoints.toLocaleString("zh-CN")} RP`
+                          remainingPoints === null
+                            ? "剩余研发点数待核验"
+                            : `目标及前置载具尚需研发：${remainingPoints.toLocaleString("zh-CN")} RP`
                         }
                       >
-                        总研发点数：
-                        {totalPoints === null ? (
+                        剩余研发点数：
+                        {remainingPoints === null ? (
                           "待核验"
                         ) : (
-                          <ResearchPoints>{compactResearchPoints(totalPoints)}</ResearchPoints>
+                          <ResearchPoints>{compactResearchPoints(remainingPoints)}</ResearchPoints>
                         )}
                       </span>
                     </div>
                     <span>
-                      已拥有 {progress.completed} / {progress.total} 辆前置车辆
+                      已研发 {progress.completed} / {progress.total} 辆车辆（含目标）
                     </span>
                   </div>
                 ) : (
-                  <span>前置完成度：未知 · 总研发点数：待核验</span>
+                  <span>研发完成度：未知 · 剩余研发点数：待核验</span>
                 )}
                 {status.state === "researching" && <span>正在研发</span>}
                 {status.state === "owned" && <span>已拥有</span>}
-                {owned === null && <span>绑定角色并同步车库后查看前置进度</span>}
                 <div className="wt-home-research-links">
                   <Link
                     to="/tree"
@@ -135,10 +162,12 @@ export function HomeResearchPlans({
           <button
             type="button"
             className="quiet-button"
+            aria-label="上一页"
+            title="上一页"
             disabled={page <= 1}
             onClick={() => setRequestedPage(page - 1)}
           >
-            上一页
+            ‹
           </button>
           <span aria-live="polite">
             第 {page} / {pages} 页 · 共 {plans.length} 个计划
@@ -146,10 +175,12 @@ export function HomeResearchPlans({
           <button
             type="button"
             className="quiet-button"
+            aria-label="下一页"
+            title="下一页"
             disabled={page >= pages}
             onClick={() => setRequestedPage(page + 1)}
           >
-            下一页
+            ›
           </button>
         </nav>
       )}
@@ -177,6 +208,7 @@ export function HomeResearchPlans({
                     return entry?.card ? (
                       <div key={id} className="wt-home-prerequisite">
                         <VehicleTile
+                          showResearchProgress
                           unit={entry.card}
                           country={entry.country}
                           countryFlag={entry.flag}

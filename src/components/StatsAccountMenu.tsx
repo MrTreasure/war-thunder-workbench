@@ -1,7 +1,9 @@
+import { Link } from "@tanstack/react-router";
+import { GaijinAccountPanel } from "../GaijinLogin";
+import { useGaijin } from "../GaijinContext";
 import { Chevron } from "./Chevron";
 import { useAccountWorkspace } from "../workspace-context";
 import { UnlinkGameAccountForm } from "../GameAccountBinding";
-import { Link } from "@tanstack/react-router";
 import { GameTabs } from "./GameTabs";
 import { HeyboxAccountPanel } from "./HeyboxAccountDialog";
 import { statsRequest, notifyStatsAccountLogin, type StatsUser } from "../player-stats-api";
@@ -20,9 +22,10 @@ export function StatsAccountMenu({
   onLogout: () => Promise<void>;
 }) {
   const workspace = useAccountWorkspace();
-  const [accountTab, setAccountTab] = useState<"heybox" | "game" | null>(null);
+  const gaijin = useGaijin();
+  const [accountTab, setAccountTab] = useState<"heybox" | "game" | "gaijin" | null>(null);
   const [unlinking, setUnlinking] = useState(false);
-  const { session, user, updateUser } = useWorkbenchAccount();
+  const { session, user, updateUser, identityVersion } = useWorkbenchAccount();
   const [avatarEditor, setAvatarEditor] = useState(false),
     [linkedAvatars, setLinkedAvatars] = useState<AvatarOption[]>([]),
     [avatarError, setAvatarError] = useState("");
@@ -150,95 +153,151 @@ export function StatsAccountMenu({
       </div>
       {accountTab && (
         <Modal title="账号关联" close={closeAccount} className="wt-account-dialog">
-          <GameTabs id={`${id}-account`} label="账号关联" value={accountTab}
+          <GameTabs
+            id={`${id}-account`}
+            label="账号关联"
+            value={accountTab}
             panelId={`${id}-account-panel`}
-            items={[{ value: "game", label: "游戏账号" }, { value: "heybox", label: "小黑盒" }]}
-            onValueChange={(tab) => { setUnlinking(false); setAccountTab(tab); }} />
-          <div id={`${id}-account-panel`} role="tabpanel" aria-labelledby={`${id}-account-${accountTab}-tab`}>
-            {accountTab === "heybox" ? <HeyboxAccountPanel purpose="bind" close={closeAccount} />
-              : unlinking ? <UnlinkGameAccountForm close={() => setUnlinking(false)} />
-              : <div className="wt-account-form">
-                {workspace?.binding ? <>
-                  <p>{workspace.binding.nickname} · UID {workspace.binding.uid}</p>
-                  <button type="button" onClick={() => setUnlinking(true)}>解除游戏账号关联</button>
-                </> : <>
-                  <p>尚未绑定游戏账号。查询自己的战绩后，可在玩家档案验证并绑定。</p>
-                  <Link className="wt-red-tickets-cta" to="/stats" onClick={closeAccount}>前往战绩查询</Link>
-                </>}
-              </div>}
+            items={[
+              { value: "game", label: "游戏账号" },
+              ...(gaijin.allowed ? [{ value: "gaijin" as const, label: "Gaijin" }] : []),
+              { value: "heybox", label: "小黑盒" },
+            ]}
+            onValueChange={(tab) => {
+              setUnlinking(false);
+              setAccountTab(tab);
+            }}
+          />
+          <div
+            id={`${id}-account-panel`}
+            role="tabpanel"
+            aria-labelledby={`${id}-account-${accountTab}-tab`}
+          >
+            {accountTab === "gaijin" ? (
+              <GaijinAccountPanel key={`${user?.id}:${identityVersion}`} close={closeAccount} />
+            ) : accountTab === "heybox" ? (
+              <HeyboxAccountPanel purpose="bind" close={closeAccount} />
+            ) : unlinking ? (
+              <UnlinkGameAccountForm close={() => setUnlinking(false)} />
+            ) : (
+              <div className="wt-account-form">
+                {workspace?.binding ? (
+                  <>
+                    <p>
+                      {workspace.binding.nickname} · UID {workspace.binding.uid}
+                    </p>
+                    <button type="button" onClick={() => setUnlinking(true)}>
+                      解除游戏账号关联
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <p>尚未绑定游戏账号。查询自己的战绩后，可在玩家档案验证并绑定。</p>
+                    <Link className="wt-red-tickets-cta" to="/stats" onClick={closeAccount}>
+                      前往战绩查询
+                    </Link>
+                  </>
+                )}
+              </div>
+            )}
           </div>
         </Modal>
       )}
       {editing && (
-        <Modal title="头像与资料" close={closeEditor} className={avatarEditor ? "wt-avatar-dialog" : "wt-username-dialog"}>
-          <GameTabs id={`${id}-profile`} label="头像与资料" value={avatarEditor ? "avatar" : "name"}
+        <Modal
+          title="头像与资料"
+          close={closeEditor}
+          className={avatarEditor ? "wt-avatar-dialog" : "wt-username-dialog"}
+        >
+          <GameTabs
+            id={`${id}-profile`}
+            label="头像与资料"
+            value={avatarEditor ? "avatar" : "name"}
             panelId={`${id}-profile-panel`}
-            items={[{ value: "name", label: "用户名" }, { value: "avatar", label: "头像", disabled: saving }]}
-            onValueChange={(tab) => { setAvatarError(""); setAvatarEditor(tab === "avatar"); }} />
-          <div id={`${id}-profile-panel`} role="tabpanel" aria-labelledby={`${id}-profile-${avatarEditor ? "avatar" : "name"}-tab`}>
-          {avatarEditor ? <>
-          {avatarError && <p role="alert">{avatarError}</p>}
-          <Suspense fallback={<p>正在准备头像…</p>}>
-            <AccountAvatarPicker
-              currentId={user?.avatarId}
-              linked={linkedAvatars}
-              authenticated={!!user?.id}
-              onSelect={async (avatarId) => {
-                const result = await statsRequest<{ user: StatsUser }>("auth/avatar", { avatarId });
-                updateUser(result.user);
-                notifyStatsAccountLogin();
-                closeEditor();
-              }}
-            />
-          </Suspense>
-          </> : (
-          <form
-            className="wt-username-form"
-            onSubmit={async (event) => {
-              event.preventDefault();
-              if (saving) return;
-              setSaving(true);
-              setError("");
-              try {
-                const result = await statsRequest<{ user: StatsUser }>("auth/profile", { displayName: draft.trim() });
-                updateUser(result.user);
-                notifyStatsAccountLogin();
-                closeEditor();
-              } catch (reason) {
-                setError(reason instanceof Error ? reason.message : "保存失败，请重试。");
-              } finally {
-                setSaving(false);
-              }
+            items={[
+              { value: "name", label: "用户名" },
+              { value: "avatar", label: "头像", disabled: saving },
+            ]}
+            onValueChange={(tab) => {
+              setAvatarError("");
+              setAvatarEditor(tab === "avatar");
             }}
+          />
+          <div
+            id={`${id}-profile-panel`}
+            role="tabpanel"
+            aria-labelledby={`${id}-profile-${avatarEditor ? "avatar" : "name"}-tab`}
           >
-            <label htmlFor={`${id}-username`}>用户名</label>
-            <input
-              ref={input}
-              id={`${id}-username`}
-              aria-describedby={`${id}-username-help ${id}-username-error`}
-              autoComplete="username"
-              minLength={2}
-              maxLength={32}
-              required
-              value={draft}
-              disabled={saving}
-              onChange={(event) => setDraft(event.target.value)}
-            />
-            <small id={`${id}-username-help`}>
-              2–32 个字符，支持 #、@、☆ 等可见符号；保存时检查重名和内容安全。
-            </small>
-            <p id={`${id}-username-error`} className="wt-username-error" role="alert">
-              {error}
-            </p>
-            <div>
-              <button className="wt-username-save" type="submit" disabled={saving}>
-                {saving ? "正在保存…" : "保存"}
-              </button>
-              <button type="button" disabled={saving} onClick={closeEditor}>
-                取消
-              </button>
-            </div>
-          </form>)}
+            {avatarEditor ? (
+              <>
+                {avatarError && <p role="alert">{avatarError}</p>}
+                <Suspense fallback={<p>正在准备头像…</p>}>
+                  <AccountAvatarPicker
+                    currentId={user?.avatarId}
+                    linked={linkedAvatars}
+                    authenticated={!!user?.id}
+                    onSelect={async (avatarId) => {
+                      const result = await statsRequest<{ user: StatsUser }>("auth/avatar", {
+                        avatarId,
+                      });
+                      updateUser(result.user);
+                      notifyStatsAccountLogin();
+                      closeEditor();
+                    }}
+                  />
+                </Suspense>
+              </>
+            ) : (
+              <form
+                className="wt-username-form"
+                onSubmit={async (event) => {
+                  event.preventDefault();
+                  if (saving) return;
+                  setSaving(true);
+                  setError("");
+                  try {
+                    const result = await statsRequest<{ user: StatsUser }>("auth/profile", {
+                      displayName: draft.trim(),
+                    });
+                    updateUser(result.user);
+                    notifyStatsAccountLogin();
+                    closeEditor();
+                  } catch (reason) {
+                    setError(reason instanceof Error ? reason.message : "保存失败，请重试。");
+                  } finally {
+                    setSaving(false);
+                  }
+                }}
+              >
+                <label htmlFor={`${id}-username`}>用户名</label>
+                <input
+                  ref={input}
+                  id={`${id}-username`}
+                  aria-describedby={`${id}-username-help ${id}-username-error`}
+                  autoComplete="username"
+                  minLength={2}
+                  maxLength={32}
+                  required
+                  value={draft}
+                  disabled={saving}
+                  onChange={(event) => setDraft(event.target.value)}
+                />
+                <small id={`${id}-username-help`}>
+                  2–32 个字符，支持 #、@、☆ 等可见符号；保存时检查重名和内容安全。
+                </small>
+                <p id={`${id}-username-error`} className="wt-username-error" role="alert">
+                  {error}
+                </p>
+                <div>
+                  <button className="wt-username-save" type="submit" disabled={saving}>
+                    {saving ? "正在保存…" : "保存"}
+                  </button>
+                  <button type="button" disabled={saving} onClick={closeEditor}>
+                    取消
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </Modal>
       )}

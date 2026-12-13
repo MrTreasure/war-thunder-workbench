@@ -88,6 +88,7 @@ function HomeActivityContent({ initializing }: { initializing: boolean }) {
             <GameIcon name="crew" />
             红票
           </h3>
+          <Link to="/red-tickets" preload={false}>获取更多红票 →</Link>
         </header>
         <div className="wt-home-activity-balances">
           <button
@@ -104,7 +105,6 @@ function HomeActivityContent({ initializing }: { initializing: boolean }) {
         </p>
         {session?.gold?.enabled && <p className="wt-home-activity-note">每日首次登录访问赠送 <RedTicketAmount value={goldenEagles.dailyVisitGrant} />，未用完可累计。</p>}
         {session?.gold?.preview && <p className="wt-home-activity-note">预览红票独立记录，不影响正式账号余额。</p>}
-        <Link className="wt-red-tickets-cta" to="/red-tickets" preload={false}>获取更多红票 →</Link>
       </section>
       {quotaOpen && quota && session && (
         <Modal title="红票说明" close={() => setQuotaOpen(false)}>

@@ -1,6 +1,6 @@
 # 文档索引
 
-维护日期：2026-11-04。这里列出当前有效的说明；旧方案和逐次发布回执不再作为操作指南。
+维护日期：2026-12-08。这里列出当前有效的说明；旧方案和逐次发布回执不再作为操作指南。
 
 ## 使用与接入
 
@@ -19,7 +19,15 @@
 | [载具对比](vehicle-comparison.md) | 完全体对比、装甲与弹药、同军种限制及资料来源 |
 | [弹药原理动图](shell-animations.md) | 详情内 AVIF、弹种匹配、原件与兼容回退 |
 
+[Gaijin 账号与个人研发资料（PC）](gaijin-pc.md)：小程序链路迁移、个人车库与研发、最近对战及后续同步验证。
+
 ## 开发与发布
+
+[前端与资料构建分离](catalog-build-workflow.md)：轻量页面构建、固定静态资料版本、维护输入恢复及发布顺序。
+
+[解包核对结果](datamine-reconciliation.md) · [本地镜像同步](datamine-source-sync.md) · [载具](datamine-vehicle-facts.md) · [挂载](datamine-loadout-facts.md) · [设备](datamine-equipment-facts.md)：固定版本来源、离线维护入口、覆盖范围及待核对差异。
+
+[陆战射界字段](ground-fire-arcs.md)：国家包 `vehicle.groundFireArcs` 的结构、基础限位、分方向表、改装配置和来源证明。
 
 | 文档                                                   | 维护范围                                                |
 | ------------------------------------------------------ | ------------------------------------------------------- |
@@ -52,10 +60,6 @@
 | 素材            | [图片缓存](image-cache.md)、[壁纸目录](wallpaper-catalog.md)、[导出水印](export-watermark.md)                                                             |
 | 人工检查        | [账号检查](account-acceptance.md)、[截图来源](screenshots/README.md)                                                                                      |
 | 暂缓功能        | [贴花查询](decal-query.md)，当前入口关闭                                                                                                                  |
-
-## 宣传资料
-
-[小黑盒战绩介绍](heybox/战雷战绩查询与个人战报.md) · [地图与绘图介绍](heybox/战雷陆战地图与走线编辑.md) · [折扣日历介绍](heybox/战雷折扣日历.md) · [小红书文案](xiaohongshu.md)。配图来源统一见截图清单，宣传稿不替代接口或发布说明。
 
 ## 维护约定
 

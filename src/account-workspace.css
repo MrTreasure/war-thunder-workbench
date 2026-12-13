@@ -24,7 +24,7 @@
   width: 100%;
   padding: 12px;
   font-size: 16px;
-  background: #171e21;
+  background: var(--wt-page);
   color: inherit;
   border: 1px solid #566361;
 }
@@ -32,7 +32,7 @@
   min-height: 44px;
   padding: 8px 14px;
   border: 1px solid #626e68;
-  background: #29332f;
+  background: var(--wt-panel);
   color: inherit;
 }
 .wt-account-form button:disabled {

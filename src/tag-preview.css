@@ -93,7 +93,7 @@
   min-height: 44px;
   padding: 8px 14px;
   border: 1px solid #4e5c65;
-  background: #25313a;
+  background: var(--wt-panel);
   color: #cdd4d6;
   font: inherit;
   font-size: 14px;
@@ -187,7 +187,7 @@
   width: 100%;
   min-height: 44px;
   padding: 9px 12px;
-  background: #202c34;
+  background: var(--wt-surface);
   border: 1px solid #4b5b67;
   color: #e1e8eb;
   font: inherit;

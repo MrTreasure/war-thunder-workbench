@@ -19,11 +19,26 @@ const at = (left: number, top: number, width?: number, height?: number): CSSProp
   height,
   position: "absolute",
 });
+// Keep the animated folder's CSS footprint and the row/edge layout in agreement.
+export const treeFolderGeometry = {
+  toggleHeight: 25,
+  priceSpace: 26,
+  topPadding: 18,
+  bottomPadding: 12,
+  memberGap: 30,
+};
 function nodeHeight(node: TreeNode, expanded: Set<string>) {
   const count = node.members.length - 1;
-  return node.group
-    ? 100 + (expanded.has(node.id) && count ? 18 + count * 88 + Math.max(0, count - 1) * 18 : 0)
-    : 102;
+  if (!node.group) return 102;
+  const { toggleHeight, priceSpace, topPadding, bottomPadding, memberGap } = treeFolderGeometry;
+  const cardHeight = cardTheme.geometry.cardHeight;
+  const header = cardHeight + priceSpace + toggleHeight;
+  return (
+    header +
+    (expanded.has(node.id) && count
+      ? topPadding + count * cardHeight + (count - 1) * memberGap + priceSpace + bottomPadding
+      : 0)
+  );
 }
 export function treeLayout(tree: Tree, expanded: Set<string>) {
   const cell = cardTheme.geometry.cellWidth,
@@ -128,6 +143,15 @@ export function TreeCanvas({
             width: layout.width,
             height: layout.height,
             transform: `scale(${zoom})`,
+            "--wt-folder-toggle-height": `${treeFolderGeometry.toggleHeight}px`,
+            "--wt-folder-price-space": `${treeFolderGeometry.priceSpace}px`,
+            "--wt-folder-top-padding": `${treeFolderGeometry.topPadding}px`,
+            "--wt-folder-bottom-padding": `${treeFolderGeometry.bottomPadding}px`,
+            "--wt-folder-member-gap": `${treeFolderGeometry.memberGap}px`,
+            "--wt-folder-pack-background": cardTheme.premium.background,
+            "--wt-folder-pack-border": cardTheme.premium.border,
+            "--wt-folder-pack-owned-background": cardTheme.premium.ownedBackground,
+            "--wt-folder-pack-owned-border": cardTheme.premium.ownedBorder,
             "--wt-game-owned-icon": `url("${cardTheme.icons.owned}")`,
           } as CSSProperties
         }
@@ -236,6 +260,7 @@ export function TreeCanvas({
               hidden={side === "special" && !node.members.some(visible)}
             >
               <VehicleTile
+                showResearchProgress
                 unit={node.members[0]}
                 newVehicle={node.members.some((unit) => vehicleRelease(unit.id).isNew)}
                 owned={ownedVehicleIds?.has(node.members[0].id)}
@@ -264,6 +289,7 @@ export function TreeCanvas({
                               <span className="folder-link" />
                             )}
                           <VehicleTile
+                            showResearchProgress
                             {...{ unit, catalog, mode }}
                             owned={ownedVehicleIds?.has(unit.id)}
                             selected={unit.id === selected}

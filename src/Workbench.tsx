@@ -1,4 +1,5 @@
 import { AppUpdateNotice } from "./components/AppUpdateNotice";
+import { TreeDataVersion } from "./TreeDataVersion";
 import { vehicleStore } from "./vehicle-store";
 import { visibleCountryTrees } from "./owned-only-vehicles";
 import { VehicleComparison } from "./VehicleComparison";
@@ -38,7 +39,7 @@ import type { CacheBackend } from "./data-cache";
 import { initialSelection, rememberSelection } from "./selection";
 import { object } from "./validation";
 import { workbenchPage } from "./features";
-import manifestData from "./generated/manifest.json";
+import manifestData from "./generated/frontend-catalog.json";
 const manifest = manifestData as DataManifest;
 import { readJson, useStored } from "./storage";
 import { validCart } from "./quotes";
@@ -644,6 +645,37 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                 </button>
               ))}
             </div>
+            <div className="tree-status">
+              <div>
+                <strong>
+                  {P.countries[country] || "选择国家"} / {P.categories[category]}
+                </strong>
+                <span>
+                  {tree
+                    ? `${tree.counts.research} 辆常规研发 · ${tree.counts.special} 辆独立获取`
+                    : !country
+                      ? "选定国家后读取资料"
+                      : countryEntry && loadedCountry?.key !== currentKey
+                        ? "正在读取该国全部资料"
+                        : "暂无官方研发树"}
+                </span>
+              </div>
+              <div className="legend">
+                <span>
+                  <i className="legend-line" />
+                  前置研发
+                </span>
+                <span>
+                  <i className="legend-folder" />
+                  折叠组
+                </span>
+                <span>
+                  <i className="legend-gold" />
+                  独立获取
+                </span>
+                <span>左上金色条纹：新载具</span>
+              </div>
+            </div>
           </nav>
           <section className="controls">
             <div className="utility-row">
@@ -777,14 +809,9 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
             </div>
           </section>
           <div className="mobile-tools-source">
-            <span>资料更新 · {P.checkedAt.slice(0, 10)}</span>
-            <a
-              href={`${P.sources[category].url}?v=t&t_c=${country}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              官方原树 ↗
-            </a>
+            <TreeDataVersion
+              payload={loadedCountry?.key === currentKey ? loadedCountry.value : null}
+            />
           </div>
           <button
             className="quiet-button mobile-tools-done"
@@ -799,37 +826,6 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
           </button>
         </div>
       </section>
-      <div className="tree-status">
-        <div>
-          <strong>
-            {P.countries[country] || "选择国家"} / {P.categories[category]}
-          </strong>
-          <span>
-            {tree
-              ? `${tree.counts.research} 辆常规研发 · ${tree.counts.special} 辆独立获取`
-              : !country
-                ? "选定国家后读取资料"
-                : countryEntry && loadedCountry?.key !== currentKey
-                  ? "正在读取该国全部资料"
-                  : "暂无官方研发树"}
-          </span>
-        </div>
-        <div className="legend">
-          <span>
-            <i className="legend-line" />
-            前置研发
-          </span>
-          <span>
-            <i className="legend-folder" />
-            折叠组
-          </span>
-          <span>
-            <i className="legend-gold" />
-            独立获取
-          </span>
-          <span>左上金色条纹：新载具</span>
-        </div>
-      </div>
       <main
         className="viewport tree-viewport"
         ref={viewport}
@@ -901,16 +897,9 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
               从上往下沿箭头研发；折叠组可以展开。AB / RB / SB
               切换后显示当前模式权重。配件与载具分别计价，出击队列和购物车本地保存。
             </p>
-            <span className="tree-source">
-              历史基础树 · {P.checkedAt.slice(0, 10)}
-              <a
-                href={`${P.sources[category].url}?v=t&t_c=${country}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                官方原树 ↗
-              </a>
-            </span>
+            <TreeDataVersion
+              payload={loadedCountry?.key === currentKey ? loadedCountry.value : null}
+            />
           </div>
           <div>
             <span>{tree?.edges.length || 0} 条分支连线</span>

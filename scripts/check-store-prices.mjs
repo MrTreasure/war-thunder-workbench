@@ -34,3 +34,10 @@ test("a USD-only response never becomes a CNY quote", () => {
   assert.equal(result.status, "unavailable");
   assert.equal(result.amountCents, null);
 });
+
+test("a listed preorder remains distinct from an immediately available pack", () => {
+  const result = parseStorePrice(render("16139", "Pre-order - MiG-29M2 Pack"), "16139");
+  assert.equal(result.amountCents, 58500);
+  assert.equal(result.availability, "preorder");
+  assert.equal(parseStorePrice(render("15940"), "15940").availability, undefined);
+});

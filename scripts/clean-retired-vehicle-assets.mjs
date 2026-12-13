@@ -3,8 +3,9 @@ import { readdir, unlink } from "node:fs/promises";
 import { resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 const countries = "(?:usa|germany|ussr|britain|japan|china|italy|france|sweden|israel)";
+// Retain prior country JS hashes for tabs opened before external-catalog releases.
 const dataModule = new RegExp(
-  `^(?:country-${countries}|vehicle-facts-${countries})\\.[a-f0-9]{16}(?:\\.[A-Za-z0-9_-]{8,})?\\.js$`,
+  `^(?:vehicle-facts-${countries})\\.[a-f0-9]{16}(?:\\.[A-Za-z0-9_-]{8,})?\\.js$`,
 );
 const oldCsv = new RegExp(
   `^country-${countries}-(?:core|modifications|rewards|performance|loadouts)\\.[a-f0-9]{16}\\.csv\\.gz$`,
@@ -31,10 +32,9 @@ export async function cleanRetiredVehicleAssets(root, dist) {
       (dataModule.test(segments[1]) || /^chunk\.[A-Za-z0-9_-]{8,}\.gz$/.test(segments[1]));
     const retiredCatalog =
       segments[0] === "preview-catalog" &&
-      ((segments.length === 3 &&
+      (segments.length === 3 &&
         segments[1] === "countries" &&
-        (dataModule.test(segments[2]) || oldCsv.test(segments[2]))) ||
-        (segments.length === 2 && /^manifest\.[a-f0-9]{16}\.js$/.test(segments[1])));
+        (dataModule.test(segments[2]) || oldCsv.test(segments[2])));
     if (!retiredAsset && !retiredCatalog) continue;
     await unlink(resolve(root, file));
     removed.push(path);

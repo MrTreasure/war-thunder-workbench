@@ -48,7 +48,8 @@
   font-synthesis: none;
   font-weight: 400;
 }
-.vehicle-card.wt-game-card.is-owned {
+/* Researched cards share owned surfaces; the spade remains purchased-only. */
+.vehicle-card.wt-game-card:is(.is-owned, .is-researched) {
   background: #25333bb2;
   border-color: #3e5159;
   border-top-color: #57767e;
@@ -58,7 +59,7 @@
   border-color: #3b2e19;
   border-top-color: #735728;
 }
-.vehicle-card.wt-game-card.is-premium.is-owned {
+.vehicle-card.wt-game-card.is-premium:is(.is-owned, .is-researched) {
   background: #2d250fb2;
   border-color: #5b471f;
   border-top-color: #7b591f;
@@ -69,14 +70,14 @@
   border-top-color: #4c6045;
   box-shadow: 0 1px 1px #050b103d;
 }
-.vehicle-card.wt-game-card.is-squadron.is-owned {
+.vehicle-card.wt-game-card.is-squadron:is(.is-owned, .is-researched) {
   background: #263a1cb2;
   border-color: #3e5c2c;
   border-top-color: #4b712f;
 }
 /* finesse · component: vehicle-tile · register=product
  * Unowned special state: premium-style matte plate in dark red; owned surfaces stay unchanged. */
-.vehicle-card.wt-game-card.is-special:not(.is-owned) {
+.vehicle-card.wt-game-card.is-special:not(.is-owned):not(.is-researched) {
   background: var(--wt-game-special-base);
   border-color: var(--wt-game-special-border);
   border-top-color: var(--wt-game-special-top);
@@ -140,6 +141,49 @@
   font-size: 21px;
   font-weight: 400;
   letter-spacing: -0.3px;
+}
+.vehicle-card.wt-game-card > .wt-game-card-bottom.has-research-progress {
+  left: 7px;
+}
+.wt-game-card-bottom.has-research-progress > .wt-game-card-cost {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: flex-end;
+  padding-bottom: 5px;
+}
+.wt-game-card-cost[data-research-active="true"] {
+  color: #ce9232;
+}
+.wt-game-card-cost > .wt-game-research-progress {
+  --wt-research-track: #433a2c;
+  --wt-research-fill: #ce9230;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  background: var(--wt-research-track);
+  color: var(--wt-research-fill);
+  pointer-events: none;
+}
+.wt-game-research-progress[data-research-active="false"] {
+  --wt-research-track: #404040;
+  --wt-research-fill: #616161;
+}
+.wt-game-research-progress::-webkit-progress-bar {
+  background: var(--wt-research-track);
+}
+.wt-game-research-progress::-webkit-progress-value {
+  background: var(--wt-research-fill);
+}
+.wt-game-research-progress::-moz-progress-bar {
+  background: var(--wt-research-fill);
 }
 .vehicle-card.wt-game-card .wt-game-currency {
   position: static;
@@ -311,24 +355,54 @@
   width: 65px;
   height: 8px;
   border-top: 3px solid var(--wt-game-top);
-  background: var(--wt-game-card);
+  border-top-color: inherit;
+  background: inherit;
   clip-path: polygon(0 0, 75% 0, 86% 70%, 100% 70%, 100% 100%, 0 100%);
 }
 .canvas .folder-toggle {
-  height: 25px;
+  height: var(--wt-folder-toggle-height);
   border-radius: 0;
   background: #11232cd9;
   border-color: #3c555f;
   color: #9ab6bc;
+  font-size: 12px;
+}
+.canvas .node.is-group > .wt-game-card:has(> .wt-game-pack-price) + .folder-toggle {
+  margin-top: var(--wt-folder-price-space);
+}
+.canvas .node.is-group:has(> .wt-game-card[data-kind="pack"]:not(.is-market):not(.is-tournament)) {
+  --wt-folder-connection-background: var(--wt-folder-pack-background);
+  --wt-folder-connection-border: var(--wt-folder-pack-border);
+}
+.canvas
+  .node.is-group:has(
+    > .wt-game-card[data-kind="pack"].is-owned:not(.is-market):not(.is-tournament)
+  ) {
+  --wt-folder-connection-background: var(--wt-folder-pack-owned-background);
+  --wt-folder-connection-border: var(--wt-folder-pack-owned-border);
+}
+.canvas
+  .node.is-group:has(> .wt-game-card[data-kind="pack"]:not(.is-market):not(.is-tournament))
+  > .folder-toggle,
+.canvas
+  .node.is-group:has(> .wt-game-card[data-kind="pack"]:not(.is-market):not(.is-tournament))
+  > .wt-tree-folder
+  .folder-members {
+  background: var(--wt-folder-connection-background);
+  border-color: var(--wt-folder-connection-border);
+  color: #eef0ea;
 }
 .canvas .folder-members {
-  padding: 18px 0 12px;
+  padding: var(--wt-folder-top-padding) 0 var(--wt-folder-bottom-padding);
   border: 0;
   border-radius: 0;
   background: #101b23ad;
 }
+.canvas .folder-members:has(> .folder-member:last-child > .wt-game-card > .wt-game-pack-price) {
+  padding-bottom: calc(var(--wt-folder-price-space) + var(--wt-folder-bottom-padding));
+}
 .canvas .folder-member {
-  margin-top: 30px;
+  margin-top: var(--wt-folder-member-gap);
 }
 .canvas .folder-member:first-child {
   margin-top: 0;
@@ -355,7 +429,7 @@
     box-shadow: 0 0 0 1px #91b2b72b;
     filter: brightness(1.12);
   }
-  .vehicle-card.wt-game-card.is-special:not(.is-owned):hover {
+  .vehicle-card.wt-game-card.is-special:not(.is-owned):not(.is-researched):hover {
     border-color: var(--wt-game-special-top);
   }
   .vehicle-card.wt-game-card.is-premium:hover {
@@ -467,15 +541,21 @@
   background: #251b2fdc;
   color: var(--wt-market-highlight, #d1c2db);
 }
-.vehicle-card.wt-game-card.is-market > .wt-game-pack-price small { color: #ad9cb8; }
-.vehicle-card.wt-game-card.is-market:focus-visible { outline-color: var(--wt-market-highlight, #d1c2db); }
+.vehicle-card.wt-game-card.is-market > .wt-game-pack-price small {
+  color: #ad9cb8;
+}
+.vehicle-card.wt-game-card.is-market:focus-visible {
+  outline-color: var(--wt-market-highlight, #d1c2db);
+}
 @media (hover: hover) {
-  .vehicle-card.wt-game-card.is-market:hover { border-color: #9c7bad; }
+  .vehicle-card.wt-game-card.is-market:hover {
+    border-color: #9c7bad;
+  }
 }
 
 /* Tournament awards use a separate matte champagne-gold plate. Market identity wins. */
 .vehicle-card.wt-game-card.is-tournament:not(.is-market),
-.vehicle-card.wt-game-card.is-tournament:not(.is-market):is(.is-premium,.is-special,.is-owned) {
+.vehicle-card.wt-game-card.is-tournament:not(.is-market):is(.is-premium, .is-special, .is-owned) {
   --wt-game-card: var(--wt-tournament-background, #272211c9);
   --wt-game-top: var(--wt-tournament-top, #bda060);
   background: var(--wt-tournament-background, #272211c9);
@@ -484,5 +564,7 @@
   box-shadow: 0 1px 1px #050b103d;
 }
 @media (hover: hover) {
-  .vehicle-card.wt-game-card.is-tournament:not(.is-market):hover { border-color: #bda060; }
+  .vehicle-card.wt-game-card.is-tournament:not(.is-market):hover {
+    border-color: #bda060;
+  }
 }

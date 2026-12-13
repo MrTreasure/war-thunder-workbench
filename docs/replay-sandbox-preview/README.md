@@ -45,6 +45,16 @@ Render 直读版从已知报文恢复侦测提示、单次开火、击伤／点�
 
 要更新 Render 浏览器解码器，先用 `node scripts/build-replay-browser-release.mjs <独立临时目录>` 生成五个哈希文件，再用 `WT_REPLAY_BROWSER_RELEASE_DIR=<该目录> pnpm run deploy:preview` 发布。WASM 对应的独立 AGPL 源码包链接在回放页；包中不含工作台、NAS 服务、原始录像、账号资料或凭据。后续普通 Render 预览继续沿用当前解码资源。正式站使用既有 assets.mrtreasure.cc/war-thunder/replay/v1 哈希资源，通过工作台独立回放路由接入。
 
+2026-12-08：普通 Render 构建默认复用与正式站同版、已发布在 Render 同源目录的浏览器解码资源，不依赖额外环境变量或修改 CSP。显式设置有效的 `VITE_WT_REPLAY_BROWSER_CATALOG` 时才切换 Render 内的候选目录；配置缺失不再退回旧的单场授权成品接口。登录、对局归属核验和预览隔离账本仍由请求来源决定，资源同版不改变结算环境。
+
+### 只更新回放地图目录
+
+`layout.crop === null` 与地图编辑器保持一致，表示展示全图，输出 `[0,0,1,1]`，不能据此跳过布局。缺少世界边界或底图的地图仍不生成可定位的回放布局。芬兰三点占领及其坐标投影已加入 `check:map-routes` 回归。
+
+使用 `node scripts/build-replay-map-catalog.mjs <带内容哈希的既有目录.js> <输出目录>` 从 canonical `data/ground-maps.json` 重建布局；脚本验证源目录文件名哈希、只解析固定 JSON 字面量，并保留原解码器、车辆、武器和图标。回执包含源数据、输入目录和输出目录的 SHA-256、字节数及实际读取时间。本次布局从239增至309。
+
+Render 候选更新 `src/replay-browser-release.mjs` 的 `previewReplayCatalog`。构建后把生成的候选 JS 放进 `dist/assets`，按资源先于 HTML 的流程发布并保留旧哈希。正式发布前须将同一候选镜像至既有 `assets.mrtreasure.cc/war-thunder/replay/v1/` 并核对哈希，再切换 `productionReplayCatalog`；预览不提前切换正式指针。纯地图更新不重编 WASM、不重发原始录像，也不改登录、昵称审核或结算规则。
+
 需要维护旧的单场成品路径时，设置 `WT_REPLAY_MAP_OPEN_EXPORT=1` 和经核实的 `WT_REPLAY_MAP_REVIEWED_AT`，生成权限 `0600` 的私有 `authorized-open/<ID>.json`；此目录不会进入预览发布清单，也不会自动授权任何账号。
 
 ## NAS 热力图数据

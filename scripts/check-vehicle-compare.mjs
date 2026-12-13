@@ -1,8 +1,11 @@
 /** Comparison-pool and sourced-value invariants; no network or browser. */
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import display from "../data/ground-combat-display.json" with { type: "json" };
 import { equipmentLabel, equipmentValue, equipmentParameter } from "../src/vehicle-equipment.ts";
 import {
+  mainGunFireArc,
+  groundFireArcRange,
   addComparedVehicle,
   comparedVehicleKey,
   removeComparedVehicles,
@@ -289,4 +292,41 @@ assert.equal(supportedLoadoutWeapons({ ...loadout, status: "parse_failed" }).len
 assert.equal(supportedLoadoutWeapons(undefined).length, 0);
 console.log(
   "Vehicle comparison verified: branch/cap/identity, direct deletion, baseline switching, spaded values, penetration angles, equipment, supported weapons and weapon-role metric alignment.",
+);
+
+// Main-cannon selection must never substitute an MG, secondary gun or modification.
+const arcRecords = JSON.parse(
+  await readFile(new URL("../data/vehicle-details.json", import.meta.url), "utf8"),
+).vehicles;
+const ztzArcs = arcRecords.cn_ztz_99a.groundFireArcs;
+const arcUnit = { groundFireArcs: ztzArcs };
+const arcSnapshot = JSON.stringify(arcUnit);
+const mainArc = mainGunFireArc(arcUnit);
+assert.equal(mainArc.trigger, "gunner0");
+assert.equal(groundFireArcRange(mainArc.limits.yaw), "-180° ~ 180°");
+assert.equal(groundFireArcRange(mainArc.limits.pitch), "-5° ~ 13°");
+assert.equal(mainArc.limitsTable.length, 5, "Hiding sectors must preserve the source data");
+assert.equal(groundFireArcRange([0, 0]), "0° ~ 0°");
+assert.equal(groundFireArcRange(null), null);
+assert.equal(groundFireArcRange([NaN, 13]), null);
+assert.equal(mainGunFireArc({}), undefined);
+for (const patch of [
+  { status: "not_provided" },
+  { baseStatus: "not_provided" },
+  { weapons: ztzArcs.weapons.filter((weapon) => weapon.trigger !== "gunner0") },
+  { weapons: [{ ...mainArc, isDummy: true }] },
+  { weapons: [{ ...mainArc, weaponPath: "gamedata/weapons/test_user_machinegun.blk" }] },
+  { weapons: [mainArc, { ...mainArc, limits: { yaw: [0, 0], pitch: [0, 0] } }] },
+])
+  assert.equal(mainGunFireArc({ groundFireArcs: { ...ztzArcs, ...patch } }), undefined);
+const leeArc = mainGunFireArc({ groundFireArcs: arcRecords.us_m3_lee.groundFireArcs });
+assert.equal(leeArc.triggerGroup, "primary");
+assert.match(
+  leeArc.weaponPath,
+  /37mm_M5/,
+  "Use the source primary role rather than the larger secondary gun",
+);
+assert.equal(JSON.stringify(arcUnit), arcSnapshot, "Comparison preserves the sourced snapshot");
+console.log(
+  "Main-cannon firing arcs verified: source roles, base configuration, missing data, ambiguous mounts and explicit zero limits.",
 );

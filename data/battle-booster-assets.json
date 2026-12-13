@@ -1,0 +1,1117 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-04",
+  "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/char.vromfs.bin_u/config/items.blkx",
+  "iconSource": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/aces.vromfs.bin_u/config/gui.blkx",
+  "icons": {
+    "personal": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/items_booster_shape1.png",
+      "bytes": 55371,
+      "sha256": "efbdf10bdd26e204c046b44239f787eebdbda3bcb35509caefa912ac71151050"
+    },
+    "team": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/items_booster_shape2.png",
+      "bytes": 46202,
+      "sha256": "e433173b75746e24a02817c8bb07087d3d76e27a756ef969e8b6d5f26ea5694d"
+    },
+    "rp": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/items_booster_rp.png",
+      "bytes": 9814,
+      "sha256": "5d631edf7ca0c4a8487e9fd1b120caaa8026fbe10410d70e08b34b9eca16ff6c"
+    },
+    "sl": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/items_booster_wp.png",
+      "bytes": 7936,
+      "sha256": "f415a17a357d4c8485b3c0e8b9b2cf90a033eb282bd14ab6d8bb2d2ab969a426"
+    },
+    "both": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/items_booster_wp_rp.png",
+      "bytes": 20088,
+      "sha256": "762f8f77f62c3a7b4ded479d601f53936accb873fb0ac9ccdbf94a45b71fe259"
+    }
+  },
+  "boosters": {
+    "booster_tl_s1_basic": {
+      "rpPercent": 100,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_pub_wp_22": {
+      "rpPercent": 0,
+      "slPercent": 22,
+      "personal": false
+    },
+    "booster_shop_pub_wp_10": {
+      "rpPercent": 0,
+      "slPercent": 10,
+      "personal": false
+    },
+    "booster_shop_pub_rp_10": {
+      "rpPercent": 10,
+      "slPercent": 0,
+      "personal": false
+    },
+    "booster_shop_pub_rp_30": {
+      "rpPercent": 30,
+      "slPercent": 0,
+      "personal": false
+    },
+    "booster_shop_wp_900_1mp": {
+      "rpPercent": 0,
+      "slPercent": 900,
+      "personal": true
+    },
+    "booster_shop_rp_900_1mp": {
+      "rpPercent": 900,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_800_1mp": {
+      "rpPercent": 0,
+      "slPercent": 800,
+      "personal": true
+    },
+    "booster_shop_rp_800_1mp": {
+      "rpPercent": 800,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_700_1mp": {
+      "rpPercent": 0,
+      "slPercent": 700,
+      "personal": true
+    },
+    "booster_shop_rp_700_1mp": {
+      "rpPercent": 700,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_600_1mp": {
+      "rpPercent": 0,
+      "slPercent": 600,
+      "personal": true
+    },
+    "booster_shop_rp_600_1mp": {
+      "rpPercent": 600,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_300_1mp": {
+      "rpPercent": 0,
+      "slPercent": 300,
+      "personal": true
+    },
+    "booster_shop_rp_300_1mp": {
+      "rpPercent": 300,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_90_1mp": {
+      "rpPercent": 0,
+      "slPercent": 90,
+      "personal": true
+    },
+    "booster_shop_rp_90_1mp": {
+      "rpPercent": 90,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_60_1mp": {
+      "rpPercent": 0,
+      "slPercent": 60,
+      "personal": true
+    },
+    "booster_shop_rp_60_1mp": {
+      "rpPercent": 60,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_30_1mp": {
+      "rpPercent": 0,
+      "slPercent": 30,
+      "personal": true
+    },
+    "booster_shop_rp_30_1mp": {
+      "rpPercent": 30,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_rp_25_1mp": {
+      "rpPercent": 25,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_rp_20_1mp": {
+      "rpPercent": 20,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_rp_180_2mp": {
+      "rpPercent": 180,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_rp_150_2mp": {
+      "rpPercent": 150,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_500_10mp": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    },
+    "booster_shop_rp_500_10mp": {
+      "rpPercent": 500,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_400_10mp": {
+      "rpPercent": 0,
+      "slPercent": 400,
+      "personal": true
+    },
+    "booster_shop_rp_400_10mp": {
+      "rpPercent": 400,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_300_10mp": {
+      "rpPercent": 0,
+      "slPercent": 300,
+      "personal": true
+    },
+    "booster_shop_rp_300_10mp": {
+      "rpPercent": 300,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_250_10mp": {
+      "rpPercent": 0,
+      "slPercent": 250,
+      "personal": true
+    },
+    "booster_shop_rp_250_10mp": {
+      "rpPercent": 250,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_200_10mp": {
+      "rpPercent": 0,
+      "slPercent": 200,
+      "personal": true
+    },
+    "booster_shop_rp_200_10mp": {
+      "rpPercent": 200,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_200_1mp": {
+      "rpPercent": 0,
+      "slPercent": 200,
+      "personal": true
+    },
+    "booster_shop_rp_200_1mp": {
+      "rpPercent": 200,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_200_5mp": {
+      "rpPercent": 0,
+      "slPercent": 200,
+      "personal": true
+    },
+    "booster_rp_200_5mp": {
+      "rpPercent": 200,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_150_1mp": {
+      "rpPercent": 0,
+      "slPercent": 150,
+      "personal": true
+    },
+    "booster_shop_rp_150_1mp": {
+      "rpPercent": 150,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_150_10mp": {
+      "rpPercent": 0,
+      "slPercent": 150,
+      "personal": true
+    },
+    "booster_shop_rp_150_10mp": {
+      "rpPercent": 150,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_150_3mp": {
+      "rpPercent": 0,
+      "slPercent": 150,
+      "personal": true
+    },
+    "booster_rp_150_3mp": {
+      "rpPercent": 150,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_150_5mp": {
+      "rpPercent": 0,
+      "slPercent": 150,
+      "personal": true
+    },
+    "booster_rp_150_5mp": {
+      "rpPercent": 150,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_100_10mp": {
+      "rpPercent": 0,
+      "slPercent": 100,
+      "personal": true
+    },
+    "booster_shop_rp_100_10mp": {
+      "rpPercent": 100,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_rp_100_3mp": {
+      "rpPercent": 100,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_100_5mp": {
+      "rpPercent": 0,
+      "slPercent": 100,
+      "personal": true
+    },
+    "booster_shop_rp_100_5mp": {
+      "rpPercent": 100,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_rp_77_7mp": {
+      "rpPercent": 77,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_event_wt_wp_75_1mp": {
+      "rpPercent": 0,
+      "slPercent": 75,
+      "personal": true
+    },
+    "booster_event_wt_rp_75_1mp": {
+      "rpPercent": 75,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_event_wt_wp_75_3mp": {
+      "rpPercent": 0,
+      "slPercent": 75,
+      "personal": true
+    },
+    "booster_event_wt_rp_75_3mp": {
+      "rpPercent": 75,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_event_wt_wp_75_5mp": {
+      "rpPercent": 0,
+      "slPercent": 75,
+      "personal": true
+    },
+    "booster_event_wt_rp_75_5mp": {
+      "rpPercent": 75,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wt_wp_50_10mp": {
+      "rpPercent": 0,
+      "slPercent": 50,
+      "personal": true
+    },
+    "booster_shop_wt_rp_50_10mp": {
+      "rpPercent": 50,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_50_30mp": {
+      "rpPercent": 0,
+      "slPercent": 50,
+      "personal": true
+    },
+    "booster_shop_rp_50_30mp": {
+      "rpPercent": 50,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_rp_50_5mp": {
+      "rpPercent": 50,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_50_10mp": {
+      "rpPercent": 0,
+      "slPercent": 50,
+      "personal": true
+    },
+    "booster_shop_rp_50_10mp": {
+      "rpPercent": 50,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_30_10mp": {
+      "rpPercent": 0,
+      "slPercent": 30,
+      "personal": true
+    },
+    "booster_shop_rp_30_10mp": {
+      "rpPercent": 30,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wt_wp_25_10mp": {
+      "rpPercent": 0,
+      "slPercent": 25,
+      "personal": true
+    },
+    "booster_shop_wt_rp_25_10mp": {
+      "rpPercent": 25,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_10_10mp": {
+      "rpPercent": 0,
+      "slPercent": 10,
+      "personal": true
+    },
+    "booster_shop_rp_10_10mp": {
+      "rpPercent": 10,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_75_10mp": {
+      "rpPercent": 0,
+      "slPercent": 75,
+      "personal": true
+    },
+    "booster_shop_rp_75_10mp": {
+      "rpPercent": 75,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_40_10mp": {
+      "rpPercent": 0,
+      "slPercent": 40,
+      "personal": true
+    },
+    "booster_shop_rp_40_10mp": {
+      "rpPercent": 40,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_15_10mp": {
+      "rpPercent": 0,
+      "slPercent": 15,
+      "personal": true
+    },
+    "booster_shop_rp_15_10mp": {
+      "rpPercent": 15,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_shop_wp_113_1mp": {
+      "rpPercent": 0,
+      "slPercent": 113,
+      "personal": true
+    },
+    "booster_shop_rp_113_1mp": {
+      "rpPercent": 113,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_pub_wp_10": {
+      "rpPercent": 0,
+      "slPercent": 10,
+      "personal": false
+    },
+    "booster_pub_rp_10": {
+      "rpPercent": 10,
+      "slPercent": 0,
+      "personal": false
+    },
+    "booster_pub_wp_15_pk": {
+      "rpPercent": 0,
+      "slPercent": 15,
+      "personal": false
+    },
+    "booster_pub_rp_15_pk": {
+      "rpPercent": 15,
+      "slPercent": 0,
+      "personal": false
+    },
+    "booster_pub_wp_15_gk": {
+      "rpPercent": 0,
+      "slPercent": 15,
+      "personal": false
+    },
+    "booster_pub_rp_15_gk": {
+      "rpPercent": 15,
+      "slPercent": 0,
+      "personal": false
+    },
+    "booster_pub_wp_15_assist": {
+      "rpPercent": 0,
+      "slPercent": 15,
+      "personal": false
+    },
+    "booster_pub_rp_15_assist": {
+      "rpPercent": 15,
+      "slPercent": 0,
+      "personal": false
+    },
+    "booster_wp_900_1mp": {
+      "rpPercent": 0,
+      "slPercent": 900,
+      "personal": true
+    },
+    "booster_rp_900_1mp": {
+      "rpPercent": 900,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_700_1mp": {
+      "rpPercent": 0,
+      "slPercent": 700,
+      "personal": true
+    },
+    "booster_rp_700_1mp": {
+      "rpPercent": 700,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_600_1mp": {
+      "rpPercent": 0,
+      "slPercent": 600,
+      "personal": true
+    },
+    "booster_rp_600_1mp": {
+      "rpPercent": 600,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_500_1mp": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    },
+    "booster_rp_500_1mp": {
+      "rpPercent": 500,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_400_1mp": {
+      "rpPercent": 0,
+      "slPercent": 400,
+      "personal": true
+    },
+    "booster_rp_400_1mp": {
+      "rpPercent": 400,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_300_1mp": {
+      "rpPercent": 0,
+      "slPercent": 300,
+      "personal": true
+    },
+    "booster_rp_300_1mp": {
+      "rpPercent": 300,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_300_3mp": {
+      "rpPercent": 0,
+      "slPercent": 300,
+      "personal": true
+    },
+    "booster_rp_300_3mp": {
+      "rpPercent": 300,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_300_5mp": {
+      "rpPercent": 0,
+      "slPercent": 300,
+      "personal": true
+    },
+    "booster_rp_300_5mp": {
+      "rpPercent": 300,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_200_1mp": {
+      "rpPercent": 0,
+      "slPercent": 200,
+      "personal": true
+    },
+    "booster_rp_200_1mp": {
+      "rpPercent": 200,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_200_3mp": {
+      "rpPercent": 0,
+      "slPercent": 200,
+      "personal": true
+    },
+    "booster_rp_200_3mp": {
+      "rpPercent": 200,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_150_1mp": {
+      "rpPercent": 0,
+      "slPercent": 150,
+      "personal": true
+    },
+    "booster_rp_150_1mp": {
+      "rpPercent": 150,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_100_1mp": {
+      "rpPercent": 0,
+      "slPercent": 100,
+      "personal": true
+    },
+    "booster_rp_100_1mp": {
+      "rpPercent": 100,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_100_3mp": {
+      "rpPercent": 0,
+      "slPercent": 100,
+      "personal": true
+    },
+    "booster_rp_100_3mp": {
+      "rpPercent": 100,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_75_1mp": {
+      "rpPercent": 0,
+      "slPercent": 75,
+      "personal": true
+    },
+    "booster_rp_75_1mp": {
+      "rpPercent": 75,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_75_10mp": {
+      "rpPercent": 0,
+      "slPercent": 75,
+      "personal": true
+    },
+    "booster_rp_75_10mp": {
+      "rpPercent": 75,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_50_1mp": {
+      "rpPercent": 0,
+      "slPercent": 50,
+      "personal": true
+    },
+    "booster_rp_50_1mp": {
+      "rpPercent": 50,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_50_3mp": {
+      "rpPercent": 0,
+      "slPercent": 50,
+      "personal": true
+    },
+    "booster_rp_50_3mp": {
+      "rpPercent": 50,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_50_5mp": {
+      "rpPercent": 0,
+      "slPercent": 50,
+      "personal": true
+    },
+    "booster_rp_50_5mp": {
+      "rpPercent": 50,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_75_2mp": {
+      "rpPercent": 0,
+      "slPercent": 75,
+      "personal": true
+    },
+    "booster_rp_75_2mp": {
+      "rpPercent": 75,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_75_3mp": {
+      "rpPercent": 0,
+      "slPercent": 75,
+      "personal": true
+    },
+    "booster_rp_75_3mp": {
+      "rpPercent": 75,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_75_5mp": {
+      "rpPercent": 0,
+      "slPercent": 75,
+      "personal": true
+    },
+    "booster_rp_75_5mp": {
+      "rpPercent": 75,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_30_5mp": {
+      "rpPercent": 0,
+      "slPercent": 30,
+      "personal": true
+    },
+    "booster_rp_30_5mp": {
+      "rpPercent": 30,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_15_10mp": {
+      "rpPercent": 0,
+      "slPercent": 15,
+      "personal": true
+    },
+    "booster_rp_15_10mp": {
+      "rpPercent": 15,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_30_3mp": {
+      "rpPercent": 0,
+      "slPercent": 30,
+      "personal": true
+    },
+    "booster_rp_30_3mp": {
+      "rpPercent": 30,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_30_10mp": {
+      "rpPercent": 0,
+      "slPercent": 30,
+      "personal": true
+    },
+    "booster_rp_30_10mp": {
+      "rpPercent": 30,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_20_5mp": {
+      "rpPercent": 0,
+      "slPercent": 20,
+      "personal": true
+    },
+    "booster_rp_20_5mp": {
+      "rpPercent": 20,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_20_10mp": {
+      "rpPercent": 0,
+      "slPercent": 20,
+      "personal": true
+    },
+    "booster_rp_20_10mp": {
+      "rpPercent": 20,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_10_10mp": {
+      "rpPercent": 0,
+      "slPercent": 10,
+      "personal": true
+    },
+    "booster_rp_10_10mp": {
+      "rpPercent": 10,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_10_20mp": {
+      "rpPercent": 0,
+      "slPercent": 10,
+      "personal": true
+    },
+    "booster_rp_10_20mp": {
+      "rpPercent": 10,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_15_20mp": {
+      "rpPercent": 0,
+      "slPercent": 15,
+      "personal": true
+    },
+    "booster_rp_15_20mp": {
+      "rpPercent": 15,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_rp_50_10mp": {
+      "rpPercent": 50,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_50_10mp": {
+      "rpPercent": 0,
+      "slPercent": 50,
+      "personal": true
+    },
+    "booster_wp_500_6pk": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    },
+    "booster_rp_500_6pk": {
+      "rpPercent": 500,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_300_6pk": {
+      "rpPercent": 0,
+      "slPercent": 300,
+      "personal": true
+    },
+    "booster_rp_300_6pk": {
+      "rpPercent": 300,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_200_6pk": {
+      "rpPercent": 0,
+      "slPercent": 200,
+      "personal": true
+    },
+    "booster_rp_200_6pk": {
+      "rpPercent": 200,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_150_6pk": {
+      "rpPercent": 0,
+      "slPercent": 150,
+      "personal": true
+    },
+    "booster_rp_150_6pk": {
+      "rpPercent": 150,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_75_12pk": {
+      "rpPercent": 0,
+      "slPercent": 75,
+      "personal": true
+    },
+    "booster_rp_75_12pk": {
+      "rpPercent": 75,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_30_30pk": {
+      "rpPercent": 0,
+      "slPercent": 30,
+      "personal": true
+    },
+    "booster_rp_30_30pk": {
+      "rpPercent": 30,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_15_60pk": {
+      "rpPercent": 0,
+      "slPercent": 15,
+      "personal": true
+    },
+    "booster_rp_15_60pk": {
+      "rpPercent": 15,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_30_60pk": {
+      "rpPercent": 0,
+      "slPercent": 30,
+      "personal": true
+    },
+    "booster_rp_30_60pk": {
+      "rpPercent": 30,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_10_120pk": {
+      "rpPercent": 0,
+      "slPercent": 10,
+      "personal": true
+    },
+    "booster_rp_10_120pk": {
+      "rpPercent": 10,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_15_120pk": {
+      "rpPercent": 0,
+      "slPercent": 15,
+      "personal": true
+    },
+    "booster_rp_15_120pk": {
+      "rpPercent": 15,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_500_12gk": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    },
+    "booster_rp_500_12gk": {
+      "rpPercent": 500,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_300_12gk": {
+      "rpPercent": 0,
+      "slPercent": 300,
+      "personal": true
+    },
+    "booster_rp_300_12gk": {
+      "rpPercent": 300,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_200_12gk": {
+      "rpPercent": 0,
+      "slPercent": 200,
+      "personal": true
+    },
+    "booster_rp_200_12gk": {
+      "rpPercent": 200,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_150_12gk": {
+      "rpPercent": 0,
+      "slPercent": 150,
+      "personal": true
+    },
+    "booster_rp_150_12gk": {
+      "rpPercent": 150,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_75_24gk": {
+      "rpPercent": 0,
+      "slPercent": 75,
+      "personal": true
+    },
+    "booster_rp_75_24gk": {
+      "rpPercent": 75,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_30_60gk": {
+      "rpPercent": 0,
+      "slPercent": 30,
+      "personal": true
+    },
+    "booster_rp_30_60gk": {
+      "rpPercent": 30,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_15_120gk": {
+      "rpPercent": 0,
+      "slPercent": 15,
+      "personal": true
+    },
+    "booster_rp_15_120gk": {
+      "rpPercent": 15,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_30_120gk": {
+      "rpPercent": 0,
+      "slPercent": 30,
+      "personal": true
+    },
+    "booster_rp_30_120gk": {
+      "rpPercent": 30,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_10_240gk": {
+      "rpPercent": 0,
+      "slPercent": 10,
+      "personal": true
+    },
+    "booster_rp_10_240gk": {
+      "rpPercent": 10,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_wp_15_240gk": {
+      "rpPercent": 0,
+      "slPercent": 15,
+      "personal": true
+    },
+    "booster_rp_15_240gk": {
+      "rpPercent": 15,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_pub_wp_500_spentinsessiontime_3min_1mp": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": false
+    },
+    "booster_wp_500_spentinsessiontime_3min_1mp": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    },
+    "booster_wp_500_spentinsessiontime_3min_2mp": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    },
+    "booster_wp_500_spentinsessiontime_3min_3mp": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    },
+    "booster_wp_500_spentinsessiontime_3min_10mp": {
+      "rpPercent": 0,
+      "slPercent": 300,
+      "personal": true
+    },
+    "booster_pub_rp_500_spentinsessiontime_3min_1mp": {
+      "rpPercent": 500,
+      "slPercent": 0,
+      "personal": false
+    },
+    "booster_rp_500_spentinsessiontime_3min_1mp": {
+      "rpPercent": 500,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_rp_500_spentinsessiontime_3min_2mp": {
+      "rpPercent": 500,
+      "slPercent": 0,
+      "personal": true
+    },
+    "booster_rp_500_spentinsessiontime_3min_3mp": {
+      "rpPercent": 500,
+      "slPercent": 0,
+      "personal": true
+    },
+    "test_item_not_limited": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    },
+    "test_item_limit_personal_total": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    },
+    "test_item_limit_global": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    },
+    "test_item_limit_personal_at_time": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    },
+    "test_item_limit_all": {
+      "rpPercent": 0,
+      "slPercent": 500,
+      "personal": true
+    }
+  },
+  "glyphs": {
+    "0": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_num_0.png",
+      "bytes": 3101,
+      "sha256": "1a58e27f2d0f938d2313fa01cddf18a294459e96f0ab57ef0ebd221092e435ab"
+    },
+    "1": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_num_1.png",
+      "bytes": 1784,
+      "sha256": "955e7263777a91340f43131491bc4693373de3feafbfae7ba7c8d5ac476466de"
+    },
+    "2": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_num_2.png",
+      "bytes": 3227,
+      "sha256": "1184c1aaade200a145eadfcd111fc7dbc60f8306280cac18a3e526bfd22449cf"
+    },
+    "3": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_num_3.png",
+      "bytes": 3166,
+      "sha256": "4d4d7f862f666b237e66d211861e5379716b5137a63c1b095b55c3c095835767"
+    },
+    "4": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_num_4.png",
+      "bytes": 2531,
+      "sha256": "1c7c58b23893ee15531ca7cda65d0b56ffe9e73817b1a4dd7f93260b2226b98a"
+    },
+    "5": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_num_5.png",
+      "bytes": 3253,
+      "sha256": "fe5cf1def82503ad0b6a1a21a641f8479996a96746dfad5b76a0ee8d6c53f727"
+    },
+    "6": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_num_6.png",
+      "bytes": 3290,
+      "sha256": "e4b3133816c9a9b86c0ff8854d391cb50ac7657cd513fd63828e57badf55352d"
+    },
+    "7": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_num_7.png",
+      "bytes": 2524,
+      "sha256": "e05bc80044177cd3cd90da526521f14b4ee2c51dafbfbd8da7b3993bbd6574a7"
+    },
+    "8": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_num_8.png",
+      "bytes": 3317,
+      "sha256": "ef0a8a43e3f1a9f8cb3ce2c6939d407b080335e397ab31848c8c68c7b24e1b56"
+    },
+    "9": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_num_9.png",
+      "bytes": 3290,
+      "sha256": "acb586e2fc3920de56e235d96ca52fb9c01281b94f426060008d12481381e299"
+    },
+    "+": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_plus.png",
+      "bytes": 1966,
+      "sha256": "76b4bb855d1861bbada1fad036b5813b4465fbe563e16de13359df3f7b20cd3e"
+    },
+    "%": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/atlases.vromfs.bin_u/gameuiskin/item_percent.png",
+      "bytes": 4220,
+      "sha256": "e75b5eb03093462dfb4eb6626dc25b5e58c67aae372fba2c75439d0b99ac2f4e"
+    }
+  }
+}

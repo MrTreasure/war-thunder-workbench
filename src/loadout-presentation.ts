@@ -1,4 +1,5 @@
 import presentation from "../data/loadout-presentation.json" with { type: "json" };
+import localization from "../data/loadout-localization.json" with { type: "json" };
 
 export const loadoutRanks = presentation.ranks;
 type TranslateTerm = (source: string) => string;
@@ -10,8 +11,26 @@ const termPattern = new RegExp(
   `\\b(?:${terms.map(([source]) => escape(source)).join("|")})\\b`,
   "gi",
 );
+const localizedTermPattern = new RegExp(
+  [...new Set(terms.map(([, value]) => value))]
+    .sort((a, b) => b.length - a.length)
+    .map(escape)
+    .join("|"),
+  "g",
+);
 /** Display only: match source terms once, never translate already-rendered text again. */
 export function loadoutWeaponName(original: string, translate: TranslateTerm = unchangedTerm) {
+  const count = original.match(/^\s*\d+\s*×\s*/)?.[0] || "";
+  const key = original
+    .slice(count.length)
+    .normalize("NFKC")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+  const name = (localization.names as Record<string, { names: { "zh-CN": string } }>)[key]?.names[
+    "zh-CN"
+  ];
+  if (name) return count + translate(name).replace(localizedTermPattern, translate);
   return original.replace(termPattern, (term) =>
     translate(termTranslations.get(term.toLowerCase()) ?? term),
   );

@@ -19,3 +19,9 @@
 .workbench-content .lineup-page {
   background-color: transparent;
 }
+.workbench-content .tree-status,
+.workbench-content .tool-panel > .control-row > .tree-status {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

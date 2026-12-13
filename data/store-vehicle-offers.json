@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "vehicles": {
+    "mig_29m2_egypt": {
+      "productId": "16139",
+      "store": "https://store.gaijin.net/story.php?id=16139",
+      "market": null,
+      "premium": true,
+      "reason": "官方商城预购礼包，载具将在下次重大更新后可用。",
+      "checkedAt": "2026-12-08T11:29:08.172912+00:00",
+      "sha256": "b3548b674bfe2c8da6e369ef1d4883d8e719b3f2cc6662f10cb3c015fd119b8c"
+    },
+    "mirage_2000_9ead_uae": {
+      "productId": "16113",
+      "store": "https://store.gaijin.net/story.php?id=16113",
+      "market": null,
+      "premium": true,
+      "reason": "官方商城预购礼包，载具将在下次重大更新后可用。",
+      "checkedAt": "2026-12-08T11:30:19.172009+00:00",
+      "sha256": "56605cfba80738fa12ec068b3962ac642bce48e5c3afab581bdf038d2d071949"
+    },
+    "f_4f_kws_lv_wtd61": {
+      "productId": "16112",
+      "store": "https://store.gaijin.net/story.php?id=16112",
+      "market": null,
+      "premium": true,
+      "reason": "官方商城预购礼包，载具将在下次重大更新后可用。",
+      "checkedAt": "2026-12-08T11:30:18.938989+00:00",
+      "sha256": "b28dcd5fe9969aabeff37a425b26eb675823617c8311df5938f5171faedbc826"
+    }
+  }
+}

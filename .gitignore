@@ -62,3 +62,24 @@ AGENT.md
 # Downloaded official replay archives and provenance stay private on the NAS.
 /artifacts/private-replay-archive/
 *.wrpl
+
+# Exclude worktree metadata and documentation images from QMuse source uploads.
+# Existing tracked documentation remains available in Git.
+/.git
+/docs/screenshots/
+/docs/readme-preview.png
+
+# Canonical catalog inputs are restored only by the data-maintenance workflow.
+/data/trees.json
+/data/research.json
+/data/purchases.json
+/data/localization.json
+/data/modifications.json
+/data/modification-presentation.json
+/data/modification-tiers.json
+/data/vehicle-details.json
+
+/src/generated/countries/
+/src/generated/country-modules.ts
+
+!src/generated/frontend-catalog.json

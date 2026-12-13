@@ -1,3 +1,4 @@
+import { useGaijin } from "./GaijinContext";
 import { PlayerDataAnalysis } from "./PlayerDataAnalysis";
 import { PlayerRecentMatches } from "./PlayerRecentMatches";
 import { PlayerAvatar as Avatar } from "./PlayerAvatar";
@@ -145,6 +146,7 @@ function VehicleRow({
   );
 }
 export function PlayerStats() {
+  const { allowed: gaijinAllowed } = useGaijin();
   const route = useSearch({ from: "/_workbench/stats" });
   const navigate = useNavigate({ from: "/stats" });
   const resumedQuery = useRef(false);
@@ -594,7 +596,10 @@ export function PlayerStats() {
             if (!c.signal.aborted) {
               loadProfile(p);
               if (!p.nicknameHidden && p.snapshotId && p.uid) {
-                void navigate({ search: { view: route.view, snapshot: p.snapshotId, uid: p.uid }, replace: true });
+                void navigate({
+                  search: { view: route.view, snapshot: p.snapshotId, uid: p.uid },
+                  replace: true,
+                });
               }
               await refreshSession();
             }
@@ -875,6 +880,11 @@ export function PlayerStats() {
             {accountInitializing ? "账号加载中…" : queryLoading ? "正在查询…" : "搜索玩家"}
           </span>
         </button>
+        {gaijinAllowed && (
+          <Link className="wt-record-battles-entry" to="/stats/battles">
+            最近对战
+          </Link>
+        )}
         {(profile || candidates.length > 0 || busy || route.player) && (
           <button type="button" className="wt-record-back" onClick={returnToSearch}>
             ← 返回战绩首页
@@ -951,7 +961,8 @@ export function PlayerStats() {
               <h2>
                 官方排行榜
                 <GameTip label="官方排行榜">
-                  按官方累计击毁数整理，点击后按已核验 UID 查询；缓存命中不扣红票，新查询按红票规则扣费。
+                  按官方累计击毁数整理，点击后按已核验 UID
+                  查询；缓存命中不扣红票，新查询按红票规则扣费。
                   {board && (
                     <p>
                       榜单快照采集于 <RelativeTime value={board.fetchedAt} /> ·
@@ -1103,7 +1114,7 @@ export function PlayerStats() {
                     </>
                   ),
                 },
-                { value: "recent", label: "最近战绩" },
+                { value: "recent", label: "对战回放" },
                 { value: "analysis", label: "数据分析" },
               ]}
               onValueChange={changeTab}

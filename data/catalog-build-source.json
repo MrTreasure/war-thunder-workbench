@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "01a39977b0f026937cca8dedb3a983c45a3b89b1",
+  "sha256": "454fa29c51a20dda0dc67f9425108d56de11fc1d2301eb8a3afbfcf826d5958d",
+  "bytes": 6437771,
+  "path": "catalog-build/v1/catalog-build.454fa29c51a20dda.js",
+  "files": {
+    "trees.json": {
+      "bytes": 4635562,
+      "sha256": "ec643d297a419f67cec21fdd8d7515162b95a910acbaeb03d48080bd070f707e"
+    },
+    "research.json": {
+      "bytes": 483030,
+      "sha256": "9730f4a243244ca016bc6820158a3cec01ca1a4ad2198acf35802401a3e50043"
+    },
+    "purchases.json": {
+      "bytes": 121852,
+      "sha256": "044f014c15708f8d84b67772e93c0d38d0749c758f492b96b16bc01c9dd62e46"
+    },
+    "localization.json": {
+      "bytes": 2819260,
+      "sha256": "33ad6c82c4bce12c87438694e1aeff938843474cd39f340de7ee9c2ea263327b"
+    },
+    "modifications.json": {
+      "bytes": 4280214,
+      "sha256": "be21634578de6b49779f6b03c1c66e9347c883a328a4e65a0d91125d07057f72"
+    },
+    "modification-presentation.json": {
+      "bytes": 8931090,
+      "sha256": "3816f0e729881c0fed2f475604b1af86b62e84b0c5ab30b94ec37c41f17474b7"
+    },
+    "modification-tiers.json": {
+      "bytes": 1215405,
+      "sha256": "f44c5ac29c1d452f9355934c663dde5f84d9f90b62c7c776750607b2ebca8217"
+    },
+    "vehicle-details.json": {
+      "bytes": 48649865,
+      "sha256": "f525e12d147371e387454436e66befcbfbf31e01a5b9ef564be077944ebbfb6f"
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { supportedLoadoutWeapons, supportedWeaponGroups } from "./supported-load
 import { loadoutWeaponName } from "./loadout-presentation";
 import { GameTip } from "./components/GameTip";
 import { LoadoutWeaponDetails } from "./LoadoutWeaponDetails";
+import { loadoutRevision } from "./loadouts";
 
 export function SupportedLoadoutWeapons({
   unit,
@@ -72,7 +73,11 @@ export function SupportedLoadoutWeapons({
                               </>
                             }
                           >
-                            <LoadoutWeaponDetails option={weapon} />
+                            <LoadoutWeaponDetails
+                              option={weapon}
+                              vehicleId={unit.id}
+                              sourceHash={data ? loadoutRevision(data) : ""}
+                            />
                           </GameTip>
                         </li>
                       ))}

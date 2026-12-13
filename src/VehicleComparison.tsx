@@ -19,6 +19,8 @@ import {
   comparedVehicleKey,
   comparisonMetricRows,
   groundShells,
+  mainGunFireArc,
+  groundFireArcRange,
   shellPenetration,
   spadedValue,
 } from "./vehicle-compare";
@@ -125,6 +127,7 @@ export function VehicleComparison({
       available.find((item) => item.key === choices[comparedVehicleKey(entry)]) || available[0]
     );
   });
+  const mainGuns = entries.map((entry) => mainGunFireArc(entry.unit));
   function removeEntry(key: string) {
     onRemove(new Set([key]));
     setChoices((old) => Object.fromEntries(Object.entries(old).filter(([value]) => value !== key)));
@@ -141,18 +144,18 @@ export function VehicleComparison({
     <Modal
       className="wt-vehicle-compare-modal"
       style={{
-        width: `min(${entries.length ? 170 + entries.length * 300 : 640}px, calc(100vw - 24px))`,
+        width: `min(${entries.length ? Math.max(760, 170 + entries.length * 300) : 760}px, calc(100vw - 24px))`,
       }}
-      title="载具对比"
-      subtitle="完全体数据 · 可切换基准 · 最多 5 辆"
-      close={close}
-    >
-      <div className="wt-vehicle-compare-body">
-        <div className="wt-vehicle-compare-toolbar">
-          <div>
-            <strong>{category ? catalog.categories[category] : "尚未选择载具"}</strong>
-            <span>{entries.length} / 5 辆</span>
-          </div>
+      title={
+        <span className="wt-vehicle-compare-heading">
+          <span>载具对比</span>
+          <small>
+            {category ? catalog.categories[category] : "尚未选择载具"} · {entries.length}/5
+          </small>
+        </span>
+      }
+      headerActions={
+        <div className="wt-vehicle-compare-controls">
           <GameTabs
             id="vehicle-compare-mode"
             label="载具对比数据模式"
@@ -163,35 +166,25 @@ export function VehicleComparison({
               { value: "rb", label: "历史 RB" },
             ]}
           />
+          {!!entries.length && !!purposes.length && (
+            <GameSelect
+              aria-label="比较用途"
+              value={purpose?.id || ""}
+              onValueChange={setPurposeId}
+            >
+              <option value="">全部指标</option>
+              {purposes.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </GameSelect>
+          )}
         </div>
-        {!!entries.length && !!purposes.length && (
-          <section className="wt-purpose-panel" aria-label="按用途比较载具">
-            <label>
-              比较用途
-              <GameSelect value={purpose?.id || ""} onValueChange={setPurposeId}>
-                <option value="">全部指标</option>
-                {purposes.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.label}
-                  </option>
-                ))}
-              </GameSelect>
-            </label>
-            {purpose && (
-              <>
-                <p>{purpose.note} 相关指标已移至性能表前列。</p>
-                <div className="wt-purpose-summaries">
-                  {entries.map((entry, index) => (
-                    <article key={comparedVehicleKey(entry)}>
-                      <strong>{entry.unit.name}</strong>
-                      <p>{vehiclePurposeSummary(focusedRows, index, mode)}</p>
-                    </article>
-                  ))}
-                </div>
-              </>
-            )}
-          </section>
-        )}
+      }
+      close={close}
+    >
+      <div className="wt-vehicle-compare-body">
         {entries.length ? (
           <>
             <div
@@ -199,6 +192,20 @@ export function VehicleComparison({
               tabIndex={0}
               aria-label="载具数据对比，可横向滚动"
             >
+              {purpose && (
+                <details className="wt-vehicle-compare-purpose">
+                  <summary>{purpose.label} · 比较摘要</summary>
+                  <p>{purpose.note} 相关指标已移至性能表前列。</p>
+                  <div className="wt-purpose-summaries">
+                    {entries.map((entry, index) => (
+                      <article key={comparedVehicleKey(entry)}>
+                        <strong>{entry.unit.name}</strong>
+                        <p>{vehiclePurposeSummary(focusedRows, index, mode)}</p>
+                      </article>
+                    ))}
+                  </div>
+                </details>
+              )}
               <table
                 className="wt-vehicle-compare-table"
                 style={{ minWidth: 148 + entries.length * 300, width: 148 + entries.length * 300 }}
@@ -329,6 +336,19 @@ export function VehicleComparison({
                   )}
                   {category === "ground" && (
                     <>
+                      {section("主炮射界")}
+                      <ComparisonRow
+                        label="水平射界"
+                        values={mainGuns.map((weapon) => groundFireArcRange(weapon?.limits.yaw))}
+                        notes={mainGuns.map((weapon) => (weapon ? null : "主炮射界未提供"))}
+                      />
+                      <ComparisonRow
+                        label="俯仰射界"
+                        values={mainGuns.map((weapon) => groundFireArcRange(weapon?.limits.pitch))}
+                        notes={mainGuns.map((weapon) =>
+                          weapon ? "主炮节点角度，实际范围可能随炮塔朝向变化" : null,
+                        )}
+                      />
                       {section("装甲与防护")}
                       <ComparisonRow
                         label="装甲类型"

@@ -17,7 +17,9 @@ const { homeWatchPage, homeWatchActiveSale } = await import(
   "data:text/javascript;base64," + Buffer.from(code).toString("base64")
 );
 assert.deepEqual(homeWatchPage(0, 99), { page: 1, pages: 1, offset: 0 });
-assert.deepEqual(homeWatchPage(9, 3), { page: 3, pages: 3, offset: 8 });
+assert.deepEqual(homeWatchPage(9, 3), { page: 1, pages: 1, offset: 0 });
+assert.deepEqual(homeWatchPage(15, 3), { page: 2, pages: 2, offset: 9 });
+assert.deepEqual(homeWatchPage(6, 1), { page: 1, pages: 1, offset: 0 });
 assert.deepEqual(homeWatchPage(3, 3), { page: 1, pages: 1, offset: 0 });
 const vehicle = { id: "fixture", country: "usa", category: "aviation", channel: "ge" };
 const now = Date.parse("2026-11-09T12:00:00Z");

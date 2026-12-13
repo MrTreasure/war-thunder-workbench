@@ -1,5 +1,4 @@
 import { canUseCountryWorker, createCountryDecoder } from "./country-resource-decoder";
-import { countryModules } from "./generated/country-modules";
 import { readCatalogAsset, parseDataTransport } from "./remote-catalog";
 import type { DataFile } from "./data-loader";
 import { decodeCountryResource } from "./country-csv-decode";
@@ -25,9 +24,7 @@ export async function loadCountryResource(entry: DataFile): Promise<unknown> {
       throw Error("国家JS资源校验失败");
     csv = parseDataTransport(transport);
   } else {
-    const load = countryModules[entry.key];
-    if (!load) throw Error("国家资料模块不存在");
-    csv = (await load()).default;
+    throw Error("国家资料缺少已发布的资源版本");
   }
   if (typeof csv !== "string") throw Error("国家CSV封装无效");
   return decode(csv, entry);

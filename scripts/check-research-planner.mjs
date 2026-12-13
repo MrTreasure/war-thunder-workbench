@@ -4,6 +4,58 @@ import { researchRankGroups } from "../src/research-ranks.ts";
 import { refreshWorkspaceDocuments } from "../src/workspace-documents.ts";
 import { visibleCountryTrees } from "../src/owned-only-vehicles.ts";
 import hiddenCatalog from "../data/owned-only-vehicles.json" with { type: "json" };
+import { researchPrice, parseRate, quoteCents } from "../src/quotes.ts";
+import { catalogVersion } from "../src/catalog-version.ts";
+
+const oldSource = { version: "2.62.0.9", commit: "a".repeat(40) };
+const currentSource = { version: "2.62.0.25", commit: "b".repeat(40) };
+const preview = (source) => ({
+  unit: {
+    provenance: {
+      version: source.version,
+      source: `https://github.com/gszabi99/War-Thunder-Datamine/blob/${source.commit}/version`,
+    },
+  },
+});
+assert.equal(catalogVersion(null), null);
+assert.equal(catalogVersion({}), null, "Never label unknown data with the UI build version");
+assert.deepEqual(
+  catalogVersion({ datamine: oldSource }),
+  oldSource,
+  "Cached snapshots retain their release",
+);
+assert.equal(
+  catalogVersion({ previewVehicles: [preview(oldSource), preview(currentSource)] }),
+  null,
+  "Legacy per-vehicle provenance cannot supply the catalog version",
+);
+assert.deepEqual(catalogVersion({ datamine: currentSource }), currentSource);
+assert.deepEqual(
+  catalogVersion({ datamine: oldSource, previewVehicles: [preview(currentSource)] }),
+  oldSource,
+  "Explicit snapshot metadata takes priority over individual previews",
+);
+assert.equal(
+  catalogVersion({ previewVehicles: [preview({ version: "unknown", commit: "a".repeat(40) })] }),
+  null,
+);
+assert.equal(catalogVersion({ datamine: { ...currentSource, version: "unknown" } }), null);
+assert.equal(catalogVersion({ datamine: { ...currentSource, commit: "short" } }), null);
+
+for (const category of ["ground", "ships", "boats", "aviation", "helicopters"]) {
+  const price = category === "aviation" || category === "helicopters" ? "2" : "3";
+  assert.equal(researchPrice(category), price);
+  assert.equal(researchPrice(category, "  "), price);
+  for (const saved of ["0", "1.25", "8"]) {
+    assert.equal(researchPrice(category, saved), saved, "Preserve explicit local/cloud rates");
+  }
+  assert.equal(
+    quoteCents([{ rp: 12500, rateCents: parseRate(researchPrice(category)) }]),
+    price === "3" ? 375 : 250,
+    "Default quotes use cents per 10,000 RP without float accumulation",
+  );
+}
+assert.equal(researchPrice("unknown"), "");
 
 const planKey = "wt-planner-v1:ground:ussr";
 const browserA = [{ key: planKey, value: { target: "old-target" }, revision: 1 }];
@@ -149,3 +201,18 @@ assert.equal(
 console.log(
   "Research ranks verified: remaining RP subtotals, unknown costs, stable snapshots, pack/GE ownership, alias deduplication and rank gates.",
 );
+
+const starterTree = structuredClone(tree);
+starterTree.ranks[0].research[0].members[0].rp = 0;
+const starterPlan = calculate(starterTree, { target: "target", gates: { I: 1 } });
+assert.deepEqual(starterPlan.errors, []);
+assert.deepEqual(
+  starterPlan.rows.map((row) => row.unit.id),
+  ["target"],
+);
+assert.equal(starterPlan.total, 1000);
+assert.equal(calculate(starterTree, { target: "extra1" }).total, 100);
+const { remainingResearchPoints } = await import("../src/vehicle-research-display.ts");
+assert.equal(remainingResearchPoints(0, null), 0);
+assert.equal(remainingResearchPoints(0, undefined), 0);
+assert.equal(remainingResearchPoints(null, null), undefined);

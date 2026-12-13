@@ -44,7 +44,14 @@ export function parseStorePrice(html, productId, knownIdentity) {
   const amountCents = cnyCents((current || panel).textContent);
   const regularAmountCents = old ? cnyCents(old.textContent) : amountCents;
   if (regularAmountCents < amountCents) throw Error("Discount exceeds regular price");
-  return { title, currency: "CNY", amountCents, regularAmountCents, status: "priced" };
+  return {
+    title,
+    currency: "CNY",
+    amountCents,
+    regularAmountCents,
+    status: "priced",
+    ...(/pre[- ]order|预购|预订|預購/iu.test(title) ? { availability: "preorder" } : {}),
+  };
 }
 
 async function refresh() {
@@ -55,6 +62,9 @@ async function refresh() {
     },
   });
   const purchases = JSON.parse(await readFile(resolve(root, "data/purchases.json"), "utf8"));
+  const offers = JSON.parse(
+    await readFile(resolve(root, "data/store-vehicle-offers.json"), "utf8"),
+  );
   const path = resolve(root, "data/store-prices.json");
   let data = { schemaVersion: 1, products: {} };
   try {
@@ -64,7 +74,7 @@ async function refresh() {
   }
   const purchaseIds = [
     ...new Set(
-      Object.values(purchases)
+      Object.values({ ...purchases, ...offers.vehicles })
         .filter((p) => p.store)
         .map((p) => new URL(p.store).searchParams.get("id")),
     ),

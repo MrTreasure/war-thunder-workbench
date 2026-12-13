@@ -161,3 +161,34 @@ export function shellPenetration(
         (point) => point.distanceM === distanceM && point.angleDeg === Number(angle),
       )?.mm ?? null);
 }
+
+/** Select only a source-identified main cannon in the base configuration. */
+export function mainGunFireArc(unit: Vehicle) {
+  const arcs = unit.groundFireArcs;
+  if (arcs?.status !== "available" || arcs.baseStatus !== "available") return undefined;
+  const cannons = arcs.weapons.filter(
+    (weapon) => !weapon.isDummy && /_cannon(?:_[^/]*)?\.blk$/i.test(weapon.weaponPath || ""),
+  );
+  const primary = cannons.filter((weapon) => weapon.triggerGroup === "primary");
+  const candidates = primary.length
+    ? primary
+    : cannons.filter((weapon) => weapon.trigger === "gunner0" && weapon.triggerGroup === null);
+  const first = candidates[0];
+  // Multiple mounts with different limits cannot be collapsed into one cannon's range.
+  return first &&
+    candidates.every(
+      (weapon) =>
+        JSON.stringify(weapon.limits) === JSON.stringify(first.limits) &&
+        JSON.stringify(weapon.limitsTable) === JSON.stringify(first.limitsTable) &&
+        weapon.turret.head === first.turret.head &&
+        weapon.turret.gun === first.turret.gun,
+    )
+    ? first
+    : undefined;
+}
+
+export function groundFireArcRange(limits: [number, number] | null | undefined) {
+  return limits?.length === 2 && limits.every(Number.isFinite)
+    ? `${limits[0]}° ~ ${limits[1]}°`
+    : null;
+}

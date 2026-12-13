@@ -1190,6 +1190,45 @@
       "finalUrl": "https://store.gaijin.net/story.php?title=F%2F-18D-Pack",
       "checkedAt": "2026-11-26T16:10:16.840Z",
       "sha256": "1c2f186d86d8208b6d6cfca8cdfb98ccf2478cdb8b40cc4e8db8d7dabfe27c09"
+    },
+    "16112": {
+      "productId": "16112",
+      "title": "Pre-order - F-4F KWS LV WTD 61 Pack",
+      "currency": "CNY",
+      "amountCents": 58500,
+      "regularAmountCents": 58500,
+      "status": "priced",
+      "availability": "preorder",
+      "source": "https://store.gaijin.net/story.php?id=16112&skin_lang=zh",
+      "finalUrl": "https://store.gaijin.net/story.php?title=Pre-order_F-4F-KWS-LV-WTD-61-Pack",
+      "checkedAt": "2026-12-08T11:30:18.938989+00:00",
+      "sha256": "b28dcd5fe9969aabeff37a425b26eb675823617c8311df5938f5171faedbc826"
+    },
+    "16113": {
+      "productId": "16113",
+      "title": "Pre-order - Mirage 2000-9EAD Pack",
+      "currency": "CNY",
+      "amountCents": 58500,
+      "regularAmountCents": 58500,
+      "status": "priced",
+      "availability": "preorder",
+      "source": "https://store.gaijin.net/story.php?id=16113&skin_lang=zh",
+      "finalUrl": "https://store.gaijin.net/story.php?title=Pre-order_Mirage-2000-9EAD-Pack",
+      "checkedAt": "2026-12-08T11:30:19.172009+00:00",
+      "sha256": "56605cfba80738fa12ec068b3962ac642bce48e5c3afab581bdf038d2d071949"
+    },
+    "16139": {
+      "productId": "16139",
+      "title": "预购 - MiG-29M2 包",
+      "currency": "CNY",
+      "amountCents": 58500,
+      "regularAmountCents": 58500,
+      "status": "priced",
+      "availability": "preorder",
+      "source": "https://store.gaijin.net/story.php?id=16139&skin_lang=zh",
+      "finalUrl": "https://store.gaijin.net/story.php?title=Pre-order_MiG-29M2-Pack",
+      "checkedAt": "2026-12-08T11:29:08.172912+00:00",
+      "sha256": "b3548b674bfe2c8da6e369ef1d4883d8e719b3f2cc6662f10cb3c015fd119b8c"
     }
   }
 }

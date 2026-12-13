@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { communityRequest } from "./lineup-community-api";
 import { GameTag, type GameTagTone } from "./components/GameTag";
 import { GameButton } from "./components/GameButton";
-import { GameSelect } from "./components/GameSelect";
 import { TagSelector, type TagChoice } from "./components/TagSelector";
 import { useTagCatalog, tagLabel } from "./game-tag-catalog";
 import { useGameTagAccess } from "./game-tag-access";
@@ -56,7 +55,7 @@ function VehicleTagDialog({
     try {
       const result = await communityRequest<VehicleTagPage>(
         `vehicles/${encodeURIComponent(vehicleId)}/tags`,
-        { tag: value[0], version: page.currentVersion, requestId: requestId.current },
+        { tag: value[0], requestId: requestId.current },
       );
       applied(result);
       close();
@@ -69,21 +68,29 @@ function VehicleTagDialog({
   return (
     <Modal
       title="为载具打标"
-      subtitle={page.versions.find((version) => version.id === page.currentVersion)?.label}
       className="wt-vehicle-tag-dialog"
       close={() => {
         if (!busy) close();
       }}
     >
       <div className="wt-vehicle-tag-dialog-body">
-        <p className="calc-note">选择一个文案和样式。同一载具可重复打标。{quota.pointCost === 0 ? "打标不扣红票。" : <>每次消耗 <RedTicketAmount value={quota.pointCost} />。</>}</p>
+        <p className="calc-note">
+          选择一个文案和样式。同一载具可重复打标。
+          {quota.pointCost === 0 ? (
+            "打标不扣红票。"
+          ) : (
+            <>
+              每次消耗 <RedTicketAmount value={quota.pointCost} />。
+            </>
+          )}
+        </p>
         <p>
-          可用红票 <RedTicketAmount value={credits?.enabled ? credits.remaining ?? "不限" : 0} />
+          可用红票 <RedTicketAmount value={credits?.enabled ? (credits.remaining ?? "不限") : 0} />
         </p>
         <details className="calc-note">
           <summary>红票与展示规则</summary>
           <p>
-            红票为本站查询权益，不可在游戏内使用。同文案累计次数；普通样式采用最后一次，材质样式采用最高档。标签按游戏大版本分别统计。
+            红票为本站查询权益，不可在游戏内使用。同文案跨版本累计次数；普通样式采用最后一次，材质样式采用最高档。
           </p>
         </details>
         {quota.preview && <p className="calc-note">预览红票独立记录，不影响正式账号余额。</p>}
@@ -144,13 +151,11 @@ export function VehicleTags({
   const account = useWorkbenchAccount();
   const tagCatalog = useTagCatalog("vehicle");
   const [page, setPage] = useState<VehicleTagPage | null>(null);
-  const [version, setVersion] = useState("");
   const [revision, setRevision] = useState(0);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    setVersion("");
     setPage(null);
     setOpen(false);
   }, [vehicleId]);
@@ -160,7 +165,7 @@ export function VehicleTags({
     setError("");
     setOpen(false);
     void communityRequest<VehicleTagPage>(
-      `vehicles/${encodeURIComponent(vehicleId)}/tags${version ? `?version=${encodeURIComponent(version)}` : ""}`,
+      `vehicles/${encodeURIComponent(vehicleId)}/tags`,
       undefined,
       abort.signal,
     )
@@ -177,37 +182,18 @@ export function VehicleTags({
         if (!abort.signal.aborted) setLoading(false);
       });
     return () => abort.abort();
-  }, [vehicleId, version, revision, account.session?.user?.id, account.identityVersion]);
+  }, [vehicleId, revision, account.session?.user?.id, account.identityVersion]);
   const current = page?.vehicleId === vehicleId ? page : null;
   useEffect(() => {
-    if (!loading && (!current || current.version === current.currentVersion))
-      onResolved?.(current?.tags.length || 0);
+    if (!loading) onResolved?.(current?.tags.length || 0);
   }, [loading, current, onResolved]);
   return (
     <section className="wt-vehicle-tags" aria-label="载具标签">
       <div className="wt-detail-section-heading">
-        <h3>载具标签</h3>
-        {current && (
-          <GameSelect
-            value={current.version}
-            renderValue={() =>
-              current.versions.find((item) => item.id === current.version)?.label || current.version
-            }
-            aria-label="标签游戏版本"
-            onValueChange={(value) => setVersion(String(value))}
-          >
-            {current.versions.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-                {item.id === current.currentVersion ? " · 当前版本" : ""}
-              </option>
-            ))}
-          </GameSelect>
-        )}
         <GameButton
           tone="battle"
           title={!account.session?.user ? "登录后可为载具打标" : undefined}
-          disabled={loading || !current || current.version !== current.currentVersion}
+          disabled={loading || !current}
           onClick={() => {
             if (!account.session?.user) {
               void account.login();

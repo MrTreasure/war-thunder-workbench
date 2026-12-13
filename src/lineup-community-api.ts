@@ -50,7 +50,13 @@ export async function communityRequest<T>(
 ): Promise<T> {
   // Currency acceptance uses an explicit isolated channel; ordinary catalog
   // previews keep their existing community database.
-  const namespace = import.meta.env.VITE_WT_GOLD_PREVIEW === "1" ? "gold-preview/lineup-community" : "lineup-community";
+  const tagPreview =
+    import.meta.env.VITE_WT_VEHICLE_TAGS_PREVIEW === "1" &&
+    /^vehicles\/[^/]+\/tags(?:\?|$)/.test(path);
+  const namespace =
+    import.meta.env.VITE_WT_GOLD_PREVIEW === "1" || tagPreview
+      ? "gold-preview/lineup-community"
+      : "lineup-community";
   const response = await fetch(`${settings.apiBaseUrl}/${namespace}/${path}`, {
     method: body === undefined ? "GET" : "POST",
     headers: statsHeaders(),
@@ -61,8 +67,7 @@ export async function communityRequest<T>(
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const value = await response.json().catch(() => null);
-  if (value?.code === "DUPLICATE_LINEUP" && !response.ok)
-    throw new Error("已经有重复队列了。");
+  if (value?.code === "DUPLICATE_LINEUP" && !response.ok) throw new Error("已经有重复队列了。");
   if (!response.ok) throw new Error(value?.message || "队列大厅暂时无法连接，请稍后重试。");
   return value as T;
 }
