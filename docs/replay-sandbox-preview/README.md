@@ -43,7 +43,7 @@ Render 的受限分段清单只返回经核验的同局官方 CDN 地址，不�
 
 Render 直读版从已知报文恢复侦测提示、单次开火、击伤／点燃、严重损伤及原生连杀奖励。炮线仅在唯一关联开火及击毁或击伤、且位置与时差可核对时估算；弹头沿轨迹指向飞行方向，弹种未知时用通用炮弹形状，不推断具体弹种。它不是实测弹道，不推断未命中的瞄准目标。占领颜色只在有完成占领奖励、地面载具位置可靠且能唯一对应很近的点位时更新，不能还原争夺进度。旧直读缓存会重建一次，之后仍只保存审核后的压缩结果。
 
-要更新 Render 浏览器解码器，先用 `node scripts/build-replay-browser-release.mjs <独立临时目录>` 生成五个哈希文件，再用 `WT_REPLAY_BROWSER_RELEASE_DIR=<该目录> pnpm run deploy:preview` 发布。WASM 对应的独立 AGPL 源码包链接在回放页；包中不含工作台、NAS 服务、原始录像、账号资料或凭据。后续普通 Render 预览继续沿用当前解码资源。两个正式站仍不启用此发布路径。
+要更新 Render 浏览器解码器，先用 `node scripts/build-replay-browser-release.mjs <独立临时目录>` 生成五个哈希文件，再用 `WT_REPLAY_BROWSER_RELEASE_DIR=<该目录> pnpm run deploy:preview` 发布。WASM 对应的独立 AGPL 源码包链接在回放页；包中不含工作台、NAS 服务、原始录像、账号资料或凭据。后续普通 Render 预览继续沿用当前解码资源。正式站使用既有 assets.mrtreasure.cc/war-thunder/replay/v1 哈希资源，通过工作台独立回放路由接入。
 
 需要维护旧的单场成品路径时，设置 `WT_REPLAY_MAP_OPEN_EXPORT=1` 和经核实的 `WT_REPLAY_MAP_REVIEWED_AT`，生成权限 `0600` 的私有 `authorized-open/<ID>.json`；此目录不会进入预览发布清单，也不会自动授权任何账号。
 

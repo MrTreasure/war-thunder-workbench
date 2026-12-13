@@ -27,3 +27,10 @@ test("accepts a known localized SKU only for the verified product title", () => 
     /different product/,
   );
 });
+
+test("a USD-only response never becomes a CNY quote", () => {
+  const html = render("15948").replace("585 CN&yen;", "$79.99");
+  const result = parseStorePrice(html, "15940", { title, cartItemId: "15948" });
+  assert.equal(result.status, "unavailable");
+  assert.equal(result.amountCents, null);
+});

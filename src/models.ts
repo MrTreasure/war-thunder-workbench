@@ -159,7 +159,18 @@ export interface PackPrice {
 }
 export interface Vehicle {
   datamineRewards?: import("./datamine-reward-values.mjs").DatamineRewards;
-  provenance?: { source: string; sourceLabel: string; version: string; checkedAt: string; announcement: string };
+  dataminePreview?: {
+    releaseDate: string | null;
+    hiddenInGame: boolean;
+    silverCost: number | null;
+  };
+  provenance?: {
+    source: string;
+    sourceLabel: string;
+    version: string;
+    checkedAt: string;
+    announcement: string;
+  };
   wikiDetails?: WikiVehicleDetails;
   id: string;
   name: string;
@@ -352,7 +363,7 @@ export interface CatalogIndex extends Omit<Catalog, "trees"> {
 }
 export interface CountryPayload {
   ownedOnlyVehicles?: import("./owned-only-vehicles").OwnedOnlyEntry[];
-  previewVehicles?: (import("./owned-only-vehicles").OwnedOnlyEntry & { hiddenInGame?: boolean })[];
+  previewVehicles?: import("./datamine-vehicle-preview").DataminePreviewVehicle[];
   schemaVersion: 2;
   country: string;
   checkedAt: string;

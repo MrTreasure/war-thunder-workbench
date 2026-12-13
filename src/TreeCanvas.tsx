@@ -8,6 +8,7 @@ import type { CSSProperties } from "react";
 import type { Catalog, Mode, Tree, TreeNode, Vehicle } from "./models";
 
 import { VehicleTile } from "./VehicleTile";
+import { vehicleRelease } from "./vehicle-release";
 import { matchesVehicleFilter } from "./vehicle-labels";
 export { modes, rating, rpText } from "./vehicle-labels";
 const at = (left: number, top: number, width?: number, height?: number): CSSProperties => ({
@@ -236,6 +237,7 @@ export function TreeCanvas({
             >
               <VehicleTile
                 unit={node.members[0]}
+                newVehicle={node.members.some((unit) => vehicleRelease(unit.id).isNew)}
                 owned={ownedVehicleIds?.has(node.members[0].id)}
                 {...{ catalog, mode }}
                 selected={node.members[0].id === selected}

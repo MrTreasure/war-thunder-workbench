@@ -105,6 +105,8 @@ async function refresh() {
           throw Error("Missing store content");
         const previous = data.products[id];
         const price = parseStorePrice(html, id, previous);
+        if (previous?.status === "priced" && price.status !== "priced")
+          throw Error("CNY quote unavailable; previous verified price and timestamp retained");
         const identity = previous?.cartItemId
           ? { cartItemId: previous.cartItemId, identityBasis: previous.identityBasis }
           : {};

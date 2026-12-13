@@ -49,5 +49,23 @@
       "checkedAt": "2026-10-24",
       "basis": "The official slot thumbnail returns 404; use the verified official image of this exact tournament vehicle."
     }
+  },
+  "vehicleImageFallback": {
+    "imageUrl": "https://static.encyclopedia.warthunder.com/images/image_in_progress.png",
+    "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/image_in_progress.png",
+    "provenance": {
+      "large": {
+        "url": "https://static.encyclopedia.warthunder.com/images/image_in_progress.png",
+        "sha256": "c193872763bf1e065b49e633eca0f939215ee82bf5a9def3812ccd27c26fea64",
+        "bytes": 86417,
+        "checkedAt": "2026-12-05T12:51:17.798645+00:00"
+      },
+      "thumbnail": {
+        "url": "https://static.encyclopedia.warthunder.com/slots/image_in_progress.png",
+        "sha256": "d9fb14aa3192a7f078d35e457f1dfc0e24c80531d1a0a627ecea3938a2106cc7",
+        "bytes": 7145,
+        "checkedAt": "2026-12-05T12:51:17.798645+00:00"
+      }
+    }
   }
 }

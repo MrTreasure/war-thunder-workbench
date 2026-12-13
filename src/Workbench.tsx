@@ -20,6 +20,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { CartItem, Catalog, CatalogIndex, DataManifest, CountryPayload, Mode } from "./models";
 import { TreeCanvas, treeLayout, modes } from "./TreeCanvas";
+import { withDatamineVehicles } from "./datamine-vehicle-preview";
 import { useTreePinch } from "./use-tree-pinch";
 import { TREE_MIN_ZOOM, TREE_MAX_ZOOM, fitTreeZoom, stepTreeZoom } from "./tree-pinch";
 import { indexTree } from "./planner";
@@ -125,7 +126,9 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
           Object.fromEntries(
             Object.keys(bootstrap.countries).map((nation) => [
               nation,
-              nation === country ? visibleTrees?.[kind] ?? null : null,
+              nation === country
+                ? withDatamineVehicles(visibleTrees?.[kind] ?? null, loadedCountry?.value.previewVehicles, kind)
+                : null,
             ]),
           ),
         ]),
@@ -824,6 +827,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
             <i className="legend-gold" />
             独立获取
           </span>
+          <span>左上金色条纹：新载具</span>
         </div>
       </div>
       <main
@@ -898,7 +902,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
               切换后显示当前模式权重。配件与载具分别计价，出击队列和购物车本地保存。
             </p>
             <span className="tree-source">
-              官方 Wiki · {P.checkedAt.slice(0, 10)}
+              历史基础树 · {P.checkedAt.slice(0, 10)}
               <a
                 href={`${P.sources[category].url}?v=t&t_c=${country}`}
                 target="_blank"
@@ -909,7 +913,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
             </span>
           </div>
           <div>
-            <span>{tree?.edges.length || 0} 条官方分支连线</span>
+            <span>{tree?.edges.length || 0} 条分支连线</span>
             {selected && <button onClick={() => setSelected(null)}>清除路线高亮</button>}
             <span>
               {loadedCountry?.key === currentKey

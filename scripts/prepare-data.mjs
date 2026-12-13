@@ -45,6 +45,7 @@ const ownedOnly = await json("owned-only-vehicles.json");
 const datamineRewards = await json("datamine-rewards.json");
 validateDatamineRewards(datamineRewards);
 for (const { unit } of ownedOnly.vehicles) attachDatamineRewards(unit, datamineRewards);
+const dataminePreview = await json("datamine-vehicle-preview.json");
 const localized = (value, proof) => {
   value.nameEn = value.name;
   value.nameZhCN = proof?.nameZhCN || null;
@@ -317,6 +318,7 @@ for (const country of Object.keys(catalog.countries)) {
     ownedOnlyVehicles: ownedOnly.vehicles.filter((entry) => entry.country === country),
     modifications: units,
     lineupCodes: lineupCodebook.countries[country],
+    previewVehicles: dataminePreview.vehicles.filter((entry) => entry.country === country),
   };
   manifest.countries[country] = await emit(country, payload);
 }
