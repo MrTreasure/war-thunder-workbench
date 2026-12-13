@@ -41,13 +41,9 @@ const lineup = await json("lineup-rules.json");
 const lineupCodebook = await json("lineup-codebook.json");
 const storePrices = await json("store-prices.json");
 const vehicleDetails = await json("vehicle-details.json");
-const ownedOnly = await json("owned-only-vehicles.json");
 const datamineRewards = await json("datamine-rewards.json");
 validateDatamineRewards(datamineRewards);
-for (const { unit } of ownedOnly.vehicles) attachDatamineRewards(unit, datamineRewards);
 const dataminePreview = await json("datamine-vehicle-preview.json");
-const datamineRewards = await json("datamine-rewards.json");
-validateDatamineRewards(datamineRewards);
 function applyGroundFireArcs(unit) {
   const row = vehicleDetails.vehicles[unit.id]?.groundFireArcs;
   if (row) unit.groundFireArcs = row;
@@ -162,7 +158,6 @@ for (const [category, values] of Object.entries(catalog.trees))
             delete details.groundFireArcs;
             if (Object.keys(details).length) unit.wikiDetails = details;
           }
-          attachDatamineRewards(unit, datamineRewards);
           unit.imageUrl =
             settings.vehicleMediaOverrides?.[unit.id]?.imageUrl ||
             settings.vehicleImageTemplate.replace("{id}", encodeURIComponent(unit.id));
@@ -358,7 +353,6 @@ for (const country of Object.keys(catalog.countries)) {
       commit: dataminePreview.commit,
     },
     trees: nationTrees,
-    ownedOnlyVehicles: ownedOnly.vehicles.filter((entry) => entry.country === country),
     modifications: units,
     lineupCodes: lineupCodebook.countries[country],
     previewVehicles: dataminePreview.vehicles.filter(

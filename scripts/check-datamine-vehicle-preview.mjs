@@ -10,6 +10,7 @@ const catalog = await read("generated/catalog.json");
 const storeOffers = await read("store-vehicle-offers.json");
 const storePrices = await read("store-prices.json");
 const vehicleDetails = await read("vehicle-details.json");
+const rewards = await read("datamine-rewards.json");
 for (const country of Object.keys(catalog.countries)) {
   const payload = await read(`generated/countries/country-${country}.json`);
   const expected = preview.vehicles.filter((entry) => entry.country === country && !entry.removedFromGame);
@@ -24,8 +25,15 @@ for (const country of Object.keys(catalog.countries)) {
     const arcs = vehicleDetails.vehicles[entry.unit.id]?.groundFireArcs;
     if (arcs) enriched.unit.groundFireArcs = arcs;
     assert.deepEqual(actual.unit.groundFireArcs, enriched.unit.groundFireArcs);
+    const { datamineRewards, ...baseUnit } = actual.unit;
+    const reward = rewards.vehicles[entry.unit.id];
+    assert.equal(datamineRewards.commit, rewards.commit);
+    assert.equal(datamineRewards.sourceId, reward.sourceId);
+    assert.deepEqual(datamineRewards.rp, reward.rp);
+    assert.deepEqual(datamineRewards.sl, reward.sl);
+    assert.deepEqual(datamineRewards.sources, rewards.sources);
     if (!offer) {
-      assert.deepEqual(actual, enriched);
+      assert.deepEqual({ ...actual, unit: baseUnit }, enriched);
       continue;
     }
     assert.deepEqual(
@@ -51,16 +59,26 @@ assert(preview.vehicles.length > 0, "verified preview registry must not be empty
 for (const { country, category, unit } of preview.vehicles) {
   assert(Object.hasOwn(catalog.countries, country));
   assert(Object.hasOwn(catalog.categories, category));
+  let proof = unit.provenance;
+  if (!proof) {
+    const normalization = preview.datamineNormalization.latest;
+    assert.equal(unit.datamineConfig.commit, normalization.commit);
+    assert.equal(unit.datamineConfig.version, normalization.version);
+    const source = normalization.sourceEvidence["char.vromfs.bin_u/config/wpcost.blkx"];
+    assert.match(source.sha256, /^[a-f0-9]{64}$/);
+    assert(source.bytes > 0);
+    proof = { source: source.source, version: unit.datamineConfig.version };
+  }
   assert.match(
-    unit.provenance.source,
-    /^https:\/\/github\.com\/gszabi99\/War-Thunder-Datamine\/blob\/[a-f0-9]{40}\//,
+    proof.source,
+    /^https:\/\/(?:github\.com\/gszabi99\/War-Thunder-Datamine\/blob|raw\.githubusercontent\.com\/gszabi99\/War-Thunder-Datamine)\/[a-f0-9]{40}\//,
   );
-  assert.match(unit.provenance.version, /^\d+\.\d+\.\d+\.\d+$/);
+  assert.match(proof.version, /^\d+\.\d+\.\d+\.\d+$/);
 }
 for (const source of Object.values(preview.sources)) {
   assert.match(
     source.source,
-    /^https:\/\/github\.com\/gszabi99\/War-Thunder-Datamine\/blob\/[a-f0-9]{40}\//,
+    /^https:\/\/(?:github\.com\/gszabi99\/War-Thunder-Datamine\/blob|raw\.githubusercontent\.com\/gszabi99\/War-Thunder-Datamine)\/[a-f0-9]{40}\//,
   );
   assert.match(source.sha256, /^[a-f0-9]{64}$/);
   assert(source.bytes > 0);

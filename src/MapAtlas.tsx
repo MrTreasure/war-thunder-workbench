@@ -22,7 +22,12 @@ import { isRegisteredMapPreview } from "./map-preview-location";
 import type { GroundAtlas, GroundMap, MapSnapshot, MapRoute } from "./map-data-api";
 import { useMapCatalog, useMapRouteCoverage, useMapRoute } from "./map-data-store";
 import { availableRouteLayouts, routesForContext, selectedMapRoute } from "./map-route-selection";
-import { relatedMapGuides, featuredMapGuides, mapGuideSourceLabel, mapRouteSourceTitle } from "./map-related-guides";
+import {
+  relatedMapGuides,
+  featuredMapGuides,
+  mapGuideSourceLabel,
+  mapRouteSourceTitle,
+} from "./map-related-guides";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { statsHeaders } from "./player-stats-api";
 import type { StatsSession } from "./player-stats-api";
@@ -695,21 +700,63 @@ function GroundDetail({
         )}
       </div>
       <div className="ground-layer-checks">
-        <MapLayerMenu label="图层" layers={[
-          ...(marks.length ? [{ label: "点位", checked: points, toggle: () => setPoints(v => !v) }] : []),
-          { label: "布局范围", checked: cropped, toggle: () => { reset(); setCropped(v => !v); } },
-          ...(map.contourImage ? [{ label: "等高线", checked: contours, toggle: () => setContours(v => !v) }] : []),
-          ...(map.grid ? [{ label: "参考网格", checked: grid, toggle: () => setGrid(v => !v) }] : []),
-          ...(hasRouteAccess ? [{ label: "推荐走线", checked: recommendations, toggle: () => setRecommendations(v => !v) }] : []),
-          ...(heatmapAuthorization ? [{ label: "热力图", checked: showHeatmap, toggle: () => {
-            setHeatmapOwner(showHeatmap ? "" : heatmapAuthorization);
-            setHeatmapUrl(""); setHeatmapError(""); setHeatmapStatus(showHeatmap ? "off" : "loading");
-          } }] : []),
-          ...(showHeatmap && heatmapProjection.status === "mismatch" ? [{
-            label: confirmation?.mode === "datamine-bounds" ? "使用已核对的新范围" : "按新版本范围试叠",
-            checked: useNewProjection, toggle: () => setTrialProjection(!useNewProjection),
-          }] : []),
-        ]} />
+        <MapLayerMenu
+          label="图层"
+          layers={[
+            ...(marks.length
+              ? [{ label: "点位", checked: points, toggle: () => setPoints((v) => !v) }]
+              : []),
+            {
+              label: "布局范围",
+              checked: cropped,
+              toggle: () => {
+                reset();
+                setCropped((v) => !v);
+              },
+            },
+            ...(map.contourImage
+              ? [{ label: "等高线", checked: contours, toggle: () => setContours((v) => !v) }]
+              : []),
+            ...(map.grid
+              ? [{ label: "参考网格", checked: grid, toggle: () => setGrid((v) => !v) }]
+              : []),
+            ...(hasRouteAccess
+              ? [
+                  {
+                    label: "推荐走线",
+                    checked: recommendations,
+                    toggle: () => setRecommendations((v) => !v),
+                  },
+                ]
+              : []),
+            ...(heatmapAuthorization
+              ? [
+                  {
+                    label: "热力图",
+                    checked: showHeatmap,
+                    toggle: () => {
+                      setHeatmapOwner(showHeatmap ? "" : heatmapAuthorization);
+                      setHeatmapUrl("");
+                      setHeatmapError("");
+                      setHeatmapStatus(showHeatmap ? "off" : "loading");
+                    },
+                  },
+                ]
+              : []),
+            ...(showHeatmap && heatmapProjection.status === "mismatch"
+              ? [
+                  {
+                    label:
+                      confirmation?.mode === "datamine-bounds"
+                        ? "使用已核对的新范围"
+                        : "按新版本范围试叠",
+                    checked: useNewProjection,
+                    toggle: () => setTrialProjection(!useNewProjection),
+                  },
+                ]
+              : []),
+          ]}
+        />
         {hasRouteAccess && recommendations && routeStatus === "error" && (
           <button
             type="button"

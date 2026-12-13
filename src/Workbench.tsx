@@ -128,14 +128,20 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
             Object.keys(bootstrap.countries).map((nation) => [
               nation,
               nation === country
-                ? withDatamineVehicles(visibleTrees?.[kind] ?? null, loadedCountry?.value.previewVehicles, kind)
+                ? withDatamineVehicles(
+                    visibleTrees?.[kind] ?? null,
+                    loadedCountry?.value.previewVehicles?.filter(
+                      (entry) => !entry.hiddenInGame || ownedIds?.has(entry.unit.id),
+                    ),
+                    kind,
+                  )
                 : null,
             ]),
           ),
         ]),
       ),
     }),
-    [bootstrap, loadedCountry, currentKey, country, visibleTrees],
+    [bootstrap, loadedCountry, currentKey, country, visibleTrees, ownedIds],
   );
   useEffect(() => {
     if (
@@ -353,7 +359,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   }, [tree, expanded, autoZoom, page]);
   const indexed = useMemo(() => indexTree(tree), [tree]);
   const researchTree =
-    loadedCountry?.key === currentKey ? loadedCountry.complete.trees[category] ?? tree : tree;
+    loadedCountry?.key === currentKey ? (loadedCountry.complete.trees[category] ?? tree) : tree;
   const all =
     tree?.ranks
       .flatMap((rank) => [...rank.research, ...rank.special])

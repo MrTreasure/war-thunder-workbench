@@ -110,11 +110,11 @@ NAS 上按既有规则保留的私有录像归档，与浏览器缓存是两类�
 | `src/components/ReplayMapLink.tsx` | 官方录像 ID 检查及返回状态 |
 | `src/ReplayMapDetail.tsx` | 独立回放页生命周期、进度和结算确认 |
 | `src/replay-map-api.ts` | 协调分段清单、浏览器解码、昵称审核与地图准备 |
-| `docs/replay-sandbox-preview/browser-replay-client.mjs` | Worker 生命周期与进度通知 |
-| `docs/replay-sandbox-preview/browser-replay.worker.mjs` | 解码资源加载、本机解析与审核结果处理 |
-| `docs/replay-sandbox-preview/browser-parser.mjs` | 官方分段读取、WASM 调用及结果投影 |
-| `docs/replay-sandbox-preview/browser-replay-view.mjs` | 解码结果与地图布局匹配 |
-| `docs/replay-sandbox-preview/sandbox.mjs`、`model.mjs` | 播放交互、时间轴及回放展示模型 |
+| `src/runtime/replay/replay-client.implementation.mjs` | Worker 生命周期与进度通知 |
+| `src/runtime/replay/browser-replay.worker.mjs` | 解码资源加载、本机解析与审核结果处理 |
+| `src/runtime/replay/browser-parser.mjs` | 官方分段读取、WASM 调用及结果投影 |
+| `src/runtime/replay/replay-view.implementation.mjs` | 解码结果与地图布局匹配 |
+| `src/runtime/replay/replay-sandbox.implementation.mjs`、`replay-model.implementation.mjs` | 播放交互、时间轴及回放展示模型 |
 | `src/replay-result-cache.mjs`、`src/components/ReplayLocalStorage.tsx` | 账号隔离缓存及清理入口 |
 | `src/replay-browser-release.mjs` | 正式浏览器解码资源的版本引用 |
 
@@ -124,7 +124,7 @@ NAS 上按既有规则保留的私有录像归档，与浏览器缓存是两类�
 
 早期独立沙盘曾使用预先生成的加密回放包；当前代码仍保留相应兼容路径和独立缓存。它用于历史原型维护，不能据此描述当前正式网页的浏览器直读主链路。
 
-`docs/replay-sandbox-preview/` 的目录名称保留历史命名，其中多个浏览器模块已被独立回放页复用。不能按目录中含有 `preview` 就判断整套功能只运行在预览环境，也不能将合成界面演示当作真实对局证据。
+`docs/replay-sandbox-preview/` 的目录名称保留历史命名，其兼容入口转向 `src/runtime/replay/` 的正式浏览器模块，独立回放页复用同一实现。不能按目录中含有 `preview` 就判断整套功能只运行在预览环境，也不能将合成界面演示当作真实对局证据。
 
 网页、QMuse、国际站和小程序分别遵循各自的发布与权限边界。源码支持、构建通过、静态资源上传及目标应用实际上线是不同状态，按对应发布回执核对。文档提交和 Git 推送不会自动发布应用。
 

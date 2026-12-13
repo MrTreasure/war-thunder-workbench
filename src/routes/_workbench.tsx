@@ -14,8 +14,13 @@ export const Route = createFileRoute("/_workbench")({
   component: WorkbenchLayout,
 });
 function WorkbenchLayout() {
-  const identityOnly = useRouterState({ select: (state) => workbenchPage(state.location.pathname) === "weakpoints" });
-  const immersiveReplay = useRouterState({ select: (state) => state.matches.some((match) => match.routeId === "/_workbench/replays_/$roomId") });
+  const identityOnly = useRouterState({
+    select: (state) => workbenchPage(state.location.pathname) === "weakpoints",
+  });
+  const immersiveReplay = useRouterState({
+    select: (state) =>
+      state.matches.some((match) => match.routeId === "/_workbench/replays_/$roomId"),
+  });
   return (
     <div className="workbench-layout">
       <ErrorBoundary>

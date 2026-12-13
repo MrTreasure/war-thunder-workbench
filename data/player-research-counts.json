@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-29T16:34:00.194998+00:00",
+  "checkedAt": "2026-10-20T09:15:28.530Z",
   "sources": {
     "ground": {
       "url": "https://wiki.warthunder.com/ground",
-      "sha256": "96e78893abc0c82e0085b288b5501ad2880a17e1e19f8ad72073658b260d82a7",
+      "sha256": "c1356d6e80fdeffdd2f7971dd7b80d932d02b5c648f015d4b499d89d762ddb64",
       "br": {
         "authority": "official-implemented",
         "version": "2.59.0.92",
@@ -56,12 +56,11 @@
             "cn_zbd_04"
           ]
         }
-      ],
-      "checkedAt": "2026-11-29T16:33:56.543591+00:00"
+      ]
     },
     "aviation": {
       "url": "https://wiki.warthunder.com/aviation",
-      "sha256": "ec4b7fa9dd31c085f1c9736ac2a0060f4888fe5cff47d073aa146ad265e31768",
+      "sha256": "6cc97b27a95259ef24e6b8795b12b2780089227f5be452d7f452443ebf0eee01",
       "br": {
         "authority": "official-implemented",
         "version": "2.59.0.92",
@@ -110,12 +109,11 @@
             "q_5d"
           ]
         }
-      ],
-      "checkedAt": "2026-11-29T16:33:58.136439+00:00"
+      ]
     },
     "ships": {
       "url": "https://wiki.warthunder.com/ships",
-      "sha256": "7097b8e706132108ec49985076e330972bcb5ba4e099456868f51baf3cf0a418",
+      "sha256": "280488895412813beaadce0a5d510206288ff6179df67ae108840f0c70e0c4c3",
       "br": {
         "authority": "official-implemented",
         "version": "2.59.0.92",
@@ -150,12 +148,11 @@
             "uk_cruiser_danae_class"
           ]
         }
-      ],
-      "checkedAt": "2026-11-29T16:33:59.308797+00:00"
+      ]
     },
     "boats": {
       "url": "https://wiki.warthunder.com/boats",
-      "sha256": "23d9af85ea0634e2ac21752e4a6dc55a5038f75dbd2dded145c1abf15b382a06",
+      "sha256": "9bc00681dd1817b55aa72a3b0e368925f676adcf8f46ceb817c2b86c7b820e7f",
       "br": {
         "authority": "official-implemented",
         "version": "2.59.0.92",
@@ -183,13 +180,12 @@
             "fr_l990_monitor"
           ]
         }
-      ],
-      "checkedAt": "2026-11-29T16:34:00.192978+00:00"
+      ]
     },
     "helicopters": {
       "url": "https://wiki.warthunder.com/helicopters",
-      "sha256": "d012bfabc8af23b1650bb364f2c2554ccfac87308638dd78cd0d7581a5a01c81",
-      "checkedAt": "2026-11-29T16:33:58.387066+00:00",
+      "sha256": "68305203ed2a268e8185f98f7cf26e6ad270b6ee21dade116c78a0d2f72c4b4c",
+      "checkedAt": "2026-10-20T09:15:28.530Z",
       "br": {
         "authority": "official-implemented",
         "version": "2.59.0.92",
