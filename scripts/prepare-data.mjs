@@ -7,6 +7,7 @@ import { resolve } from "node:path";
 import { countryBody, encodeCsv } from "../src/country-csv.mjs";
 import { validateTreeRows } from "./tree-row-layout.mjs";
 import { applyTreePlacementOverrides } from "./tree-placement-overrides.mjs";
+import { attachDatamineRewards, validateDatamineRewards } from "./prepare-datamine-rewards.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 await prepareAppearance(root);
 const json = async (name) => JSON.parse(await readFile(resolve(root, "data", name), "utf8"));
@@ -41,6 +42,8 @@ const lineupCodebook = await json("lineup-codebook.json");
 const storePrices = await json("store-prices.json");
 const vehicleDetails = await json("vehicle-details.json");
 const dataminePreview = await json("datamine-vehicle-preview.json");
+const datamineRewards = await json("datamine-rewards.json");
+validateDatamineRewards(datamineRewards);
 function applyGroundFireArcs(unit) {
   const row = vehicleDetails.vehicles[unit.id]?.groundFireArcs;
   if (row) unit.groundFireArcs = row;
@@ -127,6 +130,7 @@ function applyPurchaseFacts(unit) {
   }
 }
 for (const { unit } of dataminePreview.vehicles) {
+  attachDatamineRewards(unit, datamineRewards);
   applyGroundFireArcs(unit);
   const media = settings.vehicleMediaOverrides?.[unit.id];
   if (media) {
@@ -145,6 +149,7 @@ for (const [category, values] of Object.entries(catalog.trees))
     for (const rank of tree.ranks)
       for (const node of [...rank.research, ...rank.special])
         for (const unit of node.members) {
+          attachDatamineRewards(unit, datamineRewards);
           if (category === "ground") applyGroundFireArcs(unit);
           localized(unit, localization.vehicles[unit.id]);
           if (acquisition.vehicles[unit.id]) unit.acquisition = acquisition.vehicles[unit.id];
