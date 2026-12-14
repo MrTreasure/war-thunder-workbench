@@ -49,12 +49,12 @@ export function VehicleSaleCartAction({
   const title = owned
     ? "已拥有此载具"
     : !registered
-      ? "仅注册并登录的用户可加入折扣日历购物车"
+      ? "仅注册并登录的用户可加入活动日历购物车"
       : !ready
         ? "请先在用户名菜单的云端数据中完成同步"
         : full && !added
           ? "购物车最多保存 60 辆载具"
-          : "折扣日历 · 我的购物车";
+          : "活动日历 · 我的购物车";
   function add() {
     if (!ready || owned || added || full || !channel) return;
     const price = unit.packPrice;

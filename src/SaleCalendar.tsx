@@ -284,7 +284,7 @@ export function SaleCalendar() {
     [country, setCountry] = useState("all"),
     [status, setStatus] = useState("all");
   const [type, setType] = useState("all");
-  const [ended, setEnded] = useState(false);
+  const [showExpired, setShowExpired] = useState(false);
   const [view, setView] = useState<"calendar" | "timeline">("calendar");
   const [referenceOpen, setReferenceOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -348,7 +348,7 @@ export function SaleCalendar() {
     [data, today],
   );
   const years = useMemo(() => [...new Set(events.map((e) => e.year))].sort(), [events]);
-  const filtered = useMemo(
+  const matching = useMemo(
     () =>
       events.filter(
         (event) =>
@@ -359,6 +359,7 @@ export function SaleCalendar() {
       ),
     [events, channel, country, status, type],
   );
+  const filtered = showExpired ? matching : groupCalendarEvents(matching, now).open;
   const periodStart = `${year}-${month === "all" ? "01" : month.padStart(2, "0")}-01`;
   const periodEnd =
     month === "all"
@@ -368,7 +369,6 @@ export function SaleCalendar() {
     const span = saleCalendarSpan(event);
     return span.start <= periodEnd && span.end >= periodStart;
   });
-  const groups = groupCalendarEvents(visible, now);
   const switchView = (nextView: "calendar" | "timeline") => {
     if (nextView === "calendar" && month === "all")
       setMonth(year === Number(today.slice(0, 4)) ? String(Number(today.slice(5, 7))) : "1");
@@ -401,7 +401,7 @@ export function SaleCalendar() {
               onClick={() => setReferenceOpen(true)}
               aria-haspopup="dialog"
             >
-              折扣日历<span>查看全年参考图 ↗</span>
+              活动日历<span>查看全年参考图 ↗</span>
             </button>
           </h2>
           <p>{calendarReference.notice}</p>
@@ -554,6 +554,16 @@ export function SaleCalendar() {
             <option value="confirmed">官方已公布</option>
             <option value="predicted">仅看预测</option>
           </GameSelect>
+          <label className="wt-sale-expired">
+            <input
+              type="checkbox"
+              role="switch"
+              aria-checked={showExpired}
+              checked={showExpired}
+              onChange={(e) => setShowExpired(e.currentTarget.checked)}
+            />
+            显示过期活动
+          </label>
         </div>
         {view === "calendar" ? (
           <SaleMonthCalendar
@@ -599,15 +609,6 @@ export function SaleCalendar() {
                 );
               })}
             </fieldset>
-            {!!groups.ended.length && (
-              <button
-                className="quiet-button"
-                aria-expanded={ended}
-                onClick={() => setEnded(!ended)}
-              >
-                {ended ? "收起" : "显示"}已结束活动（{groups.ended.length}）
-              </button>
-            )}
             <div className="wt-sale-events" aria-busy={loading}>
               {!visible.length ? (
                 <p className="wt-sale-no-events">
@@ -616,7 +617,7 @@ export function SaleCalendar() {
                     : "当前筛选下没有活动。可切换月份、购买渠道或查看其他年份。"}
                 </p>
               ) : (
-                (ended ? [...groups.open, ...groups.ended] : groups.open).map((event) => {
+                visible.map((event) => {
                   const previous = events.find(
                     (e) =>
                       e.family === event.family &&

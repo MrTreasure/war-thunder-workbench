@@ -129,7 +129,7 @@ export function HomeWatchSection({
         </>
       ) : (
         <p className="wt-home-empty">
-          {pending ? "关注列表正在恢复。" : "还没有关注的载具。在折扣日历添加关注，方便下次查看。"}
+          {pending ? "关注列表正在恢复。" : "还没有关注的载具。在活动日历添加关注，方便下次查看。"}
         </p>
       )}
     </section>

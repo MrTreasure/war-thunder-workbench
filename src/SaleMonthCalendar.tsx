@@ -1,6 +1,6 @@
 import { CalendarRewards } from "./CalendarRewards";
 /* finesse · component=monthly-sale-calendar · existing workbench tokens and event evidence */
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { CSSProperties } from "react";
 import {
   beijingDayKey,
@@ -34,7 +34,7 @@ function stage(event: SaleEvent, key: string, now: number): string {
   if (key === start) return event.status === "predicted" ? "预计开始" : "开始";
   if (key === end) return event.status === "predicted" ? "预计结束" : "结束";
   if (key < start || key > end) return "预测时间窗";
-  return event.status === "predicted" ? "预计期间" : "优惠期间";
+  return event.status === "predicted" ? "预计期间" : "活动期间";
 }
 export function SaleMonthCalendar({
   year,
@@ -57,6 +57,16 @@ export function SaleMonthCalendar({
   goToday: () => void;
   loading: boolean;
 }) {
+  const detailsRef = useRef<HTMLElement>(null);
+  const scrollToDetails = () =>
+    requestAnimationFrame(() => {
+      detailsRef.current?.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    });
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
   const first = Date.UTC(year, month - 1, 1),
@@ -127,7 +137,7 @@ export function SaleMonthCalendar({
         <span className="confidence-medium">◆ 中：附近日期</span>
         <span className="confidence-low">◆ 低：较远日期</span>
       </div>
-      <table className="wt-sale-month-grid" aria-label={`${year}年${month}月优惠月历`}>
+      <table className="wt-sale-month-grid" aria-label={`${year}年${month}月活动月历`}>
         <thead>
           <tr>
             {weekdays.map((day, index) => (
@@ -160,9 +170,10 @@ export function SaleMonthCalendar({
                         style={{ gridColumn: column + 1, gridRow: "1 / -1" }}
                         aria-pressed={cell.key === selected && !selectedEventId}
                         aria-current={cell.key === today ? "date" : undefined}
-                        aria-label={`${dayLabel(cell.key)}，${onDay(cell.key).length}项优惠，点击查看当天活动`}
+                        aria-label={`${dayLabel(cell.key)}，${onDay(cell.key).length}项活动，点击查看当天活动`}
                         onClick={() => {
                           setSelected(cell.key);
+                          if (onDay(cell.key).length) scrollToDetails();
                           setSelectedEventId(null);
                         }}
                       >
@@ -206,6 +217,7 @@ export function SaleMonthCalendar({
                             );
                             setSelected(marker?.dataset.startDay || from);
                             setSelectedEventId(event.id);
+                            scrollToDetails();
                           }}
                         >
                           <span className="wt-sale-range-heading">
@@ -258,8 +270,13 @@ export function SaleMonthCalendar({
       {!loading && monthCount === 0 && (
         <p className="wt-sale-no-events">本月没有符合筛选条件的活动，可切换月份或调整筛选。</p>
       )}
-      {selected && (
-        <section className="wt-sale-day-details" aria-live="polite" aria-label="所选日期活动">
+      {selected && (!selectedEventId || details.length > 0) && (
+        <section
+          ref={detailsRef}
+          className="wt-sale-day-details"
+          aria-live="polite"
+          aria-label="所选日期活动"
+        >
           <div className="wt-sales-section-title">
             <h4>{selectedEventId ? "活动详情" : dayLabel(selected)}</h4>
             <span>{details.length}项活动</span>

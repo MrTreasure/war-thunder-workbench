@@ -136,7 +136,7 @@ export function PageNavigation({
           战绩查询
         </Link>
         <Link to="/sales" preload={false} aria-current={page === "sales" ? "page" : undefined}>
-          折扣日历
+          活动日历
         </Link>
         <button type="button" onClick={() => setSupport(true)}>
           打赏本站
@@ -174,7 +174,7 @@ export function PageNavigation({
           <option value="home">我的</option>
           <option value="tree">科技树</option>
           <option value="stats">战绩查询</option>
-          <option value="sales">折扣日历</option>
+          <option value="sales">活动日历</option>
           <option value="support">打赏本站</option>
           <option value="more">＋ 更多功能</option>
         </GameSelect>
