@@ -320,6 +320,11 @@ for group, db in [("地区贴花", regional), ("图鉴贴花", extra)]:
             description=desc(db, key),
         )
         ids.add(id.lower())
+ordering = json.loads((root / "data/collection-display-order.json").read_text())
+assert ordering["commit"] == commit
+positions = {kind: {id: index for index, id in enumerate(ids)} for kind, ids in ordering["order"].items()}
+items.sort(key=lambda row: (["avatar", "frame", "background", "title", "decoration", "decal"].index(row["kind"]), positions.get(row["kind"], {}).get(row["id"], 999999)))
+sources["displayOrder"] = ordering["sources"]
 assert len(items) == len({(r["kind"], r["id"]) for r in items})
 for kind, n in Counter(r["kind"] for r in items).items():
     print(kind, n, sum("image" in r for r in items if r["kind"] == kind))

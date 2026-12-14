@@ -23,17 +23,14 @@ function retryArtwork(img: HTMLImageElement) {
 }
 function Art({
   item,
-  portrait,
   nickname = "飞行员",
   light = false,
 }: {
   item: CollectionItem;
-  portrait?: CollectionItem;
   nickname?: string;
   light?: boolean;
 }) {
   const [failed, setFailed] = useState<string>();
-  const [portraitFailure, setPortraitFailure] = useState<string>();
   const unavailable = !item.image || item.image === failed;
   return (
     <span className="wt-collection-art" data-kind={item.kind} data-light={light}>
@@ -48,18 +45,6 @@ function Art({
         </span>
       ) : (
         <span className="wt-collection-layer">
-          {item.kind === "frame" && portrait?.image && portrait.image !== portraitFailure && (
-            <img
-              loading="lazy"
-              className="wt-collection-portrait"
-              alt=""
-              referrerPolicy="no-referrer"
-              src={portrait.image}
-              onError={(e) => {
-                if (!retryArtwork(e.currentTarget)) setPortraitFailure(portrait.image ?? undefined);
-              }}
-            />
-          )}
           <img
             loading="lazy"
             decoding="async"
@@ -75,15 +60,7 @@ function Art({
     </span>
   );
 }
-function Entry({
-  item,
-  avatars,
-  close,
-}: {
-  item: CollectionItem;
-  avatars: CollectionItem[];
-  close: () => void;
-}) {
+function Entry({ item, close }: { item: CollectionItem; close: () => void }) {
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState("");
   async function copyLink() {
@@ -96,7 +73,6 @@ function Entry({
       setManual(link.href);
     }
   }
-  const [index, choose] = useState(0);
   const [nickname, rename] = useState("");
   const [light, toggle] = useState(false);
   const source = item.source?.startsWith("https://") ? item.source : null;
@@ -114,20 +90,7 @@ function Entry({
     >
       <div className="wt-collection-detail" data-kind={item.kind}>
         <div className="wt-collection-preview">
-          <Art item={item} portrait={avatars[index]} nickname={nickname} light={light} />
-          {item.kind === "frame" && avatars.length > 0 && (
-            <GameSelect
-              aria-label="试戴头像"
-              value={String(index)}
-              onValueChange={(v) => choose(Number(v))}
-            >
-              {avatars.map((a, i) => (
-                <option key={a.id} value={i}>
-                  试戴 · {a.name}
-                </option>
-              ))}
-            </GameSelect>
-          )}
+          <Art item={item} nickname={nickname} light={light} />
           {item.kind === "title" && (
             <input
               type="text"
@@ -387,7 +350,7 @@ export default function CollectionEncyclopedia() {
                   className="wt-collection-card"
                   onClick={() => open(keyOf(i))}
                 >
-                  <Art item={i} portrait={catalog.avatars[0]} />
+                  <Art item={i} />
                   <span className="wt-collection-caption">
                     <strong>{i.name}</strong>
                     <small>{[labels[i.kind], i.category].filter(Boolean).join(" · ")}</small>
@@ -420,9 +383,7 @@ export default function CollectionEncyclopedia() {
           </>
         )}
       </section>
-      {entry && (
-        <Entry key={opened} item={entry} avatars={catalog.avatars} close={() => open("")} />
-      )}
+      {entry && <Entry key={opened} item={entry} close={() => open("")} />}
     </main>
   );
 }
