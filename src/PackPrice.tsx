@@ -1,5 +1,6 @@
 import { priceDisplayNote } from "./price-display-note";
 import type { Vehicle } from "./models";
+import type { StoreProduct } from "./store-catalog";
 
 export function cnyPrice(cents: number) {
   const value = BigInt(cents);
@@ -12,30 +13,42 @@ export function packPriceLabel(unit: Vehicle) {
     ? `礼包 ${cnyPrice(price.amountCents)}`
     : "礼包 · 暂无报价";
 }
-export function PackPriceDetails({ unit }: { unit: Vehicle }) {
+export function PackPriceDetails({ unit, product }: { unit: Vehicle; product?: StoreProduct }) {
   if (unit.kind !== "pack") return null;
-  const price = unit.packPrice;
-  const priced = price?.status === "priced" && price.amountCents !== null;
+  const price = product
+    ? product.status === "listed"
+      ? product
+      : undefined
+    : unit.packPrice?.status === "priced"
+      ? unit.packPrice
+      : undefined;
+  const amount = price?.amountCents ?? null;
+  const regular = price?.regularAmountCents ?? null;
+  const checkedAt = product?.checkedAt ?? unit.packPrice?.checkedAt;
   return (
     <section className="pack-price-details" aria-label="礼包价格">
       <div className="pack-price-heading">
         <span>官方礼包价格</span>
-        <strong>{priced ? cnyPrice(price.amountCents!) : "暂无报价"}</strong>
-        {priced &&
-          price.regularAmountCents !== null &&
-          price.regularAmountCents > price.amountCents! && (
-            <del aria-label={`原价 ${cnyPrice(price.regularAmountCents)}`}>
-              {cnyPrice(price.regularAmountCents)}
-            </del>
-          )}
+        <strong>{amount === null ? "暂无报价" : cnyPrice(amount)}</strong>
+        {amount !== null && regular !== null && regular > amount && (
+          <del aria-label={`原价 ${cnyPrice(regular)}`}>{cnyPrice(regular)}</del>
+        )}
       </div>
       {price?.title && <p>{priceDisplayNote(price.title)}</p>}
-      <p>
-        {priced
-          ? "整包售价，包含商店列出的载具及附赠内容；实际支付以商店结算为准。"
-          : "当前未查到可核实的价格，是否在售请查看官方商店。"}
-      </p>
-      {price && <small>价格核对于 {price.checkedAt.slice(0, 10)}</small>}
+      {product?.status === "listed" && product.content.length > 0 && (
+        <ul aria-label="礼包内容">
+          {product.content.map((item, index) => (
+            <li key={index}>
+              {item.kind === "item"
+                ? item.text
+                : item.kind === "premiumDays"
+                  ? `高级账号 ${item.amount} 天`
+                  : `${item.amount.toLocaleString("zh-CN")} ${item.kind === "goldenEagles" ? "金鹰" : "银狮"}`}
+            </li>
+          ))}
+        </ul>
+      )}
+      {checkedAt && <small>价格核对于 {checkedAt.slice(0, 10)}</small>}
     </section>
   );
 }

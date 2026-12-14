@@ -270,3 +270,4 @@ a.vehicle-card.wt-game-card { color: inherit; text-decoration: none; cursor: poi
   pointer-events: none;
   object-fit: contain;
 }
+.vehicle-card.wt-game-card > .wt-game-new.is-preview {filter:grayscale(1) brightness(1.12)}

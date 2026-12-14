@@ -1,3 +1,4 @@
+import { statsCountryFlag } from "../stats-country";
 import { Chevron } from "./Chevron";
 /* Select-only combobox: focus remains on the trigger; options use aria-activedescendant. */
 /* oxlint-disable jsx-a11y/prefer-tag-over-role */
@@ -27,9 +28,21 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "onChange" 
   children: ReactNode;
   renderOption?: (value: string) => ReactNode;
   renderValue?: (value: string) => ReactNode;
+  countryFlags?: boolean;
   menuClassName?: string;
 };
 
+function flagLabel(o: Entry) {
+  const flag = statsCountryFlag(o.value);
+  return flag ? (
+    <span className="wt-select-country">
+      <img alt="" src={flag.url} width={24} height={16} />
+      {o.label}
+    </span>
+  ) : (
+    o.label
+  );
+}
 function text(children: ReactNode): string {
   return Children.toArray(children)
     .map((child): string => {
@@ -62,6 +75,7 @@ export function GameSelect({
   value,
   onValueChange,
   children,
+  countryFlags,
   renderOption,
   renderValue,
   menuClassName = "",
@@ -127,7 +141,7 @@ export function GameSelect({
       setOpen(false);
     } else if (event.key === "Tab") setOpen(false);
     else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      const now = Date.now();
+      const now = event.timeStamp;
       const query = now - search.current.time > 700 ? event.key : search.current.text + event.key;
       search.current = { text: query, time: now };
       const repeated = [...query].every((char) => char === query[0]);
@@ -217,7 +231,10 @@ export function GameSelect({
         }}
       >
         <span className="wt-select-label">
-          {renderValue?.(String(value)) ?? (options[chosen]?.label || "请选择")}
+          {renderValue?.(String(value)) ??
+            (countryFlags && options[chosen]
+              ? flagLabel(options[chosen])
+              : options[chosen]?.label || "请选择")}
         </span>
         <Chevron className="wt-select-chevron" />
       </button>
@@ -269,7 +286,10 @@ export function GameSelect({
                   <span className="wt-select-check" aria-hidden="true">
                     {index === chosen ? "✓" : ""}
                   </span>
-                  <span>{renderOption?.(option.value) ?? option.label}</span>
+                  <span>
+                    {renderOption?.(option.value) ??
+                      (countryFlags ? flagLabel(option) : option.label)}
+                  </span>
                 </div>
               </Fragment>
             ))}

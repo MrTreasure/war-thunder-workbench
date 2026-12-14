@@ -21,6 +21,7 @@ export function battleSettlementRows(battle: GaijinBattle): BattleSettlementRow[
     ...battleEventLabels,
     airKill: "摧毁空中目标",
     groundKill: "摧毁地面单位",
+    critical: "造成致命伤害",
     hit: "造成伤害",
     streak: "奖励",
   };
@@ -38,51 +39,95 @@ export function battleSettlementRows(battle: GaijinBattle): BattleSettlementRow[
       research: reward(["rpBase", "rpPremium", "rpVehicle", "rpBooster"]),
     });
   }
-  const combat = battle.vehicleCombat || [];
-  if (combat.length && combat.every((vehicle) => vehicle.deaths !== null))
+  const settlement = details?.settlement;
+  const positive = (value: number | null | undefined) => (value && value > 0 ? value : null);
+  const activeSilver = positive(settlement?.activeSL);
+  const activeResearch = positive(settlement?.activeRP);
+  if (activeSilver || activeResearch)
     rows.push({
-      id: "deaths",
-      label: "死亡",
-      count: sum(combat.map((v) => v.deaths)),
-      silver: null,
-      research: null,
+      id: "activity",
+      label: "活跃时长",
+      count: null,
+      silver: activeSilver,
+      research: activeResearch,
     });
-  if (battle.seconds !== null)
+  const seconds = positive(settlement?.playedSeconds);
+  const playRP = positive(settlement?.playRP);
+  if (seconds || playRP)
     rows.push({
       id: "duration",
       label: "游戏时长",
-      count: `${Math.floor(battle.seconds / 60)}:${Math.floor(battle.seconds % 60)
-        .toString()
-        .padStart(2, "0")}`,
+      count: seconds
+        ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`
+        : null,
       silver: null,
+      research: playRP,
+    });
+  if (positive(settlement?.missionSL) && battle.win !== null)
+    rows.push({
+      id: "mission",
+      label: battle.win ? "获胜奖励" : "战败奖励",
+      count: null,
+      silver: settlement!.missionSL,
       research: null,
     });
-  for (const [field, label] of [
-    ["rpBase", "基础研发点"],
-    ["rpPremium", "高级账号"],
-    ["rpBooster", "加成卡"],
-    ["rpSkill", "技术加成"],
-    ["rankPenaltyRp", "等级差惩罚"],
-    ["nationBonusRp", "新国家奖励"],
-  ] as const) {
-    const value = sum(details?.researchBreakdown.map((row) => row[field]) || []);
-    if (value !== null)
-      rows.push({
-        id: field,
-        label,
-        count: null,
-        silver: null,
-        research: field === "rankPenaltyRp" ? -value : value,
-      });
+  const skill =
+    positive(settlement?.skillRP) ??
+    positive(sum(details?.researchBreakdown.map((row) => row.rpSkill) ?? []));
+  if (skill)
+    rows.push({ id: "rpSkill", label: "技术加成", count: null, silver: null, research: skill });
+  const bonus = positive(sum(details?.researchBreakdown.map((row) => row.nationBonusRp) ?? []));
+  if (bonus)
+    rows.push({
+      id: "nationBonusRp",
+      label: "新国家奖励",
+      count: null,
+      silver: null,
+      research: bonus,
+    });
+  if (settlement && rows.length) {
+    const silver =
+      battle.silverLions === null
+        ? null
+        : positive(battle.silverLions - rows.reduce((total, row) => total + (row.silver ?? 0), 0));
+    const research =
+      battle.researchPoints === null
+        ? null
+        : positive(
+            battle.researchPoints -
+              rows.reduce(
+                (total, row) => total + (row.id === "nationBonusRp" ? 0 : (row.research ?? 0)),
+                0,
+              ),
+          );
+    if (silver || research)
+      rows.push({ id: "other", label: "其他奖励", count: null, silver, research });
   }
+  if (battle.silverLions !== null || battle.researchPoints !== null)
+    rows.push({
+      id: "gross",
+      label: "收益",
+      count: null,
+      silver: battle.silverLions,
+      research: battle.researchPoints,
+    });
+  let costs = 0;
   for (const [id, label, value] of [
     ["repair", "自动维修所有载具", sum(details?.repairs.map((row) => row.cost) || [])],
-    ["ammunition", "弹药与补给", battle.ammunitionCost],
+    ["ammunition", "自动购买补给弹药与乘员补充", battle.ammunitionCost],
     ["respawn", "出击费用", battle.respawnCost],
   ] as const) {
-    if (value !== null) rows.push({ id, label, count: null, silver: -value, research: null });
+    if (value === null || value === 0) continue;
+    costs += value;
+    rows.push({ id, label, count: null, silver: -value, research: null });
   }
-  if (battle.score !== null)
-    rows.push({ id: "score", label: "得分", count: battle.score, silver: null, research: null });
+  if (settlement && battle.silverLions !== null)
+    rows.push({
+      id: "net",
+      label: "总计",
+      count: null,
+      silver: battle.silverLions - costs,
+      research: battle.researchPoints,
+    });
   return rows;
 }

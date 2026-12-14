@@ -1,8 +1,10 @@
+import { CalendarRewards } from "./CalendarRewards";
 import { saleWatchKey, saleWatchEnvelope, normalizeSaleWatch } from "./sale-watch-storage";
 import { useAccountWorkspace } from "./workspace-context";
 import { useVehicleCatalog } from "./vehicle-catalog";
 import { VehicleTile } from "./VehicleTile";
 import { useEffect, useMemo, useState } from "react";
+import { calendarEventTypes, calendarEventType, groupCalendarEvents } from "./calendar-event-order";
 import { GameSelect } from "./components/GameSelect";
 import { Modal } from "./Modal";
 import { SaleCart } from "./SaleCart";
@@ -178,7 +180,7 @@ function AddVehicles({
     >
       {saveError && <p role="alert">{saveError}</p>}
       <div className="wt-sale-picker-controls">
-        <GameSelect aria-label="载具国家" value={country} onValueChange={setCountry}>
+        <GameSelect countryFlags aria-label="载具国家" value={country} onValueChange={setCountry}>
           {Object.entries(countries).map(([id, name]) => (
             <option key={id} value={id}>
               {name}
@@ -281,6 +283,8 @@ export function SaleCalendar() {
     [channel, setChannel] = useState("all"),
     [country, setCountry] = useState("all"),
     [status, setStatus] = useState("all");
+  const [type, setType] = useState("all");
+  const [ended, setEnded] = useState(false);
   const [view, setView] = useState<"calendar" | "timeline">("calendar");
   const [referenceOpen, setReferenceOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -348,11 +352,12 @@ export function SaleCalendar() {
     () =>
       events.filter(
         (event) =>
+          (type === "all" || type === calendarEventType(event)) &&
           (channel === "all" || event.channels.some((c) => c === channel)) &&
           (country === "all" || !event.countries.length || event.countries.includes(country)) &&
           (status === "all" || event.status === status),
       ),
-    [events, channel, country, status],
+    [events, channel, country, status, type],
   );
   const periodStart = `${year}-${month === "all" ? "01" : month.padStart(2, "0")}-01`;
   const periodEnd =
@@ -363,6 +368,7 @@ export function SaleCalendar() {
     const span = saleCalendarSpan(event);
     return span.start <= periodEnd && span.end >= periodStart;
   });
+  const groups = groupCalendarEvents(visible, now);
   const switchView = (nextView: "calendar" | "timeline") => {
     if (nextView === "calendar" && month === "all")
       setMonth(year === Number(today.slice(0, 4)) ? String(Number(today.slice(5, 7))) : "1");
@@ -483,7 +489,7 @@ export function SaleCalendar() {
       </section>
       <section className="wt-sale-calendar">
         <div className="wt-sales-section-title">
-          <h3>{view === "calendar" ? "优惠月历" : "年度优惠时间轴"}</h3>
+          <h3>{view === "calendar" ? "活动月历" : "年度活动时间轴"}</h3>
           <span>
             <i className="wt-sale-dot" /> 官方已公布 <i className="wt-sale-dot predicted" />{" "}
             历史推算
@@ -517,6 +523,14 @@ export function SaleCalendar() {
               </option>
             ))}
           </GameSelect>
+          <GameSelect aria-label="活动类型" value={type} onValueChange={setType}>
+            <option value="all">全部活动</option>
+            {Object.entries(calendarEventTypes).map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </GameSelect>
           <GameSelect aria-label="优惠渠道" value={channel} onValueChange={setChannel}>
             <option value="all">全部购买渠道</option>
             {Object.entries(saleChannels)
@@ -527,7 +541,7 @@ export function SaleCalendar() {
                 </option>
               ))}
           </GameSelect>
-          <GameSelect aria-label="活动国家" value={country} onValueChange={setCountry}>
+          <GameSelect countryFlags aria-label="活动国家" value={country} onValueChange={setCountry}>
             <option value="all">全部国家</option>
             {Object.entries(countries).map(([k, v]) => (
               <option key={k} value={k}>
@@ -585,6 +599,15 @@ export function SaleCalendar() {
                 );
               })}
             </fieldset>
+            {!!groups.ended.length && (
+              <button
+                className="quiet-button"
+                aria-expanded={ended}
+                onClick={() => setEnded(!ended)}
+              >
+                {ended ? "收起" : "显示"}已结束活动（{groups.ended.length}）
+              </button>
+            )}
             <div className="wt-sale-events" aria-busy={loading}>
               {!visible.length ? (
                 <p className="wt-sale-no-events">
@@ -593,7 +616,7 @@ export function SaleCalendar() {
                     : "当前筛选下没有活动。可切换月份、购买渠道或查看其他年份。"}
                 </p>
               ) : (
-                visible.map((event) => {
+                (ended ? [...groups.open, ...groups.ended] : groups.open).map((event) => {
                   const previous = events.find(
                     (e) =>
                       e.family === event.family &&
@@ -627,6 +650,7 @@ export function SaleCalendar() {
                           </span>
                         </div>
                         <p className="wt-sale-range">{saleRange(event)}</p>
+                        <CalendarRewards event={event} />
                         <div className="wt-sale-tags">
                           {event.channels.map((c) => (
                             <span key={c}>{saleChannels[c]}</span>
@@ -686,9 +710,17 @@ export function SaleCalendar() {
                         </details>
                       </div>
                       <div className="wt-sale-event-rate">
-                        <strong>{saleRate(event)}</strong>
+                        <strong>
+                          {event.phase === "game-event"
+                            ? calendarEventTypes[calendarEventType(event)]
+                            : saleRate(event)}
+                        </strong>
                         <span>
-                          {event.status === "predicted" ? "该年力度待公布" : "适用于指定范围"}
+                          {event.phase === "game-event"
+                            ? activity.fullLabel
+                            : event.status === "predicted"
+                              ? "该年力度待公布"
+                              : "适用于指定范围"}
                         </span>
                         <SourceLinks event={event} />
                       </div>

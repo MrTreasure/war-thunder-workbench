@@ -159,7 +159,7 @@ export function PlayerMedals({
       {open && (
         <Modal title={`已获勋章 · ${count}`} close={close} className="wt-player-medals-dialog">
           <div className="wt-player-medals-controls">
-            <GameSelect aria-label="勋章所属国家" value={country} onValueChange={setCountry}>
+            <GameSelect countryFlags aria-label="勋章所属国家" value={country} onValueChange={setCountry}>
               <option value="all">全部国家</option>
               {countries.map((id) => (
                 <option key={id} value={id}>

@@ -69,7 +69,7 @@ function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
     <section className="wt-mount-hall">
       <div className="wt-mount-section-heading">
         <h3>挂载大厅</h3>
-        <GameSelect
+        <GameSelect countryFlags
           aria-label="国家筛选"
           value={country}
           renderOption={nation}

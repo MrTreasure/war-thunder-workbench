@@ -1,0 +1,103 @@
+.calculator.wt-review-dialog {
+  width: min(1140px, 96vw);
+  max-height: 90dvh;
+  overflow: auto;
+  background: var(--wt-page);
+}
+.wt-review {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  color: var(--wt-body);
+  font-size: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.wt-review > section,
+.wt-review-columns > section {
+  padding: 14px;
+  background: var(--wt-surface);
+  border: 1px solid var(--wt-line);
+  min-width: 0;
+}
+.wt-review h3 {
+  font-size: 16px;
+  color: var(--wt-ink);
+  margin: 0 0 10px;
+}
+.wt-review p {
+  margin: 8px 0;
+  line-height: 1.6;
+}
+.wt-review-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wt-review-tools > * {
+  flex: 1 1 145px;
+}
+.wt-review-tools button,
+.wt-review-days button {
+  padding: 8px;
+  background: var(--wt-panel);
+  color: var(--wt-ink);
+  border: 1px solid var(--wt-line);
+  cursor: pointer;
+}
+.wt-review button[aria-pressed="true"],
+.wt-review-days button:hover,
+.wt-review-tools button:hover {
+  background: var(--wt-raised);
+  border-color: #e4c477;
+}
+.wt-review-days {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(78px, 1fr);
+  gap: 4px;
+  overflow: auto;
+  margin: 12px 0;
+}
+.wt-review-days button {
+  height: 162px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.wt-review-days i {
+  width: 48%;
+  background: #97b8e8;
+}
+.wt-review-days button[aria-pressed="true"] i {
+  background: #e4c477;
+}
+.wt-review-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 10px;
+}
+.wt-review-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid var(--wt-line);
+  width: 100%;
+  text-align: left;
+}
+.wt-review-row b {
+  margin-left: auto;
+  color: #e4c477;
+  white-space: nowrap;
+}
+.wt-review-row img {
+  max-width: 64px;
+  max-height: 38px;
+  object-fit: contain;
+}
+button.wt-review-row:hover {
+  background: var(--wt-raised);
+}

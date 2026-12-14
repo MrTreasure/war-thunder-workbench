@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { GameSelect } from "./GameSelect";
 import { useEffect, useRef, useState, useId } from "react";
 import { createPortal } from "react-dom";
+import { ServerFundraiser } from "../ServerFundraiser";
 import { Modal } from "../Modal";
 import supportCode from "../assets/support-code.png";
 import "../navigation-tools.css";
@@ -226,7 +227,12 @@ export function PageNavigation({
           document.body,
         )}
       {support && (
-        <Modal title="打赏本站" close={() => setSupport(false)} className="wt-support-dialog">
+        <Modal
+          title="服务器众筹与打赏"
+          close={() => setSupport(false)}
+          className="wt-support-dialog"
+        >
+          <ServerFundraiser />
           <img
             src={supportCode}
             alt="Treasure 的赞赏码，感谢对战雷工作台的支持"

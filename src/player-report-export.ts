@@ -99,7 +99,7 @@ export async function createStatsReportImage(
   const vehicleHeight = 118;
   const speechY = vehicleStart + p.top5.length * vehicleHeight + 42;
   const speech = report.review?.speech || "请生成战报后再保存。";
-  ctx.font = "28px sans-serif";
+  ctx.font = "28px WTSymbols, sans-serif";
   let measuredLine = "",
     lineCount = 1;
   for (const letter of Array.from(speech)) {
@@ -150,7 +150,7 @@ export async function createStatsReportImage(
     ctx!.stroke();
   }
   function wrap(value: string, x: number, y: number, width: number, size = 33, height = 53) {
-    ctx!.font = `${size}px sans-serif`;
+    ctx!.font = `${size}px WTSymbols, sans-serif`;
     let current = "";
     for (const letter of Array.from(value)) {
       if (letter === "\n" || ctx!.measureText(current + letter).width > width) {

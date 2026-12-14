@@ -1210,7 +1210,7 @@ export function PlayerStats() {
                       placeholder="搜索载具名称或型号"
                       aria-label="筛选载具"
                     />
-                    <GameSelect
+                    <GameSelect countryFlags
                       aria-label="载具国家筛选"
                       value={vehicleCountry}
                       onValueChange={(value) => {
@@ -1420,7 +1420,7 @@ export function PlayerStats() {
                   <div className="wt-report-filters" aria-label="战报载具筛选">
                     <label>
                       <span>国家</span>
-                      <GameSelect
+                      <GameSelect countryFlags
                         aria-label="战报国家"
                         value={reportCountry}
                         onValueChange={(value) => changeReportFilter(value, "country")}

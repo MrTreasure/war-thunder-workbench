@@ -1,0 +1,22 @@
+.wt-store-images {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(320px, 80%);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.wt-store-images > li {
+  scroll-snap-align: start;
+}
+
+.wt-store-images img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}

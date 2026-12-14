@@ -4,7 +4,10 @@ import { MarketPriceDetails } from "./MarketPrice";
 import { rpText } from "./TreeCanvas";
 import { ResearchPoints } from "./ResearchPoints";
 import { compactResearchPoints } from "./research-number-format";
+import { STATIC_ASSET_BASE } from "./static-asset-url";
+import { useStoreCatalog, type GalleryImage } from "./store-catalog";
 import "./vehicle-wiki-facts.css";
+import "./vehicle-store-images.css";
 
 const modeLabels = { ab: "街机 AB", rb: "历史 RB", sb: "全真 SB" };
 const percent = (value: number | undefined) =>
@@ -23,11 +26,32 @@ function Reward({ value, mode }: { value: RewardPercent | undefined; mode: "ab" 
     </span>
   );
 }
+function StoreImages({ images, label }: { images?: GalleryImage[]; label: string }) {
+  if (!images?.length) return null;
+  return (
+    <ul className="wt-store-images" aria-label={label}>
+      {images.map(({ path }, index) => {
+        const url = `${STATIC_ASSET_BASE}/${path}`;
+        return (
+          <li key={path}>
+            <a href={url} target="_blank" rel="noreferrer">
+              <img src={url} alt={`${label} ${index + 1}`} loading="lazy" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
   const details = unit.wikiDetails,
     rewards = details?.rewards;
   const datamine = unit.datamineRewards;
   const purchase = details?.purchase;
+  const catalog = useStoreCatalog(unit.kind === "pack" || unit.kind === "gold");
+  const entry = catalog?.vehicles[unit.id];
+  const productId = unit.kind === "pack" ? (entry?.productId ?? unit.packPrice?.productId) : null;
+  const product = productId ? catalog?.products[productId] : undefined;
   return (
     <div className="wt-vehicle-wiki">
       <section aria-labelledby="wt-vehicle-purchase-title">
@@ -80,7 +104,7 @@ export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
             </strong>
           </div>
         )}
-        <PackPriceDetails unit={unit} />
+        <PackPriceDetails unit={unit} product={product?.details} />
         <MarketPriceDetails unit={unit} />
         {purchase && (
           <small className="wt-vehicle-facts-source">
@@ -98,6 +122,11 @@ export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
           </p>
         )}
       </section>
+      <StoreImages
+        images={unit.kind === "gold" ? entry?.wallpapers : product?.media?.slides}
+        label={unit.kind === "gold" ? "官方壁纸" : "官方图集"}
+      />
+      <StoreImages images={product?.media?.attachments} label="礼包附图" />
       <section aria-labelledby="wt-vehicle-rewards-title">
         <h3 id="wt-vehicle-rewards-title">收益倍率</h3>
         {datamine ? (

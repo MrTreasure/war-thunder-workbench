@@ -1,3 +1,4 @@
+import { CalendarRewards } from "./CalendarRewards";
 /* finesse · component=monthly-sale-calendar · existing workbench tokens and event evidence */
 import { useState } from "react";
 import type { CSSProperties } from "react";
@@ -70,9 +71,7 @@ export function SaleMonthCalendar({
       outside: value.getUTCMonth() !== month - 1,
     };
   });
-  const items = [...events].sort(
-    (a, b) => a.startAt.localeCompare(b.startAt) || a.id.localeCompare(b.id),
-  );
+  const items = events;
   const onDay = (key: string) =>
     items.filter((event) => {
       const span = saleCalendarSpan(event);
@@ -289,9 +288,10 @@ export function SaleMonthCalendar({
                   >
                     {saleActivity(event, now).fullLabel}
                   </span>
-                  <strong>{saleRate(event)}</strong>
+                  <strong>{event.phase === "game-event" ? "游戏活动" : saleRate(event)}</strong>
                 </div>
                 <p>{saleRange(event)}</p>
+                <CalendarRewards event={event} />
                 {event.status === "predicted" && (
                   <div className="wt-sale-candidate-list" aria-label="候选开始日与相对可能性">
                     {saleStartCandidates(event, now).map((candidate) => (
@@ -315,7 +315,7 @@ export function SaleMonthCalendar({
                   </p>
                 )}
                 {saleEventNote(event) && (
-                  <p>
+                  <p className="wt-sale-note">
                     {event.status === "predicted" ? "历史参与情况：" : ""}
                     {saleEventNote(event)}
                   </p>

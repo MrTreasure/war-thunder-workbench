@@ -1016,3 +1016,5 @@
 @media (hover: hover) {
   .wt-sales-page .wt-sale-range-bar:hover { filter: brightness(1.1); }
 }
+.wt-calendar-rewards{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-block:10px}
+.wt-calendar-rewards>img{width:min(280px,100%);height:auto}

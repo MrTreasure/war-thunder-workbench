@@ -448,7 +448,7 @@ function PublicationInventory({ value }: { value: ValuationPublication }) {
               </option>
             ))}
           </GameSelect>
-          <GameSelect
+          <GameSelect countryFlags
             aria-label="载具国家"
             value={country}
             onValueChange={(next) => {

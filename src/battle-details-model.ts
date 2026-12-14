@@ -4,20 +4,20 @@ export const battleEventLabels = {
   assist: "助攻",
   critical: "重伤",
   hit: "命中",
-  capture: "占领据点",
+  capture: "占领战区",
   scout: "侦察",
   scoutCritical: "侦察协助重伤",
   scoutKill: "侦察协助击毁",
   streak: "连杀奖励",
 } as const;
 export const battleRewardLabels = {
-  rpBase: "基础研发点",
-  rpPremium: "高级账号研发点",
-  rpVehicle: "载具研发加成",
-  rpBooster: "加成卡研发点",
+  rpBase: "基础研发",
+  rpPremium: "高账研发",
+  rpVehicle: "载具加成",
+  rpBooster: "加成研发",
   slBase: "基础银狮",
-  slPremium: "高级账号银狮",
-  slBooster: "加成卡银狮",
+  slPremium: "高账银狮",
+  slBooster: "加成银狮",
 } as const;
 export type BattleRewards = Partial<Record<keyof typeof battleRewardLabels, number>>;
 export type BattleEvent = {
@@ -49,10 +49,18 @@ export type ResearchBreakdown = {
 };
 export type BattleDetailsData = {
   activity: number | null;
+  settlement?: {
+    activeSL: number | null;
+    activeRP: number | null;
+    playedSeconds: number | null;
+    playRP: number | null;
+    missionSL: number | null;
+    skillRP: number | null;
+  };
   events: BattleEvent[];
   researchBreakdown: ResearchBreakdown[];
   conditions: { unitId: string; condition: number | null; sparesUsed: number | null }[];
-  repairs: { unitId: string; cost: number | null }[];
+  repairs: { unitId: string | null; cost: number | null }[];
 };
 const object = (v: unknown): Record<string, unknown> =>
   v && typeof v === "object" ? (v as Record<string, unknown>) : {};
@@ -64,7 +72,18 @@ export function readBattleDetails(value: unknown): BattleDetailsData | undefined
   const d = object(value);
   if (d.schemaVersion !== 1) return undefined;
   const activity = number(d.activity);
+  const settlement = object(d.settlement);
   return {
+    settlement: d.settlement
+      ? {
+          activeSL: number(settlement.activeSL),
+          activeRP: number(settlement.activeRP),
+          playedSeconds: number(settlement.playedSeconds),
+          playRP: number(settlement.playRP),
+          missionSL: number(settlement.missionSL),
+          skillRP: number(settlement.skillRP),
+        }
+      : undefined,
     activity: activity !== null && activity <= 1 ? activity : null,
     events: array(d.events).flatMap((v) => {
       const r = object(v);
@@ -117,7 +136,7 @@ export function readBattleDetails(value: unknown): BattleDetailsData | undefined
     repairs: array(d.repairs).flatMap((v) => {
       const r = object(v),
         id = unit(r.unitId);
-      return id ? [{ unitId: id, cost: number(r.cost) }] : [];
+      return number(r.cost) !== null ? [{ unitId: id, cost: number(r.cost) }] : [];
     }),
   };
 }

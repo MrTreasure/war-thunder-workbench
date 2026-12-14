@@ -378,7 +378,11 @@ function VehicleDetailFilters({
     <div className="wt-valuation-filters">
       <label>
         国别
-        <GameSelect value={filters.country} onValueChange={(value) => onChange("country", value)}>
+        <GameSelect
+          countryFlags
+          value={filters.country}
+          onValueChange={(value) => onChange("country", value)}
+        >
           <option value="all">全部国别</option>
           {[...new Set(items.map((v) => statsCountryId(v.country)))].sort().map((id) => (
             <option key={id} value={id}>
@@ -758,7 +762,11 @@ export function AccountValuation({
           "账号估值"
         )}
       </button>
-      {!value && <small>站内余额 · <RedTicketAmount value={session ? remaining : "—"} /></small>}
+      {!value && (
+        <small>
+          站内余额 · <RedTicketAmount value={session ? remaining : "—"} />
+        </small>
+      )}
       {value && (
         <small className="wt-valuation-updated">
           <span>

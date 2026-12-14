@@ -129,7 +129,7 @@ export function PlayerGarage({
             placeholder="搜索载具名称"
             aria-label="搜索完整车库载具"
           />
-          <GameSelect
+          <GameSelect countryFlags
             aria-label="车库国家"
             value={country}
             onValueChange={(v) => {

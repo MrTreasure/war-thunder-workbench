@@ -7,10 +7,10 @@ import { gaijinRequest } from "./gaijin-request";
 import { recentBattlesCache } from "./recent-battles-cache";
 import {
   battleCombatTotals,
-  groupRecentBattles,
-  readRecentBattles,
+  readRecentBattleResponse,
   readRecentBattleDetail,
 } from "./recent-battles-model";
+import { BattleReview } from "./BattleReview";
 import { battleSettlementRows } from "./battle-settlement";
 import type { GaijinBattle } from "./gaijin-model";
 import { useVehicleCatalog } from "./vehicle-catalog";
@@ -145,6 +145,7 @@ export default function RecentBattles() {
   const [attempt, setAttempt] = useState(0);
   const [settled, setSettled] = useState<{ scope: string; attempt: number } | null>(null);
   const [selected, setSelected] = useState<{ scope: string; id: string | null } | null>(null);
+  const [review, setReview] = useState("");
   const [loginOpen, setLoginOpen] = useState(false);
   const records = saved?.scope === scope ? saved.items : null;
   const selectedId = selected?.scope === scope ? selected.id : null;
@@ -164,10 +165,7 @@ export default function RecentBattles() {
           const response = await gaijinRequest<{ cacheExpiresAt?: string }>(
             "account/gaijin/battles?summary=1",
           );
-          return {
-            items: readRecentBattles(response, status.uid!),
-            cacheExpiresAt: response.cacheExpiresAt,
-          };
+          return readRecentBattleResponse(response, status.uid!);
         },
         attempt > 0,
       )
@@ -192,6 +190,9 @@ export default function RecentBattles() {
         <div>
           <h1>战斗记录{records && <small>{records.length} 场</small>}</h1>
           <Link to="/stats">返回战绩</Link>
+          {allowed && records?.length && status?.status === "connected" ? (
+            <GameButton onClick={() => setReview(scope)}>七日对战分析</GameButton>
+          ) : null}
         </div>
         {allowed && status?.status === "connected" && (
           <GameButton
@@ -242,7 +243,7 @@ export default function RecentBattles() {
                   <span>研发点</span>
                   <span>研发效率</span>
                 </div>
-                {groupRecentBattles(records).map((round, index) => (
+                {recentBattlesCache.rounds(records).map((round, index) => (
                   <details className="wt-battle-round" key={round.id} open={index === 0}>
                     <summary>
                       <span className="wt-battle-round-title">
@@ -252,8 +253,7 @@ export default function RecentBattles() {
                       <span className="wt-battle-round-record">
                         <strong>{round.items.length} 场</strong>
                         <span>
-                          <b>{round.items.filter((row) => row.win === true).length} 胜</b> /{" "}
-                          {round.items.filter((row) => row.win === false).length} 负
+                          <b>{round.wins} 胜</b> / {round.losses} 负
                         </span>
                       </span>
                       <span className="wt-battle-round-totals">
@@ -328,6 +328,18 @@ export default function RecentBattles() {
         </>
       )}
       {error && <p role="alert">{error}</p>}
+      {review === scope && allowed && status?.uid && records && (
+        <BattleReview
+          key={scope}
+          uid={status.uid}
+          records={records}
+          close={() => setReview("")}
+          title={title}
+          detail={(item) => (
+            <ExpandedBattleDetail key={item.id} battle={item} scope={scope} uid={status.uid!} />
+          )}
+        />
+      )}
       {loginOpen && allowed && (
         <Modal title="Gaijin 账号" className="wt-account-dialog" close={() => setLoginOpen(false)}>
           <GaijinAccountPanel

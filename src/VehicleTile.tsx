@@ -115,7 +115,7 @@ export function VehicleTile({
       ? gaijinProfile.current.some((row) => row.id === unit.id)
       : undefined;
   const release = vehicleRelease(unit.id);
-  const showNew = newVehicle ?? release.isNew;
+  const showNew = !release.preview && (newVehicle ?? release.isNew);
   const premium =
     unit.premium || unit.kind === "gold" || unit.kind === "pack" || unit.kind === "premium";
   const research =
@@ -254,13 +254,13 @@ export function VehicleTile({
       }
       title={`${showAcquisition ? `${name} · ${exact}` : name}${showNew ? " · 新载具" : ""}${release.preview ? " · 解包预览，参数可能调整" : ""}`}
     >
-      {showNew && (
+      {(showNew || release.preview) && (
         <img
-          className="wt-game-new"
+          className={release.preview ? "wt-game-new is-preview" : "wt-game-new"}
           src={newVehicleIcon}
           width={50}
           height={50}
-          alt="新载具"
+          alt={release.preview ? "解包预览" : "新载具"}
           draggable={false}
         />
       )}

@@ -64,7 +64,12 @@ export function BuyingSelect({
   return (
     <label className="wt-buying-select">
       <span>{label}</span>
-      <GameSelect aria-label={label} value={value} onValueChange={change}>
+      <GameSelect
+        countryFlags={label.includes("国家")}
+        aria-label={label}
+        value={value}
+        onValueChange={change}
+      >
         {all && <option value="all">{all}</option>}
         {options.map(([key, caption]) => (
           <option key={key} value={key}>

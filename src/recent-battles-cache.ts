@@ -1,9 +1,13 @@
 import type { GaijinBattle } from "./gaijin-model";
 
-export type RecentBattleRead = { items: GaijinBattle[]; cacheExpiresAt?: string };
+type Rounds = ReturnType<
+  typeof import("./recent-battles-model").readRecentBattleResponse
+>["rounds"];
+export type RecentBattleRead = { rounds?: Rounds; items: GaijinBattle[]; cacheExpiresAt?: string };
 
 /** Private results use the server's expiry and one verified account/UID scope. */
 export function createRecentBattlesCache(now = Date.now) {
+  const rounds = new WeakMap<GaijinBattle[], Rounds>();
   let slot: {
     scope: string;
     value?: GaijinBattle[];
@@ -12,6 +16,7 @@ export function createRecentBattlesCache(now = Date.now) {
     details: Map<string, Promise<GaijinBattle>>;
   } | null = null;
   return {
+    rounds: (items: GaijinBattle[]) => rounds.get(items) ?? [],
     detail(scope: string, id: string, read: () => Promise<GaijinBattle>) {
       if (!slot || slot.scope !== scope) slot = { scope, expires: 0, details: new Map() };
       const current = slot;
@@ -34,6 +39,7 @@ export function createRecentBattlesCache(now = Date.now) {
       const flight = Promise.resolve()
         .then(read)
         .then((receipt) => {
+          if (receipt.rounds) rounds.set(receipt.items, receipt.rounds);
           if (slot === current) {
             current.value = receipt.items;
             current.details.clear();

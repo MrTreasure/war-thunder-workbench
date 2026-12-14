@@ -10,6 +10,37 @@ const amount = (value: unknown) =>
   typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : null;
 
 /** Validate private responses before rendering; never expose raw payloads or IDs as names. */
+export function readRecentBattleResponse(value: unknown, expectedUid?: string) {
+  const response = record(value);
+  const uid = response.uid;
+  if (typeof uid !== "string" || !/^\d{1,20}$/.test(uid) || (expectedUid && uid !== expectedUid))
+    throw Error("对局账号已变化，请重新读取");
+  const items = readRecentBattles(value, uid);
+  const byId = new Map(items.map((item) => [item.id, item]));
+  if (!Array.isArray(response.rounds)) throw Error("对局数据读取失败，请重试");
+  const rounds = response.rounds.map(
+    (round: {
+      ids: string[];
+      id: string;
+      start: number;
+      end: number;
+      wins: number;
+      losses: number;
+      battles: number;
+      researchPoints: number | null;
+      silverLions: number | null;
+      rpPerHour: number | null;
+    }) => ({ ...round, items: round.ids.flatMap((id) => byId.get(id) ?? []) }),
+  );
+  return {
+    uid,
+    items,
+    rounds,
+    cacheExpiresAt:
+      typeof response.cacheExpiresAt === "string" ? response.cacheExpiresAt : undefined,
+  };
+}
+
 export function readRecentBattles(value: unknown, uid: string): GaijinBattle[] {
   const response = record(value);
   if (response.uid !== uid || !Array.isArray(response.items))
