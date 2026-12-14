@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { useAccountWorkspace } from "./workspace-context";
 import { VehicleActions } from "./components/VehicleActions";
+import { VehicleOffer } from "./VehicleOffer";
 import { VehicleTags } from "./VehicleTags";
 import { VehicleTile } from "./VehicleTile";
 import type { Catalog, Mode, Vehicle, ModificationData } from "./models";
@@ -87,8 +88,9 @@ export function VehicleDetails({
   const setTab = (tab: DetailTab) => setChoice({ id: unit.id, tab });
   const [performanceMode, setPerformanceMode] = useState<"ab" | "rb">(mode === "ab" ? "ab" : "rb");
   const id = `vehicle-${unit.id}-sections`;
+  const hasOffer = unit.kind === "gold" || unit.kind === "pack";
   const items: GameTab<DetailTab>[] = [
-    { value: "tags", label: "载具标签", icon: "details" },
+    { value: "tags", label: hasOffer ? "标签与图集" : "载具标签", icon: "details" },
     { value: "performance", label: "性能对比", icon: "performance" },
     { value: "statistics", label: "性能数值", icon: "details" },
     { value: "equipment", label: "装备与模块", icon: "details" },
@@ -103,11 +105,11 @@ export function VehicleDetails({
       ? [{ value: "route" as const, label: "研发路线", icon: "route" as const }]
       : []),
   ];
-  const ready = choice?.id === unit.id || resolved?.id === unit.id;
+  const ready = hasOffer || choice?.id === unit.id || resolved?.id === unit.id;
   const selectedTab =
     choice?.id === unit.id
       ? choice.tab
-      : resolved?.id === unit.id && resolved.count > 0
+      : hasOffer || (resolved?.id === unit.id && resolved.count > 0)
         ? "tags"
         : "performance";
   const active = items.some((item) => item.value === selectedTab) ? selectedTab : "performance";
@@ -304,7 +306,15 @@ export function VehicleDetails({
           className="wt-detail-panel"
         >
           {item.value === "tags" ? (
-            <VehicleTags key={unit.id} vehicleId={unit.id} onResolved={onTagsResolved} />
+            <>
+              {hasOffer && active === "tags" && <VehicleOffer key={unit.id} unit={unit} />}
+              <VehicleTags
+                showHeading={hasOffer}
+                key={unit.id}
+                vehicleId={unit.id}
+                onResolved={onTagsResolved}
+              />
+            </>
           ) : (
             active === item.value &&
             (!ready ? (

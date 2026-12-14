@@ -1,22 +1,206 @@
-.wt-store-images {
+.wt-offer {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(320px, 80%);
-  gap: 10px;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+  gap: 18px;
+  align-items: start;
+  container-type: inline-size;
+  margin-bottom: 18px;
+}
+.wt-offer-gallery {
+  min-width: 0;
+}
+.wt-offer-info {
+  padding: 16px 18px;
+  background: linear-gradient(115deg, var(--wt-gold-soft), transparent 70%), var(--wt-page);
+  border: 1px solid var(--wt-line);
+  border-top: 2px solid var(--wt-gold);
+  color: var(--wt-body);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.wt-offer-info:only-child {
+  grid-column: 1/-1;
+}
+.wt-offer-info h3 {
+  font-size: 16px;
+  color: var(--wt-ink);
+  margin: 0 0 8px;
+}
+.wt-offer-info .pack-price-details {
+  border: none;
+  background: none;
   margin: 0;
   padding: 0;
+}
+.wt-offer-info :is(.pack-price-heading, .wt-vehicle-price-line) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--wt-gold-line);
+}
+.wt-offer-info :is(.pack-price-heading, .wt-vehicle-price-line) > span {
+  flex: 1 1 auto;
+  font-size: 13px;
+}
+.wt-offer-info :is(.pack-price-heading, .wt-vehicle-price-line) > strong {
+  font-size: 24px;
+  color: var(--wt-gold);
+  font-variant-numeric: tabular-nums;
+}
+.wt-offer-info .pack-price-details > p,
+.wt-offer-info > p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.wt-offer-info h4 {
+  margin: 14px 0 6px;
+  color: var(--wt-muted);
+  font-size: 12px;
+}
+.wt-offer-info ul {
+  padding: 0;
+  margin: 0 0 10px;
   list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
 }
-
-.wt-store-images > li {
-  scroll-snap-align: start;
+.wt-offer-info li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--wt-line);
 }
-
-.wt-store-images img {
+.wt-offer-info li:before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--wt-gold);
+}
+.wt-offer-info a,
+.wt-gallery-modal a {
+  color: var(--wt-accent);
+}
+.wt-gallery-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #101419;
+  isolation: isolate;
+}
+.wt-offer-gallery > .wt-gallery-stage {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+.wt-gallery-stage button {
+  border: 0;
+  padding: 0;
+  color: white;
+  cursor: pointer;
+}
+.wt-gallery-stage .wt-gallery-zoom {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-in;
+  background: none;
+  width: 100%;
+  height: 100%;
+}
+.wt-gallery-stage img,
+.wt-gallery-strip img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   object-fit: contain;
+}
+.wt-gallery-stage > span {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 12px;
+  color: white;
+  background: #111820db;
+  padding: 4px 10px;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.wt-gallery-stage :is(.wt-gallery-prev, .wt-gallery-next) {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 54px;
+  font: 32px/1 sans-serif;
+  background: #0a1017a6;
+}
+.wt-gallery-stage :is(.wt-gallery-prev, .wt-gallery-next):hover {
+  background: #111820ed;
+  color: var(--wt-gold);
+}
+.wt-gallery-prev {
+  left: 0;
+}
+.wt-gallery-next {
+  right: 0;
+}
+.wt-gallery-strip {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 0 4px;
+  scrollbar-width: thin;
+}
+.wt-gallery-strip button {
+  flex: 0 0 84px;
+  height: 50px;
+  padding: 2px;
+  cursor: pointer;
+  background: var(--wt-page);
+  border: 1px solid var(--wt-line);
+  opacity: 0.66;
+}
+.wt-gallery-strip img {
+  object-fit: cover;
+}
+.wt-gallery-strip button:is(:hover, [aria-pressed="true"], :focus-visible) {
+  border-color: var(--wt-gold);
+  opacity: 1;
+}
+.calculator.wt-gallery-modal {
+  width: min(1440px, 96vw);
+  max-height: 96dvh;
+  background: var(--wt-page);
+  padding: 0;
+}
+.wt-gallery-modal .wt-gallery-stage img {
+  height: min(78dvh, 56vw);
+}
+.wt-offer + .wt-vehicle-tags {
+  border-top: 1px solid var(--wt-line);
+  padding-top: 12px;
+}
+@container (max-width:680px) {
+  .wt-offer > * {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 760px) {
+  .wt-offer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .wt-offer-info {
+    padding: 12px;
+  }
+  .wt-gallery-strip button {
+    flex-basis: 76px;
+  }
+  .wt-gallery-modal .wt-gallery-stage img {
+    height: 70dvh;
+  }
 }

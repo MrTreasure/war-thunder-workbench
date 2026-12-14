@@ -1,13 +1,9 @@
 import type { Vehicle, WikiVehicleDetails } from "./models";
-import { PackPriceDetails } from "./PackPrice";
 import { MarketPriceDetails } from "./MarketPrice";
 import { rpText } from "./TreeCanvas";
 import { ResearchPoints } from "./ResearchPoints";
 import { compactResearchPoints } from "./research-number-format";
-import { STATIC_ASSET_BASE } from "./static-asset-url";
-import { useStoreCatalog, type GalleryImage } from "./store-catalog";
 import "./vehicle-wiki-facts.css";
-import "./vehicle-store-images.css";
 
 const modeLabels = { ab: "街机 AB", rb: "历史 RB", sb: "全真 SB" };
 const percent = (value: number | undefined) =>
@@ -26,107 +22,72 @@ function Reward({ value, mode }: { value: RewardPercent | undefined; mode: "ab" 
     </span>
   );
 }
-function StoreImages({ images, label }: { images?: GalleryImage[]; label: string }) {
-  if (!images?.length) return null;
-  return (
-    <ul className="wt-store-images" aria-label={label}>
-      {images.map(({ path }, index) => {
-        const url = `${STATIC_ASSET_BASE}/${path}`;
-        return (
-          <li key={path}>
-            <a href={url} target="_blank" rel="noreferrer">
-              <img src={url} alt={`${label} ${index + 1}`} loading="lazy" />
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
 export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
   const details = unit.wikiDetails,
     rewards = details?.rewards;
   const datamine = unit.datamineRewards;
   const purchase = details?.purchase;
-  const catalog = useStoreCatalog(unit.kind === "pack" || unit.kind === "gold");
-  const entry = catalog?.vehicles[unit.id];
-  const productId = unit.kind === "pack" ? (entry?.productId ?? unit.packPrice?.productId) : null;
-  const product = productId ? catalog?.products[productId] : undefined;
   return (
     <div className="wt-vehicle-wiki">
-      <section aria-labelledby="wt-vehicle-purchase-title">
-        <h3 id="wt-vehicle-purchase-title">获取与价格</h3>
-        {(unit.side === "research" || unit.kind === "squadron") && (
-          <div className="wt-vehicle-price-line">
-            <span>{unit.kind === "squadron" ? "联队研发点" : "载具研发点"}</span>
-            <strong>
-              {unit.rp ? (
-                <ResearchPoints>{compactResearchPoints(unit.rp)}</ResearchPoints>
-              ) : (
-                rpText(unit)
-              )}
-            </strong>
-          </div>
-        )}
-        {unit.kind === "gold" && (
-          <div className="wt-vehicle-price-line">
-            <span>
-              {unit.gePrice?.priceBasis === "derived_from_explicit_discount"
-                ? "金鹰常规参考价"
-                : "金鹰原价"}
-            </span>
-            <strong>
-              {unit.price === null ? "暂无报价" : `${unit.price.toLocaleString("zh-CN")} GE`}
-            </strong>
-          </div>
-        )}
-        {unit.gePrice && (
-          <p className="wt-vehicle-facts-source">
-            <a href={unit.gePrice.source} target="_blank" rel="noreferrer">
-              历史活动价 {unit.gePrice.historicalSaleGe.toLocaleString("zh-CN")} GE · 优惠{" "}
-              {unit.gePrice.promotionPercent}%
-            </a>
-            {unit.gePrice.priceBasis === "derived_from_explicit_discount" &&
-              "；常规参考价依据同一官方公告的活动价与明确折扣推算，不是官方直接标价。"}
-          </p>
-        )}
-        {unit.acquisition?.availabilityLabel && (
-          <p className="wt-vehicle-facts-source" title={unit.acquisition.availabilityReason}>
-            {unit.acquisition.availabilityLabel}
-            {unit.acquisition.availabilityReason ? ` · ${unit.acquisition.availabilityReason}` : ""}
-          </p>
-        )}
-        {purchase?.currency === "SL" && (
-          <div className="wt-vehicle-price-line">
-            <span>银狮购车价</span>
-            <strong>
-              {purchase.amount === 0 ? "免费" : `${purchase.amount.toLocaleString("zh-CN")} SL`}
-            </strong>
-          </div>
-        )}
-        <PackPriceDetails unit={unit} product={product?.details} />
-        <MarketPriceDetails unit={unit} />
-        {purchase && (
-          <small className="wt-vehicle-facts-source">
-            购车价核对：{purchase.checkedAt.slice(0, 10)}
-          </small>
-        )}
-        {unit.rpCheckedAt && (unit.side === "research" || unit.kind === "squadron") && (
-          <small className="wt-vehicle-facts-source">
-            研发点核对：{unit.rpCheckedAt.slice(0, 10)}
-          </small>
-        )}
-        {unit.side !== "research" && !["gold", "pack", "squadron"].includes(unit.kind) && (
-          <p className="wt-vehicle-facts-note">
-            通过对应活动、市场或其他获取渠道获得，具体可用状态以游戏和官方页面为准。
-          </p>
-        )}
-      </section>
-      <StoreImages
-        images={unit.kind === "gold" ? entry?.wallpapers : product?.media?.slides}
-        label={unit.kind === "gold" ? "官方壁纸" : "官方图集"}
-      />
-      <StoreImages images={product?.media?.attachments} label="礼包附图" />
+      {unit.kind !== "gold" && unit.kind !== "pack" && (
+        <section aria-labelledby="wt-vehicle-purchase-title">
+          <h3 id="wt-vehicle-purchase-title">获取与价格</h3>
+          {(unit.side === "research" || unit.kind === "squadron") && (
+            <div className="wt-vehicle-price-line">
+              <span>{unit.kind === "squadron" ? "联队研发点" : "载具研发点"}</span>
+              <strong>
+                {unit.rp ? (
+                  <ResearchPoints>{compactResearchPoints(unit.rp)}</ResearchPoints>
+                ) : (
+                  rpText(unit)
+                )}
+              </strong>
+            </div>
+          )}
+          {unit.gePrice && (
+            <p className="wt-vehicle-facts-source">
+              <a href={unit.gePrice.source} target="_blank" rel="noreferrer">
+                历史活动价 {unit.gePrice.historicalSaleGe.toLocaleString("zh-CN")} GE · 优惠{" "}
+                {unit.gePrice.promotionPercent}%
+              </a>
+              {unit.gePrice.priceBasis === "derived_from_explicit_discount" &&
+                "；常规参考价依据同一官方公告的活动价与明确折扣推算，不是官方直接标价。"}
+            </p>
+          )}
+          {unit.acquisition?.availabilityLabel && (
+            <p className="wt-vehicle-facts-source" title={unit.acquisition.availabilityReason}>
+              {unit.acquisition.availabilityLabel}
+              {unit.acquisition.availabilityReason
+                ? ` · ${unit.acquisition.availabilityReason}`
+                : ""}
+            </p>
+          )}
+          {purchase?.currency === "SL" && (
+            <div className="wt-vehicle-price-line">
+              <span>银狮购车价</span>
+              <strong>
+                {purchase.amount === 0 ? "免费" : `${purchase.amount.toLocaleString("zh-CN")} SL`}
+              </strong>
+            </div>
+          )}
+          <MarketPriceDetails unit={unit} />
+          {purchase && (
+            <small className="wt-vehicle-facts-source">
+              购车价核对：{purchase.checkedAt.slice(0, 10)}
+            </small>
+          )}
+          {unit.rpCheckedAt && (unit.side === "research" || unit.kind === "squadron") && (
+            <small className="wt-vehicle-facts-source">
+              研发点核对：{unit.rpCheckedAt.slice(0, 10)}
+            </small>
+          )}
+          {unit.side !== "research" && !["gold", "pack", "squadron"].includes(unit.kind) && (
+            <p className="wt-vehicle-facts-note">
+              通过对应活动、市场或其他获取渠道获得，具体可用状态以游戏和官方页面为准。
+            </p>
+          )}
+        </section>
+      )}
       <section aria-labelledby="wt-vehicle-rewards-title">
         <h3 id="wt-vehicle-rewards-title">收益倍率</h3>
         {datamine ? (

@@ -28,25 +28,29 @@ export function PackPriceDetails({ unit, product }: { unit: Vehicle; product?: S
   return (
     <section className="pack-price-details" aria-label="礼包价格">
       <div className="pack-price-heading">
-        <span>官方礼包价格</span>
-        <strong>{amount === null ? "暂无报价" : cnyPrice(amount)}</strong>
+        <span>整包价格</span>
+        <strong>{amount === null ? "暂无报价" : "¥" + cnyPrice(amount)}</strong>
         {amount !== null && regular !== null && regular > amount && (
-          <del aria-label={`原价 ${cnyPrice(regular)}`}>{cnyPrice(regular)}</del>
+          <del aria-label={`原价 ${cnyPrice(regular)}`}>¥{cnyPrice(regular)}</del>
         )}
       </div>
+      {product?.status === "not_listed" && <p>当前商城未上架</p>}
       {price?.title && <p>{priceDisplayNote(price.title)}</p>}
       {product?.status === "listed" && product.content.length > 0 && (
-        <ul aria-label="礼包内容">
-          {product.content.map((item, index) => (
-            <li key={index}>
-              {item.kind === "item"
-                ? item.text
-                : item.kind === "premiumDays"
-                  ? `高级账号 ${item.amount} 天`
-                  : `${item.amount.toLocaleString("zh-CN")} ${item.kind === "goldenEagles" ? "金鹰" : "银狮"}`}
-            </li>
-          ))}
-        </ul>
+        <>
+          <h4>礼包内容</h4>
+          <ul aria-label="礼包内容">
+            {product.content.map((item, index) => (
+              <li key={index}>
+                {item.kind === "item"
+                  ? item.text
+                  : item.kind === "premiumDays"
+                    ? `高级账号 ${item.amount} 天`
+                    : `${item.amount.toLocaleString("zh-CN")} ${item.kind === "goldenEagles" ? "金鹰" : "银狮"}`}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
       {checkedAt && <small>价格核对于 {checkedAt.slice(0, 10)}</small>}
     </section>

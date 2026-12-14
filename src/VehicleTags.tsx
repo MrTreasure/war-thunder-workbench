@@ -142,10 +142,12 @@ function VehicleTagDialog({
   );
 }
 export function VehicleTags({
+  showHeading,
   vehicleId,
   onResolved,
 }: {
   vehicleId: string;
+  showHeading?: boolean;
   onResolved?: (count: number) => void;
 }) {
   const account = useWorkbenchAccount();
@@ -190,6 +192,7 @@ export function VehicleTags({
   return (
     <section className="wt-vehicle-tags" aria-label="载具标签">
       <div className="wt-detail-section-heading">
+        {showHeading && <h3>载具标签</h3>}
         <GameButton
           tone="battle"
           title={!account.session?.user ? "登录后可为载具打标" : undefined}
