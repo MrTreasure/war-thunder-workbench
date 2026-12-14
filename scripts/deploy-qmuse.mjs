@@ -4,8 +4,8 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const args = process.argv.slice(2);
-if (args.some((arg) => arg !== "--dry-run"))
-  throw Error("Usage: pnpm run deploy:qmuse [--dry-run]");
+if (args.some((arg) => !["--dry-run", "--force-import"].includes(arg)))
+  throw Error("Usage: pnpm run deploy:qmuse [--dry-run | --force-import]");
 const dryRun = args.includes("--dry-run");
 function run(args) {
   const r = spawnSync("pnpm", args, {
@@ -53,6 +53,7 @@ run([
   "qmuse-cli",
   "import",
   ".",
+  ...(args.includes("--force-import") ? ["--force"] : []),
   "--title",
   "战雷工作台 · 战绩查询、科技树与地图走线",
   "--no-open",
@@ -89,10 +90,10 @@ await writeFile(
 for (let attempt = 0; attempt < 150; attempt++) {
   const status = await api("GET", `/api/deploy/query?id=${encodeURIComponent(id)}`);
   if (status.status === "DEPLOYED") {
-    const response = await fetch(
-      `https://wt.app.qmuse.pub/?release=${versionId}-${Date.now()}`,
-      { cache: "no-store", signal: AbortSignal.timeout(20000) },
-    );
+    const response = await fetch(`https://wt.app.qmuse.pub/?release=${versionId}-${Date.now()}`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(20000),
+    });
     const html = await response.text();
     if (!response.ok || !html.includes(`"appVersionId":"${versionId}"`))
       throw Error(
