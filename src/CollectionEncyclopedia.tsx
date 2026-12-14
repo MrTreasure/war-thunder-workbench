@@ -8,8 +8,8 @@ import { Modal } from "./Modal";
 import "./collection-encyclopedia.css";
 
 import { labels, keyOf, searchCollection } from "./collection-search";
-type Kind = keyof typeof labels;
-const kinds = Object.keys(labels) as Kind[];
+type Kind = CollectionItem["kind"];
+const kinds = Object.keys(labels).filter((k) => k !== "all") as Kind[];
 const pageSize = 36;
 // Keep the same repository, commit and artwork when a raw GitHub request fails.
 function retryArtwork(img: HTMLImageElement) {
@@ -136,8 +136,12 @@ function Entry({ item, close }: { item: CollectionItem; close: () => void }) {
                 ),
             )}
           </dl>
-          <h3>背景介绍</h3>
-          <p>{item.description || "暂无背景介绍"}</p>
+          {item.description && (
+            <>
+              <h3>背景介绍</h3>
+              <p>{item.description}</p>
+            </>
+          )}
           <h3>获取方式</h3>
           {item.gold != null && (
             <p className="wt-collection-gold">金鹰标价　{item.gold.toLocaleString("zh-CN")} GE</p>
@@ -154,9 +158,6 @@ function Entry({ item, close }: { item: CollectionItem; close: () => void }) {
               {item.acquisitionCheckedAt ? " · 核对 " + item.acquisitionCheckedAt.slice(0, 10) : ""}
             </a>
           )}
-          {(item.acquisition || item.market != null || item.gold != null) && (
-            <small>历史活动和标价仅供参考，当前可用性以游戏内为准。</small>
-          )}
           {source ? (
             <a href={source} target="_blank" rel="noopener noreferrer">
               查看资料来源 ↗
@@ -172,7 +173,7 @@ function Entry({ item, close }: { item: CollectionItem; close: () => void }) {
 
 export default function CollectionEncyclopedia() {
   const { items, loading, error, retry } = useCollection();
-  const [kind, setKind] = useState<Kind>("all");
+  const [kind, setKind] = useState<Kind>("avatar");
   const [query, search] = useState("");
   const [category, setCategory] = useState("");
   const [method, setMethod] = useState("");
@@ -196,11 +197,6 @@ export default function CollectionEncyclopedia() {
       groups.get(item.kind)?.push(item);
       entries.set(keyOf(item), item);
     }
-    // Interleave the six collections so the first page is a genuine cross-section.
-    const all = groups.get("all")!;
-    const lists = kinds.slice(1).map((k) => groups.get(k)!);
-    for (let i = 0; all.length < items.length && i < items.length; i++)
-      for (const group of lists) if (group[i]) all.push(group[i]);
     return { groups, entries, avatars: groups.get("avatar")!.filter((a) => a.image) };
   }, [items]);
   const pool = catalog.groups.get(kind)!;
@@ -333,11 +329,11 @@ export default function CollectionEncyclopedia() {
             <p>没有符合条件的收藏</p>
             <GameButton
               onClick={() => {
-                setKind("all");
+                setKind("avatar");
                 clear();
               }}
             >
-              查看全部收藏
+              查看头像
             </GameButton>
           </div>
         ) : (

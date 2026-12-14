@@ -1014,6 +1014,20 @@
       "acquisition": "历史活动「圣安德鲁日」：2026-11-30 11:00 至 2026-12-03 11:00 UTC，可在个人资料 → 贴花 → 通用 → 世界旗帜中使用金鹰购买苏格兰旗。公告未注明金额；活动已结束。",
       "source": "https://warthunder.com/en/news/10350-event-three-decals-for-st-andrews-day-en",
       "checkedAt": "2026-12-14T06:33:30.281841+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_bomb_on_tank",
+      "acquisition": "Thunder CUP 2025 第三周 Twitch Drops：2025 年 2 月 14 日 17:00 UTC 起、2 月 15—16 日 15:00 UTC 起，观看官方英语、德语、法语、俄语或波兰语电竞频道直播可领取「未爆弹」地面载具装饰物。需要关联 Twitch 与 Gaijin 账号，并在 Twitch 掉宝页面领取奖励。",
+      "source": "https://warthunder.com/en/news/9352-esport-watch-top-teams-battle-it-out-in-thunder-cup-2025-and-get-yourself-awesome-twitch-drops-en",
+      "checkedAt": "2026-12-14T06:51:18.029165+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "team_mountain_decal",
+      "acquisition": "Thunder CUP 2025 第二周 Twitch Drops：2025 年 2 月 7 日 17:00 UTC 起、2 月 8—9 日 15:00 UTC 起，观看官方电竞频道直播领取「山巅强队」贴花。需要关联 Twitch 与 Gaijin 账号，并领取掉宝奖励。",
+      "source": "https://warthunder.com/en/news/9352-esport-watch-top-teams-battle-it-out-in-thunder-cup-2025-and-get-yourself-awesome-twitch-drops-en",
+      "checkedAt": "2026-12-14T06:51:18.029165+00:00"
     }
   ],
   "sources": [
@@ -1052,6 +1066,12 @@
       "checkedAt": "2026-12-14T06:33:30.281841+00:00",
       "bytes": 113631,
       "sha256": "726e3a82240cd25467dd5907c89cf437961eb6cf15c04a09fa0141355895ff1d"
+    },
+    {
+      "url": "https://warthunder.com/en/news/9352-esport-watch-top-teams-battle-it-out-in-thunder-cup-2025-and-get-yourself-awesome-twitch-drops-en",
+      "checkedAt": "2026-12-14T06:51:18.029165+00:00",
+      "bytes": 145301,
+      "sha256": "6c58327ed5378d448e1d75d84639011009d52749065b33ca7f784d6a42852d3b"
     }
   ]
 }
