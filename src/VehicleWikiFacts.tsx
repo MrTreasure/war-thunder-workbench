@@ -1,191 +1,182 @@
-import { t, getLocale, localize } from "./i18n/core";
+import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 import type { Vehicle, WikiVehicleDetails } from "./models";
-import { PackPriceDetails } from "./PackPrice";
 import { MarketPriceDetails } from "./MarketPrice";
 import { rpText } from "./TreeCanvas";
 import { ResearchPoints } from "./ResearchPoints";
 import { compactResearchPoints } from "./research-number-format";
 import "./vehicle-wiki-facts.css";
 
-const modeLabels = { ab: "街机 AB", rb: "历史 RB", sb: "全真 SB" };
+const modeLabels = { ab: t("街机 AB"), rb: t("历史 RB"), sb: t("全真 SB") };
 const percent = (value: number | undefined) =>
-  value === undefined ? "—" : `${value.toLocaleString(getLocale(), { maximumFractionDigits: 2 })}%`;
+  value === undefined ? "—" : `${value.toLocaleString("zh-CN", { maximumFractionDigits: 2 })}%`;
 type RewardPercent = NonNullable<WikiVehicleDetails["rewards"]>["rp"];
 function Reward({ value, mode }: { value: RewardPercent | undefined; mode: "ab" | "rb" | "sb" }) {
+ useLocale();
   return (
     <span
-      title={localize(
+      title={
         value && value.factor !== 1 && value.basePercent[mode] !== undefined
           ? `Wiki 显示：${value.factor} × ${value.basePercent[mode]}%`
-          : undefined,
-      )}
+          : undefined
+      }
     >
-      {localize(percent(value?.percent[mode]))}
+      {percent(value?.percent[mode])}
     </span>
   );
 }
 export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
-  useLocale();
+ useLocale();
   const details = unit.wikiDetails,
     rewards = details?.rewards;
+  const datamine = unit.datamineRewards;
   const purchase = details?.purchase;
   return (
     <div className="wt-vehicle-wiki">
-      <section aria-labelledby="wt-vehicle-purchase-title">
-        <h3 id="wt-vehicle-purchase-title">{t("获取与价格")}</h3>
-        {localize(
-          (unit.side === "research" || unit.kind === "squadron") && (
+      {unit.kind !== "gold" && unit.kind !== "pack" && (
+        <section aria-labelledby="wt-vehicle-purchase-title">
+          <h3 id="wt-vehicle-purchase-title">{t("获取与价格")}</h3>
+          {(unit.side === "research" || unit.kind === "squadron") && (
             <div className="wt-vehicle-price-line">
-              <span>{localize(unit.kind === "squadron" ? "联队研发点" : "载具研发点")}</span>
+              <span>{unit.kind === "squadron" ? t("联队研发点") : t("载具研发点")}</span>
               <strong>
-                {localize(
-                  unit.rp ? (
-                    <ResearchPoints>{localize(compactResearchPoints(unit.rp))}</ResearchPoints>
-                  ) : (
-                    rpText(unit)
-                  ),
+                {unit.rp ? (
+                  <ResearchPoints>{compactResearchPoints(unit.rp)}</ResearchPoints>
+                ) : (
+                  rpText(unit)
                 )}
               </strong>
             </div>
-          ),
-        )}
-        {localize(
-          unit.kind === "gold" && (
-            <div className="wt-vehicle-price-line">
-              <span>
-                {localize(
-                  unit.gePrice?.priceBasis === "derived_from_explicit_discount"
-                    ? "金鹰常规参考价"
-                    : "金鹰原价",
-                )}
-              </span>
-              <strong>
-                {localize(
-                  unit.price === null ? "暂无报价" : `${unit.price.toLocaleString(getLocale())} GE`,
-                )}
-              </strong>
-            </div>
-          ),
-        )}
-        {localize(
-          unit.gePrice && (
+          )}
+          {unit.gePrice && (
             <p className="wt-vehicle-facts-source">
-              <a href={unit.gePrice.source} target="_blank" rel="noreferrer">
-                {t("历史活动价")}
-                {localize(unit.gePrice.historicalSaleGe.toLocaleString(getLocale()))}
-                {t("GE · 优惠")}
-                {localize(" ")}
-                {localize(unit.gePrice.promotionPercent)}%
+              <a href={unit.gePrice.source} target="_blank" rel="noreferrer">{t("历史活动价")}{unit.gePrice.historicalSaleGe.toLocaleString("zh-CN")}{t("GE · 优惠")}{" "}
+                {unit.gePrice.promotionPercent}%
               </a>
-              {localize(
-                unit.gePrice.priceBasis === "derived_from_explicit_discount" &&
-                  "；常规参考价依据同一官方公告的活动价与明确折扣推算，不是官方直接标价。",
-              )}
+              {unit.gePrice.priceBasis === "derived_from_explicit_discount" &&
+                t("；常规参考价依据同一官方公告的活动价与明确折扣推算，不是官方直接标价。")}
             </p>
-          ),
-        )}
-        {localize(
-          unit.acquisition?.availabilityLabel && (
-            <p
-              className="wt-vehicle-facts-source"
-              title={localize(unit.acquisition.availabilityReason)}
-            >
-              {localize(unit.acquisition.availabilityLabel)}
-              {localize(
-                unit.acquisition.availabilityReason
-                  ? ` · ${t(unit.acquisition.availabilityReason)}`
-                  : "",
-              )}
+          )}
+          {unit.acquisition?.availabilityLabel && (
+            <p className="wt-vehicle-facts-source" title={unit.acquisition.availabilityReason}>
+              {unit.acquisition.availabilityLabel}
+              {unit.acquisition.availabilityReason
+                ? ` · ${unit.acquisition.availabilityReason}`
+                : ""}
             </p>
-          ),
-        )}
-        {localize(
-          purchase?.currency === "SL" && (
+          )}
+          {purchase?.currency === "SL" && (
             <div className="wt-vehicle-price-line">
               <span>{t("银狮购车价")}</span>
               <strong>
-                {localize(
-                  purchase.amount === 0
-                    ? "免费"
-                    : `${purchase.amount.toLocaleString(getLocale())} SL`,
-                )}
+                {purchase.amount === 0 ? t("免费") : `${purchase.amount.toLocaleString("zh-CN")} SL`}
               </strong>
             </div>
-          ),
-        )}
-        <PackPriceDetails unit={unit} />
-        <MarketPriceDetails unit={unit} />
-        {localize(
-          purchase && (
-            <small className="wt-vehicle-facts-source">
-              {t("购车价核对：")}
-              {localize(purchase.checkedAt.slice(0, 10))}
+          )}
+          <MarketPriceDetails unit={unit} />
+          {purchase && (
+            <small className="wt-vehicle-facts-source">{t("购车价核对：")}{purchase.checkedAt.slice(0, 10)}
             </small>
-          ),
-        )}
-        {localize(
-          unit.rpCheckedAt && (unit.side === "research" || unit.kind === "squadron") && (
-            <small className="wt-vehicle-facts-source">
-              {t("研发点核对：")}
-              {localize(unit.rpCheckedAt.slice(0, 10))}
+          )}
+          {unit.rpCheckedAt && (unit.side === "research" || unit.kind === "squadron") && (
+            <small className="wt-vehicle-facts-source">{t("研发点核对：")}{unit.rpCheckedAt.slice(0, 10)}
             </small>
-          ),
-        )}
-        {localize(
-          unit.side !== "research" && !["gold", "pack", "squadron"].includes(unit.kind) && (
-            <p className="wt-vehicle-facts-note">
-              {t("通过对应活动、市场或其他获取渠道获得，具体可用状态以游戏和官方页面为准。")}
-            </p>
-          ),
-        )}
-      </section>
+          )}
+          {unit.side !== "research" && !["gold", "pack", "squadron"].includes(unit.kind) && (
+            <p className="wt-vehicle-facts-note">{t("通过对应活动、市场或其他获取渠道获得，具体可用状态以游戏和官方页面为准。")}</p>
+          )}
+        </section>
+      )}
       <section aria-labelledby="wt-vehicle-rewards-title">
         <h3 id="wt-vehicle-rewards-title">{t("收益倍率")}</h3>
-        {localize(
-          rewards ? (
-            <>
-              <table className="wt-vehicle-reward-table">
-                <thead>
-                  <tr>
-                    <th scope="col">{t("模式")}</th>
-                    <th scope="col">{t("研发点")}</th>
-                    <th scope="col">{t("银狮")}</th>
+        {datamine ? (
+          <>
+            <table className="wt-vehicle-reward-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t("模式")}</th>
+                  <th scope="col">{t("研发点")}</th>
+                  <th scope="col">{t("银狮")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(["ab", "rb", "sb"] as const).map((mode) => (
+                  <tr key={mode}>
+                    <th scope="row">{modeLabels[mode]}</th>
+                    <td
+                      title={
+                        datamine.rp
+                          ? `基础系数 ${datamine.rp.raw} × 载具固有加成 ${datamine.rp.factor}`
+                          : undefined
+                      }
+                    >
+                      {percent(datamine.rp?.percent)}
+                    </td>
+                    <td
+                      title={
+                        datamine.sl?.[mode]
+                          ? `原始系数 ${datamine.sl[mode].raw}，按客户端显示规则取整`
+                          : undefined
+                      }
+                    >
+                      {percent(datamine.sl?.[mode]?.percent)}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {localize(
-                    (["ab", "rb", "sb"] as const).map((mode) => (
-                      <tr key={mode}>
-                        <th scope="row">{localize(modeLabels[mode])}</th>
-                        <td>
-                          <Reward value={rewards.rp} mode={mode} />
-                        </td>
-                        <td>
-                          <Reward value={rewards.sl} mode={mode} />
-                        </td>
-                      </tr>
-                    )),
-                  )}
-                </tbody>
-              </table>
-              <small className="wt-vehicle-facts-source">
-                {t("Wiki 载具资料 ·")}
-                {localize(rewards.checkedAt.slice(0, 10))}
-              </small>
-            </>
-          ) : (
-            <p className="wt-vehicle-facts-note">
-              {localize(
-                details?.rewardStatus?.state === "not_listed"
-                  ? "官方页面暂未列出该载具的收益倍率。"
-                  : "尚未采集到该载具的收益倍率。",
-              )}
-            </p>
-          ),
+                ))}
+              </tbody>
+            </table>
+            {datamine.status === "not_present" && (
+              <p className="wt-vehicle-facts-note">此版本解包未找到该载具的收益配置，数值未知。</p>
+            )}
+            <small className="wt-vehicle-facts-source">
+              <a href={datamine.source} target="_blank" rel="noreferrer">
+                客户端解包资料 · {datamine.version}
+              </a>
+              {" · "}
+              {datamine.checkedAt.slice(0, 10)}
+            </small>
+            {datamine.premium && (
+              <p className="wt-vehicle-facts-note">已包含金币载具的固有收益加成。</p>
+            )}
+          </>
+        ) : rewards ? (
+          <>
+            <table className="wt-vehicle-reward-table">
+              <thead>
+                <tr>
+                  <th scope="col">{t("模式")}</th>
+                  <th scope="col">{t("研发点")}</th>
+                  <th scope="col">{t("银狮")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(["ab", "rb", "sb"] as const).map((mode) => (
+                  <tr key={mode}>
+                    <th scope="row">{modeLabels[mode]}</th>
+                    <td>
+                      <Reward value={rewards.rp} mode={mode} />
+                    </td>
+                    <td>
+                      <Reward value={rewards.sl} mode={mode} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <small className="wt-vehicle-facts-source">{t("Wiki 载具资料 ·")}{rewards.checkedAt.slice(0, 10)}
+            </small>
+          </>
+        ) : (
+          <p className="wt-vehicle-facts-note">
+            {details?.rewardStatus?.state === "not_listed"
+              ? t("官方页面暂未列出该载具的收益倍率。")
+              : t("尚未采集到该载具的收益倍率。")}
+          </p>
         )}
         <p className="wt-vehicle-facts-note">
-          {t("展示载具资料中的获取百分比，非单局最终收益；账号和活动加成以实际结算为准。")}
+          {datamine
+            ? "按客户端规则展示载具收益百分比，不包含高级账号、额外购买的护符、增益卡及活动加成；非单局最终收益。"
+            : t("展示载具资料中的获取百分比，非单局最终收益；账号和活动加成以实际结算为准。")}
         </p>
       </section>
     </div>

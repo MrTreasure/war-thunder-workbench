@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "name": "金鹰",
-  "notice": "金鹰为本站查询权益，与战争雷霆官方金鹰无关，不可在游戏内使用。",
+  "name": "红票",
+  "notice": "红票为本站查询权益，不是游戏内货币，不可在游戏内使用。",
   "legacyBalanceConversion": "1:1",
-  "registrationGrant": 10,
+  "registrationGrant": 0,
   "dailyVisitGrant": 5,
   "cumulative": true,
   "guestGrant": 0,

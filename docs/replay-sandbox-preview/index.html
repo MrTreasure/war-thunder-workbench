@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>沙盘复盘 · 战雷工作台</title>
+    <link rel="preload" href="../../src/assets/WTSymbols.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./layout.css">
+    <script src="./manifest.js" defer></script>
+    <script type="module" src="./sandbox.js"></script>
+  </head>
+  <body>
+    <main>
+      <p id="status" class="status" role="status">正在打开录像…</p>
+      <section id="workspace" hidden aria-label="对局回放">
+        <div class="board">
+          <section class="stage" aria-label="对局地图">
+            <header class="map-head">
+              <div class="map-heading">
+                <h1 id="map-name"></h1>
+                <div class="map-meta">
+                  <button id="exit-replay" type="button" hidden>‹ 最近对局</button>
+                  <span id="map-mode"></span>
+                  <a id="official-replay" target="_blank" rel="noopener noreferrer" title="打开战雷官方录像" hidden></a>
+                  <a id="decoder-source" target="_blank" rel="noopener noreferrer" hidden>解码器源码</a>
+                  <span id="demo-tag" hidden>模拟对局 · 无官方录像</span>
+                </div>
+              </div>
+              <div class="map-actions">
+                <div class="map-switch" role="group" aria-label="地图载具显示">
+                  <button id="mode-icons" type="button" aria-pressed="true">图标</button>
+                  <button id="mode-names" type="button" aria-pressed="false">名称</button>
+                </div>
+                <button id="pressure" type="button" aria-pressed="false" aria-controls="pressure-legend">战场态势</button>
+                <button id="full-map" type="button" aria-pressed="false">全图</button>
+                <button id="open-roster" class="results-trigger" type="button" aria-haspopup="dialog">战绩表</button>
+                <div id="map-zoom" class="map-zoom" role="group" aria-label="地图缩放">
+                  <button id="zoom-out" class="map-zoom-step" type="button" aria-controls="map" aria-label="缩小地图" title="缩小地图">−</button>
+                  <button id="zoom-reset" type="button" aria-controls="map" aria-label="重置地图缩放" title="在地图上滚轮或双指捏合缩放；点击重置">100%</button>
+                  <button id="zoom-in" class="map-zoom-step" type="button" aria-controls="map" aria-label="放大地图" title="放大地图">+</button>
+                </div>
+              </div>
+            </header>
+            <div class="viewport">
+              <canvas id="map" role="img" tabindex="0" aria-label="双方载具路线和对战位置。滚轮、双指捏合或加减键缩放。开启战场态势后，可用方向键查看附近兵力。"></canvas>
+              <div id="map-readout" class="map-readout" hidden><b id="map-player"></b><span id="map-vehicle"></span><span id="map-contact" class="spot-legend" hidden><img data-icon="detected" alt=""> 侦测事件</span></div>
+            </div>
+            <div id="pressure-legend" class="pressure-legend" aria-label="态势图例" hidden>
+              <span class="pressure-side pressure-ally" id="pressure-ally">我方靠近</span><span class="pressure-side pressure-enemy" id="pressure-enemy">敌方靠近</span><span class="pressure-side pressure-both">双方接近</span>
+              <p>邻近地面载具连成态势带，不代表射界或占领。点地图查看附近兵力。</p>
+              <output id="pressure-readout" aria-live="polite" hidden></output>
+            </div>
+            <div class="timeline">
+              <div class="transport">
+                <div class="transport-main">
+                  <button id="play" class="play" type="button" aria-label="播放"><img id="play-icon" data-icon="play" alt=""></button>
+                  <button id="restart" type="button" aria-label="回到首车进场" title="回到首车进场"><img data-icon="restart" alt=""></button>
+                  <div class="transport-time"><output id="elapsed" for="timeline">00:00</output><span class="slash">/</span><span id="duration">00:00</span></div>
+                  <div id="speed" class="speed-control" role="group" aria-label="播放倍速">
+                    <span>倍速</span>
+                    <div class="speed-stepper">
+                      <button id="speed-down" type="button" aria-label="降低播放倍速" title="降低播放倍速">‹</button>
+                      <output id="speed-value" for="speed-down speed-up">1×</output>
+                      <button id="speed-up" type="button" aria-label="提高播放倍速" title="提高播放倍速">›</button>
+                    </div>
+                  </div>
+                </div>
+                <button id="layer-menu" class="layer-menu-trigger" type="button" aria-expanded="false" aria-controls="replay-layer-options">图层</button>
+                <div id="replay-layer-options" class="toggles replay-layer-toggles" role="group" aria-label="地图图层"><label><input id="trails" type="checkbox" checked> 载具轨迹</label><label><input id="deaths" type="checkbox" checked> 死亡标记</label><label><input id="shots" type="checkbox" checked> 开火位置</label><label><input id="hits" type="checkbox" checked> 受击位置</label><label><input id="projectiles" type="checkbox" checked> 炮弹／导弹</label><label><input id="links" type="checkbox" checked> 交火连线</label></div>
+              </div>
+              <label class="sr-only" for="timeline">录像进度</label>
+              <div class="scrubber"><div id="ticks" aria-hidden="true"></div><input id="timeline" type="range" min="0" step="100" value="0"><div class="deployment-track"><button id="deployment" type="button" class="deployment"></button></div></div>
+            </div>
+            <div class="legend" aria-label="战场图例">
+              <span class="team-legend" data-team="3" id="tracked-legend" hidden>跟踪玩家</span>
+              <span class="spot-legend"><img data-icon="detected" alt="">侦测事件</span>
+              <span class="shot-legend">开火位置</span>
+              <span class="hit-legend">受击位置</span>
+              <span class="damage-link-legend">击伤连线</span>
+              <span id="other-projectiles" class="projectile-legend">其他弹道</span>
+              <span id="outgoing-projectiles" class="projectile-legend projectile-outgoing" hidden>射出弹道</span>
+              <span id="incoming-projectiles" class="projectile-legend projectile-incoming" hidden>命中本车</span>
+              <span id="near-projectiles" class="projectile-legend projectile-near" hidden>来弹近掠</span>
+              <span class="projectile-symbol"><img data-icon="projectile_rocket" alt="">导弹／火箭</span>
+              <span class="projectile-legend projectile-estimated">估算炮线</span>
+              <span id="projectile-summary"></span>
+              <button id="next-projectile" type="button">下一段弹道</button>
+              <button id="next-incoming" type="button" hidden>下一发来弹</button>
+              <span id="follow-label" class="follow-label"></span>
+              <label id="full-trail-control" class="trail-option" hidden><input id="full-trail" type="checkbox"> 整局轨迹</label>
+              <label id="focus-fire-control" class="trail-option" hidden><input id="focus-fire" type="checkbox"> 只看跟踪玩家交火</label>
+              <button id="stop-following" type="button" hidden>取消跟踪</button>
+            </div>
+          </section>
+          <aside class="inspector" aria-label="对战记录">
+            <section class="feed" aria-labelledby="event-label">
+              <header class="feed-header">
+                <div class="feed-title"><h2 id="event-label">对战记录</h2><output id="kill-count" aria-label="当前筛选下的记录数" aria-live="off">0</output></div>
+                <details id="event-filter" class="event-filter">
+                  <summary id="event-filter-summary" aria-controls="event-filter-options"><span class="sr-only">筛选消息类型：</span><span id="event-filter-status">全部消息</span></summary>
+                  <fieldset id="event-filter-options" class="event-filter-options">
+                    <legend class="sr-only">消息类型，可多选</legend>
+                    <label class="event-filter-all"><input id="event-filter-all" type="checkbox" checked> 全选</label>
+                  </fieldset>
+                </details>
+              </header>
+              <div class="events">
+                <p id="empty-events" class="empty-events">当前时间暂无对战记录</p>
+                <ol id="events" hidden></ol>
+              </div>
+            </section>
+            <p class="footnote" id="replay-notes">虚线炮弹由开火与击毁或击伤配对估算，弹头指向飞行方向；弹种未知时使用通用炮弹图标。未能配对的只标开火位置；「近掠」不代表命中或瞄准。</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <dialog id="battle-results" class="battle-results" aria-labelledby="results-title">
+      <header class="results-head">
+        <h2 id="results-title">任务完成</h2>
+        <p id="results-subtitle"></p>
+        <button id="close-roster" type="button" class="results-close" aria-label="关闭战绩表" autofocus>×</button>
+      </header>
+      <section class="results-panel" aria-label="双方排名统计">
+        <p id="missing-final" hidden>这局的最终战绩未能核验，仅展示玩家与出击载具，不显示排名或分数。</p>
+        <div class="roster" id="roster"></div>
+        <footer class="ranking-tools"><p>悬停玩家或点载具图标查看本局出击；选择玩家可返回地图跟踪。</p><button id="clear-follow" type="button">返回全场</button></footer>
+      </section>
+      <aside id="sortie-preview" class="sortie-preview" aria-labelledby="sortie-title" hidden>
+        <header><span>本局出击载具</span><strong id="sortie-title"></strong></header>
+        <ul id="sortie-list"></ul>
+        <p id="sortie-empty" hidden>这局没有记录到该玩家的出击载具。</p>
+      </aside>
+    </dialog>
+    <aside id="vehicle-preview" class="vehicle-preview" role="tooltip" hidden>
+      <div class="vehicle-preview-media"><img id="vehicle-preview-image" alt="" hidden><img id="vehicle-preview-icon" class="vehicle-preview-icon" alt=""></div>
+      <div class="vehicle-preview-details"><strong id="vehicle-preview-name"></strong><p id="vehicle-preview-meta" hidden></p></div>
+    </aside>
+  </body>
+</html>

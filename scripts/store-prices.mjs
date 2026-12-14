@@ -2,6 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
+import { parseArgs } from "node:util";
 import { parseHTML } from "linkedom";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -16,7 +17,7 @@ function cnyCents(text) {
 }
 
 // Read only this product's purchase panel, never recommendations or GJN balances.
-export function parseStorePrice(html, productId) {
+export function parseStorePrice(html, productId, knownIdentity) {
   const { document } = parseHTML(html);
   const title = clean(document.querySelector(".shop__title")?.textContent || "") || null;
   const item = document.querySelector(".shop-buy [data-cart-item-id]");
@@ -29,7 +30,11 @@ export function parseStorePrice(html, productId) {
     status: "unavailable",
   };
   if (!title || !item) return { ...unavailable, reason: "not_listed" };
-  if (item.getAttribute("data-cart-item-id") !== productId)
+  const cartItemId = item.getAttribute("data-cart-item-id");
+  if (
+    cartItemId !== productId &&
+    (cartItemId !== knownIdentity?.cartItemId || title !== knownIdentity?.title)
+  )
     throw Error("Store redirected to a different product");
   if (!panel || !panel.textContent.includes("CN¥"))
     return { ...unavailable, reason: "no_cny_price" };
@@ -39,11 +44,27 @@ export function parseStorePrice(html, productId) {
   const amountCents = cnyCents((current || panel).textContent);
   const regularAmountCents = old ? cnyCents(old.textContent) : amountCents;
   if (regularAmountCents < amountCents) throw Error("Discount exceeds regular price");
-  return { title, currency: "CNY", amountCents, regularAmountCents, status: "priced" };
+  return {
+    title,
+    currency: "CNY",
+    amountCents,
+    regularAmountCents,
+    status: "priced",
+    ...(/pre[- ]order|预购|预订|預購/iu.test(title) ? { availability: "preorder" } : {}),
+  };
 }
 
 async function refresh() {
+  const { values } = parseArgs({
+    options: {
+      "only-missing": { type: "boolean" },
+      "product-id": { type: "string", multiple: true },
+    },
+  });
   const purchases = JSON.parse(await readFile(resolve(root, "data/purchases.json"), "utf8"));
+  const offers = JSON.parse(
+    await readFile(resolve(root, "data/store-vehicle-offers.json"), "utf8"),
+  );
   const path = resolve(root, "data/store-prices.json");
   let data = { schemaVersion: 1, products: {} };
   try {
@@ -51,13 +72,18 @@ async function refresh() {
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
-  const pending = [
+  const purchaseIds = [
     ...new Set(
-      Object.values(purchases)
+      Object.values({ ...purchases, ...offers.vehicles })
         .filter((p) => p.store)
         .map((p) => new URL(p.store).searchParams.get("id")),
     ),
-  ].filter((id) => !process.argv.includes("--only-missing") || !data.products[id]);
+  ];
+  const requestedIds = [...new Set(values["product-id"] ?? purchaseIds)];
+  if (requestedIds.some((id) => !/^\d+$/.test(id) || !purchaseIds.includes(id))) {
+    throw Error("Unknown product ID; use a product linked in data/purchases.json");
+  }
+  const pending = requestedIds.filter((id) => !values["only-missing"] || !data.products[id]);
   const errors = [];
   let done = 0;
   async function worker() {
@@ -87,10 +113,17 @@ async function refresh() {
           parseHTML(html).document.querySelector(".error-page__status_404");
         if (!notFound && !html.includes('class="shop') && !html.includes('class="showcase'))
           throw Error("Missing store content");
-        const price = parseStorePrice(html, id);
+        const previous = data.products[id];
+        const price = parseStorePrice(html, id, previous);
+        if (previous?.status === "priced" && price.status !== "priced")
+          throw Error("CNY quote unavailable; previous verified price and timestamp retained");
+        const identity = previous?.cartItemId
+          ? { cartItemId: previous.cartItemId, identityBasis: previous.identityBasis }
+          : {};
         data.products[id] = {
           productId: id,
           ...price,
+          ...identity,
           source,
           finalUrl: response.url,
           checkedAt: new Date().toISOString(),

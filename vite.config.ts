@@ -1,5 +1,5 @@
 import { defineConfig } from "@qmuse/vite-config";
-import { appUpdateBuildPlugin } from "./scripts/app-update-build.mjs";
+import { appUpdateBuildPlugin } from "./scripts/app-update-build.ts";
 // The QMuse preset supplies Vite 8's native TS paths, React, Router and Tailwind.
 // Keep optimizer caches isolated from other Git worktrees sharing node_modules.
 export default defineConfig({

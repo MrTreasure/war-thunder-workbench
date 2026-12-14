@@ -1,11 +1,38 @@
 # War Thunder Workbench
 
+## 前端与资料构建分离（2026-12-07 用户授权，覆盖旧整国模块打包要求）
+
+- 普通 `dev` / `build` 只读取固定版本的 `data/catalog-baseline.json` 与展示配置，不运行 `prepare-data.mjs`，不重新编译或随应用打包十国数据。
+- 8 份原始载具资料由 `data/catalog-build-source.json` 固定独立静态资源，`catalog:hydrate` 按字节数和 SHA-256 恢复缺少的 canonical JSON；保留已有候选修改，不重新抓 Wiki。恢复输入、生成目录和完整国家模块均保持 Git / QMuse 上传忽略。
+- 国家包继续通过固定版本静态资源按需加载，优先 Cloudflare 镜像，保留现有 CDN 地址与已验证缓存回退。不得执行远程 JS，不改变账号、队列及分享码存储。
+- `check:data` / `catalog:build` 保留原有完整数据生成与校验；前端构建检查改为确认固定索引与零整国模块。源资源先发布验证，再提交新锁并按既有事务切换共用 pointer；小程序全十国镜像顺序保留。
+- `src/generated/frontend-catalog.json` 是页面基线索引；`src/generated/manifest.json` 是维护产物索引，前端构建不能覆盖后者。当前源码中直接引用的展示配置继续留在 `data/`。
+- 工作流与命令见 `docs/catalog-build-workflow.md`。本节优先于下文旧的“全部 canonical 随前端跟踪”和“上传完整国家模块”要求。
+
+
+## 游戏事实数据源（2026-12-05 用户确认，覆盖旧 Wiki 采集规则）
+
+- `https://github.com/gszabi99/War-Thunder-Datamine` 是载具身份、国家、等级、科技树位置、前置、BR、研发点、银狮费用、配件、挂载、武器、装甲、毁伤、地图及游戏本地化的首选事实来源；每次固定完整 40 位 commit，记录版本、路径、实际读取时间、字节数与 SHA-256。它是社区保存的客户端配置，不冒充官方 API 或完整游戏引擎源码。
+- 以后更新上述游戏资料不再主动采集或补抓 Wiki；本文件历史 Wiki 采集和“下次补采”要求不再触发新抓取。已有 Wiki 资料与链接可保留其原始来源和时间，不改标为新解包来源。
+- 用户允许将新解包的未实装载具直接并入工作台展示，包括 J-35、F-35；明确标为解包预览，保留候选日期和占位/隐藏状态。不能将配置日期称为已确认上线时间，不能从未知资料推断正式性能、挂点限制或价格。缺失保持未知。
+- 新载具卡片复用游戏左上角金黄色 `item_new.svg` 条纹；普通载具按同版 `unittags.releaseDate` 和 `rank.recentlyReleasedUnitConsideredNewDays` 判定，解包预览在候选展示期也显示条纹。
+- 载具图片缺失时统一回退官方 `images/image_in_progress.png`（详情）与 `slots/image_in_progress.png`（卡片），不借用其它改型；保留真实图片优先级、失败有界回退与“施工中”说明。
+- 人民币礼包现价和整包报价继续核对官方商城；客户端银狮/金鹰费用不能代替人民币报价。前端预览与正式资料、双站和小程序发布仍遵循各自授权及同步流程。
+
+
+## 本地资料生命周期（2026-11-06）
+
+- 用户明确不要过程数据、备份和已分析完的本地资料。完成分析及入库核验后直接清理原始采集副本、分析中间件、临时脚本、缓存和旧打包文件，不另建归档或备份。
+- 保留当前构建实际读取的输入与校验证据、正式数据、待发布成品、私有API文档、登录凭据和正在进行的任务。来源链接、时间、哈希与分析结论继续保存在数据库；续采先查视频索引，再核对原件是否仍在，不能只凭历史路径声称可离线复用。
+- 2026-12-03 录像原件例外：下载的官方录像统一压缩存入被 Git 忽略的 `artifacts/private-replay-archive/`，按对局去重，保留来源、实际模式、完整分段清单、字节数和 SHA-256；不得因分析结束删除压缩原件。临时解压件与分析中间件仍按完成后清理，不把录像、玩家身份或凭据放进公开资源。
+
 ## 视频分析登记与查重（2026-11-05）
 
 - 用户新增 B 站视频时，先运行 `node scripts/video-analysis-lookup.mjs '<BV或完整链接>'` 查询本机私有索引，再决定是否浏览；BV 大小写敏感，忽略链接追踪参数。同一视频复用原件与已分析时间段，只补明确缺口，不重复整片采集。
 - 本机索引在被忽略的 `artifacts/private-video-analysis/`，与数据库中的版本化视频记录同步；前端弱点页提供同一份受现有测试用户权限保护的清单、章节、缺口和链接查重。
 - 仅登记来源、采集字幕、整片文字分析、图片核对及车型关联分别记录。家族身份不得冒充精确改型；未完成防护分布、单点预测与实射结果分开保存，文字完成不等于全部车型已有完整图解。
 - 新分析结束后先按 BV 更新来源、原始分析时间、实际覆盖范围及私有证据哈希，验证并入库后同步本机索引。页面仅返回已核对的展示摘要，不公开原始字幕、私有路径、会话或服务端实现；新增记录不自动发布地图或弱点图稿。
+- 2026-11-05 用户明确：新旧视频均可采集用于弱点说明及来源引流的截图，不得仅因页面标注“禁止转载”而跳过截图或将截图自动排除。保留作者、原视频链接、截图时间点及原始提示作为来源记录；画面质量、目标身份、弱点证据完整性仍分别核对，不把用途说明记录成已获作者授权或法律结论。
 
 ## 子 Agent 图片上下文（2026-11-03）
 
@@ -55,6 +82,11 @@
 - 后台管理员手动采集 Wiki 当前值并点击更新资料；后续资料发布不重复部署页面，不创建自动同步任务。计划表不直接覆盖现行值，新增及结构冲突保留待核对。
 - 载具详情增加基础资料、获取与价格，以及 RP/银狮获取百分比；配件信息继续在配件研发中展示。匿名读取公开 Wiki，不携带用户登录态。2026-10-24 用户明确要求采集默认并发 10、随机等待：各工作线程随机等待 6～10 秒，同域名请求入口按 0.8～1.2 秒错峰；遇限流、登录或验证停止，不绕过验证。已有且完整的字段与来源时间必须复用，缺少配件布局或 RP/银狮收益倍率时才补采；同一辆车的缺失项共用一次页面读取。来源倍率与玩家作战效率评分分别保存，未知不补零。
 
+### 网页与小程序同步发布（2026-11-27 用户确认）
+
+- 科技树共用资料（包括礼包报价、载具、BR、研发点、配件和挂载）每次正式更新都必须同步网页与小黑盒小程序。更新本地数据、后端估值目录或 Git 图床都不能代替小程序静态资源发布；预览仍不得切换正式版本。
+- 固定顺序：校验并上传候选资料到既有 Git 图床 → 将同一完整 commit 的 `manifest.js` 和全部十国 CSV JS 镜像到 `assets.mrtreasure.cc/war-thunder/` 的既有 `c137-assets-static` Worker，并保留旧资源 → 从小程序实际使用的公开镜像核对索引和至少一个变更国家包的字节数及 SHA-256 → 切换共用 `research-catalog` 指针并读回。即使只改一国或只改报价，新 commit 的镜像前缀下也必须有全套文件。镜像或校验失败时保持旧指针，不先切换再补传。
+- 用小程序仓库的 `scripts/sync-static-assets.mjs --catalog-only --catalog-pointer <候选指针> --download --state <独立目录>` 和 `scripts/publish-assets.mjs` 执行，详见 `../war-thunder-heybox-miniapp/docs/static-resource-hosting.md`。纯资料更新无需重发网页或小程序安装包；小程序代码上传、提审和发布仍需单独授权。
 
 ### Wiki 性能与挂载采集：后续约束
 
@@ -124,8 +156,10 @@
 - Publish only the existing QMuse application or independent international Worker according to user authorization. For Cloudflare deployment, follow asset-before-HTML ordering, preserve old hashed assets for open sessions and back up entry files. Shared deployment documentation must not override the site restrictions above.
 
 - Sortie lineups use country-scoped `wt-lineups-v1:*` storage. Never evict these
-  with data caches. Share codes are case-sensitive, 24 characters: two country
-  characters plus eleven two-character vehicle slots, with `00` for empties.
+  with data caches. Share codes are case-sensitive. Compact codes keep the
+  country prefix and vehicle pairs, omit trailing empties, and encode other
+  gaps as `.` or `-2` through `-A` (ten). Continue accepting 24-character legacy
+  codes with `00` per empty slot; send that legacy format to the community API.
 - `data/lineup-codebook.json` is append-only. Never sort IDs and regenerate codes,
   renumber existing entries, reuse retired entries, or change established prefixes.
   Publish each country's registry inside its existing country module only.
@@ -454,10 +488,10 @@
 - Full garages live under 出击队列 → 我的车库 at `#/lineups/garage`, require login on both frontend and backend, and use the shared VehicleTile from the research tree with filters, modes, sorting and pagination. Statistical vehicle cards are reserved for explicit battle-performance views. Default to the linked game account; unlinked users get a stats/binding entry. Old stats garage links redirect. Garage and its details use page content, not dialogs; anonymous local lineups remain available. Load only requested countries through the shared complete-country store; do not restore separate vehicle-facts payloads or load all ten countries.
 - Owned spades use the original `item_icon_elite_slot.png` card-body watermark and game colors recorded in `data/account-workspace.json`, behind vehicle art/text. Do not restore a boxed corner badge. Keep original HTTPS asset URLs and provenance.
 
-## 贴花查询暂缓（2026-10-24）
+## 收藏百科（2026-12-14）
 
-- 当前无官方可用 CDN 资源，贴花查询计划暂时搁置。隐藏桌面及移动入口，直接访问旧路由返回科技树，不加载贴花目录或发起查询。
-- 保留现有实现和本地数据；未确认可用的官方资源前，不重新开放入口，不猜测或拼接图片地址。
+- 用户允许使用第三方图片来源。收藏百科统一展示头像、头像框、称号、个人背景、贴花和 3D 装饰物。旧贴花入口转至收藏百科。
+- 按物品标识核对图片及来源版本，缺失保留未知；配置价格、解锁条件和历史活动不等于当前仍可获取。保留原有贴花服务的登录保护和私有资料边界。
 
 ## QMuse 效率组件发布（2026-10-24 更新）
 
@@ -633,3 +667,12 @@
 - 2026-10-26 嵌套弹层：共享Modal的cancel事件须停止冒泡，科技树全局键盘快捷键在存在dialog[open]时让给弹层，Esc只关闭最上层。保留编辑草稿取消语义和关闭后焦点回到表单字段。
 
 - 2026-10-26 标签表单更新：队列可选标签最多5个（系统构成标签另计）；样式先于文案常驻选择框，只分基础标签（含官方原版）与等级标签。文案使用互斥手风琴、平滑展开收起并遵循减少动态效果偏好，移除重复效果预览。确认回填与取消保留规则不变。
+
+## Datamine 本地镜像同步（2026-12-09 用户确认）
+
+- 完整克隆 `gszabi99/War-Thunder-Datamine` 到 `/vol1/1000/appdata/war-thunder-datamine/repository`，保留完整历史；不使用 shallow/filter/sparse，也不操作工作台业务分支。
+- 每次检查先核对官方完整 commit，再从 HTTPS 镜像 fetch 并 `merge --ff-only` 远程 master；合并成功后从本地 Git 对象读取固定 commit 和已发布基线进行比对。镜像滞后、脏工作树、分叉、缺对象或校验失败时停止，保持正式指针。
+- 镜像 Git 请求强制直连：清除代理环境并禁用 Git HTTP 代理、全局 URL rewrite、凭据及交互提示；官方 API 元数据可使用既有本机代理。已验证 `gh-proxy.com` 和 `ghfast.top` 支持本仓库 Git 协议，实际固定所选源，不自动换站绕过限制。
+- 入口 `scripts/sync-datamine-source.mjs`，读源 `scripts/datamine-git-source.mjs`。维护核对器使用 `--repository` / `WT_DATAMINE_REPOSITORY`，不再下载整版压缩包或生成每 commit snapshot/raw 缓存。
+- 完整仓库及必要来源摘要保留在 NAS；可重建的下载件、旧 snapshot、逐文件缓存和完成的解析中间件清理。前端只发布已校验的国家 CSV JS 包及展示配置，Git 仓库和历史原件不进入源码包或静态发布。
+- 沿用每两小时检查和每天北京时间凌晨 1 点的结构变化发布策略；本地 `current.json` 仅表示 Git 来源就绪，不是正式资料指针。历史照片/介绍必须记录对应版本、精确车型和来源证明，未确证照片不冒充真实史料。

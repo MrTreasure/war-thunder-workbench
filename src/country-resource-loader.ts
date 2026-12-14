@@ -1,6 +1,4 @@
-import { t, localize } from "./i18n/core";
 import { canUseCountryWorker, createCountryDecoder } from "./country-resource-decoder";
-import { countryModules } from "./generated/country-modules";
 import { readCatalogAsset, parseDataTransport } from "./remote-catalog";
 import type { DataFile } from "./data-loader";
 import { decodeCountryResource } from "./country-csv-decode";
@@ -23,17 +21,11 @@ export async function loadCountryResource(entry: DataFile): Promise<unknown> {
       bytes.length !== entry.transportBytes ||
       bytesToHex(sha256(bytes)) !== entry.transportSha256
     )
-      throw Error(t("国家JS资源校验失败"));
+      throw Error("国家JS资源校验失败");
     csv = parseDataTransport(transport);
   } else {
-    const load = countryModules[entry.key];
-    if (!load) throw Error(t("国家资料模块不存在"));
-    csv = (await load()).default;
+    throw Error("国家资料缺少已发布的资源版本");
   }
-  if (typeof csv !== "string") throw Error(t("国家CSV封装无效"));
-  try {
-    return await decode(csv, entry);
-  } catch (error) {
-    throw error instanceof Error ? Error(localize(error.message)) : error;
-  }
+  if (typeof csv !== "string") throw Error("国家CSV封装无效");
+  return decode(csv, entry);
 }

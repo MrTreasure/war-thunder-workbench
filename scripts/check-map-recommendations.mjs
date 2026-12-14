@@ -13,6 +13,8 @@ import {
 import { relatedMapGuides, featuredMapGuides, mapRouteSourceTitle } from "../src/map-related-guides.ts";
 import { isMapGuideSourceURL } from "../src/map-route-sources.ts";
 import { validMapRoute } from "../src/map-route-validation.ts";
+import { replayMapLayouts } from "./replay-map-layouts.mjs";
+import { matchOfficialReplay } from "../src/runtime/replay/replay-view.implementation.mjs";
 for (const source of [
   "https://www.xiaoheihe.cn/app/bbs/link/166293424",
   "https://www.bilibili.com/video/BV1158z6FEW6/",
@@ -36,6 +38,57 @@ const root = new URL("../", import.meta.url);
 const read = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
 const { routes } = await read("data/map-recommendations.json");
 const { maps, seasonalVariants } = await read("data/ground-maps.json");
+const replayLayouts = replayMapLayouts(maps);
+const finlandMission = "gamedata/missions/cta/tanks/finland/finland_dom.blk";
+assert.equal(replayLayouts[finlandMission].level, "levels/avg_finland.bin");
+assert.deepEqual(replayLayouts[finlandMission].map.crop, [0, 0, 1, 1]);
+assert.deepEqual(replayLayouts[finlandMission].map.spanMeters, [2048, 2048]);
+assert.equal(replayLayouts[finlandMission].map.marks.length, 5, "Deduplicate repeated mode marks");
+const finlandReplay = {
+  session: "598561a2003f8b9c",
+  mission: finlandMission,
+  level: "levels/avg_finland.bin",
+  partCount: 2,
+  duration: 1000,
+  hasResults: true,
+  players: { 0: { team: 1 } },
+  teams: { 0: 1 },
+  tracks: [
+    {
+      key: "fixture",
+      slot: 0,
+      uid: 1,
+      air: false,
+      model: "fixture",
+      points: [
+        { Time: 1, X: 1024, Z: 1024 },
+        { Time: 1000, X: 1536, Z: 512 },
+      ],
+    },
+  ],
+  kills: [],
+  events: [],
+};
+const replayManifest = { sessionIdHex: finlandReplay.session, parts: [{}, {}], selfTeam: 1 };
+const replayCatalog = { layouts: replayLayouts, vehicles: {}, weapons: {}, rounds: {}, icons: {} };
+const finlandMatch = matchOfficialReplay(finlandReplay, replayManifest, replayCatalog);
+assert.equal(finlandMatch.match.map, "finland_dom");
+assert.deepEqual(finlandMatch.match.tracks[0].points, [
+  [1, 0.5, 0.5],
+  [1000, 0.75, 0.75],
+]);
+assert.throws(
+  () =>
+    matchOfficialReplay(
+      { ...finlandReplay, level: "levels/other.bin" },
+      replayManifest,
+      replayCatalog,
+    ),
+  /地图布局还未收录/u,
+);
+for (const map of maps.filter((map) => map.bounds && map.base?.url && map.base.fallbackUrl))
+  for (const layout of map.layouts)
+    assert.deepEqual(replayLayouts[layout.source].map.crop, layout.crop ?? [0, 0, 1, 1]);
 const atlas = { maps, seasonalVariants };
 const alaska = maps.find((map) => map.id === "avg_alaska_town");
 const alaskaSource = "https://www.bilibili.com/video/BV1mU3g6zEh8/";
@@ -74,7 +127,9 @@ const publicAtlas = {
     map === alaska
       ? {
           ...map,
-          guideSources: [{ title: "阿拉斯加城市攻略", source: alaskaSource, edition: "2025" }],
+          guideSources: [
+            { title: "阿拉斯加城市攻略", source: alaskaSource, edition: "2025", author: "攻略作者" },
+          ],
         }
       : map,
   ),
@@ -85,6 +140,22 @@ assert.equal(
   "Public source metadata must work without requesting protected route files",
 );
 assert.equal(relatedMapGuides(publicAtlas, alaska.id, alaskaRoutes).length, 1);
+assert.equal(relatedMapGuides(publicAtlas, alaska.id, alaskaRoutes)[0].author, "攻略作者");
+const duplicateGuideAtlas = {
+  ...publicAtlas,
+  maps: publicAtlas.maps.map((map) =>
+    map.id === alaska.id
+      ? {
+          ...map,
+          guides: [{ title: "已有攻略", source: alaskaSource.slice(0, -1), edition: "2025" }],
+        }
+      : map,
+  ),
+};
+const combinedGuides = relatedMapGuides(duplicateGuideAtlas, alaska.id);
+assert.equal(combinedGuides.length, 1);
+assert.equal(combinedGuides[0].source, alaskaSource.slice(0, -1));
+assert.equal(combinedGuides[0].author, "攻略作者");
 const featuredGuide = {
   id: "featured-bilibili-test", mapId: alaska.id, title: "作者视频标题",
   source: alaskaSource, edition: "", author: "作者",

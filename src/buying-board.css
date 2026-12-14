@@ -1,0 +1,474 @@
+.wt-buying-modal.calculator[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(1280px, calc(100vw - 40px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 40px);
+  padding: 0;
+  overflow: hidden;
+  color: var(--wt-ink);
+}
+.wt-buying-modal.calculator > .calc-header {
+  flex: none;
+  margin: 0;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--wt-line);
+}
+.wt-buying-modal.calculator > .calc-header p:empty {
+  display: none;
+}
+.wt-buying-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 22px 24px;
+}
+.wt-buying-body,
+.wt-buying-tabpanel:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.wt-buying-tabs {
+  overflow-x: auto;
+}
+:is(.wt-buying-modal, .wt-buying-page) .wt-buying-body button:not([role="tab"]) {
+  min-height: 36px;
+  padding: 5px 10px;
+}
+:is(.wt-buying-modal, .wt-buying-page) .wt-buying-body button[aria-pressed="true"] {
+  border-color: var(--wt-accent);
+  background: var(--wt-raised, var(--wt-panel));
+}
+.wt-buying-summary,
+.wt-buying-section-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.wt-buying-summary,
+.wt-buying-section-head {
+  justify-content: space-between;
+}
+.wt-buying-summary span,
+.wt-buying-note,
+.wt-buying-section-head > span,
+.wt-buying-history span {
+  color: var(--wt-muted);
+  font-size: 13px;
+}
+.wt-buying-scope-count,
+.wt-buying-compare {
+  display: none;
+}
+.wt-buying-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+.wt-buying-select {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.wt-buying-select > span {
+  font-size: 12px;
+  color: var(--wt-muted);
+}
+.wt-buying-filters .wt-select {
+  width: 100%;
+  min-width: 0;
+}
+.wt-buying-overview,
+.wt-buying-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.wt-buying-overview {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+}
+.wt-buying-overview > section {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--wt-line);
+}
+.wt-buying-section-head h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  margin: 0;
+  font-size: 16px;
+}
+.wt-buying-top {
+  padding: 1px 5px;
+  border: 1px solid var(--wt-line);
+  color: var(--wt-highlight, var(--wt-ink));
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.wt-buying-ranks,
+.wt-buying-history,
+.wt-buying-records ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.wt-buying-ranks > li {
+  display: grid;
+  grid-template-columns: 2.25ch minmax(0, 1fr) minmax(74px, auto);
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--wt-line);
+}
+.wt-buying-ranks-detail {
+  display: grid;
+  gap: 8px 16px;
+}
+.wt-buying-ranks-detail > li {
+  padding-inline: 9px;
+  border: 1px solid var(--wt-line);
+  background: var(--wt-surface);
+}
+@media (min-width: 1000px) {
+  .wt-buying-ranks-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .wt-buying-summary .wt-buying-scope-count {
+    display: inline;
+    margin-inline-start: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .wt-buying-ranks-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-buying-ranks-detail > li {
+    grid-template-columns: 3ch minmax(210px, 1fr) minmax(138px, auto) minmax(340px, 44%);
+    gap: 14px;
+    padding-inline: 14px;
+  }
+  .wt-buying-compare {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .wt-buying-compare > div {
+    min-width: 0;
+    padding-inline: 12px;
+    border-inline-start: 1px solid var(--wt-line);
+  }
+  .wt-buying-compare dt {
+    color: var(--wt-muted);
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .wt-buying-compare dd {
+    margin: 4px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+.wt-buying-ranks > li .wt-game-card,
+.wt-buying-cards .wt-game-card {
+  width: 100%;
+  min-width: 0;
+}
+.wt-buying-ranks > li .wt-game-card {
+  max-width: 20rem;
+}
+.wt-buying-place,
+.wt-buying-value,
+.wt-buying-history {
+  font-variant-numeric: tabular-nums;
+}
+:is(.wt-buying-modal, .wt-buying-page) .wt-buying-body .wt-buying-value {
+  display: grid;
+  gap: 2px;
+  text-align: right;
+  padding-inline: 6px;
+  max-width: 9rem;
+  white-space: normal;
+  background: transparent;
+  border-color: transparent;
+}
+:is(.wt-buying-modal, .wt-buying-page) .wt-buying-body .wt-buying-value:is(:hover, :focus-visible) {
+  background: var(--wt-raised);
+  border-color: var(--wt-line);
+}
+.wt-buying-value > small,
+.wt-buying-records small {
+  display: block;
+  font-size: 11px;
+  color: var(--wt-muted);
+}
+.wt-buying-trend.calculator[open] {
+  width: min(680px, calc(100vw - 40px));
+}
+.wt-buying-curve {
+  margin: 0;
+  border: 1px solid var(--wt-line);
+  padding: 12px;
+}
+.wt-buying-curve svg {
+  width: 100%;
+  max-height: 210px;
+  color: var(--wt-highlight, var(--wt-ink));
+}
+.wt-buying-curve path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.wt-buying-curve .wt-buying-grid-line {
+  opacity: 0.2;
+  stroke-width: 0.6;
+}
+.wt-buying-curve circle {
+  fill: currentColor;
+}
+.wt-buying-history > li {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--wt-line);
+}
+.wt-buying-history strong,
+.wt-buying-history span {
+  text-align: right;
+}
+.wt-buying-recommendation-copy {
+  line-height: 1.65;
+}
+.wt-buying-recommendation-copy :is(ul, ol) {
+  margin-block: 0.5em;
+  padding-inline-start: 1.5em;
+}
+.wt-buying-recommendation-copy ul {
+  list-style: disc;
+}
+.wt-buying-recommendation-copy ol {
+  list-style: decimal;
+}
+.wt-buying-recommendation-copy :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 0.75em 0.25em;
+  font-size: 1em;
+  font-weight: 700;
+}
+.wt-buying-recommendation-copy pre {
+  white-space: pre-wrap;
+}
+.wt-buying-chat-log .wt-buying-older {
+  align-self: center;
+  flex: none;
+}
+.wt-buying-records ol {
+  display: grid;
+  gap: 6px;
+}
+.wt-buying-records li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: start;
+}
+.wt-buying-records button {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+@media (max-width: 760px) {
+  .wt-buying-modal.calculator[open],
+  .wt-buying-trend.calculator[open] {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .wt-buying-modal.calculator > .calc-header,
+  .wt-buying-body {
+    padding: 10px 12px;
+  }
+  :is(.wt-buying-modal, .wt-buying-page) .wt-buying-body button:not([role="tab"]),
+  .wt-buying-modal .calc-header button {
+    min-height: 44px;
+  }
+  .wt-buying-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-buying-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wt-buying-ranks > li {
+    grid-template-columns: 2ch minmax(0, 1fr) minmax(68px, auto);
+    gap: 6px;
+  }
+  :is(.wt-buying-modal, .wt-buying-page) .wt-buying-body .wt-buying-value {
+    max-width: 102px;
+    white-space: normal;
+  }
+}
+.wt-buying-page {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding: clamp(12px, 3vw, 26px);
+  min-width: 0;
+  color: var(--wt-ink);
+}
+.wt-buying-page-heading {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--wt-line);
+}
+.wt-buying-page-heading h2 {
+  margin: 8px 0 0;
+  font-size: clamp(24px, 4vw, 34px);
+}
+.wt-buying-page-heading a {
+  color: var(--wt-muted);
+}
+.wt-buying-page > .wt-buying-body {
+  padding-inline: 0;
+  overflow: visible;
+}
+.wt-buying-page .wt-buying-body button,
+.wt-buying-modal .wt-buying-body button {
+  border: 1px solid var(--wt-line);
+  background: var(--wt-raised);
+  color: var(--wt-ink);
+}
+.wt-buying-chat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.wt-buying-chat-layout:has(.wt-buying-records) {
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 245px);
+}
+.wt-buying-chat,
+.wt-buying-records {
+  min-width: 0;
+  border: 1px solid var(--wt-strong-line);
+  background: var(--wt-surface);
+  border-radius: 6px;
+}
+.wt-buying-chat-log {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  min-height: 230px;
+  max-height: min(54dvh, 570px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(12px, 2.5vw, 20px);
+}
+.wt-buying-chat-turn {
+  display: grid;
+  gap: 10px;
+}
+.wt-buying-chat-bubble {
+  align-self: start;
+  justify-self: start;
+  width: max-content;
+  max-width: min(88%, 720px);
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--wt-line);
+  border-radius: 4px 12px 12px 12px;
+  background: var(--wt-panel);
+  overflow-wrap: anywhere;
+}
+.wt-buying-chat-bubble.is-user {
+  align-self: end;
+  justify-self: end;
+  border-radius: 12px 4px 12px 12px;
+  background: var(--wt-raised);
+}
+.wt-buying-chat-bubble > strong,
+.wt-buying-chat-status,
+.wt-buying-composer-status {
+  font-size: 12px;
+  color: var(--wt-muted);
+}
+.wt-buying-chat-bubble p {
+  margin: 5px 0;
+  white-space: pre-wrap;
+}
+.wt-buying-chat-bubble :is(.wt-buying-cards, .wt-buying-delete-turn) {
+  margin-top: 8px;
+}
+.wt-buying-chat-bubble .wt-buying-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wt-buying-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 12px;
+  border-top: 1px solid var(--wt-line);
+}
+.wt-buying-composer textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--wt-ink);
+  background: var(--wt-panel);
+  border: 1px solid var(--wt-strong-line);
+  resize: vertical;
+}
+.wt-buying-composer-status {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.wt-buying-composer-status p {
+  margin: 0;
+}
+.wt-buying-records {
+  padding: 12px;
+}
+.wt-buying-records h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.wt-buying-records ol {
+  max-height: min(54dvh, 570px);
+  overflow: auto;
+}
+.wt-buying-records button {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .wt-buying-chat-layout:has(.wt-buying-records) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-buying-chat-log {
+    min-height: 180px;
+    max-height: 46dvh;
+  }
+  .wt-buying-chat-bubble {
+    max-width: 95%;
+  }
+  .wt-buying-chat-bubble .wt-buying-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-buying-records ol {
+    max-height: 240px;
+  }
+}

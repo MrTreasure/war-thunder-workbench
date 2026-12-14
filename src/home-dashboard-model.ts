@@ -18,6 +18,8 @@ export function homeDashboardSummary(documents: Record<string, unknown>) {
     category: string;
     targetId: string;
     targetName: string | null;
+    targetProgress: number;
+    researchedIds: string[];
   }[] = [];
   const cart = documents["wt-workbench-cart-v1"];
   const savedNames = new Map<string, string>();
@@ -68,6 +70,8 @@ export function homeDashboardSummary(documents: Record<string, unknown>) {
         country: match[2],
         category: match[1],
         targetId: value.target,
+        targetProgress: value.progress,
+        researchedIds: [...value.owned],
         targetName:
           localizedName ||
           (typeof value.targetName === "string" && value.targetName.trim()
@@ -175,22 +179,49 @@ export function homeResearchStatus(targetId: string, ownedIds: Iterable<string> 
   return { state: remaining ? ("prerequisites" as const) : ("researching" as const), remaining };
 }
 
-/** Counts garage-owned prerequisites only, never estimates target research points. */
-export function homeResearchProgress(targetId: string, ownedIds: Iterable<string> | null) {
+/** Whole-route RP completion includes the target and verified partial investments. */
+export function homeResearchProgress(
+  targetId: string,
+  ownedIds: Iterable<string> | null,
+  progressById: ReadonlyMap<string, number | null> = new Map(),
+) {
   if (ownedIds === null) return null;
+  const target = homeVehicleEntries[targetId];
   const path = homeResearchPrerequisites(targetId);
-  if (path === null) return null;
+  if (!target || path === null) return null;
   const owned = homeCanonicalOwned(ownedIds);
-  const completed = path.filter((id) => owned.has(id)).length;
+  const route = [...new Set([...path, target.canonicalId])];
+  const progress = homeCanonicalProgress(progressById);
+  const totalPoints = homeResearchRemainingPoints(targetId, []);
+  const remaining = homeResearchRemainingPoints(targetId, owned, progress);
+  if (totalPoints === null || remaining === null) return null;
+  const completed = route.filter((id) => {
+    const rp = homeVehicleEntries[id]?.card?.rp;
+    return owned.has(id) || (rp != null && (progress.get(id) ?? 0) >= rp);
+  }).length;
   return {
     completed,
-    total: path.length,
-    percent: path.length ? Math.floor((completed * 100) / path.length) : 100,
+    total: route.length,
+    percent: totalPoints ? Math.floor(((totalPoints - remaining) * 100) / totalPoints) : 100,
   };
 }
 
-/** Full RP for the unowned target and its unowned prerequisite chain; no guessed partial RP. */
-export function homeResearchTotalPoints(targetId: string, ownedIds: Iterable<string> | null) {
+function homeCanonicalProgress(progressById: ReadonlyMap<string, number | null>) {
+  const progress = new Map<string, number>();
+  for (const [id, rp] of progressById) {
+    if (rp == null || !Number.isSafeInteger(rp) || rp < 0) continue;
+    const canonical = homeVehicleEntries[id]?.canonicalId || id;
+    progress.set(canonical, Math.max(progress.get(canonical) || 0, rp));
+  }
+  return progress;
+}
+
+/** Baseline subtracts researched vehicles; verified Gaijin progress adds partial deductions. */
+export function homeResearchRemainingPoints(
+  targetId: string,
+  ownedIds: Iterable<string> | null,
+  progressById: ReadonlyMap<string, number | null> = new Map(),
+) {
   if (ownedIds === null) return null;
   const target = homeVehicleEntries[targetId];
   if (!target) return null;
@@ -198,12 +229,13 @@ export function homeResearchTotalPoints(targetId: string, ownedIds: Iterable<str
   if (owned.has(target.canonicalId)) return 0;
   const path = homeResearchPrerequisites(targetId);
   if (path === null) return null;
+  const progress = homeCanonicalProgress(progressById);
   let total = 0;
   for (const id of new Set([...path, target.canonicalId])) {
     if (owned.has(id)) continue;
     const rp = homeVehicleEntries[id]?.card?.rp;
     if (rp == null || !Number.isSafeInteger(rp) || rp < 0) return null;
-    total += rp;
+    total += Math.max(0, rp - (progress.get(id) || 0));
     if (!Number.isSafeInteger(total)) return null;
   }
   return total;

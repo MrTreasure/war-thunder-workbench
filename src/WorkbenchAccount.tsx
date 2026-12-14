@@ -1,7 +1,5 @@
-import { appBasePath, pathLocale } from "./i18n/urls";
 import { t, getLocale } from "./i18n/core";
 import { useLocale } from "./i18n/react";
-import { localize } from "./i18n/core";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
@@ -17,6 +15,7 @@ import {
   statsRequest,
 } from "./player-stats-api";
 import type { StatsLogin, StatsSession, StatsUser } from "./player-stats-api";
+import { isRegisteredMapPreview } from "./map-preview-location";
 
 type Account = {
   session: StatsSession | null;
@@ -33,14 +32,8 @@ type Account = {
   acceptLogin: (token: string, user: StatsUser) => Promise<void>;
 };
 const AccountContext = createContext<Account | null>(null);
-export function WorkbenchAccountProvider({
-  children,
-  identityOnly,
-}: {
-  children: ReactNode;
-  identityOnly: boolean;
-}) {
-  useLocale();
+export function WorkbenchAccountProvider({ children, identityOnly }: { children: ReactNode; identityOnly: boolean }) {
+ useLocale();
   const [session, setSession] = useState<StatsSession | null>(null);
   const [user, setUser] = useState<StatsUser | null>(null);
   const [busy, setBusy] = useState(false);
@@ -50,21 +43,10 @@ export function WorkbenchAccountProvider({
   const acceptedUser = useRef<StatsUser | null>(null);
   const identityKnown = useRef(false);
   const identityOnlyRef = useRef(identityOnly);
-  const pending = useRef<{
-    verifier: string;
-    state: string;
-    popup: Window;
-    device: Promise<boolean>;
-  } | null>(null);
+  const pending = useRef<{ verifier: string; state: string; popup: Window; device: Promise<boolean> } | null>(null);
   const restoring = useRef(false);
-  const identityFlight = useRef<{
-    controller: AbortController;
-    promise: Promise<StatsUser | null>;
-  } | null>(null);
-  const sessionFlight = useRef<{
-    controller: AbortController;
-    promise: Promise<StatsSession>;
-  } | null>(null);
+  const identityFlight = useRef<{ controller: AbortController; promise: Promise<StatsUser | null> } | null>(null);
+  const sessionFlight = useRef<{ controller: AbortController; promise: Promise<StatsSession> } | null>(null);
   const applyIdentity = useCallback((next: StatsUser | null) => {
     if (identityKnown.current && acceptedUser.current?.id !== next?.id)
       setIdentityVersion((version) => version + 1);
@@ -124,20 +106,17 @@ export function WorkbenchAccountProvider({
     identityOnlyRef.current = identityOnly;
     if (previous && !identityOnly && !initializing) void refreshSession().catch(() => {});
   }, [identityOnly, initializing, refreshSession]);
-  const acceptLogin = useCallback(
-    async (token: string, identity: StatsUser) => {
-      if (typeof token !== "string" || !token || typeof identity?.id !== "string" || !identity.id)
-        throw Error("账号服务返回的登录信息不完整，请重试。");
-      resetIdentity();
-      setStatsToken(token);
-      applyIdentity(identity);
-      setInitializing(false);
-      notifyStatsAccountLogin();
-      setError("");
-      if (!identityOnlyRef.current) await refreshSession();
-    },
-    [applyIdentity, refreshSession, resetIdentity],
-  );
+  const acceptLogin = useCallback(async (token: string, identity: StatsUser) => {
+    if (typeof token !== "string" || !token || typeof identity?.id !== "string" || !identity.id)
+      throw Error("账号服务返回的登录信息不完整，请重试。");
+    resetIdentity();
+    setStatsToken(token);
+    applyIdentity(identity);
+    setInitializing(false);
+    notifyStatsAccountLogin();
+    setError("");
+    if (!identityOnlyRef.current) await refreshSession();
+  }, [applyIdentity, refreshSession, resetIdentity]);
   useEffect(() => {
     async function restore() {
       const url = new URL(window.location.href);
@@ -147,31 +126,16 @@ export function WorkbenchAccountProvider({
       const saved = sessionStorage.getItem("wt-auth-intent-v1");
       if (silentMiss) {
         const original = saved
-          ? (JSON.parse(saved) as {
-              state: string;
-              originalPath?: string;
-              destinationPath?: string;
-              returnUrl?: string;
-              expires: number;
-            })
+          ? (JSON.parse(saved) as { state: string; originalPath?: string; expires: number })
           : null;
         sessionStorage.removeItem("wt-auth-intent-v1");
         url.searchParams.delete("wt_auth_silent");
         url.searchParams.delete("wt_auth_state");
         if (original && original.state === state && original.expires > Date.now()) {
-          const destination = new URL(
-            original.destinationPath || original.originalPath || original.returnUrl || "/",
-            location.origin,
-          );
-          if (
-            destination.origin === location.origin &&
-            (destination.pathname === location.pathname ||
-              appBasePath(destination.pathname) === appBasePath(location.pathname))
-          ) {
-            const changedPath = destination.pathname !== location.pathname;
+          const destination = new URL(original.originalPath || "/", location.origin);
+          if (destination.origin === location.origin && destination.pathname === location.pathname)
             history.replaceState(history.state, "", destination);
-            if (changedPath) window.dispatchEvent(new Event("wt-language-url-change"));
-          } else history.replaceState(history.state, "", url);
+          else history.replaceState(history.state, "", url);
         } else history.replaceState(history.state, "", url);
       }
       if (code) {
@@ -179,50 +143,25 @@ export function WorkbenchAccountProvider({
         url.searchParams.delete("wt_auth_code");
         url.searchParams.delete("wt_auth_state");
         history.replaceState(history.state, "", url);
-        if (!saved) throw new Error("登录请求已过期，请重新登录。");
+        if (!saved) throw new Error(t("登录请求已过期，请重新登录。"));
         const intent = JSON.parse(saved) as {
           verifier: string;
           state: string;
           returnUrl?: string;
           originalPath?: string;
-          destinationPath?: string;
-          destinationUrl?: string;
           expires: number;
         };
         if (intent.state !== state || intent.expires < Date.now())
-          throw new Error("登录请求已过期，请重新登录。");
-        const original = new URL(
-          intent.returnUrl || location.origin + appBasePath(location.pathname),
-        );
+          throw new Error(t("登录请求已过期，请重新登录。"));
+        const original = new URL(intent.originalPath || intent.returnUrl || "/", location.origin);
         if (original.origin !== location.origin || original.pathname !== location.pathname)
-          throw new Error("登录返回地址无效。");
-        const destination = new URL(
-          intent.destinationPath ||
-            intent.destinationUrl ||
-            intent.originalPath ||
-            intent.returnUrl ||
-            "/",
-          location.origin,
-        );
-        if (
-          destination.origin !== original.origin ||
-          (destination.pathname !== original.pathname &&
-            (!pathLocale(destination.pathname) ||
-              appBasePath(destination.pathname) !== original.pathname))
-        )
-          throw new Error("登录返回地址无效。");
-        history.replaceState(history.state, "", destination);
-        if (destination.pathname !== original.pathname)
-          window.dispatchEvent(new Event("wt-language-url-change"));
+          throw new Error(t("登录返回地址无效。"));
+        history.replaceState(history.state, "", original);
         await ensureStatsDevice(AbortSignal.timeout(12000));
-        const result = await statsRequest<StatsLogin>(
-          "auth/exchange",
-          {
-            code,
-            verifier: intent.verifier,
-          },
-          AbortSignal.timeout(12000),
-        );
+        const result = await statsRequest<StatsLogin>("auth/exchange", {
+          code,
+          verifier: intent.verifier,
+        }, AbortSignal.timeout(12000));
         await acceptLogin(result.token, result.user);
         return true;
       }
@@ -250,13 +189,9 @@ export function WorkbenchAccountProvider({
           if (ready) setInitializing(false);
         })
         .catch((failure: unknown) => {
-          setError(
-            failure instanceof DOMException && failure.name === "TimeoutError"
-              ? t("账号服务响应较慢，请重试。")
-              : failure instanceof Error
-                ? failure.message
-                : t("无法恢复登录，请重试。"),
-          );
+          setError(failure instanceof DOMException && failure.name === "TimeoutError"
+            ? t("账号服务响应较慢，请重试。")
+            : failure instanceof Error ? failure.message : t("无法恢复登录，请重试。"));
           setInitializing(false);
         });
     }
@@ -291,17 +226,13 @@ export function WorkbenchAccountProvider({
       pending.current = null;
       try {
         if (!(await intent.device)) await ensureStatsDevice(AbortSignal.timeout(12000));
-        const result = await statsRequest<StatsLogin>(
-          "auth/exchange",
-          {
-            code: event.data.code,
-            verifier: intent.verifier,
-          },
-          AbortSignal.timeout(12000),
-        );
+        const result = await statsRequest<StatsLogin>("auth/exchange", {
+          code: event.data.code,
+          verifier: intent.verifier,
+        }, AbortSignal.timeout(12000));
         await acceptLogin(result.token, result.user);
       } catch (failure) {
-        setError(failure instanceof Error ? failure.message : "登录未完成，请重试。");
+        setError(failure instanceof Error ? failure.message : t("登录未完成，请重试。"));
       } finally {
         setBusy(false);
       }
@@ -346,25 +277,20 @@ export function WorkbenchAccountProvider({
   }, [acceptLogin, applyIdentity, refreshIdentity, refreshSession, resetIdentity]);
   async function redirectLogin(silent = false) {
     const challenge = await loginChallenge();
-    const returnUrl = new URL(appBasePath(window.location.pathname), window.location.origin);
-    returnUrl.searchParams.set("lang", getLocale());
+    const returnUrl = new URL(window.location.pathname, window.location.origin);
+    if (isRegisteredMapPreview()) returnUrl.searchParams.set("mapLayers", "1");
     const intent = {
       verifier: challenge.verifier,
       state: challenge.state,
-      returnUrl: returnUrl.href,
-      destinationPath: window.location.pathname + window.location.search + window.location.hash,
+      originalPath: window.location.pathname + window.location.search + window.location.hash,
       expires: Date.now() + 10 * 60 * 1000,
     };
     sessionStorage.setItem("wt-auth-intent-v1", JSON.stringify(intent));
-    const start = await statsRequest<{ authorizeUrl: string }>(
-      "auth/start",
-      {
-        challenge: challenge.challenge,
-        state: challenge.state,
-        returnUrl: returnUrl.href,
-      },
-      AbortSignal.timeout(12000),
-    );
+    const start = await statsRequest<{ authorizeUrl: string }>("auth/start", {
+      challenge: challenge.challenge,
+      state: challenge.state,
+      returnUrl: returnUrl.href,
+    }, AbortSignal.timeout(12000));
     const destination = new URL(localizedAuthorizeUrl(start.authorizeUrl));
     if (silent) destination.pathname = destination.pathname.replace(/\/authorize$/, "/silent");
     window.location.assign(destination.href);
@@ -377,7 +303,7 @@ export function WorkbenchAccountProvider({
       try {
         await redirectLogin();
       } catch (failure) {
-        setError(failure instanceof Error ? failure.message : "无法打开登录，请重试。");
+        setError(failure instanceof Error ? failure.message : t("无法打开登录，请重试。"));
         setBusy(false);
       }
       return;
@@ -386,19 +312,12 @@ export function WorkbenchAccountProvider({
     setError("");
     try {
       const challenge = await loginChallenge();
-      const device = ensureStatsDevice(AbortSignal.timeout(12000)).then(
-        () => true,
-        () => false,
-      );
+      const device = ensureStatsDevice(AbortSignal.timeout(12000)).then(() => true, () => false);
       pending.current = { verifier: challenge.verifier, state: challenge.state, popup, device };
-      const start = await statsRequest<{ authorizeUrl: string }>(
-        "auth/start",
-        {
-          challenge: challenge.challenge,
-          state: challenge.state,
-        },
-        AbortSignal.timeout(12000),
-      );
+      const start = await statsRequest<{ authorizeUrl: string }>("auth/start", {
+        challenge: challenge.challenge,
+        state: challenge.state,
+      }, AbortSignal.timeout(12000));
       if (popup.closed) {
         pending.current = null;
         setBusy(false);
@@ -409,7 +328,7 @@ export function WorkbenchAccountProvider({
       pending.current = null;
       popup.close();
       setBusy(false);
-      setError(failure instanceof Error ? failure.message : "无法打开登录，请重试。");
+      setError(failure instanceof Error ? failure.message : t("无法打开登录，请重试。"));
     }
   }
   async function logout() {
@@ -432,9 +351,7 @@ export function WorkbenchAccountProvider({
         updateUser: (next) => {
           if (!next?.id || next.id !== acceptedUser.current?.id) return;
           applyIdentity(next);
-          setSession((current) =>
-            current?.user?.id === next.id ? { ...current, user: next } : current,
-          );
+          setSession((current) => current?.user?.id === next.id ? { ...current, user: next } : current);
         },
         refreshSession,
         login,
@@ -442,7 +359,7 @@ export function WorkbenchAccountProvider({
         acceptLogin,
       }}
     >
-      {localize(children)}
+      {children}
     </AccountContext.Provider>
   );
 }
@@ -452,8 +369,4 @@ export function useWorkbenchAccount() {
   return account;
 }
 
-function localizedAuthorizeUrl(value: string) {
-  const url = new URL(value);
-  url.searchParams.set("lang", getLocale());
-  return url.href;
-}
+function localizedAuthorizeUrl(value:string){const url=new URL(value);url.searchParams.set("lang",getLocale());return url.href;}

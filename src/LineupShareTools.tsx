@@ -1,5 +1,5 @@
-import { useLocale } from "./i18n/react";
 import { t } from "./i18n/core";
+import { useLocale } from "./i18n/react";
 import { TagSelector, type TagChoice } from "./components/TagSelector";
 import { useTagCatalog } from "./game-tag-catalog";
 import { useGameTagAccess } from "./game-tag-access";
@@ -21,6 +21,7 @@ import {
 } from "./lineup-community-api";
 import type { CommunityPost } from "./lineup-community-api";
 import { lineupCardRating, lineupRatings, lineupMatchmakingWindow } from "./lineups";
+import { compactLineupCode, legacyLineupCode } from "./lineup-share-code";
 import type { Lineup, LineupVehicle } from "./lineups";
 import type { Mode } from "./models";
 
@@ -33,7 +34,8 @@ export function LineupShareImage({
   units: Map<string, LineupVehicle>;
   text?: string;
 }) {
-  useLocale();
+ useLocale();
+  const code = compactLineupCode(post.code, bootstrap.lineup);
   const lineup: Lineup = {
     id: post.id,
     name: "",
@@ -43,10 +45,10 @@ export function LineupShareImage({
   };
   const country = bootstrap.countries[post.country as keyof typeof bootstrap.countries];
   const window = lineupMatchmakingWindow(post.step, post.mode, bootstrap.lineup);
-  const gameMode = t("{0} · {1}", [
-    t({ ground: "陆战", air: "空战", naval: "海战" }[post.battle]),
-    t({ ab: "街机娱乐", rb: "历史性能", sb: "全真模拟" }[post.mode]),
-  ]);
+  const gameMode = communityMode(post.battle, post.mode)
+    .replace(/街机$/, " · 街机娱乐")
+    .replace(/历史$/, " · 历史性能")
+    .replace(/全真$/, " · 全真模拟");
   return (
     <article
       className="wt-share-image"
@@ -58,17 +60,13 @@ export function LineupShareImage({
           <span className="wt-share-heading-label">{t("出击队列")}</span>
           <strong className="wt-share-nation">
             <img src={bootstrap.flags[post.country as keyof typeof bootstrap.flags]} alt="" />
-            {t(country)}
+            {country}
           </strong>
         </p>
         <p>
           <span className="wt-share-heading-label">{t("分房范围")}</span>
           <strong>{window ? `${window.minimum} – ${window.maximum}` : post.rating}</strong>
-          {window && (
-            <small>
-              {t("队列")} {post.rating}
-            </small>
-          )}
+          {window && <small>{t("队列")}{post.rating}</small>}
         </p>
         <p>
           <span className="wt-share-heading-label">{t("游戏模式")}</span>
@@ -106,13 +104,11 @@ export function LineupShareImage({
       )}
       <footer className="wt-share-footer">
         <div className="wt-share-attribution">
-          <span className="wt-share-code">
-            {t("分享码")}
-            <code>{post.code}</code>
-          </span>
-          <span className="wt-share-owner">
-            {t("分享者")}
-            <strong>{post.author}</strong>
+          {code && (
+            <span className="wt-share-code">{t("分享码")}<code>{code}</code>
+            </span>
+          )}
+          <span className="wt-share-owner">{t("分享者")}<strong>{post.author}</strong>
           </span>
         </div>
       </footer>
@@ -128,7 +124,7 @@ export function LineupImageDialog({
   units: Map<string, LineupVehicle>;
   close: () => void;
 }) {
-  useLocale();
+ useLocale();
   const [text, setText] = useState("");
   const [approvedText, setApprovedText] = useState("");
   const [reviewing, setReviewing] = useState(false);
@@ -209,9 +205,7 @@ export function LineupImageDialog({
           <LineupShareImage post={post} units={units} text={approvedText} />
         </div>
       </div>
-      <label className="calc-field">
-        {t("分享文字（可留空）")}
-        <textarea
+      <label className="calc-field">{t("分享文字（可留空）")}<textarea
           rows={3}
           maxLength={160}
           value={text}
@@ -224,9 +218,7 @@ export function LineupImageDialog({
           placeholder={t("补充你的打法或使用体验…")}
         />
       </label>
-      <p className="calc-note">
-        {t("提交原文和账号／设备标识会记录供管理员审查；图片在本机合成，不上传成品。")}
-      </p>
+      <p className="calc-note">{t("提交原文和账号／设备标识会记录供管理员审查；图片在本机合成，不上传成品。")}</p>
       <div className="wt-community-actions">
         <small>{text.length}/160</small>
         <button
@@ -248,9 +240,7 @@ export function LineupImageDialog({
             className="quiet-button"
             disabled={locked || captionPending}
             onClick={() => void exportImage(true)}
-          >
-            {t("复制图片")}
-          </button>
+          >{t("复制图片")}</button>
         )}
       </div>
       {captionPending && <p className="calc-note">{t("请先检查并应用文字说明，再导出图片。")}</p>}
@@ -273,7 +263,7 @@ export function LineupShareTools({
   defaultMode: Mode;
   onTagsChange: (tags: TagChoice[]) => boolean;
 }) {
-  useLocale();
+ useLocale();
   const account = useWorkbenchAccount();
   const userId = account.session?.user?.id;
   const [mode, setMode] = useState<Mode>(defaultMode === "ab" ? "ab" : "rb");
@@ -319,7 +309,7 @@ export function LineupShareTools({
   const preview = useMemo<CommunityPost>(
     () =>
       post || {
-        id: t("本地-{0}", [lineup.id.slice(0, 8)]),
+        id: `本地-${lineup.id.slice(0, 8)}`,
         country,
         code,
         battle: lineup.battleType,
@@ -356,7 +346,7 @@ export function LineupShareTools({
     setError("");
     try {
       const value = await communityRequest<CommunityPost>("posts", {
-        code,
+        code: legacyLineupCode(code, bootstrap.lineup),
         battle: lineup.battleType,
         mode,
         activeAircraft: lineup.activeAircraft || "",
@@ -377,12 +367,8 @@ export function LineupShareTools({
         <h3>{t("分享你的队列方案")}</h3>
         <Link to="/lineups/lobby">{t("浏览队列大厅 ↗")}</Link>
       </div>
-      <p className="calc-note">
-        {t("大厅自动展示国家、模式和权重，不公开你的私人队列名称。每次发布保留当时的配置。")}
-      </p>
-      <label className="calc-field">
-        {t("分享模式")}
-        <GameSelect
+      <p className="calc-note">{t("大厅自动展示国家、模式和权重，不公开你的私人队列名称。每次发布保留当时的配置。")}</p>
+      <label className="calc-field">{t("分享模式")}<GameSelect
           value={mode}
           onValueChange={(value) => {
             setMode(value as Mode);
@@ -406,19 +392,13 @@ export function LineupShareTools({
           : tagAccess.loading
             ? t("正在核验标签资格…")
             : tagAccess.access?.bound
-              ? t(
-                  "绑定账号 {0} 级 · 历史战斗 {1} 次",
-                  tagAccess.access.level ?? "未知",
-                  tagAccess.access.rbBattles ?? "未知",
-                )
+              ? `绑定账号 ${tagAccess.access.level ?? t("未知")} 级 · 历史战斗 ${tagAccess.access.rbBattles ?? t("未知")} 次`
               : t("官方原版与基本颜色默认可选；绑定游戏账号可解锁材质。")}
       </p>
       {tagAccess.error && (
         <p role="alert">
           {tagAccess.error}
-          <button type="button" className="wt-vehicle-text-action" onClick={tagAccess.refresh}>
-            {t("重试")}
-          </button>
+          <button type="button" className="wt-vehicle-text-action" onClick={tagAccess.refresh}>{t("重试")}</button>
         </p>
       )}
       <TagSelector
@@ -443,10 +423,7 @@ export function LineupShareTools({
         <strong>
           {communityMode(lineup.battleType, mode)} · {rating.label}
         </strong>
-        <span>
-          {count}
-          {t("/8 辆")}
-        </span>
+        <span>{count}{t("/8 辆")}</span>
       </div>
       {invalid && count <= 8 && (
         <p className="calc-note" role="alert">
@@ -458,9 +435,7 @@ export function LineupShareTools({
         </p>
       )}
       {count > 8 && (
-        <p role="alert" className="lineup-feedback is-error">
-          {t("分享最多 8 辆，请另存一个精简方案。个人队列与原分享码保持完整。")}
-        </p>
+        <p role="alert" className="lineup-feedback is-error">{t("分享最多 8 辆，请另存一个精简方案。个人队列与原分享码保持完整。")}</p>
       )}
       <div className="wt-community-actions">
         <button
@@ -476,19 +451,13 @@ export function LineupShareTools({
                 ? t("发布到队列大厅")
                 : t("登录并发布")}
         </button>
-        <button className="quiet-button" disabled={invalid} onClick={() => setImage(true)}>
-          {t("生成分享图片")}
-        </button>
+        <button className="quiet-button" disabled={invalid} onClick={() => setImage(true)}>{t("生成分享图片")}</button>
         {post && (
-          <Link to="/lineups/lobby" search={{ post: post.id }}>
-            {t("查看已发布方案 ↗")}
-          </Link>
+          <Link to="/lineups/lobby" search={{ post: post.id }}>{t("查看已发布方案 ↗")}</Link>
         )}
       </div>
       {post && (
-        <output className="lineup-feedback">
-          {t("已发布")}
-          {post.id} ·{" "}
+        <output className="lineup-feedback">{t("已发布")}{post.id} ·{" "}
           <button
             className="wt-vehicle-text-action"
             onClick={() =>
@@ -497,9 +466,7 @@ export function LineupShareTools({
                 .then(() => setError(t("队列链接已复制。")))
                 .catch(() => setError(communityLink(post.id)))
             }
-          >
-            {t("复制队列链接")}
-          </button>
+          >{t("复制队列链接")}</button>
         </output>
       )}
       {error && <output className="lineup-feedback">{error}</output>}

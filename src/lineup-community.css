@@ -190,7 +190,7 @@
   align-items: end;
   gap: 12px;
   padding: 18px;
-  background: #172127;
+  background: var(--wt-surface);
   border: 1px solid var(--wt-line);
 }
 .wt-community-filters > .calc-field {
@@ -355,7 +355,7 @@
   min-width: 160px;
   padding: 6px;
   border: 1px solid #62717b;
-  background: #19252d;
+  background: var(--wt-panel);
   box-shadow: 0 8px 20px #0008;
 }
 .wt-community-more button {
@@ -388,7 +388,7 @@
   width: 228px;
   height: 76px;
   flex: none;
-  background: #18252d;
+  background: var(--wt-surface);
   border: 1px solid #334751;
   display: grid;
   place-items: center;
@@ -416,7 +416,7 @@
   font: 400 16px/1.5 var(--wt-sans);
   padding: 10px;
   border: 1px solid var(--wt-line);
-  background: #18242b;
+  background: var(--wt-page);
   color: var(--wt-text);
   width: 100%;
   box-sizing: border-box;
@@ -475,7 +475,7 @@
   overflow: auto;
   border: 1px solid #48525b;
   padding: 8px;
-  background: #111a20;
+  background: var(--wt-page);
 }
 .calculator.wt-image-dialog {
   width: min(1600px, calc(100vw - 24px));

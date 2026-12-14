@@ -1,0 +1,3138 @@
+{
+  "schemaVersion": 1,
+  "repository": "gszabi99/War-Thunder-Datamine",
+  "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+  "parserVersion": "datamine-map-projection-v1",
+  "coordinateSystem": "world-xz-positive-z-up",
+  "maps": {
+    "avg_abandoned_factory": {
+      "mapId": "avg_abandoned_factory",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          1024,
+          1024
+        ],
+        [
+          3072,
+          3072
+        ]
+      ],
+      "textureBounds": [
+        [
+          1024,
+          1024
+        ],
+        [
+          3072,
+          3072
+        ]
+      ],
+      "tankMapCoord0": [
+        1024,
+        1024
+      ],
+      "tankMapCoord1": [
+        3072,
+        3072
+      ],
+      "tankGridSteps": [
+        204,
+        204
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_abandoned_factory.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_abandoned_factory.blkx",
+        "checkedAt": "2026-12-03T03:45:28.702Z",
+        "bytes": 52403,
+        "sha256": "c4841492a0f8135b5b15770b83ae07882a7a8d8809670c3716a2d163944f539b",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_abandoned_town": {
+      "mapId": "avg_abandoned_town",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        -2048,
+        -2048
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_abandoned_town.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_abandoned_town.blkx",
+        "checkedAt": "2026-12-03T03:45:29.679Z",
+        "bytes": 26998,
+        "sha256": "5d9a0654cd54e364cfe50160a9424e2b90c6471eb9472e609e5348d083635b35",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_africa_desert": {
+      "mapId": "avg_africa_desert",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_africa_desert.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_africa_desert.blkx",
+        "checkedAt": "2026-12-03T03:45:30.438Z",
+        "bytes": 4457,
+        "sha256": "2bd3b8f8360247f9902cb611977d26b989ade814e8941b1b42510d442d6a80b0",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_alaska_town": {
+      "mapId": "avg_alaska_town",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        204,
+        204
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_alaska_town.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_alaska_town.blkx",
+        "checkedAt": "2026-12-03T03:45:31.256Z",
+        "bytes": 44002,
+        "sha256": "922fdfe467d133f7a70446249c62c7fc37a22a0ad11a273640d8c32f48864afd",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_american_valley": {
+      "mapId": "avg_american_valley",
+      "status": "mismatch",
+      "reason": null,
+      "configurationComparison": "different",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          1024,
+          1024
+        ],
+        [
+          3072,
+          3072
+        ]
+      ],
+      "tankMapCoord0": [
+        1024,
+        1024
+      ],
+      "tankMapCoord1": [
+        3072,
+        3072
+      ],
+      "tankGridSteps": [
+        204,
+        204
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": true,
+        "confirmationBasis": "user-confirmed-new-range-overlay",
+        "placement": "datamine-bounds",
+        "confirmedAt": "2026-12-03",
+        "pngSha256": "795d710058daf62cac192944455cae3569cf3ea99186933d370ba79997072fa5",
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_american_valley.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_american_valley.blkx",
+        "checkedAt": "2026-12-03T03:45:32.305Z",
+        "bytes": 48197,
+        "sha256": "e18bd6a6efc1d2c54249e90f80e109e03343e29eb286071f130739f6a915e2fa",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_aral_sea": {
+      "mapId": "avg_aral_sea",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_aral_sea.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_aral_sea.blkx",
+        "checkedAt": "2026-12-03T03:45:33.052Z",
+        "bytes": 9801,
+        "sha256": "59cfa782e653c4d39d783c1ac95e66f7c097da425e6c88e45e4919cbc3fe3f65",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_arctic": {
+      "mapId": "avg_arctic",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_arctic.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_arctic.blkx",
+        "checkedAt": "2026-12-03T03:45:33.825Z",
+        "bytes": 21135,
+        "sha256": "e9cabe119135b7410577143da869cc52c4bc0d12a0385353ed682fd3307de42e",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_ardennes": {
+      "mapId": "avg_ardennes",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_ardennes.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_ardennes.blkx",
+        "checkedAt": "2026-12-03T03:45:34.632Z",
+        "bytes": 30997,
+        "sha256": "077d6b0b0ac0264b0e459821a9df348df424ec6d35cae4dfed163207ef574914",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_ardennes_snow": {
+      "mapId": "avg_ardennes_snow",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_ardennes_snow.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_ardennes_snow.blkx",
+        "checkedAt": "2026-12-03T03:45:35.398Z",
+        "bytes": 16769,
+        "sha256": "197ec150995b78bdce6c57b0ec9afe34d5a69dbd4fdb82afeeaa139f4eececf2",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_berlin": {
+      "mapId": "avg_berlin",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          1024,
+          0
+        ],
+        [
+          3072,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          1024,
+          0
+        ],
+        [
+          3072,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        1024,
+        0
+      ],
+      "tankMapCoord1": [
+        3072,
+        2048
+      ],
+      "tankGridSteps": [
+        204,
+        204
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_berlin.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_berlin.blkx",
+        "checkedAt": "2026-12-03T03:45:36.337Z",
+        "bytes": 52589,
+        "sha256": "5e0fb9eeaef0283a71a7253e7a253f2707f91ec81646f2f7202dc993c408c3f5",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_breslau": {
+      "mapId": "avg_breslau",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        -2048,
+        -2048
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        256,
+        256
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_breslau.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_breslau.blkx",
+        "checkedAt": "2026-12-03T03:45:37.201Z",
+        "bytes": 31921,
+        "sha256": "202c5ebafbb865107e7fb150a1bc0bbe20d7d56af6cda50bd93da34117cd169b",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_container_port": {
+      "mapId": "avg_container_port",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        -2048,
+        -2048
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_container_port.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_container_port.blkx",
+        "checkedAt": "2026-12-03T03:45:38.001Z",
+        "bytes": 41534,
+        "sha256": "251851aad3a592628e1f1813b8a850f6cb7657aa583f081bcb3b0170896e2dbe",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_eastern_europe": {
+      "mapId": "avg_eastern_europe",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_eastern_europe.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_eastern_europe.blkx",
+        "checkedAt": "2026-12-03T03:45:38.813Z",
+        "bytes": 48664,
+        "sha256": "1e92ad565bc0b4d50067657ba2ad6b58b82875bd11d8ce57f6d4e811df02cbab",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_egypt_sinai": {
+      "mapId": "avg_egypt_sinai",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_egypt_sinai.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_egypt_sinai.blkx",
+        "checkedAt": "2026-12-03T03:45:39.538Z",
+        "bytes": 10683,
+        "sha256": "d8f4ddf4400ecb6806685e1bcc187800c3dac9fa3c5bc6d807a3b9963b1316ba",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_european_fortress": {
+      "mapId": "avg_european_fortress",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -2048,
+          -4096
+        ],
+        [
+          2048,
+          0
+        ]
+      ],
+      "textureBounds": [
+        [
+          -2048,
+          -4096
+        ],
+        [
+          2048,
+          0
+        ]
+      ],
+      "tankMapCoord0": [
+        -2048,
+        -4096
+      ],
+      "tankMapCoord1": [
+        2048,
+        0
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_european_fortress.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_european_fortress.blkx",
+        "checkedAt": "2026-12-03T03:45:40.478Z",
+        "bytes": 46574,
+        "sha256": "fcd157d905ab6a4d1cfe301c2ec30592304a8bb340aad149c29fbefa77d6326c",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_falklands": {
+      "mapId": "avg_falklands",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          1119.8699951171875,
+          1894.0400390625
+        ],
+        [
+          2919.8701171875,
+          3694.0400390625
+        ]
+      ],
+      "textureBounds": [
+        [
+          1119.87,
+          1894.04
+        ],
+        [
+          2919.87,
+          3694.04
+        ]
+      ],
+      "tankMapCoord0": [
+        1119.87,
+        1894.04
+      ],
+      "tankMapCoord1": [
+        2919.87,
+        3694.04
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_falklands.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_falklands.blkx",
+        "checkedAt": "2026-12-03T03:45:41.426Z",
+        "bytes": 78151,
+        "sha256": "5377bd25244b8a991e58f1e3552d716fb20bc9d87e8df6612cceed6253bf568c",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_finland": {
+      "mapId": "avg_finland",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_finland.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_finland.blkx",
+        "checkedAt": "2026-12-03T03:45:42.135Z",
+        "bytes": 5355,
+        "sha256": "5b823b7eec104bfca5e9ea612f18969f3148611dc6edc45497794a90b0b90d2d",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_fulda": {
+      "mapId": "avg_fulda",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_fulda.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_fulda.blkx",
+        "checkedAt": "2026-12-03T03:45:43.264Z",
+        "bytes": 21277,
+        "sha256": "29329bd48516fbc214ef5b94d4d11c75ec13ae3a89d256ab9f08f3c024ae13d5",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_greece": {
+      "mapId": "avg_greece",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -1024,
+          -1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "textureBounds": [
+        [
+          -1024,
+          -1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "tankMapCoord0": [
+        -1024,
+        -1024
+      ],
+      "tankMapCoord1": [
+        1024,
+        1024
+      ],
+      "tankGridSteps": [
+        200,
+        200
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_greece.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_greece.blkx",
+        "checkedAt": "2026-12-03T03:45:44.023Z",
+        "bytes": 44317,
+        "sha256": "c185aa98bf21bcc6469b62e7f2d78bddebc3a3960cc697bd937fe2747877f323",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_guadalcanal": {
+      "mapId": "avg_guadalcanal",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          2048
+        ],
+        [
+          2048,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          2048
+        ],
+        [
+          2048,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        2048
+      ],
+      "tankMapCoord1": [
+        2048,
+        4096
+      ],
+      "tankGridSteps": [
+        204,
+        204
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_guadalcanal.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_guadalcanal.blkx",
+        "checkedAt": "2026-12-03T03:45:44.843Z",
+        "bytes": 38870,
+        "sha256": "b8c000924091d7fa514fb4f7886af16bdfb193506459e95ea2bded5f835fc624",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_hurtgen": {
+      "mapId": "avg_hurtgen",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_hurtgen.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_hurtgen.blkx",
+        "checkedAt": "2026-12-03T03:45:45.647Z",
+        "bytes": 23826,
+        "sha256": "1c1cb80ee5757319bf15097609483ea1902d8f1e34e097514835a89137c44286",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_iberian_castle": {
+      "mapId": "avg_iberian_castle",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_iberian_castle.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_iberian_castle.blkx",
+        "checkedAt": "2026-12-03T03:45:46.522Z",
+        "bytes": 28066,
+        "sha256": "f9545d7d3d0c0d462281b25aecec39f373d266062cb3bf31d920dbed44bb8092",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_ireland": {
+      "mapId": "avg_ireland",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        106,
+        106
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_ireland.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_ireland.blkx",
+        "checkedAt": "2026-12-03T03:45:47.479Z",
+        "bytes": 58368,
+        "sha256": "d0cb85bb372b8070211eb5f4748ce0bb9894d8402471246ca428fe4e2f9c76b8",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_israel": {
+      "mapId": "avg_israel",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_israel.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_israel.blkx",
+        "checkedAt": "2026-12-03T03:45:48.361Z",
+        "bytes": 55926,
+        "sha256": "94c94ea67db361b93bd2d70fa2a54f95d90f75fafb7c56d06b7d17c440d8b09f",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_japan": {
+      "mapId": "avg_japan",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_japan.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_japan.blkx",
+        "checkedAt": "2026-12-03T03:45:49.175Z",
+        "bytes": 22305,
+        "sha256": "9aaf4abc7bad20b35d10c05be58cb7fabe7908e39d0b87a1db6c06313738c1f6",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_karelia_forest_a": {
+      "mapId": "avg_karelia_forest_a",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          4096,
+          -2048
+        ],
+        [
+          6144,
+          0
+        ]
+      ],
+      "textureBounds": [
+        [
+          4096,
+          -2048
+        ],
+        [
+          6144,
+          0
+        ]
+      ],
+      "tankMapCoord0": [
+        4096,
+        -2048
+      ],
+      "tankMapCoord1": [
+        6144,
+        0
+      ],
+      "tankGridSteps": [
+        130,
+        130
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_karelia_forest_a.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_karelia_forest_a.blkx",
+        "checkedAt": "2026-12-03T03:45:49.919Z",
+        "bytes": 25871,
+        "sha256": "70d80ab48ca14164d640148b98abe840d47ea3504ebc8e5c03d74a81577201f1",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_karpaty_passage": {
+      "mapId": "avg_karpaty_passage",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_karpaty_passage.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_karpaty_passage.blkx",
+        "checkedAt": "2026-12-03T03:45:50.739Z",
+        "bytes": 38301,
+        "sha256": "b2d5b3897b2f456e5baa527ccc0601bda723ae5ac37f544ce72d232849bafc17",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_krymsk": {
+      "mapId": "avg_krymsk",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        130,
+        130
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_krymsk.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_krymsk.blkx",
+        "checkedAt": "2026-12-03T03:45:51.467Z",
+        "bytes": 33450,
+        "sha256": "3644923769f4021fd301c2073137d0ed1505e9da30288709cd0c080e344b076c",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_kursk_villages": {
+      "mapId": "avg_kursk_villages",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_kursk_villages.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_kursk_villages.blkx",
+        "checkedAt": "2026-12-03T03:45:52.256Z",
+        "bytes": 27373,
+        "sha256": "eedd89c1ec02d0c4f96cc63038b0f6e0c4097f114d1bffffd7f029fcde120abc",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_lazzaro_italy_new_city": {
+      "mapId": "avg_lazzaro_italy_new_city",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        -2048,
+        -2048
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_lazzaro_italy_new_city.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_lazzaro_italy_new_city.blkx",
+        "checkedAt": "2026-12-03T03:45:53.056Z",
+        "bytes": 33774,
+        "sha256": "924888022230fcbec31a200247871e8b54d2011cf7b8bec9e9e3fbbcaa2fd97c",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_mozdok": {
+      "mapId": "avg_mozdok",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_mozdok.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_mozdok.blkx",
+        "checkedAt": "2026-12-03T03:45:53.820Z",
+        "bytes": 19995,
+        "sha256": "67d67097f4d95e41e9b7a9249e8429939d10a559b42a2f82afe4ac8846a044c9",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_netherlands": {
+      "mapId": "avg_netherlands",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        -2048,
+        -2048
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_netherlands.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_netherlands.blkx",
+        "checkedAt": "2026-12-03T03:45:54.649Z",
+        "bytes": 56089,
+        "sha256": "47edad4cf5db0179b4967dab29962198d5334c3dafce3d476a5a215e6a25b9e9",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_normandy": {
+      "mapId": "avg_normandy",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_normandy.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_normandy.blkx",
+        "checkedAt": "2026-12-03T03:45:55.411Z",
+        "bytes": 20234,
+        "sha256": "a7f6d6d28ca3d2e1461b0ff7f8cbbc28651eb506d424d42458e71b386eb61d97",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_northern_india": {
+      "mapId": "avg_northern_india",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -4096,
+          -4096
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "textureBounds": [
+        [
+          -4096,
+          -4096
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "tankMapCoord0": [
+        -4096,
+        -4096
+      ],
+      "tankMapCoord1": [
+        0,
+        0
+      ],
+      "tankGridSteps": [
+        256,
+        256
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_northern_india.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_northern_india.blkx",
+        "checkedAt": "2026-12-03T03:45:56.156Z",
+        "bytes": 26292,
+        "sha256": "3239b656680254febf2a8e84a20b4e4708b8ef6ac84ed5f810278d255fc47495",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_northern_valley": {
+      "mapId": "avg_northern_valley",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        -2048,
+        -2048
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_northern_valley.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_northern_valley.blkx",
+        "checkedAt": "2026-12-03T03:45:57.017Z",
+        "bytes": 36388,
+        "sha256": "1f478a8e6a0936a48964259520f1e11e0d1af7d62c17799988ac057f705df017",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_nuclear_incident": {
+      "mapId": "avg_nuclear_incident",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        204,
+        204
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_nuclear_incident.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_nuclear_incident.blkx",
+        "checkedAt": "2026-12-03T03:45:57.796Z",
+        "bytes": 31796,
+        "sha256": "6dd183e097b1414fc18ee018d4c75eacb9648e58d52a37a77f6c6245caa4aa7e",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_poland": {
+      "mapId": "avg_poland",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_poland.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_poland.blkx",
+        "checkedAt": "2026-12-03T03:45:58.541Z",
+        "bytes": 41349,
+        "sha256": "e0a8b467ff322804119389828d14e6ab6507e61489261f881933e9116fbeed02",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_poland_snow": {
+      "mapId": "avg_poland_snow",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_poland_snow.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_poland_snow.blkx",
+        "checkedAt": "2026-12-03T03:45:59.304Z",
+        "bytes": 18531,
+        "sha256": "ebafb49c554ae04027f7a3e6f1bd58be1203e62c727effb9d860947f916a55fa",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_port_novorossiysk": {
+      "mapId": "avg_port_novorossiysk",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          28,
+          119
+        ],
+        [
+          3228,
+          3319
+        ]
+      ],
+      "textureBounds": [
+        [
+          28,
+          119
+        ],
+        [
+          3228,
+          3319
+        ]
+      ],
+      "tankMapCoord0": [
+        28,
+        119
+      ],
+      "tankMapCoord1": [
+        3228,
+        3319
+      ],
+      "tankGridSteps": [
+        320,
+        320
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_port_novorossiysk.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_port_novorossiysk.blkx",
+        "checkedAt": "2026-12-03T03:45:59.995Z",
+        "bytes": 34406,
+        "sha256": "7a4a00ad97168722bd3c659182be88005045d04b08c463b9e95398ec1b0498cd",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_red_desert": {
+      "mapId": "avg_red_desert",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_red_desert.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_red_desert.blkx",
+        "checkedAt": "2026-12-03T03:46:00.782Z",
+        "bytes": 14992,
+        "sha256": "e0411e17fc7f7ad23d41a11914e39f24c324183adcf74ba82d68393c7469b876",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_rheinland": {
+      "mapId": "avg_rheinland",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          3040,
+          1591
+        ],
+        [
+          4094,
+          2645
+        ]
+      ],
+      "textureBounds": [
+        [
+          3040,
+          1591
+        ],
+        [
+          4094,
+          2645
+        ]
+      ],
+      "tankMapCoord0": [
+        3040,
+        1591
+      ],
+      "tankMapCoord1": [
+        4094,
+        2645
+      ],
+      "tankGridSteps": [
+        105,
+        105
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_rheinland.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_rheinland.blkx",
+        "checkedAt": "2026-12-03T03:46:01.644Z",
+        "bytes": 20655,
+        "sha256": "682ff020b76fc0b4774851ea4c4a86aeeb0a0d5ac58379a556495f92c9391aae",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_sector_montmedy": {
+      "mapId": "avg_sector_montmedy",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -4096,
+          0
+        ],
+        [
+          0,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          -4096,
+          0
+        ],
+        [
+          0,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        -4096,
+        0
+      ],
+      "tankMapCoord1": [
+        0,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_sector_montmedy.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_sector_montmedy.blkx",
+        "checkedAt": "2026-12-03T03:46:02.449Z",
+        "bytes": 23349,
+        "sha256": "ebbe267577bbe6ce0f82c078bb0023e6a6e079017852a7d940158619b24b51f4",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_sector_montmedy_snow": {
+      "mapId": "avg_sector_montmedy_snow",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -4096,
+          0
+        ],
+        [
+          0,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          -4096,
+          0
+        ],
+        [
+          0,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        -4096,
+        0
+      ],
+      "tankMapCoord1": [
+        0,
+        4096
+      ],
+      "tankGridSteps": [
+        410,
+        410
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_sector_montmedy_snow.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_sector_montmedy_snow.blkx",
+        "checkedAt": "2026-12-03T03:46:03.163Z",
+        "bytes": 6617,
+        "sha256": "4088a1d1376188c6ee808d00e593a547dc4f8d1232157ec51d56f859cdcb3e28",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_snow_alps": {
+      "mapId": "avg_snow_alps",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        120,
+        120
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_snow_alps.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_snow_alps.blkx",
+        "checkedAt": "2026-12-03T03:46:03.898Z",
+        "bytes": 3263,
+        "sha256": "1ce57cbfa549a35e3dc3140c6736cad27749d11cf33dd3316c8ed4a132f3220a",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_soviet_suburban": {
+      "mapId": "avg_soviet_suburban",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        204,
+        204
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_soviet_suburban.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_soviet_suburban.blkx",
+        "checkedAt": "2026-12-03T03:46:04.821Z",
+        "bytes": 28248,
+        "sha256": "4b1aea0a352989d3dbb169c48e68d9cc3e342a72b77c1fb377d77d1b6c2e41f7",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_soviet_suburban_snow": {
+      "mapId": "avg_soviet_suburban_snow",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        204,
+        204
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_soviet_suburban_snow.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_soviet_suburban_snow.blkx",
+        "checkedAt": "2026-12-03T03:46:05.506Z",
+        "bytes": 6948,
+        "sha256": "fb8effd3e5f5f3e0d58cc3bf3b3768175d6b97b8cea4a54536bb90b2028c5bc1",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_stalingrad_factory": {
+      "mapId": "avg_stalingrad_factory",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        190,
+        190
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_stalingrad_factory.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_stalingrad_factory.blkx",
+        "checkedAt": "2026-12-03T03:46:06.356Z",
+        "bytes": 14656,
+        "sha256": "41b0dd76404d40f45b6e1163673dd959a3be876ce35c91ff61583ca6e680c94d",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_sweden": {
+      "mapId": "avg_sweden",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        -2048,
+        -2048
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_sweden.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_sweden.blkx",
+        "checkedAt": "2026-12-03T03:46:07.259Z",
+        "bytes": 37249,
+        "sha256": "08750b388c6c1edca655e91506cbe3ace66f5d767ab68169711631b7484a0719",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_syria": {
+      "mapId": "avg_syria",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -180,
+          -1610
+        ],
+        [
+          1868,
+          438
+        ]
+      ],
+      "textureBounds": [
+        [
+          -180,
+          -1610
+        ],
+        [
+          1868,
+          438
+        ]
+      ],
+      "tankMapCoord0": [
+        -180,
+        -1610
+      ],
+      "tankMapCoord1": [
+        1868,
+        438
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_syria.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_syria.blkx",
+        "checkedAt": "2026-12-03T03:46:07.985Z",
+        "bytes": 16857,
+        "sha256": "28f8fbb1ded6ae738f969b5e70bf43affd1a9f5c2f61b884b4b69d41ec029c0b",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_tunisia_desert": {
+      "mapId": "avg_tunisia_desert",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          4096,
+          4096
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        4096,
+        4096
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_tunisia_desert.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_tunisia_desert.blkx",
+        "checkedAt": "2026-12-03T03:46:08.766Z",
+        "bytes": 21803,
+        "sha256": "614bf5edb7289bb6809bd7d05a313a0a4d8a518aea1edd66934d346af6714c47",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_vietnam_hills": {
+      "mapId": "avg_vietnam_hills",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        -2048,
+        -2048
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": true,
+        "confirmationBasis": "prior-user-confirmation",
+        "placement": "full-map",
+        "confirmedAt": null,
+        "pngSha256": "2820765de374118df06a077b932e3ad3a214813cb30425ed61b7f5ac379f6819",
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_vietnam_hills.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_vietnam_hills.blkx",
+        "checkedAt": "2026-12-03T03:46:09.582Z",
+        "bytes": 43423,
+        "sha256": "585ea27bb7b54fb2d5b4159acbd1310595d3777b6b7a74f75ba75b13313f9c68",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_vlaanderen": {
+      "mapId": "avg_vlaanderen",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          0,
+          0
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        0,
+        0
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": null,
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_vlaanderen.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_vlaanderen.blkx",
+        "checkedAt": "2026-12-03T03:46:10.392Z",
+        "bytes": 27896,
+        "sha256": "0209184466d83b3cc3043ffb0dfd96eb555b96e4c0bb667b45eafa55c5b0479b",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_volokolamsk": {
+      "mapId": "avg_volokolamsk",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        -2048,
+        -2048
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_volokolamsk.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_volokolamsk.blkx",
+        "checkedAt": "2026-12-03T03:46:11.640Z",
+        "bytes": 4920,
+        "sha256": "fb26c78da6f62307efcadc6e85dd50d234ee0b805d47dae18554bfef7f852160",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    },
+    "avg_western_europe": {
+      "mapId": "avg_western_europe",
+      "status": "known",
+      "reason": null,
+      "configurationComparison": "matching",
+      "comparisonToleranceM": 0.001,
+      "canonicalBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "textureBounds": [
+        [
+          -2048,
+          -2048
+        ],
+        [
+          2048,
+          2048
+        ]
+      ],
+      "tankMapCoord0": [
+        -2048,
+        -2048
+      ],
+      "tankMapCoord1": [
+        2048,
+        2048
+      ],
+      "tankGridSteps": [
+        205,
+        205
+      ],
+      "heatmapAlignment": {
+        "visuallyConfirmed": false,
+        "confirmationBasis": null,
+        "placement": null,
+        "confirmedAt": null,
+        "pngSha256": null,
+        "pngWorldBounds": null,
+        "pngGameVersion": null
+      },
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+        "path": "aces.vromfs.bin_u/levels/avg_western_europe.blkx",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669/aces.vromfs.bin_u/levels/avg_western_europe.blkx",
+        "checkedAt": "2026-12-03T03:46:12.443Z",
+        "bytes": 29077,
+        "sha256": "91ac4be5a7380dcb3ed47dd55b50f3ed15acc985f219961659d842be24120ed9",
+        "parserVersion": "datamine-map-projection-v1"
+      }
+    }
+  }
+}

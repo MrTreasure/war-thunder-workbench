@@ -1,6 +1,7 @@
 import { mapFonts } from "./map-editor-fonts.ts";
 import type { MapFont } from "./map-editor-fonts.ts";
 export type MapPoint = { x: number; y: number };
+export type MapCamera = { zoom: number; offset: MapPoint };
 export type EditorContext = { mapId: string; layoutId: string; team: 1 | 2 };
 type Base = { id: string; color: string; hidden: boolean; locked: boolean };
 export type RouteAnnotation = Base & {
@@ -431,6 +432,25 @@ export function mapView(crop: number[], zoom: number, offset: MapPoint, aspect =
     y: originY + clamp(offset.y, -30000, 30000),
     originX,
     originY,
+  };
+}
+export function zoomMapCamera(
+  crop: number[],
+  camera: MapCamera,
+  aspect: number,
+  factor: number,
+  anchor: MapPoint = { x: 0.5, y: 0.5 },
+): MapCamera {
+  const zoom = clamp(camera.zoom * factor, 1, 8);
+  if (zoom === camera.zoom || !Number.isFinite(zoom)) return camera;
+  const current = mapView(crop, camera.zoom, camera.offset, aspect);
+  const next = mapView(crop, zoom, camera.offset, aspect);
+  return {
+    zoom,
+    offset: {
+      x: clamp(current.x + anchor.x * (current.w - next.w) - next.originX, -30000, 30000),
+      y: clamp(current.y + anchor.y * (current.h - next.h) - next.originY, -30000, 30000),
+    },
   };
 }
 export function arrowPoints(item: RouteAnnotation): MapPoint[] {

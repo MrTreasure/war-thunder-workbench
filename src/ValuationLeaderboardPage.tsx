@@ -1,7 +1,7 @@
+import { t } from "./i18n/core";
+import { useLocale } from "./i18n/react";
 import { Link, useParams, useSearch } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { getLocale, t } from "./i18n/core";
-import { useLocale } from "./i18n/react";
 import { GameIcon } from "./components/GameIcon";
 import { GameSelect } from "./components/GameSelect";
 import { LeaderboardPlace } from "./LeaderboardPlace";
@@ -35,7 +35,7 @@ const boardRoute = "/_workbench/valuation-leaderboard";
 const publicationRoute = "/_workbench/valuation-leaderboard_/$publicationId";
 const publicationPath = "/valuation-leaderboard/$publicationId";
 const inventoryKinds = Object.keys(inventoryGroups) as InventoryGroup[];
-const countText = (value: number) => value.toLocaleString(getLocale());
+const countText = (value: number) => value.toLocaleString("zh-CN");
 
 function useBoardResult<Input, Value>(
   read: (input: Input, signal: AbortSignal) => Promise<Value>,
@@ -74,6 +74,7 @@ function readMembership(_accountId: string, signal: AbortSignal) {
 }
 
 function PodiumAvatar({ publication }: { publication: ValuationPublication }) {
+ useLocale();
   const source = valuationBoardAvatar(publication);
   const frame = valuationBoardAvatarFrame(publication);
   const [failedSource, setFailedSource] = useState<string | null>(null);
@@ -119,6 +120,7 @@ function InventoryCounts({
   publication: ValuationPublication;
   showNormal?: boolean;
 }) {
+ useLocale();
   return (
     <dl className="wt-leaderboard-counts">
       {showNormal && (
@@ -129,7 +131,7 @@ function InventoryCounts({
       )}
       {inventoryKinds.map((kind) => (
         <div key={kind}>
-          <dt>{t(inventoryGroups[kind])}</dt>
+          <dt>{inventoryGroups[kind].replace(t("载具"), "")}</dt>
           <dd>{countText(publication.counts[kind])}</dd>
         </div>
       ))}
@@ -138,19 +140,18 @@ function InventoryCounts({
 }
 
 function LoadError({ error, retry }: { error: string; retry: () => void }) {
+ useLocale();
   return (
     <div className="wt-leaderboard-status" role="alert">
       <span>{error}</span>
-      <button className="wt-leaderboard-action" type="button" onClick={retry}>
-        {t("重试")}
-      </button>
+      <button className="wt-leaderboard-action" type="button" onClick={retry}>{t("重试")}</button>
     </div>
   );
 }
 
 function BoardPageLink({ page, arrow }: { page: number | null; arrow?: "previous" | "next" }) {
-  const label =
-    arrow === "previous" ? t("上一页") : arrow === "next" ? t("下一页") : t("第 {0} 页", page ?? 1);
+ useLocale();
+  const label = arrow === "previous" ? t("上一页") : arrow === "next" ? t("下一页") : `第 ${page} 页`;
   const text = arrow === "previous" ? "←" : arrow === "next" ? "→" : page;
   if (page === null) {
     return (
@@ -174,7 +175,7 @@ function BoardPageLink({ page, arrow }: { page: number | null; arrow?: "previous
 }
 
 export function ValuationLeaderboardPage() {
-  useLocale();
+ useLocale();
   const { page } = useSearch({ from: boardRoute });
   const currentPage = page ?? 1;
   const offset = (currentPage - 1) * valuationPageSize;
@@ -183,9 +184,7 @@ export function ValuationLeaderboardPage() {
   const result = useBoardResult(readValuationBoard, offset, revision);
   const board = result?.value;
   const pagination = board && valuationBoardPagination(board, valuationBoardPreviewTotal);
-  const usesPreviewTotal =
-    board &&
-    board.total === undefined &&
+  const usesPreviewTotal = board && board.total === undefined &&
     (board.hasMore || (!board.items.length && board.nextOffset > 0));
   const { session } = useWorkbenchAccount();
   const accountId = session?.user?.id ?? null;
@@ -193,16 +192,13 @@ export function ValuationLeaderboardPage() {
   const own = membership?.value?.entry;
   const observation = useBoardResult(observeValuationRank, own ?? null, revision)?.value;
   const ownRank = observation?.rank ?? own?.rank;
-  const rankChange =
-    ownRank === undefined ? 0 : valuationRankChange(ownRank, observation?.previousRank);
+  const rankChange = ownRank === undefined ? 0 : valuationRankChange(ownRank, observation?.previousRank);
   const podium = board?.items.filter(({ rank }) => rank <= 5) ?? [];
   const remaining = board?.items.filter(({ rank }) => rank > 5) ?? [];
 
   return (
     <section className="wt-leaderboard-page" aria-labelledby="wt-leaderboard-title">
-      <Link className="wt-leaderboard-back" to="/stats">
-        {t("← 返回战绩查询")}
-      </Link>
+      <Link className="wt-leaderboard-back" to="/stats">{t("← 返回战绩查询")}</Link>
       <header className="wt-leaderboard-header">
         <div>
           <h1 id="wt-leaderboard-title">{t("估值排行榜")}</h1>
@@ -213,9 +209,7 @@ export function ValuationLeaderboardPage() {
           type="button"
           disabled={!result}
           onClick={refresh}
-        >
-          {t("刷新榜单")}
-        </button>
+        >{t("刷新榜单")}</button>
       </header>
 
       <section className="wt-leaderboard-own" aria-label={t("我的排名")}>
@@ -228,19 +222,15 @@ export function ValuationLeaderboardPage() {
           <output>{membership.error}</output>
         ) : own ? (
           <>
-            <strong className="wt-leaderboard-own-rank">
-              {t("第 {0} 名", ownRank ?? 0)}
-              {rankChange !== 0 && (
+            <strong className="wt-leaderboard-own-rank">{t("第")}{ownRank}{t("名")}{rankChange !== 0 && (
                 <span
                   className="wt-leaderboard-rank-change"
                   data-direction={rankChange > 0 ? "up" : "down"}
                 >
                   <span className="wt-leaderboard-place-label">
-                    {rankChange > 0 ? t("上升 {0} 名", rankChange) : t("下降 {0} 名", -rankChange)}
-                  </span>
+                    {rankChange > 0 ? "上升" : "下降"} {Math.abs(rankChange)}{t("名")}</span>
                   <span aria-hidden="true">
-                    {rankChange > 0 ? "↑" : "↓"}
-                    {Math.abs(rankChange)}
+                    {rankChange > 0 ? "↑" : "↓"}{Math.abs(rankChange)}
                   </span>
                 </span>
               )}
@@ -252,8 +242,7 @@ export function ValuationLeaderboardPage() {
               to={publicationPath}
               params={{ publicationId: own.publication.id }}
               search={{ page }}
-            >
-              {t("查看我的详情")} <span aria-hidden="true">→</span>
+            >{t("查看我的详情")}<span aria-hidden="true">→</span>
             </Link>
           </>
         ) : (
@@ -283,8 +272,7 @@ export function ValuationLeaderboardPage() {
                   </strong>
                   <strong className="wt-leaderboard-podium-name">{publication.nickname}</strong>
                   <InventoryCounts publication={publication} />
-                  <span className="wt-leaderboard-detail-label">
-                    {t("查看详情")} <span aria-hidden="true">→</span>
+                  <span className="wt-leaderboard-detail-label">{t("查看详情")}<span aria-hidden="true">→</span>
                   </span>
                 </Link>
               </li>
@@ -299,7 +287,7 @@ export function ValuationLeaderboardPage() {
         >
           <header className="wt-leaderboard-section-title">
             <h2 id="wt-leaderboard-standings-title">{t("后续排名")}</h2>
-            <span>{t("第 {0} 名", `${remaining[0].rank}–${remaining.at(-1)?.rank}`)}</span>
+            <span>{t("第")}{remaining[0].rank}–{remaining.at(-1)?.rank}{t("名")}</span>
           </header>
           <ol className="wt-leaderboard-rows" start={remaining[0].rank}>
             {remaining.map(({ rank, publication }) => (
@@ -310,7 +298,7 @@ export function ValuationLeaderboardPage() {
                   search={{ page }}
                 >
                   <span className="wt-leaderboard-row-rank">
-                    <span className="wt-leaderboard-place-label">{t("第 {0} 名", rank)}</span>
+                    <span className="wt-leaderboard-place-label">{t("第")}{rank}{t("名")}</span>
                     <span aria-hidden="true">{String(rank).padStart(2, "0")}</span>
                   </span>
                   <div className="wt-leaderboard-row-player">
@@ -321,7 +309,7 @@ export function ValuationLeaderboardPage() {
                     <strong>{valuationBoardAmount(publication.scoreCents)}</strong>
                   </span>
                   <span className="wt-leaderboard-detail-label">
-                    <span className="wt-leaderboard-row-detail-text">{t("查看详情")} </span>
+                    <span className="wt-leaderboard-row-detail-text">{t("查看详情")}</span>
                     <span aria-hidden="true">→</span>
                   </span>
                 </Link>
@@ -332,16 +320,14 @@ export function ValuationLeaderboardPage() {
       )}
       {board && !board.items.length && (
         <p className="wt-leaderboard-status">
-          {page
-            ? t("这一页暂无排行记录。")
-            : t("暂无公开估值。完成本人账号估值后，可主动加入排行榜。")}
+          {page ? t("这一页暂无排行记录。") : t("暂无公开估值。完成本人账号估值后，可主动加入排行榜。")}
         </p>
       )}
       {pagination && (
         <nav className="wt-leaderboard-pagination is-numbered" aria-label={t("估值排行榜分页")}>
           {pagination.totalPlayers !== null && (
             <span title={usesPreviewTotal ? t("预览发布时的入榜人数") : undefined}>
-              {t("共 {0} 人", countText(pagination.totalPlayers))}
+              共 <strong>{countText(pagination.totalPlayers)}</strong> 人
             </span>
           )}
           {pagination.pageCount > 0 && (
@@ -381,6 +367,7 @@ const publicationCountryLabel = (id: string) =>
   id === "unknown" ? t("未知国家") : statsCountryLabel(id);
 
 function PublicationInventory({ value }: { value: ValuationPublication }) {
+ useLocale();
   const [group, setGroup] = useState("all");
   const [country, setCountry] = useState("all");
   const [search, setSearch] = useState("");
@@ -413,8 +400,7 @@ function PublicationInventory({ value }: { value: ValuationPublication }) {
         <div className="wt-leaderboard-publication-score">
           <span>{t("估值")}</span>
           <strong>{valuationBoardAmount(value.scoreCents)}</strong>
-          <p>
-            {t("计算于")} <RelativeTime value={value.calculatedAt} />
+          <p>{t("计算于")}<RelativeTime value={value.calculatedAt} />
           </p>
         </div>
         <dl>
@@ -424,7 +410,7 @@ function PublicationInventory({ value }: { value: ValuationPublication }) {
           </div>
           {inventoryKinds.map((kind) => (
             <div key={kind}>
-              <dt>{t(inventoryGroups[kind])}</dt>
+              <dt>{inventoryGroups[kind]}</dt>
               <dd>{countText(value.counts[kind])}</dd>
             </div>
           ))}
@@ -434,12 +420,9 @@ function PublicationInventory({ value }: { value: ValuationPublication }) {
         <header className="wt-leaderboard-section-title">
           <h2 id="wt-leaderboard-garage-title">{t("公开载具")}</h2>
           <output aria-live="polite">
-            {t("{0} / {1} 辆", countText(filtered.length), countText(vehicles.length))}
-          </output>
+            {countText(filtered.length)} / {countText(vehicles.length)}{t("辆")}</output>
         </header>
-        <p className="wt-leaderboard-vehicle-note">
-          {t("载具清单为入榜时快照，卡片参数和报价以当前资料为准。")}
-        </p>
+        <p className="wt-leaderboard-vehicle-note">{t("载具清单为入榜时快照，卡片参数和报价以当前资料为准。")}</p>
         <div className="wt-leaderboard-filters">
           <GameSelect
             aria-label={t("载具分类")}
@@ -452,11 +435,11 @@ function PublicationInventory({ value }: { value: ValuationPublication }) {
             <option value="all">{t("全部分类")}</option>
             {inventoryKinds.map((kind) => (
               <option key={kind} value={kind}>
-                {t(inventoryGroups[kind])} ({value.counts[kind]})
+                {inventoryGroups[kind]}（{value.counts[kind]}）
               </option>
             ))}
           </GameSelect>
-          <GameSelect
+          <GameSelect countryFlags
             aria-label={t("载具国家")}
             value={country}
             onValueChange={(next) => {
@@ -493,7 +476,7 @@ function PublicationInventory({ value }: { value: ValuationPublication }) {
                     unit={vehicle}
                     country={nation}
                     countryLabel={publicationCountryLabel(nation)}
-                    footerLabel={t(inventoryGroups[unit.group])}
+                    footerLabel={inventoryGroups[unit.group]}
                     owned
                     href={`https://wiki.warthunder.com/unit/${encodeURIComponent(unit.id)}`}
                   />
@@ -513,9 +496,7 @@ function PublicationInventory({ value }: { value: ValuationPublication }) {
               className="wt-leaderboard-action"
               disabled={currentPage === 1}
               onClick={() => setPage(currentPage - 1)}
-            >
-              {t("上一页")}
-            </button>
+            >{t("上一页")}</button>
             <span>
               {currentPage} / {pages}
             </span>
@@ -524,9 +505,7 @@ function PublicationInventory({ value }: { value: ValuationPublication }) {
               className="wt-leaderboard-action"
               disabled={currentPage === pages}
               onClick={() => setPage(currentPage + 1)}
-            >
-              {t("下一页")}
-            </button>
+            >{t("下一页")}</button>
           </nav>
         )}
       </section>
@@ -535,7 +514,7 @@ function PublicationInventory({ value }: { value: ValuationPublication }) {
 }
 
 export function ValuationPublicationPage() {
-  useLocale();
+ useLocale();
   const { publicationId } = useParams({ from: publicationRoute });
   const { page } = useSearch({ from: publicationRoute });
   const [revision, setRevision] = useState(0);
@@ -543,9 +522,7 @@ export function ValuationPublicationPage() {
   const value = result?.value;
   return (
     <section className="wt-leaderboard-page" aria-labelledby="wt-leaderboard-publication-title">
-      <Link className="wt-leaderboard-back" to="/valuation-leaderboard" search={{ page }}>
-        {t("← 返回排行榜")}
-      </Link>
+      <Link className="wt-leaderboard-back" to="/valuation-leaderboard" search={{ page }}>{t("← 返回排行榜")}</Link>
       <header className="wt-leaderboard-header">
         <div>
           <p>{t("估值排行详情")}</p>

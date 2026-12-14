@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "level": "levels/avg_japan.bin",
+  "friendly": {
+    "name": "t1_airfield",
+    "tm": [
+      [
+        -0.115791,
+        0.0,
+        -0.993273
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.993273,
+        0.0,
+        -0.115791
+      ],
+      [
+        1902.11,
+        -88.3716,
+        -11874.6
+      ]
+    ],
+    "unit_class": "dynaf_pg_1line_3000_universal",
+    "objLayer": 2,
+    "props": {
+      "army": 1,
+      "active": true
+    }
+  },
+  "runway": {
+    "placeAboveTerrain": false,
+    "start": [
+      1700.0,
+      0.0,
+      -208.5
+    ],
+    "end": [
+      -1500.0,
+      0.0,
+      -208.5
+    ],
+    "width": 120.0,
+    "repairTags": {
+      "type_attack_helicopter": false,
+      "type_utility_helicopter": false
+    }
+  },
+  "sources": [
+    {
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/airfields/template_japan_airfields_mid_ranks.blkx",
+      "path": "mis.vromfs.bin_u/gamedata/missions/cta/tanks/japan/airfields/template_japan_airfields_mid_ranks.blkx",
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "bytes": 28615,
+      "sha256": "39d3b59a2a7cd41e2215066059d6010d1fabc6ea33fff171c1f35b8a5f55f72e"
+    },
+    {
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/objectgroups/dynaf_pg_1line_3000_universal.blkx",
+      "path": "aces.vromfs.bin_u/gamedata/objectgroups/dynaf_pg_1line_3000_universal.blkx",
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "bytes": 451779,
+      "sha256": "eff33969d0768803c78dc7f8e50ad98d490af49c4af9a5e78377c68cca03a111"
+    },
+    {
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/templates/tank_templates/air_spawn_template.blkx",
+      "path": "mis.vromfs.bin_u/gamedata/missions/templates/tank_templates/air_spawn_template.blkx",
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "bytes": 89316,
+      "sha256": "5aa214e308e1f3a9694b48b50a8906f6f2d43875d3dfe43d3e651949ec0e54d8"
+    }
+  ],
+  "registration": {
+    "loc_name": "missions/airfield_spawn",
+    "spawnEffect": false,
+    "radius": -1.0,
+    "target": "t1_airfield",
+    "team": "A",
+    "isStrictSpawn": false,
+    "resetStrictSpawnIndex": false,
+    "isAirfield": true,
+    "isUnit": false,
+    "forceCreate": false,
+    "useExisting": false,
+    "ignoreTeamsOnReuse": false,
+    "isIndividual": false,
+    "onlyOnePlayerPerSpawnPoint": false,
+    "removeAreas": false,
+    "replaceAreas": false,
+    "canSpawnOnNeutral": false,
+    "showOnMap": true,
+    "tags": {
+      "type_strike_ucav": false,
+      "helicopter": false,
+      "type_attack_helicopter": false,
+      "type_utility_helicopter": false,
+      "tank": false,
+      "artillery": false,
+      "aaa": false,
+      "ship": false
+    }
+  }
+}

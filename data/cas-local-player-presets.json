@@ -1,0 +1,4179 @@
+{
+  "schemaVersion": 1,
+  "default": "su_30mkk",
+  "aircraft": {
+    "su_30mkk": {
+      "label": "苏-30MKK",
+      "weapons": "su_30mkk_kh_29t_r73",
+      "modifications": [
+        "su_17_x29l",
+        "su_27sm_x29td",
+        "mig_29_r_27et1",
+        "mig_29_r_73e",
+        "mig_29_r_27er1",
+        "j_11a_rvv_ae"
+      ],
+      "armament": "6枚Kh-29TD空地导弹、2枚RVV-AE和4枚R-73E空空导弹",
+      "missiles": {
+        "su_kh_29td": 6,
+        "rvv_ae": 2,
+        "r_73e": 4
+      },
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mkk_kh_29t_r73.blkx",
+        "sha256": "b962d5aed695a6eef6ffabe73acd931323f9347294d1e71474af640b6e9998bd",
+        "groundMissileSlots": [
+          3,
+          4,
+          5,
+          8,
+          9,
+          10
+        ],
+        "radarMissileSlots": [
+          6,
+          7
+        ],
+        "infraredMissileSlots": [
+          1,
+          2,
+          11,
+          12
+        ]
+      },
+      "loadouts": [
+        {
+          "id": "su_30mkk_kh_29t_r73",
+          "weapons": "su_30mkk_kh_29t_r73",
+          "armament": "6枚Kh-29TD、4枚R-73E、2枚RVV-AE",
+          "modifications": [
+            "mig_29_r_27et1",
+            "mig_29_r_73e",
+            "su_17_x29l",
+            "su_27sm_x29td",
+            "mig_29_r_27er1",
+            "j_11a_rvv_ae"
+          ],
+          "missiles": {
+            "su_r_73e_default": 2,
+            "su_r_73e": 2,
+            "su_kh_29td": 6,
+            "su_rvv_ae": 2
+          },
+          "bombs": {},
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mkk_kh_29t_r73.blkx",
+            "sha256": "b962d5aed695a6eef6ffabe73acd931323f9347294d1e71474af640b6e9998bd",
+            "bytes": 762,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mkk_kh_29t_r73.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/su_30mkk.blkx",
+              "sha256": "f3a055de84faca132fa1874d13750ca5eb8754c51d26de1f990d933b85176970",
+              "bytes": 309967,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/su_30mkk.blkx"
+            },
+            "slotCount": 12,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "r73_slot1_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "r73_slot2",
+                "requiredModifications": [
+                  "mig_29_r_73e"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "kh_29te_slot3",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "kh_29te_slot4",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "kh_29te_slot5",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "r77_slot6",
+                "requiredModifications": [
+                  "j_11a_rvv_ae"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_rvv_ae",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_rvv_ae.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "r77_slot7",
+                "requiredModifications": [
+                  "j_11a_rvv_ae"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_rvv_ae",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_rvv_ae.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "kh_29te_slot8",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "kh_29te_slot9",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 10,
+                "slotPreset": "kh_29te_slot10",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 11,
+                "slotPreset": "r73_slot11",
+                "requiredModifications": [
+                  "mig_29_r_73e"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 12,
+                "slotPreset": "r73_slot12_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "mig_29_r_27et1": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "mig_29_r_73e": {
+                "reqModification": "mig_29_r_27et1",
+                "modClass": "weapon",
+                "tier": 2
+              },
+              "su_17_x29l": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "su_27sm_x29td": {
+                "reqModification": "su_17_x29l",
+                "modClass": "weapon",
+                "tier": 2
+              },
+              "mig_29_r_27er1": {
+                "reqModification": "mig_29_r_73e",
+                "modClass": "weapon",
+                "tier": 3
+              },
+              "j_11a_rvv_ae": {
+                "reqModification": "mig_29_r_27er1",
+                "modClass": "weapon",
+                "tier": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "su_30mkk_fab_500m_62",
+          "weapons": "su_30mkk_fab_500m_62",
+          "armament": "8枚FAB-500M-62、4枚R-73E",
+          "modifications": [
+            "mig_29_r_27et1",
+            "mig_29_r_73e"
+          ],
+          "missiles": {
+            "su_r_73e_default": 2,
+            "su_r_73e": 2
+          },
+          "bombs": {
+            "su_fab_500m_62t": 8
+          },
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mkk_fab_500m_62.blkx",
+            "sha256": "0d9698caf998b800ebf2e39c48f4ccd2462ea6d9939daeafc377bc344ea5c7a8",
+            "bytes": 676,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mkk_fab_500m_62.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/su_30mkk.blkx",
+              "sha256": "f3a055de84faca132fa1874d13750ca5eb8754c51d26de1f990d933b85176970",
+              "bytes": 309967,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/su_30mkk.blkx"
+            },
+            "slotCount": 10,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "r73_slot1_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "r73_slot2",
+                "requiredModifications": [
+                  "mig_29_r_73e"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "fab_500m_62_slot3_x2",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  },
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "fab_500m_62_slot5",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "fab_500m_62_slot6",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "fab_500m_62_slot7",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "fab_500m_62_slot8",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 10,
+                "slotPreset": "fab_500m_62_slot10_x2",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  },
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 11,
+                "slotPreset": "r73_slot11",
+                "requiredModifications": [
+                  "mig_29_r_73e"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 12,
+                "slotPreset": "r73_slot12_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "mig_29_r_27et1": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "mig_29_r_73e": {
+                "reqModification": "mig_29_r_27et1",
+                "modClass": "weapon",
+                "tier": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "a_10a_early": {
+      "label": "A-10A",
+      "weapons": "a_10a_early_3x_agm_65b",
+      "armament": "6枚AGM-65B",
+      "modifications": [
+        "us_hydra_70",
+        "us_agm_65b"
+      ],
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10a_early_3x_agm_65b.blkx",
+        "sha256": "30b422a027920430b2dccbcea762354c2684c6f8beed961fecf6dc34deb4f81a",
+        "bytes": 146,
+        "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10a_early_3x_agm_65b.blkx"
+      },
+      "loadouts": [
+        {
+          "id": "a_10a_early_3x_agm_65b",
+          "weapons": "a_10a_early_3x_agm_65b",
+          "armament": "6枚AGM-65B",
+          "modifications": [
+            "us_hydra_70",
+            "us_agm_65b"
+          ],
+          "missiles": {
+            "us_agm_65b": 6
+          },
+          "bombs": {},
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10a_early_3x_agm_65b.blkx",
+            "sha256": "30b422a027920430b2dccbcea762354c2684c6f8beed961fecf6dc34deb4f81a",
+            "bytes": 146,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10a_early_3x_agm_65b.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/a_10a_early.blkx",
+              "sha256": "ac5b68ce2f3f469781a33add9138ba4757240382f0a3b03c78bd77cebb7ead0b",
+              "bytes": 162963,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/a_10a_early.blkx"
+            },
+            "slotCount": 2,
+            "slots": [
+              {
+                "slot": 9,
+                "slotPreset": "us_agm_65a_x_3",
+                "requiredModifications": [
+                  "us_agm_65b"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65b",
+                    "count": 3,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65b.blk",
+                    "containerSources": [
+                      {
+                        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+                        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/weapons/containers/lau_88a_agm_65b_x_3.blkx",
+                        "sha256": "16b40c6f598e2e2e4050a7b1e79e8b76bc8d2c9847d50fd880118d2cf840cbaf",
+                        "bytes": 250,
+                        "path": "aces.vromfs.bin_u/gamedata/weapons/containers/lau_88a_agm_65b_x_3.blkx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "us_agm_65a_x_3",
+                "requiredModifications": [
+                  "us_agm_65b"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65b",
+                    "count": 3,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65b.blk",
+                    "containerSources": [
+                      {
+                        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+                        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/weapons/containers/lau_88a_agm_65b_x_3.blkx",
+                        "sha256": "16b40c6f598e2e2e4050a7b1e79e8b76bc8d2c9847d50fd880118d2cf840cbaf",
+                        "bytes": 250,
+                        "path": "aces.vromfs.bin_u/gamedata/weapons/containers/lau_88a_agm_65b_x_3.blkx"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "us_hydra_70": {
+                "modClass": "weapon",
+                "tier": 2
+              },
+              "us_agm_65b": {
+                "reqModification": "us_hydra_70",
+                "tier": 3,
+                "modClass": "weapon",
+                "addMrank": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "a_10a_early_2000lb_mk_84",
+          "weapons": "a_10a_early_2000lb_mk_84",
+          "armament": "6枚Mk 84",
+          "modifications": [
+            "us_500lb_mk82",
+            "us_2000lb_mk84"
+          ],
+          "missiles": {},
+          "bombs": {
+            "us_2000lb_mk_84_ldgp": 6
+          },
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10a_early_2000lb_mk_84.blkx",
+            "sha256": "25fc13d43f5a3324e6b818229d333ffbe036ac7b065e64b7f1ca971ec01eb2d5",
+            "bytes": 434,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10a_early_2000lb_mk_84.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/a_10a_early.blkx",
+              "sha256": "ac5b68ce2f3f469781a33add9138ba4757240382f0a3b03c78bd77cebb7ead0b",
+              "bytes": 162963,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/a_10a_early.blkx"
+            },
+            "slotCount": 6,
+            "slots": [
+              {
+                "slot": 3,
+                "slotPreset": "us_2000lb_mk_84_ldgp",
+                "requiredModifications": [
+                  "us_2000lb_mk84"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "us_2000lb_mk_84_ldgp",
+                "requiredModifications": [
+                  "us_2000lb_mk84"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "us_2000lb_mk_84_ldgp",
+                "requiredModifications": [
+                  "us_2000lb_mk84"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "us_2000lb_mk_84_ldgp",
+                "requiredModifications": [
+                  "us_2000lb_mk84"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "us_2000lb_mk_84_ldgp",
+                "requiredModifications": [
+                  "us_2000lb_mk84"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "us_2000lb_mk_84_ldgp",
+                "requiredModifications": [
+                  "us_2000lb_mk84"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "us_500lb_mk82": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "us_2000lb_mk84": {
+                "reqModification": "us_500lb_mk82",
+                "modClass": "weapon",
+                "tier": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "a_10c": {
+      "label": "A-10C",
+      "weapons": "a_10c_agm_65g",
+      "armament": "2枚AGM-65G",
+      "modifications": [
+        "us_hydra_70",
+        "us_agm_65d",
+        "us_agm_65l",
+        "us_agm_65g"
+      ],
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10c_agm_65g.blkx",
+        "sha256": "d1129b51aca23b18d26ac3ba93eaeb607a5ff7c7da45f63c8d6122e6f5070feb",
+        "bytes": 144,
+        "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10c_agm_65g.blkx"
+      },
+      "loadouts": [
+        {
+          "id": "a_10c_agm_65g",
+          "weapons": "a_10c_agm_65g",
+          "armament": "2枚AGM-65G",
+          "modifications": [
+            "us_hydra_70",
+            "us_agm_65d",
+            "us_agm_65l",
+            "us_agm_65g"
+          ],
+          "missiles": {
+            "us_agm_65g": 2
+          },
+          "bombs": {},
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10c_agm_65g.blkx",
+            "sha256": "d1129b51aca23b18d26ac3ba93eaeb607a5ff7c7da45f63c8d6122e6f5070feb",
+            "bytes": 144,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10c_agm_65g.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/a_10c.blkx",
+              "sha256": "a5ab350bc80edf4e751cfb20c3cb5a66a39091632fa57d562381e44189f7dd74",
+              "bytes": 250977,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/a_10c.blkx"
+            },
+            "slotCount": 2,
+            "slots": [
+              {
+                "slot": 3,
+                "slotPreset": "agm_65g_slot3",
+                "requiredModifications": [
+                  "us_agm_65g"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65g",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65g.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "agm_65g_slot9",
+                "requiredModifications": [
+                  "us_agm_65g"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65g",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65g.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "us_hydra_70": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "us_agm_65d": {
+                "reqModification": "us_hydra_70",
+                "tier": 2,
+                "modClass": "weapon"
+              },
+              "us_agm_65l": {
+                "reqModification": "us_agm_65d",
+                "tier": 3,
+                "modClass": "weapon"
+              },
+              "us_agm_65g": {
+                "reqModification": "us_agm_65l",
+                "tier": 4,
+                "modClass": "weapon"
+              }
+            }
+          }
+        },
+        {
+          "id": "a_10c_mk84",
+          "weapons": "a_10c_mk84",
+          "armament": "6枚Mk 84",
+          "modifications": [
+            "us_gbu39",
+            "us_500lb_mk82_gbu38_gbu62_jdam",
+            "us_2000lb_mk84_gbu31_gbu64_jdam"
+          ],
+          "missiles": {},
+          "bombs": {
+            "us_2000lb_mk_84_ldgp": 6
+          },
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10c_mk84.blkx",
+            "sha256": "60a5ea15413a733b28fdde8871a44c88c25218095c060972cbf01b879143dbb4",
+            "bytes": 392,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/a_10c_mk84.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/a_10c.blkx",
+              "sha256": "a5ab350bc80edf4e751cfb20c3cb5a66a39091632fa57d562381e44189f7dd74",
+              "bytes": 250977,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/a_10c.blkx"
+            },
+            "slotCount": 6,
+            "slots": [
+              {
+                "slot": 3,
+                "slotPreset": "2000lbs_slot3",
+                "requiredModifications": [
+                  "us_2000lb_mk84_gbu31_gbu64_jdam"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "2000lbs_slot4",
+                "requiredModifications": [
+                  "us_2000lb_mk84_gbu31_gbu64_jdam"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "2000lbs_slot5",
+                "requiredModifications": [
+                  "us_2000lb_mk84_gbu31_gbu64_jdam"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "2000lbs_slot7",
+                "requiredModifications": [
+                  "us_2000lb_mk84_gbu31_gbu64_jdam"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "2000lbs_slot8",
+                "requiredModifications": [
+                  "us_2000lb_mk84_gbu31_gbu64_jdam"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "2000lbs_slot9",
+                "requiredModifications": [
+                  "us_2000lb_mk84_gbu31_gbu64_jdam"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "us_gbu39": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "us_500lb_mk82_gbu38_gbu62_jdam": {
+                "reqModification": "us_gbu39",
+                "modClass": "weapon",
+                "tier": 2
+              },
+              "us_2000lb_mk84_gbu31_gbu64_jdam": {
+                "reqModification": "us_500lb_mk82_gbu38_gbu62_jdam",
+                "modClass": "weapon",
+                "tier": 4
+              }
+            }
+          }
+        }
+      ]
+    },
+    "av_8b_na": {
+      "label": "AV-8B (NA)",
+      "weapons": "av_8b_plus_agm_65f_aim_9l",
+      "armament": "4枚AGM-65F、2枚AIM-9L",
+      "modifications": [
+        "us_agm_65f"
+      ],
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/av_8b_plus_agm_65f_aim_9l.blkx",
+        "sha256": "f28bd9292879825b46305730787470536472eecdb85faf093dde2e492b44fc49",
+        "bytes": 368,
+        "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/av_8b_plus_agm_65f_aim_9l.blkx"
+      },
+      "loadouts": [
+        {
+          "id": "av_8b_plus_agm_65f_aim_9l",
+          "weapons": "av_8b_plus_agm_65f_aim_9l",
+          "armament": "4枚AGM-65F、2枚AIM-9L",
+          "modifications": [
+            "us_agm_65f"
+          ],
+          "missiles": {
+            "us_aim9l_sidewinder_default": 2,
+            "us_agm_65f": 4
+          },
+          "bombs": {},
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/av_8b_plus_agm_65f_aim_9l.blkx",
+            "sha256": "f28bd9292879825b46305730787470536472eecdb85faf093dde2e492b44fc49",
+            "bytes": 368,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/av_8b_plus_agm_65f_aim_9l.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/av_8b_na.blkx",
+              "sha256": "2db77b00a8568d625f89b1748bde2781fc8d6c91c47e48c7835da12c8d406d66",
+              "bytes": 188554,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/av_8b_na.blkx"
+            },
+            "slotCount": 6,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "aim9l_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "aim9l_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "us_agm_65f": {
+                "prevModification": "us_aim_9l",
+                "tier": 4,
+                "modClass": "weapon"
+              }
+            }
+          }
+        },
+        {
+          "id": "av_8b_plus_gbu_12_aim_9l",
+          "weapons": "av_8b_plus_gbu_12_aim_9l",
+          "armament": "10枚GBU-12 Paveway II、2枚AIM-9L、1具LITENING原生吊舱",
+          "modifications": [
+            "gr_litening_pod",
+            "us_gbu_laser"
+          ],
+          "missiles": {
+            "us_aim9l_sidewinder_default": 2
+          },
+          "bombs": {
+            "us_gbu_12_paveway_2": 10
+          },
+          "equipment": {
+            "gr_litening_pod_targeting_pod": 1
+          },
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/av_8b_plus_gbu_12_aim_9l.blkx",
+            "sha256": "ccf13399b4a57b397f9a90b99c94fe1d07dae75765cd576be8378150caafdc2b",
+            "bytes": 449,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/av_8b_plus_gbu_12_aim_9l.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/av_8b_na.blkx",
+              "sha256": "2db77b00a8568d625f89b1748bde2781fc8d6c91c47e48c7835da12c8d406d66",
+              "bytes": 188554,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/av_8b_na.blkx"
+            },
+            "slotCount": 7,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "aim9l_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "us_gbu_12_x2",
+                "requiredModifications": [
+                  "us_gbu_laser"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_gbu_12_paveway_2",
+                    "count": 2,
+                    "trigger": "guided bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_gbu_12_paveway_2.blk",
+                    "containerSources": [
+                      {
+                        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+                        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/weapons/containers/ter_us_gbu_12_paveway_2_x2.blkx",
+                        "sha256": "d8b293073a0008aa10cc43b83f560d99994245ebfe5e8469e7cfe495706e352d",
+                        "bytes": 227,
+                        "path": "aces.vromfs.bin_u/gamedata/weapons/containers/ter_us_gbu_12_paveway_2_x2.blkx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "us_gbu_12_x3",
+                "requiredModifications": [
+                  "us_gbu_laser"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_gbu_12_paveway_2",
+                    "count": 3,
+                    "trigger": "guided bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_gbu_12_paveway_2.blk",
+                    "containerSources": [
+                      {
+                        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+                        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/weapons/containers/ter_us_gbu_12_paveway_2_x3.blkx",
+                        "sha256": "27b794c300d962ac238b737d129f7a9caa9776cd8581e7248006344b07e7d3ae",
+                        "bytes": 246,
+                        "path": "aces.vromfs.bin_u/gamedata/weapons/containers/ter_us_gbu_12_paveway_2_x3.blkx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "litening_pod",
+                "requiredModifications": [
+                  "gr_litening_pod"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "gr_litening_pod_targeting_pod",
+                    "count": 1,
+                    "trigger": "targetingPod",
+                    "weaponPath": "gamedata/weapons/equipment/gr_litening_pod_targeting_pod.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "us_gbu_12_x3",
+                "requiredModifications": [
+                  "us_gbu_laser"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_gbu_12_paveway_2",
+                    "count": 3,
+                    "trigger": "guided bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_gbu_12_paveway_2.blk",
+                    "containerSources": [
+                      {
+                        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+                        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/weapons/containers/ter_us_gbu_12_paveway_2_x3.blkx",
+                        "sha256": "27b794c300d962ac238b737d129f7a9caa9776cd8581e7248006344b07e7d3ae",
+                        "bytes": 246,
+                        "path": "aces.vromfs.bin_u/gamedata/weapons/containers/ter_us_gbu_12_paveway_2_x3.blkx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "us_gbu_12_x2",
+                "requiredModifications": [
+                  "us_gbu_laser"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_gbu_12_paveway_2",
+                    "count": 2,
+                    "trigger": "guided bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_gbu_12_paveway_2.blk",
+                    "containerSources": [
+                      {
+                        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+                        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/weapons/containers/ter_us_gbu_12_paveway_2_x2.blkx",
+                        "sha256": "d8b293073a0008aa10cc43b83f560d99994245ebfe5e8469e7cfe495706e352d",
+                        "bytes": 227,
+                        "path": "aces.vromfs.bin_u/gamedata/weapons/containers/ter_us_gbu_12_paveway_2_x2.blkx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "aim9l_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "gr_litening_pod": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "us_gbu_laser": {
+                "reqModification": "gr_litening_pod",
+                "modClass": "weapon",
+                "tier": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "f_20a": {
+      "label": "F-20A",
+      "weapons": "f_20a_agm_65b_aim9l",
+      "armament": "4枚AGM-65B、2枚AIM-9L",
+      "modifications": [
+        "us_2_75_in_ffar_lau_3a",
+        "us_agm_65b"
+      ],
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/f_20a_agm_65b_aim9l.blkx",
+        "sha256": "cb3375d10c7826e3e26e3a79944988a9bcbda712263233d2adb51dbaf9b0a0e1",
+        "bytes": 386,
+        "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/f_20a_agm_65b_aim9l.blkx"
+      },
+      "loadouts": [
+        {
+          "id": "f_20a_agm_65b_aim9l",
+          "weapons": "f_20a_agm_65b_aim9l",
+          "armament": "4枚AGM-65B、2枚AIM-9L",
+          "modifications": [
+            "us_2_75_in_ffar_lau_3a",
+            "us_agm_65b"
+          ],
+          "missiles": {
+            "us_aim9l_sidewinder_default": 2,
+            "us_agm_65b": 4
+          },
+          "bombs": {},
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/f_20a_agm_65b_aim9l.blkx",
+            "sha256": "cb3375d10c7826e3e26e3a79944988a9bcbda712263233d2adb51dbaf9b0a0e1",
+            "bytes": 386,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/f_20a_agm_65b_aim9l.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/f_20a.blkx",
+              "sha256": "668e2260a2ae0476e04e5595d4a9b0fd35aec58897cc9edaf814b2b878691c5e",
+              "bytes": 154740,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/f_20a.blkx"
+            },
+            "slotCount": 6,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "aim_9l_wingtip_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "agm_65b",
+                "requiredModifications": [
+                  "us_agm_65b"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65b",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65b.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "agm_65b",
+                "requiredModifications": [
+                  "us_agm_65b"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65b",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65b.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "agm_65b",
+                "requiredModifications": [
+                  "us_agm_65b"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65b",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65b.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "agm_65b",
+                "requiredModifications": [
+                  "us_agm_65b"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65b",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65b.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "aim_9l_wingtip_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "us_2_75_in_ffar_lau_3a": {
+                "prevModification": "t_160_new_gun",
+                "tier": 2,
+                "modClass": "weapon"
+              },
+              "us_agm_65b": {
+                "reqModification": "us_2_75_in_ffar_lau_3a",
+                "tier": 4,
+                "modClass": "weapon"
+              }
+            }
+          }
+        },
+        {
+          "id": "f_20a_bomb_mk84",
+          "weapons": "f_20a_bomb_mk84",
+          "armament": "1枚Mk 84、2枚AIM-9L、2枚AIM-7F",
+          "modifications": [
+            "countermeasures_belt_pack",
+            "us_aim_9l",
+            "us_aim_7f",
+            "us_500lb_mk82",
+            "us_750lb_m117",
+            "us_1000lb_mk83",
+            "us_2000lb_mk84"
+          ],
+          "missiles": {
+            "us_aim9l_sidewinder_default": 2,
+            "us_aim7f_sparrow_f_14": 2
+          },
+          "bombs": {
+            "us_2000lb_mk_84_ldgp": 1
+          },
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/f_20a_bomb_mk84.blkx",
+            "sha256": "a00d67bd00ba36fb3aa3a5d01767e69c44498906fd2b6b7393f8f3ccb90bd305",
+            "bytes": 325,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/f_20a_bomb_mk84.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/f_20a.blkx",
+              "sha256": "668e2260a2ae0476e04e5595d4a9b0fd35aec58897cc9edaf814b2b878691c5e",
+              "bytes": 154740,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/f_20a.blkx"
+            },
+            "slotCount": 5,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "aim_9l_wingtip_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "aim_7f",
+                "requiredModifications": [
+                  "us_aim_7f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim7f_sparrow_f_14",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim7f_sparrow_f_14.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "mk84",
+                "requiredModifications": [
+                  "us_2000lb_mk84"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "aim_7f",
+                "requiredModifications": [
+                  "us_aim_7f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim7f_sparrow_f_14",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim7f_sparrow_f_14.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "aim_9l_wingtip_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "countermeasures_belt_pack": {
+                "prevModification": "us_blu_1",
+                "modClass": "weapon",
+                "tier": 2,
+                "turn_it_off": false,
+                "invertEnableLogic": false,
+                "group": "mi-24_EVU"
+              },
+              "us_aim_9l": {
+                "reqModification": "countermeasures_belt_pack",
+                "tier": 3,
+                "modClass": "weapon",
+                "deactivationIsAllowed": false
+              },
+              "us_aim_7f": {
+                "reqModification": "us_aim_9l",
+                "tier": 4,
+                "modClass": "weapon",
+                "deactivationIsAllowed": false
+              },
+              "us_500lb_mk82": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "us_750lb_m117": {
+                "modClass": "weapon",
+                "tier": 2,
+                "reqModification": "us_500lb_mk82"
+              },
+              "us_1000lb_mk83": {
+                "modClass": "weapon",
+                "tier": 3,
+                "reqModification": "us_750lb_m117"
+              },
+              "us_2000lb_mk84": {
+                "modClass": "weapon",
+                "tier": 4,
+                "reqModification": "us_1000lb_mk83"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "fa_18c_early": {
+      "label": "F/A-18C 早期型",
+      "weapons": "fa_18c_early_agm_65f",
+      "armament": "4枚AGM-65F",
+      "modifications": [
+        "us_an_aas_38a_pod",
+        "us_gbu_laser",
+        "us_agm_65f"
+      ],
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_early_agm_65f.blkx",
+        "sha256": "3da404a749e8ef4d2df2c7f0b4eb7bbc5991436c21cd932552867836597294cf",
+        "bytes": 244,
+        "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_early_agm_65f.blkx"
+      },
+      "loadouts": [
+        {
+          "id": "fa_18c_early_agm_65f",
+          "weapons": "fa_18c_early_agm_65f",
+          "armament": "4枚AGM-65F",
+          "modifications": [
+            "us_an_aas_38a_pod",
+            "us_gbu_laser",
+            "us_agm_65f"
+          ],
+          "missiles": {
+            "us_agm_65f": 4
+          },
+          "bombs": {},
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_early_agm_65f.blkx",
+            "sha256": "3da404a749e8ef4d2df2c7f0b4eb7bbc5991436c21cd932552867836597294cf",
+            "bytes": 244,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_early_agm_65f.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/fa_18c_early.blkx",
+              "sha256": "dd723c5bd04ce540101506e3edaf6cd31c8a9ddae54a66c8957601468dc961ad",
+              "bytes": 235327,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/fa_18c_early.blkx"
+            },
+            "slotCount": 4,
+            "slots": [
+              {
+                "slot": 2,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "us_an_aas_38a_pod": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "us_gbu_laser": {
+                "reqModification": "us_an_aas_38a_pod",
+                "tier": 2,
+                "modClass": "weapon"
+              },
+              "us_agm_65f": {
+                "reqModification": "us_gbu_laser",
+                "tier": 3,
+                "modClass": "weapon"
+              }
+            }
+          }
+        },
+        {
+          "id": "fa_18c_early_mk84",
+          "weapons": "fa_18c_early_mk84",
+          "armament": "4枚Mk 84、2枚AIM-9L、2枚AIM-7P、1具330加仑副油箱",
+          "modifications": [],
+          "missiles": {
+            "us_aim9l_sidewinder_default": 2,
+            "us_aim7p_sparrow_fa_18_default": 2
+          },
+          "bombs": {
+            "us_2000lb_mk_84_ldgp": 4
+          },
+          "equipment": {
+            "us_330gal_fa_18_drop_tank_fuse": 1
+          },
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_early_mk84.blkx",
+            "sha256": "324910d3a43b40814d62f5f905dce44fbf189634c4b7f0d39c2537595efdea7b",
+            "bytes": 565,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_early_mk84.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/fa_18c_early.blkx",
+              "sha256": "dd723c5bd04ce540101506e3edaf6cd31c8a9ddae54a66c8957601468dc961ad",
+              "bytes": 235327,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/fa_18c_early.blkx"
+            },
+            "slotCount": 9,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "aim_9l_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "aim_7p_default_slot4",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim7p_sparrow_fa_18_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim7p_sparrow_fa_18_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "ptb_fuse",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_330gal_fa_18_drop_tank_fuse",
+                    "count": 1,
+                    "trigger": "fuel tanks",
+                    "weaponPath": "gamedata/weapons/drop_tank/us_330gal_fa_18_drop_tank_fuse.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "aim_7p_default_slot6",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim7p_sparrow_fa_18_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim7p_sparrow_fa_18_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "aim_9l_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {}
+          }
+        }
+      ]
+    },
+    "fa_18c_switzerland": {
+      "label": "◌F/A-18C",
+      "weapons": "fa_18c_switzerland_agm_65g",
+      "armament": "4枚AGM-65G、1具AN/AAS-38B吊舱",
+      "modifications": [
+        "us_an_aas_38b_pod",
+        "us_gbu_laser",
+        "us_agm_65g"
+      ],
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_switzerland_agm_65g.blkx",
+        "sha256": "f348912582bf8c9a591e706097dfe6e064d82fa9833d6b78eb5ae9a150d73711",
+        "bytes": 307,
+        "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_switzerland_agm_65g.blkx"
+      },
+      "loadouts": [
+        {
+          "id": "fa_18c_switzerland_agm_65g",
+          "weapons": "fa_18c_switzerland_agm_65g",
+          "armament": "4枚AGM-65G、1具AN/AAS-38B吊舱",
+          "modifications": [
+            "us_an_aas_38b_pod",
+            "us_gbu_laser",
+            "us_agm_65g"
+          ],
+          "missiles": {
+            "us_agm_65g": 4
+          },
+          "bombs": {},
+          "equipment": {
+            "an_aas_38b": 1
+          },
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_switzerland_agm_65g.blkx",
+            "sha256": "f348912582bf8c9a591e706097dfe6e064d82fa9833d6b78eb5ae9a150d73711",
+            "bytes": 307,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_switzerland_agm_65g.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/fa_18c_switzerland.blkx",
+              "sha256": "6cd0a3a970e75feeec1ca3d96270a52420c5dc36a5b7ac9551f51f733b5f8f2e",
+              "bytes": 222976,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/fa_18c_switzerland.blkx"
+            },
+            "slotCount": 5,
+            "slots": [
+              {
+                "slot": 2,
+                "slotPreset": "agm_65g",
+                "requiredModifications": [
+                  "us_agm_65g"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65g",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65g.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "agm_65g",
+                "requiredModifications": [
+                  "us_agm_65g"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65g",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65g.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "an_aas_38b_pod",
+                "requiredModifications": [
+                  "us_an_aas_38b_pod"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "an_aas_38b",
+                    "count": 1,
+                    "trigger": "targetingPod",
+                    "weaponPath": "gamedata/weapons/equipment/an_aas_38b.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "agm_65g",
+                "requiredModifications": [
+                  "us_agm_65g"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65g",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65g.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "agm_65g",
+                "requiredModifications": [
+                  "us_agm_65g"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65g",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65g.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "us_an_aas_38b_pod": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "us_gbu_laser": {
+                "reqModification": "us_an_aas_38b_pod",
+                "modClass": "weapon",
+                "tier": 2
+              },
+              "us_agm_65g": {
+                "reqModification": "us_gbu_laser",
+                "tier": 3,
+                "modClass": "weapon"
+              }
+            }
+          }
+        },
+        {
+          "id": "fa_18c_switzerland_mk84",
+          "weapons": "fa_18c_switzerland_mk84",
+          "armament": "4枚Mk 84、2枚AIM-9L、2枚AIM-7P、1具330加仑副油箱",
+          "modifications": [],
+          "missiles": {
+            "us_aim9l_sidewinder": 2,
+            "us_aim7p_sparrow_fa_18_default": 2
+          },
+          "bombs": {
+            "us_2000lb_mk_84_ldgp": 4
+          },
+          "equipment": {
+            "us_330gal_fa_18_drop_tank_fuse": 1
+          },
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_switzerland_mk84.blkx",
+            "sha256": "ceff0fed0dfec015b836212d68214faeb2af51fa59bc9fc175011ecac5172f76",
+            "bytes": 549,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18c_switzerland_mk84.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/fa_18c_switzerland.blkx",
+              "sha256": "6cd0a3a970e75feeec1ca3d96270a52420c5dc36a5b7ac9551f51f733b5f8f2e",
+              "bytes": 222976,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/fa_18c_switzerland.blkx"
+            },
+            "slotCount": 9,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "aim_9l",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "aim_7p_default_slot4",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim7p_sparrow_fa_18_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim7p_sparrow_fa_18_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "ptb_fuse",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_330gal_fa_18_drop_tank_fuse",
+                    "count": 1,
+                    "trigger": "fuel tanks",
+                    "weaponPath": "gamedata/weapons/drop_tank/us_330gal_fa_18_drop_tank_fuse.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "aim_7p_default_slot6",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim7p_sparrow_fa_18_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim7p_sparrow_fa_18_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "aim_9l",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9l_sidewinder",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9l_sidewinder.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {}
+          }
+        }
+      ]
+    },
+    "fa_18d_late": {
+      "label": "F/A-18D",
+      "weapons": "fa_18d_late_agm_65f_aam",
+      "armament": "4枚AGM-65F、2枚AIM-9M、2枚AIM-120B",
+      "modifications": [
+        "us_agm_65f"
+      ],
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18d_late_agm_65f_aam.blkx",
+        "sha256": "d53dfed3b3ff296cc17b8cca4dcf17b8c25042f1fc678564826905f98dee8344",
+        "bytes": 510,
+        "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18d_late_agm_65f_aam.blkx"
+      },
+      "loadouts": [
+        {
+          "id": "fa_18d_late_agm_65f_aam",
+          "weapons": "fa_18d_late_agm_65f_aam",
+          "armament": "4枚AGM-65F、2枚AIM-9M、2枚AIM-120B",
+          "modifications": [
+            "us_agm_65f"
+          ],
+          "missiles": {
+            "us_aim9m_sidewinder_default": 2,
+            "us_agm_65f": 4,
+            "us_aim_120b_default": 2
+          },
+          "bombs": {},
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18d_late_agm_65f_aam.blkx",
+            "sha256": "d53dfed3b3ff296cc17b8cca4dcf17b8c25042f1fc678564826905f98dee8344",
+            "bytes": 510,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18d_late_agm_65f_aam.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/fa_18d_late.blkx",
+              "sha256": "83f831555b75879092e6f49610b0c6257830d21664564140db6584c9d6a274a6",
+              "bytes": 274269,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/fa_18d_late.blkx"
+            },
+            "slotCount": 8,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "aim_9m_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9m_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9m_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "aim_120_default_slot4",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim_120b_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim_120b_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "aim_120_default_slot6",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim_120b_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim_120b_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "agm_65f",
+                "requiredModifications": [
+                  "us_agm_65f"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "us_agm_65f",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_agm_65f.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "aim_9m_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9m_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9m_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "us_agm_65f": {
+                "prevModification": "us_gbu54b",
+                "tier": 3,
+                "modClass": "weapon"
+              }
+            }
+          }
+        },
+        {
+          "id": "fa_18d_late_mk84",
+          "weapons": "fa_18d_late_mk84",
+          "armament": "4枚Mk 84、2枚AIM-9M、2枚AIM-120B",
+          "modifications": [],
+          "missiles": {
+            "us_aim9m_sidewinder_default": 2,
+            "us_aim_120b_default": 2
+          },
+          "bombs": {
+            "us_2000lb_mk_84_ldgp": 4
+          },
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18d_late_mk84.blkx",
+            "sha256": "86b4401a7e9cd0575ef5c8f94beb5889ab802737f1c7848c736288d6c6cdaadb",
+            "bytes": 510,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/fa_18d_late_mk84.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/fa_18d_late.blkx",
+              "sha256": "83f831555b75879092e6f49610b0c6257830d21664564140db6584c9d6a274a6",
+              "bytes": 274269,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/fa_18d_late.blkx"
+            },
+            "slotCount": 8,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "aim_9m_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9m_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9m_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "aim_120_default_slot4",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim_120b_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim_120b_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "aim_120_default_slot6",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim_120b_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim_120b_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "us_mk84",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_2000lb_mk_84_ldgp",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/us_2000lb_mk_84_ldgp.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "aim_9m_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "us_aim9m_sidewinder_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/us_aim9m_sidewinder_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {}
+          }
+        }
+      ]
+    },
+    "jh_7a_prototype": {
+      "label": "歼轰-7A 原型机",
+      "weapons": "jh_7a_prototype_kh_29t",
+      "armament": "4枚Kh-29T、2枚PL-5EII、2枚PL-8",
+      "modifications": [
+        "j_7_pl5b",
+        "cn_pl5c",
+        "cn_pl5e2",
+        "tv_atgm"
+      ],
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/jh_7a_prototype_kh_29t.blkx",
+        "sha256": "6b96e3115255754174eb0cc68b761cc118a20ceca0dd680434cbaa9b27c3c4d8",
+        "bytes": 461,
+        "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/jh_7a_prototype_kh_29t.blkx"
+      },
+      "loadouts": [
+        {
+          "id": "jh_7a_prototype_kh_29t",
+          "weapons": "jh_7a_prototype_kh_29t",
+          "armament": "4枚Kh-29T、2枚PL-5EII、2枚PL-8",
+          "modifications": [
+            "j_7_pl5b",
+            "cn_pl5c",
+            "cn_pl5e2",
+            "tv_atgm"
+          ],
+          "missiles": {
+            "su_pl5e2": 2,
+            "su_pl8": 2,
+            "su_kh_29t": 4
+          },
+          "bombs": {},
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/jh_7a_prototype_kh_29t.blkx",
+            "sha256": "6b96e3115255754174eb0cc68b761cc118a20ceca0dd680434cbaa9b27c3c4d8",
+            "bytes": 461,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/jh_7a_prototype_kh_29t.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/jh_7a_prototype.blkx",
+              "sha256": "2009c08e6e2002f9fbeb91c13b3beb7dfb7f53c1e1b92054bc3b2e912da311f1",
+              "bytes": 202503,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/jh_7a_prototype.blkx"
+            },
+            "slotCount": 8,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "pl5e_wing",
+                "requiredModifications": [
+                  "cn_pl5e2"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_pl5e2",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_pl5e2.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "pl8",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_pl8",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_pl8.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "kh_29t",
+                "requiredModifications": [
+                  "tv_atgm"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29t",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "kh_29t",
+                "requiredModifications": [
+                  "tv_atgm"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29t",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "kh_29t",
+                "requiredModifications": [
+                  "tv_atgm"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29t",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "kh_29t",
+                "requiredModifications": [
+                  "tv_atgm"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29t",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "pl8",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_pl8",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_pl8.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 10,
+                "slotPreset": "pl5e_wing",
+                "requiredModifications": [
+                  "cn_pl5e2"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_pl5e2",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_pl5e2.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "j_7_pl5b": {
+                "tier": 1,
+                "modClass": "weapon"
+              },
+              "cn_pl5c": {
+                "reqModification": "j_7_pl5b",
+                "tier": 2,
+                "modClass": "weapon"
+              },
+              "cn_pl5e2": {
+                "reqModification": "cn_pl5c",
+                "modClass": "weapon",
+                "tier": 3
+              },
+              "tv_atgm": {
+                "prevModification": "ns23_new_gun",
+                "modClass": "weapon",
+                "tier": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "jh_7a_prototype_bomb500_gp",
+          "weapons": "jh_7a_prototype_bomb500_gp",
+          "armament": "8枚GP 500-3、2枚PL-5EII、2枚PL-8",
+          "modifications": [
+            "j_7_pl5b",
+            "cn_pl5c",
+            "cn_pl5e2"
+          ],
+          "missiles": {
+            "su_pl5e2": 2,
+            "su_pl8": 2
+          },
+          "bombs": {
+            "cn_gp_500_3": 8
+          },
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/jh_7a_prototype_bomb500_gp.blkx",
+            "sha256": "c303cd01378ea31254688eca5ffd5205272b28a82dbc6646c7cbad4fe4735524",
+            "bytes": 469,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/jh_7a_prototype_bomb500_gp.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/jh_7a_prototype.blkx",
+              "sha256": "2009c08e6e2002f9fbeb91c13b3beb7dfb7f53c1e1b92054bc3b2e912da311f1",
+              "bytes": 202503,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/jh_7a_prototype.blkx"
+            },
+            "slotCount": 8,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "pl5e_wing",
+                "requiredModifications": [
+                  "cn_pl5e2"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_pl5e2",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_pl5e2.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "pl8",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_pl8",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_pl8.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "500_3_x2",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "cn_gp_500_3",
+                    "count": 2,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/cn_gp_500_3.blk",
+                    "containerSources": [
+                      {
+                        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+                        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/weapons/containers/china_ter_bomb_pylon_500_3_x2.blkx",
+                        "sha256": "cce8073c0a27f540a676c991f4bec4d982e9bfd08ee98cc20a62638d65b62132",
+                        "bytes": 219,
+                        "path": "aces.vromfs.bin_u/gamedata/weapons/containers/china_ter_bomb_pylon_500_3_x2.blkx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "500_3_x2",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "cn_gp_500_3",
+                    "count": 2,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/cn_gp_500_3.blk",
+                    "containerSources": [
+                      {
+                        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+                        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/weapons/containers/china_ter_bomb_pylon_500_3_x2.blkx",
+                        "sha256": "cce8073c0a27f540a676c991f4bec4d982e9bfd08ee98cc20a62638d65b62132",
+                        "bytes": 219,
+                        "path": "aces.vromfs.bin_u/gamedata/weapons/containers/china_ter_bomb_pylon_500_3_x2.blkx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "500_3_x2",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "cn_gp_500_3",
+                    "count": 2,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/cn_gp_500_3.blk",
+                    "containerSources": [
+                      {
+                        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+                        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/weapons/containers/china_ter_bomb_pylon_500_3_x2.blkx",
+                        "sha256": "cce8073c0a27f540a676c991f4bec4d982e9bfd08ee98cc20a62638d65b62132",
+                        "bytes": 219,
+                        "path": "aces.vromfs.bin_u/gamedata/weapons/containers/china_ter_bomb_pylon_500_3_x2.blkx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "500_3_x2",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "cn_gp_500_3",
+                    "count": 2,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/cn_gp_500_3.blk",
+                    "containerSources": [
+                      {
+                        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+                        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/weapons/containers/china_ter_bomb_pylon_500_3_x2.blkx",
+                        "sha256": "cce8073c0a27f540a676c991f4bec4d982e9bfd08ee98cc20a62638d65b62132",
+                        "bytes": 219,
+                        "path": "aces.vromfs.bin_u/gamedata/weapons/containers/china_ter_bomb_pylon_500_3_x2.blkx"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "pl8",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_pl8",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_pl8.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 10,
+                "slotPreset": "pl5e_wing",
+                "requiredModifications": [
+                  "cn_pl5e2"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_pl5e2",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_pl5e2.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "j_7_pl5b": {
+                "tier": 1,
+                "modClass": "weapon"
+              },
+              "cn_pl5c": {
+                "reqModification": "j_7_pl5b",
+                "tier": 2,
+                "modClass": "weapon"
+              },
+              "cn_pl5e2": {
+                "reqModification": "cn_pl5c",
+                "modClass": "weapon",
+                "tier": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    "su_25sm3": {
+      "label": "苏-25SM3",
+      "weapons": "su_25sm3_kh_38mt",
+      "armament": "4枚Kh-38MT",
+      "modifications": [
+        "su_17_x25",
+        "su_17_x29l",
+        "su_25_x38ml",
+        "su_25_x38mt"
+      ],
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25sm3_kh_38mt.blkx",
+        "sha256": "b7f0d17bedc60cffc69f7e26526c19e6e8fcb29c953722702c6dfed8532e2184",
+        "bytes": 244,
+        "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25sm3_kh_38mt.blkx"
+      },
+      "loadouts": [
+        {
+          "id": "su_25sm3_kh_38mt",
+          "weapons": "su_25sm3_kh_38mt",
+          "armament": "4枚Kh-38MT",
+          "modifications": [
+            "su_17_x25",
+            "su_17_x29l",
+            "su_25_x38ml",
+            "su_25_x38mt"
+          ],
+          "missiles": {
+            "su_kh_38mt": 4
+          },
+          "bombs": {},
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25sm3_kh_38mt.blkx",
+            "sha256": "b7f0d17bedc60cffc69f7e26526c19e6e8fcb29c953722702c6dfed8532e2184",
+            "bytes": 244,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25sm3_kh_38mt.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/su_25sm3.blkx",
+              "sha256": "0a35bc7db8fa06ed1431a0f9060e1059bd37512d785e4bc49f0843bfd8e6a9a7",
+              "bytes": 232135,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/su_25sm3.blkx"
+            },
+            "slotCount": 4,
+            "slots": [
+              {
+                "slot": 4,
+                "slotPreset": "kh_38mt",
+                "requiredModifications": [
+                  "su_25_x38mt"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_38mt",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_38mt.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "kh_38mt",
+                "requiredModifications": [
+                  "su_25_x38mt"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_38mt",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_38mt.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "kh_38mt",
+                "requiredModifications": [
+                  "su_25_x38mt"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_38mt",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_38mt.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "kh_38mt",
+                "requiredModifications": [
+                  "su_25_x38mt"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_38mt",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_38mt.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "su_17_x25": {
+                "prevModification": "su_s25l",
+                "modClass": "weapon",
+                "tier": 2
+              },
+              "su_17_x29l": {
+                "reqModification": "su_17_x25",
+                "modClass": "weapon",
+                "tier": 3
+              },
+              "su_25_x38ml": {
+                "modClass": "weapon",
+                "reqModification": "su_17_x29l",
+                "tier": 4,
+                "addMrank": 3
+              },
+              "su_25_x38mt": {
+                "modClass": "weapon",
+                "reqModification": "su_25_x38ml",
+                "tier": 4,
+                "addMrank": 3
+              }
+            }
+          }
+        },
+        {
+          "id": "su_25sm3_fab_500",
+          "weapons": "su_25sm3_fab_500",
+          "armament": "8枚FAB-500M-62",
+          "modifications": [],
+          "missiles": {},
+          "bombs": {
+            "su_fab_500m_62t": 8
+          },
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25sm3_fab_500.blkx",
+            "sha256": "6702075922a0039cb6013bc9c51d721abfcc4e133de2e160ed82eaedb4fe4044",
+            "bytes": 492,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25sm3_fab_500.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/su_25sm3.blkx",
+              "sha256": "0a35bc7db8fa06ed1431a0f9060e1059bd37512d785e4bc49f0843bfd8e6a9a7",
+              "bytes": 232135,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/su_25sm3.blkx"
+            },
+            "slotCount": 8,
+            "slots": [
+              {
+                "slot": 2,
+                "slotPreset": "fab_500_slot2",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "fab_500_slot3",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "fab_500",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "fab_500",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "fab_500",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "fab_500",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "fab_500_slot8",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "fab_500_slot9",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {}
+          }
+        }
+      ]
+    },
+    "su_25tm": {
+      "label": "苏-39",
+      "weapons": "su_25tm_kh_29te_r60m",
+      "armament": "2枚Kh-29TE、4枚R-73、1具su_hod_pod原生吊舱",
+      "modifications": [
+        "mig_29_r_73",
+        "su_17_x25",
+        "su_17_x29l",
+        "su_25_x29te",
+        "su_hod_pod"
+      ],
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25tm_kh_29te_r60m.blkx",
+        "sha256": "32a4db839df4dd6edddc63da1a6fc116ba1cfff3514e257004d6f565104a5a0d",
+        "bytes": 409,
+        "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25tm_kh_29te_r60m.blkx"
+      },
+      "loadouts": [
+        {
+          "id": "su_25tm_kh_29te_r60m",
+          "weapons": "su_25tm_kh_29te_r60m",
+          "armament": "2枚Kh-29TE、4枚R-73、1具su_hod_pod原生吊舱",
+          "modifications": [
+            "mig_29_r_73",
+            "su_17_x25",
+            "su_17_x29l",
+            "su_25_x29te",
+            "su_hod_pod"
+          ],
+          "missiles": {
+            "su_r_73": 4,
+            "su_kh_29te": 2
+          },
+          "bombs": {},
+          "equipment": {
+            "su_hod_pod": 1
+          },
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25tm_kh_29te_r60m.blkx",
+            "sha256": "32a4db839df4dd6edddc63da1a6fc116ba1cfff3514e257004d6f565104a5a0d",
+            "bytes": 409,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25tm_kh_29te_r60m.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/su_25tm.blkx",
+              "sha256": "0fa375425da65dc800ed9ecd382a619e83bd5bcf998e738167d71b0bc1a086f6",
+              "bytes": 244643,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/su_25tm.blkx"
+            },
+            "slotCount": 7,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "r_73",
+                "requiredModifications": [
+                  "mig_29_r_73"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "r_73",
+                "requiredModifications": [
+                  "mig_29_r_73"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "kh_29te_left",
+                "requiredModifications": [
+                  "su_25_x29te"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29te",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29te.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "hod",
+                "requiredModifications": [
+                  "su_hod_pod"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_hod_pod",
+                    "count": 1,
+                    "trigger": "targetingPod",
+                    "weaponPath": "gamedata/weapons/equipment/su_hod_pod.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "kh_29te_right",
+                "requiredModifications": [
+                  "su_25_x29te"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29te",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29te.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 10,
+                "slotPreset": "r_73",
+                "requiredModifications": [
+                  "mig_29_r_73"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 11,
+                "slotPreset": "r_73",
+                "requiredModifications": [
+                  "mig_29_r_73"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "mig_29_r_73": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "su_17_x25": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "su_17_x29l": {
+                "reqModification": "su_17_x25",
+                "modClass": "weapon",
+                "tier": 2
+              },
+              "su_25_x29te": {
+                "modClass": "weapon",
+                "reqModification": "su_17_x29l",
+                "tier": 3
+              },
+              "su_hod_pod": {
+                "prevModification": "countermeasures_belt_pack",
+                "modClass": "weapon",
+                "tier": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "su_25tm_fab_500_r60m",
+          "weapons": "su_25tm_fab_500_r60m",
+          "armament": "8枚FAB-500M-62、2枚R-73、1具su_hod_pod原生吊舱",
+          "modifications": [
+            "mig_29_r_73",
+            "su_hod_pod"
+          ],
+          "missiles": {
+            "su_r_73": 2
+          },
+          "bombs": {
+            "su_fab_500m_62t": 8
+          },
+          "equipment": {
+            "su_hod_pod": 1
+          },
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25tm_fab_500_r60m.blkx",
+            "sha256": "d77b4b129ba22a2bf18a4b36f89c7a414403ad151abcb8b31334d001cf0dd6c3",
+            "bytes": 653,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_25tm_fab_500_r60m.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/su_25tm.blkx",
+              "sha256": "0fa375425da65dc800ed9ecd382a619e83bd5bcf998e738167d71b0bc1a086f6",
+              "bytes": 244643,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/su_25tm.blkx"
+            },
+            "slotCount": 11,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "r_73",
+                "requiredModifications": [
+                  "mig_29_r_73"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "fab_500_slot2",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "fab_500_slot3",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "fab_500",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "fab_500",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "hod",
+                "requiredModifications": [
+                  "su_hod_pod"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_hod_pod",
+                    "count": 1,
+                    "trigger": "targetingPod",
+                    "weaponPath": "gamedata/weapons/equipment/su_hod_pod.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "fab_500",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "fab_500",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "fab_500_slot9",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 10,
+                "slotPreset": "fab_500_slot10",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 11,
+                "slotPreset": "r_73",
+                "requiredModifications": [
+                  "mig_29_r_73"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "mig_29_r_73": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "su_hod_pod": {
+                "prevModification": "countermeasures_belt_pack",
+                "modClass": "weapon",
+                "tier": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "su_30mk2v_venezuela": {
+      "label": "▄苏-30MK2 AMV",
+      "weapons": "su_30mk2v_venezuela_kh_29t_r73",
+      "armament": "6枚Kh-29TD、4枚R-73E、2枚RVV-AE",
+      "modifications": [
+        "mig_29_r_27et1",
+        "mig_29_r_73e",
+        "su_17_x29l",
+        "su_27sm_x29td",
+        "mig_29_r_27er1",
+        "j_11a_rvv_ae"
+      ],
+      "source": {
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mk2v_venezuela_kh_29t_r73.blkx",
+        "sha256": "b962d5aed695a6eef6ffabe73acd931323f9347294d1e71474af640b6e9998bd",
+        "bytes": 762,
+        "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mk2v_venezuela_kh_29t_r73.blkx"
+      },
+      "loadouts": [
+        {
+          "id": "su_30mk2v_venezuela_kh_29t_r73",
+          "weapons": "su_30mk2v_venezuela_kh_29t_r73",
+          "armament": "6枚Kh-29TD、4枚R-73E、2枚RVV-AE",
+          "modifications": [
+            "mig_29_r_27et1",
+            "mig_29_r_73e",
+            "su_17_x29l",
+            "su_27sm_x29td",
+            "mig_29_r_27er1",
+            "j_11a_rvv_ae"
+          ],
+          "missiles": {
+            "su_r_73e_default": 2,
+            "su_r_73e": 2,
+            "su_kh_29td": 6,
+            "su_rvv_ae": 2
+          },
+          "bombs": {},
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mk2v_venezuela_kh_29t_r73.blkx",
+            "sha256": "b962d5aed695a6eef6ffabe73acd931323f9347294d1e71474af640b6e9998bd",
+            "bytes": 762,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mk2v_venezuela_kh_29t_r73.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/su_30mk2v_venezuela.blkx",
+              "sha256": "e26d23eadb3e076ca2559b49160a643f31667ef56b54af692f50835acf659605",
+              "bytes": 301170,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/su_30mk2v_venezuela.blkx"
+            },
+            "slotCount": 12,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "r73_slot1_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "r73_slot2",
+                "requiredModifications": [
+                  "mig_29_r_73e"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "kh_29te_slot3",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 4,
+                "slotPreset": "kh_29te_slot4",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "kh_29te_slot5",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "r77_slot6",
+                "requiredModifications": [
+                  "j_11a_rvv_ae"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_rvv_ae",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_rvv_ae.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "r77_slot7",
+                "requiredModifications": [
+                  "j_11a_rvv_ae"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_rvv_ae",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_rvv_ae.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "kh_29te_slot8",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 9,
+                "slotPreset": "kh_29te_slot9",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 10,
+                "slotPreset": "kh_29te_slot10",
+                "requiredModifications": [
+                  "su_27sm_x29td"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_kh_29td",
+                    "count": 1,
+                    "trigger": "atgm",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_kh_29td.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 11,
+                "slotPreset": "r73_slot11",
+                "requiredModifications": [
+                  "mig_29_r_73e"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 12,
+                "slotPreset": "r73_slot12_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "mig_29_r_27et1": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "mig_29_r_73e": {
+                "reqModification": "mig_29_r_27et1",
+                "modClass": "weapon",
+                "tier": 2
+              },
+              "su_17_x29l": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "su_27sm_x29td": {
+                "reqModification": "su_17_x29l",
+                "modClass": "weapon",
+                "tier": 2
+              },
+              "mig_29_r_27er1": {
+                "reqModification": "mig_29_r_73e",
+                "modClass": "weapon",
+                "tier": 3
+              },
+              "j_11a_rvv_ae": {
+                "reqModification": "mig_29_r_27er1",
+                "modClass": "weapon",
+                "tier": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "su_30mk2v_venezuela_fab_500m_62",
+          "weapons": "su_30mk2v_venezuela_fab_500m_62",
+          "armament": "8枚FAB-500M-62、4枚R-73E",
+          "modifications": [
+            "mig_29_r_27et1",
+            "mig_29_r_73e"
+          ],
+          "missiles": {
+            "su_r_73e_default": 2,
+            "su_r_73e": 2
+          },
+          "bombs": {
+            "su_fab_500m_62t": 8
+          },
+          "equipment": {},
+          "source": {
+            "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+            "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mk2v_venezuela_fab_500m_62.blkx",
+            "sha256": "0d9698caf998b800ebf2e39c48f4ccd2462ea6d9939daeafc377bc344ea5c7a8",
+            "bytes": 676,
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30mk2v_venezuela_fab_500m_62.blkx"
+          },
+          "proof": {
+            "aircraftSource": {
+              "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+              "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/su_30mk2v_venezuela.blkx",
+              "sha256": "e26d23eadb3e076ca2559b49160a643f31667ef56b54af692f50835acf659605",
+              "bytes": 301170,
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/su_30mk2v_venezuela.blkx"
+            },
+            "slotCount": 10,
+            "slots": [
+              {
+                "slot": 1,
+                "slotPreset": "r73_slot1_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 2,
+                "slotPreset": "r73_slot2",
+                "requiredModifications": [
+                  "mig_29_r_73e"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 3,
+                "slotPreset": "fab_500m_62_slot3_x2",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  },
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 5,
+                "slotPreset": "fab_500m_62_slot5",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 6,
+                "slotPreset": "fab_500m_62_slot6",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 7,
+                "slotPreset": "fab_500m_62_slot7",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 8,
+                "slotPreset": "fab_500m_62_slot8",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 10,
+                "slotPreset": "fab_500m_62_slot10_x2",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  },
+                  {
+                    "weaponId": "su_fab_500m_62t",
+                    "count": 1,
+                    "trigger": "bombs",
+                    "weaponPath": "gamedata/weapons/bombguns/su_fab_500m_62t.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 11,
+                "slotPreset": "r73_slot11",
+                "requiredModifications": [
+                  "mig_29_r_73e"
+                ],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e.blk",
+                    "containerSources": []
+                  }
+                ]
+              },
+              {
+                "slot": 12,
+                "slotPreset": "r73_slot12_default",
+                "requiredModifications": [],
+                "weapons": [
+                  {
+                    "weaponId": "su_r_73e_default",
+                    "count": 1,
+                    "trigger": "aam",
+                    "weaponPath": "gamedata/weapons/rocketGuns/su_r_73e_default.blk",
+                    "containerSources": []
+                  }
+                ]
+              }
+            ],
+            "modificationDefinitions": {
+              "mig_29_r_27et1": {
+                "modClass": "weapon",
+                "tier": 1
+              },
+              "mig_29_r_73e": {
+                "reqModification": "mig_29_r_27et1",
+                "modClass": "weapon",
+                "tier": 2
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -45,11 +45,10 @@ export function LanguageSwitch() {
       <GameSelect
         className="wt-language-select"
         menuClassName="wt-language-menu"
-        menuAlign="end"
         value={locale}
-        displayValue={<LanguageLabel value={locale} />}
+        renderValue={()=><LanguageLabel value={locale} />}
         renderOption={(option) => (
-          <LanguageLabel value={option.value as keyof typeof languages} expanded />
+          <LanguageLabel value={option as keyof typeof languages} expanded />
         )}
         aria-label={t("切换语言")}
         onValueChange={(next) => {

@@ -15,14 +15,30 @@ const checkedAt = option("checked-at") || new Date().toISOString();
 const onlyMissing = process.argv.includes("--only-missing");
 const collectionPath = option("collection-manifest");
 const collection = collectionPath ? JSON.parse(await readFile(collectionPath, "utf8")) : null;
-const capturedAt = (key) => collection?.sources?.[key]?.checkedAt || checkedAt;
-async function capturedPage(directory, name) {
+const researchOutput = option("research-output");
+const researchCosts = {};
+const treesCollectionPath = option("trees-collection-manifest");
+const treesCollection = treesCollectionPath
+  ? JSON.parse(await readFile(treesCollectionPath, "utf8"))
+  : collection;
+const capturedAt = (key) =>
+  (key.startsWith("trees/") ? treesCollection : collection)?.sources?.[key]?.checkedAt || checkedAt;
+async function capturedPage(directory, name, kind, manifest) {
+  let bytes;
   try {
-    return await readFile(resolve(directory, name + ".html"), "utf8");
+    bytes = await readFile(resolve(directory, name + ".html"));
   } catch (e) {
     if (e.code !== "ENOENT") throw e;
-    return gunzipSync(await readFile(resolve(directory, name + ".html.gz"))).toString("utf8");
+    bytes = gunzipSync(await readFile(resolve(directory, name + ".html.gz")));
   }
+  const proof = manifest?.sources?.[`${kind}/${name}`];
+  if (
+    proof &&
+    (bytes.length !== proof.bytes ||
+      createHash("sha256").update(bytes).digest("hex") !== proof.sha256)
+  )
+    throw Error(`Capture byte/hash mismatch: ${kind}/${name}`);
+  return bytes.toString("utf8");
 }
 if (!treesDirectory && !unitsDirectory)
   throw Error("Supply --trees-dir or --units-dir with archived Wiki HTML");
@@ -49,7 +65,7 @@ for (const id of Object.keys(data.vehicles)) {
 const digest = (text) => createHash("sha256").update(text).digest("hex");
 if (treesDirectory)
   for (const category of ["ground", "aviation", "helicopters", "ships", "boats"]) {
-    const html = await capturedPage(treesDirectory, category);
+    const html = await capturedPage(treesDirectory, category, "trees", treesCollection);
     const literal = html.match(/window\.WT_UnitList\s*=\s*('(?:\\.|[^'\\])*')/)?.[1];
     if (!literal) throw Error(`Missing ${category} Wiki metadata`);
     const rows = JSON.parse(runInNewContext(literal, Object.create(null), { timeout: 100 }));
@@ -105,17 +121,44 @@ function multiplier(text, modeOrder) {
     ),
   };
 }
+function researchCost(document, proof) {
+  const item = [
+    ...document.querySelectorAll(".game-unit_card-info .game-unit_card-info_item"),
+  ].find(
+    (row) => row.querySelector(".game-unit_card-info_title")?.textContent.trim() === "Research",
+  );
+  const source = { source: proof.url, checkedAt: proof.checkedAt, sha256: proof.sha256 };
+  if (!item) return { ...source, status: "not_provided", rp: null };
+  const rawText = item.querySelector(".game-unit_card-info_value")?.textContent.trim() || "";
+  const free = /^free$/i.test(rawText);
+  const digits = rawText.replace(/\D/g, "");
+  const rp = free ? 0 : digits && /^[\d,\s]+$/.test(rawText) ? Number(digits) : null;
+  if (!Number.isSafeInteger(rp) || rp < 0)
+    return { ...source, status: "parse_failed", rawText, rp: null };
+  return { ...source, status: "available", rawText, rp, free };
+}
 let rewardCount = 0,
   rewardNotListed = 0;
 const rewardErrors = [];
 if (unitsDirectory)
   for (const name of await readdir(unitsDirectory)) {
     if (!/^[a-zA-Z0-9_-]+\.html(?:\.gz)?$/.test(name)) continue;
-    const id = name.replace(/\.html(?:\.gz)?$/, ""),
-      html = await capturedPage(unitsDirectory, id);
+    const id = name.replace(/\.html(?:\.gz)?$/, "");
+    const proof = collection?.sources?.[`units/${id}`];
+    if (collection && !proof) continue;
+    if (collection?.fullRefresh) {
+      const url = new URL(proof.finalUrl || proof.url);
+      if (
+        url.origin !== "https://wiki.warthunder.com" ||
+        url.pathname.replace(/\/$/, "").toLowerCase() !== `/unit/${id.toLowerCase()}`
+      )
+        continue;
+    }
+    const html = await capturedPage(unitsDirectory, id, "units", collection);
     if (onlyMissing && data.vehicles[id]?.rewards?.rp && data.vehicles[id]?.rewards?.sl) continue;
     try {
       const { document } = parseHTML(html);
+      if (researchOutput && proof) researchCosts[id] = researchCost(document, proof);
       const header = [...document.querySelectorAll(".game-unit_chars-header")].find(
         (el) => el.textContent.trim() === "Reward multiplier",
       );
@@ -165,6 +208,7 @@ if (unitsDirectory)
     }
   }
 await writeFile(option("output") || path, JSON.stringify(data) + "\n");
+if (researchOutput) await writeFile(researchOutput, JSON.stringify(researchCosts) + "\n");
 if (collectionPath)
   await writeFile(
     resolve(collectionPath, "../rewards-parse.json"),

@@ -1,9 +1,5 @@
-import { matchesVehicleFilter } from "./vehicle-labels";
-import { VehicleTile } from "./VehicleTile";
-import { vehicleSearchText } from "./i18n/core";
-import { localize } from "./i18n/core";
-import { useLocale } from "./i18n/react";
 import { t } from "./i18n/core";
+import { useLocale } from "./i18n/react";
 import { TreeFolder } from "./TreeFolder";
 import { Chevron } from "./components/Chevron";
 import { treeEdgePath } from "./tree-edge-path";
@@ -13,6 +9,9 @@ import { useEffect, useMemo, useRef } from "react";
 import type { CSSProperties } from "react";
 import type { Catalog, Mode, Tree, TreeNode, Vehicle } from "./models";
 
+import { VehicleTile } from "./VehicleTile";
+import { vehicleRelease } from "./vehicle-release";
+import { matchesVehicleFilter } from "./vehicle-labels";
 export { modes, rating, rpText } from "./vehicle-labels";
 const at = (left: number, top: number, width?: number, height?: number): CSSProperties => ({
   left,
@@ -22,11 +21,26 @@ const at = (left: number, top: number, width?: number, height?: number): CSSProp
   height,
   position: "absolute",
 });
+// Keep the animated folder's CSS footprint and the row/edge layout in agreement.
+export const treeFolderGeometry = {
+  toggleHeight: 25,
+  priceSpace: 26,
+  topPadding: 18,
+  bottomPadding: 12,
+  memberGap: 30,
+};
 function nodeHeight(node: TreeNode, expanded: Set<string>) {
   const count = node.members.length - 1;
-  return node.group
-    ? 100 + (expanded.has(node.id) && count ? 18 + count * 88 + Math.max(0, count - 1) * 18 : 0)
-    : 102;
+  if (!node.group) return 102;
+  const { toggleHeight, priceSpace, topPadding, bottomPadding, memberGap } = treeFolderGeometry;
+  const cardHeight = cardTheme.geometry.cardHeight;
+  const header = cardHeight + priceSpace + toggleHeight;
+  return (
+    header +
+    (expanded.has(node.id) && count
+      ? topPadding + count * cardHeight + (count - 1) * memberGap + priceSpace + bottomPadding
+      : 0)
+  );
 }
 export function treeLayout(tree: Tree, expanded: Set<string>) {
   const cell = cardTheme.geometry.cellWidth,
@@ -91,8 +105,7 @@ export function TreeCanvas({
   locate: number;
   ownedVehicleIds?: ReadonlySet<string>;
 }) {
-  useLocale();
-
+ useLocale();
   const layout = useMemo(() => treeLayout(tree, expanded), [tree, expanded]);
   const refs = useRef(new Map<string, HTMLElement>());
   const nodes = tree.ranks.flatMap((rank) => [...rank.research, ...rank.special]);
@@ -133,6 +146,15 @@ export function TreeCanvas({
             width: layout.width,
             height: layout.height,
             transform: `scale(${zoom})`,
+            "--wt-folder-toggle-height": `${treeFolderGeometry.toggleHeight}px`,
+            "--wt-folder-price-space": `${treeFolderGeometry.priceSpace}px`,
+            "--wt-folder-top-padding": `${treeFolderGeometry.topPadding}px`,
+            "--wt-folder-bottom-padding": `${treeFolderGeometry.bottomPadding}px`,
+            "--wt-folder-member-gap": `${treeFolderGeometry.memberGap}px`,
+            "--wt-folder-pack-background": cardTheme.premium.background,
+            "--wt-folder-pack-border": cardTheme.premium.border,
+            "--wt-folder-pack-owned-background": cardTheme.premium.ownedBackground,
+            "--wt-folder-pack-owned-border": cardTheme.premium.ownedBorder,
             "--wt-game-owned-icon": `url("${cardTheme.icons.owned}")`,
           } as CSSProperties
         }
@@ -142,34 +164,26 @@ export function TreeCanvas({
           className="column-panel is-special"
           style={at(layout.specialX, 12, layout.specialWidth)}
         />
-        <div className="panel-heading" style={at(layout.mainX + 13, 29, layout.mainWidth - 26)}>
-          {t("常规研发")}
-          <small>{t("原始列位置 · 沿箭头向下")}</small>
+        <div className="panel-heading" style={at(layout.mainX + 13, 29, layout.mainWidth - 26)}>{t("常规研发")}<small>{t("原始列位置 · 沿箭头向下")}</small>
         </div>
         <div
           className="panel-heading is-special"
           style={at(layout.specialX + 13, 29, layout.specialWidth - 26)}
-        >
-          {t("金币 / 礼包及特殊载具")}
-          <small>{t("独立获取")}</small>
+        >{t("金币 / 礼包及特殊载具")}<small>{t("独立获取")}</small>
         </div>
-        {localize(
-          layout.ranks.map(({ rank, start }) => (
-            <div key={rank.rank}>
-              <div
-                className="rank-band"
-                style={at(layout.mainX + 1, start, layout.width - layout.mainX - 15)}
-              />
-              <div className="rank-label" style={at(10, start + 12)}>
-                RANK<b>{localize(rank.rank)}</b>
-              </div>
-              <div className="rank-note" style={at(layout.mainX + 13, start + 13)}>
-                {localize(rank.research.reduce((sum, node) => sum + node.members.length, 0))}{" "}
-                {t("辆 · 常规研发")}
-              </div>
+        {layout.ranks.map(({ rank, start }) => (
+          <div key={rank.rank}>
+            <div
+              className="rank-band"
+              style={at(layout.mainX + 1, start, layout.width - layout.mainX - 15)}
+            />
+            <div className="rank-label" style={at(10, start + 12)}>
+              RANK<b>{rank.rank}</b>
             </div>
-          )),
-        )}
+            <div className="rank-note" style={at(layout.mainX + 13, start + 13)}>
+              {rank.research.reduce((sum, node) => sum + node.members.length, 0)}{t("辆 · 常规研发")}</div>
+          </div>
+        ))}
         <svg className="edges" width={layout.width} height={layout.height} aria-hidden="true">
           <defs>
             <marker
@@ -228,7 +242,9 @@ export function TreeCanvas({
           const side = node.members[0].side;
           const muted = Boolean(
             (query &&
-              !node.members.some((unit) => normal(vehicleSearchText(unit)).includes(needle)) &&
+              !node.members.some((unit) =>
+                normal(unit.name + (unit.nameEn || "") + unit.id).includes(needle),
+              ) &&
               !route.has(node.id)) ||
             (selected && !route.has(node.id)),
           );
@@ -244,7 +260,9 @@ export function TreeCanvas({
               hidden={side === "special" && !node.members.some(visible)}
             >
               <VehicleTile
+                showResearchProgress
                 unit={node.members[0]}
+                newVehicle={node.members.some((unit) => vehicleRelease(unit.id).isNew)}
                 owned={ownedVehicleIds?.has(node.members[0].id)}
                 {...{ catalog, mode }}
                 selected={node.members[0].id === selected}
@@ -258,8 +276,7 @@ export function TreeCanvas({
                     onClick={() => toggle(node.id)}
                   >
                     <span>
-                      {node.variant ? t("联动系统") : t("折叠组")} · {node.members.length} {t("辆")}
-                    </span>
+                      {node.variant ? t("联动系统") : t("折叠组")} · {node.members.length}{t("辆")}</span>
                     <Chevron />
                   </button>
                   <TreeFolder open={expanded.has(node.id)}>
@@ -271,6 +288,7 @@ export function TreeCanvas({
                               <span className="folder-link" />
                             )}
                           <VehicleTile
+                            showResearchProgress
                             {...{ unit, catalog, mode }}
                             owned={ownedVehicleIds?.has(unit.id)}
                             selected={unit.id === selected}

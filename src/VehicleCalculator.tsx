@@ -1,9 +1,11 @@
-import { t, localize, vehicleName } from "./i18n/core";
+import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { useGaijin } from "./GaijinContext";
 import { VehicleTile } from "./VehicleTile";
 import { ResearchRankGroup } from "./ResearchRankGroup";
 import { researchRankGroups } from "./research-ranks";
 import { useAccountWorkspace } from "./workspace-context";
+import { vehicleDisplayName } from "./vehicle-display-name";
 import { GameSelect } from "./components/GameSelect";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CartItem, Catalog, Profile, Tree } from "./models";
@@ -11,7 +13,7 @@ import { branchOwned, calculate, indexTree, prerequisitePath, rankNumber } from 
 import { OwnedVehicleImport } from "./OwnedVehicleImport";
 import { Modal, Metrics } from "./Modal";
 import { integer, object, strings, useStored, readJson } from "./storage";
-import { format, makeItem, parseRate, quoteCents } from "./quotes";
+import { format, makeItem, parseRate, quoteCents, researchPrice } from "./quotes";
 const numericMap = (v: unknown) => object(v) && Object.values(v).every(integer);
 const valid = (v: unknown): v is Profile =>
   object(v) &&
@@ -33,6 +35,7 @@ const valid = (v: unknown): v is Profile =>
 export function VehicleCalculator({
   catalog,
   tree,
+  visibleTree,
   country,
   category,
   selected,
@@ -41,17 +44,19 @@ export function VehicleCalculator({
 }: {
   catalog: Catalog;
   tree: Tree;
+  visibleTree: Tree;
   country: string;
   category: string;
   selected: string | null;
   close: () => void;
   add: (item: CartItem) => string;
 }) {
-  useLocale();
+ useLocale();
   const workspace = useAccountWorkspace();
-  const binding = workspace?.binding;
+  const { status: gaijinStatus, profile: gaijinProfile, progressById } = useGaijin();
   const index = useMemo(() => indexTree(tree), [tree]);
   const all = [...index.units.values()];
+  const visibleUnits = useMemo(() => indexTree(visibleTree).units, [visibleTree]);
   const fallback = all.find((unit) => unit.side === "research")!.id;
   const gates = catalog.planning.gates[category][country];
   const profileKey = `wt-planner-v1:${category}:${country}`;
@@ -118,14 +123,16 @@ export function VehicleCalculator({
     };
   });
   const target = index.units.get(stored.target)?.side === "research" ? stored.target : fallback;
+  const [priceDraft, setPriceDraft] = useState<string | null>(null);
   const state = useMemo(
     () => ({
       ...stored,
+      price: priceDraft ?? researchPrice(category, stored.price),
       target,
       progress: target === stored.target ? stored.progress : 0,
       gates: { ...gates, ...stored.gates },
     }),
-    [stored, target, gates],
+    [stored, target, gates, category, priceDraft],
   );
   const initialTargetSaved = useRef(false);
   useEffect(() => {
@@ -157,8 +164,15 @@ export function VehicleCalculator({
   const [message, setMessage] = useState("");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [progressEdit, setProgressEdit] = useState<{ target: string; value: string } | null>(null);
-  const progressDraft =
-    progressEdit?.target === state.target ? progressEdit.value : String(state.progress);
+  const reportedProgress = progressById.get(state.target);
+  const hasReportedProgress =
+    reportedProgress != null && Number.isSafeInteger(reportedProgress) && reportedProgress >= 0;
+  const effectiveProgress = hasReportedProgress ? reportedProgress : state.progress;
+  const progressDraft = hasReportedProgress
+    ? String(reportedProgress)
+    : progressEdit?.target === state.target
+      ? progressEdit.value
+      : String(state.progress);
   const setProgressDraft = (value: string) => setProgressEdit({ target: state.target, value });
   const [gateDrafts, setGateDrafts] = useState<Record<string, string>>({});
   const [editCosts, setEditCosts] = useState(false);
@@ -166,16 +180,24 @@ export function VehicleCalculator({
     () => [
       ...new Set([
         ...state.owned,
-        ...(binding
-          ? binding.vehicles
-              .filter((v) => v.country === country && v.category === category)
-              .map((v) => index.aliases.get(v.id) || v.id)
+        ...(workspace?.binding || gaijinStatus?.status === "connected"
+          ? [...(workspace?.ownedVehicleIds || [])].map((id) => index.aliases.get(id) || id)
           : state.ownedImport?.ids || []),
       ]),
     ],
-    [state.owned, state.ownedImport, binding, country, category, index],
+    [
+      state.owned,
+      state.ownedImport,
+      workspace?.binding,
+      workspace?.ownedVehicleIds,
+      gaijinStatus?.status,
+      index,
+    ],
   );
-  const result = useMemo(() => calculate(tree, { ...state, owned }), [tree, state, owned]);
+  const result = useMemo(
+    () => calculate(tree, { ...state, owned, progress: effectiveProgress }, progressById),
+    [tree, state, owned, effectiveProgress, progressById],
+  );
   const rankGroups = researchRankGroups(
     result.rows.map((row) => ({ ...row, rank: row.unit.rank })),
   );
@@ -183,8 +205,8 @@ export function VehicleCalculator({
   const reached = [...ancestors, index.units.get(state.target)!]
     .filter((unit) => owned.includes(unit.id))
     .at(-1);
-  const pendingPrerequisites = result.rows.filter((row) => row.reason === "目标前置");
-  const extraRows = result.rows.filter((row) => row.reason === "等级补位");
+  const pendingPrerequisites = result.rows.filter((row) => row.reason === t("目标前置"));
+  const extraRows = result.rows.filter((row) => row.reason === t("等级补位"));
   const editingCosts = editCosts || result.unknown.length > 0;
   const hasCostDrafts = result.rows.some((row) => Object.hasOwn(drafts, row.unit.id));
   const invalidProgress = !/^\d+$/.test(progressDraft) || !integer(Number(progressDraft));
@@ -206,7 +228,7 @@ export function VehicleCalculator({
           country,
           category,
           remainingBefore: row.rp!,
-          basis: `${state.costs[row.unit.id] !== undefined ? t("手动基础 RP") : row.unit.rpCheckedAt || catalog.checkedAt}；${state.unlocked ? t("从 Rank {0} 计价，低等级跳过", [localize(tree.ranks.find((rank) => rankNumber(rank.rank) === state.unlocked)?.rank)]) : t("自动，按真实已有记录计算")}`,
+          basis: `${state.costs[row.unit.id] !== undefined ? t("手动基础 RP") : row.unit.rpCheckedAt || catalog.checkedAt}；${state.unlocked ? `从 Rank ${tree.ranks.find((rank) => rankNumber(rank.rank) === state.unlocked)?.rank} 计价，低等级跳过` : t("自动，按真实已有记录计算")}`,
         }))
       : [];
   const cents = total !== null && rate !== null ? quoteCents(lines) : null;
@@ -217,6 +239,7 @@ export function VehicleCalculator({
   const targetRank = index.units.get(state.target)!.rankNumber;
   const visible = all.filter(
     (unit) =>
+      visibleUnits.has(unit.id) &&
       (tab === "owned" || unit.side === "research") &&
       (rankFilter === "all" || unit.rank === rankFilter) &&
       (filter === "all" ||
@@ -226,7 +249,7 @@ export function VehicleCalculator({
           (tab === "owned"
             ? owned.includes(unit.id)
             : state.pins.includes(unit.id) || state.banned.includes(unit.id)))) &&
-      `${vehicleName(unit)}${unit.nameEn || ""}${unit.id}`
+      `${vehicleDisplayName(unit.name)}${unit.nameEn || ""}${unit.id}`
         .normalize("NFKC")
         .toLowerCase()
         .replaceAll(" ", "")
@@ -234,60 +257,41 @@ export function VehicleCalculator({
   );
   const report = [
     `${catalog.countries[country]} / ${catalog.categories[category]} · ${result.target?.name}`,
-    t("待研：{0} RP", [localize(total === null ? "待核对" : format(total))]),
-    t("每万 RP：{0}", [localize(rate === null ? "未填" : (rate / 100).toFixed(2))]),
-    t("价格：{0}", [localize(cents === null ? "待核对" : (cents / 100).toFixed(2))]),
-    t("目标已研：{0} RP", [localize(state.progress)]),
-    t("本线已拥有至：{0}；等级已开放至：{1}", [
-      localize(reached?.name || "未记录"),
-      localize(result.unlocked),
-    ]),
-    t("计价起点：{0}", [
-      localize(
-        state.unlocked
-          ? `Rank ${tree.ranks.find((rank) => rankNumber(rank.rank) === state.unlocked)?.rank}，低于该等级的载具不计价（不代表实际拥有）`
-          : "自动，按真实已有记录计算",
-      ),
-    ]),
-    t("已有：{0}", [
-      localize([...result.owned].map((id) => index.units.get(id)?.name).join("、") || "未勾选"),
-    ]),
-    ...result.gates.map((gate) =>
-      t("{0}→{1}：已有 {2} + 新增 {3} / {4}", [
-        localize(gate.rank),
-        localize(gate.next),
-        localize(gate.have),
-        localize(gate.added),
-        localize(gate.alreadyOpen ? "已解锁" : gate.required),
-      ]),
+    `待研：${total === null ? t("待核对") : format(total)} RP`,
+    `每万 RP：${rate === null ? t("未填") : (rate / 100).toFixed(2)}`,
+    `价格：${cents === null ? t("待核对") : (cents / 100).toFixed(2)}`,
+    `目标已研：${effectiveProgress} RP`,
+    `本线已拥有至：${reached?.name || t("未记录")}；等级已开放至：${result.unlocked}`,
+    `计价起点：${state.unlocked ? `Rank ${tree.ranks.find((rank) => rankNumber(rank.rank) === state.unlocked)?.rank}，低于该等级的载具不计价（不代表实际拥有）` : t("自动，按真实已有记录计算")}`,
+    `已有：${[...result.owned].map((id) => index.units.get(id)?.name).join("、") || t("未勾选")}`,
+    ...result.gates.map(
+      (gate) =>
+        `${gate.rank}→${gate.next}：已有 ${gate.have} + 新增 ${gate.added} / ${gate.alreadyOpen ? t("已解锁") : gate.required}`,
     ),
     ...result.rows.map(
       (row, i) =>
-        `${i + 1}. ${vehicleName(row.unit)} [${row.unit.rank}] ${row.reason} ${row.rp === null ? t("RP未知") : format(row.rp) + " RP"}`,
+        `${i + 1}. ${vehicleDisplayName(row.unit.name)} [${row.unit.rank}] ${row.reason} ${row.rp === null ? t("RP未知") : format(row.rp) + " RP"}`,
     ),
     ...result.errors,
-    t(
-      "新增车辆需研究后购买才能计入门槛。不含银狮、金币购车、改装或联队研发。自动补位不保证全局最低。",
-    ),
+    t("新增车辆需研究后购买才能计入门槛。不含银狮、金币购车、改装或联队研发。自动补位不保证全局最低。"),
   ].join("\n");
   return (
     <Modal
       className="vehicle-calculator"
       title={t("载具研发报价")}
-      subtitle={`${localize(catalog.countries[country])} / ${localize(catalog.categories[category])} · ${workspace?.userId ? workspace.status : t("账号进度自动保存在本地")}`}
+      subtitle={`${catalog.countries[country]} / ${catalog.categories[category]} · ${workspace?.userId ? workspace.status : t("账号进度自动保存在本地")}`}
       close={close}
     >
       <div className="calc-main vehicle-workbench">
         <section className="calc-inputs vehicle-config" aria-label={t("报价设置")}>
           <section className="vehicle-form-section">
             <h3>{t("目标与单价")}</h3>
-            <label className="calc-field">
-              {t("目标载具")}
-              <GameSelect
-                renderOption={(option) => {
-                  const id = option.value;
+            <label className="calc-field">{t("目标载具")}<GameSelect
+                renderOption={(id) => {
                   const unit = index.units.get(id);
-                  return unit ? <VehicleTile unit={unit} catalog={catalog} /> : null;
+                  return unit ? (
+                    <VehicleTile showResearchProgress unit={unit} catalog={catalog} />
+                  ) : null;
                 }}
                 value={state.target}
                 onValueChange={(value) => {
@@ -296,85 +300,76 @@ export function VehicleCalculator({
                   update({ target: value, progress: 0 });
                 }}
               >
-                {localize(
-                  tree.ranks.map((rank) => (
-                    <optgroup key={rank.rank} label={`Rank ${rank.rank}`}>
-                      {localize(
-                        all
-                          .filter((unit) => unit.side === "research" && unit.rank === rank.rank)
-                          .map((unit) => (
-                            <option key={unit.id} value={unit.id}>
-                              {vehicleName(unit)}
-                            </option>
-                          )),
-                      )}
-                    </optgroup>
-                  )),
-                )}
+                {tree.ranks.map((rank) => (
+                  <optgroup key={rank.rank} label={`Rank ${rank.rank}`}>
+                    {all
+                      .filter((unit) => unit.side === "research" && unit.rank === rank.rank && visibleUnits.has(unit.id))
+                      .map((unit) => (
+                        <option key={unit.id} value={unit.id}>
+                          {vehicleDisplayName(unit.name)}
+                        </option>
+                      ))}
+                  </optgroup>
+                ))}
               </GameSelect>
             </label>
-            <label className="calc-field">
-              {t("每万研发点单价")}
-              <input
+            <label className="calc-field">{t("每万研发点单价")}<input
                 type="number"
                 min="0"
                 max="1000000"
                 step=".01"
                 placeholder={t("填写单价后显示价格")}
                 value={state.price}
-                onChange={(e) => update({ price: e.target.value })}
+                onChange={(e) => {
+                  setPriceDraft(e.target.value);
+                  update({ price: e.target.value });
+                }}
               />
             </label>
           </section>
 
           <section className="vehicle-form-section">
             <h3>{t("账号进度")}</h3>
-            {localize(
-              workspace?.binding ? (
-                <p className="wt-owned-caption">
-                  {t("已应用关联账号")}
-                  {localize(workspace.binding.nickname)} · UID {localize(workspace.binding.uid)}
-                  {localize(" ")}
-                  {t("的车库，自动跳过已拥有载具。")}
-                  <br />
-                  {t("采集于")}
-                  {localize(new Date(workspace.binding.fetchedAt).toLocaleString())}
-                  {t("。关联账号的车库优先于临时导入；手动拥有标记作为补充。")}
-                </p>
-              ) : (
-                <OwnedVehicleImport
-                  country={country}
-                  category={category}
-                  current={state.ownedImport}
-                  onImport={(garage) => {
-                    const ids = [
-                      ...new Set(
-                        garage.vehicles
-                          .filter((v) => v.country === country && v.category === category)
-                          .map((v) => index.aliases.get(v.id) || v.id)
-                          .filter((id) => index.units.has(id)),
-                      ),
-                    ];
-                    setDrafts({});
-                    setProgressDraft("0");
-                    update({
-                      ownedImport: {
-                        ids,
-                        uid: garage.uid,
-                        nickname: garage.nickname,
-                        fetchedAt: garage.fetchedAt,
-                      },
-                      unlocked: 0,
-                      progress: 0,
-                    });
-                  }}
-                  onClear={() => update({ ownedImport: undefined })}
-                />
-              ),
+            {gaijinStatus?.status === "connected" ? (
+              <p className="wt-owned-caption">
+                已应用 Gaijin UID {gaijinStatus.uid} 的车库与研发进度，自动扣除已投入研发点。
+                {gaijinProfile && (
+                  <>{t("更新于")}{new Date(gaijinProfile.fetchedAt).toLocaleString()}。</>
+                )}
+              </p>
+            ) : workspace?.binding ? (
+              <p className="wt-owned-caption">{t("已应用关联账号")}{workspace.binding.nickname} · UID {workspace.binding.uid}{" "}{t("的车库，自动跳过已拥有载具。")}<br />{t("采集于")}{new Date(workspace.binding.fetchedAt).toLocaleString()}{t("。关联账号的车库优先于临时导入；手动拥有标记作为补充。")}</p>
+            ) : (
+              <OwnedVehicleImport
+                country={country}
+                category={category}
+                current={state.ownedImport}
+                onImport={(garage) => {
+                  const ids = [
+                    ...new Set(
+                      garage.vehicles
+                        .filter((v) => v.country === country && v.category === category)
+                        .map((v) => index.aliases.get(v.id) || v.id)
+                        .filter((id) => index.units.has(id)),
+                    ),
+                  ];
+                  setDrafts({});
+                  setProgressDraft("0");
+                  update({
+                    ownedImport: {
+                      ids,
+                      uid: garage.uid,
+                      nickname: garage.nickname,
+                      fetchedAt: garage.fetchedAt,
+                    },
+                    unlocked: 0,
+                    progress: 0,
+                  });
+                }}
+                onClear={() => update({ ownedImport: undefined })}
+              />
             )}
-            <label className="calc-field">
-              {t("这条线路已拥有到哪辆车？")}
-              <GameSelect
+            <label className="calc-field">{t("这条线路已拥有到哪辆车？")}<GameSelect
                 value={reached?.id || ""}
                 onValueChange={(value) =>
                   update({
@@ -383,13 +378,11 @@ export function VehicleCalculator({
                 }
               >
                 <option value="">{t("本线前置尚未拥有")}</option>
-                {localize(
-                  ancestors.map((unit) => (
-                    <option key={unit.id} value={unit.id}>
-                      {vehicleName(unit)} · Rank {localize(unit.rank)}
-                    </option>
-                  )),
-                )}
+                {ancestors.map((unit) => (
+                  <option key={unit.id} value={unit.id}>
+                    {vehicleDisplayName(unit.name)} · Rank {unit.rank}
+                  </option>
+                ))}
                 <option value={state.target}>{t("目标载具也已拥有（待研 0）")}</option>
               </GameSelect>
             </label>
@@ -412,53 +405,29 @@ export function VehicleCalculator({
                   pins: [],
                 });
               }}
-            >
-              {t("已可直接研发，只算目标")}
-            </button>
-            <label className="calc-field">
-              {t("已开放等级 / 计价起点")}
-              <GameSelect
+            >{t("已可直接研发，只算目标")}</button>
+            <label className="calc-field">{t("已开放等级 / 计价起点")}<GameSelect
                 value={state.unlocked}
                 onValueChange={(value) => update({ unlocked: Number(value) })}
               >
-                <option value={0}>
-                  {t("自动识别：Rank")}
-                  {localize(" ")}
-                  {localize(
-                    tree.ranks.find((rank) => rankNumber(rank.rank) === result.unlocked)?.rank ||
-                      tree.ranks[0].rank,
-                  )}
+                <option value={0}>{t("自动识别：Rank")}{" "}
+                  {tree.ranks.find((rank) => rankNumber(rank.rank) === result.unlocked)?.rank ||
+                    tree.ranks[0].rank}
                 </option>
-                {localize(
-                  tree.ranks.map((rank) => (
-                    <option value={rankNumber(rank.rank)} key={rank.rank}>
-                      {t("从 Rank")}
-                      {localize(rank.rank)}
-                      {t("计价")}
-                    </option>
-                  )),
-                )}
+                {tree.ranks.map((rank) => (
+                  <option value={rankNumber(rank.rank)} key={rank.rank}>{t("从 Rank")}{rank.rank}{t("计价")}</option>
+                ))}
               </GameSelect>
             </label>
-            <p className="calc-note">
-              {t(
-                "手动选择后，低于该等级的载具均跳过计价；本级及以上前置与数量补位照常计算，不修改真实已有记录。自动识别时按真实已有载具计算。",
-              )}
-            </p>
+            <p className="calc-note">{t("手动选择后，低于该等级的载具均跳过计价；本级及以上前置与数量补位照常计算，不修改真实已有记录。自动识别时按真实已有载具计算。")}</p>
           </section>
 
           <details className="vehicle-disclosure">
-            <summary>
-              {t("其他已有载具与补研偏好")}
-              {localize(" ")}
+            <summary>{t("其他已有载具与补研偏好")}{" "}
               <span>
-                {localize(owned.length)}
-                {t("辆已有")}
-                {localize(
-                  state.pins.length + state.banned.length > 0
-                    ? t(" · {0} 项偏好", [localize(state.pins.length + state.banned.length)])
-                    : "",
-                )}
+                {owned.length}{t("辆已有")}{state.pins.length + state.banned.length > 0
+                  ? ` · ${state.pins.length + state.banned.length} 项偏好`
+                  : ""}
               </span>
             </summary>
             <div className="vehicle-inventory">
@@ -467,9 +436,7 @@ export function VehicleCalculator({
                   className="quiet-button"
                   aria-pressed={tab === "owned"}
                   onClick={() => setTab("owned")}
-                >
-                  {t("已有载具")}
-                </button>
+                >{t("已有载具")}</button>
                 <button
                   className="quiet-button"
                   aria-pressed={tab === "route"}
@@ -477,9 +444,7 @@ export function VehicleCalculator({
                     setTab("route");
                     if (filter === "special") setFilter("all");
                   }}
-                >
-                  {t("补研选择")}
-                </button>
+                >{t("补研选择")}</button>
               </div>
               <div className="calc-list-tools vehicle-list-tools">
                 <input
@@ -490,149 +455,119 @@ export function VehicleCalculator({
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
-                <label className="calc-field">
-                  {t("载具类型")}
-                  <GameSelect value={filter} onValueChange={(value) => setFilter(value)}>
+                <label className="calc-field">{t("载具类型")}<GameSelect value={filter} onValueChange={(value) => setFilter(value)}>
                     <option value="all">{t("全部载具")}</option>
                     <option value="research">{t("常规研发")}</option>
-                    {localize(
-                      tab === "owned" && <option value="special">{t("金币 / 特殊")}</option>,
-                    )}
+                    {tab === "owned" && <option value="special">{t("金币 / 特殊")}</option>}
                     <option value="checked">{t("已勾选")}</option>
                   </GameSelect>
                 </label>
-                <label className="calc-field">
-                  {t("等级")}
-                  <GameSelect value={rankFilter} onValueChange={(value) => setRankFilter(value)}>
+                <label className="calc-field">{t("等级")}<GameSelect value={rankFilter} onValueChange={(value) => setRankFilter(value)}>
                     <option value="all">{t("全部等级")}</option>
-                    {localize(
-                      tree.ranks.map((rank) => (
-                        <option key={rank.rank} value={rank.rank}>
-                          Rank {localize(rank.rank)}
-                        </option>
-                      )),
-                    )}
+                    {tree.ranks.map((rank) => (
+                      <option key={rank.rank} value={rank.rank}>
+                        Rank {rank.rank}
+                      </option>
+                    ))}
                   </GameSelect>
                 </label>
               </div>
               <p className="calc-note">
-                {localize(
-                  tab === "owned"
-                    ? t("仅勾选已购买 / 已领取车辆；高级、活动和联队车计入所在等级数量。")
-                    : t("指定车辆会连同必要前置加入；排除只限制自动补位，不绕过目标前置。"),
-                )}
+                {tab === "owned"
+                  ? t("仅勾选已购买 / 已领取车辆；高级、活动和联队车计入所在等级数量。")
+                  : t("指定车辆会连同必要前置加入；排除只限制自动补位，不绕过目标前置。")}
               </p>
               <div className="calc-collection">
-                {localize(
-                  tree.ranks
-                    .filter((rank) => visible.some((unit) => unit.rank === rank.rank))
-                    .map((rank) => (
-                      <div className="calc-owned-rank" key={rank.rank}>
-                        <h4>Rank {localize(rank.rank)}</h4>
-                        {localize(
-                          visible
-                            .filter((unit) => unit.rank === rank.rank)
-                            .map((unit) => (
-                              <label className="calc-owned-row" key={unit.id}>
-                                {localize(
-                                  tab === "owned" && (
-                                    <input
-                                      type="checkbox"
-                                      checked={owned.includes(unit.id)}
-                                      disabled={state.ownedImport?.ids.includes(unit.id)}
-                                      title={
-                                        state.ownedImport?.ids.includes(unit.id)
-                                          ? t("官方车库已拥有，清除导入后可手动修改")
-                                          : undefined
-                                      }
-                                      onChange={(e) =>
-                                        update({
-                                          owned: e.target.checked
-                                            ? [...state.owned, unit.id]
-                                            : state.owned.filter((id) => id !== unit.id),
-                                        })
-                                      }
-                                    />
-                                  ),
-                                )}
-                                <VehicleTile
-                                  unit={unit}
-                                  catalog={catalog}
-                                  owned={owned.includes(unit.id)}
-                                />
-                                {localize(
-                                  tab === "route" && (
-                                    <GameSelect
-                                      aria-label={t("{0} 补研策略", [localize(vehicleName(unit))])}
-                                      disabled={
-                                        owned.includes(unit.id) || unit.rankNumber > targetRank
-                                      }
-                                      value={
-                                        state.pins.includes(unit.id)
-                                          ? "pin"
-                                          : state.banned.includes(unit.id)
-                                            ? "ban"
-                                            : "auto"
-                                      }
-                                      onValueChange={(value) =>
-                                        update({
-                                          pins: [
-                                            ...state.pins.filter((id) => id !== unit.id),
-                                            ...(value === "pin" ? [unit.id] : []),
-                                          ],
-                                          banned: [
-                                            ...state.banned.filter((id) => id !== unit.id),
-                                            ...(value === "ban" ? [unit.id] : []),
-                                          ],
-                                        })
-                                      }
-                                    >
-                                      <option value="auto">{t("自动")}</option>
-                                      <option value="pin">{t("指定")}</option>
-                                      <option value="ban">{t("排除")}</option>
-                                    </GameSelect>
-                                  ),
-                                )}
-                              </label>
-                            )),
-                        )}
-                      </div>
-                    )),
-                )}
+                {tree.ranks
+                  .filter((rank) => visible.some((unit) => unit.rank === rank.rank))
+                  .map((rank) => (
+                    <div className="calc-owned-rank" key={rank.rank}>
+                      <h4>Rank {rank.rank}</h4>
+                      {visible
+                        .filter((unit) => unit.rank === rank.rank)
+                        .map((unit) => (
+                          <label className="calc-owned-row" key={unit.id}>
+                            {tab === "owned" && (
+                              <input
+                                type="checkbox"
+                                checked={owned.includes(unit.id)}
+                                disabled={state.ownedImport?.ids.includes(unit.id)}
+                                title={
+                                  state.ownedImport?.ids.includes(unit.id)
+                                    ? t("官方车库已拥有，清除导入后可手动修改")
+                                    : undefined
+                                }
+                                onChange={(e) =>
+                                  update({
+                                    owned: e.target.checked
+                                      ? [...state.owned, unit.id]
+                                      : state.owned.filter((id) => id !== unit.id),
+                                  })
+                                }
+                              />
+                            )}
+                            <VehicleTile
+                              showResearchProgress
+                              unit={unit}
+                              catalog={catalog}
+                              owned={owned.includes(unit.id)}
+                            />
+                            {tab === "route" && (
+                              <GameSelect
+                                aria-label={`${vehicleDisplayName(unit.name)} 补研策略`}
+                                disabled={owned.includes(unit.id) || unit.rankNumber > targetRank}
+                                value={
+                                  state.pins.includes(unit.id)
+                                    ? "pin"
+                                    : state.banned.includes(unit.id)
+                                      ? "ban"
+                                      : "auto"
+                                }
+                                onValueChange={(value) =>
+                                  update({
+                                    pins: [
+                                      ...state.pins.filter((id) => id !== unit.id),
+                                      ...(value === "pin" ? [unit.id] : []),
+                                    ],
+                                    banned: [
+                                      ...state.banned.filter((id) => id !== unit.id),
+                                      ...(value === "ban" ? [unit.id] : []),
+                                    ],
+                                  })
+                                }
+                              >
+                                <option value="auto">{t("自动")}</option>
+                                <option value="pin">{t("指定")}</option>
+                                <option value="ban">{t("排除")}</option>
+                              </GameSelect>
+                            )}
+                          </label>
+                        ))}
+                    </div>
+                  ))}
               </div>
 
-              {localize(
-                visible.length === 0 && (
-                  <p className="calc-note">{t("没有匹配载具，请调整搜索或筛选条件。")}</p>
-                ),
+              {visible.length === 0 && (
+                <p className="calc-note">{t("没有匹配载具，请调整搜索或筛选条件。")}</p>
               )}
             </div>
           </details>
 
           <details className="vehicle-disclosure">
-            <summary>
-              {t("已投入研发点与门槛修正")}
-              {localize(" ")}
+            <summary>{t("已投入研发点与门槛修正")}{" "}
               <span>
-                {localize(
-                  state.progress > 0
-                    ? t("已研 {0} RP", [localize(format(state.progress))])
-                    : t("可选"),
-                )}
-                {localize(
-                  Object.entries(state.gates).some(([rank, count]) => gates[rank] !== count)
-                    ? t(" · 门槛已修改")
-                    : "",
-                )}
+                {effectiveProgress > 0 ? `已研 ${format(effectiveProgress)} RP` : t("可选")}
+                {Object.entries(state.gates).some(([rank, count]) => gates[rank] !== count)
+                  ? " · 门槛已修改"
+                  : ""}
               </span>
             </summary>
             <div className="vehicle-advanced">
-              <label className="calc-field">
-                {t("已投入目标载具的研发点")}
-                <input
+              <label className="calc-field">{t("已投入目标载具的研发点")}<input
                   type="number"
                   min="0"
                   step="1"
+                  readOnly={hasReportedProgress}
                   value={progressDraft}
                   aria-invalid={invalidProgress}
                   onChange={(e) => {
@@ -644,43 +579,33 @@ export function VehicleCalculator({
               </label>
               <div className="vehicle-gate-settings">
                 <h4>{t("修正各级购车数量门槛")}</h4>
-                <p className="calc-note">
-                  {t("按同国、同军种的上一级已购数量计数。")}
-                  <a href={catalog.planning.source} target="_blank" rel="noreferrer">
-                    {t("配置镜像")}
-                  </a>
-                  {localize(" ")}· {localize(catalog.planning.checkedAt.slice(0, 10))}
+                <p className="calc-note">{t("按同国、同军种的上一级已购数量计数。")}<a href={catalog.planning.source} target="_blank" rel="noreferrer">{t("配置镜像")}</a>{" "}
+                  · {catalog.planning.checkedAt.slice(0, 10)}
                 </p>
                 <div className="calc-gates-form">
-                  {localize(
-                    tree.ranks.slice(0, -1).map((rank) => (
-                      <label className="calc-field" key={rank.rank}>
-                        {localize(rank.rank)}
-                        {t("→ 下一级")}
-                        <input
-                          type="number"
-                          min="0"
-                          max="99"
-                          step="1"
-                          value={gateDrafts[rank.rank] ?? String(state.gates[rank.rank])}
-                          onChange={(e) => {
-                            const v = e.target.value;
-                            setGateDrafts({ ...gateDrafts, [rank.rank]: v });
-                            if (/^\d+$/.test(v) && Number(v) <= 99)
-                              update({ gates: { ...state.gates, [rank.rank]: Number(v) } });
-                          }}
-                        />
-                      </label>
-                    )),
-                  )}
+                  {tree.ranks.slice(0, -1).map((rank) => (
+                    <label className="calc-field" key={rank.rank}>
+                      {rank.rank}{t("→ 下一级")}<input
+                        type="number"
+                        min="0"
+                        max="99"
+                        step="1"
+                        value={gateDrafts[rank.rank] ?? String(state.gates[rank.rank])}
+                        onChange={(e) => {
+                          const v = e.target.value;
+                          setGateDrafts({ ...gateDrafts, [rank.rank]: v });
+                          if (/^\d+$/.test(v) && Number(v) <= 99)
+                            update({ gates: { ...state.gates, [rank.rank]: Number(v) } });
+                        }}
+                      />
+                    </label>
+                  ))}
                 </div>
               </div>
             </div>
           </details>
           <div className="vehicle-reset">
-            <output className="calc-note">
-              {localize(error || t("只计算研发点，不含购车与乘员费用。"))}
-            </output>
+            <output className="calc-note">{error || t("只计算研发点，不含购车与乘员费用。")}</output>
             <button
               className="quiet-button"
               onClick={() => {
@@ -698,9 +623,7 @@ export function VehicleCalculator({
                   unlocked: 0,
                 });
               }}
-            >
-              {t("重置本树进度")}
-            </button>
+            >{t("重置本树进度")}</button>
           </div>
         </section>
 
@@ -716,7 +639,7 @@ export function VehicleCalculator({
                     add(
                       makeItem({
                         kind: "vehicle",
-                        title: t("{0} · 载具研发", [localize(result.target?.name)]),
+                        title: `${result.target?.name} · 载具研发`,
                         dataVersion: catalog.checkedAt,
                         lines,
                         details: report,
@@ -724,9 +647,7 @@ export function VehicleCalculator({
                     ),
                   )
                 }
-              >
-                {t("加入购物车")}
-              </button>
+              >{t("加入购物车")}</button>
               <button
                 className="quiet-button"
                 onClick={async () => {
@@ -737,85 +658,53 @@ export function VehicleCalculator({
                     setMessage(t("无法访问剪贴板，可加入购物车后导出 JSON。"));
                   }
                 }}
-              >
-                {t("复制清单")}
-              </button>
+              >{t("复制清单")}</button>
             </div>
             <p className="calc-formula">
-              {localize(
-                total !== null && rate !== null
-                  ? `${format(total)} RP ÷ 10,000 ×  ${(rate / 100).toFixed(2)}`
-                  : t("按实际研发点计价，不凑整万。"),
-              )}
+              {total !== null && rate !== null
+                ? `${format(total)} RP ÷ 10,000 ×  ${(rate / 100).toFixed(2)}`
+                : t("按实际研发点计价，不凑整万。")}
             </p>
-            {localize(message && <output className="vehicle-feedback">{localize(message)}</output>)}
+            {message && <output className="vehicle-feedback">{message}</output>}
           </div>
 
           <div className="vehicle-results">
-            {localize(
-              (result.errors.length > 0 ||
-                result.unknown.length > 0 ||
-                invalidProgress ||
-                invalidGates ||
-                hasCostDrafts) && (
-                <output className="calc-status has-error">
-                  {localize(result.errors.map((text) => <p key={text}>{localize(text)}</p>))}
-                  {localize(
-                    result.unknown.length > 0 && (
-                      <p>
-                        {localize(result.unknown.length)}
-                        {t("辆成本未知，请在清单补填基础 RP。已知部分")}
-                        {localize(" ")}
-                        {localize(format(result.knownTotal))} RP。
-                      </p>
-                    ),
-                  )}
-                  {localize(
-                    invalidProgress && (
-                      <p>{t("已研 RP 需为非负整数，可在左侧“已投入研发点”中修正。")}</p>
-                    ),
-                  )}
-                  {localize(
-                    invalidGates && (
-                      <p>{t("等级门槛需为 0～99 的整数，可在左侧“门槛修正”中修改。")}</p>
-                    ),
-                  )}
-                  {localize(
-                    hasCostDrafts && <p>{t("基础 RP 修改后请按 Enter 或移开焦点应用。")}</p>,
-                  )}
-                </output>
-              ),
-            )}
-            {localize(
-              pendingPrerequisites.length > 0 && (
-                <div className="vehicle-explanation">
-                  <strong>
-                    {t("这条线路还有")}
-                    {localize(pendingPrerequisites.length)}
-                    {t("辆前置未记录为已有")}
-                  </strong>
+            {(result.errors.length > 0 ||
+              result.unknown.length > 0 ||
+              invalidProgress ||
+              invalidGates ||
+              hasCostDrafts) && (
+              <output className="calc-status has-error">
+                {result.errors.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+                {result.unknown.length > 0 && (
                   <p>
-                    {localize(
-                      result.unlocked >= targetRank
-                        ? t(
-                            "清单保留计价起点及以上的未拥有前置。已实际拥有的载具可在本线进度或清单中扣除。",
-                          )
-                        : t("已拥有的前置不会重复计价，请先填写左侧的本线进度。"),
-                    )}
+                    {result.unknown.length}{t("辆成本未知，请在清单补填基础 RP。已知部分")}{" "}
+                    {format(result.knownTotal)} RP。
                   </p>
-                </div>
-              ),
+                )}
+                {invalidProgress && <p>{t("已研 RP 需为非负整数，可在左侧“已投入研发点”中修正。")}</p>}
+                {invalidGates && <p>{t("等级门槛需为 0～99 的整数，可在左侧“门槛修正”中修改。")}</p>}
+                {hasCostDrafts && <p>{t("基础 RP 修改后请按 Enter 或移开焦点应用。")}</p>}
+              </output>
+            )}
+            {pendingPrerequisites.length > 0 && (
+              <div className="vehicle-explanation">
+                <strong>{t("这条线路还有")}{pendingPrerequisites.length}{t("辆前置未记录为已有")}</strong>
+                <p>
+                  {result.unlocked >= targetRank
+                    ? t("清单保留计价起点及以上的未拥有前置。已实际拥有的载具可在本线进度或清单中扣除。")
+                    : t("已拥有的前置不会重复计价，请先填写左侧的本线进度。")}
+                </p>
+              </div>
             )}
             <div className="vehicle-list-heading">
               <div>
                 <h3>{t("本次研发清单")}</h3>
                 <p>
-                  {localize(result.rows.length)}
-                  {t("辆 · 前置")}
-                  {localize(pendingPrerequisites.length)}
-                  {t("· 等级补位")}
-                  {localize(" ")}
-                  {localize(extraRows.length)}
+                  {result.rows.length}{t("辆 · 前置")}{pendingPrerequisites.length}{t("· 等级补位")}{" "}
+                  {extraRows.length}
                 </p>
               </div>
               <button
@@ -824,12 +713,8 @@ export function VehicleCalculator({
                 disabled={hasCostDrafts}
                 onClick={() => setEditCosts(!editCosts)}
               >
-                {localize(editCosts ? t("完成修改") : t("修改基础 RP"))}
-                {localize(
-                  Object.keys(state.costs).length > 0
-                    ? ` · ${Object.keys(state.costs).length}`
-                    : "",
-                )}
+                {editCosts ? t("完成修改") : t("修改基础 RP")}
+                {Object.keys(state.costs).length > 0 ? ` · ${Object.keys(state.costs).length}` : ""}
               </button>
             </div>
             {result.rows.length > 0 ? (
@@ -851,12 +736,15 @@ export function VehicleCalculator({
                   >
                     {group.entries.map((row) => (
                       <div className="wt-research-card" key={row.unit.id} title={row.reason}>
-                        <VehicleTile unit={row.unit} catalog={catalog} showCaption={false} />
+                        <VehicleTile
+                          showResearchProgress
+                          unit={row.unit}
+                          catalog={catalog}
+                          showCaption={false}
+                        />
                         {editingCosts && (
-                          <label className="wt-research-card-cost">
-                            {t("基础 RP")}
-                            <input
-                              aria-label={t("{0} 完整基础 RP", [vehicleName(row.unit)])}
+                          <label className="wt-research-card-cost">{t("基础 RP")}<input
+                              aria-label={`${vehicleDisplayName(row.unit.name)} 完整基础 RP`}
                               type="number"
                               min="0"
                               max="10000000"
@@ -908,20 +796,16 @@ export function VehicleCalculator({
             )}
 
             <details className="vehicle-disclosure vehicle-gate-check">
-              <summary>
-                {t("等级门槛核对")}
-                {localize(" ")}
+              <summary>{t("等级门槛核对")}{" "}
                 <span>
-                  {localize(result.gates.filter((gate) => gate.needed).length)}
-                  {t("项需要核对 · 其余已开放或无需解锁")}
+                  {result.gates.filter((gate) => gate.needed).length} 项需要核对 ·
+                  其余已开放或无需解锁
                 </span>
               </summary>
               <div className="calc-gate-row is-header">
-                {localize(
-                  [t("等级"), t("已有"), t("本次新增"), t("要求 / 状态")].map((text) => (
-                    <span key={text}>{localize(text)}</span>
-                  )),
-                )}
+                {[t("等级"), t("已有"), t("本次新增"), t("要求 / 状态")].map((text) => (
+                  <span key={text}>{text}</span>
+                ))}
               </div>
               {result.gates.map((gate) => (
                 <div className="calc-gate-row" key={gate.rank}>
@@ -933,8 +817,8 @@ export function VehicleCalculator({
                     {(gate.havePack > 0 || gate.haveGold > 0) && (
                       <small className="wt-research-gate-premiums">
                         {[
-                          gate.havePack > 0 ? t("礼包 {0}", [gate.havePack]) : "",
-                          gate.haveGold > 0 ? t("金鹰 {0}", [gate.haveGold]) : "",
+                          gate.havePack > 0 ? `礼包 ${gate.havePack}` : "",
+                          gate.haveGold > 0 ? `金鹰 ${gate.haveGold}` : "",
                         ]
                           .filter(Boolean)
                           .join(" · ")}
@@ -952,17 +836,9 @@ export function VehicleCalculator({
                 </div>
               ))}
             </details>
-            <p className="calc-note vehicle-method-note">
-              {t(
-                "自动补位按新增前置链成本优先选择，可在左侧调整补研偏好；不保证全局最省。新增车辆须购买后才计入等级数量。",
-              )}
-            </p>
-            {localize(
-              country === "israel" && (
-                <p className="calc-note">
-                  {t("以色列跨国入门条件需在游戏内满足，本表从本国起始等级计算。")}
-                </p>
-              ),
+            <p className="calc-note vehicle-method-note">{t("自动补位按新增前置链成本优先选择，可在左侧调整补研偏好；不保证全局最省。新增车辆须购买后才计入等级数量。")}</p>
+            {country === "israel" && (
+              <p className="calc-note">{t("以色列跨国入门条件需在游戏内满足，本表从本国起始等级计算。")}</p>
             )}
           </div>
         </section>

@@ -34,3 +34,8 @@
 @media(min-width:801px) and (max-width:1300px){.wt-feedback-trigger{font-size:12px;padding-inline:7px}}
 
 .wt-mobile-feedback{display:none;border:0;background:transparent;font:inherit;text-align:start;cursor:pointer}
+.wt-fund{padding:16px;color:var(--wt-body);line-height:1.8;background:var(--wt-surface)}
+.wt-fund progress{width:100%;accent-color:#e4c477}
+.wt-fund summary{cursor:pointer;color:var(--wt-ink)}
+.wt-select-country{display:inline-flex;align-items:center;gap:7px}
+.wt-sale-note{white-space:pre-line}

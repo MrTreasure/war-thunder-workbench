@@ -16,6 +16,7 @@ import {
   shapeBounds,
   shapePath,
   mapView,
+  zoomMapCamera,
   makeProject,
   moveAnnotation,
   createHistory,
@@ -135,6 +136,34 @@ for (const aspect of [0.4, 1, 1.7, 3.5])
   }
 const freePan = mapView([0, 0, 1, 1], 1, { x: -1800, y: 2200 }, 1.8);
 assert(freePan.x < -1000 && freePan.y > 1000);
+for (const crop of [
+  [0, 0, 1, 1],
+  [0.2, 0.24, 0.725, 0.8],
+]) {
+  for (const aspect of [0.4, 1, 1.7, 3.5]) {
+    const anchor = { x: 0.18, y: 0.76 };
+    const initial = { zoom: 1, offset: { x: 412, y: -123 } };
+    const magnified = zoomMapCamera(crop, initial, aspect, 20, anchor);
+    const restored = zoomMapCamera(crop, magnified, aspect, 0.01, anchor);
+    assert.equal(magnified.zoom, 8);
+    assert.equal(restored.zoom, 1);
+    assert.equal(zoomMapCamera(crop, magnified, aspect, 2, anchor), magnified);
+    const initialView = mapView(crop, initial.zoom, initial.offset, aspect);
+    const magnifiedView = mapView(crop, magnified.zoom, magnified.offset, aspect);
+    assert(
+      Math.abs(
+        initialView.x + anchor.x * initialView.w - magnifiedView.x - anchor.x * magnifiedView.w,
+      ) < 1e-8,
+    );
+    assert(
+      Math.abs(
+        initialView.y + anchor.y * initialView.h - magnifiedView.y - anchor.y * magnifiedView.h,
+      ) < 1e-8,
+    );
+    assert(Math.abs(initial.offset.x - restored.offset.x) < 1e-8);
+    assert(Math.abs(initial.offset.y - restored.offset.y) < 1e-8);
+  }
+}
 const outsideRoute = {
   ...curve,
   id: "outside",

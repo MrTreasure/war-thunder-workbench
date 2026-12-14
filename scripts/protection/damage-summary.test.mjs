@@ -8,7 +8,7 @@ const payload = { analysis: { status: "stopped" }, damage: { shots: 1, destroyed
   parts: { engine: { healthUnits: 100 }, crew: { healthUnits: 0 } } } };
 test("compact report includes only newly damaged internals and crew with explicit fire uncertainty", () => {
   assert.deepEqual(summarizeDamage(payload, parts), { internals: "发动机（受损）", crew: "炮手（失能）",
-    fire: "未模拟起火，无法判定", detonation: "是", conclusion: "是，本发直接击毁" });
+    fire: "缺少完整起火参数，无法判定", detonation: "此前累计殉爆致毁", conclusion: "是，本发直接击毁" });
 });
 test("cumulative and uncomputed outcomes never claim a fresh-target one-shot kill", () => {
   const summarize = patch => summarizeDamage({ ...payload, damage: { ...payload.damage, ...patch } }, parts);

@@ -1,0 +1,75 @@
+[data-replay-surface] {
+  --wt-bg: var(--wt-page);
+  --wt-panel: var(--wt-glass-surface);
+  --wt-raised: var(--wt-glass-raised);
+  --wt-edge: var(--wt-glass-border);
+  background: transparent;
+}
+[data-replay-surface] .map-head {
+  align-items: center;
+  gap: 10px 18px;
+  padding: 8px 12px;
+}
+[data-replay-surface] .map-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+[data-replay-surface] .map-heading h1 {
+  font-size: 20px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+[data-replay-surface] .map-meta {
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 12px;
+}
+[data-replay-surface] :is(.stage, .inspector, .viewport) {
+  background: transparent;
+}
+[data-replay-surface]
+  :is(
+    .map-head,
+    .feed-header,
+    .timeline,
+    .legend,
+    .pressure-legend,
+    .events,
+    .map-readout,
+    .event-filter-options,
+    .event-award-preview,
+    .vehicle-preview,
+    .sortie-preview,
+    .battle-results
+  ) {
+  background: linear-gradient(125deg, #86b8da1f, transparent 58%), var(--wt-panel);
+  border-color: var(--wt-glass-border);
+  -webkit-backdrop-filter: blur(var(--wt-glass-blur)) saturate(115%);
+  backdrop-filter: blur(var(--wt-glass-blur)) saturate(115%);
+}
+[data-replay-surface]
+  :is(
+    .event-filter-options,
+    .event-award-preview,
+    .vehicle-preview,
+    .sortie-preview,
+    .battle-results
+  ) {
+  --wt-panel: var(--wt-glass-popup);
+}
+[data-replay-surface]
+  :is(
+    .events li:nth-child(even),
+    .sortie-preview header,
+    .feed-header #kill-count,
+    .vehicle-preview-media
+  ) {
+  background: var(--wt-panel);
+}
+@media (max-width: 800px) {
+  [data-replay-surface] .map-heading h1 {
+    font-size: 18px;
+  }
+}

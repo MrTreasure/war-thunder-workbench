@@ -145,6 +145,7 @@ export interface WikiVehicleDetails {
   };
 }
 export interface PackPrice {
+  availability?: "preorder";
   productId: string;
   title: string | null;
   currency: "CNY";
@@ -157,8 +158,68 @@ export interface PackPrice {
   checkedAt: string;
   sha256: string;
 }
+export interface GroundFireArcWeapon {
+  id: string;
+  configIndex: number;
+  trigger: string | null;
+  triggerGroup: string | null;
+  weaponPath: string | null;
+  turret: { head: string | null; gun: string | null };
+  defaultYaw: number | null;
+  defaultPitch: number | null;
+  isDummy: boolean;
+  limits: { yaw: [number, number] | null; pitch: [number, number] | null };
+  limitsTable: { id: string; yaw: [number, number]; pitch: [number, number] }[];
+  unparsedLimits: unknown;
+  unparsedLimitsTable: unknown;
+  sourcePointer: string;
+}
+export interface GroundFireArcs {
+  schemaVersion: 1;
+  sourceKind: "datamine";
+  vehicleId: string;
+  status: "available" | "not_provided" | "source_absent";
+  baseStatus: "available" | "not_provided" | "source_absent";
+  commit: string;
+  gameVersion: string;
+  checkedAt: string;
+  angleUnit: "degrees";
+  coordinateBasis: "source-node-local";
+  runtimeComposition: "not-resolved";
+  source: {
+    path: string;
+    url: string;
+    bytes: number;
+    sha256: string;
+    gitBlobSha1: string;
+    checkedAt: string;
+  } | null;
+  expectedSourcePath?: string;
+  weapons: GroundFireArcWeapon[];
+  variants: { modificationId: string; sourcePointer: string; weapons: GroundFireArcWeapon[] }[];
+}
 export interface Vehicle {
-  provenance?: { source: string; sourceLabel: string; version: string; checkedAt: string; announcement: string };
+  datamineRewards?: import("./datamine-reward-values.mjs").DatamineRewards;
+  groundFireArcs?: GroundFireArcs;
+  datamineConfig?: {
+    schemaVersion: 1;
+    commit: string;
+    version: string;
+    checkedAt: string;
+    fields: Record<string, { present: boolean; value: unknown }>;
+  };
+  dataminePreview?: {
+    releaseDate: string | null;
+    hiddenInGame: boolean;
+    silverCost: number | null;
+  };
+  provenance?: {
+    source: string;
+    sourceLabel: string;
+    version: string;
+    checkedAt: string;
+    announcement: string;
+  };
   wikiDetails?: WikiVehicleDetails;
   id: string;
   name: string;
@@ -350,6 +411,9 @@ export interface CatalogIndex extends Omit<Catalog, "trees"> {
   availability: Record<string, Record<string, boolean>>;
 }
 export interface CountryPayload {
+  ownedOnlyVehicles?: import("./owned-only-vehicles").OwnedOnlyEntry[];
+  datamine?: import("./catalog-version").DatamineVersion;
+  previewVehicles?: import("./datamine-vehicle-preview").DataminePreviewVehicle[];
   schemaVersion: 2;
   country: string;
   checkedAt: string;

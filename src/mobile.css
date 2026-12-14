@@ -508,6 +508,11 @@
     flex: none;
     padding: 8px 10px;
   }
+  .tool-panel > .control-row > .tree-status {
+    grid-column: 1 / -1;
+    margin-left: 0;
+    padding: 0;
+  }
   .tree-status > div:first-child {
     display: flex;
     flex-wrap: wrap;
@@ -1070,8 +1075,6 @@
   }
   .ground-original {
     font-size: 12px;
-    grid-column: 2;
-    grid-row: 1;
   }
   .ground-controls {
     grid-column: 1/-1;
@@ -1088,8 +1091,11 @@
     width: 100%;
     padding: 8px;
   }
-  .ground-layer-toggles {
+  .ground-layer-toggles,
+  .ground-layer-checks {
     grid-column: 1/-1;
+  }
+  .ground-layer-toggles {
     margin: 0;
     gap: 6px;
   }
@@ -1103,10 +1109,9 @@
     max-width: none;
     width: 100%;
   }
-  .ground-detail-toolbar > .ground-edit-toggle {
+  .ground-detail-toolbar > .ground-map-actions {
     grid-row: 3;
     grid-column: 1 / -1;
-    justify-self: start;
   }
   .ground-stage {
     height: min(76dvh, calc(100vw - 18px));
@@ -1119,18 +1124,9 @@
   .ground-zoom button {
     padding-inline: 10px;
   }
-  .ground-related > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ground-related a {
-    font-size: 13px;
-  }
   .ground-map-meta {
     gap: 10px;
     font-size: 11px;
-  }
-  .ground-related a span {
-    overflow-wrap: anywhere;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3497,37 +3493,116 @@
 
 /* Vehicle performance and loadout dossier: one vertical scroller, contained horizontal tables. */
 @media (max-height: 620px) {
-  .wt-vehicle-compare-table thead th { position: static; top: auto; }
-  .wt-vehicle-compare-table thead th:first-child { position: sticky; left: 0; top: auto; }
+  .wt-vehicle-compare-table thead th {
+    position: static;
+    top: auto;
+  }
+  .wt-vehicle-compare-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    top: auto;
+  }
 }
 @media (max-width: 800px) {
-  .calculator.wt-vehicle-compare-modal { width: calc(100vw - 16px); height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); }
-  .wt-vehicle-compare-toolbar { gap: 10px; padding: 12px; }
-  .wt-vehicle-compare-toolbar > div:first-child { flex-basis: 100%; }
-  .wt-vehicle-compare-toolbar .wt-game-tabs { margin-right: auto; }
-  .wt-vehicle-compare-toolbar .wt-game-tabs > button, .wt-vehicle-compare-toolbar .wt-game-button { min-height: 44px; padding-inline: 12px; font-size: 12px; }
-  .wt-vehicle-compare-note { padding: 0 12px 10px; font-size: 11px; }
-  .wt-vehicle-compare-table th:first-child { width: 130px; }
-  .wt-vehicle-compare-table th, .wt-vehicle-compare-table td { padding: 10px; }
-  .wt-vehicle-compare-remove { min-height:44px; }
-  .wt-vehicle-compare-set-baseline { min-height:44px; }
-  .wt-supported-weapon-groups { grid-template-columns:minmax(0,1fr); }
-  .wt-supported-weapon-section.is-primary > .wt-supported-weapon-group { flex-basis:100%; }
+  .calculator.wt-vehicle-compare-modal {
+    width: calc(100vw - 16px);
+    height: calc(100dvh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .calculator.wt-vehicle-compare-modal > .calc-header {
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  .wt-vehicle-compare-modal > .calc-header > .wt-game-button {
+    margin-inline-start: auto;
+  }
+  .wt-vehicle-compare-controls {
+    order: 2;
+    flex: 1 0 100%;
+    gap: 8px;
+  }
+  .wt-vehicle-compare-controls .wt-select {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+  .wt-vehicle-compare-controls .wt-game-tabs > button {
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+
+  .wt-vehicle-compare-note {
+    padding: 0 12px 10px;
+    font-size: 11px;
+  }
+  .wt-vehicle-compare-table th:first-child {
+    width: 130px;
+  }
+  .wt-vehicle-compare-table th,
+  .wt-vehicle-compare-table td {
+    padding: 10px;
+  }
+  .wt-vehicle-compare-remove {
+    min-height: 44px;
+  }
+  .wt-vehicle-compare-set-baseline {
+    min-height: 44px;
+  }
+  .wt-supported-weapon-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-supported-weapon-section.is-primary > .wt-supported-weapon-group {
+    flex-basis: 100%;
+  }
   .wt-supported-weapon-section.is-primary,
   .wt-supported-weapon-section.is-secondary,
-  .wt-supported-weapon-section.is-primary .wt-supported-weapon-group ul { grid-template-columns:minmax(0,1fr); }
-  .wt-equipment-properties { gap:8px 16px; }
-  .wt-equipment-properties > div { min-width:140px; }
-  .wt-supported-weapons .wt-game-tip-trigger.wt-supported-weapon-trigger { min-height:44px; }
-  .wt-equipment-features { grid-template-columns:minmax(0,1fr); }
-  .wt-vehicle-compare-body > .calc-note { padding: 8px 12px; font-size: 11px; }
-  .wt-ground-combat { margin-top: 20px; padding-top: 18px; }
-  .wt-ground-shell-select { display: grid; gap: 8px; }
-  .wt-ground-shell-select .wt-select { width: 100%; max-width: none; min-width: 0; }
-  .wt-ground-shell-select .wt-select, .wt-ground-shell-button { min-height: 44px; }
-  .wt-ground-shell-parameters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-  .wt-ground-shell-detail { padding: 12px; }
-  .wt-vehicle-compare-trigger { min-height: 44px; }
+  .wt-supported-weapon-section.is-primary .wt-supported-weapon-group ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-equipment-properties {
+    gap: 8px 16px;
+  }
+  .wt-equipment-properties > div {
+    min-width: 140px;
+  }
+  .wt-supported-weapons .wt-game-tip-trigger.wt-supported-weapon-trigger {
+    min-height: 44px;
+  }
+  .wt-equipment-features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wt-vehicle-compare-body > .calc-note {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+  .wt-ground-combat {
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+  .wt-ground-shell-select {
+    display: grid;
+    gap: 8px;
+  }
+  .wt-ground-shell-select .wt-select {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  .wt-ground-shell-select .wt-select,
+  .wt-ground-shell-button {
+    min-height: 44px;
+  }
+  .wt-ground-shell-parameters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .wt-ground-shell-detail {
+    padding: 12px;
+  }
+  .wt-vehicle-compare-trigger {
+    min-height: 44px;
+  }
 }
 @media (max-width: 800px) {
   .calculator.vehicle-detail-dialog[open] {
@@ -4122,6 +4197,18 @@
   .wt-mount-page {
     padding: 12px 12px 20px;
   }
+  .wt-mount-pagebar {
+    flex-wrap: wrap;
+  }
+  .wt-mount-pagebar > nav.wt-lineup-sections {
+    flex-basis: 100%;
+  }
+  .wt-mount-page-actions {
+    margin-left: auto;
+  }
+  .wt-mount-page-actions > button {
+    min-height: 44px;
+  }
   .wt-mount-heading p {
     display: none;
   }
@@ -4448,6 +4535,7 @@
 /* My workbench dashboard. Higher specificity preserves these rules after lazy page CSS. */
 @media (max-width: 800px) {
   .workbench-content .wt-home {
+    --wt-home-glass-blur: 8px;
     padding: 16px 12px 24px;
   }
   .workbench-content .wt-home-heading {
@@ -4476,60 +4564,71 @@
     display: inline-flex;
     align-items: center;
   }
-}
-
-@media (max-width: 800px) {
-  .calculator.wt-recent-details-modal { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
-  .wt-recent-details-modal > .calc-header { padding: 16px; gap: 12px; }
-  .wt-recent-details-modal > .calc-header h2 { font-size: 17px; }
-  .wt-recent-details-body { padding: 16px; }
-  .wt-recent-details-footer { padding: 8px 16px; flex-wrap: wrap; gap: 4px 12px; }
-  .wt-recent-details-footer a { margin-left: auto; }
-  .wt-recent-loading-scoreboard { gap: 8px; }
+  .workbench-content .wt-home-watch-pagination button {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 /* Red action surfaces inherit desktop density; touch layouts retain their target size. */
 @media (max-width: 800px), (max-width: 1100px) and (pointer: coarse) {
-  :root :is(
-    .wt-game-red-button,
-    .wt-game-button.is-primary,
-    .wt-game-button.is-battle,
-    .quiet-button.calc-open,
-    .wt-mount-page button.primary-button,
-    .wt-heybox-content .wt-heybox-primary,
-    .wt-avatar-picker .wt-avatar-save,
-    .wt-vehicle-record-actions button,
-    .wt-vehicle-share-actions .wt-vehicle-share-primary,
-    .wt-loading-retry
-  ) {
+  :root
+    :is(
+      .wt-game-red-button,
+      .wt-game-button.is-primary,
+      .wt-game-button.is-battle,
+      .quiet-button.calc-open,
+      .wt-mount-page button.primary-button,
+      .wt-heybox-content .wt-heybox-primary,
+      .wt-avatar-picker .wt-avatar-save,
+      .wt-vehicle-record-actions button,
+      .wt-vehicle-share-actions .wt-vehicle-share-primary,
+      .wt-loading-retry
+    ) {
     min-height: 44px;
   }
 }
 
 /* Compact player BR details and valuation rankings. */
-@media(max-width:800px) {
-  .wt-analysis-toolbar { gap:10px; }
-  .wt-analysis-toolbar h2 { flex-basis:100%; }
-  .wt-heat-table th:first-child { min-width:72px; }
-  .calculator.wt-analysis-vehicles-dialog { width:calc(100vw - 20px); max-height:calc(100dvh - 24px); }
-  .calculator.wt-analysis-vehicles-dialog>.calc-header { padding:12px 16px; }
-  .wt-analysis-dialog-body { padding:0 16px 16px; }
-  .wt-analysis-totals { gap:12px; padding-block:14px; }
-  .wt-analysis-totals dd { font-size:18px; }
-  .wt-analysis-row { grid-template-columns:minmax(0,1fr); gap:6px; padding-block:16px; }
-  .wt-analysis-row-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 18px; }
-  .wt-analysis-pages button { min-height:44px; }
-}
-
-@media(max-width:800px) {
-  .wt-valuation-board-dialog>.wt-valuation-board-content { padding:16px; }
-  .wt-valuation-dialog [id$="-leaderboard-panel"] { padding:0 16px 16px; }
-  .wt-valuation-rank-heading { display:none; }
-  .wt-valuation-rank-list>li { grid-template-columns:28px minmax(0,1fr) auto; gap:8px 12px; }
-  .wt-valuation-rank-player { grid-column:2; }
-  .wt-valuation-rank-score { grid-column:3; font-size:15px; }
-  .wt-valuation-rank-list>li>button { grid-column:3; justify-self:end; min-height:44px; }
-  .wt-valuation-rank-inventory { gap:4px 10px; }
+@media (max-width: 800px) {
+  .wt-analysis-toolbar {
+    gap: 10px;
+  }
+  .wt-analysis-toolbar h2 {
+    flex-basis: 100%;
+  }
+  .wt-heat-table th:first-child {
+    min-width: 72px;
+  }
+  .calculator.wt-analysis-vehicles-dialog {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 24px);
+  }
+  .calculator.wt-analysis-vehicles-dialog > .calc-header {
+    padding: 12px 16px;
+  }
+  .wt-analysis-dialog-body {
+    padding: 0 16px 16px;
+  }
+  .wt-analysis-totals {
+    gap: 12px;
+    padding-block: 14px;
+  }
+  .wt-analysis-totals dd {
+    font-size: 18px;
+  }
+  .wt-analysis-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-block: 16px;
+  }
+  .wt-analysis-row-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 18px;
+  }
+  .wt-analysis-pages button {
+    min-height: 44px;
+  }
 }
 
 @media (max-width: 800px) {
@@ -4567,5 +4666,169 @@
   }
   .wt-tree-garage-sync > button {
     min-height: 44px;
+  }
+}
+
+/* CAS training reuses the shared workspace; keep mobile rules above lazy page CSS. */
+@media (max-width: 800px), (max-width: 1100px) and (pointer: coarse) {
+  .workbench-content .wt-ai-map-entry {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .workbench-content .wt-ai-map-open {
+    align-self: flex-start;
+  }
+  .workbench-content .wt-cas-instructions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .workbench-content .wt-cas-aircraft-heading {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .workbench-content .wt-cas-country {
+    width: 100%;
+  }
+  .workbench-content .wt-cas-country select {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+  }
+  .workbench-content .wt-cas-country .wt-select {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+  }
+  .workbench-content .wt-cas-aircraft {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .workbench-content .wt-cas-aircraft-br {
+    gap: 3px;
+  }
+  .workbench-content .wt-cas-url {
+    font-size: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .workbench-content .wt-cas-difficulties {
+    gap: 6px;
+  }
+  .workbench-content .wt-cas-difficulty {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 10px;
+    gap: 7px;
+  }
+  .workbench-content .wt-cas-forces {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .workbench-content .wt-cas-actions > .wt-game-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 800px) {
+  .wt-valuation-board-dialog > .wt-valuation-board-content {
+    padding: 16px;
+  }
+  .wt-valuation-dialog [id$="-leaderboard-panel"] {
+    padding: 0 16px 16px;
+  }
+  .wt-valuation-rank-heading {
+    display: none;
+  }
+  .wt-valuation-rank-list > li {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+  .wt-valuation-rank-player {
+    grid-column: 2;
+  }
+  .wt-valuation-rank-score {
+    grid-column: 3;
+    font-size: 15px;
+  }
+  .wt-valuation-rank-list > li > button {
+    grid-column: 3;
+    justify-self: end;
+    min-height: 44px;
+  }
+  .wt-valuation-rank-inventory {
+    gap: 4px 10px;
+  }
+}
+
+@media (max-width: 800px) {
+  .ground-related > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ground-related a {
+    font-size: 13px;
+  }
+  .ground-related a span {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Compact CAS sortie workspace. */
+@media (max-width: 1000px) {
+  .workbench-content .wt-cas-config-toolbar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .workbench-content .wt-cas-config-search {
+    grid-column: 1 / -1;
+  }
+  .workbench-content .wt-cas-config-workspace {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+@media (max-width: 800px) {
+  .workbench-content .wt-cas-config-page {
+    height: auto;
+    padding: 16px;
+  }
+  .workbench-content .wt-cas-config-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workbench-content .wt-cas-config-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+  .workbench-content .wt-cas-owned-grid {
+    max-height: 50vh;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  .workbench-content .wt-cas-mission-pane {
+    border-left: 0;
+    padding-left: 0;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 800px), (max-width: 1100px) and (pointer: coarse) {
+  .wt-record-query:has(.wt-record-battles-entry) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wt-record-query:has(.wt-record-battles-entry) input {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .wt-record-query:has(.wt-record-battles-entry) .wt-record-query-submit {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .wt-record-query .wt-record-battles-entry {
+    grid-column: 2;
+    grid-row: 2;
+    padding-inline: 10px;
+  }
+  .wt-record-query:has(.wt-record-battles-entry) .wt-record-back {
+    grid-column: 1/-1;
+    grid-row: 3;
+    justify-self: start;
+    margin: 0;
   }
 }

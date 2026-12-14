@@ -1,17 +1,17 @@
+import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
-import { t, getLocale } from "./i18n/core";
 import type { CSSProperties } from "react";
 import type { WikiLoadouts, WikiLoadoutOption } from "./models";
 import type { Mount } from "./loadouts";
-import { optionKey, stationLoadoutOptions } from "./loadouts";
-import { loadoutWeaponName } from "./intl-loadout-presentation";
+import { optionKey, stationLoadoutOptions, loadoutRevision } from "./loadouts";
+import { loadoutWeaponName } from "./loadout-presentation";
 import { GameTip } from "./components/GameTip";
 import { GameIcon } from "./components/GameIcon";
 import { LoadoutWeaponDetails } from "./LoadoutWeaponDetails";
 const regions = [
-  { side: "left", label: "左翼" },
-  { side: "center", label: "机身" },
-  { side: "right", label: "右翼" },
+  { side: "left", label: t("左翼") },
+  { side: "center", label: t("机身") },
+  { side: "right", label: t("右翼") },
 ] as const;
 export function LoadoutStationBoard({
   data,
@@ -26,7 +26,7 @@ export function LoadoutStationBoard({
   conflicts: Set<string>;
   onChoose: (station: string) => void;
 }) {
-  useLocale();
+ useLocale();
   const choice = (id: string): WikiLoadoutOption | undefined => {
     const mount = mounts.find((item) => item.station === id);
     return mount
@@ -69,16 +69,14 @@ export function LoadoutStationBoard({
                 className="wt-mount-point-select"
                 disabled={!available && !hasMount}
                 onClick={() => onChoose(point.id)}
-                aria-label={t("为挂点 {0} 选择或更换挂载", [point.label])}
-              >
-                {t("挂点")}
-                {point.label}
+                aria-label={`为挂点 ${point.label} 选择或更换挂载`}
+              >{t("挂点")}{point.label}
               </button>
               {mounted ? (
                 <GameTip
                   className="wt-mount-point-icon"
-                  label={t("挂点 {0} \u00B7 {1}", [point.label, loadoutWeaponName(mounted.name)])}
-                  triggerLabel={t("查看挂点 {0} 的完整挂载信息", [point.label])}
+                  label={`挂点 ${point.label} · ${loadoutWeaponName(mounted.name)}`}
+                  triggerLabel={`查看挂点 ${point.label} 的完整挂载信息`}
                   icon={
                     mounted.imageUrl ? (
                       <img src={mounted.imageUrl} alt="" width={44} height={36} />
@@ -98,19 +96,20 @@ export function LoadoutStationBoard({
                     ·{" "}
                     {mounted.weightKg === null
                       ? t("挂载重量未知")
-                      : t("{0} 千克", [mounted.weightKg.toLocaleString(getLocale())])}
+                      : `${mounted.weightKg.toLocaleString()} 千克`}
                   </p>
-                  <LoadoutWeaponDetails option={mounted} />
+                  <LoadoutWeaponDetails
+                    option={mounted}
+                    vehicleId={data.vehicleId}
+                    sourceHash={loadoutRevision(data)}
+                  />
                 </GameTip>
               ) : (
                 <button
                   className="wt-mount-point-empty"
                   disabled={!available && !hasMount}
                   onClick={() => onChoose(point.id)}
-                  aria-label={t("{0}挂点 {1} 的挂载", [
-                    available ? t("选择") : t("查看"),
-                    point.label,
-                  ])}
+                  aria-label={`${available ? t("选择") : t("查看")}挂点 ${point.label} 的挂载`}
                 >
                   {hasMount ? "!" : available ? "＋" : "—"}
                 </button>
@@ -123,7 +122,7 @@ export function LoadoutStationBoard({
       <div className="wt-mount-regions" aria-label={t("按翼侧查看挂载")}>
         {regions.map((region) => (
           <section key={region.side} className="wt-mount-region">
-            <h4>{t(region.label)}</h4>
+            <h4>{region.label}</h4>
             <ul>
               {data.hardpoints
                 .filter((point) => point.side === region.side)
@@ -135,10 +134,7 @@ export function LoadoutStationBoard({
                   return (
                     <li key={point.id}>
                       <button disabled={!available && !present} onClick={() => onChoose(point.id)}>
-                        <span>
-                          {t("挂点")}
-                          {point.label}
-                        </span>
+                        <span>{t("挂点")}{point.label}</span>
                         <strong>
                           {mounted
                             ? `${loadoutWeaponName(mounted.name.normalize("NFKC").replace(/^\d+\s*×\s*/, ""))} × ${count ?? t("未知")}`
@@ -160,18 +156,12 @@ export function LoadoutStationBoard({
         ))}
       </div>
       {!!unknown.length && (
-        <p className="wt-mount-note">
-          {t("来源未标明翼侧：")}
-          {unknown
-            .map((point) =>
-              t("挂点 {0}{1}", [
-                point.label,
-                choice(point.id) ? " · " + loadoutWeaponName(choice(point.id)!.name) : "",
-              ]),
+        <p className="wt-mount-note">{t("来源未标明翼侧：")}{unknown
+            .map(
+              (point) =>
+                `挂点 ${point.label}${choice(point.id) ? " · " + loadoutWeaponName(choice(point.id)!.name) : ""}`,
             )
-            .join("；")}
-          {t("。不将这些挂点归入机身或任一侧翼。")}
-        </p>
+            .join("；")}{t("。不将这些挂点归入机身或任一侧翼。")}</p>
       )}
     </>
   );

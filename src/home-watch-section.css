@@ -5,6 +5,23 @@
   gap: 8px;
   max-width: 100%;
 }
+.wt-home-watch-section .wt-home-watch-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 228px), 1fr));
+  max-width: 716px;
+  gap: 12px 16px;
+  padding-top: 12px;
+  margin-bottom: 12px;
+}
+.wt-home-watch-section .wt-home-watch-pagination {
+  margin-top: auto;
+  padding-top: 10px;
+}
+@media (min-width: 1280px) {
+  .wt-home-watch-section .wt-home-watch-list {
+    grid-template-rows: repeat(3, minmax(101px, auto));
+  }
+}
 .wt-home-watch-section .wt-home-watch-sale {
   align-self: flex-start;
   border: 1px solid color-mix(in srgb, var(--wt-gold) 45%, transparent);
@@ -30,15 +47,29 @@
   font-variant-numeric: tabular-nums;
 }
 .wt-home-watch-pagination button {
-  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--wt-gold);
+  font-size: 24px;
+  line-height: 1;
 }
 
 .wt-home-watch-entry > .wt-game-card:has(> .wt-game-pack-price) {
   margin-bottom: 25px;
 }
-.wt-home-watch-totals { padding-top: 16px; }
-.wt-home-watch-totals dl { display: flex; flex-wrap: wrap; gap: 32px; margin: 0; }
+.wt-home-watch-totals { padding-top: 12px; }
+.wt-home-watch-totals dl { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; }
+.wt-home-watch-totals dl > div { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 2px 8px; }
 .wt-home-watch-totals dt { font-size: 12px; color: var(--wt-muted); }
-.wt-home-watch-totals dd { margin: 6px 0 0; font-size: 20px; color: var(--wt-gold); font-variant-numeric: tabular-nums; }
+.wt-home-watch-totals dd { margin: 0; font-size: 18px; color: var(--wt-gold); font-variant-numeric: tabular-nums; }
+.wt-home-watch-totals small { grid-column: 1 / -1; }
 .wt-home-watch-totals small, .wt-home-watch-totals p { font-size: 12px; color: var(--wt-muted); line-height: 1.6; }
-.wt-home-watch-totals p { margin: 10px 0 0; }
+.wt-home-watch-totals p { margin: 6px 0 0; }

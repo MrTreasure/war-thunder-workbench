@@ -1,0 +1,851 @@
+{
+  "schema": 1,
+  "description": "Minimal client excerpts for 3BM60 parameter compilation and exact-node inheritance; not a complete vehicle or damage configuration.",
+  "archive": {
+    "sha256": "0ed24a1c1d0b0dd3dfb57aeb8aa4f2cf19430e9305cd6db6ccdb00e8e59d376a",
+    "bytes": 19909962,
+    "sha1": "adc8be8f60d9fdc53d457d82bddda4211aa07d7e",
+    "version": "2.61.0.33",
+    "manifestSha256": "bbe01a66185ee13e6a60755519f63851e2d458ebe196f32e605a057da27591df"
+  },
+  "sources": {
+    "weapon": {
+      "path": "gamedata/weapons/groundmodels_weapons/125mm_2a46_m5_t_90m_user_cannon.blk",
+      "decodedSha256": "b2dbbfb79a599cf1c1fe9b05f46e154bb365aa3c6b52c5141d8bcf12812f5c20",
+      "decodedBytes": 106552,
+      "hashEncoding": "JSON.stringify(decoded-native-json)"
+    },
+    "damage": {
+      "path": "config/damagemodel.blk",
+      "decodedSha256": "1f310db84166d269f278ed11e72cddb275817ad666404cd627bd969441a7f690",
+      "decodedBytes": 130644,
+      "hashEncoding": "JSON.stringify(decoded-native-json)"
+    },
+    "unit": {
+      "path": "gamedata/units/tankmodels/sw_leopard_2a6nl.blk",
+      "decodedSha256": "ceaf51c6954c0cc2a61a4d5ea7b72dc73ad5fa9664cdb69719951f995f637476",
+      "decodedBytes": 68926,
+      "hashEncoding": "JSON.stringify(decoded-native-json)"
+    },
+    "types": {
+      "path": "gamedata/damage_model/damage_types.blk",
+      "decodedSha256": "7d6b3a63e2876bca741d86c868201cf24200c9e2f206c05d2e60ffdb3374bf0e",
+      "decodedBytes": 481,
+      "hashEncoding": "JSON.stringify(decoded-native-json)"
+    }
+  },
+  "excerpts": [
+    {
+      "sourceId": "weapon",
+      "sourcePath": [
+        "125mm_ussr_3BM42_APDS_FS",
+        "bullet",
+        "bulletName"
+      ],
+      "targetPath": [
+        "bullet",
+        "bulletName"
+      ],
+      "sha256": "7d2aca0bf8b57577f0a529279a74efe78a16d695dee16fc99c6ff613f4c68429",
+      "value": "125mm_3bm60"
+    },
+    {
+      "sourceId": "weapon",
+      "sourcePath": [
+        "125mm_ussr_3BM42_APDS_FS",
+        "bullet",
+        "bulletType"
+      ],
+      "targetPath": [
+        "bullet",
+        "bulletType"
+      ],
+      "sha256": "b0851a4e2851d9ce4745de0141c6b76a20f8975375af99098175faf7ad80cc0d",
+      "value": "apds_fs_long_l30_tank"
+    },
+    {
+      "sourceId": "weapon",
+      "sourcePath": [
+        "125mm_ussr_3BM42_APDS_FS",
+        "bullet",
+        "secondaryShattersPreset"
+      ],
+      "targetPath": [
+        "bullet",
+        "secondaryShattersPreset"
+      ],
+      "sha256": "a36ac2b8e40a75d182581c7e84edc9eae323a6ff2baacb8df9e8fcf198dc5b13",
+      "value": "apds_fs_long"
+    },
+    {
+      "sourceId": "weapon",
+      "sourcePath": [
+        "125mm_ussr_3BM42_APDS_FS",
+        "bullet",
+        "caliber"
+      ],
+      "targetPath": [
+        "bullet",
+        "caliber"
+      ],
+      "sha256": "52c003e77e74cbacd60930b997433027175ca60b20b7fbb4ec6073b2c4932bb9",
+      "value": 0.125
+    },
+    {
+      "sourceId": "weapon",
+      "sourcePath": [
+        "125mm_ussr_3BM42_APDS_FS",
+        "bullet",
+        "damageCaliber"
+      ],
+      "targetPath": [
+        "bullet",
+        "damageCaliber"
+      ],
+      "sha256": "e2fcd50eca32c22ceb5f0762e22c8e11efc1505b3df1feae6ef227526df9232a",
+      "value": 0.02199999988079071
+    },
+    {
+      "sourceId": "weapon",
+      "sourcePath": [
+        "125mm_ussr_3BM42_APDS_FS",
+        "bullet",
+        "ballisticCaliber"
+      ],
+      "targetPath": [
+        "bullet",
+        "ballisticCaliber"
+      ],
+      "sha256": "e2fcd50eca32c22ceb5f0762e22c8e11efc1505b3df1feae6ef227526df9232a",
+      "value": 0.02199999988079071
+    },
+    {
+      "sourceId": "weapon",
+      "sourcePath": [
+        "125mm_ussr_3BM42_APDS_FS",
+        "bullet",
+        "mass"
+      ],
+      "targetPath": [
+        "bullet",
+        "mass"
+      ],
+      "sha256": "b03522b07ec39a989c346986d6e11a15d4f8c2b2537ad93d1558dbcbd9accf04",
+      "value": 5.119999885559082
+    },
+    {
+      "sourceId": "weapon",
+      "sourcePath": [
+        "125mm_ussr_3BM42_APDS_FS",
+        "bullet",
+        "speed"
+      ],
+      "targetPath": [
+        "bullet",
+        "speed"
+      ],
+      "sha256": "fe35907591696b6a53ef1010575751a6ff02c810b26a6738e718fbfab4af0e55",
+      "value": 1660
+    },
+    {
+      "sourceId": "weapon",
+      "sourcePath": [
+        "125mm_ussr_3BM42_APDS_FS",
+        "bullet",
+        "damage"
+      ],
+      "targetPath": [
+        "bullet",
+        "damage"
+      ],
+      "sha256": "c5171d1e8fbc43e49b53bcb1de0c74c285c2cbc39d3c3a4885f419203e30bae9",
+      "value": {
+        "kinetic": {
+          "lanzOdermattMaterial": "tungsten",
+          "lanzOdermattWorkingLength": 640,
+          "lanzOdermattDensity": 17500
+        }
+      }
+    },
+    {
+      "sourceId": "damage",
+      "sourcePath": [
+        "kineticEnergyToDamage"
+      ],
+      "targetPath": [
+        "damageModel",
+        "kineticEnergyToDamage"
+      ],
+      "sha256": "98940067f23a8fefa63bc6a566202c9579ba43350d9ae31d1b74ec42978a4f06",
+      "value": {
+        "p0": [
+          100,
+          2
+        ],
+        "p1": [
+          2000,
+          2.799999952316284
+        ],
+        "p2": [
+          3000,
+          5
+        ],
+        "p3": [
+          15000,
+          10
+        ],
+        "p4": [
+          30000,
+          15
+        ],
+        "p5": [
+          60000,
+          25
+        ],
+        "p6": [
+          80000,
+          40
+        ],
+        "p7": [
+          110000,
+          60
+        ],
+        "p8": [
+          300000,
+          70
+        ],
+        "p9": [
+          400000,
+          75
+        ],
+        "p10": [
+          500000,
+          80
+        ],
+        "p11": [
+          650000,
+          110
+        ],
+        "p12": [
+          1100000,
+          150
+        ],
+        "p13": [
+          1300000,
+          200
+        ],
+        "p14": [
+          1800000,
+          230
+        ],
+        "p15": [
+          2200000,
+          240
+        ],
+        "p16": [
+          3000000,
+          300
+        ],
+        "p17": [
+          4000000,
+          320
+        ],
+        "p18": [
+          5000000,
+          350
+        ],
+        "p19": [
+          8000000,
+          370
+        ],
+        "p20": [
+          10000000,
+          750
+        ],
+        "p21": [
+          12000000,
+          900
+        ],
+        "p22": [
+          15000000,
+          3000
+        ],
+        "p23": [
+          20000000,
+          4000
+        ],
+        "p24": [
+          30000000,
+          5000
+        ],
+        "p25": [
+          50000000,
+          6500
+        ],
+        "p26": [
+          100000000,
+          8000
+        ],
+        "p27": [
+          150000000,
+          11000
+        ],
+        "p28": [
+          200000000,
+          15000
+        ],
+        "p29": [
+          250000000,
+          18500
+        ],
+        "p30": [
+          300000000,
+          20000
+        ],
+        "p31": [
+          500000000,
+          40000
+        ]
+      }
+    },
+    {
+      "sourceId": "damage",
+      "sourcePath": [
+        "subcaliberDamageMass"
+      ],
+      "targetPath": [
+        "damageModel",
+        "subcaliberDamageMass"
+      ],
+      "sha256": "cd26cc1df67b60acccdf940496505eda63000ca741dcae7c98816263eb3e9c6e",
+      "value": {
+        "p0": [
+          0,
+          0.25
+        ],
+        "p1": [
+          0.15000000596046448,
+          0.4000000059604645
+        ],
+        "p2": [
+          0.30000001192092896,
+          0.5
+        ],
+        "p3": [
+          0.4000000059604645,
+          0.75
+        ]
+      }
+    },
+    {
+      "sourceId": "damage",
+      "sourcePath": [
+        "minSecondaryShatterAngleFromArmor"
+      ],
+      "targetPath": [
+        "damageModel",
+        "minSecondaryShatterAngleFromArmor"
+      ],
+      "sha256": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+      "value": 15
+    },
+    {
+      "sourceId": "damage",
+      "sourcePath": [
+        "defaultKineticDamageProps"
+      ],
+      "targetPath": [
+        "damageModel",
+        "defaultKineticDamageProps"
+      ],
+      "sha256": "e0b721625ed7f116fbbfdffc73c4cff97d01e935ef440c6d340312f885077c7c",
+      "value": {
+        "damageType": "generic"
+      }
+    },
+    {
+      "sourceId": "damage",
+      "sourcePath": [
+        "defaultSecondaryShatterDamageProps"
+      ],
+      "targetPath": [
+        "damageModel",
+        "defaultSecondaryShatterDamageProps"
+      ],
+      "sha256": "272aeb5a1e12fa1b66a4c84ae7a184bf39a28d4607646e8f734b4cba89137ded",
+      "value": {
+        "damageType": "secondaryShatter"
+      }
+    },
+    {
+      "sourceId": "damage",
+      "sourcePath": [
+        "secondaryShatters",
+        "apds_fs_long"
+      ],
+      "targetPath": [
+        "damageModel",
+        "secondaryShatters",
+        "apds_fs_long"
+      ],
+      "sha256": "c9248c40a4635c6aa5c093757828110098325d9d2efc8c42c167c8909de991d8",
+      "value": {
+        "residualArmorPenetrationToShatterCountMult": [
+          50,
+          400,
+          0.6000000238418579,
+          1.5
+        ],
+        "residualArmorPenetrationToShatterPenetrationMult": [
+          50,
+          400,
+          0.699999988079071,
+          1.2000000476837158
+        ],
+        "residualArmorPenetrationToShatterDamageMult": [
+          50,
+          400,
+          0.8500000238418579,
+          2.5
+        ],
+        "caliberToArmorToShatterCountMult": [
+          0.5,
+          1,
+          0.8999999761581421,
+          1
+        ],
+        "section0": {
+          "angles": [
+            0,
+            5
+          ],
+          "shatter": {
+            "distance": 6,
+            "size": 0.029999999329447746,
+            "count": 10,
+            "penetration": [
+              17,
+              10
+            ],
+            "damage": [
+              30,
+              25
+            ],
+            "onHitChanceMultFire": 3.200000047683716
+          }
+        },
+        "section1": {
+          "angles": [
+            7.5,
+            14.5
+          ],
+          "shatter": {
+            "distance": 4,
+            "size": 0.014999999664723873,
+            "count": 45,
+            "penetration": [
+              10,
+              8
+            ],
+            "damage": [
+              20,
+              15
+            ],
+            "onHitChanceMultFire": 1
+          }
+        },
+        "section2": {
+          "angles": [
+            5,
+            50
+          ],
+          "shatter": {
+            "size": 0.009999999776482582,
+            "distance": 3,
+            "count": 50,
+            "penetration": [
+              4,
+              3
+            ],
+            "damage": [
+              14,
+              12
+            ],
+            "onHitChanceMultFire": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceId": "damage",
+      "sourcePath": [
+        "secondaryShatters",
+        "ap_large_caliber",
+        "shellMassToShatterCount"
+      ],
+      "targetPath": [
+        "damageModel",
+        "secondaryShatters",
+        "ap_large_caliber",
+        "shellMassToShatterCount"
+      ],
+      "sha256": "cf7df68640810dabdd6a783e67e3bfa951335f2115bcc1eb9b57257a6321179b",
+      "value": [
+        1,
+        40,
+        10,
+        100
+      ]
+    },
+    {
+      "sourceId": "damage",
+      "sourcePath": [
+        "secondaryShatters",
+        "ap_large_caliber",
+        "section_shellShatters0"
+      ],
+      "targetPath": [
+        "damageModel",
+        "secondaryShatters",
+        "ap_large_caliber",
+        "section_shellShatters0"
+      ],
+      "sha256": "5c53c45c5d2d08ab8cb2179222d0dd2852c6370b28d58b798a7b2df2c673c1b0",
+      "value": {
+        "angles": [
+          0,
+          10
+        ],
+        "shatter": {
+          "shellShatter": true,
+          "distance": 6,
+          "size": 0.07999999821186066,
+          "countPortion": 0.10000000149011612,
+          "penetration": [
+            18,
+            15
+          ],
+          "damage": [
+            45,
+            40
+          ],
+          "onHitChanceMultFire": 3
+        }
+      }
+    },
+    {
+      "sourceId": "types",
+      "sourcePath": [
+        "generic"
+      ],
+      "targetPath": [
+        "damageTypes",
+        "generic"
+      ],
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "value": {}
+    },
+    {
+      "sourceId": "types",
+      "sourcePath": [
+        "genericLongRod"
+      ],
+      "targetPath": [
+        "damageTypes",
+        "genericLongRod"
+      ],
+      "sha256": "072ee0961344401a03eeca22d0fd49d1e7af56f3af55c154cacd0cef6cd2a04b",
+      "value": {
+        "inherit": "generic"
+      }
+    },
+    {
+      "sourceId": "types",
+      "sourcePath": [
+        "secondaryShatter"
+      ],
+      "targetPath": [
+        "damageTypes",
+        "secondaryShatter"
+      ],
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "value": {}
+    },
+    {
+      "sourceId": "types",
+      "sourcePath": [
+        "fire"
+      ],
+      "targetPath": [
+        "damageTypes",
+        "fire"
+      ],
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "value": {}
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "DamageParts",
+        "hp"
+      ],
+      "targetPath": [
+        "unit",
+        "DamageParts",
+        "hp"
+      ],
+      "sha256": "39e5b4830d4d9c14db7368a95b65d5463ea3d09520373723430c03a5a453b5df",
+      "value": 10000
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "DamageParts",
+        "crew",
+        "hp"
+      ],
+      "targetPath": [
+        "unit",
+        "DamageParts",
+        "crew",
+        "hp"
+      ],
+      "sha256": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103",
+      "value": 40
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "DamageParts",
+        "crew",
+        "driver_dm"
+      ],
+      "targetPath": [
+        "unit",
+        "DamageParts",
+        "crew",
+        "driver_dm"
+      ],
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "value": {}
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "DamageParts",
+        "ammo",
+        "hp"
+      ],
+      "targetPath": [
+        "unit",
+        "DamageParts",
+        "ammo",
+        "hp"
+      ],
+      "sha256": "983bd614bb5afece5ab3b6023f71147cd7b6bc2314f9d27af7422541c6558389",
+      "value": 300
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "DamageParts",
+        "ammo",
+        "ammo_turret_01_dm"
+      ],
+      "targetPath": [
+        "unit",
+        "DamageParts",
+        "ammo",
+        "ammo_turret_01_dm"
+      ],
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "value": {}
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "DamageParts",
+        "ammo",
+        "ammo_body_01_dm"
+      ],
+      "targetPath": [
+        "unit",
+        "DamageParts",
+        "ammo",
+        "ammo_body_01_dm"
+      ],
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "value": {}
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "DamageEffects",
+        "part",
+        0,
+        "name",
+        1
+      ],
+      "targetPath": [
+        "unit",
+        "DamageEffects",
+        "part",
+        0,
+        "name",
+        0
+      ],
+      "sha256": "69f9baffd1dc004437aa3ed53df9fd9a78ae1d455d49c8b5e0cf5282174e049d",
+      "value": "ammo_body_01_dm"
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "DamageEffects",
+        "part",
+        0,
+        "name",
+        120
+      ],
+      "targetPath": [
+        "unit",
+        "DamageEffects",
+        "part",
+        0,
+        "name",
+        1
+      ],
+      "sha256": "b8236a8848b6dd5dcfd7b2c5595f986ea473f1fa200b768b87d516afd88a5efb",
+      "value": "ammo_turret_01_dm"
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "DamageEffects",
+        "part",
+        0,
+        "onHit",
+        9
+      ],
+      "targetPath": [
+        "unit",
+        "DamageEffects",
+        "part",
+        0,
+        "onHit",
+        0
+      ],
+      "sha256": "6d56e0c08193d509825da3782f8fb4f06b625e9d5a4e6921fe7b527bc744dd83",
+      "value": {
+        "damageType": "secondaryShatter",
+        "fire": 0.05000000074505806,
+        "damage": 50,
+        "fHitCritical": true
+      }
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "DamageEffects",
+        "part",
+        0,
+        "onKill",
+        2
+      ],
+      "targetPath": [
+        "unit",
+        "DamageEffects",
+        "part",
+        0,
+        "onKill",
+        0
+      ],
+      "sha256": "ae677bacb4e28a979b07ecf1c93fe6da3ab02d82820bcdbc373190f40dc0ffa1",
+      "value": {
+        "damageType": "secondaryShatter",
+        "expl": 0.4000000059604645,
+        "full_expl": 0.10000000149011612,
+        "fire": 0.5
+      }
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "ammoStowages",
+        "ammo1",
+        "fatalExplosion"
+      ],
+      "targetPath": [
+        "unit",
+        "ammoStowages",
+        "ammo1",
+        "fatalExplosion"
+      ],
+      "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "value": true
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "ammoStowages",
+        "ammo1",
+        "shells",
+        0,
+        "fatalExplosion"
+      ],
+      "targetPath": [
+        "unit",
+        "ammoStowages",
+        "ammo1",
+        "shells",
+        0,
+        "fatalExplosion"
+      ],
+      "sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "value": false
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "ammoStowages",
+        "ammo1",
+        "shells",
+        0,
+        "ammo_turret_01_dm"
+      ],
+      "targetPath": [
+        "unit",
+        "ammoStowages",
+        "ammo1",
+        "shells",
+        0,
+        "ammo_turret_01_dm"
+      ],
+      "sha256": "6aea6dfe6561984cdc5c54ead84d47d2cf29e48253ae282aef237404adad4661",
+      "value": {
+        "count": 1
+      }
+    },
+    {
+      "sourceId": "unit",
+      "sourcePath": [
+        "ammoStowages",
+        "ammo1",
+        "shells",
+        1,
+        "ammo_body_01_dm"
+      ],
+      "targetPath": [
+        "unit",
+        "ammoStowages",
+        "ammo1",
+        "shells",
+        1,
+        "ammo_body_01_dm"
+      ],
+      "sha256": "6aea6dfe6561984cdc5c54ead84d47d2cf29e48253ae282aef237404adad4661",
+      "value": {
+        "count": 1
+      }
+    }
+  ]
+}

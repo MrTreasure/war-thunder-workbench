@@ -1,5 +1,5 @@
+import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
-import { t, localize } from "./i18n/core";
 import { useAppUpdateGuard } from "./app-update-react";
 import { readPricePreferences } from "./sale-price-api";
 import { saleWatchKey } from "./sale-watch-storage";
@@ -30,30 +30,26 @@ import {
 import { mergeOwnedGarage, preferOwnedBinding } from "./owned-garage";
 import type { OwnedGarage } from "./player-rankings-api";
 import type { OwnedGarageSnapshot } from "./owned-garage";
+import { useGaijin } from "./GaijinContext";
+import { ownedVehicleSource } from "./owned-vehicle-source";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { Modal } from "./Modal";
+import { GameTabs } from "./components/GameTabs";
+import { ReplayLocalStorage } from "./components/ReplayLocalStorage";
 import { statsCountryLabel } from "./stats-country";
 import { collectGuestDefaults } from "./workspace-guest-defaults";
 import { refreshWorkspaceDocuments } from "./workspace-documents";
 import "./account-workspace.css";
+
 function documentLabel(key: string) {
   if (key === "wt-loadouts-v1") return t("模拟挂载方案");
   if (key === saleWatchKey) return t("折扣载具关注列表");
   if (key === "wt-workbench-cart-v1") return t("研发购物车");
   const [kind, part, country] = key.split(":");
-  if (kind === "wt-lineups-v1") return t("{0} · 出击队列", [localize(statsCountryLabel(part))]);
-  return t("{0} · {1}计划", [
-    localize(statsCountryLabel(country)),
-    localize(statsCategoryNames[part] || t("研发")),
-  ]);
+  if (kind === "wt-lineups-v1") return `${statsCountryLabel(part)} · 出击队列`;
+  return `${statsCountryLabel(country)} · ${statsCategoryNames[part] || t("研发")}计划`;
 }
-type Pending = Record<
-  string,
-  {
-    value: unknown;
-    revision: number;
-  }
->;
+type Pending = Record<string, { value: unknown; revision: number }>;
 type Snapshot = {
   ownerKey: string;
   version: string;
@@ -64,7 +60,7 @@ type Snapshot = {
 };
 const message = (e: unknown) => (e instanceof Error ? e.message : t("云端同步失败，请重试。"));
 export function AccountWorkspaceProvider({ children }: { children: ReactNode }) {
-  useLocale();
+ useLocale();
   const { user } = useWorkbenchAccount();
   const userId = user?.id || "";
   const store = useMemo(() => createWorkspaceStore(userId), [userId]);
@@ -72,7 +68,7 @@ export function AccountWorkspaceProvider({ children }: { children: ReactNode }) 
   return (
     <WorkspaceContext.Provider value={workspace}>
       <AccountWorkspace key={userId || "guest"} userId={userId} publish={store.publish} />
-      {localize(children)}
+      {children}
     </WorkspaceContext.Provider>
   );
 }
@@ -84,7 +80,6 @@ const AccountWorkspace = memo(function AccountWorkspace({
   userId: string;
   publish: (workspace: Workspace) => void;
 }) {
-  useLocale();
   const [tabId, setTabId] = useState(() => {
     try {
       const key = "wt-account-workspace-tab-v1";
@@ -111,13 +106,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
                 workspaceKey(k) &&
                 v &&
                 typeof v === "object" &&
-                Number.isSafeInteger(
-                  (
-                    v as {
-                      revision: unknown;
-                    }
-                  ).revision,
-                ),
+                Number.isSafeInteger((v as { revision: unknown }).revision),
             ),
           ) as Pending)
         : {};
@@ -129,12 +118,13 @@ const AccountWorkspace = memo(function AccountWorkspace({
   const [error, setError] = useState("");
   const [cacheWarning, setCacheWarning] = useState("");
   const [open, setOpen] = useState(false);
+  const [dataTab, setDataTab] = useState<"cloud" | "local">("cloud");
   const [agreed, setAgreed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sending, setSending] = useState(false);
   const [conflict, setConflict] = useState<{ key: string; remote: WorkspaceDocument } | null>(null);
   useAppUpdateGuard(
-    "账号数据正在同步或等待处理",
+    t("账号数据正在同步或等待处理"),
     !!userId && (Object.keys(pending).length > 0 || sending || !!conflict),
   );
   const [importKeys, setImportKeys] = useState<string[]>([]);
@@ -149,9 +139,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
       try {
         localStorage.setItem(pendingKey, JSON.stringify(next));
       } catch {
-        setCacheWarning(
-          t("浏览器无法暂存待同步内容。请保持页面打开并连接网络；离线时请先导出备份。"),
-        );
+        setCacheWarning(t("浏览器无法暂存待同步内容。请保持页面打开并连接网络；离线时请先导出备份。"));
       }
       current.current.pending = next;
       setPending(next);
@@ -265,8 +253,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
       undefined,
       controller.current.signal,
     );
-    if (data.ownerKey !== "user:" + userId)
-      throw Error(t("登录账号已变化，已停止读取旧账号数据。"));
+    if (data.ownerKey !== "user:" + userId) throw Error(t("登录账号已变化，已停止读取旧账号数据。"));
     if (!controller.current.signal.aborted) {
       data.binding = preferOwnedBinding(data.binding, current.current.snapshot?.binding || null);
       data.documents = refreshWorkspaceDocuments(
@@ -361,9 +348,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
           try {
             localStorage.setItem(pendingKey, JSON.stringify(next));
           } catch {
-            setCacheWarning(
-              t("浏览器无法暂存待同步内容。请保持页面打开并连接网络，或先导出备份。"),
-            );
+            setCacheWarning(t("浏览器无法暂存待同步内容。请保持页面打开并连接网络，或先导出备份。"));
           }
           current.current.pending = next;
           setPending(next);
@@ -446,10 +431,11 @@ const AccountWorkspace = memo(function AccountWorkspace({
       setBusy(false);
     }
   }
-  const boundVehicles = snapshot?.binding?.vehicles;
+  const { status: gaijinStatus, profile: gaijinProfile } = useGaijin();
+  const binding = snapshot?.binding;
   const ownedVehicleIds = useMemo(
-    () => new Set((boundVehicles || []).map((v) => v.id)),
-    [boundVehicles],
+    () => ownedVehicleSource(!!userId, binding, gaijinStatus, gaijinProfile),
+    [userId, binding, gaijinStatus, gaijinProfile],
   );
   const documents = useMemo(() => {
     const merged: Record<string, WorkspaceDocument> = Object.fromEntries(
@@ -517,7 +503,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
       reload: load,
       refreshOwnedGarage,
       syncOwnedGarage,
-      open: () => setOpen(true),
+      open: () => { setDataTab("cloud"); setOpen(true); },
     });
   }, [
     userId,
@@ -534,192 +520,144 @@ const AccountWorkspace = memo(function AccountWorkspace({
   ]);
   return (
     <>
-      {localize(
-        open && userId && (
-          <Modal
-            title={t("云端数据")}
-            subtitle={localize(error ? t("同步需要处理") : undefined)}
-            close={() => setOpen(false)}
-            className="wt-account-dialog"
-          >
-            <div className="wt-account-form">
-              {localize(
-                !snapshot ? (
-                  <button onClick={() => void run(load)}>{t("重新读取云端")}</button>
-                ) : !snapshot.consented ? (
-                  <>
-                    <h3>{t("用户协议与数据说明")}</h3>
-                    <p>{localize(snapshot.notice)}</p>
-                    <a
-                      href="https://api.mrtreasure.cc/wt-stats/v1/auth/terms"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {t("阅读用户协议与数据说明 ·")}
-                      {localize(" ")}
-                      {localize(snapshot.version)}
-                    </a>
-                    <label className="wt-agreement-check">
-                      <input
-                        type="checkbox"
-                        checked={agreed}
-                        onChange={(e) => setAgreed(e.target.checked)}
-                      />
-                      {t("我已阅读并同意，启用账号云端功能")}
-                    </label>
+      {open && userId && (
+        <Modal
+          title="云端与本机数据"
+          subtitle={dataTab === "cloud" && error ? t("同步需要处理") : undefined}
+          close={() => setOpen(false)}
+          className="wt-account-dialog"
+        >
+          <GameTabs id="account-data" label="数据位置" value={dataTab} panelId="account-data-panel"
+            items={[{ value: "cloud", label: t("云端数据") }, { value: "local", label: "本机数据" }]}
+            onValueChange={setDataTab} />
+          <div id="account-data-panel" role="tabpanel" aria-labelledby={`account-data-${dataTab}-tab`}>
+          {dataTab === "local" ? <ReplayLocalStorage accountId={userId} /> : <div className="wt-account-form">
+            {!snapshot ? (
+              <button onClick={() => void run(load)}>{t("重新读取云端")}</button>
+            ) : !snapshot.consented ? (
+              <>
+                <h3>{t("用户协议与数据说明")}</h3>
+                <p>{snapshot.notice}</p>
+                <a
+                  href="https://api.mrtreasure.cc/wt-stats/v1/auth/terms"
+                  target="_blank"
+                  rel="noreferrer"
+                >{t("阅读用户协议与数据说明 ·")}{snapshot.version}
+                </a>
+                <label className="wt-agreement-check">
+                  <input
+                    type="checkbox"
+                    checked={agreed}
+                    onChange={(e) => setAgreed(e.target.checked)}
+                  />{t("我已阅读并同意，启用账号云端功能")}</label>
+                <button
+                  disabled={!agreed || busy}
+                  onClick={() =>
+                    void run(async () => {
+                      await statsRequest("account/consent", {
+                        version: snapshot.version,
+                        accepted: true,
+                        ownerKey: "user:" + userId,
+                      });
+                      await load();
+                    })
+                  }
+                >{t("确认并启用")}</button>
+              </>
+            ) : (
+              <>
+                <p>{t("研发计划、购物车与出击队列随账号同步。本机游客数据保持独立。待同步内容在当前设备按账号暂存，恢复网络后继续。")}</p>
+                {snapshot.binding && (
+                  <p>{t("关联账号：")}{snapshot.binding.nickname} · UID {snapshot.binding.uid}
+                    <br />{t("车库采集于")}{new Date(snapshot.binding.fetchedAt).toLocaleString()}{t("。车库刷新请到该玩家战绩页操作。")}</p>
+                )}
+                <div className="wt-account-actions">
+                  <button
+                    disabled={busy || sending}
+                    onClick={() =>
+                      void run(async () => {
+                        await load();
+                        setError("");
+                      })
+                    }
+                  >{t("重试同步")}</button>
+                  <button disabled={busy} onClick={inspectLocal}>{t("导入本机游客数据")}</button>
+                  <button disabled={busy} onClick={() => void run(exportData)}>{t("导出云端数据")}</button>
+                </div>
+                {importKeys.length > 0 && (
+                  <section>
+                    <h3>{t("选择要导入的本机数据")}</h3>
+                    <p>{t("同名内容会替换当前账号云端版本，原游客数据不会删除。")}</p>
+                    {importKeys.map((k) => (
+                      <label className="wt-agreement-check" key={k}>
+                        <input
+                          type="checkbox"
+                          checked={selectedImports.includes(k)}
+                          onChange={(e) =>
+                            setSelectedImports((old) =>
+                              e.target.checked ? [...old, k] : old.filter((v) => v !== k),
+                            )
+                          }
+                        />
+                        {documentLabel(k)}
+                        {documents[k]?.value ? t("（已有云端内容）") : ""}
+                      </label>
+                    ))}
                     <button
-                      disabled={!agreed || busy}
+                      disabled={busy || !selectedImports.length}
                       onClick={() =>
                         void run(async () => {
-                          await statsRequest("account/consent", {
-                            version: snapshot.version,
-                            accepted: true,
-                            ownerKey: "user:" + userId,
-                          });
-                          await load();
+                          for (const key of selectedImports) {
+                            const raw = localStorage.getItem(key);
+                            if (raw) save(key, JSON.parse(raw));
+                          }
+                          setImportKeys([]);
                         })
                       }
-                    >
-                      {t("确认并启用")}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <p>
-                      {t(
-                        "研发计划、购物车与出击队列随账号同步。本机游客数据保持独立。待同步内容在当前设备按账号暂存，恢复网络后继续。",
-                      )}
-                    </p>
-                    {localize(
-                      snapshot.binding && (
-                        <p>
-                          {t("关联账号：")}
-                          {localize(snapshot.binding.nickname)} · UID{localize(" ")}
-                          {localize(snapshot.binding.uid)}
-                          <br />
-                          {t("车库采集于")}
-                          {localize(" ")}
-                          {localize(new Date(snapshot.binding.fetchedAt).toLocaleString())}
-                          {t("。车库刷新请到该玩家战绩页操作。")}
-                        </p>
-                      ),
-                    )}
+                    >{t("确认导入所选内容")}</button>
+                  </section>
+                )}
+                {conflict && (
+                  <section>
+                    <h3>{t("另一设备更新了此内容")}</h3>
+                    <p>{documentLabel(conflict.key)}{t("。本机待保存内容仍保留，请选择。")}</p>
                     <div className="wt-account-actions">
                       <button
                         disabled={busy || sending}
                         onClick={() =>
                           void run(async () => {
+                            const next = { ...current.current.pending };
+                            delete next[conflict.key];
+                            storePending(next);
+                            setConflict(null);
                             await load();
-                            setError("");
                           })
                         }
-                      >
-                        {t("重试同步")}
-                      </button>
-                      <button disabled={busy} onClick={inspectLocal}>
-                        {t("导入本机游客数据")}
-                      </button>
-                      <button disabled={busy} onClick={() => void run(exportData)}>
-                        {t("导出云端数据")}
-                      </button>
+                      >{t("使用云端版本")}</button>
+                      <button
+                        disabled={busy || sending}
+                        onClick={() =>
+                          void run(async () => {
+                            const old = current.current.pending[conflict.key];
+                            if (old)
+                              storePending({
+                                ...current.current.pending,
+                                [conflict.key]: { ...old, revision: conflict.remote.revision },
+                              });
+                            setConflict(null);
+                          })
+                        }
+                      >{t("用本机版本覆盖")}</button>
                     </div>
-                    {localize(
-                      importKeys.length > 0 && (
-                        <section>
-                          <h3>{t("选择要导入的本机数据")}</h3>
-                          <p>{t("同名内容会替换当前账号云端版本，原游客数据不会删除。")}</p>
-                          {localize(
-                            importKeys.map((k) => (
-                              <label className="wt-agreement-check" key={k}>
-                                <input
-                                  type="checkbox"
-                                  checked={selectedImports.includes(k)}
-                                  onChange={(e) =>
-                                    setSelectedImports((old) =>
-                                      e.target.checked ? [...old, k] : old.filter((v) => v !== k),
-                                    )
-                                  }
-                                />
-                                {localize(documentLabel(k))}
-                                {localize(documents[k]?.value ? t("（已有云端内容）") : "")}
-                              </label>
-                            )),
-                          )}
-                          <button
-                            disabled={busy || !selectedImports.length}
-                            onClick={() =>
-                              void run(async () => {
-                                for (const key of selectedImports) {
-                                  const raw = localStorage.getItem(key);
-                                  if (raw) save(key, JSON.parse(raw));
-                                }
-                                setImportKeys([]);
-                              })
-                            }
-                          >
-                            {t("确认导入所选内容")}
-                          </button>
-                        </section>
-                      ),
-                    )}
-                    {localize(
-                      conflict && (
-                        <section>
-                          <h3>{t("另一设备更新了此内容")}</h3>
-                          <p>
-                            {localize(documentLabel(conflict.key))}
-                            {t("。本机待保存内容仍保留，请选择。")}
-                          </p>
-                          <div className="wt-account-actions">
-                            <button
-                              disabled={busy || sending}
-                              onClick={() =>
-                                void run(async () => {
-                                  const next = { ...current.current.pending };
-                                  delete next[conflict.key];
-                                  storePending(next);
-                                  setConflict(null);
-                                  await load();
-                                })
-                              }
-                            >
-                              {t("使用云端版本")}
-                            </button>
-                            <button
-                              disabled={busy || sending}
-                              onClick={() =>
-                                void run(async () => {
-                                  const old = current.current.pending[conflict.key];
-                                  if (old)
-                                    storePending({
-                                      ...current.current.pending,
-                                      [conflict.key]: {
-                                        ...old,
-                                        revision: conflict.remote.revision,
-                                      },
-                                    });
-                                  setConflict(null);
-                                })
-                              }
-                            >
-                              {t("用本机版本覆盖")}
-                            </button>
-                          </div>
-                        </section>
-                      ),
-                    )}
-                  </>
-                ),
-              )}
-              {localize(
-                cacheWarning && Object.keys(pending).length > 0 && (
-                  <output>{localize(cacheWarning)}</output>
-                ),
-              )}
-              {localize(error && <p role="alert">{localize(error)}</p>)}
-            </div>
-          </Modal>
-        ),
+                  </section>
+                )}
+              </>
+            )}
+            {cacheWarning && Object.keys(pending).length > 0 && <output>{cacheWarning}</output>}
+            {error && <p role="alert">{error}</p>}
+          </div>}
+          </div>
+        </Modal>
       )}
     </>
   );

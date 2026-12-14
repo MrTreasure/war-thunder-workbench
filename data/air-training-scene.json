@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "mapId": "vietnam",
+  "label": "越南空战导弹生存练习",
+  "level": "levels/air_vietnam.bin",
+  "officialReplay": {
+    "url": "https://warthunder.com/en/tournament/replay/4162617603897783514",
+    "mission": "gamedata/missions/cta/planes/historical/bfd/air_vietnam_generic_bfd_norespawn.blk",
+    "gameMode": "realistic",
+    "gameVersion": "2.61.0.58"
+  },
+  "playerSpawn": {
+    "id": "t1_air_spawn_top",
+    "position": [
+      -8311.39,
+      2000.0,
+      -59592.6
+    ],
+    "headingDeg": 88.18296808764322,
+    "nativeMatrix": [
+      [
+        3.17079,
+        0.0,
+        99.9498
+      ],
+      [
+        0.0,
+        100.0,
+        0.0
+      ],
+      [
+        -29984.9,
+        0.0,
+        951.241
+      ],
+      [
+        -8311.39,
+        2000.0,
+        -59592.6
+      ]
+    ],
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/planes/historical/bfd/air_vietnam_generic/airfields/template_airfields_top_ranks.blkx",
+      "sha256": "63d99976f5f35e7c18d8cb48a14c5567625f68c9abbc73d690b54de3d8d558fc",
+      "area": "t1_air_spawn_top"
+    }
+  },
+  "nativeOpposingAnchor": {
+    "id": "t2_air_spawn_top",
+    "position": [
+      -12957.2,
+      2000.0,
+      43648.8
+    ],
+    "headingDeg": -90.30000788945415,
+    "nativeMatrix": [
+      [
+        -0.52361,
+        0.0,
+        -99.9986
+      ],
+      [
+        0.0,
+        100.0,
+        0.0
+      ],
+      [
+        29999.6,
+        0.0,
+        -157.083
+      ],
+      [
+        -12957.2,
+        2000.0,
+        43648.8
+      ]
+    ],
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/planes/historical/bfd/air_vietnam_generic/airfields/template_airfields_top_ranks.blkx",
+      "sha256": "63d99976f5f35e7c18d8cb48a14c5567625f68c9abbc73d690b54de3d8d558fc",
+      "area": "t2_air_spawn_top"
+    }
+  },
+  "enemySpawns": [
+    {
+      "id": "enemy_design_1",
+      "position": [
+        -9660.009843307196,
+        2000,
+        -29622.92825474663
+      ],
+      "headingDeg": -87.42345752364871,
+      "basis": "Designed position derived from native anchor pair; not an original authored spawn.",
+      "design": {
+        "from": "t1_air_spawn_top",
+        "towards": "t2_air_spawn_top",
+        "alongMeters": 30000,
+        "lateralMeters": 0,
+        "worldY": 2000,
+        "formula": "playerXZ + normalize(nativeT2XZ-nativeT1XZ)*along + perpendicular(axis)*lateral; Y retained as world coordinate, not verified AGL."
+      },
+      "provenance": {
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/planes/historical/bfd/air_vietnam_generic/airfields/template_airfields_top_ranks.blkx",
+        "sha256": "63d99976f5f35e7c18d8cb48a14c5567625f68c9abbc73d690b54de3d8d558fc",
+        "areas": [
+          "t1_air_spawn_top",
+          "t2_air_spawn_top"
+        ]
+      }
+    },
+    {
+      "id": "enemy_design_2",
+      "position": [
+        -13016.608976047784,
+        2000,
+        -21765.87777367645
+      ],
+      "headingDeg": -82.90946906564744,
+      "basis": "Designed position derived from native anchor pair; not an original authored spawn.",
+      "design": {
+        "from": "t1_air_spawn_top",
+        "towards": "t2_air_spawn_top",
+        "alongMeters": 38000,
+        "lateralMeters": 3000,
+        "worldY": 2000,
+        "formula": "playerXZ + normalize(nativeT2XZ-nativeT1XZ)*along + perpendicular(axis)*lateral; Y retained as world coordinate, not verified AGL."
+      },
+      "provenance": {
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/planes/historical/bfd/air_vietnam_generic/airfields/template_airfields_top_ranks.blkx",
+        "sha256": "63d99976f5f35e7c18d8cb48a14c5567625f68c9abbc73d690b54de3d8d558fc",
+        "areas": [
+          "t1_air_spawn_top",
+          "t2_air_spawn_top"
+        ]
+      }
+    }
+  ],
+  "enemyAircraft": {
+    "unitClass": "su_30sm2",
+    "label": "Su-30SM2",
+    "weapons": "su_30sm2_r77",
+    "presetLabel": "R-77-1 原生有限预设",
+    "nativeMissileCount": 12,
+    "nativeMissileWeapons": [
+      "su_r_77_1",
+      "su_r_77_1_default"
+    ],
+    "modificationIds": [
+      "su_r_77_1"
+    ],
+    "aiSkill": "NORMAL",
+    "legacySkill": 5,
+    "finitePresetEvidence": {
+      "aircraftSha256": "f0bf1954ec26b988a236e06b92c3c6297695f65a326049aec547a39335250b61",
+      "presetSha256": "d76d5ba09ff741c5fcc9bf664b6470bdf98f10b11cd48716d3085ec9cec08a97",
+      "presetSlots": 10,
+      "countBasis": "8 single missile slots plus 2 double missile slots; no scripted bulletsCount override."
+    },
+    "source": {
+      "url": "https://live.warthunder.com/post/1080075/en/",
+      "sha256": "b2a3c376c3e878fcd4481ca8aed409d434301c341c28ecfe75656dc3df63b225",
+      "note": "Author AI armada and ATTACK_AIR/squad target pattern; no thrust, ammo restoration or immortality copied."
+    },
+    "replayEvidence": {
+      "url": "https://warthunder.com/en/tournament/replay/4162617603899975871",
+      "note": "City air-RB sample has this exact aircraft and R-77-1 kill record. Not claimed as Vietnam replay observation."
+    },
+    "nativePresetSources": [
+      {
+        "sourceURL": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/su_30sm2.blkx",
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "sha256": "f0bf1954ec26b988a236e06b92c3c6297695f65a326049aec547a39335250b61",
+        "bytes": 361007
+      },
+      {
+        "sourceURL": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/aces.vromfs.bin_u/gamedata/flightmodels/weaponpresets/su_30sm2_r77.blkx",
+        "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+        "sha256": "d76d5ba09ff741c5fcc9bf664b6470bdf98f10b11cd48716d3085ec9cec08a97",
+        "bytes": 636
+      }
+    ],
+    "nativePresetChain": [
+      {
+        "slot": 2,
+        "preset": "r77_slot2",
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1.blk",
+            "bullets": 1
+          }
+        ]
+      },
+      {
+        "slot": 3,
+        "preset": "r77_slot3",
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1.blk",
+            "bullets": 1
+          }
+        ]
+      },
+      {
+        "slot": 4,
+        "preset": "r77_slot4_default",
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1_default.blk",
+            "bullets": 1
+          }
+        ]
+      },
+      {
+        "slot": 5,
+        "preset": "r77_slot5",
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1.blk",
+            "bullets": 1
+          }
+        ]
+      },
+      {
+        "slot": 6,
+        "preset": "r77_fuse_x2_slot6",
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1.blk",
+            "bullets": 1
+          },
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1.blk",
+            "bullets": 1
+          }
+        ]
+      },
+      {
+        "slot": 7,
+        "preset": "r77_fuse_x2_slot7",
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1.blk",
+            "bullets": 1
+          },
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1.blk",
+            "bullets": 1
+          }
+        ]
+      },
+      {
+        "slot": 8,
+        "preset": "r77_slot8",
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1.blk",
+            "bullets": 1
+          }
+        ]
+      },
+      {
+        "slot": 9,
+        "preset": "r77_slot9_default",
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1_default.blk",
+            "bullets": 1
+          }
+        ]
+      },
+      {
+        "slot": 10,
+        "preset": "r77_slot10",
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1.blk",
+            "bullets": 1
+          }
+        ]
+      },
+      {
+        "slot": 11,
+        "preset": "r77_slot11",
+        "weapons": [
+          {
+            "blk": "gamedata/weapons/rocketGuns/su_r_77_1.blk",
+            "bullets": 1
+          }
+        ]
+      }
+    ]
+  },
+  "playerBinding": {
+    "slots": 32,
+    "team": 1,
+    "wingPrefix": "player_a_",
+    "targetSquad": "players_a",
+    "countFilter": "isInAir plus isPlayer; first actual airborne-human presence starts session, sustained absence ends practice without claiming death",
+    "runtimeVerified": false
+  },
+  "limitations": [
+    "Design enemy XYZ and world Y do not establish terrain clearance. First client run must check placement and initial flight.",
+    "Each enemy receives 900 km/h only at initialization. Initial FLY_WAYPOINT has no authored waypoints; pre-engagement flight stability and path are not game-tested.",
+    "AI carries the verified finite native weapon preset; launch timing, guidance and RWR not game-tested.",
+    "Player hangar replacement, airborne-human filtering, and target binding are static candidates pending game acceptance.",
+    "Timeout only means survival practice completed, never verified missile evasion.",
+    "AI flight skill identical across profiles; pressure is enemy count and engagement permission timing."
+  ],
+  "sources": [
+    {
+      "sourceURL": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/planes/historical/bfd/air_vietnam_generic_bfd_norespawn.blkx",
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "sha256": "4088fa0f8552d0b64cd9728c833d4ff21e9226c4c7177fb863b8354e5f15c128",
+      "bytes": 26314
+    },
+    {
+      "sourceURL": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ec34510b0e7494101adaef1f71bf30cc5e0bebb1/mis.vromfs.bin_u/gamedata/missions/cta/planes/historical/bfd/air_vietnam_generic/airfields/template_airfields_top_ranks.blkx",
+      "commit": "ec34510b0e7494101adaef1f71bf30cc5e0bebb1",
+      "sha256": "63d99976f5f35e7c18d8cb48a14c5567625f68c9abbc73d690b54de3d8d558fc",
+      "bytes": 7639,
+      "area": "t1_air_spawn_top"
+    }
+  ]
+}

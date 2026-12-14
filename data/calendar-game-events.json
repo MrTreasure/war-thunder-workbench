@@ -1,0 +1,178 @@
+{
+  "official-event-10265": {
+    "title": "第 25 季战斗通行证：钢铁怒火",
+    "notes": "登录游戏、完成日常任务和通行证挑战可获得进度点。通行证奖励包括 S 706 和猎豹坦歼 G2 型；战争债券商店另可兑换 Z 4 和 FR-1 火球，以及贴花、涂装和头像等奖励。",
+    "cover": "https://staticfiles.warthunder.com/upload/image/0_2026/10_October/Battle_Pass25/940x530_news_germ_panzerjager_panther_g2_e7f0a49a807e0539f02fb6c65698bc18.jpg",
+    "rewards": [
+      {
+        "country": "germany",
+        "category": "boats",
+        "unit": {
+          "id": "germ_s_700_s_706",
+          "name": "S 706",
+          "kind": "premium",
+          "role": "gun_boat",
+          "rank": "III",
+          "br": {
+            "ab": 5,
+            "rb": 5
+          },
+          "premium": true,
+          "side": "special",
+          "req": null,
+          "price": null,
+          "store": null,
+          "market": null,
+          "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/germ_s_700_s_706.png",
+          "imageUrl": "https://static.encyclopedia.warthunder.com/images/germ_s_700_s_706.png"
+        }
+      },
+      {
+        "country": "germany",
+        "category": "ground",
+        "unit": {
+          "id": "germ_panzerjager_panther_g2",
+          "name": "猎豹坦歼 G2 型",
+          "kind": "premium",
+          "role": "tank_destroyer",
+          "rank": "IV",
+          "br": {
+            "ab": 16,
+            "rb": 16,
+            "sb": 16
+          },
+          "premium": true,
+          "side": "special",
+          "req": null,
+          "price": null,
+          "store": null,
+          "market": null,
+          "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/germ_panzerjager_panther_g2.png",
+          "imageUrl": "https://static.encyclopedia.warthunder.com/images/germ_panzerjager_panther_g2.png"
+        }
+      }
+    ]
+  },
+  "official-event-10282": {
+    "title": "梦想成真：槲寄生 2",
+    "notes": "参加空战积累任务分数，解锁活动阶段。完成 5 个阶段可获得「槲寄生」头像框，6 个阶段可获得槲寄生 2 轰炸机，7 个阶段可获得该机的特殊涂装。",
+    "cover": "https://staticfiles.warthunder.com/upload/image/0_2026/10_October/Dreams/940x530_01_fw_190a_8_mistel_09266e6ed7aa1bb6e96132cc6b47307b.jpg",
+    "rewards": [
+      {
+        "country": "germany",
+        "category": "aviation",
+        "unit": {
+          "id": "fw_190a_8_mistel",
+          "name": "槲寄生 2",
+          "kind": "premium",
+          "role": "bomber",
+          "rank": "III",
+          "br": {
+            "ab": 9,
+            "rb": 9,
+            "sb": 9
+          },
+          "premium": true,
+          "side": "special",
+          "req": null,
+          "price": null,
+          "store": null,
+          "market": null,
+          "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/fw_190a_8_mistel.png",
+          "imageUrl": "https://static.encyclopedia.warthunder.com/images/fw_190a_8_mistel.png"
+        }
+      }
+    ]
+  },
+  "official-event-10283": {
+    "title": "全真模式：核升级测试",
+    "notes": "在热带海岸和东南城市地图参与全真模式测试。地面载具按战斗评级划分年代，收益按持久对抗规则计算。",
+    "cover": "https://staticfiles.warthunder.com/upload/image/0_2026/10_October/Nuclear_Escalation/ne_sim_1_940_493e7783df41d0302650908b4bab610e.jpg"
+  },
+  "official-event-10291": {
+    "title": "历史纪事（11 月）：惊人好运",
+    "notes": "依次完成 8 项历史任务。每完成一项可获得一个奖励箱，完成全部任务可获得罗伯特·塔克头像。",
+    "cover": "https://staticfiles.warthunder.com/upload/image/0_2026/10_October/Pages/Hurricane_940_29464995f5051ec7e0cf95b763600c60.jpg"
+  },
+  "official-event-10335": {
+    "title": "海岸卫士：赢取 PCE-842",
+    "notes": "参加海战积累任务分数。完成 5 个阶段可获得随机奖励箱，6 个阶段可获得美国海岸警卫队舰旗，7 个阶段可获得不可交易的 PCE-842 兑换券。",
+    "cover": "https://staticfiles.warthunder.com/upload/image/0_2026/11_November/Coastal_Defender/940x530_news_us_pce_842_class_c62f8820f43c8bbaaac8abee2c7c001d.jpg",
+    "rewards": [
+      {
+        "country": "usa",
+        "category": "boats",
+        "unit": {
+          "id": "us_pce_842_class",
+          "name": "PCE-842",
+          "kind": "special",
+          "role": "destroyer",
+          "rank": "IV",
+          "br": {
+            "ab": 9,
+            "rb": 9
+          },
+          "premium": false,
+          "side": "special",
+          "req": null,
+          "price": null,
+          "store": null,
+          "market": null,
+          "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/us_pce_842_class.png",
+          "imageUrl": "https://static.encyclopedia.warthunder.com/images/us_pce_842_class.png"
+        }
+      }
+    ]
+  },
+  "official-event-10343": {
+    "title": "历史纪事（12 月）：小土星行动",
+    "notes": "依次完成 8 项历史任务。每完成一项可获得一个奖励箱，完成全部任务可获得瓦西里·巴达诺夫头像。",
+    "cover": "https://staticfiles.warthunder.com/upload/image/0_Artwork_940/Ground/t_26e_940px_c77f885914c86d5c46a9cdd5ac0405b5.jpg"
+  },
+  "official-event-10344": {
+    "title": "潜艇玩法测试",
+    "notes": "驾驶德国海军或美国海军的潜艇，体验潜艇和相关机制。本次为初步测试。",
+    "cover": "https://staticfiles.warthunder.com/upload/image/0_2026/11_November/Submarine/940_sub_1_e9550c123d53f4d6b7c1eb4801bd21d1.jpg"
+  },
+  "official-event-10350": {
+    "title": "圣安德鲁节：三款贴花",
+    "notes": "苏格兰旗贴花回归，另有「苏格兰的诅咒」和英国皇家空军第 550 中队涂装徽记贴花。完成相应任务后需手动领取。",
+    "cover": "https://staticfiles.warthunder.com/upload/image/0_2026/11_November/Scotland/Stuart_940_c2b2e350e48d4af24b4532e3617f8ac0.jpg"
+  },
+  "official-event-10351": {
+    "title": "龙息战车：中国 T-34-85/TPO-50 喷火坦克出击！",
+    "notes": "参加陆战积累任务分数，可获得两款主题贴花。完成 5 个阶段可获得「火焰」头像框，完成 6 个阶段可获得不可交易的 T-34-85（TPO-50）兑换券。",
+    "cover": "https://staticfiles.warthunder.com/upload/image/0_2026/11_November/Dragon/940x530_news_t_34_85_tpo_50_031c1a15e4bec4712c23782ea3122ddc.jpg",
+    "rewards": [
+      {
+        "country": "china",
+        "category": "ground",
+        "unit": {
+          "id": "cn_t_34_85_tpo_50",
+          "name": "T-34-85（TPO-50）",
+          "kind": "premium",
+          "role": "medium_tank",
+          "rank": "III",
+          "br": {
+            "ab": 14,
+            "rb": 14,
+            "sb": 14
+          },
+          "premium": true,
+          "side": "special",
+          "req": null,
+          "price": null,
+          "store": null,
+          "market": null,
+          "thumbnailUrl": "https://static.encyclopedia.warthunder.com/slots/cn_t_34_85_tpo_50.png",
+          "imageUrl": "https://static.encyclopedia.warthunder.com/images/cn_t_34_85_tpo_50.png"
+        }
+      }
+    ]
+  },
+  "official-event-10364": {
+    "title": "海战持久对抗：潜艇测试",
+    "notes": "潜艇加入海战持久对抗，可参与针对运输船队的作战。本次为潜艇和相关机制的初步测试。",
+    "cover": "https://staticfiles.warthunder.com/upload/image/0_2026/12_December/Submarines_1/940_sub_2_127820dbf3acef07007fb3c8d3f3067f.jpg"
+  }
+}

@@ -138,8 +138,8 @@ function GroundWeapon({ weapon }: { weapon: WikiGroundWeapon }) {
                   value={shell.id}
                   onValueChange={setSelected}
                   renderOption={(option) => {
-                    const item = weapon.shells.find((entry) => entry.id === option.value);
-                    return item ? <GroundShellLabel shell={item} /> : option.label;
+                    const item = weapon.shells.find((entry) => entry.id === option);
+                    return item ? <GroundShellLabel shell={item} /> : option;
                   }}
                   renderValue={(value) => {
                     const item = weapon.shells.find((entry) => entry.id === value);

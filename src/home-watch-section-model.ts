@@ -2,7 +2,7 @@ import { t, getLocale } from "./i18n/core";
 import type { SaleEvent, SaleVehicle } from "./sale-calendar-model";
 import { matchesSale } from "./sale-event-matching";
 
-export const HOME_WATCH_PAGE_SIZE = 4;
+export const HOME_WATCH_PAGE_SIZE = 9;
 export function homeWatchPage(total: number, requested: number) {
   const pages = Math.max(1, Math.ceil(total / HOME_WATCH_PAGE_SIZE));
   const page = Math.min(pages, Math.max(1, Math.floor(requested) || 1));

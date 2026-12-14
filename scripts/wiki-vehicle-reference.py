@@ -9,6 +9,7 @@ from urllib.parse import urljoin, urlparse
 import hashlib
 import html
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -16,8 +17,14 @@ from pathlib import Path
 PARSER_VERSION = 'wiki-performance-loadouts-v3'
 GROUND_COMBAT_VERSION = 'wiki-ground-combat-v2'
 EQUIPMENT_VERSION = 'wiki-vehicle-equipment-v1'
+FIRING_ANGLES_VERSION = 'wiki-firing-angles-v1'
 VOID = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
 NUM = re.compile(r'^[−-]?\d[\d,]*(?:\.\d+)?$')
+ANGLE_VALUE = r'[+−-]?\d+(?:\.\d+)?'
+ANGLE_UNKNOWN = r'(?:[-–—?]|n/?a|unknown|not provided)'
+ANGLE_ENDPOINT = rf'(?:{ANGLE_VALUE}\s*°?|{ANGLE_UNKNOWN})'
+ANGLE_RANGE = re.compile(rf'({ANGLE_ENDPOINT})\s*(?:/|[–—]|\s-\s|\bto\b)\s*({ANGLE_ENDPOINT})', re.I)
+ANGLE_LABELS = {'vertical guidance', 'elevation', 'gun elevation', 'depression', 'gun depression'}
 
 class Node:
     def __init__(self, tag='', attrs=(), parent=None):
@@ -197,6 +204,61 @@ def performance(doc, uid, proof):
                                 'expert':None if crew else '与完全体相同；乘员资格不影响此项',
                                 'ace':('Wiki Reference；aces端点，技能条件未拆分' if crew_endpoints else None) if crew else '与完全体相同；乘员资格不影响此项'}})
     return {**provenance(uid,proof),'status':'available' if metrics else 'not_provided','metrics':metrics}
+
+def angle_endpoint(raw):
+    value = only_number(raw.strip().lstrip('+'), '°')
+    if value is not None and not math.isfinite(value):
+        raise ValueError('Nonfinite angle')
+    return value
+
+def firing_angle_values(label, value):
+    if not value or value.find(lambda n:any(c.startswith('show-char-') for c in n.attrs.get('class','').split())):
+        return 'parse_failed', None, None
+    raw = value.text
+    if not raw or re.fullmatch(ANGLE_UNKNOWN, raw, re.I):
+        return 'not_provided', None, None
+    if label == 'vertical guidance':
+        pair = ANGLE_RANGE.fullmatch(raw)
+        if pair:
+            lower, upper = map(angle_endpoint, pair.groups())
+            if lower is None and upper is None:
+                return 'not_provided', None, None
+            if '°' in raw and (lower is None or upper is None or lower <= upper):
+                return 'available', lower, upper
+    elif re.fullmatch(rf'{ANGLE_VALUE}\s*°', raw):
+        angle = angle_endpoint(raw)
+        if label.endswith('elevation'):
+            return 'available', None, angle
+        if angle <= 0 or raw.startswith('+'):
+            return 'available', angle, None
+    return 'parse_failed', None, None
+
+def firing_angles_status(rows):
+    statuses = {row['status'] for row in rows}
+    if 'parse_failed' in statuses: return 'parse_failed'
+    return 'available' if 'available' in statuses else 'not_provided'
+
+def firing_angles(doc, uid, proof):
+    mounts = []
+    for index, weapon in enumerate(doc.all(lambda n:n.cls('game-unit_weapon')), 1):
+        title = weapon.find(lambda n:n.cls('game-unit_weapon-title') and n.ancestor('game-unit_weapon') is weapon)
+        ranges = []
+        for row in weapon.all(lambda n:n.cls('game-unit_chars-line') or n.cls('game-unit_chars-subline')):
+            if row.ancestor('game-unit_weapon') is not weapon: continue
+            cells = [child for child in row.children if isinstance(child, Node)]
+            label = next((cell.text for cell in cells if cell.cls('game-unit_chars-header')), '')
+            if label.casefold() not in ANGLE_LABELS: continue
+            value = next((cell for cell in cells if cell.cls('game-unit_chars-value')), None)
+            try:
+                status, lower, upper = firing_angle_values(label.casefold(), value)
+            except (ValueError, OverflowError):
+                status, lower, upper = 'parse_failed', None, None
+            ranges.append({'sourceLabel':label,'rawText':value.text if value else None,
+                           'depressionDeg':lower,'elevationDeg':upper,'status':status})
+        mounts.append({'weaponIndex':index,'weaponName':title.text if title and title.text else None,
+                       'status':firing_angles_status(ranges),'ranges':ranges})
+    return {**provenance(uid,proof),'parserVersion':FIRING_ANGLES_VERSION,
+            'status':firing_angles_status(mounts),'mounts':mounts}
 
 def weapon_parameters(popover):
     if not popover: return None,None,[]
@@ -515,6 +577,7 @@ def parse_reference(body, uid, category, proof):
     if not doc.find(lambda n:n.cls('game-unit_card')):raise ValueError('Missing vehicle card')
     result = {'performance':performance(doc,uid,proof),'loadouts':loadouts(doc,uid,proof,category)}
     result['performance']['equipment'] = vehicle_equipment(doc,uid,proof)
+    result['performance']['firingAngles'] = firing_angles(doc,uid,proof)
     if category == 'ground':
         result['performance']['groundCombat'] = ground_combat(doc,uid,proof,result['performance']['metrics'])
         if result['performance']['groundCombat']['status'] == 'parse_failed':

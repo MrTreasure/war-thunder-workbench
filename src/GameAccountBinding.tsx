@@ -1,5 +1,6 @@
+import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
-import { t, localize } from "./i18n/core";
+import { RedTicketAmount } from "./QueryPointsBalance";
 import { notifyGameTagAccess } from "./game-tag-access";
 import { statsGoldBalanceLabel } from "./player-stats-api";
 import { useEffect, useRef, useState } from "react";
@@ -9,7 +10,7 @@ import { statsRequest, type PlayerProfile } from "./player-stats-api";
 import { Modal } from "./Modal";
 
 export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
-  useLocale();
+ useLocale();
   const workspace = useAccountWorkspace();
   const { session, refreshSession } = useWorkbenchAccount();
   const [open, setOpen] = useState(false),
@@ -55,7 +56,7 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
       <output
         className="wt-binding-read-status"
         title={refreshError || undefined}
-        aria-label={refreshError ? t("已绑定，{0}", [localize(refreshError)]) : undefined}
+        aria-label={refreshError ? `已绑定，${refreshError}` : undefined}
       >
         <svg
           className="wt-binding-icon"
@@ -69,9 +70,7 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
         >
           <circle cx="10" cy="10" r="7.5" />
           <path d="m6.3 10 2.4 2.5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        {t("已绑定")}
-      </output>
+        </svg>{t("已绑定")}</output>
     ) : null;
   const remaining = statsGoldBalanceLabel(session);
   return (
@@ -105,98 +104,80 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-        </svg>
-        {t("绑定账号")}
-      </button>
-      {localize(
-        open && (
-          <Modal
-            title={t("绑定游戏账号")}
-            close={() => {
-              if (!busy) setOpen(false);
+        </svg>{t("绑定账号")}</button>
+      {open && (
+        <Modal
+          title={t("绑定游戏账号")}
+          close={() => {
+            if (!busy) setOpen(false);
+          }}
+          className="wt-account-dialog"
+        >
+          <form
+            className="wt-account-form"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (uid !== profile.uid || busy) return;
+              setBusy(true);
+              setError("");
+              try {
+                await statsRequest("account/game-binding", {
+                  uid: profile.uid,
+                  ownerKey: "user:" + workspace.userId,
+                  confirmedUid: uid,
+                  snapshotId: profile.snapshotId,
+                  requestId: request.current,
+                });
+                await workspace.reload();
+                notifyGameTagAccess();
+                await refreshSession();
+                setOpen(false);
+                request.current = `bind_${crypto.randomUUID().replaceAll("-", "")}`;
+              } catch (e) {
+                setError(e instanceof Error ? e.message : t("绑定失败，请重试。"));
+              } finally {
+                setBusy(false);
+              }
             }}
-            className="wt-account-dialog"
           >
-            <form
-              className="wt-account-form"
-              onSubmit={async (e) => {
-                e.preventDefault();
-                if (uid !== profile.uid || busy) return;
-                setBusy(true);
-                setError("");
-                try {
-                  await statsRequest("account/game-binding", {
-                    uid: profile.uid,
-                    ownerKey: "user:" + workspace.userId,
-                    confirmedUid: uid,
-                    snapshotId: profile.snapshotId,
-                    requestId: request.current,
-                  });
-                  await workspace.reload();
-                  notifyGameTagAccess();
-                  await refreshSession();
-                  setOpen(false);
-                  request.current = `bind_${crypto.randomUUID().replaceAll("-", "")}`;
-                } catch (e) {
-                  setError(e instanceof Error ? e.message : t("绑定失败，请重试。"));
-                } finally {
-                  setBusy(false);
-                }
-              }}
-            >
-              <p>
-                {t("当前玩家：")}
-                <strong>{localize(profile.nickname)}</strong>
-                <br />
-                UID：{localize(profile.uid)}
-              </p>
-              <p>
-                {t(
-                  "请勿绑定他人游戏账号。绑定后将使用该账号的车库数据标记已拥有载具，并影响你的研发路线及研发点计算。此操作用于防止误绑，不代表官方身份认证。",
-                )}
-              </p>
-              <p>
-                {t("本次导入按估值规则消耗金鹰；同一请求重试不重复扣减。可用查询点：")}
-                {localize(remaining)}
-                {t("。读取保存的关联车库不重复扣金鹰。")}
-              </p>
-              <label>
-                {t("请重新输入当前玩家 UID 以确认")}
-                <input
-                  value={uid}
-                  onChange={(e) => setUid(e.target.value)}
-                  placeholder={profile.uid}
-                  inputMode="numeric"
-                  autoComplete="off"
-                  maxLength={20}
-                  required
-                  disabled={busy}
-                />
-              </label>
-              <small>
-                {t(
-                  "黑桃在本站表示已拥有。公开车库以最近成功采集的时间为准，刷新失败会保留原数据。",
-                )}
-              </small>
-              {localize(error && <p role="alert">{localize(error)}</p>)}
-              <div className="wt-account-actions">
-                <button disabled={busy || uid !== profile.uid} type="submit">
-                  {localize(busy ? t("正在读取车库…") : t("确认绑定"))}
-                </button>
-                <button disabled={busy} type="button" onClick={() => setOpen(false)}>
-                  {t("取消")}
-                </button>
-              </div>
-            </form>
-          </Modal>
-        ),
+            <p>{t("当前玩家：")}<strong>{profile.nickname}</strong>
+              <br />
+              UID：{profile.uid}
+            </p>
+            <p>{t("请勿绑定他人游戏账号。绑定后将使用该账号的车库数据标记已拥有载具，并影响你的研发路线及研发点计算。此操作用于防止误绑，不代表官方身份认证。")}</p>
+            <p>
+              本次导入按估值规则消耗红票；同一请求重试不重复扣减。可用红票：
+              <RedTicketAmount value={remaining} />
+              。读取保存的关联车库不重复扣红票。
+            </p>
+            <label>{t("请重新输入当前玩家 UID 以确认")}<input
+                value={uid}
+                onChange={(e) => setUid(e.target.value)}
+                placeholder={profile.uid}
+                inputMode="numeric"
+                autoComplete="off"
+                maxLength={20}
+                required
+                disabled={busy}
+              />
+            </label>
+            <small>{t("黑桃在本站表示已拥有。公开车库以最近成功采集的时间为准，刷新失败会保留原数据。")}</small>
+            {error && <p role="alert">{error}</p>}
+            <div className="wt-account-actions">
+              <button disabled={busy || uid !== profile.uid} type="submit">
+                {busy ? t("正在读取车库…") : t("确认绑定")}
+              </button>
+              <button disabled={busy} type="button" onClick={() => setOpen(false)}>{t("取消")}</button>
+            </div>
+          </form>
+        </Modal>
       )}
     </>
   );
 }
 const unlinkPhrase = "我再也不绑定别人的账号了";
-export function UnlinkGameAccount({ close }: { close: () => void }) {
-  useLocale();
+export function UnlinkGameAccountForm({ close }: { close: () => void }) {
+ useLocale();
   const workspace = useAccountWorkspace();
   const [text, setText] = useState(""),
     [busy, setBusy] = useState(false),
@@ -208,13 +189,6 @@ export function UnlinkGameAccount({ close }: { close: () => void }) {
   if (!workspace?.binding) return null;
   const binding = workspace.binding;
   return (
-    <Modal
-      title={t("解除游戏账号关联")}
-      close={() => {
-        if (!busy) close();
-      }}
-      className="wt-account-dialog"
-    >
       <form
         className="wt-account-form"
         onSubmit={async (e) => {
@@ -238,12 +212,10 @@ export function UnlinkGameAccount({ close }: { close: () => void }) {
         }}
       >
         <p>
-          {localize(binding.nickname)} · UID {localize(binding.uid)}
+          {binding.nickname} · UID {binding.uid}
         </p>
         <p>{t("解除后，不再自动应用该账号的拥有载具。研发计划、购物车和出击队列会保留。")}</p>
-        <label>
-          {t("请完整输入下方语句以确认：")}
-          <strong>{unlinkPhrase}</strong>
+        <label>{t("请完整输入下方语句以确认：")}<strong>{unlinkPhrase}</strong>
           <input
             ref={input}
             value={text}
@@ -256,16 +228,13 @@ export function UnlinkGameAccount({ close }: { close: () => void }) {
           />
         </label>
         <small>{t("必须逐字一致，不能省略或添加空格。提交后由服务端再次校验。")}</small>
-        {localize(error && <p role="alert">{localize(error)}</p>)}
+        {error && <p role="alert">{error}</p>}
         <div className="wt-account-actions">
           <button type="submit" disabled={busy || text !== unlinkPhrase}>
-            {localize(busy ? t("正在解除…") : t("确认解除关联"))}
+            {busy ? t("正在解除…") : t("确认解除关联")}
           </button>
-          <button type="button" disabled={busy} onClick={close}>
-            {t("取消")}
-          </button>
+          <button type="button" disabled={busy} onClick={close}>{t("取消")}</button>
         </div>
       </form>
-    </Modal>
   );
 }

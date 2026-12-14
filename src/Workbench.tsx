@@ -1,9 +1,9 @@
-import { vehicleSearchText } from "./i18n/core";
-import { localize } from "./i18n/core";
+import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
-import { t, vehicleName } from "./i18n/core";
 import { AppUpdateNotice } from "./components/AppUpdateNotice";
+import { TreeDataVersion } from "./TreeDataVersion";
 import { vehicleStore } from "./vehicle-store";
+import { visibleCountryTrees } from "./owned-only-vehicles";
 import { VehicleComparison } from "./VehicleComparison";
 import {
   addComparedVehicle,
@@ -16,12 +16,14 @@ import type { ComparedVehicle } from "./vehicle-compare";
 import { Chevron } from "./components/Chevron";
 import { useAccountWorkspace } from "./workspace-context";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
+import { vehicleDisplayName } from "./vehicle-display-name";
 import { GameSelect } from "./components/GameSelect";
 import { Component, createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { CartItem, Catalog, CatalogIndex, DataManifest, CountryPayload, Mode } from "./models";
 import { TreeCanvas, treeLayout, modes } from "./TreeCanvas";
+import { withDatamineVehicles } from "./datamine-vehicle-preview";
 import { useTreePinch } from "./use-tree-pinch";
 import { TREE_MIN_ZOOM, TREE_MAX_ZOOM, fitTreeZoom, stepTreeZoom } from "./tree-pinch";
 import { indexTree } from "./planner";
@@ -39,19 +41,12 @@ import type { CacheBackend } from "./data-cache";
 import { initialSelection, rememberSelection } from "./selection";
 import { object } from "./validation";
 import { workbenchPage } from "./features";
-import manifestData from "./generated/manifest.json";
+import manifestData from "./generated/frontend-catalog.json";
 const manifest = manifestData as DataManifest;
 import { readJson, useStored } from "./storage";
 import { validCart } from "./quotes";
 import bootstrapData from "./generated/bootstrap.json";
-export class ErrorBoundary extends Component<
-  {
-    children: ReactNode;
-  },
-  {
-    failed: boolean;
-  }
-> {
+export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
@@ -70,17 +65,14 @@ export class ErrorBoundary extends Component<
   }
 }
 const CART_KEY = "wt-workbench-cart-v1";
-const WorkbenchPages = createContext<{
-  tree: ReactNode;
-  lineups: ReactNode;
-} | null>(null);
+const WorkbenchPages = createContext<{ tree: ReactNode; lineups: ReactNode } | null>(null);
 export function useWorkbenchPage(page: "tree" | "lineups") {
   const pages = useContext(WorkbenchPages);
   if (!pages) throw Error(t("工作台页面缺少共享状态。"));
   return pages[page];
 }
 export function WorkbenchProvider({ children }: { children: ReactNode }) {
-  useLocale();
+ useLocale();
   const workspace = useAccountWorkspace();
   const { user } = useWorkbenchAccount();
   const accountId = user?.id || "";
@@ -105,6 +97,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const [loadedCountry, setLoadedCountry] = useState<{
     key: string;
     value: CountryPayload;
+    complete: CountryPayload;
     cache: CacheBackend;
   } | null>(null);
   const [countryProgress, setCountryProgress] = useState<{
@@ -112,11 +105,16 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
     received: number;
     total: number;
   } | null>(null);
-  const [countryError, setCountryError] = useState<{
-    key: string;
-    message: string;
-  } | null>(null);
+  const [countryError, setCountryError] = useState<{ key: string; message: string } | null>(null);
   const [countryRetry, setCountryRetry] = useState(0);
+  const ownedIds =
+    accountId && workspace?.userId === accountId ? workspace.ownedVehicleIds : undefined;
+  const visibleTrees = useMemo(() => {
+    if (loadedCountry?.key !== currentKey) return null;
+    return ownedIds?.size
+      ? visibleCountryTrees(loadedCountry.complete, ownedIds)
+      : loadedCountry.value.trees;
+  }, [currentKey, loadedCountry, ownedIds]);
   const P = useMemo<Catalog>(
     () => ({
       ...bootstrap,
@@ -132,15 +130,21 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
           Object.fromEntries(
             Object.keys(bootstrap.countries).map((nation) => [
               nation,
-              loadedCountry?.key === currentKey && nation === country
-                ? loadedCountry.value.trees[kind]
+              nation === country
+                ? withDatamineVehicles(
+                    visibleTrees?.[kind] ?? null,
+                    loadedCountry?.value.previewVehicles?.filter(
+                      (entry) => !entry.hiddenInGame || ownedIds?.has(entry.unit.id),
+                    ),
+                    kind,
+                  )
                 : null,
             ]),
           ),
         ]),
       ),
     }),
-    [bootstrap, loadedCountry, currentKey, country],
+    [bootstrap, loadedCountry, currentKey, country, visibleTrees, ownedIds],
   );
   useEffect(() => {
     if (
@@ -148,9 +152,11 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       [
         "home",
         "maps",
+        "replays",
+        "training",
         "stats",
         "sales",
-        "decals",
+        "collection",
         "disclaimer",
         "loadouts",
         "weakpoints",
@@ -167,7 +173,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
         setLoadedCountry((previous) =>
           previous?.value === next.value
             ? previous
-            : { key: country, value: next.value, cache: next.saved },
+            : { key: country, value: next.value, complete: next.complete, cache: next.saved },
         );
     };
     const unsubscribe = vehicleStore.subscribe(receive);
@@ -215,18 +221,10 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const mobileToolsToggle = useRef<HTMLButtonElement>(null);
   const [filter, setFilter] = useState(initial.filter || "all");
   const [zoomPreference] = useState(() =>
-    readJson<{
-      zoom: number;
-      autoZoom: boolean;
-    } | null>(
+    readJson<{ zoom: number; autoZoom: boolean } | null>(
       "wt-planner-v1:tree-zoom",
       null,
-      (
-        value,
-      ): value is {
-        zoom: number;
-        autoZoom: boolean;
-      } =>
+      (value): value is { zoom: number; autoZoom: boolean } =>
         object(value) &&
         typeof value.zoom === "number" &&
         Number.isFinite(value.zoom) &&
@@ -363,6 +361,8 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
     return () => observer.disconnect();
   }, [tree, expanded, autoZoom, page]);
   const indexed = useMemo(() => indexTree(tree), [tree]);
+  const researchTree =
+    loadedCountry?.key === currentKey ? (loadedCountry.complete.trees[category] ?? tree) : tree;
   const all =
     tree?.ranks
       .flatMap((rank) => [...rank.research, ...rank.special])
@@ -374,7 +374,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, "");
   const matches = all.filter((unit) =>
-    vehicleSearchText(unit)
+    (unit.name + (unit.nameEn || "") + unit.id)
       .normalize("NFKC")
       .toLowerCase()
       .replace(/[^\p{L}\p{N}]/gu, "")
@@ -481,8 +481,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       return next;
     });
   function add(item: CartItem) {
-    if (cart.some((old) => old.fingerprint === item.fingerprint))
-      return t("这份报价已经在购物车中。");
+    if (cart.some((old) => old.fingerprint === item.fingerprint)) return t("这份报价已经在购物车中。");
     if (cart.length >= 500) return t("购物车已满，请导出备份并移除部分报价。");
     const replacing =
       item.kind === "modifications" &&
@@ -594,17 +593,12 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
             <span>
               <strong>{t("筛选与操作")}</strong>
               <small>
-                {localize(P.countries[country] || t("选择国家"))} ·{" "}
-                {localize(P.categories[category])}
-                {localize(" ")}· {localize(mode.toUpperCase())}
-                {localize(
-                  query ? t(" · 搜索：{0}", [query]) : filter !== "all" ? t(" · 已筛选") : "",
-                )}
+                {P.countries[country] || t("选择国家")} · {P.categories[category]} ·{" "}
+                {mode.toUpperCase()}
+                {query ? ` · 搜索：${query}` : filter !== "all" ? t(" · 已筛选") : ""}
               </small>
             </span>
-            <span className="mobile-tools-label">
-              {localize(mobileToolsOpen ? t("收起") : t("展开"))}
-            </span>
+            <span className="mobile-tools-label">{mobileToolsOpen ? t("收起") : t("展开")}</span>
             <Chevron className="mobile-tools-chevron" />
           </button>
         </div>
@@ -615,58 +609,75 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                 <summary
                   onKeyDown={countryKeys}
                   className="country-trigger"
-                  aria-label={t("选择国家：{0}", [P.countries[country] || t("未选择")])}
+                  aria-label={`选择国家：${P.countries[country] || t("未选择")}`}
                 >
-                  {localize(
-                    country && <img className="country-flag" alt="" src={P.flags[country]} />,
-                  )}
-                  <span>{localize(P.countries[country] || t("选择国家"))}</span>
+                  {country && <img className="country-flag" alt="" src={P.flags[country]} />}
+                  <span>{P.countries[country] || t("选择国家")}</span>
                   <Chevron className="country-chevron" />
                 </summary>
                 <div className="country-options">
-                  {localize(
-                    Object.entries(P.countries).map(([id, name]) => (
-                      <button
-                        className="country-option"
-                        onKeyDown={countryKeys}
-                        key={id}
-                        aria-pressed={country === id}
-                        onClick={() => {
-                          reset();
-                          chooseCountry(id);
-                          if (countryPicker.current) {
-                            countryPicker.current.open = false;
-                            countryPicker.current.querySelector("summary")?.focus();
-                          }
-                        }}
-                      >
-                        <img className="country-flag" alt="" src={P.flags[id]} />
-                        <span>{localize(name)}</span>
-                        <span className="country-selected">
-                          {localize(country === id ? "✓" : "")}
-                        </span>
-                      </button>
-                    )),
-                  )}
+                  {Object.entries(P.countries).map(([id, name]) => (
+                    <button
+                      className="country-option"
+                      onKeyDown={countryKeys}
+                      key={id}
+                      aria-pressed={country === id}
+                      onClick={() => {
+                        reset();
+                        chooseCountry(id);
+                        if (countryPicker.current) {
+                          countryPicker.current.open = false;
+                          countryPicker.current.querySelector("summary")?.focus();
+                        }
+                      }}
+                    >
+                      <img className="country-flag" alt="" src={P.flags[id]} />
+                      <span>{name}</span>
+                      <span className="country-selected">{country === id ? "✓" : ""}</span>
+                    </button>
+                  ))}
                 </div>
               </details>
             </div>
             <div className="control-divider" />
             <div className="category-tabs">
-              {localize(
-                Object.entries(P.categories).map(([id, name]) => (
-                  <button
-                    aria-pressed={category === id}
-                    key={id}
-                    onClick={() => {
-                      reset();
-                      chooseCategory(id);
-                    }}
-                  >
-                    {localize(name)}
-                  </button>
-                )),
-              )}
+              {Object.entries(P.categories).map(([id, name]) => (
+                <button
+                  aria-pressed={category === id}
+                  key={id}
+                  onClick={() => {
+                    reset();
+                    chooseCategory(id);
+                  }}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            <div className="tree-status">
+              <div>
+                <strong>
+                  {P.countries[country] || t("选择国家")} / {P.categories[category]}
+                </strong>
+                <span>
+                  {tree
+                    ? `${tree.counts.research} 辆常规研发 · ${tree.counts.special} 辆独立获取`
+                    : !country
+                      ? t("选定国家后读取资料")
+                      : countryEntry && loadedCountry?.key !== currentKey
+                        ? t("正在读取该国全部资料")
+                        : t("暂无官方研发树")}
+                </span>
+              </div>
+              <div className="legend">
+                <span>
+                  <i className="legend-line" />{t("前置研发")}</span>
+                <span>
+                  <i className="legend-folder" />{t("折叠组")}</span>
+                <span>
+                  <i className="legend-gold" />{t("独立获取")}</span>
+                <span>左上金色条纹：新载具</span>
+              </div>
             </div>
           </nav>
           <section className="controls">
@@ -687,39 +698,27 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                   />
                   <kbd>/</kbd>
                 </label>
-                {localize(
-                  showResults && query && (
-                    <div className="search-results">
-                      {localize(
-                        matches.slice(0, 9).map((unit) => (
-                          <button key={unit.id} onClick={() => select(unit.id, true)}>
-                            <span>{vehicleName(unit)}</span>
-                            <small>Rank {localize(unit.rank)}</small>
-                          </button>
-                        )),
-                      )}
-                      <p>
-                        {localize(matches.length)} {t("个匹配；点击定位并高亮路线。")}
-                      </p>
-                    </div>
-                  ),
+                {showResults && query && (
+                  <div className="search-results">
+                    {matches.slice(0, 9).map((unit) => (
+                      <button key={unit.id} onClick={() => select(unit.id, true)}>
+                        <span>{vehicleDisplayName(unit.name)}</span>
+                        <small>Rank {unit.rank}</small>
+                      </button>
+                    ))}
+                    <p>{matches.length}{t("个匹配；点击定位并高亮路线。")}</p>
+                  </div>
                 )}
               </div>
-              <label className="compact-field">
-                {t("高亮权重")}
-                <GameSelect value={mode} onValueChange={(value) => setMode(value as Mode)}>
-                  {localize(
-                    (Object.entries(modes) as [Mode, string][]).map(([id, name]) => (
-                      <option value={id} key={id}>
-                        {localize(name)} {localize(id.toUpperCase())}
-                      </option>
-                    )),
-                  )}
+              <label className="compact-field">{t("高亮权重")}<GameSelect value={mode} onValueChange={(value) => setMode(value as Mode)}>
+                  {(Object.entries(modes) as [Mode, string][]).map(([id, name]) => (
+                    <option value={id} key={id}>
+                      {name} {id.toUpperCase()}
+                    </option>
+                  ))}
                 </GameSelect>
               </label>
-              <label className="compact-field">
-                {t("右侧载具")}
-                <GameSelect value={filter} onValueChange={(value) => setFilter(value)}>
+              <label className="compact-field">{t("右侧载具")}<GameSelect value={filter} onValueChange={(value) => setFilter(value)}>
                   <option value="all">{t("全部特殊载具")}</option>
                   <option value="premium">{t("高级载具")}</option>
                   <option value="gold">{t("金币车")}</option>
@@ -728,21 +727,15 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                   <option value="other">{t("活动 / 其他")}</option>
                 </GameSelect>
               </label>
-              <button className="quiet-button calc-open" disabled={!tree} onClick={openParts}>
-                {t("研发配件")}
-              </button>
+              <button className="quiet-button calc-open" disabled={!tree} onClick={openParts}>{t("研发配件")}</button>
               <button
                 className="quiet-button calc-open"
                 disabled={!tree}
                 onClick={() => setModal("vehicle")}
-              >
-                {t("研发载具")}
-              </button>
-              <button className="quiet-button cart-button" onClick={() => setModal("cart")}>
-                {t("购物车")}
-                {localize(" ")}
+              >{t("研发载具")}</button>
+              <button className="quiet-button cart-button" onClick={() => setModal("cart")}>{t("购物车")}{" "}
                 <span className="cart-badge" key={pulse}>
-                  {localize(cart.length)}
+                  {cart.length}
                 </span>
               </button>
               <TreeGarageSync />
@@ -753,17 +746,15 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                   setExpanded(allOpen ? new Set() : new Set(groups.map((node) => node.id)))
                 }
               >
-                {localize(allOpen ? t("收起折叠组") : t("展开折叠组"))}
+                {allOpen ? t("收起折叠组") : t("展开折叠组")}
               </button>
               <button
                 className="quiet-button wt-vehicle-compare-trigger"
                 onClick={() => setComparisonOpen(true)}
                 aria-haspopup="dialog"
-              >
-                {t("\u8F7D\u5177\u5BF9\u6BD4")}
-                {localize(" ")}
+              >{t("载具对比")}{" "}
                 <span className="cart-badge">
-                  {localize(comparedVehicles.length)} / {localize(VEHICLE_COMPARE_LIMIT)}
+                  {comparedVehicles.length} / {VEHICLE_COMPARE_LIMIT}
                 </span>
               </button>
               <div className="zoom-control">
@@ -777,7 +768,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                 >
                   −
                 </button>
-                <output>{localize(Math.round(zoom * 100))}%</output>
+                <output>{Math.round(zoom * 100)}%</output>
                 <button
                   onClick={() => setAutoZoom(true)}
                   aria-pressed={autoZoom}
@@ -806,22 +797,14 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                 </button>
               </div>
               <button className="quiet-button" onClick={() => void fullscreen()}>
-                {localize(full || fallbackFull ? t("退出全屏") : t("⛶ 全屏"))}
+                {full || fallbackFull ? t("退出全屏") : t("⛶ 全屏")}
               </button>
             </div>
           </section>
           <div className="mobile-tools-source">
-            <span>
-              {t("资料更新 ·")}
-              {localize(P.checkedAt.slice(0, 10))}
-            </span>
-            <a
-              href={`${P.sources[category].url}?v=t&t_c=${country}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t("官方原树 ↗")}
-            </a>
+            <TreeDataVersion
+              payload={loadedCountry?.key === currentKey ? loadedCountry.value : null}
+            />
           </div>
           <button
             className="quiet-button mobile-tools-done"
@@ -831,283 +814,202 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
               if (countryPicker.current) countryPicker.current.open = false;
               mobileToolsToggle.current?.focus();
             }}
-          >
-            {t("收起并查看科技树")}
-          </button>
+          >{t("收起并查看科技树")}</button>
         </div>
       </section>
-      <div className="tree-status">
-        <div>
-          <strong>
-            {localize(P.countries[country] || t("选择国家"))} / {localize(P.categories[category])}
-          </strong>
-          <span>
-            {localize(
-              tree
-                ? t("{0} 辆常规研发 · {1} 辆独立获取", [tree.counts.research, tree.counts.special])
-                : !country
-                  ? t("选定国家后读取资料")
-                  : countryEntry && loadedCountry?.key !== currentKey
-                    ? t("正在读取该国全部资料")
-                    : t("暂无官方研发树"),
-            )}
-          </span>
-        </div>
-        <div className="legend">
-          <span>
-            <i className="legend-line" />
-            {t("前置研发")}
-          </span>
-          <span>
-            <i className="legend-folder" />
-            {t("折叠组")}
-          </span>
-          <span>
-            <i className="legend-gold" />
-            {t("独立获取")}
-          </span>
-        </div>
-      </div>
       <main
         className="viewport tree-viewport"
         ref={viewport}
         data-tree-gestures={tree ? "true" : undefined}
         aria-label={t("可上下左右滚动的研发树")}
       >
-        {localize(
-          !country ? (
-            <section className="nation-landing">
-              <div className="nation-landing-copy">
-                <img
-                  src="https://warthunder.com/assets/img/svg/logo-wt.svg"
-                  width={167}
-                  height={80}
-                  alt="War Thunder"
-                />
-                <h2>{t("选择你的研发国家")}</h2>
-                <p>{t("选定后一次读取该国所有军种与配件资料，下次自动恢复。")}</p>
-              </div>
-              <div className="nation-grid">
-                {localize(
-                  Object.entries(P.countries).map(([id, name]) => (
-                    <button
-                      className="nation-choice"
-                      key={id}
-                      onClick={() => {
-                        reset();
-                        chooseCountry(id);
-                      }}
-                    >
-                      <img src={P.flags[id]} alt="" />
-                      <span>{localize(name)}</span>
-                      <small>{t("查看研发树 →")}</small>
-                    </button>
-                  )),
-                )}
-              </div>
-            </section>
-          ) : countryEntry && loadedCountry?.key !== currentKey ? (
-            <WarThunderLoading
-              compact
-              title={t("载入{0}全部载具资料", [P.countries[country]])}
-              progress={
-                countryProgress?.key === currentKey ? countryProgress : { received: 0, total: 0 }
-              }
-              error={countryError?.key === currentKey ? countryError.message : undefined}
-              retry={
-                countryError?.key === currentKey
-                  ? () => {
-                      setCountryError(null);
-                      setCountryProgress(null);
-                      setCountryRetry((value) => value + 1);
-                    }
-                  : undefined
-              }
-            />
-          ) : tree ? (
-            <TreeCanvas
-              {...{
-                tree,
-                catalog: P,
-                mode,
-                selected,
-                query,
-                expanded,
-                toggle,
-                zoom,
-                filter,
-                locate,
-              }}
-              onSelect={select}
-            />
-          ) : (
-            <div className="empty-state">
-              <span>{t("暂无此军种")}</span>
-              <h2>{t("官方 Wiki 尚未列出这棵研发树")}</h2>
-              <p>{t("切换国家或军种继续查看。")}</p>
+        {!country ? (
+          <section className="nation-landing">
+            <div className="nation-landing-copy">
+              <img
+                src="https://warthunder.com/assets/img/svg/logo-wt.svg"
+                width={167}
+                height={80}
+                alt="War Thunder"
+              />
+              <h2>{t("选择你的研发国家")}</h2>
+              <p>{t("选定后一次读取该国所有军种与配件资料，下次自动恢复。")}</p>
             </div>
-          ),
+            <div className="nation-grid">
+              {Object.entries(P.countries).map(([id, name]) => (
+                <button
+                  className="nation-choice"
+                  key={id}
+                  onClick={() => {
+                    reset();
+                    chooseCountry(id);
+                  }}
+                >
+                  <img src={P.flags[id]} alt="" />
+                  <span>{name}</span>
+                  <small>{t("查看研发树 →")}</small>
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : countryEntry && loadedCountry?.key !== currentKey ? (
+          <WarThunderLoading
+            compact
+            title={`载入${P.countries[country]}全部载具资料`}
+            progress={
+              countryProgress?.key === currentKey ? countryProgress : { received: 0, total: 0 }
+            }
+            error={countryError?.key === currentKey ? countryError.message : undefined}
+            retry={
+              countryError?.key === currentKey
+                ? () => {
+                    setCountryError(null);
+                    setCountryProgress(null);
+                    setCountryRetry((value) => value + 1);
+                  }
+                : undefined
+            }
+          />
+        ) : tree ? (
+          <TreeCanvas
+            {...{ tree, catalog: P, mode, selected, query, expanded, toggle, zoom, filter, locate }}
+            onSelect={select}
+          />
+        ) : (
+          <div className="empty-state">
+            <span>{t("暂无此军种")}</span>
+            <h2>{t("官方 Wiki 尚未列出这棵研发树")}</h2>
+            <p>{t("切换国家或军种继续查看。")}</p>
+          </div>
         )}
         <footer className="footnote">
           <div className="footnote-intro">
             <p>
-              {t(
-                "从上往下沿箭头研发；折叠组可以展开。AB / RB / SB 切换后显示当前模式权重。配件与载具分别计价，出击队列和购物车本地保存。",
-              )}
+              从上往下沿箭头研发；折叠组可以展开。AB / RB / SB
+              切换后显示当前模式权重。配件与载具分别计价，出击队列和购物车本地保存。
             </p>
-            <span className="tree-source">
-              {t("官方 Wiki ·")}
-              {localize(P.checkedAt.slice(0, 10))}
+            <TreeDataVersion
+              payload={loadedCountry?.key === currentKey ? loadedCountry.value : null}
+            />
+          </div>
+          <div>
+            <span>{tree?.edges.length || 0} 条分支连线</span>
+            {selected && <button onClick={() => setSelected(null)}>{t("清除路线高亮")}</button>}
+            <span>
+              {loadedCountry?.key === currentKey
+                ? cacheLabel(loadedCountry.cache)
+                : t("选定国家后读取资料")}
+              {!remembered ? t(" · 无法记住选择") : ""}{t("· 数据以游戏内为准")}</span>
+          </div>
+        </footer>
+        {unit && (
+          <Modal
+            className="vehicle-detail-dialog"
+            close={() => setSelected(null)}
+            subtitle={t("性能、武器与研发资料")}
+            title={
               <a
-                href={`${P.sources[category].url}?v=t&t_c=${country}`}
+                className="detail-title-link"
+                href={`https://wiki.warthunder.com/unit/${encodeURIComponent(unit.id)}`}
                 target="_blank"
                 rel="noreferrer"
               >
-                {t("官方原树 ↗")}
+                {vehicleDisplayName(unit.name)} <span aria-hidden="true">↗</span>
               </a>
-            </span>
-          </div>
-          <div>
-            <span>
-              {localize(tree?.edges.length || 0)} {t("条官方分支连线")}
-            </span>
-            {localize(
-              selected && <button onClick={() => setSelected(null)}>{t("清除路线高亮")}</button>,
-            )}
-            <span>
-              {localize(
-                loadedCountry?.key === currentKey
-                  ? cacheLabel(loadedCountry.cache)
-                  : t("选定国家后读取资料"),
+            }
+          >
+            <VehicleDetails
+              unit={unit}
+              modifications={modifications?.[unit.id]}
+              catalog={P}
+              country={country}
+              category={category}
+              mode={mode}
+              path={path
+                .map((id) => indexed.units.get(id))
+                .filter((value): value is NonNullable<typeof value> => !!value)}
+              onImage={() => setModal("image")}
+              onVehicle={() => setModal("vehicle")}
+              onParts={openParts}
+              onSelect={setSelected}
+              onCompare={
+                !comparedVehicles.length || comparedVehicles[0].category === category
+                  ? () =>
+                      setComparedVehicles((old) =>
+                        addComparedVehicle(old, { unit, country, category }),
+                      )
+                  : undefined
+              }
+              comparisonAdded={comparedVehicles.some(
+                (entry) => comparedVehicleKey(entry) === `${country}:${unit.id}`,
               )}
-              {localize(!remembered ? t(" · 无法记住选择") : "")} {t("· 数据以游戏内为准")}
-            </span>
-          </div>
-        </footer>
-        {localize(
-          unit && (
-            <Modal
-              className="vehicle-detail-dialog"
-              close={() => setSelected(null)}
-              subtitle={t("性能、武器与研发资料")}
-              title={localize(
-                <a
-                  className="detail-title-link"
-                  href={`https://wiki.warthunder.com/unit/${encodeURIComponent(unit.id)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {vehicleName(unit)} <span aria-hidden="true">↗</span>
-                </a>,
-              )}
-            >
-              <VehicleDetails
-                unit={unit}
-                modifications={modifications?.[unit.id]}
-                catalog={P}
-                country={country}
-                category={category}
-                mode={mode}
-                path={path
-                  .map((id) => indexed.units.get(id))
-                  .filter((value): value is NonNullable<typeof value> => !!value)}
-                onImage={() => setModal("image")}
-                onVehicle={() => setModal("vehicle")}
-                onParts={openParts}
-                onSelect={setSelected}
-                onCompare={
-                  !comparedVehicles.length || comparedVehicles[0].category === category
-                    ? () =>
-                        setComparedVehicles((old) =>
-                          addComparedVehicle(old, { unit, country, category }),
-                        )
-                    : undefined
-                }
-                comparisonAdded={comparedVehicles.some(
-                  (entry) => comparedVehicleKey(entry) === `${country}:${unit.id}`,
-                )}
-                comparisonFull={comparedVehicles.length >= VEHICLE_COMPARE_LIMIT}
-              />
-            </Modal>
-          ),
+              comparisonFull={comparedVehicles.length >= VEHICLE_COMPARE_LIMIT}
+            />
+          </Modal>
         )}
       </main>
-      {localize(
-        (cartError || cartStorageError) && (
-          <p role="alert" className="cart-error">
-            {localize(cartError || cartStorageError)}
-          </p>
-        ),
+      {(cartError || cartStorageError) && (
+        <p role="alert" className="cart-error">
+          {cartError || cartStorageError}
+        </p>
       )}
-      {localize(
-        modal === "image" && unit && (
-          <Modal
-            className="vehicle-image-modal"
-            title={vehicleName(unit)}
-            subtitle={t("官方载具大图")}
-            close={() => setModal(null)}
-          >
-            <VehicleImage key={unit.id} unit={unit} />
+      {modal === "image" && unit && (
+        <Modal
+          className="vehicle-image-modal"
+          title={vehicleDisplayName(unit.name)}
+          subtitle={t("官方载具大图")}
+          close={() => setModal(null)}
+        >
+          <VehicleImage key={unit.id} unit={unit} />
+        </Modal>
+      )}
+      {modal === "parts" && tree && modifications && (
+        <ModificationCalculator
+          {...{ catalog: P, modifications, tree, country, category, selected, add }}
+          close={() => setModal(null)}
+        />
+      )}{" "}
+      {modal === "vehicle" &&
+        researchTree &&
+        (accountId && (workspace?.userId !== accountId || !workspace.ready) ? (
+          <Modal title={t("正在读取云端研发计划")} close={() => setModal(null)}>
+            <p className="calc-note">{t("请等待账号数据读取完成。如读取失败，可从用户名菜单打开云端数据重试。")}</p>
           </Modal>
-        ),
-      )}
-      {localize(
-        modal === "parts" && tree && modifications && (
-          <ModificationCalculator
-            {...{ catalog: P, modifications, tree, country, category, selected, add }}
+        ) : (
+          <VehicleCalculator
+            key={`${accountId || "guest"}:${country}:${category}:${selected || "saved"}`}
+            {...{ catalog: P, country, category, selected, add }}
+            tree={researchTree}
+            visibleTree={tree ?? researchTree}
             close={() => setModal(null)}
           />
-        ),
+        ))}{" "}
+      {modal === "cart" && (
+        <Cart
+          items={cart}
+          remove={remove}
+          error={cartError || cartStorageError}
+          close={() => setModal(null)}
+        />
       )}
-      {localize(" ")}
-      {localize(
-        modal === "vehicle" &&
-          tree &&
-          (accountId && (workspace?.userId !== accountId || !workspace.ready) ? (
-            <Modal title={t("正在读取云端研发计划")} close={() => setModal(null)}>
-              <p className="calc-note">
-                {t("请等待账号数据读取完成。如读取失败，可从用户名菜单打开云端数据重试。")}
-              </p>
-            </Modal>
-          ) : (
-            <VehicleCalculator
-              key={`${accountId || "guest"}:${country}:${category}:${selected || "saved"}`}
-              {...{ catalog: P, tree, country, category, selected, add }}
-              close={() => setModal(null)}
-            />
-          )),
-      )}
-      {localize(" ")}
-      {localize(
-        modal === "cart" && (
-          <Cart
-            items={cart}
-            remove={remove}
-            error={cartError || cartStorageError}
-            close={() => setModal(null)}
-          />
-        ),
-      )}
-      {localize(
-        comparisonOpen && (
-          <VehicleComparison
-            entries={comparisonEntries}
-            catalog={P}
-            initialMode={mode === "ab" ? "ab" : "rb"}
-            close={() => setComparisonOpen(false)}
-            onRemove={(keys) => setComparedVehicles((old) => removeComparedVehicles(old, keys))}
-            onSetBaseline={(key) =>
-              setComparedVehicles((old) => setComparedVehicleBaseline(old, key))
-            }
-          />
-        ),
+      {comparisonOpen && (
+        <VehicleComparison
+          entries={comparisonEntries}
+          catalog={P}
+          initialMode={mode === "ab" ? "ab" : "rb"}
+          close={() => setComparisonOpen(false)}
+          onRemove={(keys) => setComparedVehicles((old) => removeComparedVehicles(old, keys))}
+          onSetBaseline={(key) =>
+            setComparedVehicles((old) => setComparedVehicleBaseline(old, key))
+          }
+        />
       )}
     </div>
   );
   return (
     <WorkbenchPages.Provider value={{ tree: treePage, lineups: lineupsPage }}>
       <AppUpdateNotice country={page === "tree" || page === "lineups" ? country : undefined} />
-      {localize(children)}
+      {children}
     </WorkbenchPages.Provider>
   );
 }

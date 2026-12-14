@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "clockSeconds": 1,
+  "extraRespawnsPerSlot": 2,
+  "tankWaitSeconds": 45,
+  "defenseWaitSeconds": 90,
+  "spawnRadiusMeters": 1,
+  "nativeRespawnDelaySeconds": 0.01,
+  "basis": "Training design: finite replacement lives at each slot's original native rear spawn. No healing or ammunition restoration while alive."
+}

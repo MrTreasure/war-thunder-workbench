@@ -1,5 +1,6 @@
+import { t } from "../i18n/core";
 import { useLocale } from "../i18n/react";
-import { localize, t } from "../i18n/core";
+import { statsCountryFlag } from "../stats-country";
 import { Chevron } from "./Chevron";
 /* Select-only combobox: focus remains on the trigger; options use aria-activedescendant. */
 /* oxlint-disable jsx-a11y/prefer-tag-over-role */
@@ -27,13 +28,23 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "onChange" 
   value: string | number;
   onValueChange: (value: string) => void;
   children: ReactNode;
-  displayValue?: ReactNode;
+  renderOption?: (value: string) => ReactNode;
   renderValue?: (value: string) => ReactNode;
-  renderOption?: (option: Readonly<Entry>) => ReactNode;
+  countryFlags?: boolean;
   menuClassName?: string;
-  menuAlign?: "start" | "end";
 };
 
+function flagLabel(o: Entry) {
+  const flag = statsCountryFlag(o.value);
+  return flag ? (
+    <span className="wt-select-country">
+      <img alt="" src={flag.url} width={24} height={16} />
+      {o.label}
+    </span>
+  ) : (
+    o.label
+  );
+}
 function text(children: ReactNode): string {
   return Children.toArray(children)
     .map((child): string => {
@@ -66,11 +77,10 @@ export function GameSelect({
   value,
   onValueChange,
   children,
-  displayValue,
-  renderValue,
+  countryFlags,
   renderOption,
+  renderValue,
   menuClassName = "",
-  menuAlign = "start",
   className = "",
   disabled,
   id,
@@ -78,8 +88,7 @@ export function GameSelect({
   onBlur,
   ...props
 }: Props) {
-  useLocale();
-
+ useLocale();
   const uid = useId();
   const triggerId = id || `${uid}-trigger`;
   const menuId = `${uid}-menu`;
@@ -135,7 +144,7 @@ export function GameSelect({
       setOpen(false);
     } else if (event.key === "Tab") setOpen(false);
     else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      const now = Date.now();
+      const now = event.timeStamp;
       const query = now - search.current.time > 700 ? event.key : search.current.text + event.key;
       search.current = { text: query, time: now };
       const repeated = [...query].every((char) => char === query[0]);
@@ -173,7 +182,7 @@ export function GameSelect({
       const maxHeight = Math.max(40, Math.min(344, up ? above : below));
       popup.style.width = `${popupWidth}px`;
       popup.style.maxHeight = `${maxHeight}px`;
-      popup.style.left = `${Math.max(left + 8, Math.min(menuAlign === "end" ? rect.right - popupWidth : rect.left, left + width - popupWidth - 8))}px`;
+      popup.style.left = `${Math.max(left + 8, Math.min(rect.left, left + width - popupWidth - 8))}px`;
       popup.style.top = `${up ? Math.max(top + 8, rect.top - Math.min(popup.scrollHeight, maxHeight) - 4) : rect.bottom + 4}px`;
     }
     const toggled = (event: ToggleEvent) => {
@@ -198,7 +207,7 @@ export function GameSelect({
       window.visualViewport?.removeEventListener("resize", place);
       window.visualViewport?.removeEventListener("scroll", place);
     };
-  }, [open, menuAlign]);
+  }, [open]);
   useEffect(() => {
     if (open) document.getElementById(`${menuId}-${active}`)?.scrollIntoView({ block: "nearest" });
   }, [open, active, menuId]);
@@ -225,71 +234,71 @@ export function GameSelect({
         }}
       >
         <span className="wt-select-label">
-          {displayValue ?? renderValue?.(String(value)) ?? options[chosen]?.label ?? t("请选择")}
+          {renderValue?.(String(value)) ??
+            (countryFlags && options[chosen]
+              ? flagLabel(options[chosen])
+              : options[chosen]?.label || t("请选择"))}
         </span>
         <Chevron className="wt-select-chevron" />
       </button>
-      {localize(
-        open &&
-          portalHost &&
-          createPortal(
-            <div
-              id={menuId}
-              ref={menu}
-              className={`wt-select-menu ${menuClassName}`}
-              popover="auto"
-              role="listbox"
-              tabIndex={-1}
-              aria-labelledby={triggerId}
-              onKeyDown={(event) => event.stopPropagation()}
-            >
-              {localize(
-                options.map((option, index) => (
-                  <Fragment key={`${option.value}-${index}`}>
-                    {localize(
-                      option.group && option.group !== options[index - 1]?.group && (
-                        <div className="wt-select-group" role="presentation">
-                          {option.group}
-                        </div>
-                      ),
-                    )}
-                    <div
-                      id={`${menuId}-${index}`}
-                      className="wt-select-option"
-                      role="option"
-                      tabIndex={-1}
-                      aria-selected={index === chosen}
-                      aria-disabled={option.disabled || undefined}
-                      data-active={index === active || undefined}
-                      title={option.label}
-                      onPointerDown={(event) => event.preventDefault()}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          choose(index);
-                        }
-                      }}
-                      onPointerMove={(event) => {
-                        if (event.pointerType === "mouse" && !option.disabled) setActive(index);
-                      }}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        event.stopPropagation();
-                        choose(index);
-                      }}
-                    >
-                      <span className="wt-select-check" aria-hidden="true">
-                        {localize(index === chosen ? "✓" : "")}
-                      </span>
-                      <span>{renderOption?.(option) ?? option.label}</span>
-                    </div>
-                  </Fragment>
-                )),
-              )}
-            </div>,
-            portalHost,
-          ),
-      )}
+      {open &&
+        portalHost &&
+        createPortal(
+          <div
+            id={menuId}
+            ref={menu}
+            className={`wt-select-menu ${menuClassName}`}
+            popover="auto"
+            role="listbox"
+            tabIndex={-1}
+            aria-labelledby={triggerId}
+            onKeyDown={(event) => event.stopPropagation()}
+          >
+            {options.map((option, index) => (
+              <Fragment key={`${option.value}-${index}`}>
+                {option.group && option.group !== options[index - 1]?.group && (
+                  <div className="wt-select-group" role="presentation">
+                    {option.group}
+                  </div>
+                )}
+                <div
+                  id={`${menuId}-${index}`}
+                  className="wt-select-option"
+                  role="option"
+                  tabIndex={-1}
+                  aria-selected={index === chosen}
+                  aria-disabled={option.disabled || undefined}
+                  data-active={index === active || undefined}
+                  title={option.label}
+                  onPointerDown={(event) => event.preventDefault()}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      choose(index);
+                    }
+                  }}
+                  onPointerMove={(event) => {
+                    if (event.pointerType === "mouse" && !option.disabled) setActive(index);
+                  }}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    choose(index);
+                  }}
+                >
+                  <span className="wt-select-check" aria-hidden="true">
+                    {index === chosen ? "✓" : ""}
+                  </span>
+                  <span>
+                    {renderOption?.(option.value) ??
+                      (countryFlags ? flagLabel(option) : option.label)}
+                  </span>
+                </div>
+              </Fragment>
+            ))}
+          </div>,
+          portalHost,
+        )}
     </>
   );
 }

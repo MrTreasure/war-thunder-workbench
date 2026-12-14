@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "maps": {
+    "avg_vietnam_hills": {
+      "mode": "full-map",
+      "imageSha256": "2820765de374118df06a077b932e3ad3a214813cb30425ed61b7f5ac379f6819",
+      "configurationCommit": null,
+      "configurationSha256": null,
+      "sourceBounds": null,
+      "targetBounds": [[-2048, -2048], [2048, 2048]],
+      "confirmedAt": null,
+      "confirmationBasis": "prior-user-confirmation"
+    },
+    "avg_american_valley": {
+      "mode": "datamine-bounds",
+      "imageSha256": "795d710058daf62cac192944455cae3569cf3ea99186933d370ba79997072fa5",
+      "configurationCommit": "bf3b1a0a0a8b2cd3023f9db3185e0f6b86060669",
+      "configurationSha256": "e18bd6a6efc1d2c54249e90f80e109e03343e29eb286071f130739f6a915e2fa",
+      "sourceBounds": [[1024, 1024], [3072, 3072]],
+      "targetBounds": [[0, 0], [4096, 4096]],
+      "confirmedAt": "2026-12-03",
+      "confirmationBasis": "user-confirmed-new-range-overlay"
+    }
+  }
+}

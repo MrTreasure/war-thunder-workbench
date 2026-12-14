@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "maps": [
+    {
+      "mode": "cas",
+      "id": "japan",
+      "name": "战雷工作台 · CAS军演 · 日本",
+      "description": "自定义战斗CAS军演：双方地面AI推进交战，支持独自训练或多人加入，游戏内选机、选挂载和出生点。",
+      "status": "candidate",
+      "metadata": [
+        "16 对 16地面AI（入门无防空）",
+        "单人／多人房间",
+        "3档强度"
+      ]
+    },
+    {
+      "mode": "air",
+      "id": "vietnam",
+      "name": "越南",
+      "description": "机库自选飞机，面对携带R-77-1的Su-30SM2练习空战与生存。",
+      "status": "candidate",
+      "metadata": [
+        "单敌机／双敌机",
+        "3档强度",
+        "待游戏内试飞"
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import tagTheme from "../data/game-tag-theme.json";
 import type { CountryPayload, LineupRules, Mode, Vehicle } from "./models";
 import { indexTree } from "./planner";
 import { object } from "./validation";
+export { decodeLineup, encodeLineup, shareCountry } from "./lineup-share-code";
 export type BattleType = "air" | "ground" | "naval";
 export interface Lineup {
   id: string;
@@ -59,58 +60,6 @@ export function validLineups(value: unknown, maxSlots: number): value is Lineup[
         new Set(row.slots.filter(Boolean)).size === row.slots.filter(Boolean).length,
     )
   );
-}
-export function shareCountry(raw: string, rules: LineupRules) {
-  const code = raw.trim();
-  if (code.length !== 2 + rules.maxSlots * 2 || [...code].some((c) => !rules.alphabet.includes(c)))
-    throw Error(`分享码必须是 ${2 + rules.maxSlots * 2} 位数字及大小写字母，请检查长度和空格。`);
-  const country = Object.entries(rules.countryCodes).find(
-    ([, prefix]) => prefix === code.slice(0, 2),
-  )?.[0];
-  if (!country) throw Error("国家码不存在，请保留分享码的原始大小写。");
-  return country;
-}
-export function encodeLineup(
-  country: string,
-  slots: (string | null)[],
-  codes: Record<string, string>,
-  rules: LineupRules,
-) {
-  if (slots.length > rules.maxSlots) throw Error("载具数量超过队列槽位上限。");
-  const reverse = new Map(Object.entries(codes).map(([code, id]) => [id, code]));
-  const prefix = rules.countryCodes[country];
-  if (!prefix) throw Error("国家不存在。");
-  if (new Set(slots.filter(Boolean)).size !== slots.filter(Boolean).length)
-    throw Error("同一载具不能占用多个槽位。");
-  return (
-    prefix +
-    Array.from({ length: rules.maxSlots }, (_, i) => {
-      const id = slots[i];
-      if (!id) return rules.emptyCode;
-      const code = reverse.get(id);
-      if (!code) throw Error(`载具 ${id} 尚无稳定编码，暂不能导出。`);
-      return code;
-    }).join("")
-  );
-}
-export function decodeLineup(
-  raw: string,
-  country: string,
-  codes: Record<string, string>,
-  rules: LineupRules,
-) {
-  if (shareCountry(raw, rules) !== country) throw Error("请先读取分享码对应国家的资料。");
-  const code = raw.trim();
-  const slots = Array.from({ length: rules.maxSlots }, (_, i) => {
-    const pair = code.slice(2 + i * 2, 4 + i * 2);
-    if (pair === rules.emptyCode) return null;
-    if (!Object.hasOwn(codes, pair))
-      throw Error(`槽位 ${i + 1} 的编码 ${pair} 不存在，请检查大小写或更新资料。`);
-    return codes[pair];
-  });
-  if (new Set(slots.filter(Boolean)).size !== slots.filter(Boolean).length)
-    throw Error("分享码包含重复载具，请检查编码。");
-  return slots;
 }
 export function inferBattle(
   slots: (string | null)[],

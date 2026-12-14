@@ -19,7 +19,7 @@ const {
   homeWatchPresentation,
   homeResearchStatus,
   homeResearchProgress,
-  homeResearchTotalPoints,
+  homeResearchRemainingPoints,
   homeResearchPrerequisites,
   homeVehiclePresentation,
 } = await import("data:text/javascript;base64," + Buffer.from(code).toString("base64"));
@@ -177,29 +177,102 @@ assert.equal(homeResearchProgress("cn_ztz_99a", null), null);
 assert.equal(homeResearchProgress("unknown", []), null);
 assert.deepEqual(homeResearchProgress("cn_ztz_99a", []), {
   completed: 0,
-  total: chain.length,
+  total: chain.length + 1,
   percent: 0,
 });
+const targetRP = homeVehiclePresentation("cn_ztz_99a").card.rp;
+const chainRP = chain.reduce((sum, id) => sum + homeVehiclePresentation(id).card.rp, 0);
 assert.deepEqual(homeResearchProgress("cn_ztz_99a", chain), {
   completed: chain.length,
-  total: chain.length,
-  percent: 100,
+  total: chain.length + 1,
+  percent: Math.floor((chainRP * 100) / (targetRP + chainRP)),
 });
 assert.equal(
   homeResearchProgress("cn_ztz_99a", chain.slice(1)).percent,
-  Math.floor(((chain.length - 1) * 100) / chain.length),
+  Math.floor(((chainRP - homeVehiclePresentation(chain[0]).card.rp) * 100) / (targetRP + chainRP)),
 );
-assert.equal(homeResearchProgress(chain.at(-1), []).percent, 100);
-
-const targetRP = homeVehiclePresentation("cn_ztz_99a").card.rp;
-const chainRP = chain.reduce((sum, id) => sum + homeVehiclePresentation(id).card.rp, 0);
-assert.equal(homeResearchTotalPoints("cn_ztz_99a", null), null);
-assert.equal(homeResearchTotalPoints("unknown", []), null);
-assert.equal(homeResearchTotalPoints("cn_ztz_99a", []), targetRP + chainRP);
-assert.equal(homeResearchTotalPoints("cn_ztz_99a", chain), targetRP);
-assert.equal(homeResearchTotalPoints("cn_ztz_99a", [...chain, "cn_ztz_99a"]), 0);
+assert.equal(homeResearchProgress(chain.at(-1), []).percent, 0);
+assert.deepEqual(homeResearchProgress("cn_ztz_99a", [...chain, "cn_ztz_99a"]), {
+  completed: chain.length + 1,
+  total: chain.length + 1,
+  percent: 100,
+});
 assert.equal(
-  homeResearchTotalPoints("cn_ztz_99a", chain.slice(1)),
+  homeResearchProgress("cn_ztz_99a", chain, new Map([["cn_ztz_99a", targetRP / 2]])).percent,
+  Math.floor(((chainRP + targetRP / 2) * 100) / (chainRP + targetRP)),
+  "Target partial research increases whole-route progress",
+);
+assert.deepEqual(
+  homeResearchProgress("cn_ztz_99a", chain, new Map([["cn_ztz_99a", targetRP]])),
+  { completed: chain.length + 1, total: chain.length + 1, percent: 100 },
+  "Fully researched, unpurchased target completes the route",
+);
+
+assert.equal(homeResearchRemainingPoints("cn_ztz_99a", null), null);
+assert.equal(homeResearchRemainingPoints("unknown", []), null);
+assert.equal(homeResearchRemainingPoints("cn_ztz_99a", []), targetRP + chainRP);
+assert.equal(homeResearchRemainingPoints("cn_ztz_99a", chain), targetRP);
+assert.equal(homeResearchRemainingPoints("cn_ztz_99a", [...chain, "cn_ztz_99a"]), 0);
+const savedResearch = homeDashboardSummary({
+  "wt-planner-v1:ground:china": { ...plan, target: "cn_ztz_99a", owned: [chain[0]] },
+}).plans[0];
+const manualResearch = homeDashboardSummary({
+  "wt-planner-v1:ground:china": {
+    ...plan,
+    target: "cn_ztz_99a",
+    owned: chain,
+    progress: 12345,
+  },
+}).plans[0];
+assert.equal(
+  manualResearch.targetProgress,
+  12345,
+  "Saved manual target RP remains available on home",
+);
+assert.equal(
+  homeResearchRemainingPoints(
+    manualResearch.targetId,
+    manualResearch.researchedIds,
+    new Map([[manualResearch.targetId, manualResearch.targetProgress]]),
+  ),
+  targetRP - 12345,
+  "Home remaining RP includes the saved target investment",
+);
+const bvmPrerequisites = homeResearchPrerequisites("ussr_t_80bvm");
+const bvmProgress = homeResearchProgress("ussr_t_80bvm", bvmPrerequisites);
+assert.equal(bvmProgress.completed, bvmPrerequisites.length);
+assert.equal(bvmProgress.total, bvmPrerequisites.length + 1);
+assert(bvmProgress.percent < 100, "T-80BVM must not show 100% while the target is unresearched");
+assert.equal(homeResearchRemainingPoints("ussr_t_80bvm", bvmPrerequisites), 400000);
+assert.equal(
+  homeResearchRemainingPoints(savedResearch.targetId, savedResearch.researchedIds),
+  targetRP + chainRP - homeVehiclePresentation(chain[0]).card.rp,
+  "No Gaijin binding: subtract saved researched vehicles from the whole route",
+);
+assert.equal(
+  homeResearchRemainingPoints("cn_ztz_99a", chain, new Map([["cn_ztz_99a", 12345]])),
+  Math.max(0, targetRP - 12345),
+  "Gaijin adds verified partial target RP deductions",
+);
+assert.equal(
+  homeResearchRemainingPoints("cn_ztz_99a", chain, new Map([["cn_ztz_99a", targetRP + 1]])),
+  0,
+  "Completed target cannot produce negative remaining RP",
+);
+assert.equal(
+  homeResearchRemainingPoints(
+    "cn_ztz_99a",
+    chain,
+    new Map([
+      ["cn_ztz_99a", null],
+      [chain[0], 12345],
+    ]),
+  ),
+  targetRP,
+  "Unknown partial progress stays at the baseline and completed vehicles are not deducted twice",
+);
+assert.equal(
+  homeResearchRemainingPoints("cn_ztz_99a", chain.slice(1)),
   targetRP + homeVehiclePresentation(chain[0]).card.rp,
 );
 console.log(

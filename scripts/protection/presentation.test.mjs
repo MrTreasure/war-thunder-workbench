@@ -77,7 +77,8 @@ test("analysis worker serves real model hits and cancellable map requests in a s
   const map = await pending;
   assert.equal(map.texels.length, map.frame.width * (map.completed - map.row) * 4);
   assert(map.frame.width * map.frame.height <= 20000);
-  assert(map.completed < map.frame.height);
+  assert.equal(map.done, false);
+  assert(map.progress < 1);
   worker.postMessage({ type: "cancel", scope: "map" });
   pending = wait((m) => m.type === "hit" && m.id === 3);
   worker.postMessage({
@@ -92,5 +93,5 @@ test("analysis worker serves real model hits and cancellable map requests in a s
   });
   await pending;
   assert(!messages.some((m) => m.type === "error"));
-  assert(!messages.some((m) => m.type === "map" && m.completed === m.frame.height));
+  assert(!messages.some((m) => m.type === "map" && m.done));
 });

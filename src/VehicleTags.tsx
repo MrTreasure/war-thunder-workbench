@@ -1,11 +1,11 @@
 import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { RedTicketAmount } from "./QueryPointsBalance";
 /* oxlint-disable react/set-state-in-effect */
 import { useEffect, useRef, useState } from "react";
 import { communityRequest } from "./lineup-community-api";
 import { GameTag, type GameTagTone } from "./components/GameTag";
 import { GameButton } from "./components/GameButton";
-import { GameSelect } from "./components/GameSelect";
 import { TagSelector, type TagChoice } from "./components/TagSelector";
 import { useTagCatalog, tagLabel } from "./game-tag-catalog";
 import { useGameTagAccess } from "./game-tag-access";
@@ -39,7 +39,7 @@ function VehicleTagDialog({
   close: () => void;
   applied: (page: VehicleTagPage) => void;
 }) {
-  useLocale();
+ useLocale();
   const access = useGameTagAccess();
   const tagCatalog = useTagCatalog("vehicle");
   const [value, setValue] = useState<TagChoice[]>([]);
@@ -58,7 +58,7 @@ function VehicleTagDialog({
     try {
       const result = await communityRequest<VehicleTagPage>(
         `vehicles/${encodeURIComponent(vehicleId)}/tags`,
-        { tag: value[0], version: page.currentVersion, requestId: requestId.current },
+        { tag: value[0], requestId: requestId.current },
       );
       applied(result);
       close();
@@ -71,7 +71,6 @@ function VehicleTagDialog({
   return (
     <Modal
       title={t("为载具打标")}
-      subtitle={page.versions.find((version) => version.id === page.currentVersion)?.label}
       className="wt-vehicle-tag-dialog"
       close={() => {
         if (!busy) close();
@@ -79,30 +78,29 @@ function VehicleTagDialog({
     >
       <div className="wt-vehicle-tag-dialog-body">
         <p className="calc-note">
-          {t("选择一个文案和样式。同一载具可重复打标，每次消耗 {0} 站内金鹰。", [quota.pointCost])}
+          选择一个文案和样式。同一载具可重复打标。
+          {quota.pointCost === 0 ? (
+            "打标不扣红票。"
+          ) : (
+            <>
+              每次消耗 <RedTicketAmount value={quota.pointCost} />。
+            </>
+          )}
         </p>
         <p>
-          {t("可用查询点 {0}", [
-            credits?.enabled ? (credits.remaining === null ? t("不限") : credits.remaining) : 0,
-          ])}
+          可用红票 <RedTicketAmount value={credits?.enabled ? (credits.remaining ?? t("不限")) : 0} />
         </p>
         <details className="calc-note">
-          <summary>{t("金鹰与展示规则")}</summary>
+          <summary>红票与展示规则</summary>
           <p>
-            {t(
-              "金鹰为站内查询权益，与战争雷霆官方金鹰无关。同文案累计次数；普通样式采用最后一次，材质样式采用最高档。标签按游戏大版本分别统计。",
-            )}
+            红票为本站查询权益，不可在游戏内使用。同文案跨版本累计次数；普通样式采用最后一次，材质样式采用最高档。
           </p>
         </details>
-        {quota.preview && (
-          <p className="calc-note">{t("预览金鹰独立记录，不影响正式账号余额。")}</p>
-        )}
+        {quota.preview && <p className="calc-note">预览红票独立记录，不影响正式账号余额。</p>}
         {access.error && (
           <p role="alert">
             {access.error}
-            <button type="button" onClick={access.refresh}>
-              {t("重试")}
-            </button>
+            <button type="button" onClick={access.refresh}>{t("重试")}</button>
           </p>
         )}
         <TagSelector
@@ -126,11 +124,9 @@ function VehicleTagDialog({
             {error}
           </p>
         )}
-        {exhausted && <p role="alert">{t("今日打标额度已达上限")}</p>}
+        {exhausted && <p role="alert">{credits?.enabled ? "红票不足" : "当前账号暂不可打标。"}</p>}
         <div className="wt-vehicle-tag-dialog-actions">
-          <button type="button" className="quiet-button" disabled={busy} onClick={close}>
-            {t("取消")}
-          </button>
+          <button type="button" className="quiet-button" disabled={busy} onClick={close}>{t("取消")}</button>
           <button
             type="button"
             className="quiet-button calc-open"
@@ -145,23 +141,23 @@ function VehicleTagDialog({
   );
 }
 export function VehicleTags({
+  showHeading,
   vehicleId,
   onResolved,
 }: {
   vehicleId: string;
+  showHeading?: boolean;
   onResolved?: (count: number) => void;
 }) {
-  useLocale();
+ useLocale();
   const account = useWorkbenchAccount();
   const tagCatalog = useTagCatalog("vehicle");
   const [page, setPage] = useState<VehicleTagPage | null>(null);
-  const [version, setVersion] = useState("");
   const [revision, setRevision] = useState(0);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    setVersion("");
     setPage(null);
     setOpen(false);
   }, [vehicleId]);
@@ -171,7 +167,7 @@ export function VehicleTags({
     setError("");
     setOpen(false);
     void communityRequest<VehicleTagPage>(
-      `vehicles/${encodeURIComponent(vehicleId)}/tags${version ? `?version=${encodeURIComponent(version)}` : ""}`,
+      `vehicles/${encodeURIComponent(vehicleId)}/tags`,
       undefined,
       abort.signal,
     )
@@ -188,37 +184,19 @@ export function VehicleTags({
         if (!abort.signal.aborted) setLoading(false);
       });
     return () => abort.abort();
-  }, [vehicleId, version, revision, account.session?.user?.id, account.identityVersion]);
+  }, [vehicleId, revision, account.session?.user?.id, account.identityVersion]);
   const current = page?.vehicleId === vehicleId ? page : null;
   useEffect(() => {
-    if (!loading && (!current || current.version === current.currentVersion))
-      onResolved?.(current?.tags.length || 0);
+    if (!loading) onResolved?.(current?.tags.length || 0);
   }, [loading, current, onResolved]);
   return (
     <section className="wt-vehicle-tags" aria-label={t("载具标签")}>
       <div className="wt-detail-section-heading">
-        <h3>{t("载具标签")}</h3>
-        {current && (
-          <GameSelect
-            value={current.version}
-            renderValue={() =>
-              current.versions.find((item) => item.id === current.version)?.label || current.version
-            }
-            aria-label={t("标签游戏版本")}
-            onValueChange={(value) => setVersion(String(value))}
-          >
-            {current.versions.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-                {item.id === current.currentVersion ? t(" · 当前版本") : ""}
-              </option>
-            ))}
-          </GameSelect>
-        )}
+        {showHeading && <h3>{t("载具标签")}</h3>}
         <GameButton
           tone="battle"
           title={!account.session?.user ? t("登录后可为载具打标") : undefined}
-          disabled={loading || !current || current.version !== current.currentVersion}
+          disabled={loading || !current}
           onClick={() => {
             if (!account.session?.user) {
               void account.login();
@@ -226,9 +204,7 @@ export function VehicleTags({
             }
             setOpen(true);
           }}
-        >
-          {t("为载具打标")}
-        </GameButton>
+        >{t("为载具打标")}</GameButton>
       </div>
       {loading ? (
         <output className="calc-note">{t("正在读取标签…")}</output>
@@ -239,9 +215,7 @@ export function VehicleTags({
             type="button"
             className="wt-vehicle-text-action"
             onClick={() => setRevision((value) => value + 1)}
-          >
-            {t("重试")}
-          </button>
+          >{t("重试")}</button>
         </p>
       ) : (
         <div className="wt-vehicle-tag-counts">
@@ -251,7 +225,7 @@ export function VehicleTags({
                   <GameTag tagId={tag.id} tone={tag.tone}>
                     {tagLabel(tag.id, tagCatalog.items) || t("标签加载中")}
                   </GameTag>
-                  <b aria-label={t("累计 {0} 次", [tag.count])}>×{tag.count}</b>
+                  <b aria-label={`累计 ${tag.count} 次`}>×{tag.count}</b>
                 </span>
               ))
             : null}

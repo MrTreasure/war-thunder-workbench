@@ -1,0 +1,85 @@
+.wt-gaijin-page {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.wt-gaijin-page p {
+  margin: 0;
+  line-height: 1.65;
+}
+.wt-gaijin-heading,
+.wt-gaijin-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wt-gaijin-heading h2 {
+  margin: 0;
+}
+.wt-gaijin-logo {
+  width: 64px;
+  height: 40px;
+  object-fit: contain;
+  flex: none;
+}
+.wt-gaijin-notice {
+  display: grid;
+  gap: 12px;
+  color: var(--wt-muted);
+  font-size: 13px;
+}
+.wt-gaijin-notice h3 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--wt-ink);
+}
+.wt-gaijin-notice dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.wt-gaijin-notice dd {
+  margin: 3px 0 0;
+}
+.wt-gaijin-notice dt {
+  color: var(--wt-ink);
+}
+.wt-gaijin-promise {
+  color: var(--wt-body);
+}
+.wt-gaijin-risk {
+  color: var(--wt-gold);
+}
+.wt-gaijin-page .wt-private-form {
+  display: grid;
+  gap: 14px;
+}
+.wt-gaijin-page label {
+  display: grid;
+  gap: 6px;
+}
+.wt-gaijin-page input {
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+  padding: 8px 10px;
+}
+.wt-gaijin-page button {
+  min-height: 44px;
+  padding: 8px 14px;
+}
+.wt-gaijin-page [role="alert"] {
+  color: var(--wt-danger, #f2a69a);
+}
+.wt-gaijin-page .wt-kv {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.wt-gaijin-page .wt-kv dd {
+  margin: 4px 0 0;
+}
+
+.wt-account-dialog .wt-gaijin-page {
+  padding: 16px;
+}

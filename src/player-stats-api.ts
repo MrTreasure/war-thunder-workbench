@@ -66,6 +66,7 @@ export type PlayerProfile = {
   avatar: string | null;
   avatarKey: string;
   avatarFrameKey?: string | null;
+  profileBackgroundKey?: string | null;
   source: string;
   fetchedAt: string;
   expiresAt: string;
@@ -197,7 +198,13 @@ export class StatsError extends Error {
     message: string,
     public code: string,
   ) {
-    super(message);
+    super(
+      message === "排队时间过长，请重新提交；尚未扣除查询次数"
+        ? "排队时间过长，请重新提交；未扣红票。"
+        : message === "查询处理中断，请重新提交；未完成的查询额度已释放"
+          ? "查询处理中断，请重新提交；预占红票已释放。"
+          : message,
+    );
   }
 }
 function stored(key: string) {
@@ -255,16 +262,23 @@ export async function statsRequest<T>(
   signal?: AbortSignal,
 ): Promise<T> {
   const requestToken = sessionToken;
-  const previewBilling = import.meta.env.VITE_WT_GOLD_PREVIEW === "1" && /^(?:session|config|status|players|queries|reports|valuations|owned-imports|account\/game-binding|account\/game-garage|valuation-leaderboard)(?:[/?]|$)/.test(path);
-  const response = await fetch(settings.apiBaseUrl + "/" + (previewBilling ? "gold-preview/" : "") + path, {
-    method: body === undefined ? "GET" : "POST",
-    headers: statsHeaders(),
-    credentials: path.startsWith("auth/") ? "include" : "omit",
-    signal: signal
-      ? AbortSignal.any([signal, AbortSignal.timeout(60000)])
-      : AbortSignal.timeout(60000),
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-  });
+  const previewBilling =
+    import.meta.env.VITE_WT_GOLD_PREVIEW === "1" &&
+    /^(?:session|config|status|players|queries|reports|valuations|owned-imports|account\/game-binding|account\/game-garage|valuation-leaderboard)(?:[/?]|$)/.test(
+      path,
+    );
+  const response = await fetch(
+    settings.apiBaseUrl + "/" + (previewBilling ? "gold-preview/" : "") + path,
+    {
+      method: body === undefined ? "GET" : "POST",
+      headers: statsHeaders(),
+      credentials: path.startsWith("auth/") ? "include" : "omit",
+      signal: signal
+        ? AbortSignal.any([signal, AbortSignal.timeout(60000)])
+        : AbortSignal.timeout(60000),
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    },
+  );
   const data = await response.json().catch(() => null);
   if (!response.ok) {
     if (
@@ -373,12 +387,19 @@ export async function resumeStatsIdentity(signal?: AbortSignal): Promise<StatsLo
     try {
       const result = await statsRequest<StatsLogin>("auth/resume", {}, requestSignal);
       requestSignal.throwIfAborted();
-      if (typeof result?.token !== "string" || !result.token || typeof result.user?.id !== "string" || !result.user.id)
+      if (
+        typeof result?.token !== "string" ||
+        !result.token ||
+        typeof result.user?.id !== "string" ||
+        !result.user.id
+      )
         throw Error("账号服务返回的登录信息不完整，请重试。");
       return result;
     } catch (error) {
-      if (error instanceof StatsError && ["LOGIN_REQUIRED", "LOGIN_EXPIRED"].includes(error.code)) return null;
-      if (!(error instanceof StatsError && error.code === "INVALID_TICKET" && attempt === 0)) throw error;
+      if (error instanceof StatsError && ["LOGIN_REQUIRED", "LOGIN_EXPIRED"].includes(error.code))
+        return null;
+      if (!(error instanceof StatsError && error.code === "INVALID_TICKET" && attempt === 0))
+        throw error;
       await ensureStatsDevice(requestSignal, true);
     }
   }

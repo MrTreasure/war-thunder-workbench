@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "repository": "gszabi99/War-Thunder-Datamine",
+  "scope": "Explicit paths only; not a repository-wide change inventory",
+  "sources": [
+    { "id": "version", "path": "version", "format": "text", "purpose": "Game version marker; missing remains unknown" },
+    { "id": "costs-br", "path": "char.vromfs.bin_u/config/wpcost.blkx", "format": "json", "purpose": "Client costs, vehicle and mode-specific or conditional BR; not account outstanding RP or CNY prices" },
+    { "id": "rank-gates", "path": "char.vromfs.bin_u/config/rank.blkx", "format": "json", "purpose": "Existing planning rank-gate source" },
+    { "id": "units", "path": "lang.vromfs.bin_u/lang/units.csv", "format": "csv", "purpose": "Existing vehicle localization source" },
+    { "id": "modifications", "path": "lang.vromfs.bin_u/lang/units_modifications.csv", "format": "csv", "purpose": "Existing modification localization source" },
+    { "id": "weaponry", "path": "lang.vromfs.bin_u/lang/units_weaponry.csv", "format": "csv", "purpose": "Existing weapon localization source" },
+    { "id": "menu", "path": "lang.vromfs.bin_u/lang/menu.csv", "format": "csv", "purpose": "Existing mainmenu category localization source" }
+  ]
+}

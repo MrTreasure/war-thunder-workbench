@@ -12,6 +12,7 @@ export function Modal({
   className = "",
   style,
   closeDisabled = false,
+  headerActions,
 }: {
   title: ReactNode;
   subtitle?: string;
@@ -20,6 +21,7 @@ export function Modal({
   className?: string;
   style?: CSSProperties;
   closeDisabled?: boolean;
+  headerActions?: ReactNode;
 }) {
   useLocale();
   const ref = useRef<HTMLDialogElement>(null);
@@ -46,8 +48,9 @@ export function Modal({
       <header className="calc-header">
         <div>
           <h2 id={titleId}>{title}</h2>
-          <p>{subtitle}</p>
+          {subtitle && <p>{subtitle}</p>}
         </div>
+        {headerActions}
         <GameButton
           tone="ghost"
           icon="close"

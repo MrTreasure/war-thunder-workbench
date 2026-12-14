@@ -81,7 +81,9 @@ for (const id of ["ussr_t_80ud", "ussr_t_80ue1", "cn_ztz_96b"]) for (const detai
   assert(shot.damage && !shot.damage.incomplete, "Real collision ray must produce a damage report");
   assert(shot.damage.changes.length > 0, "Shot must damage actual mapped parts");
   engine.resetDamage();
-  assert.deepEqual((await engine.fire(request)).damage, shot.damage, "Reset must reproduce the same shot");
+  const repeated = (await engine.fire(request)).damage;
+  assert.equal(repeated.epoch, shot.damage.epoch + 1);
+  assert.deepEqual({ ...repeated, epoch: 0 }, { ...shot.damage, epoch: 0 }, "Reset must reproduce damage with a new state epoch");
   const record = { vehicleId: target.id, quality: detail ? "HQ" : "base", meshes: decoded.exterior.metadata.meshes.length, textures: decoded.materials.filter(m => m.color).length, collisionNodes: decoded.data.collision.nodes.length, workerMs: Math.round(performance.now() - started) };
   records.push(record); console.log(record);
 }

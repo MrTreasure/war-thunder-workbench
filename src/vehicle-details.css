@@ -180,9 +180,6 @@
   text-align: left;
   cursor: pointer;
 }
-.wt-detail-route-list .is-target button {
-  border-color: var(--wt-accent);
-}
 .wt-vehicle-sheet .wt-detail-route-list .vehicle-image-frame {
   width: 68px;
   min-width: 68px;

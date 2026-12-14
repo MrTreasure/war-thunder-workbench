@@ -1,10 +1,10 @@
-import { t, localize } from "./i18n/core";
+import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 // Request state follows the current filters and account identity.
 /* oxlint-disable react/set-state-in-effect */
 import { useEffect, useState } from "react";
 import bootstrap from "./generated/bootstrap.json";
-import { assertQualitySort, qualityExplanation, qualitySummary } from "./hall-quality";
+import { assertQualitySort, qualityExplanation } from "./hall-quality";
 import { loadoutRequest } from "./loadout-api";
 import type { LoadoutShare } from "./loadout-shares";
 import type { LoadoutPlan } from "./loadouts";
@@ -13,7 +13,7 @@ import { GameSelect } from "./components/GameSelect";
 import { LoadoutVoteButtons } from "./LoadoutVoteButtons";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 export function LoadoutHall({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
-  useLocale();
+ useLocale();
   const account = useWorkbenchAccount();
   return (
     <LoadoutHallView
@@ -23,7 +23,7 @@ export function LoadoutHall({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
   );
 }
 function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
-  useLocale();
+ useLocale();
   const [items, setItems] = useState<LoadoutShare[]>([]),
     [country, setCountry] = useState(""),
     [sort, setSort] = useState(""),
@@ -50,7 +50,7 @@ function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
         }
       })
       .catch((e: unknown) => {
-        if (!controller.signal.aborted) setError(e instanceof Error ? e.message : "大厅读取失败。");
+        if (!controller.signal.aborted) setError(e instanceof Error ? e.message : t("大厅读取失败。"));
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
@@ -66,17 +66,17 @@ function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
           width={24}
           height={18}
         />
-        {localize(bootstrap.countries[value as keyof typeof bootstrap.countries])}
+        {bootstrap.countries[value as keyof typeof bootstrap.countries]}
       </span>
     ) : null;
   return (
     <section className="wt-mount-hall">
       <div className="wt-mount-section-heading">
         <h3>{t("挂载大厅")}</h3>
-        <GameSelect
+        <GameSelect countryFlags
           aria-label={t("国家筛选")}
           value={country}
-          renderOption={(option) => nation(option.value)}
+          renderOption={nation}
           renderValue={nation}
           onValueChange={(value) => {
             setLoading(true);
@@ -86,13 +86,11 @@ function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
           }}
         >
           <option value="">{t("全部国家")}</option>
-          {localize(
-            Object.entries(bootstrap.countries).map(([id, name]) => (
-              <option key={id} value={id}>
-                {localize(name)}
-              </option>
-            )),
-          )}
+          {Object.entries(bootstrap.countries).map(([id, name]) => (
+            <option key={id} value={id}>
+              {name}
+            </option>
+          ))}
         </GameSelect>
         <GameSelect
           aria-label={t("挂载排序")}
@@ -107,72 +105,52 @@ function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
           <option value="popular">{t("最多推荐")}</option>
         </GameSelect>
       </div>
-      {localize(
-        sort === "quality-v1" && <p className="calc-note">{localize(qualityExplanation)}</p>,
+      {sort === "quality-v1" && <p className="calc-note">{qualityExplanation}</p>}
+      {loading && <p aria-live="polite">{t("正在读取大厅…")}</p>}
+      {error && (
+        <p role="alert">
+          {error}
+          <button
+            onClick={() => {
+              setLoading(true);
+              setError("");
+              setRevision((n) => n + 1);
+            }}
+          >{t("重试")}</button>
+        </p>
       )}
-      {localize(loading && <p aria-live="polite">{t("正在读取大厅…")}</p>)}
-      {localize(
-        error && (
-          <p role="alert">
-            {localize(error)}
-            <button
-              onClick={() => {
-                setLoading(true);
-                setError("");
-                setRevision((n) => n + 1);
-              }}
-            >
-              {t("重试")}
-            </button>
-          </p>
-        ),
-      )}
-      {localize(
-        !loading && !error && !items.length && (
-          <p className="wt-mount-empty">
-            {t("暂无挂载推荐。保存配置后，可打上用途标签并发布到大厅。")}
-          </p>
-        ),
+      {!loading && !error && !items.length && (
+        <p className="wt-mount-empty">{t("暂无挂载推荐。保存配置后，可打上用途标签并发布到大厅。")}</p>
       )}
       <div className="wt-mount-recommendation-list">
-        {localize(
-          items.map((item) => (
-            <LoadoutPlanCard
-              key={item.id}
-              title={localize(item.plan.name)}
-              vehicle={item.vehicle}
-              preview={item.preview}
-              tags={item.tags}
-              meta={localize(
-                <>
-                  {localize(item.plan.preset ? "来源预设" : `${item.plan.mounts.length} 个挂点`)}
-                  {t("· 资料")}
-                  {localize(" ")}
-                  {localize(item.plan.sourceDate?.slice(0, 10) || "未知")}
-                  <br />
-                  {localize(qualitySummary(item.quality, item.up, item.down))}
-                </>,
-              )}
-            >
-              <LoadoutVoteButtons
-                item={item}
-                onChange={() => {
-                  setOffset(0);
-                  setRevision((v) => v + 1);
-                }}
-              />
-              <button onClick={() => onUse(item.plan)}>{t("查看并使用")}</button>
-            </LoadoutPlanCard>
-          )),
-        )}
+        {items.map((item) => (
+          <LoadoutPlanCard
+            key={item.id}
+            title={item.plan.name}
+            vehicle={item.vehicle}
+            preview={item.preview}
+            tags={item.tags}
+            meta={
+              <>
+                {item.plan.preset ? t("来源预设") : `${item.plan.mounts.length} 个挂点`}{t("· 资料")}{" "}
+                {item.plan.sourceDate?.slice(0, 10) || t("未知")}
+              </>
+            }
+          >
+            <LoadoutVoteButtons
+              item={item}
+              onChange={() => {
+                setOffset(0);
+                setRevision((v) => v + 1);
+              }}
+            />
+            <button onClick={() => onUse(item.plan)}>{t("查看并使用")}</button>
+          </LoadoutPlanCard>
+        ))}
       </div>
       <div className="wt-mount-pagination">
-        <button disabled={!offset || loading} onClick={() => setOffset((n) => Math.max(0, n - 24))}>
-          {t("上一页")}
-        </button>
-        <button disabled={loading || !hasMore} onClick={() => setOffset((n) => n + 24)}>
-          {t("下一页")}
-        </button>
+        <button disabled={!offset || loading} onClick={() => setOffset((n) => Math.max(0, n - 24))}>{t("上一页")}</button>
+        <button disabled={loading || !hasMore} onClick={() => setOffset((n) => n + 24)}>{t("下一页")}</button>
       </div>
     </section>
   );

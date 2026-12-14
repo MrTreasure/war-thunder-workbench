@@ -26,6 +26,7 @@ export type SaleEvent = {
   excludedVehicleIds: string[];
   discounts: { channel: SaleChannel; percentOff: number }[];
   notes: string;
+  taskDetails?: string;
   sources: { url: string; title: string; checkedAt: string }[];
   basis?: { year: number; startAt: string; endAt: string; method: string };
 };
@@ -331,6 +332,7 @@ export function saleOriginalPrice(vehicle: SaleVehicle): string {
 
 /** Omit only known shared boilerplate; keep event-specific conditions verbatim. */
 export function saleEventNote(event: SaleEvent): string {
+  if (event.taskDetails) return event.taskDetails;
   let note = event.notes;
   for (const sharedPrefix of [
     "预测活动窗口，载具名单和力度尚未公布。",

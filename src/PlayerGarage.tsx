@@ -1,4 +1,4 @@
-import { t, localize, vehicleName, getLocale } from "./i18n/core";
+import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 import { useVehicleCatalog, withVehicleFacts } from "./vehicle-catalog";
 import { VehicleTile } from "./VehicleTile";
@@ -9,7 +9,7 @@ import {
   type VehicleSortKey,
 } from "./player-vehicle-sort";
 import valuationRules from "../data/account-valuation-rules.json";
-
+import { vehicleDisplayName } from "./vehicle-display-name";
 import { useEffect, useState } from "react";
 import { useAccountWorkspace } from "./workspace-context";
 import catalog from "../data/catalog-settings.json";
@@ -39,7 +39,7 @@ export function PlayerGarage({
   profile: PlayerProfile;
   selectVehicle: (vehicle: PlayerVehicle) => void;
 }) {
-  useLocale();
+ useLocale();
   const read = usePlayerRead<OwnedGarage>(profile, "garage", true);
   const syncOwnedGarage = useAccountWorkspace()?.syncOwnedGarage;
   useEffect(() => {
@@ -70,7 +70,7 @@ export function PlayerGarage({
       (rank === "all" || v.rank === rank) &&
       (kind === "all" || v.kind === kind) &&
       (played === "all" || v.observed === (played === "yes")) &&
-      (vehicleName(v).toLowerCase().includes(search.toLowerCase()) ||
+      (vehicleDisplayName(v.name).toLowerCase().includes(search.toLowerCase()) ||
         v.id.toLowerCase().includes(search.toLowerCase())),
   );
   const vehicles = garageVehicleRecords(filtered, profile.vehicles, mode, detailRecords);
@@ -104,17 +104,10 @@ export function PlayerGarage({
       <div className="wt-owned-content">
         <div className="wt-owned-summary">
           <strong>
-            {localize(num(units.length))} <small>{t("辆已拥有")}</small>
+            {num(units.length)} <small>{t("辆已拥有")}</small>
           </strong>
-          <span>
-            {localize(num(units.filter((v) => !v.observed).length))}
-            {t("辆未出击")}
-          </span>
-          <span>
-            {localize(
-              read.data ? t("车库采集于 {0}", [localize(statsDate(read.data.fetchedAt))]) : "",
-            )}
-          </span>
+          <span>{num(units.filter((v) => !v.observed).length)}{t("辆未出击")}</span>
+          <span>{read.data ? `车库采集于 ${statsDate(read.data.fetchedAt)}` : ""}</span>
         </div>
         <div className="wt-record-filters wt-garage-filters" aria-label={t("车库筛选与排序")}>
           <GameSelect
@@ -139,7 +132,7 @@ export function PlayerGarage({
             placeholder={t("搜索载具名称")}
             aria-label={t("搜索完整车库载具")}
           />
-          <GameSelect
+          <GameSelect countryFlags
             aria-label={t("车库国家")}
             value={country}
             onValueChange={(v) => {
@@ -148,13 +141,11 @@ export function PlayerGarage({
             }}
           >
             <option value="all">{t("全部国家")}</option>
-            {localize(
-              Object.keys(catalog.countries).map((id) => (
-                <option key={id} value={id}>
-                  {localize(statsCountryLabel(id))}
-                </option>
-              )),
-            )}
+            {Object.keys(catalog.countries).map((id) => (
+              <option key={id} value={id}>
+                {statsCountryLabel(id)}
+              </option>
+            ))}
           </GameSelect>
           <GameSelect
             aria-label={t("车库军种")}
@@ -165,13 +156,11 @@ export function PlayerGarage({
             }}
           >
             <option value="all">{t("全部军种")}</option>
-            {localize(
-              Object.entries(statsCategoryNames).map(([id, name]) => (
-                <option key={id} value={id}>
-                  {localize(name)}
-                </option>
-              )),
-            )}
+            {Object.entries(statsCategoryNames).map(([id, name]) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
           </GameSelect>
           <GameSelect
             aria-label={t("车库等级")}
@@ -182,14 +171,10 @@ export function PlayerGarage({
             }}
           >
             <option value="all">{t("全部等级")}</option>
-            {localize(
-              ranks.map((v) => (
-                <option key={v} value={v}>
-                  {localize(v)}
-                  {t("级")}
-                </option>
-              )),
-            )}
+            {ranks.map((v) => (
+              <option key={v} value={v}>
+                {v}{t("级")}</option>
+            ))}
           </GameSelect>
           <GameSelect
             aria-label={t("车库载具类型")}
@@ -200,13 +185,11 @@ export function PlayerGarage({
             }}
           >
             <option value="all">{t("全部类型")}</option>
-            {localize(
-              kinds.map((v) => (
-                <option value={v} key={v}>
-                  {localize(kindLabels[v] || v)}
-                </option>
-              )),
-            )}
+            {kinds.map((v) => (
+              <option value={v} key={v}>
+                {kindLabels[v] || v}
+              </option>
+            ))}
           </GameSelect>
           <GameSelect
             aria-label={t("车库出击状态")}
@@ -229,25 +212,19 @@ export function PlayerGarage({
             }}
           >
             <option value="none">{t("不排序")}</option>
-            {localize(
-              (
-                [
-                  ["battles", t("场次")],
-                  ["efficiency", t("作战效率")],
-                  ["winRate", t("胜率")],
-                  ["kd", t("综合 K/D")],
-                  ["airKd", t("对空 K/D")],
-                  ["groundKd", t("对地 K/D")],
-                  ["silverLions", t("银狮")],
-                ] as const
-              ).map(([id, label]) => (
-                <option key={id} value={id}>
-                  {t("按")}
-                  {localize(label)}
-                  {t("排序")}
-                </option>
-              )),
-            )}
+            {(
+              [
+                ["battles", t("场次")],
+                ["efficiency", t("作战效率")],
+                ["winRate", t("胜率")],
+                ["kd", t("综合 K/D")],
+                ["airKd", t("对空 K/D")],
+                ["groundKd", t("对地 K/D")],
+                ["silverLions", t("银狮")],
+              ] as const
+            ).map(([id, label]) => (
+              <option key={id} value={id}>{t("按")}{label}{t("排序")}</option>
+            ))}
           </GameSelect>
           <button
             disabled={!sort}
@@ -255,87 +232,59 @@ export function PlayerGarage({
               if (sort) setSort({ ...sort, direction: sort.direction === "desc" ? "asc" : "desc" });
             }}
           >
-            {localize(sort?.direction === "asc" ? t("升序 ↑") : t("降序 ↓"))}
+            {sort?.direction === "asc" ? t("升序 ↑") : t("降序 ↓")}
           </button>
-          <button disabled={!sort} onClick={() => setSort(null)}>
-            {t("清除排序")}
-          </button>
+          <button disabled={!sort} onClick={() => setSort(null)}>{t("清除排序")}</button>
         </div>
-        {localize(
-          read.busy && !read.data && (
-            <output className="wt-rank-loading">{t("正在读取完整车库…")}</output>
-          ),
+        {read.busy && !read.data && <output className="wt-rank-loading">{t("正在读取完整车库…")}</output>}
+        {read.error && (
+          <div className="wt-rank-error" role="alert">
+            <span>{read.error}</span>
+            {!profile.localOnly && <button onClick={read.retry}>{t("重试")}</button>}
+          </div>
         )}
-        {localize(
-          read.error && (
-            <div className="wt-rank-error" role="alert">
-              <span>{localize(read.error)}</span>
-              {localize(!profile.localOnly && <button onClick={read.retry}>{t("重试")}</button>)}
+        {read.data && (
+          <>
+            <p className="wt-record-fine">{t("筛选出")}{num(filtered.length)}{t("辆")}{read.data.unmatchedCount > 0
+                ? ` · ${read.data.unmatchedCount} 辆尚未匹配分类，仍保留在清单中`
+                : ""}
+            </p>
+            <div className="wt-vehicle-tile-grid wt-garage-tiles">
+              {vehicles
+                .slice((currentPage - 1) * pageSize, currentPage * pageSize)
+                .map((vehicle) => {
+                  const owned = filtered.find((v) => v.id === vehicle.id)!;
+                  return (
+                    <article className="wt-vehicle-option" key={vehicle.id}>
+                      <VehicleTile
+                        unit={{ ...owned, image: vehicle.image, thumbnail: vehicle.thumbnail }}
+                        owned
+                        showRank={rank === "all"}
+                        countryLabel={
+                          country === "all" ? statsCountryLabel(owned.country) : undefined
+                        }
+                        mode={mode as "ab" | "rb" | "sb"}
+                        onSelect={() => selectVehicle(vehicle)}
+                      />
+                      <small>{noRecords.has(vehicle.id) ? t("未出击") : t("已出击")}</small>
+                    </article>
+                  );
+                })}
             </div>
-          ),
-        )}
-        {localize(
-          read.data && (
-            <>
-              <p className="wt-record-fine">
-                {t("筛选出")}
-                {localize(num(filtered.length))}
-                {t("辆")}
-                {localize(
-                  read.data.unmatchedCount > 0
-                    ? t(" · {0} 辆尚未匹配分类，仍保留在清单中", [
-                        localize(read.data.unmatchedCount),
-                      ])
-                    : "",
-                )}
-              </p>
-              <div className="wt-vehicle-tile-grid wt-garage-tiles">
-                {localize(
-                  vehicles
-                    .slice((currentPage - 1) * pageSize, currentPage * pageSize)
-                    .map((vehicle) => {
-                      const owned = filtered.find((v) => v.id === vehicle.id)!;
-                      return (
-                        <article className="wt-vehicle-option" key={vehicle.id}>
-                          <VehicleTile
-                            unit={{ ...owned, image: vehicle.image, thumbnail: vehicle.thumbnail }}
-                            owned
-                            showRank={rank === "all"}
-                            countryLabel={
-                              country === "all"
-                                ? localize(statsCountryLabel(owned.country))
-                                : undefined
-                            }
-                            mode={mode as "ab" | "rb" | "sb"}
-                            onSelect={() => selectVehicle(vehicle)}
-                          />
-                          <small>
-                            {localize(noRecords.has(vehicle.id) ? t("未出击") : t("已出击"))}
-                          </small>
-                        </article>
-                      );
-                    }),
-                )}
-              </div>
-              {localize(
-                filtered.length === 0 && (
-                  <p className="wt-record-empty">{t("没有符合当前筛选的载具。")}</p>
-                ),
-              )}
-              <PlayerVehiclePagination
-                page={currentPage}
-                pages={pages}
-                total={filtered.length}
-                pageSize={pageSize}
-                changePage={setPage}
-                changeSize={(size) => {
-                  setPageSize(size);
-                  setPage(1);
-                  saveVehiclePageSize(size);
-                }}
-              />
-            </>
-          ),
+            {filtered.length === 0 && <p className="wt-record-empty">{t("没有符合当前筛选的载具。")}</p>}
+            <PlayerVehiclePagination
+              page={currentPage}
+              pages={pages}
+              total={filtered.length}
+              pageSize={pageSize}
+              changePage={setPage}
+              changeSize={(size) => {
+                setPageSize(size);
+                setPage(1);
+                saveVehiclePageSize(size);
+              }}
+            />
+          </>
         )}
       </div>
     </section>
@@ -353,6 +302,7 @@ export function PlayerVehicleDetails({
   close: () => void;
   inline?: boolean;
 }) {
+ useLocale();
   const earnings = usePlayerRead<PlayerResearchPoints>(
     profile,
     "research-points",
@@ -370,25 +320,23 @@ export function PlayerVehicleDetails({
   const averageText = (value: number | null) =>
     value == null
       ? "—"
-      : value.toLocaleString(getLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      : value.toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const content = (
     <div className="wt-owned-content">
       <div className="wt-vehicle-record-identity">
         <img src={vehicle.image} alt="" />
         <div>
-          <h3>{vehicleName(vehicle)}</h3>
+          <h3>{vehicleDisplayName(vehicle.name)}</h3>
           <p>
-            {localize(vehicle.mode.toUpperCase())} ·{localize(" ")}
-            {localize(statsCategoryNames[vehicle.category || ""] || t("分类待匹配"))}
-            {localize(vehicle.rank ? t(" · {0} 级", [localize(vehicle.rank)]) : "")}
+            {vehicle.mode.toUpperCase()} ·{" "}
+            {statsCategoryNames[vehicle.category || ""] || t("分类待匹配")}
+            {vehicle.rank ? ` · ${vehicle.rank} 级` : ""}
           </p>
           <a
             href={`https://wiki.warthunder.com/unit/${encodeURIComponent(vehicle.id)}`}
             target="_blank"
             rel="noopener noreferrer"
-          >
-            {t("查看官方 Wiki ↗")}
-          </a>
+          >{t("查看官方 Wiki ↗")}</a>
         </div>
       </div>
       {inline && vehicle.battles == null ? (
@@ -426,8 +374,7 @@ export function PlayerVehicleDetails({
           </div>
           <div className="wt-vehicle-record-earnings">
             <p className="wt-vehicle-record-silver">
-              <img src={statsSilverIcon} alt={t("银狮")} />
-              {t("累计银狮")}{" "}
+              <img src={statsSilverIcon} alt={t("银狮")} />{t("累计银狮")}{" "}
               <strong title={statsSilver(vehicle.silverLions)}>
                 {compactSilver(vehicle.silverLions)}
               </strong>
@@ -435,9 +382,7 @@ export function PlayerVehicleDetails({
             <p
               className="wt-vehicle-record-research"
               title={t("官方载具累计战绩统计，不代表当前目标已投入的研发点。")}
-            >
-              {t("累计研发点")}
-              <strong title={researchPoints == null ? undefined : num(researchPoints)}>
+            >{t("累计研发点")}<strong title={researchPoints == null ? undefined : num(researchPoints)}>
                 {researchPoints == null && earnings.busy ? (
                   t("读取中…")
                 ) : (
@@ -447,11 +392,8 @@ export function PlayerVehicleDetails({
             </p>
           </div>
           {researchPoints == null && earnings.error && (
-            <output className="calc-note">
-              {t("研发点收益读取失败")}{" "}
-              <button className="quiet-button" onClick={earnings.retry}>
-                {t("重试")}
-              </button>
+            <output className="calc-note">{t("研发点收益读取失败")}{" "}
+              <button className="quiet-button" onClick={earnings.retry}>{t("重试")}</button>
             </output>
           )}
         </>
@@ -463,24 +405,21 @@ export function PlayerVehicleDetails({
       <section className="wt-record-panel wt-garage-detail" aria-label={t("载具战绩详情")}>
         <header>
           <h2>
-            {vehicleName(vehicle)} · {localize(vehicle.mode.toUpperCase())}
+            {vehicleDisplayName(vehicle.name)} · {vehicle.mode.toUpperCase()}
           </h2>
           <button onClick={close}>{t("← 返回车库")}</button>
         </header>
-        {localize(content)}
+        {content}
       </section>
     );
   return (
     <Modal
-      title={vehicleName(vehicle)}
-      subtitle={t("{0} · {1} · 载具累计战绩", [
-        localize(profile.nickname),
-        localize(vehicle.mode.toUpperCase()),
-      ])}
+      title={vehicleDisplayName(vehicle.name)}
+      subtitle={`${profile.nickname} · ${vehicle.mode.toUpperCase()} · 载具累计战绩`}
       close={close}
       className="wt-owned-garage wt-vehicle-record-dialog"
     >
-      {localize(content)}
+      {content}
     </Modal>
   );
 }

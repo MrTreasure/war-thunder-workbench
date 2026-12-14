@@ -1016,3 +1016,49 @@
 @media (hover: hover) {
   .wt-sales-page .wt-sale-range-bar:hover { filter: brightness(1.1); }
 }
+.wt-calendar-rewards{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-block:10px}
+.wt-calendar-rewards>img{width:min(280px,100%);height:auto}
+.wt-sale-expired {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding-inline: 6px;
+  font-size: 14px;
+  color: var(--wt-body);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.wt-sale-expired input {
+  appearance: none;
+  cursor: pointer;
+  width: 36px;
+  height: 20px;
+  flex: none;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--wt-muted);
+  border-radius: 12px;
+  background: var(--wt-page);
+}
+.wt-sale-expired input::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: var(--wt-muted);
+  border-radius: 50%;
+}
+.wt-sale-expired input:checked {
+  border-color: var(--wt-gold);
+  background: var(--wt-gold-soft);
+}
+.wt-sale-expired input:checked::before {
+  transform: translateX(16px);
+  background: var(--wt-gold);
+}
+.wt-sale-expired input:focus-visible {
+  outline: 2px solid var(--wt-gold);
+  outline-offset: 3px;
+}
+.wt-sale-day-details {scroll-margin-top: 12px}

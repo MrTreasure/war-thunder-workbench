@@ -1,14 +1,15 @@
 import { t } from "../i18n/core";
 import { useLocale } from "../i18n/react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { GameSelect } from "./GameSelect";
 import { useEffect, useRef, useState, useId } from "react";
 import { createPortal } from "react-dom";
+import { ServerFundraiser } from "../ServerFundraiser";
 import { Modal } from "../Modal";
 import supportCode from "../assets/support-code.png";
 import "../navigation-tools.css";
 function ToolsPlus() {
-  useLocale();
+ useLocale();
   const id = useId();
   return (
     <svg className="wt-tools-plus" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
@@ -31,6 +32,7 @@ function ToolsPlus() {
     </svg>
   );
 }
+
 export function PageNavigation({
   page,
   onFeedback,
@@ -41,31 +43,50 @@ export function PageNavigation({
     | "tree"
     | "lineups"
     | "maps"
+    | "replays"
+    | "training"
     | "stats"
     | "sales"
-    | "decals"
+    | "collection"
     | "disclaimer"
     | "loadouts"
     | "weakpoints"
-    | "more";
+    | "more"
+    | "buying";
 }) {
-  useLocale();
+ useLocale();
   const navigate = useNavigate();
   const [support, setSupport] = useState(false);
-  const [menu, setMenu] = useState<{
-    left: number;
-    top: number;
-  } | null>(null);
+  const [menu, setMenu] = useState<{ left: number; top: number } | null>(null);
   const anchor = useRef<HTMLButtonElement>(null);
   const source = useRef<HTMLElement | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const menuId = useId();
-  const secondary = ["lineups", "maps", "loadouts", "weakpoints", "more"].includes(page);
+  const isValuationBoard = useLocation({
+    select: ({ pathname }) =>
+      pathname === "/valuation-leaderboard" || pathname.startsWith("/valuation-leaderboard/"),
+  });
+  const activePage = isValuationBoard ? "valuation-leaderboard" : page;
+  const secondary = [
+    "lineups",
+    "maps",
+    "replays",
+    "training",
+    "loadouts",
+    "weakpoints",
+    "more",
+    "buying",
+    "valuation-leaderboard",
+  ].includes(activePage);
   const tools = [
+    { to: "/valuation-leaderboard", label: t("估值排行榜"), id: "valuation-leaderboard" },
     { to: "/lineups/lobby", label: t("出击队列"), id: "lineups" },
     { to: "/maps", label: t("陆战地图"), id: "maps" },
+    { to: "/replays", label: "地图回放", id: "replays" },
+    { to: "/training", label: "AI训练", id: "training" },
     { to: "/loadouts", label: t("模拟挂载"), id: "loadouts" },
     { to: "/weakpoints", label: t("坦克弱点"), id: "weakpoints" },
+    { to: "/buying", label: "什么值得买", id: "buying" },
   ] as const;
   function toggleMenu(element: HTMLElement) {
     source.current = element;
@@ -105,21 +126,20 @@ export function PageNavigation({
   return (
     <>
       <nav className="page-navigation wt-primary-navigation" aria-label={t("工具页面")}>
-        <Link to="/home" preload={false} aria-current={page === "home" ? "page" : undefined}>
-          {t("我的")}
-        </Link>
-        <Link to="/tree" preload={false} aria-current={page === "tree" ? "page" : undefined}>
-          {t("科技树")}
-        </Link>
-        <Link to="/stats" preload={false} aria-current={page === "stats" ? "page" : undefined}>
-          {t("战绩查询")}
-        </Link>
-        <Link to="/sales" preload={false} aria-current={page === "sales" ? "page" : undefined}>
-          {t("折扣日历")}
-        </Link>
-        <button type="button" onClick={() => setSupport(true)}>
-          {t("打赏本站")}
-        </button>
+        <Link to="/home" preload={false} aria-current={page === "home" ? "page" : undefined}>{t("我的")}</Link>
+        <Link to="/tree" preload={false} aria-current={page === "tree" ? "page" : undefined}>{t("科技树")}</Link>
+        <Link
+          to="/stats"
+          preload={false}
+          aria-current={activePage === "stats" ? "page" : undefined}
+        >{t("战绩查询")}</Link>
+        <Link to="/sales" preload={false} aria-current={page === "sales" ? "page" : undefined}>{t("活动日历")}</Link>
+        <Link
+          to="/collection"
+          preload={false}
+          aria-current={page === "collection" ? "page" : undefined}
+        >{t("收藏百科")}</Link>
+        <button type="button" onClick={() => setSupport(true)}>{t("打赏本站")}</button>
         <button
           type="button"
           ref={anchor}
@@ -128,9 +148,7 @@ export function PageNavigation({
           aria-current={secondary ? "page" : undefined}
           onClick={(e) => toggleMenu(e.currentTarget)}
         >
-          <ToolsPlus />
-          {t("更多功能")}
-        </button>
+          <ToolsPlus />{t("更多功能")}</button>
       </nav>
       <nav className="mobile-page-navigation" aria-label={t("工具页面")}>
         <GameSelect
@@ -145,7 +163,8 @@ export function PageNavigation({
               value === "home" ||
               value === "tree" ||
               value === "stats" ||
-              value === "sales"
+              value === "sales" ||
+              value === "collection"
             )
               void navigate({ to: `/${value}` });
           }}
@@ -153,7 +172,8 @@ export function PageNavigation({
           <option value="home">{t("我的")}</option>
           <option value="tree">{t("科技树")}</option>
           <option value="stats">{t("战绩查询")}</option>
-          <option value="sales">{t("折扣日历")}</option>
+          <option value="sales">{t("活动日历")}</option>
+          <option value="collection">{t("收藏百科")}</option>
           <option value="support">{t("打赏本站")}</option>
           <option value="more">{t("＋ 更多功能")}</option>
         </GameSelect>
@@ -176,15 +196,13 @@ export function PageNavigation({
             style={{ left: menu.left, top: menu.top }}
             aria-label={t("更多功能")}
           >
-            <Link className="wt-more-overview" to="/more" onClick={() => setMenu(null)}>
-              {t("更多功能")}
-            </Link>
+            <Link className="wt-more-overview" to="/more" onClick={() => setMenu(null)}>{t("更多功能")}</Link>
             {tools.map((tool) => (
               <Link
                 key={tool.id}
                 to={tool.to}
                 preload={false}
-                aria-current={page === tool.id ? "page" : undefined}
+                aria-current={activePage === tool.id ? "page" : undefined}
                 onClick={() => setMenu(null)}
               >
                 {tool.label}
@@ -198,15 +216,18 @@ export function PageNavigation({
                 setMenu(null);
                 onFeedback();
               }}
-            >
-              {t("我要反馈")}
-              <span aria-hidden="true">→</span>
+            >{t("我要反馈")}<span aria-hidden="true">→</span>
             </button>
           </div>,
           document.body,
         )}
       {support && (
-        <Modal title={t("打赏本站")} close={() => setSupport(false)} className="wt-support-dialog">
+        <Modal
+          title={t("服务器众筹与打赏")}
+          close={() => setSupport(false)}
+          className="wt-support-dialog"
+        >
+          <ServerFundraiser />
           <img
             src={supportCode}
             alt={t("Treasure 的赞赏码，感谢对战雷工作台的支持")}

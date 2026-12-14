@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-23",
+  "groups": [
+    {
+      "reason": "仅通过「一战」限时活动颁发，已领取后显示在常规树不代表可以常规研发。",
+      "source": "https://wiki.warthunder.com/collections/event/1_april_2025",
+      "vehicleIds": [
+        "germ_garford_putilov",
+        "germ_beutepanzer_mk_iv",
+        "germ_a7v",
+        "ussr_garford_putilov",
+        "uk_mark_v",
+        "fr_saint_chamond",
+        "hp_12"
+      ]
+    },
+    {
+      "reason": "2026 年 11 月 11 日至 18 日「一战」返场任务奖励。",
+      "source": "https://warthunder.com/en/news/10318-event-the-great-war-returns-with-new-obtainable-aircraft-to-mark-november-11th-en",
+      "vehicleIds": ["fokker_d7", "spad_13"]
+    },
+    {
+      "reason": "万圣节竞速活动奖励。",
+      "source": "https://warthunder.com/en/news/10286-event-spooky-races-return-for-halloween-en",
+      "vehicleIds": ["po-2"]
+    },
+    {
+      "reason": "历史隐藏机型；官方 Wiki 的对应车型没有常规研发价格。",
+      "source": "https://wiki.warthunder.com/unit/gladiator_mk2_france",
+      "vehicleIds": ["gladiator_mk2_france"]
+    },
+    {
+      "reason": "历史隐藏机型；不同于可常规研发的斗士 Mk II。",
+      "source": "https://wiki.warthunder.com/unit/gladiator_mk2_silver",
+      "vehicleIds": ["gladiator_mk2_silver"]
+    },
+    {
+      "reason": "胜利传奇活动奖励，保留收藏但不参与常规研发进度。",
+      "source": "https://warthunder.com/en/news/7676-event-legend-of-victory-is-2-321-en",
+      "vehicleIds": ["ussr_is_2_1944_321"]
+    },
+    {
+      "reason": "La Royale 更新后移出研发树，由 211 工程替代；已有载具保留。",
+      "source": "https://wiki.warthunder.com/unit/cn_pt_76",
+      "vehicleIds": ["cn_pt_76"]
+    },
+    {
+      "reason": "历史隐藏机型，官方 Wiki 标明当前不可获取。",
+      "source": "https://wiki.warthunder.com/unit/he51c1_late",
+      "vehicleIds": ["he51c1_late"]
+    },
+    {
+      "reason": "1.37 版本起不再开放常规研发。",
+      "source": "https://wiki.warthunder.com/unit/er-2_m105r_tat",
+      "vehicleIds": ["er-2_m105_tat", "er-2_m105r_tat"]
+    },
+    {
+      "reason": "这两个旧式 SB 版本不列常规研发价格；按 ID 排除，不影响同文件夹的可研发版本。",
+      "source": "https://wiki.warthunder.com/unit/sb_2m_103u",
+      "vehicleIds": ["sb_2m_103u", "sb_2m_103_mv3"]
+    },
+    {
+      "reason": "Ki-10-II 指挥官型目前不可获取，已拥有者保留。",
+      "source": "https://wiki.warthunder.com/unit/ki_10_2_commander",
+      "vehicleIds": ["ki_10_2_commander"]
+    }
+  ]
+}

@@ -118,5 +118,19 @@
     "border": "#655536",
     "topLine": "#bda060",
     "basis": "本应用赛事奖励哑光香槟金配色，区别礼包与金鹰暗褐金。"
+  },
+  "researchStateProvenance": {
+    "path": "gui.vromfs.bin_u/gui/csselems/unitcard.css",
+    "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/ea96f3af75afe1d858f80ac13f212db218bc69ca/gui.vromfs.bin_u/gui/csselems/unitcard.css",
+    "bytes": 54973,
+    "sha256": "0323dd760ca89900455d92d6abcadbfb5ea6714dc44345664f7957d5b7806663",
+    "readAt": "2026-12-08T01:57:26.080505+00:00",
+    "commit": "ea96f3af75afe1d858f80ac13f212db218bc69ca",
+    "selectors": [
+      "shopItem[shopStat=owned]",
+      "shopItem[shopStat=owned][unitRarity=premium]",
+      "shopItem[shopStat=owned][unitRarity=squadron]"
+    ],
+    "basis": "Owned palette from the pinned game stylesheet (ARGB converted to CSS RGBA). User instruction 2026-12-08: researched but unpurchased cards share the owned background, border and top line, with the ownership spade reserved for purchased vehicles."
   }
 }

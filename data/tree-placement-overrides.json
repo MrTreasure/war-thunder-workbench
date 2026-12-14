@@ -1,0 +1,52 @@
+{
+  "moves": [
+    {
+      "category": "aviation",
+      "country": "ussr",
+      "rank": "I",
+      "folder": "ar_group",
+      "vehicles": ["sb_2m_103u", "sb_2m_103_mv3"],
+      "source": "Game-client screenshots supplied in user feedback, 2026-11-15"
+    },
+    {
+      "category": "ground",
+      "country": "ussr",
+      "rank": "IV",
+      "folder": "ussr_is_2_1944_group",
+      "vehicles": ["ussr_is_2_1944_321"],
+      "source": "https://warthunder.com/en/news/7676-event-legend-of-victory-is-2-321-en"
+    },
+    {
+      "category": "ground",
+      "country": "china",
+      "rank": "III",
+      "folder": "cn_76_211_group",
+      "vehicles": ["cn_pt_76"],
+      "source": "https://wiki.warthunder.com/unit/cn_pt_76"
+    },
+    {
+      "category": "aviation",
+      "country": "germany",
+      "rank": "I",
+      "folder": "he51_group",
+      "vehicles": ["he51c1_late"],
+      "source": "https://wiki.warthunder.com/unit/he51c1_late"
+    },
+    {
+      "category": "aviation",
+      "country": "ussr",
+      "rank": "III",
+      "folder": "er-2_group",
+      "vehicles": ["er-2_m105_tat", "er-2_m105r_tat"],
+      "source": "https://old-wiki.warthunder.com/Category:Hidden_vehicles"
+    },
+    {
+      "category": "aviation",
+      "country": "japan",
+      "rank": "I",
+      "folder": "ki-10_group",
+      "vehicles": ["ki_10_2_commander"],
+      "source": "https://old-wiki.warthunder.com/Category:Hidden_vehicles"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { t } from "./i18n/core";
+import { useLocale } from "./i18n/react";
 import type { Catalog, Vehicle } from "./models";
 import { GameButton } from "./components/GameButton";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
@@ -19,6 +20,7 @@ export function VehicleSaleCartAction({
   country: string;
   category: string;
 }) {
+ useLocale();
   const account = useWorkbenchAccount();
   const workspace = useAccountWorkspace();
   const [stored, save, error] = useStored<unknown[]>(
@@ -50,12 +52,12 @@ export function VehicleSaleCartAction({
   const title = owned
     ? t("已拥有此载具")
     : !registered
-      ? t("仅注册并登录的用户可加入折扣日历购物车")
+      ? "仅注册并登录的用户可加入活动日历购物车"
       : !ready
         ? t("请先在用户名菜单的云端数据中完成同步")
         : full && !added
           ? t("购物车最多保存 60 辆载具")
-          : t("折扣日历 · 我的购物车");
+          : "活动日历 · 我的购物车";
   function add() {
     if (!ready || owned || added || full || !channel) return;
     const price = unit.packPrice;
@@ -95,13 +97,7 @@ export function VehicleSaleCartAction({
         title={title}
         onClick={add}
       >
-        {owned
-          ? t("已拥有")
-          : !registered
-            ? t("登录后加入")
-            : added
-              ? t("已加入购物车")
-              : t("加入购物车")}
+        {owned ? t("已拥有") : !registered ? t("登录后加入") : added ? t("已加入购物车") : t("加入购物车")}
       </GameButton>
       {registered && error && <p role="alert">{error}</p>}
     </>

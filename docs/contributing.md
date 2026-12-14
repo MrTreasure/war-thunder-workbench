@@ -1,5 +1,7 @@
 # 项目维护说明
 
+2026-12-07：页面 `build` 不再生成国家资料。数据变更先执行 `pnpm run catalog:hydrate`，再按[资料构建工作流](catalog-build-workflow.md)处理；完整数据检查仍使用 `pnpm run check:data`。
+
 本文供希望参与完善项目的朋友参考。使用介绍见 [README](../README.md)，主题说明见[文档索引](README.md)。
 
 ## 本地运行
@@ -97,3 +99,15 @@ pnpm run benchmark:toolchain --report artifacts/toolchain/local.json
 
 提交代码前运行 `pnpm run check` 与 `pnpm run build`。载具数据和来源应维护在 `data/*.json`，不要写进 JSX；同时保留已有存储格式与分享码兼容性。开发约定见 [AGENTS.md](../AGENTS.md)，视觉与共用组件规则见 [style.md](../style.md)。
 
+
+## QMuse 运行依赖检查
+
+```sh
+pnpm run check:qmuse-runtime
+```
+
+浏览器使用的回放和训练实现统一在 `src/runtime/`；原预览目录只保留兼容入口，原 `.d.mts` 类型契约继续通过显式 TypeScript 入口使用。入口的实现依赖不能解析成声明文件。构建插件使用独立的 `app-update-build.implementation.mjs` 实现，避免同名声明遮蔽。
+
+该命令检查 CLI 实际打包清单及 Linux 文件名，并在被 Git 忽略的 artifacts 中生成依赖裁剪模型，执行既有 TypeScript/Vite 验证。静态 import、动态 import、Worker URL、JSON、raw 资源及构建文件输入均检查源目录边界和上传清单。它不调用平台导入或部署，不等于真实平台迁移验收；输出明确标注为本地模型。QMuse 导入与发布入口先执行此检查，再进行原来的鉴权和版本绑定检查。
+
+平台模板可能不保留源 tsconfig 的 allowJs。运行实现使用独立 `.implementation.mjs` 名称，由 `src/runtime/runtime-bindings.d.ts` 提供限定模块名的显式类型绑定；保持 strict，不依赖 allowJs，也不在实现旁放同名 `.d.mts`。

@@ -1,5 +1,8 @@
-import { t, localize } from "./i18n/core";
+import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { useGaijin } from "./GaijinContext";
+import { personalVehicleResearchDisplay } from "./vehicle-research-display";
+import reportAssets from "../data/player-report-assets.json";
 import { useVehicleFacts, withVehicleFacts } from "./vehicle-catalog";
 import bootstrap from "./generated/bootstrap.json";
 import cardTheme from "../data/vehicle-card-theme.json";
@@ -8,13 +11,14 @@ import roleIcons from "../data/vehicle-role-icons.json";
 import type { CSSProperties } from "react";
 import type { Catalog, Mode, PackPrice, MarketPrice, Vehicle } from "./models";
 import { useAccountWorkspace } from "./workspace-context";
-import { vehicleName } from "./i18n/core";
+import { vehicleDisplayName } from "./vehicle-display-name";
 import { VehicleThumbnail } from "./VehicleThumbnail";
 import { compactResearchPoints } from "./research-number-format";
 import { format } from "./quotes";
 import { cnyPrice } from "./PackPrice";
 import { rating } from "./vehicle-labels";
 import { marketPriceLabel } from "./MarketPrice";
+import { vehicleRelease, newVehicleIcon } from "./vehicle-release";
 
 /** A display adapter accepts only known facts; no country data is fetched by a tile. */
 export type VehicleTileUnit = Pick<Vehicle, "id" | "name"> & {
@@ -33,6 +37,7 @@ export type VehicleTileUnit = Pick<Vehicle, "id" | "name"> & {
   packPrice?: PackPrice;
   marketPrice?: MarketPrice;
   acquisition?: Vehicle["acquisition"];
+  wikiDetails?: Vehicle["wikiDetails"];
   gePrice?: Vehicle["gePrice"];
   imageUrl?: string;
   thumbnailUrl?: string;
@@ -62,6 +67,8 @@ export function VehicleTile({
   countryLabel,
   country,
   countryFlag,
+  newVehicle,
+  showResearchProgress = false,
 }: {
   unit: VehicleTileUnit;
   catalog?: Pick<Catalog, "kinds" | "roles">;
@@ -90,19 +97,43 @@ export function VehicleTile({
   country?: string;
   /** Verified display identity supplied by a caller that already has flag evidence. */
   countryFlag?: { id: string; url: string; name: string };
+  /** Folder cards advertise new members even when their primary member is older. */
+  newVehicle?: boolean;
+  /** Battle history uses the earned RP snapshot, never current research progress. */
+  showResearchProgress?: boolean;
 }) {
-  useLocale();
+ useLocale();
   const facts = useVehicleFacts();
   const unit =
     suppliedUnit.br && suppliedUnit.role ? suppliedUnit : withVehicleFacts(suppliedUnit, facts);
   const workspace = useAccountWorkspace();
   const owned = ownedOverride ?? !!workspace?.ownedVehicleIds.has(unit.id);
+  const { profile: gaijinProfile, progressById } = useGaijin();
+  const { remainingRp, pendingPurchaseSl } = showResearchProgress
+    ? personalVehicleResearchDisplay(unit, progressById.get(unit.id), owned)
+    : {};
+  const displayedRp = remainingRp ?? unit.rp;
+  const researchActive =
+    showResearchProgress && gaijinProfile
+      ? gaijinProfile.current.some((row) => row.id === unit.id)
+      : undefined;
+  const release = vehicleRelease(unit.id);
+  const showNew = !release.preview && (newVehicle ?? release.isNew);
   const premium =
     unit.premium || unit.kind === "gold" || unit.kind === "pack" || unit.kind === "premium";
   const research =
     unit.side === "research" ||
     ["normal", "research", "squadron"].includes(unit.kind || "") ||
     (unit.kind == null && unit.rp != null);
+  const researchProgress =
+    research &&
+    !owned &&
+    remainingRp !== undefined &&
+    remainingRp > 0 &&
+    unit.rp != null &&
+    unit.rp > 0
+      ? { value: unit.rp - remainingRp, max: unit.rp }
+      : undefined;
   const special =
     !research &&
     !premium &&
@@ -117,9 +148,9 @@ export function VehicleTile({
   )[unit.id];
   const acquisition = registeredAcquisition ?? unit.acquisition;
   const tournament = !market && acquisition?.kind === "tournament";
-  const acquisitionLabel = tournament ? "赛事" : acquisition?.label || (premium ? "高级" : "特殊");
+  const acquisitionLabel = tournament ? t("赛事") : acquisition?.label || (premium ? t("高级") : t("特殊"));
   const availability = !market && unit.kind !== "pack" ? acquisition?.availabilityLabel : undefined;
-  const name = vehicleName(unit);
+  const name = vehicleDisplayName(unit.name);
   const price = unit.packPrice;
   const quotedCents =
     packQuote && Number.isSafeInteger(packQuote.amountCents) && (packQuote.amountCents ?? 0) > 0
@@ -144,20 +175,26 @@ export function VehicleTile({
     ? roleIcons.icons[roleIconKey as keyof typeof roleIcons.icons].url
     : null;
   const exact = research
-    ? unit.rp == null
-      ? "研发点 —"
-      : `${format(unit.rp)} RP`
+    ? pendingPurchaseSl != null
+      ? `待购买 ${format(pendingPurchaseSl)} 银狮`
+      : unit.rp === 0
+        ? "无需研发"
+        : displayedRp === 0
+          ? "已研发"
+          : displayedRp == null
+            ? t("研发点 —")
+            : `${remainingRp != null ? "剩余 " : ""}${format(displayedRp)} RP`
     : unit.kind === "gold"
       ? unit.price == null && unit.ge == null
-        ? "暂无报价"
+        ? t("暂无报价")
         : `${format(unit.price ?? unit.ge!)} GE`
       : tournament
-        ? `${t(acquisition!.label)} · ${t(acquisition!.reason)}`
+        ? `${acquisition!.label} · ${acquisition!.reason}`
         : acquisition?.label
-          ? `${t(acquisition.label)} · ${t(acquisition.reason)}`
+          ? `${acquisition.label} · ${acquisition.reason}`
           : premium
-            ? "高级载具"
-            : catalog.kinds[unit.kind || ""] || "特殊载具";
+            ? t("高级载具")
+            : catalog.kinds[unit.kind || ""] || t("特殊载具");
   const displayCountry =
     countryFlag?.name ||
     countryLabel ||
@@ -173,7 +210,7 @@ export function VehicleTile({
   };
   return (
     <Element
-      className={`vehicle-card wt-game-card ${premium ? "is-premium" : ""} ${special ? "is-special" : ""} ${market ? "is-market" : ""} ${tournament ? "is-tournament" : ""} ${owned ? "is-owned" : ""} ${unit.kind === "squadron" ? "is-squadron" : ""} ${selected ? "is-selected" : ""} ${className}`}
+      className={`vehicle-card wt-game-card ${premium ? "is-premium" : ""} ${special ? "is-special" : ""} ${market ? "is-market" : ""} ${tournament ? "is-tournament" : ""} ${owned ? "is-owned" : ""} ${research && remainingRp === 0 && !owned ? "is-researched" : ""} ${unit.kind === "squadron" ? "is-squadron" : ""} ${selected ? "is-selected" : ""} ${className}`}
       role={onSelect || href ? undefined : "group"}
       href={onSelect ? undefined : href}
       target={!onSelect && href ? "_blank" : undefined}
@@ -211,118 +248,133 @@ export function VehicleTile({
         } as CSSProperties
       }
       onClick={onSelect}
-      aria-label={localize(
-        showAcquisition
-          ? `${name}，${country ? (countryFlag?.name || countryLabel || bootstrap.countries[country as keyof typeof bootstrap.countries] || country) + "，" : ""}Rank ${unit.rank || "—"}${owned ? "，已拥有" : ""}，${exact}${onSelect ? "，查看载具详情" : ""}`
-          : `${name}${owned ? "，已拥有" : ""}${onSelect ? "，查看载具详情" : ""}`,
-      )}
-      title={localize(showAcquisition ? `${name} · ${exact}` : name)}
+      aria-label={
+        (showAcquisition
+          ? `${name}，${country ? (countryFlag?.name || countryLabel || bootstrap.countries[country as keyof typeof bootstrap.countries] || country) + "，" : ""}Rank ${unit.rank || "—"}${owned ? t("，已拥有") : ""}，${exact}${onSelect ? t("，查看载具详情") : ""}`
+          : `${name}${owned ? t("，已拥有") : ""}${onSelect ? t("，查看载具详情") : ""}`) +
+        (showNew ? "，新载具" : "") +
+        (release.preview ? "，解包预览" : "")
+      }
+      title={`${showAcquisition ? `${name} · ${exact}` : name}${showNew ? " · 新载具" : ""}${release.preview ? " · 解包预览，参数可能调整" : ""}`}
     >
-      {localize(
-        owned && (
-          <span
-            className="wt-game-owned"
-            title={t("已拥有 · 来自关联游戏账号的公开车库")}
-            aria-label={t("已拥有")}
-          />
-        ),
+      {(showNew || release.preview) && (
+        <img
+          className={release.preview ? "wt-game-new is-preview" : "wt-game-new"}
+          src={newVehicleIcon}
+          width={50}
+          height={50}
+          alt={release.preview ? "解包预览" : "新载具"}
+          draggable={false}
+        />
+      )}
+      {owned && (
+        <span
+          className="wt-game-owned"
+          title="已拥有 · 来自关联游戏账号的车库"
+          aria-label={t("已拥有")}
+        />
       )}
       <VehicleThumbnail unit={mediaUnit} />
-      <span className={`unit-name ${name.length > 17 ? "is-long" : ""}`} title={localize(name)}>
-        {localize(name)}
+      <span className={`unit-name ${name.length > 17 ? "is-long" : ""}`} title={name}>
+        {name}
       </span>
-      <span className="wt-game-card-bottom">
-        {localize(
-          showAcquisition && (
-            <span className="wt-game-card-cost" title={localize(exact)}>
-              {localize(
-                research ? (
-                  <>
-                    {localize(
-                      unit.rp == null
-                        ? "—"
-                        : unit.rp === 0
-                          ? "初始"
-                          : compactResearchPoints(unit.rp),
-                    )}
-                    {localize(
-                      unit.rp !== 0 && (
-                        <img
-                          className="wt-game-currency"
-                          src={cardTheme.icons.rp}
-                          width={18}
-                          height={18}
-                          alt={t("研发点")}
-                        />
-                      ),
-                    )}
-                  </>
-                ) : unit.kind === "gold" ? (
-                  <>
-                    {localize(
-                      unit.price == null && unit.ge == null
-                        ? "—"
-                        : format((unit.price ?? unit.ge)!),
-                    )}
-                    <img
-                      className="wt-game-currency is-ge"
-                      src={cardTheme.icons.ge}
-                      width={20}
-                      height={20}
-                      alt={t("金鹰")}
-                    />
-                  </>
-                ) : unit.kind === "pack" ? (
-                  "礼包"
-                ) : market ? (
+      <span className={`wt-game-card-bottom${researchProgress ? " has-research-progress" : ""}`}>
+        {showAcquisition && (
+          <span className="wt-game-card-cost" title={exact} data-research-active={researchActive}>
+            {researchProgress && (
+              <progress
+                className="wt-game-research-progress"
+                value={researchProgress.value}
+                max={researchProgress.max}
+                aria-label="载具研发进度"
+                data-research-active={researchActive}
+              />
+            )}
+            {research ? (
+              <>
+                {pendingPurchaseSl != null
+                  ? compactResearchPoints(pendingPurchaseSl)
+                  : unit.rp === 0
+                    ? "无需研发"
+                    : displayedRp == null
+                      ? "—"
+                      : displayedRp === 0
+                        ? remainingRp === 0
+                          ? "已研发"
+                          : t("初始")
+                        : compactResearchPoints(displayedRp)}
+                {(pendingPurchaseSl != null || displayedRp !== 0) && (
                   <img
-                    className="wt-game-currency is-gjn"
-                    src={cardTheme.icons.gjn}
-                    width={24}
-                    height={24}
-                    alt="Gaijin Coin"
+                    className="wt-game-currency"
+                    src={
+                      pendingPurchaseSl != null ? reportAssets.silverLionsIcon : cardTheme.icons.rp
+                    }
+                    width={18}
+                    height={18}
+                    alt={pendingPurchaseSl != null ? t("银狮") : t("研发点")}
                   />
-                ) : tournament ? (
-                  "赛事"
-                ) : (
-                  acquisitionLabel
-                ),
-              )}
-            </span>
-          ),
+                )}
+              </>
+            ) : unit.kind === "gold" ? (
+              <>
+                {unit.price == null && unit.ge == null ? "—" : format((unit.price ?? unit.ge)!)}
+                <img
+                  className="wt-game-currency is-ge"
+                  src={cardTheme.icons.ge}
+                  width={20}
+                  height={20}
+                  alt={t("金鹰")}
+                />
+              </>
+            ) : unit.kind === "pack" ? (
+              unit.packPrice?.availability === "preorder" ? (
+                "预购礼包"
+              ) : (
+                t("礼包")
+              )
+            ) : market ? (
+              <img
+                className="wt-game-currency is-gjn"
+                src={cardTheme.icons.gjn}
+                width={24}
+                height={24}
+                alt="Gaijin Coin"
+              />
+            ) : tournament ? (
+              t("赛事")
+            ) : (
+              acquisitionLabel
+            )}
+          </span>
         )}
-        <span className="wt-game-card-br">{localize(modeRating ?? rating(unit, mode))}</span>
-        {localize(
-          (roleIcon || role !== "other") && (
-            <span
-              className={`wt-game-role ${roleIcon ? "is-symbol" : role}`}
-              style={
-                roleIcon
-                  ? { maskImage: `url("${roleIcon}")`, WebkitMaskImage: `url("${roleIcon}")` }
-                  : undefined
-              }
-              title={localize(catalog.roles[unit.role || ""] || "常规载具")}
-              aria-label={localize(catalog.roles[unit.role || ""] || "常规载具")}
-            />
-          ),
+        <span className="wt-game-card-br">{modeRating ?? rating(unit, mode)}</span>
+        {(roleIcon || role !== "other") && (
+          <span
+            className={`wt-game-role ${roleIcon ? "is-symbol" : role}`}
+            style={
+              roleIcon
+                ? { maskImage: `url("${roleIcon}")`, WebkitMaskImage: `url("${roleIcon}")` }
+                : undefined
+            }
+            title={catalog.roles[unit.role || ""] || t("常规载具")}
+            aria-label={catalog.roles[unit.role || ""] || t("常规载具")}
+          />
         )}
       </span>
-      {localize(
-        premium && (
-          <img
-            className="wt-game-talisman"
-            src={cardTheme.icons.talisman}
-            width={26}
-            height={26}
-            alt={t("护身符")}
-          />
-        ),
+      {premium && (
+        <img
+          className="wt-game-talisman"
+          src={cardTheme.icons.talisman}
+          width={26}
+          height={26}
+          alt={t("护身符")}
+        />
       )}
       {showCaption && caption && (
-        <span className="wt-game-card-caption" title={localize(caption)}>
+        <span className="wt-game-card-caption" title={caption}>
           {(displayCountry || footerLabel) && (
             <span className="wt-game-card-caption-context">
-              {localize([displayCountry, footerLabel].filter(Boolean).join(" · "))}
+              {[displayCountry, footerLabel].filter(Boolean).join(" · ")}
             </span>
           )}
           {showRank && unit.rank && (
@@ -330,45 +382,33 @@ export function VehicleTile({
           )}
         </span>
       )}
-      {localize(
-        showAcquisition && showPackPrice && unit.kind === "pack" && (
-          <span
-            className="wt-game-pack-price"
-            title={localize(
-              `${price?.title || name} · 价格核对于 ${packDate?.slice(0, 10) || "—"}`,
-            )}
-          >
-            <small>{t("整包")}</small>
-            {localize(packCents != null ? cnyPrice(packCents) : "暂无报价")}
-          </span>
-        ),
+      {showAcquisition && showPackPrice && unit.kind === "pack" && (
+        <span
+          className="wt-game-pack-price"
+          title={`${price?.title || name} · 价格核对于 ${packDate?.slice(0, 10) || "—"}`}
+        >
+          <small>{t("整包")}</small>
+          {packCents != null ? cnyPrice(packCents) : t("暂无报价")}
+        </span>
       )}
-      {localize(
-        showAcquisition && showPackPrice && market && unit.kind !== "pack" && (
-          <span
-            className="wt-game-pack-price"
-            title={localize(
-              `${unit.marketPrice?.quoteKind === "user-reference-limit" ? "估值参考上限" : "最低挂售价"} · 核对于 ${unit.marketPrice?.checkedAt.slice(0, 10) || "—"}`,
-            )}
-          >
-            <small>
-              {localize(
-                unit.marketPrice?.quoteKind === "user-reference-limit" ? "参考上限" : "交易所",
-              )}
-            </small>
-            {localize(marketPriceLabel(unit.marketPrice))}
-          </span>
-        ),
+      {showAcquisition && showPackPrice && market && unit.kind !== "pack" && (
+        <span
+          className="wt-game-pack-price"
+          title={`${unit.marketPrice?.quoteKind === "user-reference-limit" ? t("估值参考上限") : "最低挂售价"} · 核对于 ${unit.marketPrice?.checkedAt.slice(0, 10) || "—"}`}
+        >
+          <small>
+            {unit.marketPrice?.quoteKind === "user-reference-limit" ? t("参考上限") : t("交易所")}
+          </small>
+          {marketPriceLabel(unit.marketPrice)}
+        </span>
       )}
-      {localize(
-        showAcquisition && showPackPrice && availability && (
-          <span
-            className="wt-game-pack-price is-availability"
-            title={localize(acquisition?.availabilityReason || acquisition?.reason)}
-          >
-            <small>{localize(availability)}</small>
-          </span>
-        ),
+      {showAcquisition && showPackPrice && availability && (
+        <span
+          className="wt-game-pack-price is-availability"
+          title={acquisition?.availabilityReason || acquisition?.reason}
+        >
+          <small>{availability}</small>
+        </span>
       )}
     </Element>
   );

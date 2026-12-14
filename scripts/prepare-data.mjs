@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { countryBody, encodeCsv } from "../src/country-csv.mjs";
 import { validateTreeRows } from "./tree-row-layout.mjs";
+import { applyTreePlacementOverrides } from "./tree-placement-overrides.mjs";
+import { attachDatamineRewards, validateDatamineRewards } from "./prepare-datamine-rewards.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 await prepareAppearance(root);
 const json = async (name) => JSON.parse(await readFile(resolve(root, "data", name), "utf8"));
@@ -20,6 +22,7 @@ const [trees, research, purchases, planning, flags, taxonomy] = await Promise.al
   ].map(json),
 );
 const modificationPresentation = await json("modification-presentation.json");
+applyTreePlacementOverrides(trees.trees, (await json("tree-placement-overrides.json")).moves);
 for (const [category, countries] of Object.entries(trees.trees))
   for (const [country, tree] of Object.entries(countries))
     validateTreeRows(tree, `${country}/${category}`);
@@ -38,6 +41,14 @@ const lineup = await json("lineup-rules.json");
 const lineupCodebook = await json("lineup-codebook.json");
 const storePrices = await json("store-prices.json");
 const vehicleDetails = await json("vehicle-details.json");
+const datamineRewards = await json("datamine-rewards.json");
+validateDatamineRewards(datamineRewards);
+const dataminePreview = await json("datamine-vehicle-preview.json");
+function applyGroundFireArcs(unit) {
+  const row = vehicleDetails.vehicles[unit.id]?.groundFireArcs;
+  if (row) unit.groundFireArcs = row;
+}
+const storeOffers = await json("store-vehicle-offers.json");
 const localized = (value, proof) => {
   value.nameEn = value.name;
   value.nameZhCN = proof?.nameZhCN || null;
@@ -76,6 +87,58 @@ for (const [unitId, row] of Object.entries(modifications)) {
       item.position = { group: position.group, row: position.row, column: position.column };
   }
 }
+function applyPurchaseFacts(unit) {
+  const offer = storeOffers.vehicles[unit.id];
+  const proof = offer || purchases[unit.id];
+  if (offer) {
+    unit.premium = offer.premium;
+    unit.acquisition = {
+      kind: "pack",
+      label:
+        storePrices.products[offer.productId]?.availability === "preorder" ? "礼包预购" : "礼包",
+      reason: offer.reason,
+      source: offer.store,
+      checkedAt: offer.checkedAt,
+      sha256: offer.sha256,
+    };
+  }
+  if (proof) {
+    if (proof.gePrice && !proof.store && !proof.market) {
+      unit.kind = "gold";
+      unit.price = proof.gePrice.regularGe;
+      unit.gePrice = proof.gePrice;
+    }
+    unit.store = proof.store || null;
+    unit.market = proof.market || null;
+    if (unit.kind !== "gold" && unit.kind !== "squadron") {
+      unit.kind = unit.premium
+        ? proof.store
+          ? "pack"
+          : proof.market
+            ? "market"
+            : "premium"
+        : proof.market
+          ? "market"
+          : "special";
+    }
+  }
+  if (unit.kind === "pack" && unit.store) {
+    const productId = new URL(unit.store).searchParams.get("id");
+    const price = storePrices.products[productId];
+    if (!price) throw Error(`Missing pack price check: ${unit.id}/${productId}`);
+    unit.packPrice = price;
+  }
+}
+for (const { unit } of dataminePreview.vehicles) {
+  attachDatamineRewards(unit, datamineRewards);
+  applyGroundFireArcs(unit);
+  const media = settings.vehicleMediaOverrides?.[unit.id];
+  if (media) {
+    unit.imageUrl = media.imageUrl;
+    unit.thumbnailUrl = media.thumbnailUrl;
+  }
+  applyPurchaseFacts(unit);
+}
 const catalog = { schemaVersion: 1, ...trees, flags, planning, ...taxonomy, lineup };
 for (const [category, values] of Object.entries(catalog.trees))
   for (const [country, tree] of Object.entries(values)) {
@@ -86,9 +149,15 @@ for (const [category, values] of Object.entries(catalog.trees))
     for (const rank of tree.ranks)
       for (const node of [...rank.research, ...rank.special])
         for (const unit of node.members) {
+          attachDatamineRewards(unit, datamineRewards);
+          if (category === "ground") applyGroundFireArcs(unit);
           localized(unit, localization.vehicles[unit.id]);
           if (acquisition.vehicles[unit.id]) unit.acquisition = acquisition.vehicles[unit.id];
-          if (vehicleDetails.vehicles[unit.id]) unit.wikiDetails = vehicleDetails.vehicles[unit.id];
+          if (vehicleDetails.vehicles[unit.id]) {
+            const details = { ...vehicleDetails.vehicles[unit.id] };
+            delete details.groundFireArcs;
+            if (Object.keys(details).length) unit.wikiDetails = details;
+          }
           unit.imageUrl =
             settings.vehicleMediaOverrides?.[unit.id]?.imageUrl ||
             settings.vehicleImageTemplate.replace("{id}", encodeURIComponent(unit.id));
@@ -100,33 +169,7 @@ for (const [category, values] of Object.entries(catalog.trees))
             unit.rp = rp.rp;
             unit.rpCheckedAt = rp.checkedAt;
           }
-          const proof = purchases[unit.id];
-          if (proof) {
-            if (proof.gePrice && !proof.store && !proof.market) {
-              unit.kind = "gold";
-              unit.price = proof.gePrice.regularGe;
-              unit.gePrice = proof.gePrice;
-            }
-            unit.store = proof.store || null;
-            unit.market = proof.market || null;
-            if (unit.kind !== "gold" && unit.kind !== "squadron") {
-              unit.kind = unit.premium
-                ? proof.store
-                  ? "pack"
-                  : proof.market
-                    ? "market"
-                    : "premium"
-                : proof.market
-                  ? "market"
-                  : "special";
-            }
-          }
-          if (unit.kind === "pack" && unit.store) {
-            const productId = new URL(unit.store).searchParams.get("id");
-            const price = storePrices.products[productId];
-            if (!price) throw Error(`Missing pack price check: ${unit.id}/${productId}`);
-            unit.packPrice = price;
-          }
+          applyPurchaseFacts(unit);
           if (unit.market && marketPrices.quotes[unit.id])
             unit.marketPrice = marketPrices.quotes[unit.id];
         }
@@ -305,9 +348,16 @@ for (const country of Object.keys(catalog.countries)) {
     country,
     checkedAt: catalog.checkedAt,
     sources: catalog.sources,
+    datamine: {
+      version: dataminePreview.version,
+      commit: dataminePreview.commit,
+    },
     trees: nationTrees,
     modifications: units,
     lineupCodes: lineupCodebook.countries[country],
+    previewVehicles: dataminePreview.vehicles.filter(
+      (entry) => entry.country === country && !entry.removedFromGame,
+    ),
   };
   manifest.countries[country] = await emit(country, payload);
 }

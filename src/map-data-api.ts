@@ -1,4 +1,5 @@
 import type bundledAtlas from "../data/ground-maps.json";
+import heatmapCatalog from "../data/map-heatmaps.json";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import settings from "./config/player-stats.json";
@@ -6,8 +7,9 @@ import { statsHeaders } from "./player-stats-api";
 import { validMapRoute } from "./map-route-validation";
 import { isMapGuideSourceURL } from "./map-route-sources";
 import { relatedMapGuides } from "./map-related-guides";
+import { isRegisteredMapPreview } from "./map-preview-location";
 
-export type MapGuideSource = { title: string; source: string; edition: string };
+export type MapGuideSource = { title: string; source: string; edition: string; author?: string };
 export type FeaturedMapGuide = MapGuideSource & { id: string; mapId: string; author: string };
 export type MapGuideIndex = { routes: MapRoute[]; featuredGuides: FeaturedMapGuide[] };
 type BundledGroundMap = (typeof bundledAtlas)["maps"][number];
@@ -65,7 +67,7 @@ export type MapRoute = {
 export const mapAPIBase = `${settings.apiBaseUrl}/map-data-preview`;
 /** Explicit draft review is confined to the independent Render preview. */
 export function getMapReviewRelease(): string | null {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined" || isRegisteredMapPreview()) return null;
   const { hostname, pathname, search } = window.location;
   if (hostname !== "render.mrtreasure.cc" || pathname !== "/war-thunder-trees/") return null;
   const release = new URLSearchParams(search).get("mapReview");
@@ -82,7 +84,14 @@ function reviewQuery(query: URLSearchParams) {
   }
   return query;
 }
+function routeReadQuery(query: URLSearchParams) {
+  if (isRegisteredMapPreview()) query.set("audience", "registered");
+  return reviewQuery(query);
+}
 const hash = (bytes: Uint8Array) => bytesToHex(sha256(bytes));
+const heatmaps = new Map(Object.entries(heatmapCatalog.maps));
+export const hasMapHeatmap = (mapId: string) => heatmaps.has(mapId);
+export const getMapHeatmapSHA256 = (mapId: string) => heatmaps.get(mapId)?.sha256;
 const record = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === "object" && !Array.isArray(v);
 const id = (v: unknown): v is string => typeof v === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(v);
@@ -212,6 +221,7 @@ export function validateMapSnapshot(v: unknown): v is MapSnapshot {
             record(g) &&
             typeof g.title === "string" &&
             typeof g.edition === "string" &&
+            (g.author === undefined || typeof g.author === "string") &&
             isMapGuideSourceURL(g.source),
         ))
     )
@@ -323,7 +333,7 @@ export async function fetchMapGuideIndex(
     ...(mapId && layoutId ? { mapId, layoutId } : {}),
     ...(team ? { team: String(team) } : {}),
   });
-  const value = await readJSON(`map-guides/routes?${reviewQuery(q)}`, signal, authorization);
+  const value = await readJSON(`map-guides/routes?${routeReadQuery(q)}`, signal, authorization);
   if (statsHeaders().Authorization !== authorization) throw new Error("登录身份已变化");
   if (
     !record(value) ||
@@ -366,7 +376,7 @@ export async function fetchMapRouteSVG(
   if (!authorization)
     throw new Error(isMapReviewMode() ? "请登录测试账号" : "请登录后读取推荐走线");
   const response = await fetch(
-    `${mapAPIBase}/${route.svg.path}?${reviewQuery(new URLSearchParams({ releaseId }))}`,
+    `${mapAPIBase}/${route.svg.path}?${routeReadQuery(new URLSearchParams({ releaseId }))}`,
     {
       credentials: "omit",
       cache: "no-store",
@@ -390,4 +400,39 @@ export async function fetchMapRouteSVG(
   )
     throw new Error("走线文件版本或哈希校验失败");
   return new Blob([bytes], { type: "image/svg+xml" });
+}
+export async function fetchMapHeatmap(mapId: string, signal: AbortSignal): Promise<Blob> {
+  const authorization = statsHeaders().Authorization;
+  if (!isRegisteredMapPreview() || !authorization) throw new Error("请先登录后查看热力图");
+  const asset = heatmaps.get(mapId);
+  if (!asset) throw new Error("没有收录这张地图的热力图");
+  const { commit, directory } = heatmapCatalog;
+  const path = `${directory}/${encodeURIComponent(mapId)}.png`;
+  const sources = [
+    `https://cdn.jsdelivr.net/gh/MrTreasure/oss-files@${commit}/${path}`,
+    `https://raw.githubusercontent.com/MrTreasure/oss-files/${commit}/${path}`,
+  ];
+  for (const url of sources) {
+    signal.throwIfAborted();
+    if (statsHeaders().Authorization !== authorization) throw new Error("登录身份已变化");
+    try {
+      const response = await fetch(url, {
+        credentials: "omit",
+        signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
+      });
+      if (!response.ok || response.headers.get("Content-Type")?.split(";")[0] !== "image/png") {
+        await response.body?.cancel();
+        continue;
+      }
+      const body = await response.arrayBuffer();
+      if (body.byteLength !== asset.bytes || hash(new Uint8Array(body)) !== asset.sha256) continue;
+      signal.throwIfAborted();
+      if (statsHeaders().Authorization === authorization)
+        return new Blob([body], { type: "image/png" });
+    } catch {
+      signal.throwIfAborted();
+    }
+  }
+  if (statsHeaders().Authorization !== authorization) throw new Error("登录身份已变化");
+  throw new Error("热力图暂时无法从图床读取");
 }

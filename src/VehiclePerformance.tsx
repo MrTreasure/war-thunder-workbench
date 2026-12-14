@@ -1,4 +1,4 @@
-import { t, localize, getLocale } from "./i18n/core";
+import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 /* oxlint-disable jsx-a11y/no-noninteractive-tabindex -- Horizontal tables remain keyboard-scrollable. */
 import type { Vehicle, VehiclePerformanceStage, WikiPerformanceMetric } from "./models";
@@ -6,15 +6,16 @@ import { GameTabs } from "./components/GameTabs";
 import { ComparisonBars } from "./components/ComparisonBars";
 import display from "../data/vehicle-performance-display.json";
 import { GameIcon } from "./components/GameIcon";
-const getStages = (): { value: VehiclePerformanceStage; label: string }[] => [
+const stages: { value: VehiclePerformanceStage; label: string }[] = [
   { value: "stock", label: t("初始") },
   { value: "spaded", label: t("完全体") },
   { value: "expert", label: t("专家成员组") },
   { value: "ace", label: t("精英成员组") },
 ];
-const number = (value: number) => value.toLocaleString(getLocale(), { maximumFractionDigits: 3 });
+const tableStages = stages.filter((stage) => stage.value !== "expert");
+const number = (value: number) => value.toLocaleString("zh-CN", { maximumFractionDigits: 3 });
 function MetricChart({ metric, mode }: { metric: WikiPerformanceMetric; mode: "ab" | "rb" }) {
-  const stages = getStages();
+ useLocale();
   const values = metric.modes[mode]!;
   const labels: Record<string, string> = display.labels;
   const known = Object.values(values).filter((value): value is number => value !== null);
@@ -32,20 +33,20 @@ function MetricChart({ metric, mode }: { metric: WikiPerformanceMetric; mode: "a
     <figure className="wt-performance-chart">
       <figcaption>
         <div>
-          <h4>{localize(labels[metric.id] || metric.label)}</h4>
+          <h4>{labels[metric.id] || metric.label}</h4>
           <span>
             {metric.unit}
             {metric.direction === "lower"
-              ? t(" · 越低越好")
+              ? " · 越低越好"
               : metric.direction === "higher"
-                ? t(" · 越高越好")
+                ? " · 越高越好"
                 : ""}
           </span>
         </div>
         {delta !== null && delta !== 0 ? (
           <span
             className="wt-chart-change"
-            title={t("相对初始 {0}{1} {2}", [delta > 0 ? "+" : "", number(delta), metric.unit])}
+            title={`相对初始 ${delta > 0 ? "+" : ""}${number(delta)} ${metric.unit}`}
           >
             {percent !== null
               ? `${percent > 0 ? "+" : ""}${percent.toFixed(1)}%`
@@ -55,9 +56,7 @@ function MetricChart({ metric, mode }: { metric: WikiPerformanceMetric; mode: "a
                 ? t("精英")
                 : bestStage?.value === "expert"
                   ? t("专家")
-                  : bestStage?.label}
-              {t("较初始")}
-            </small>
+                  : bestStage?.label}{t("较初始")}</small>
           </span>
         ) : unchanged ? (
           <span className="wt-chart-same">{t("无变化")}</span>
@@ -66,18 +65,14 @@ function MetricChart({ metric, mode }: { metric: WikiPerformanceMetric; mode: "a
       <ComparisonBars
         series={stages.map((stage) => ({
           id: stage.value,
-          label:
-            stage.value === "expert" ? t("专家") : stage.value === "ace" ? t("精英") : stage.label,
+          label: stage.value === "expert" ? t("专家") : stage.value === "ace" ? t("精英") : stage.label,
           value: values[stage.value],
           basis: metric.sourceBasis[stage.value],
         }))}
         formatValue={number}
       />
       {metric.altitudeM !== null && (
-        <p className="wt-chart-context">
-          {t("测定海拔")}
-          {number(metric.altitudeM)} m
-        </p>
+        <p className="wt-chart-context">{t("测定海拔")}{number(metric.altitudeM)} m</p>
       )}
     </figure>
   );
@@ -95,8 +90,7 @@ export function VehiclePerformance({
   comparisonMode: "ab" | "rb";
   onModeChange: (mode: "ab" | "rb") => void;
 }) {
-  useLocale();
-  const stages = getStages();
+ useLocale();
   const data = unit.wikiDetails?.performance;
   const metrics = (data?.metrics || []).filter((metric) => metric.modes[comparisonMode]);
   const priorities: Record<string, string[]> = display.priorities;
@@ -133,7 +127,7 @@ export function VehiclePerformance({
           {data.implementedUpdates.map((update) => (
             <p key={update.text}>
               <a href={update.source} target="_blank" rel="noreferrer">
-                {t("{0} 更新", [update.version])}
+                {update.version} 更新
               </a>{" "}
               · {update.text}
             </p>
@@ -153,16 +147,12 @@ export function VehiclePerformance({
               ))}
             </div>
           ) : (
-            <section
-              className="wt-performance-scroll"
-              aria-label={t("四种状态性能数值")}
-              tabIndex={0}
-            >
+            <section className="wt-performance-scroll" aria-label="三种状态性能数值" tabIndex={0}>
               <table className="wt-performance-table">
                 <thead>
                   <tr>
                     <th scope="col">{t("性能项目")}</th>
-                    {stages.map((stage) => (
+                    {tableStages.map((stage) => (
                       <th scope="col" key={stage.value}>
                         <span>{stage.label}</span>
                       </th>
@@ -175,25 +165,24 @@ export function VehiclePerformance({
                     return (
                       <tr key={metric.id}>
                         <th scope="row">
-                          <span>{localize(metric.label)}</span>
+                          <span>{metric.label}</span>
                           {metric.weaponName && <small>{metric.weaponName}</small>}
                           <small>
                             {metric.unit}
                             {metric.altitudeM !== null
-                              ? t(" · 海拔 {0} m", [number(metric.altitudeM)])
+                              ? ` · 海拔 ${number(metric.altitudeM)} m`
                               : ""}
-                            {metric.crewDependent ? t(" · 受乘员影响") : ""}
+                            {metric.crewDependent ? " · 受乘员影响" : ""}
                           </small>
                         </th>
-                        {stages.map((stage) => {
+                        {tableStages.map((stage) => {
                           const value = values[stage.value];
                           return (
                             <td
                               key={stage.value}
 
                               title={
-                                localize(metric.sourceBasis[stage.value]) ||
-                                t("Wiki 未提供该乘员状态的可靠数值")
+                                metric.sourceBasis[stage.value] || t("Wiki 未提供该乘员状态的可靠数值")
                               }
                             >
                               {value === null || value === undefined ? (
@@ -228,7 +217,7 @@ export function VehiclePerformance({
           {data.implementedUpdates.map((update) => (
             <p key={update.text}>
               <a href={update.source} target="_blank" rel="noreferrer">
-                {t("{0} 更新", [update.version])}
+                {update.version} 更新
               </a>{" "}
               · {update.text}
             </p>

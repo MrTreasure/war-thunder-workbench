@@ -9,22 +9,6 @@
   gap: 12px;
   min-height: 44px;
 }
-.wt-vehicle-tags .wt-detail-section-heading > h3 {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font: 400 14px/1.4 var(--wt-sans);
-}
-.wt-vehicle-tags .wt-detail-section-heading > .wt-select {
-  height: 44px;
-  min-height: 44px;
-  width: 210px;
-  max-width: 210px;
-  flex: 0 1 210px;
-  min-width: 0;
-}
 .wt-vehicle-tags .wt-detail-section-heading > .wt-game-button {
   margin-left: auto;
   flex: none;

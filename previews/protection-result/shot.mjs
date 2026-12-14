@@ -9,6 +9,7 @@ import { evaluateSlopeTable } from "./slope.mjs";
 import { traceRayOrigins } from "./trace-pattern.mjs";
 import { groupRayContacts } from "./multiray-group.mjs";
 import { aggregateArmorGroup } from "./armor-group.mjs";
+import { separateSerialArmor } from "./serial-armor.mjs";
 const f = Math.fround;
 
 // Computes the fresh, straight, non-ricocheting kinetic branch. Contact-mode
@@ -67,11 +68,11 @@ export function analyzeKineticPath({ nodes, parts, shell, rules, distance, origi
       });
     }
   });
-  const grouped = groupRayContacts(
+  const grouped = separateSerialArmor(groupRayContacts(
     rows,
     origins.length,
     shell.compiledTracePattern?.caliberMm ?? f(shell.damageCaliber * 1000),
-  );
+  ), rows);
   const groups = [];
   for (const row of grouped) {
     const existing = row.group > 0 ? groups.find((group) => group.id === row.group) : null;
@@ -181,6 +182,7 @@ export function analyzeKineticPath({ nodes, parts, shell, rules, distance, origi
       members: members.map((m) => ({ node: m.node, coverage: m.coverage })),
       aggregation: combined.mode,
       contact,
+      firstContactDistance: Math.min(...group.rows.flatMap(row => row.memberIndices.map(index => rows[index].distance))),
       exitContact: primary.exitContact,
       mode: solid ? "solid" : "plate",
       resistance,

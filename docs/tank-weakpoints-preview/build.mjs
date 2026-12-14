@@ -1,7 +1,7 @@
 import { applyGreenCoverage } from "./green-coverage.mjs";
 import { validateBaseReferences } from "./base-reference-validation.mjs";
 import { readFile, writeFile, mkdir, rename, copyFile } from "node:fs/promises";
-import { resolve, basename, sep } from "node:path";
+import { resolve, basename, sep, relative, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -86,6 +86,13 @@ const isHdSource = (width, height) => (width >= 1920 && height >= 1080)
 const isQualifiedSource = (width, height, source, geometry) => isHdSource(width, height)
   || (source?.kind === "forum-image" && geometry.nativeOriginalVerified === true && width >= 1600 && height >= 900);
 function privatePath(path) {
+  // A preview worktree may reuse hash-verified local evidence recorded using
+  // an absolute path in the primary checkout. Map only its artifacts subtree.
+  const originalRoot = process.env.WT_WEAKPOINT_SOURCE_WORKSPACE;
+  if (originalRoot && isAbsolute(path)) {
+    const originalArtifacts = resolve(originalRoot, "artifacts");
+    if (path.startsWith(originalArtifacts + sep)) path = resolve(project, "artifacts", relative(originalArtifacts, path));
+  }
   const target = resolve(project, path);
   if (!target.startsWith(resolve(project, "artifacts") + sep)) throw Error("Source proof must stay in local artifacts");
   return target;

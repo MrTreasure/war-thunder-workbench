@@ -1,0 +1,70 @@
+.wt-training-loadout-picker {
+  min-width: 0;
+}
+.wt-training-loadout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wt-training-loadout-picker button,
+.wt-training-loadout-list button {
+  padding: 6px 12px;
+  border: 1px solid var(--wt-line);
+  border-radius: 3px;
+  background: var(--wt-raised);
+  color: var(--wt-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.wt-training-loadout-picker button:disabled,
+.wt-training-loadout-list button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.wt-training-loadout-picker button:focus-visible,
+.wt-training-loadout-list button:focus-visible {
+  outline: 2px solid var(--wt-gold);
+  outline-offset: 2px;
+}
+.wt-training-loadout-picker .wt-mount-section-heading {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wt-training-loadout-selected {
+  margin-block: 8px;
+}
+.wt-training-loadout-selected p {
+  margin-block: 4px;
+  font-size: 13px;
+  color: var(--wt-muted);
+  overflow-wrap: anywhere;
+}
+.calculator.wt-training-loadout-list,
+.calculator.wt-training-loadout-editor {
+  width: min(720px, calc(100vw - 24px));
+  max-width: 720px;
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+.wt-training-loadout-list .wt-mount-plan-card {
+  margin-block: 12px;
+}
+.wt-training-loadout-editor .wt-mount-page {
+  padding: 12px;
+  min-width: 0;
+}
+.wt-training-loadout-editor .wt-mount-workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+.wt-training-loadout-editor .wt-mount-plan-title {
+  flex-wrap: wrap;
+}
+.wt-training-loadout-editor .calculator {
+  max-width: min(720px, calc(100vw - 24px));
+}
+.wt-training-loadout-picker button,
+.wt-training-loadout-list button,
+dialog.wt-training-loadout-editor .wt-mount-page button {
+  min-height: 44px;
+}

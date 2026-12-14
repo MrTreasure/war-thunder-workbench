@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "repository": "gszabi99/War-Thunder-Datamine",
+  "checkedAt": "2026-12-09T02:36:22.761Z",
+  "status": "bounded-local-1x-scan-complete",
+  "published": false,
+  "history": {
+    "scope": "observed-master-lineage",
+    "emptyRoot": {
+      "commit": "707d4a472a3017740b3fca0304750d624e41181d",
+      "committedAt": "2020-03-09T22:05:15Z",
+      "files": [
+        ".gitattributes"
+      ],
+      "parents": []
+    },
+    "firstGameData": {
+      "commit": "b3b024502ad686e69d1f93e92c69ea303230186b",
+      "gameVersion": "1.95.1.7",
+      "committedAt": "2020-03-09T22:43:50Z",
+      "versionSource": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "b3b024502ad686e69d1f93e92c69ea303230186b",
+        "path": "aces.vromfs.bin_u/version",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/b3b024502ad686e69d1f93e92c69ea303230186b/aces.vromfs.bin_u/version",
+        "checkedAt": "2026-12-09T01:52:31.607Z",
+        "bytes": 8,
+        "sha256": "58694c82534e03f90e82165753b80738f58043ff9a5e7168819b5db998e958e1",
+        "gitBlobSha1": "5db6f2e64f5011ce452f8e06a548360d407773d3",
+        "verification": "official-tree-blob"
+      },
+      "treeEntryCount": 8457,
+      "treeTruncated": false
+    },
+    "later1xSample": {
+      "commit": "90ca358deb75531a03a7ace0fa0aa31ba7dec55d",
+      "gameVersion": "1.101.2.67",
+      "committedAt": "2020-11-15T09:48:22Z",
+      "versionSource": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "90ca358deb75531a03a7ace0fa0aa31ba7dec55d",
+        "path": "aces.vromfs.bin_u/version",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/90ca358deb75531a03a7ace0fa0aa31ba7dec55d/aces.vromfs.bin_u/version",
+        "checkedAt": "2026-12-09T01:52:31.757Z",
+        "bytes": 10,
+        "sha256": "9c1c22098a81404de21a301af812fb58ef805ac84b880e59212573f14f840628",
+        "gitBlobSha1": "67e5ec750d65e5a5905ad99786b044ff667049b9",
+        "verification": "official-tree-blob"
+      },
+      "treeEntryCount": 27576,
+      "treeTruncated": false
+    },
+    "whole1xHistoryScanned": true,
+    "localScan": {
+      "head": "5359b9a676cdc6ac6b055a26423a4291d198210b",
+      "totalCommitsEnumerated": 4171,
+      "oneXCommits": 360,
+      "uniqueGameVersions": 351,
+      "imagePaths": 10692,
+      "uniqueImageObjects": 46100,
+      "candidateTextObjects": 1387,
+      "languageCsvObjects": 802,
+      "guiReferenceObjects": 67,
+      "exactVehicleDescriptionMatches": 0,
+      "normalizedKnownUnitIds": 2292,
+      "earlyAcesLanguagePaths": [
+        "aces.vromfs.bin_u/lang/credits.txt",
+        "aces.vromfs.bin_u/lang/eula.txt",
+        "aces.vromfs.bin_u/lang/eula_br_pt.txt",
+        "aces.vromfs.bin_u/lang/eula_cz.txt",
+        "aces.vromfs.bin_u/lang/eula_de.txt",
+        "aces.vromfs.bin_u/lang/eula_es.txt",
+        "aces.vromfs.bin_u/lang/eula_fr.txt",
+        "aces.vromfs.bin_u/lang/eula_it.txt",
+        "aces.vromfs.bin_u/lang/eula_jp.txt",
+        "aces.vromfs.bin_u/lang/eula_pl.txt",
+        "aces.vromfs.bin_u/lang/eula_ru.txt",
+        "aces.vromfs.bin_u/lang/eula_simple_zh.txt",
+        "aces.vromfs.bin_u/lang/eula_tencent_zh.txt",
+        "aces.vromfs.bin_u/lang/eula_tr.txt",
+        "aces.vromfs.bin_u/lang/eula_trad_zh.txt",
+        "aces.vromfs.bin_u/lang/eula_vi.txt",
+        "aces.vromfs.bin_u/lang/nda.txt",
+        "aces.vromfs.bin_u/lang/nda_ru.txt",
+        "aces.vromfs.bin_u/lang/eula_ro.txt"
+      ],
+      "oldlangPaths": [],
+      "networkRequests": 0,
+      "additionalBinarySamplesRead": 2,
+      "totalBinarySamplesReviewed": 4,
+      "allBinaryContentsInspected": false
+    }
+  },
+  "confirmedHistoricalPhotographs": [],
+  "historicalTextSamples": [
+    {
+      "id": "p-36a_rasmussen-steam-gift-history-note",
+      "kind": "named-aircraft-history-note",
+      "vehicleId": "p-36a_rasmussen",
+      "gameVersion": "1.101.2.67",
+      "fieldKey": "charServer/entitlement/wop_steam_pack_pacific_p36_gift/desc",
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "90ca358deb75531a03a7ace0fa0aa31ba7dec55d",
+        "path": "lang.vromfs.bin_u/lang/shop.csv",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/90ca358deb75531a03a7ace0fa0aa31ba7dec55d/lang.vromfs.bin_u/lang/shop.csv",
+        "checkedAt": "2026-12-09T01:56:35.073Z",
+        "bytes": 198294,
+        "sha256": "600928f44f26a5e3bf03b8e8d9bb2b5caaead22e478652e2eb6a8d75bd9bb358",
+        "gitBlobSha1": "9f15486f34ac0c7cfc36093717cfde489aa5c540",
+        "verification": "official-tree-blob"
+      },
+      "languageFields": [
+        {
+          "language": "en",
+          "column": "<English>",
+          "utf8Bytes": 215,
+          "sha256": "706fd2f0575baa4e9f9685acf32c62c783d8e26f24deb6f1a5a33e0996a3756d"
+        },
+        {
+          "language": "ru",
+          "column": "<Russian>",
+          "utf8Bytes": 319,
+          "sha256": "50087e3aeebf599c93ddeb091bc97bf4ef38bf0981993c847469f0ea1c5207d1"
+        },
+        {
+          "language": "zh-CN",
+          "column": "<Chinese>",
+          "utf8Bytes": 426,
+          "sha256": "90e2f76a1dd9f9a04954ebc9dd4557539df188cc98e6f5a68573970c5aa87a14"
+        }
+      ],
+      "association": {
+        "method": "manual-exact-model-and-named-pilot",
+        "evidence": [
+          {
+            "source": {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "90ca358deb75531a03a7ace0fa0aa31ba7dec55d",
+              "path": "lang.vromfs.bin_u/lang/units.csv",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/90ca358deb75531a03a7ace0fa0aa31ba7dec55d/lang.vromfs.bin_u/lang/units.csv",
+              "checkedAt": "2026-12-09T01:55:05.564Z",
+              "bytes": 3165023,
+              "sha256": "92a9ab2729742a2f05318b028c6c66fb5afebdd949ccd1953e294e842e387912",
+              "gitBlobSha1": "eaa028c75a15b96b2a8dbb59e4049704d912814c",
+              "verification": "official-tree-blob"
+            },
+            "fieldKey": "p-36a_rasmussen_0",
+            "englishName": "Rasmussen's P-36A Hawk"
+          },
+          {
+            "source": {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "90ca358deb75531a03a7ace0fa0aa31ba7dec55d",
+              "path": "char.vromfs.bin_u/config/shop.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/90ca358deb75531a03a7ace0fa0aa31ba7dec55d/char.vromfs.bin_u/config/shop.blkx",
+              "checkedAt": "2026-12-09T01:57:55.585Z",
+              "bytes": 192256,
+              "sha256": "8fcd5c4b3bb50f3111851395bf58be6fa2e096f4386d1b311f40f156087d5acc",
+              "gitBlobSha1": "a124ed9fe416f472bcc299509656de67282f58dc",
+              "verification": "official-tree-blob"
+            },
+            "jsonPointer": "/country_usa/aviation/6/range/p-36a_rasmussen"
+          }
+        ]
+      },
+      "summaryZh": "礼包短注记述 Philip Rasmussen 的 P-36A 在 1941 年 12 月 7 日珍珠港事件中的经历。",
+      "isFullVehicleHistoryArticle": false,
+      "imageSource": null,
+      "localHistoryVerification": {
+        "source": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "b79126066bfb6840b1eb95b29f9120ae69fa773b",
+          "path": "lang.vromfs.bin_u/lang/shop.csv",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/b79126066bfb6840b1eb95b29f9120ae69fa773b/lang.vromfs.bin_u/lang/shop.csv",
+          "checkedAt": "2026-12-09T02:36:22.723Z",
+          "bytes": 198686,
+          "sha256": "f25b1602db44a1bc03538683f70a565980c6f35dd8762adb8db6c4dd10fa35c2",
+          "gitBlobSha1": "48c6f35ffed733aa190b709bd4aad963ad73e4ae",
+          "sourceKind": "datamine-git",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob"
+        },
+        "earliestInspectedVersion": "1.97.0.44",
+        "textVariantsInSelectedLanguages": 1
+      }
+    }
+  ],
+  "excludedImageSamples": [
+    {
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "90ca358deb75531a03a7ace0fa0aa31ba7dec55d",
+        "path": "tex.vromfs.bin_u/aircrafts/p-26a_34.png",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/90ca358deb75531a03a7ace0fa0aa31ba7dec55d/tex.vromfs.bin_u/aircrafts/p-26a_34.png",
+        "checkedAt": "2026-12-09T01:55:06.094Z",
+        "bytes": 70674,
+        "sha256": "c43845b1a4a929dbe0a43781e0f465381fb9cb47427805e1f5fe2b57749d3d2b",
+        "gitBlobSha1": "e03feaa982a6dc78ba05bbd1a5f1eb92130a6809",
+        "verification": "official-tree-blob"
+      },
+      "classification": "game-render-not-historical-photograph",
+      "vehicleId": null,
+      "reasonZh": "做旧相框内的游戏飞机渲染图；不能因褐色做旧效果认定为历史照片。"
+    },
+    {
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "90ca358deb75531a03a7ace0fa0aa31ba7dec55d",
+        "path": "images.vromfs.bin_u/chapters/honolulu.png",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/90ca358deb75531a03a7ace0fa0aa31ba7dec55d/images.vromfs.bin_u/chapters/honolulu.png",
+        "checkedAt": "2026-12-09T01:57:54.815Z",
+        "bytes": 80674,
+        "sha256": "2791feea33e3cf32c53619aac936f1a924aaca942d0025cbf3ba69520e6c1170",
+        "gitBlobSha1": "7cce17f868c787adee258a5a4c341873fe7859b6",
+        "verification": "official-tree-blob"
+      },
+      "classification": "game-render-not-historical-photograph",
+      "vehicleId": null,
+      "reasonZh": "战役场景游戏渲染图；未识别或关联具体载具改型。"
+    },
+    {
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "d9648ceaf2ed58a0f9a4f6b9d3d48a46eb6ce7af",
+        "path": "tex.vromfs.bin_u/aircrafts/p-36a_rasmussen.png",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/d9648ceaf2ed58a0f9a4f6b9d3d48a46eb6ce7af/tex.vromfs.bin_u/aircrafts/p-36a_rasmussen.png",
+        "checkedAt": "2026-12-09T02:26:18.505Z",
+        "bytes": 64741,
+        "sha256": "056f17feaf3f6e78d9a45e912041feae2e473bc6773c9a7bc5c20d6450207a42",
+        "gitBlobSha1": "bf6acad8064dd3379f50e349d42790620f9fd0f0",
+        "sourceKind": "datamine-git",
+        "parserVersion": "datamine-git-v2",
+        "verification": "git-object-blob"
+      },
+      "classification": "game-render-not-historical-photograph",
+      "vehicleId": null,
+      "reasonZh": "最早 tex 目录版本的 P-36 做旧渲染卡，不是真实历史照片。"
+    },
+    {
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "d9648ceaf2ed58a0f9a4f6b9d3d48a46eb6ce7af",
+        "path": "tex.vromfs.bin_u/tanks/germ_pzkpfw_vi_ausf_h1_tiger.png",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/d9648ceaf2ed58a0f9a4f6b9d3d48a46eb6ce7af/tex.vromfs.bin_u/tanks/germ_pzkpfw_vi_ausf_h1_tiger.png",
+        "checkedAt": "2026-12-09T02:26:18.525Z",
+        "bytes": 78383,
+        "sha256": "51cbb4a3588f38db6df4855cde8077659d135fb43316bc1800db174607932afd",
+        "gitBlobSha1": "d7190c8cc4fe019dc51698c8718b1e5a2fd81a7a",
+        "sourceKind": "datamine-git",
+        "parserVersion": "datamine-git-v2",
+        "verification": "git-object-blob"
+      },
+      "classification": "game-render-not-historical-photograph",
+      "vehicleId": null,
+      "reasonZh": "最早 tex 目录版本的虎式做旧渲染卡，不是真实历史照片。"
+    }
+  ],
+  "otherFindings": [
+    {
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "90ca358deb75531a03a7ace0fa0aa31ba7dec55d",
+        "path": "lang.vromfs.bin_u/lang/encyclopedia.csv",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/90ca358deb75531a03a7ace0fa0aa31ba7dec55d/lang.vromfs.bin_u/lang/encyclopedia.csv",
+        "checkedAt": "2026-12-09T01:52:33.805Z",
+        "bytes": 1724037,
+        "sha256": "25b554952dd415721c32ac3f9af7cefcb5688efb4005f73836883443b0faddab",
+        "gitBlobSha1": "219e29d7abfd24506f0dba3e35b578034b5caa00",
+        "verification": "official-tree-blob"
+      },
+      "kind": "battle-history-and-game-help",
+      "rowCount": 179,
+      "historicalBattleKeys": [
+        "encyclopedia/pearlHarbor/desc",
+        "encyclopedia/midway/desc"
+      ],
+      "vehicleId": null
+    },
+    {
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "90ca358deb75531a03a7ace0fa0aa31ba7dec55d",
+        "path": "lang.vromfs.bin_u/lang/units.csv",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/90ca358deb75531a03a7ace0fa0aa31ba7dec55d/lang.vromfs.bin_u/lang/units.csv",
+        "checkedAt": "2026-12-09T01:55:05.564Z",
+        "bytes": 3165023,
+        "sha256": "92a9ab2729742a2f05318b028c6c66fb5afebdd949ccd1953e294e842e387912",
+        "gitBlobSha1": "eaa028c75a15b96b2a8dbb59e4049704d912814c",
+        "verification": "official-tree-blob"
+      },
+      "kind": "vehicle-names-and-categories",
+      "rowCount": 8892,
+      "englishValuesOver500Characters": 0,
+      "vehicleHistoryArticlesConfirmed": 0
+    },
+    {
+      "source": {
+        "repository": "gszabi99/War-Thunder-Datamine",
+        "commit": "90ca358deb75531a03a7ace0fa0aa31ba7dec55d",
+        "path": "gui.vromfs.bin_u/scripts/encyclopedia.nut",
+        "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/90ca358deb75531a03a7ace0fa0aa31ba7dec55d/gui.vromfs.bin_u/scripts/encyclopedia.nut",
+        "checkedAt": "2026-12-09T01:52:41.433Z",
+        "bytes": 5629,
+        "sha256": "09455257b0a2ea3c8f3448f4f00d35bf3550ffca30ec9c4426b8f0010c9b8fed",
+        "gitBlobSha1": "dea659a090784302e5af711f7a14e4d0699e67b0",
+        "verification": "official-tree-blob"
+      },
+      "kind": "ui-resource-reference",
+      "referencedPattern": "ui/slides/encyclopedia/<imageName>.jpg",
+      "exactDirectoryInInspected1xTrees": false
+    }
+  ],
+  "pending": [],
+  "historicalLiveryFinding": {
+    "kind": "livery-caption-candidates-not-full-vehicle-history",
+    "candidateTextVariants": 277,
+    "uniqueFieldKeys": 258,
+    "bulkCollected": false
+  },
+  "limitations": [
+    "仅覆盖固定 master 历史中实际版本文件识别出的 360 个 1.x 提交，最早 1.95.1.7；不含 1.41 等未保存在本仓历史中的更早客户端。",
+    "已枚举全部 1.x 图片路径与对象，按目录变化、GUI 引用和文件类型筛选；共检查 4 张有线索的图片，未无界解码所有二进制。因此 0 张确证照片不等于证明所有图片 blob 都不含照片。",
+    "本仓未保存的本地化、图片或更早客户端内容仍未知；不能从入库目录缺失推断游戏从未有历史介绍。",
+    "涂装历史注记仅关联同版 CSV 精确载具命名空间，不代表完整载具沿革或现实涂装史已独立核实；未加入现行发布资料。"
+  ]
+}

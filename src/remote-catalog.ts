@@ -1,4 +1,3 @@
-import { t } from "./i18n/core";
 import hosting from "../data/catalog-hosting.json";
 import { readPublicResource } from "./public-resource-api";
 import { object } from "./validation";
@@ -8,6 +7,9 @@ import type { DataFile } from "./data-loader";
 import type { DataManifest } from "./models";
 import { isCatalogManifestSize } from "./catalog-transport-limits";
 
+const previewCatalog =
+  import.meta.env.VITE_WT_RESEARCH_CATALOG_SOURCE === "preview" ||
+  import.meta.env.VITE_WT_CATALOG_SOURCE === "preview";
 const encoder = new TextEncoder();
 type Pointer = {
   available: boolean;
@@ -20,7 +22,7 @@ let remembered: { commit: string; manifest: DataManifest } | null = null;
 // that literal; remote JavaScript is never executed or imported into the app.
 export function parseDataTransport(text: string): unknown {
   const match = /^export default ([\s\S]+);\s*$/.exec(text);
-  if (!match) throw new Error(t("资料资源格式无效。"));
+  if (!match) throw new Error("资料资源格式无效。");
   return JSON.parse(match[1]);
 }
 export async function readCatalogAsset(
@@ -34,51 +36,46 @@ export async function readCatalogAsset(
       path,
     )
   )
-    throw new Error(t("资料资源地址无效。"));
-  const urls =
-    import.meta.env.VITE_WT_CATALOG_SOURCE === "preview"
-      ? [
-          new URL(
-            `preview-catalog/${path.replace(/^war-thunder\/catalog\//, "")}`,
-            document.baseURI,
-          ).href,
-        ]
-      : [
-          `https://cdn.jsdelivr.net/gh/${hosting.repository}@${commit}/${path}`,
-          `https://raw.githubusercontent.com/${hosting.repository}/${commit}/${path}`,
-        ];
+    throw new Error("资料资源地址无效。");
+  const urls = previewCatalog
+    ? [
+        new URL(`preview-catalog/${path.replace(/^war-thunder\/catalog\//, "")}`, document.baseURI)
+          .href,
+      ]
+    : [
+        `https://assets.mrtreasure.cc/war-thunder/github/${hosting.repository}/${commit}/${path}`,
+        `https://cdn.jsdelivr.net/gh/${hosting.repository}@${commit}/${path}`,
+        `https://raw.githubusercontent.com/${hosting.repository}/${commit}/${path}`,
+      ];
   for (const url of urls) {
     signal?.throwIfAborted();
     try {
       const response = await fetch(url, {
         credentials: "omit",
-        cache:
-          import.meta.env.VITE_WT_CATALOG_SOURCE === "preview" && path.endsWith("/manifest.js")
-            ? "no-cache"
-            : "force-cache",
+        cache: previewCatalog && path.endsWith("/manifest.js") ? "no-cache" : "force-cache",
         signal: AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(20_000)]),
       });
-      if (!response.ok) throw new Error(t("资料资源暂时无法读取。"));
+      if (!response.ok) throw new Error("资料资源暂时无法读取。");
       const bytes = new Uint8Array(await response.arrayBuffer());
-      if (bytes.byteLength > 64 * 1024 * 1024) throw new Error(t("资料资源超过大小限制。"));
+      if (bytes.byteLength > 64 * 1024 * 1024) throw new Error("资料资源超过大小限制。");
       return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     } catch (error) {
       if (signal?.aborted) throw error;
     }
   }
-  throw new Error(t("资料资源暂时无法读取，已保留上次数据。"));
+  throw new Error("资料资源暂时无法读取，已保留上次数据。");
 }
 export async function readRemoteCatalog(signal?: AbortSignal): Promise<DataManifest | null> {
   let pointer: Pointer | null;
-  if (import.meta.env.VITE_WT_CATALOG_SOURCE === "preview") {
+  if (previewCatalog) {
     const response = await fetch(new URL("preview-catalog/pointer.js", document.baseURI), {
       credentials: "omit",
       cache: "no-cache",
       signal,
     });
-    if (!response.ok) throw new Error(t("预览资料索引暂时不可用。"));
+    if (!response.ok) throw new Error("预览资料索引暂时不可用。");
     const text = await response.text();
-    if (encoder.encode(text).byteLength > 65536) throw new Error(t("预览资料索引过大。"));
+    if (encoder.encode(text).byteLength > 65536) throw new Error("预览资料索引过大。");
     pointer = parseDataTransport(text) as Pointer;
   } else {
     pointer = await readPublicResource<Pointer>(hosting.resource, signal);
@@ -89,23 +86,23 @@ export async function readRemoteCatalog(signal?: AbortSignal): Promise<DataManif
     !/^[a-f0-9]{40}$/.test(pointer.commit) ||
     (pointer.manifest?.path !== hosting.manifestPath &&
       !(
-        import.meta.env.VITE_WT_CATALOG_SOURCE === "preview" &&
+        previewCatalog &&
         /^war-thunder\/catalog\/manifest\.[a-f0-9]{16}\.js$/.test(pointer.manifest?.path || "")
       )) ||
     !/^[a-f0-9]{64}$/.test(pointer.manifest.sha256) ||
     !isCatalogManifestSize(pointer.manifest.bytes)
   )
-    throw new Error(t("资料版本索引无效。"));
+    throw new Error("资料版本索引无效。");
   if (remembered?.commit === pointer.commit) return remembered.manifest;
   const text = await readCatalogAsset(pointer.manifest.path, pointer.commit, signal);
   if (
     encoder.encode(text).byteLength !== pointer.manifest.bytes ||
     bytesToHex(sha256(encoder.encode(text))) !== pointer.manifest.sha256
   )
-    throw new Error(t("资料版本索引校验失败。"));
+    throw new Error("资料版本索引校验失败。");
   const value = parseDataTransport(text);
   if (!object(value) || value.schemaVersion !== 4 || !object(value.countries))
-    throw new Error(t("资料版本格式无效。"));
+    throw new Error("资料版本格式无效。");
   const countries: Record<string, DataFile> = {};
   for (const country of [
     "usa",
@@ -136,7 +133,7 @@ export async function readRemoteCatalog(signal?: AbortSignal): Promise<DataManif
       typeof entry.checkedAt !== "string" ||
       !Number.isFinite(Date.parse(entry.checkedAt))
     )
-      throw Error(t("国家CSV索引无效"));
+      throw Error("国家CSV索引无效");
     countries[country] = {
       ...entry,
       remote: { commit: pointer.commit, path: hosting.countryDirectory + "/" + entry.file },

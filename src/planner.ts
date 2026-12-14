@@ -59,7 +59,11 @@ export function branchOwned(
     ]),
   ];
 }
-export function calculate(tree: Tree, options: Partial<Profile> = {}) {
+export function calculate(
+  tree: Tree,
+  options: Partial<Profile> = {},
+  vehicleProgress: ReadonlyMap<string, number | null> = new Map(),
+) {
   const index = indexTree(tree),
     { units, aliases, parents } = index;
   const canonical = (id: string) => aliases.get(id) || id;
@@ -87,8 +91,16 @@ export function calculate(tree: Tree, options: Partial<Profile> = {}) {
     options.progress >= 0
       ? options.progress
       : 0;
-  const remaining = (id: string) =>
-    cost(id) === null ? null : Math.max(0, cost(id)! - (id === target?.id ? progress : 0));
+  const remaining = (id: string) => {
+    const reported = vehicleProgress.get(id);
+    const invested =
+      reported != null && Number.isSafeInteger(reported) && reported >= 0
+        ? reported
+        : id === target?.id
+          ? progress
+          : 0;
+    return cost(id) === null ? null : Math.max(0, cost(id)! - invested);
+  };
   const closure = (id: string, base: Set<string>) => {
     const additions = new Set<string>(),
       visiting = new Set<string>();
@@ -221,25 +233,29 @@ export function calculate(tree: Tree, options: Partial<Profile> = {}) {
     (a, b) => units.get(a)!.rankNumber - units.get(b)!.rankNumber,
   ))
     emit(id);
-  const rows = ordered.map((id) => ({
-    unit: units.get(id)!,
-    rp: remaining(id),
-    baseRp: cost(id),
-    reason: mandatory.has(id)
-      ? id === target.id
-        ? "目标载具"
-        : "目标前置"
-      : pinned.has(id)
-        ? "指定补研"
-        : "等级补位",
-  }));
+  // Keep zero-cost units in the internal gate calculation, without billing
+  // or presenting them as research work. Unknown costs stay in the list.
+  const rows = ordered
+    .filter((id) => units.get(id)?.rp !== 0 || cost(id) !== 0)
+    .map((id) => ({
+      unit: units.get(id)!,
+      rp: remaining(id),
+      baseRp: cost(id),
+      reason: mandatory.has(id)
+        ? id === target.id
+          ? "目标载具"
+          : "目标前置"
+        : pinned.has(id)
+          ? "指定补研"
+          : "等级补位",
+    }));
   const gates = tree.ranks
     .filter((rank) => rankNumber(rank.rank) < target.rankNumber)
     .map((rank) => {
       const number = rankNumber(rank.rank),
         ownedAtRank = [...owned].filter((id) => units.get(id)!.rankNumber === number),
         have = ownedAtRank.length;
-      const added = rows.filter((row) => row.unit.rankNumber === number).length;
+      const added = ordered.filter((id) => units.get(id)!.rankNumber === number).length;
       const required = options.gates?.[rank.rank];
       return {
         rank: rank.rank,

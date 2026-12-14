@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-// Paused until a usable official CDN source is available.
+// Keep the old decal bookmark on the unified collection page.
 export const Route = createFileRoute("/_workbench/decals")({
   codeSplitGroupings: [],
   beforeLoad: () => {
-    throw redirect({ to: "/tree", replace: true });
+    throw redirect({ to: "/collection", replace: true });
   },
 });

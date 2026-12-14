@@ -15,7 +15,7 @@ import {
   loadoutWeaponName,
   loadoutParameterValue,
   matchesLoadoutText,
-} from "./intl-loadout-presentation";
+} from "./loadout-presentation";
 import { Modal } from "./Modal";
 import { useStored } from "./storage";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
@@ -59,10 +59,9 @@ import {
 } from "./loadouts";
 import type { Mode, WikiLoadouts, WikiLoadoutOption } from "./models";
 import "./loadouts.css";
+
 type Result = {
-  vehicle: VehicleTileUnit & {
-    country: string;
-  };
+  vehicle: VehicleTileUnit & { country: string };
   mounts: Mount[];
   preset: string | null;
   sourceHash: string;
@@ -77,16 +76,8 @@ type SearchResults = {
   version: string;
 };
 type WeaponIndex = {
-  weapons: {
-    key: string;
-    name: string;
-    imageUrl: string | null;
-  }[];
-  coverage: {
-    available: number;
-    notProvided: number;
-    total: number;
-  };
+  weapons: { key: string; name: string; imageUrl: string | null }[];
+  coverage: { available: number; notProvided: number; total: number };
   version: string;
 };
 const countries = bootstrap.countries as Record<string, string>;
@@ -103,9 +94,7 @@ const countryLabel = (id: string) =>
     </span>
   ) : null;
 const kg = (value: number | null) =>
-  value === null
-    ? t("未知")
-    : t("{0} 千克", [value.toLocaleString("zh-CN", { maximumFractionDigits: 3 })]);
+  value === null ? t("未知") : `${value.toLocaleString("zh-CN", { maximumFractionDigits: 3 })} 千克`;
 const planOrNull = (value: unknown): value is LoadoutPlan | null => {
   if (value === null || validLoadoutPlan(value)) return true;
   if (!value || typeof value !== "object") return false;
@@ -120,7 +109,7 @@ function makePlan(unit: VehicleFacts, country: string, data: WikiLoadouts): Load
   return {
     schemaVersion: 1,
     id: crypto.randomUUID(),
-    name: t("{0} · 自定义挂载", [unit.name]),
+    name: `${unit.name} · 自定义挂载`,
     country,
     vehicleId: unit.id,
     sourceHash: loadoutRevision(data),
@@ -130,8 +119,16 @@ function makePlan(unit: VehicleFacts, country: string, data: WikiLoadouts): Load
     updatedAt: new Date().toISOString(),
   };
 }
-export function LoadoutWorkbench() {
-  useLocale();
+
+export type EmbeddedLoadoutEditor = {
+  country: string;
+  vehicleId: string;
+  initialPlan?: LoadoutPlan | null;
+  onUse: (plan: LoadoutPlan, snapshot: WikiLoadouts) => void;
+};
+
+export function LoadoutWorkbench({ embedded }: { embedded?: EmbeddedLoadoutEditor } = {}) {
+ useLocale();
   const account = useWorkbenchAccount();
   const { session } = account;
   const workspace = useAccountWorkspace();
@@ -146,11 +143,7 @@ export function LoadoutWorkbench() {
           disabled={account.initializing || account.busy}
           onClick={() => void account.login()}
         >
-          {account.initializing
-            ? t("正在恢复登录…")
-            : account.busy
-              ? t("正在登录…")
-              : t("登录并继续")}
+          {account.initializing ? t("正在恢复登录…") : account.busy ? t("正在登录…") : t("登录并继续")}
         </button>
         {account.error && <p role="alert">{account.error}</p>}
       </main>
@@ -164,22 +157,24 @@ export function LoadoutWorkbench() {
         <p>{t("正在恢复账号方案…")}</p>
       </main>
     );
-  return <LoadoutPage key={owner} owner={owner} />;
+  return <LoadoutPage key={owner} owner={owner} embedded={embedded} />;
 }
-function LoadoutPage({ owner }: { owner: string }) {
-  useLocale();
+
+function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLoadoutEditor }) {
+ useLocale();
   const workspace = useAccountWorkspace();
   const tagAccess = useGameTagAccess("loadouts");
   const navigate = useNavigate();
-  const search = useRouterState({
+  const routeSearch = useRouterState({
     select: (s) =>
-      s.location.search as {
-        recommendation?: string;
-        country?: string;
-        vehicle?: string;
-      },
+      s.location.search as { recommendation?: string; country?: string; vehicle?: string },
   });
-  const [tab, setTab] = useState<"editor" | "search" | "saved" | "hall">("saved");
+  const search = embedded
+    ? { country: embedded.country, vehicle: embedded.vehicleId, recommendation: undefined }
+    : routeSearch;
+  const [tab, setTab] = useState<"editor" | "search" | "saved" | "hall">(
+    embedded ? "editor" : "saved",
+  );
   const [country, setCountry] = useState(() =>
     search.country && Object.hasOwn(countries, search.country) ? search.country : "",
   );
@@ -193,7 +188,9 @@ function LoadoutPage({ owner }: { owner: string }) {
   const [mode, setMode] = useState<Mode>("rb");
   const [plan, setPlan] = useState<LoadoutPlan | null>(null);
   const [draft, saveDraft, draftError] = useStored(
-    `wt-loadout-draft-v1:${owner}`,
+    embedded
+      ? `wt-training-loadout-draft-v1:${owner}:${embedded.country}:${embedded.vehicleId}`
+      : `wt-loadout-draft-v1:${owner}`,
     null as LoadoutPlan | null,
     planOrNull,
     undefined,
@@ -255,9 +252,7 @@ function LoadoutPage({ owner }: { owner: string }) {
   );
   useEffect(() => {
     const controller = new AbortController();
-    void loadoutRequest<{
-      items: LoadoutShare[];
-    }>("shares/mine", undefined, controller.signal)
+    void loadoutRequest<{ items: LoadoutShare[] }>("shares/mine", undefined, controller.signal)
       .then(
         (value) => {
           if (!controller.signal.aborted) setMyShares(value.items);
@@ -283,10 +278,7 @@ function LoadoutPage({ owner }: { owner: string }) {
     () => (unit && check ? loadoutBattleRating(unit.id, check.weapons) : null),
     [unit, check],
   );
-  const [loadState, setLoadState] = useState<{
-    error: string;
-    loading: boolean;
-  }>({
+  const [loadState, setLoadState] = useState<{ error: string; loading: boolean }>({
     error: "",
     loading: false,
   });
@@ -394,7 +386,12 @@ function LoadoutPage({ owner }: { owner: string }) {
         const target = vehicleStore.getFacts().get(targetId);
         if (target?.country === targetCountry && target.wikiDetails?.loadouts)
           // oxlint-disable-next-line react/purity -- Runs after the asynchronous country read, never during render.
-          openPlan(makePlan(target, targetCountry, target.wikiDetails.loadouts));
+          openPlan(
+            embedded?.initialPlan?.country === targetCountry &&
+              embedded.initialPlan.vehicleId === targetId
+              ? embedded.initialPlan
+              : makePlan(target, targetCountry, target.wikiDetails.loadouts),
+          );
         else setError(t("当前国家资料未找到这个机型。"));
       },
       (cause: unknown) => {
@@ -404,7 +401,7 @@ function LoadoutPage({ owner }: { owner: string }) {
     return () => {
       active = false;
     };
-  }, [search.country, search.vehicle, openPlan]);
+  }, [search.country, search.vehicle, openPlan, embedded?.initialPlan]);
   const mutate = (next: LoadoutPlan) => {
     if (plan) setHistory((old) => [...old.slice(-39), structuredClone(plan)]);
     setFuture([]);
@@ -485,9 +482,7 @@ function LoadoutPage({ owner }: { owner: string }) {
   const refreshShares = async () => {
     setSharesLoading(true);
     try {
-      const value = await loadoutRequest<{
-        items: LoadoutShare[];
-      }>("shares/mine");
+      const value = await loadoutRequest<{ items: LoadoutShare[] }>("shares/mine");
       setMyShares(value.items);
     } catch (e) {
       setError(e instanceof Error ? e.message : t("分享读取失败。"));
@@ -532,7 +527,7 @@ function LoadoutPage({ owner }: { owner: string }) {
     if (value === "clear" && data)
       mutate({ ...plan, mounts: [], preset: data.hardpoints.length ? null : plan.preset });
     if (value === "export") downloadPlan(plan);
-    if (value === "back") {
+    if (value === "back" && !embedded) {
       setWorkingPlan(null);
       setVehicle("");
       setTab("saved");
@@ -595,8 +590,7 @@ function LoadoutPage({ owner }: { owner: string }) {
         ),
       );
     } catch (e) {
-      if (!controller.signal.aborted)
-        setError(e instanceof Error ? e.message : t("挂载查找失败。"));
+      if (!controller.signal.aborted) setError(e instanceof Error ? e.message : t("挂载查找失败。"));
     } finally {
       if (!controller.signal.aborted) setBusy(false);
     }
@@ -605,7 +599,7 @@ function LoadoutPage({ owner }: { owner: string }) {
     openPlan({
       schemaVersion: 1,
       id,
-      name: t("{0} · 需求方案", [result.vehicle.name]),
+      name: `${result.vehicle.name} · 需求方案`,
       vehicleId: result.vehicle.id,
       country: result.vehicle.country,
       sourceHash: result.sourceHash,
@@ -640,56 +634,54 @@ function LoadoutPage({ owner }: { owner: string }) {
   };
   const retry = () => {
     setLoadState({ error: "", loading: true });
-    void vehicleStore.ensure(country).catch((e: unknown) =>
-      setLoadState({
-        error: e instanceof Error ? e.message : t("资料读取失败。"),
-        loading: false,
-      }),
-    );
+    void vehicleStore
+      .ensure(country)
+      .catch((e: unknown) =>
+        setLoadState({ error: e instanceof Error ? e.message : t("资料读取失败。"), loading: false }),
+      );
   };
   return (
     <main className="wt-mount-page">
-      <div className="wt-mount-heading">
-        <div>
-          <h2>{tab === "editor" ? t("配置挂载") : t("模拟挂载")}</h2>
-          <p>{t("我的挂载 · 云端保存与应用内推荐")}</p>
-        </div>
-        <button
-          className="quiet-button"
-          onClick={() => {
-            setImporting(true);
-            setPending(null);
-            setImportText("");
-          }}
-        >
-          {t("导入方案")}
-        </button>
-        <button className="primary-button" onClick={() => setSelecting("new")}>
-          {t("＋ 添加挂载")}
-        </button>
-      </div>
-      <nav className="wt-lineup-sections wt-mount-tabs" aria-label={t("挂载工具")}>
-        {(
-          [
-            ["saved", t("我的挂载（{0}）", [saved.length])],
-            ["hall", t("挂载大厅")],
-            ["search", t("按挂载找机型")],
-          ] as const
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            className="wt-lineup-section-link"
-            aria-pressed={tab === key}
-            onClick={() => {
-              setTab(key);
-              if (key === "search") void fetchWeapons();
-              if (key === "saved") void refreshShares();
-            }}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
+      {!embedded && (
+        <>
+          <h2 className="sr-only">{tab === "editor" ? t("配置挂载") : t("模拟挂载")}</h2>
+          <header className="wt-lineup-pagebar wt-mount-pagebar">
+            <nav className="wt-lineup-sections wt-mount-tabs" aria-label={t("挂载工具")}>
+              {(
+                [
+                  ["saved", `我的挂载（${saved.length}）`],
+                  ["hall", t("挂载大厅")],
+                  ["search", t("按挂载找机型")],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  className="wt-lineup-section-link"
+                  aria-pressed={tab === key}
+                  onClick={() => {
+                    setTab(key);
+                    if (key === "search") void fetchWeapons();
+                    if (key === "saved") void refreshShares();
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </nav>
+            <div className="wt-mount-page-actions">
+              <button
+                className="quiet-button"
+                onClick={() => {
+                  setImporting(true);
+                  setPending(null);
+                  setImportText("");
+                }}
+              >{t("导入方案")}</button>
+              <button className="primary-button" onClick={() => setSelecting("new")}>{t("＋ 添加挂载")}</button>
+            </div>
+          </header>
+        </>
+      )}
       {(error || storageError || draftError || loadState.error) && (
         <p role="alert" className="wt-mount-error">
           {error || storageError || draftError || loadState.error}
@@ -708,8 +700,8 @@ function LoadoutPage({ owner }: { owner: string }) {
       {tab === "editor" && (
         <>
           <div className="wt-mount-editor-toolbar">
-            <button onClick={() => secondaryAction("back")}>{t("← 返回挂载列表")}</button>
-            <button onClick={() => setSelecting("replace")}>{t("重新选择机型")}</button>
+            {!embedded && <button onClick={() => secondaryAction("back")}>{t("← 返回挂载列表")}</button>}
+            {!embedded && <button onClick={() => setSelecting("replace")}>{t("重新选择机型")}</button>}
             <GameSelect
               aria-label={t("权重模式")}
               value={mode}
@@ -721,16 +713,12 @@ function LoadoutPage({ owner }: { owner: string }) {
             </GameSelect>
           </div>
           {!plan && draft && (
-            <button className="quiet-button" onClick={() => openPlan(draft)}>
-              {t("继续本地草稿 ·")}
-              {draft.name}
+            <button className="quiet-button" onClick={() => openPlan(draft)}>{t("继续本地草稿 ·")}{draft.name}
             </button>
           )}
           {loadState.loading && <p aria-live="polite">{t("正在加载该国完整资料…")}</p>}
           {!unit && !loadState.loading && (
-            <div className="wt-mount-empty">
-              {t("选择机型后开始配置。可以先在“按挂载找机型”中提出武器需求。")}
-            </div>
+            <div className="wt-mount-empty">{t("选择机型后开始配置。可以先在“按挂载找机型”中提出武器需求。")}</div>
           )}
           {unit && data && data.status !== "available" && (
             <div className="wt-mount-empty">
@@ -738,42 +726,30 @@ function LoadoutPage({ owner }: { owner: string }) {
               {data?.status === "none" ? (
                 <p>{t("Wiki 明确列出该机没有可用外挂。")}</p>
               ) : (
-                <p>
-                  {t("该机挂载资料尚未完整提供，暂不能核对配置。已拥有状态与挂载能力分别处理。")}
-                </p>
+                <p>{t("该机挂载资料尚未完整提供，暂不能核对配置。已拥有状态与挂载能力分别处理。")}</p>
               )}
               {data && (
-                <a href={data.source} target="_blank" rel="noopener noreferrer">
-                  {t("查看官方 Wiki ↗")}
-                </a>
+                <a href={data.source} target="_blank" rel="noopener noreferrer">{t("查看官方 Wiki ↗")}</a>
               )}
             </div>
           )}
-          {plan && !data && !loadState.loading && (
-            <p aria-live="polite">{t("正在准备挂载资料…")}</p>
-          )}
+          {plan && !data && !loadState.loading && <p aria-live="polite">{t("正在准备挂载资料…")}</p>}
           {unit && data?.status === "available" && plan && (
             <>
               <section className="wt-mount-plan-title">
-                <VehicleTile unit={unit} mode={mode} footerLabel={t("{0} 级", [unit.rank])} />
-                <label>
-                  {t("方案名称")}
-                  <input
+                <VehicleTile unit={unit} mode={mode} footerLabel={`${unit.rank} 级`} />
+                <label>{t("方案名称")}<input
                     maxLength={80}
                     value={plan.name}
                     onChange={(e) => setWorkingPlan({ ...plan, name: e.target.value })}
                   />
                 </label>
                 <span className="wt-mount-state">
-                  {check?.issues.length
-                    ? t("{0} 项冲突", [check.issues.length])
-                    : t("已知规则通过")}
+                  {check?.issues.length ? `${check.issues.length} 项冲突` : t("已知规则通过")}
                 </span>
               </section>
               {loadoutRevision(data) !== plan.sourceHash && (
-                <p className="wt-mount-warning">
-                  {t("方案来源版本与当前资料不同，请查看挂载及冲突提示后确认。")}
-                  <button
+                <p className="wt-mount-warning">{t("方案来源版本与当前资料不同，请查看挂载及冲突提示后确认。")}<button
                     onClick={() =>
                       mutate({
                         ...plan,
@@ -781,24 +757,18 @@ function LoadoutPage({ owner }: { owner: string }) {
                         sourceDate: data.checkedAt,
                       })
                     }
-                  >
-                    {t("确认按当前资料核对")}
-                  </button>
+                  >{t("确认按当前资料核对")}</button>
                 </p>
               )}
               {unit.wikiDetails?.loadouts &&
                 loadoutRevision(data) !== loadoutRevision(unit.wikiDetails.loadouts) && (
-                  <p className="wt-mount-warning">
-                    {t("已有新的挂载资料，当前编辑保持原版本。")}
-                    <button
+                  <p className="wt-mount-warning">{t("已有新的挂载资料，当前编辑保持原版本。")}<button
                       onClick={() => {
                         setActiveData(structuredClone(unit.wikiDetails!.loadouts!));
                         setHistory([]);
                         setFuture([]);
                       }}
-                    >
-                      {t("载入新资料并核对")}
-                    </button>
+                    >{t("载入新资料并核对")}</button>
                   </p>
                 )}
               <div className="wt-mount-workspace">
@@ -851,30 +821,18 @@ function LoadoutPage({ owner }: { owner: string }) {
                                 {check?.issues.length || value.calculated === null
                                   ? t("待核对")
                                   : value.calculated.toFixed(1)}
-                                <small>
-                                  {t("基础")}
-                                  {value.base.toFixed(1)}
-                                </small>
+                                <small>{t("基础")}{value.base.toFixed(1)}</small>
                               </dd>
                             </div>
                           ) : null;
                         })}
                       </dl>
-                      <p>
-                        {t(
-                          "按当前挂载所需最低档位计算；游戏中手动选择更高档位时，以游戏显示为准。",
-                        )}
-                      </p>
+                      <p>{t("按当前挂载所需最低档位计算；游戏中手动选择更高档位时，以游戏显示为准。")}</p>
                       {!!loadoutBr.triggers.length && (
-                        <p>
-                          {t("影响 BR：")}
-                          {loadoutBr.triggers.map((t) => t.label).join("、")}
-                        </p>
+                        <p>{t("影响 BR：")}{loadoutBr.triggers.map((t) => t.label).join("、")}</p>
                       )}
                       {!!loadoutBr.unresolved.length && (
-                        <p>
-                          {t("以下挂载尚未匹配新版本规则：")}
-                          {loadoutBr.unresolved.map((name) => loadoutWeaponName(name)).join("、")}
+                        <p>{t("以下挂载尚未匹配新版本规则：")}{loadoutBr.unresolved.map((name) => loadoutWeaponName(name)).join("、")}
                         </p>
                       )}
                     </section>
@@ -949,9 +907,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                     {check?.limitations.map((text) => (
                       <p key={text}>{text}</p>
                     ))}
-                    <a href={data.source} target="_blank" rel="noopener noreferrer">
-                      {t("官方 Wiki ·")}
-                      {data.checkedAt.slice(0, 10)} ↗
+                    <a href={data.source} target="_blank" rel="noopener noreferrer">{t("官方 Wiki ·")}{data.checkedAt.slice(0, 10)} ↗
                     </a>
                   </section>
                 </aside>
@@ -964,41 +920,27 @@ function LoadoutPage({ owner }: { owner: string }) {
               )}
               <div className="wt-mount-actions">
                 <div className="wt-mount-desktop-actions">
-                  <button disabled={!history.length} onClick={() => secondaryAction("undo")}>
-                    {t("撤销")}
-                  </button>
-                  <button disabled={!future.length} onClick={() => secondaryAction("redo")}>
-                    {t("重做")}
-                  </button>
+                  <button disabled={!history.length} onClick={() => secondaryAction("undo")}>{t("撤销")}</button>
+                  <button disabled={!future.length} onClick={() => secondaryAction("redo")}>{t("重做")}</button>
                   <button onClick={() => secondaryAction("clear")}>{t("清空")}</button>
                   <button onClick={() => secondaryAction("export")}>{t("导出文件")}</button>
-                  <button onClick={() => secondaryAction("back")}>{t("返回方案")}</button>
+                  {!embedded && <button onClick={() => secondaryAction("back")}>{t("返回方案")}</button>}
                 </div>
                 <div className="wt-mount-mobile-actions">
-                  <GameSelect
-                    aria-label={t("更多挂载操作")}
-                    value=""
-                    onValueChange={secondaryAction}
-                  >
+                  <GameSelect aria-label={t("更多挂载操作")} value="" onValueChange={secondaryAction}>
                     <option value="">{t("更多操作")}</option>
-                    <option value="undo" disabled={!history.length}>
-                      {t("撤销")}
-                    </option>
-                    <option value="redo" disabled={!future.length}>
-                      {t("重做")}
-                    </option>
+                    <option value="undo" disabled={!history.length}>{t("撤销")}</option>
+                    <option value="redo" disabled={!future.length}>{t("重做")}</option>
                     <option value="clear">{t("清空")}</option>
                     <option value="export">{t("导出文件")}</option>
-                    <option value="back">{t("返回方案")}</option>
+                    {!embedded && <option value="back">{t("返回方案")}</option>}
                   </GameSelect>
                 </div>
                 <span className="wt-mount-action-spacer" />
                 <button
                   disabled={busy || !!check?.issues.length}
                   onClick={() => void exportPlan(plan)}
-                >
-                  {t("发布到大厅")}
-                </button>
+                >{t("发布到大厅")}</button>
                 <button
                   className="primary-button"
                   disabled={storageStatus.sending}
@@ -1006,6 +948,22 @@ function LoadoutPage({ owner }: { owner: string }) {
                 >
                   {storageStatus.sending ? t("正在保存…") : t("保存方案")}
                 </button>
+                {embedded && (
+                  <button
+                    className="primary-button"
+                    disabled={
+                      busy ||
+                      !!check?.issues.length ||
+                      !validLoadoutPlan(plan) ||
+                      loadoutRevision(data) !== plan.sourceHash ||
+                      plan.country !== embedded.country ||
+                      plan.vehicleId !== embedded.vehicleId
+                    }
+                    onClick={() => embedded.onUse(structuredClone(plan), structuredClone(data))}
+                  >
+                    用于训练
+                  </button>
+                )}
               </div>
             </>
           )}
@@ -1027,9 +985,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                   <div key={index}>
                     {index === 0 && (
                       <>
-                        <label>
-                          {t("搜索武器目录")}
-                          <input
+                        <label>{t("搜索武器目录")}<input
                             value={weaponLookup}
                             placeholder={t("名称或型号，例如 AIM-9")}
                             onChange={(e) => setWeaponLookup(e.target.value)}
@@ -1046,13 +1002,11 @@ function LoadoutPage({ owner }: { owner: string }) {
                         />
                       </>
                     )}
-                    <label>
-                      {t("武器")}
-                      <GameSelect
+                    <label>{t("武器")}<GameSelect
                         value={r.weapon}
                         disabled={busy}
                         menuClassName="wt-mount-weapon-menu"
-                        renderOption={(option) => weaponOption(option.value)}
+                        renderOption={(key) => weaponOption(key)}
                         renderValue={(key) => weaponOption(key)}
                         onValueChange={(value) => {
                           setResults(null);
@@ -1077,9 +1031,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                         ))}
                       </GameSelect>
                     </label>
-                    <label>
-                      {t("至少数量")}
-                      <input
+                    <label>{t("至少数量")}<input
                         type="number"
                         min={1}
                         max={10000}
@@ -1096,15 +1048,13 @@ function LoadoutPage({ owner }: { owner: string }) {
                       />
                     </label>
                     <button
-                      aria-label={t("移除第 {0} 个武器条件", [index + 1])}
+                      aria-label={`移除第 ${index + 1} 个武器条件`}
                       disabled={busy || requirements.length === 1}
                       onClick={() => {
                         setResults(null);
                         setRequirements((old) => old.filter((_, i) => i !== index));
                       }}
-                    >
-                      {t("移除")}
-                    </button>
+                    >{t("移除")}</button>
                   </div>
                 ))}
               </div>
@@ -1114,15 +1064,11 @@ function LoadoutPage({ owner }: { owner: string }) {
                   setResults(null);
                   setRequirements((old) => [...old, { weapon: "", count: 1 }]);
                 }}
-              >
-                {t("＋ 添加同时携带条件")}
-              </button>
+              >{t("＋ 添加同时携带条件")}</button>
               <div className="wt-mount-toolbar">
-                <label>
-                  {t("国家")}
-                  <GameSelect
+                <label>{t("国家")}<GameSelect
                     renderValue={countryLabel}
-                    renderOption={(option) => countryLabel(option.value)}
+                    renderOption={countryLabel}
                     value={searchCountry}
                     disabled={busy}
                     onValueChange={(v) => {
@@ -1138,9 +1084,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                     ))}
                   </GameSelect>
                 </label>
-                <label>
-                  {t("等级")}
-                  <GameSelect
+                <label>{t("等级")}<GameSelect
                     value={searchRank}
                     disabled={busy}
                     onValueChange={(value) => {
@@ -1151,15 +1095,11 @@ function LoadoutPage({ owner }: { owner: string }) {
                     <option value="">{t("全部等级")}</option>
                     {loadoutRanks.map((value) => (
                       <option key={value} value={value}>
-                        {value}
-                        {t("级")}
-                      </option>
+                        {value}{t("级")}</option>
                     ))}
                   </GameSelect>
                 </label>
-                <label>
-                  {t("军种")}
-                  <GameSelect
+                <label>{t("军种")}<GameSelect
                     value={searchCategory}
                     disabled={busy}
                     onValueChange={(v) => {
@@ -1180,24 +1120,12 @@ function LoadoutPage({ owner }: { owner: string }) {
                   {busy ? t("正在核对挂点组合…") : t("查找可配机型")}
                 </button>
               </div>
-              <p className="wt-mount-coverage">
-                {t("当前资料覆盖")}
-                {weapons.coverage.available}
-                {t("个机型；")}
-                {weapons.coverage.notProvided} {t("个缺少完整资料。缺失资料不记作不支持。")}
-              </p>
+              <p className="wt-mount-coverage">{t("当前资料覆盖")}{weapons.coverage.available}{t("个机型；")}{weapons.coverage.notProvided}{" "}{t("个缺少完整资料。缺失资料不记作不支持。")}</p>
             </>
           )}
           {results && (
             <>
-              <p aria-live="polite">
-                {t("找到")}
-                {results.total}
-                {t("个匹配机型")}
-                {results.unchecked
-                  ? t("，另有 {0} 个机型尚未完成组合核对", [results.unchecked])
-                  : ""}
-                。
+              <p aria-live="polite">{t("找到")}{results.total}{t("个匹配机型")}{results.unchecked ? `，另有 ${results.unchecked} 个机型尚未完成组合核对` : ""}。
               </p>
               <div className="wt-mount-results">
                 {results.items.map((result) => (
@@ -1205,7 +1133,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                     <VehicleTile
                       unit={result.vehicle}
                       mode={mode}
-                      footerLabel={t("{0} 级", [result.vehicle.rank])}
+                      footerLabel={`${result.vehicle.rank} 级`}
                       countryLabel={countries[result.vehicle.country]}
                     />
                     <span className="wt-mount-state">{t("已知规则通过")}</span>
@@ -1213,9 +1141,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                       onClick={() =>
                         openResult(result, new Date().toISOString(), crypto.randomUUID())
                       }
-                    >
-                      {t("查看挂载")}
-                    </button>
+                    >{t("查看挂载")}</button>
                   </article>
                 ))}
               </div>
@@ -1224,18 +1150,14 @@ function LoadoutPage({ owner }: { owner: string }) {
                   <button
                     disabled={busy || results.offset === 0}
                     onClick={() => void findAircraft(Math.max(0, results.offset - 24))}
-                  >
-                    {t("上一页")}
-                  </button>
+                  >{t("上一页")}</button>
                   <span>
                     {Math.floor(results.offset / 24) + 1} / {Math.ceil(results.total / 24)}
                   </span>
                   <button
                     disabled={busy || results.offset + 24 >= results.total}
                     onClick={() => void findAircraft(results.offset + 24)}
-                  >
-                    {t("下一页")}
-                  </button>
+                  >{t("下一页")}</button>
                 </div>
               )}
             </>
@@ -1249,17 +1171,13 @@ function LoadoutPage({ owner }: { owner: string }) {
         <section>
           <div className="wt-mount-heading">
             <h3>{t("我的挂载方案")}</h3>
-            <button disabled={library.length < 2} onClick={() => setPlanComparisonOpen(true)}>
-              {t("按用途比较方案")}
-            </button>
+            <button disabled={library.length < 2} onClick={() => setPlanComparisonOpen(true)}>{t("按用途比较方案")}</button>
             <button disabled={sharesLoading || busy} onClick={() => void refreshShares()}>
               {sharesLoading ? t("刷新中…") : t("刷新推荐状态")}
             </button>
           </div>
           {!library.length && !storageStatus.loading && !sharesLoading && (
-            <div className="wt-mount-empty">
-              {t("还没有保存的挂载。点击“添加挂载”，选好机型后开始配置。")}
-            </div>
+            <div className="wt-mount-empty">{t("还没有保存的挂载。点击“添加挂载”，选好机型后开始配置。")}</div>
           )}
           {storageStatus.previewError && (
             <p role="alert" className="wt-mount-error">
@@ -1286,9 +1204,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                   tags={recommendation?.tags}
                   meta={
                     <>
-                      {countries[p.country]} ·{" "}
-                      {p.preset ? t("预设组合") : t("{0} 个挂点", [p.mounts.length])} {t("· 来源")}
-                      {p.sourceDate.slice(0, 10)}
+                      {countries[p.country]} · {p.preset ? t("预设组合") : `${p.mounts.length} 个挂点`}{" "}{t("· 来源")}{p.sourceDate.slice(0, 10)}
                     </>
                   }
                 >
@@ -1301,34 +1217,26 @@ function LoadoutPage({ owner }: { owner: string }) {
                         openPlan({
                           ...p,
                           id: crypto.randomUUID(),
-                          name: t("{0} · 副本", [p.name.slice(0, 74)]),
+                          name: `${p.name.slice(0, 74)} · 副本`,
                         })
                       }
-                    >
-                      {t("复制")}
-                    </button>
+                    >{t("复制")}</button>
                   )}
                   {recommendation ? (
                     <button
                       disabled={busy || sharesLoading}
                       onClick={() => void withdrawShares(recommendations)}
-                    >
-                      {t("撤回推荐")}
-                    </button>
+                    >{t("撤回推荐")}</button>
                   ) : (
-                    <button disabled={busy || sharesLoading} onClick={() => void exportPlan(p)}>
-                      {t("发布到大厅")}
-                    </button>
+                    <button disabled={busy || sharesLoading} onClick={() => void exportPlan(p)}>{t("发布到大厅")}</button>
                   )}
                   {isSaved && (
                     <button
                       onClick={() => {
-                        if (confirm(t("删除“{0}”？", [p.name])))
+                        if (confirm(`删除“${p.name}”？`))
                           void savePlans(saved.filter((item) => item.id !== p.id));
                       }}
-                    >
-                      {t("删除")}
-                    </button>
+                    >{t("删除")}</button>
                   )}
                 </LoadoutPlanCard>
               );
@@ -1341,9 +1249,7 @@ function LoadoutPage({ owner }: { owner: string }) {
               <button onClick={() => openPlan(draft)}>{t("继续未保存的草稿")}</button>
             )}
             {owner !== "guest" && (
-              <button className="quiet-button" onClick={() => workspace?.open()}>
-                {t("查看账号同步状态")}
-              </button>
+              <button className="quiet-button" onClick={() => workspace?.open()}>{t("查看账号同步状态")}</button>
             )}
           </div>
         </section>
@@ -1361,17 +1267,13 @@ function LoadoutPage({ owner }: { owner: string }) {
           className="wt-mount-vehicle-picker"
         >
           {selecting === "replace" && (
-            <p className="wt-mount-note">
-              {t("选择其他机型后将清空当前挂载；已保存的方案在再次保存前保持原样。")}
-            </p>
+            <p className="wt-mount-note">{t("选择其他机型后将清空当前挂载；已保存的方案在再次保存前保持原样。")}</p>
           )}
           <div className="wt-mount-toolbar">
-            <label>
-              {t("国家")}
-              <GameSelect
+            <label>{t("国家")}<GameSelect
                 value={country}
                 renderValue={countryLabel}
-                renderOption={(option) => countryLabel(option.value)}
+                renderOption={countryLabel}
                 onValueChange={setCountry}
               >
                 <option value="">{t("选择国家")}</option>
@@ -1382,21 +1284,15 @@ function LoadoutPage({ owner }: { owner: string }) {
                 ))}
               </GameSelect>
             </label>
-            <label>
-              {t("等级")}
-              <GameSelect value={rank} onValueChange={setRank}>
+            <label>{t("等级")}<GameSelect value={rank} onValueChange={setRank}>
                 <option value="">{t("全部等级")}</option>
                 {loadoutRanks.map((value) => (
                   <option key={value} value={value}>
-                    {value}
-                    {t("级")}
-                  </option>
+                    {value}{t("级")}</option>
                 ))}
               </GameSelect>
             </label>
-            <label>
-              {t("搜索机型")}
-              <input
+            <label>{t("搜索机型")}<input
                 value={vehicleQuery}
                 placeholder={t("名称或型号")}
                 onChange={(e) => setVehicleQuery(e.target.value)}
@@ -1424,7 +1320,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                   <VehicleTile
                     unit={u}
                     mode={mode}
-                    footerLabel={u.rank + t("级")}
+                    footerLabel={u.rank + " 级"}
                     showPackPrice={false}
                     onSelect={() => chooseVehicle(u.id)}
                   />
@@ -1436,16 +1332,12 @@ function LoadoutPage({ owner }: { owner: string }) {
       )}
       {picker && data && plan && (
         <Modal
-          title={t("挂点 {0} · 选择挂载", [
-            data.hardpoints.find((p) => p.id === station)?.label || "",
-          ])}
+          title={`挂点 ${data.hardpoints.find((p) => p.id === station)?.label || ""} · 选择挂载`}
           close={() => setPicker(false)}
           className="wt-mount-picker"
         >
           <div className="wt-mount-picker-tools">
-            <label>
-              {t("搜索")}
-              <input
+            <label>{t("搜索")}<input
                 aria-label={t("搜索挂载武器")}
                 placeholder={t("名称或型号，如 PL8")}
                 value={weaponQuery}
@@ -1464,9 +1356,7 @@ function LoadoutPage({ owner }: { owner: string }) {
             <button onClick={() => applyOption(null)}>{t("卸下挂载")}</button>
             <button onClick={() => setPicker(false)}>{t("返回配置")}</button>
           </div>
-          {!candidates.length && (
-            <p className="wt-mount-note">{t("当前挂点没有符合筛选条件的挂载。")}</p>
-          )}
+          {!candidates.length && <p className="wt-mount-note">{t("当前挂点没有符合筛选条件的挂载。")}</p>}
           <div className="wt-mount-weapon-list">
             {candidates.map((option) => {
               const next = [
@@ -1511,9 +1401,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                             const item = comparedMissile(option, data);
                             setCompared((old) => selectComparedMissile(old, item, enabled));
                           }}
-                        />
-                        {t("对比")}
-                      </label>
+                        />{t("对比")}</label>
                     )}
                   </div>
                   {issues.length > 0 && (
@@ -1523,7 +1411,11 @@ function LoadoutPage({ owner }: { owner: string }) {
                   )}
                   <details className="wt-mount-weapon-more">
                     <summary>{t("详细参数与来源")}</summary>
-                    <LoadoutWeaponDetails option={option} />
+                    <LoadoutWeaponDetails
+                      option={option}
+                      vehicleId={data.vehicleId}
+                      sourceHash={loadoutRevision(data)}
+                    />
                   </details>
                 </article>
               );
@@ -1542,9 +1434,7 @@ function LoadoutPage({ owner }: { owner: string }) {
           className="wt-mount-share"
         >
           {!pending && (
-            <label>
-              {t("选择挂载备份文件")}
-              <input
+            <label>{t("选择挂载备份文件")}<input
                 type="file"
                 accept=".wtloadout.json,.json,application/json"
                 onChange={async (e) => {
@@ -1570,9 +1460,7 @@ function LoadoutPage({ owner }: { owner: string }) {
             <section>
               <h3>{pending.name}</h3>
               <p>
-                {countries[pending.country]} · {pending.vehicleId} · {pending.mounts.length}
-                {t("个挂点")}
-              </p>
+                {countries[pending.country]} · {pending.vehicleId} · {pending.mounts.length}{t("个挂点")}</p>
               <p>{t("打开后按当前资料核对，保存时创建自己的副本。")}</p>
               <button
                 className="primary-button"
@@ -1581,9 +1469,7 @@ function LoadoutPage({ owner }: { owner: string }) {
                   setImporting(false);
                   void navigate({ to: "/loadouts", search: {}, replace: true });
                 }}
-              >
-                {t("打开并核对")}
-              </button>
+              >{t("打开并核对")}</button>
             </section>
           )}
         </Modal>

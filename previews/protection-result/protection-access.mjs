@@ -2,6 +2,8 @@ import settings from "../../src/config/player-stats.json";
 import site from "../../data/protection-site.json";
 import { createModelCache } from "./model-cache.mjs";
 
+const preview = PROTECTION_API_PREFIX === site.previewApiPrefix;
+const storageScope = preview ? "preview:" : "";
 let accountToken = "", accountID = "";
 function accountHeaders() {
   let device = "";
@@ -16,7 +18,7 @@ async function resumeAccount() {
     if (!response.ok || !result?.token) throw Error("请先登录研发工作台，再进入击毁分析。");
     accountToken = result.token;
   }
-  const sessionPath = PROTECTION_API_PREFIX.startsWith("gold-preview/") ? "gold-preview/session" : "session";
+  const sessionPath = preview ? "gold-preview/session" : "session";
   const sessionResponse = await fetch(`${settings.apiBaseUrl}/${sessionPath}`, { headers: { Authorization: `Bearer ${accountToken}`, Accept: "application/json" }, credentials: "omit", signal: AbortSignal.timeout(15000) });
   const session = await sessionResponse.json().catch(() => null);
   if (!sessionResponse.ok || !session?.user?.id) throw Error("请先登录研发工作台，再进入击毁分析。");
@@ -77,7 +79,7 @@ async function permissionRequest(path, body) {
   return result;
 }
 async function unlockVehicle(vehicleId) {
-  const storage = `wt-protection-native-entry-v1:${accountID}:${vehicleId}`;
+  const storage = `wt-protection-native-entry-v1:${storageScope}${accountID}:${vehicleId}`;
   let pending;
   try { pending = JSON.parse(sessionStorage.getItem(storage) || "null"); } catch {}
   if (!pending || !/^[a-f0-9]{64}$/.test(pending.entryKey) || !/^[a-zA-Z0-9_-]{16,100}$/.test(pending.requestId)) pending = null;
@@ -85,7 +87,7 @@ async function unlockVehicle(vehicleId) {
     const quote = await permissionRequest(`quote?vehicle=${encodeURIComponent(vehicleId)}`);
     if (quote.vehicleId !== vehicleId || ![0, 5].includes(quote.cost)) throw Error("载具权限信息不正确。");
     if (!pending && quote.cost > 0 && (!quote.credits.enabled || (quote.credits.total !== null && quote.credits.remaining < quote.cost)))
-      throw Error("可用查询点不足，请返回工作台获取更多查询金鹰。");
+      throw Error("可用红票不足，请返回工作台获取更多红票。");
     pending ??= { requestId: crypto.randomUUID(), entryKey: [...crypto.getRandomValues(new Uint8Array(32))].map(n => n.toString(16).padStart(2, "0")).join("") };
     try { sessionStorage.setItem(storage, JSON.stringify(pending)); } catch {}
     try {
@@ -105,7 +107,7 @@ export async function authorizeProtection(vehicleId, status, target, manifest, o
   status.textContent = "正在检查登录状态…";
   try { await resumeAccount(); }
   catch {
-    status.textContent = "登录后才能进入击毁分析。每天免费解锁两款，额外载具5查询点解锁，当天无限次测试。";
+    status.textContent = "登录后才能进入击毁分析。超过当日免费解锁的载具数后，解锁额外载具需消耗红票；已解锁载具当天可反复测试。";
     const button = document.createElement("button"); button.type = "button"; button.textContent = "登录并进入分析";
     document.querySelector("#model-loading").append(button);
     await new Promise(resolve => { button.onclick = async () => {
@@ -115,7 +117,7 @@ export async function authorizeProtection(vehicleId, status, target, manifest, o
     }; });
   }
   const fragment = new URLSearchParams(location.hash.slice(1));
-  const storageKey = `wt-protection-access-v1:${vehicleId}`;
+  const storageKey = `wt-protection-access-v1:${storageScope}${vehicleId}`;
   let key = fragment.get("entry");
   if (key && /^[a-f0-9]{64}$/.test(key)) {
     try { sessionStorage.setItem(storageKey, key); } catch {}
@@ -144,7 +146,7 @@ export async function authorizeProtection(vehicleId, status, target, manifest, o
     if (document.hidden || Date.now() - lastCheck < 300000) return;
     lastCheck = Date.now();
     try { await resumeAccount(); await permissionRequest("access", { entryKey: key }); }
-    catch { lockAnalysis("登录状态或今日载具权限已变化，点击后重新验证。不会自动扣查询点。"); }
+    catch { lockAnalysis("登录状态或今日载具权限已变化，点击后重新验证。重新验证不扣红票。"); }
   };
   document.addEventListener("visibilitychange", checkSession);
   const interval = setInterval(checkSession, 300000);

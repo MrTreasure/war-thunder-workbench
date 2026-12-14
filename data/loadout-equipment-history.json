@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "vehicleId": "su_25tm",
+      "name": "Mercury targeting pod",
+      "modificationId": "su_mercury_pod",
+      "sourceCommit": "ea96f3af75afe1d858f80ac13f212db218bc69ca",
+      "version": "2.59.0.78",
+      "sources": [
+        {
+          "path": "aces.vromfs.bin_u/gamedata/flightmodels/su_25tm.blkx",
+          "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ea96f3af75afe1d858f80ac13f212db218bc69ca/aces.vromfs.bin_u/gamedata/flightmodels/su_25tm.blkx",
+          "bytes": 205116,
+          "sha256": "98384a851ef16a006bdf0ac08c7ec55f122680b17a7ff6b518180a2c07cf4c4c"
+        },
+        {
+          "path": "aces.vromfs.bin_u/gamedata/weapons/equipment/ntps_mercury.blkx",
+          "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ea96f3af75afe1d858f80ac13f212db218bc69ca/aces.vromfs.bin_u/gamedata/weapons/equipment/ntps_mercury.blkx",
+          "bytes": 144,
+          "sha256": "1151c30ed19704850aec264b55768847cfc0a6892f11c53356a07a711c0b0768"
+        },
+        {
+          "path": "aces.vromfs.bin_u/gamedata/sensors/tv_tracker_tgp_mercury.blkx",
+          "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ea96f3af75afe1d858f80ac13f212db218bc69ca/aces.vromfs.bin_u/gamedata/sensors/tv_tracker_tgp_mercury.blkx",
+          "bytes": 14029,
+          "sha256": "c7325d08e4d32a625efb3b79540e9d578da7f7911c2c7510420c05ee2495c117"
+        },
+        {
+          "path": "version",
+          "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ea96f3af75afe1d858f80ac13f212db218bc69ca/version",
+          "bytes": 10,
+          "sha256": "00be301c35acbbdbccfacc15081e7e2718bcf6fe63ccf1f2d16e746c59694331"
+        }
+      ],
+      "fields": [
+        {
+          "id": "pod-system",
+          "label": "瞄准方式",
+          "value": "光电瞄准"
+        },
+        {
+          "id": "pod-night-vision",
+          "label": "夜视",
+          "value": "支持"
+        },
+        {
+          "id": "pod-night-resolution",
+          "label": "夜视分辨率",
+          "value": "750 × 450"
+        },
+        {
+          "id": "pod-fov",
+          "label": "瞄准视场",
+          "value": "17.7° / 5.5°"
+        },
+        {
+          "id": "horizontal-guidance",
+          "label": "水平转角",
+          "value": "-35° ～ 35°"
+        },
+        {
+          "id": "vertical-guidance",
+          "label": "垂直转角",
+          "value": "-80° ～ 15°"
+        },
+        {
+          "id": "pod-tracker",
+          "label": "自动跟踪",
+          "value": "光学跟踪"
+        },
+        {
+          "id": "pod-targets",
+          "label": "跟踪目标",
+          "value": "空中 / 地面目标"
+        },
+        {
+          "id": "pod-track-range-max",
+          "label": "跟踪距离上限",
+          "value": "15 km"
+        }
+      ],
+      "loadoutHash": "57c92985ed458b81624a6bb670c8d7cd4bcef7dbfdb35f5d6ee80e65f12697f4",
+      "readAt": "2026-12-09T00:50:18.295822+00:00"
+    }
+  ]
+}

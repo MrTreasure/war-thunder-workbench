@@ -194,7 +194,7 @@ function TagFormDialog({
                       {gameTagTones[value as GameTagTone].label}
                     </GameTag>
                   )}
-                  renderOption={({ value }) => {
+                  renderOption={(value) => {
                     const tone = value as GameTagTone;
                     return (
                       <span className="wt-tag-style-option">

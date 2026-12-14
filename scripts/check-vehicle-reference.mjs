@@ -27,6 +27,30 @@ function source(value, id) {
   text(value.parserVersion);
   assert(statuses.includes(value.status));
 }
+function firingAnglesStatus(rows) {
+  if (rows.some((row) => row.status === "parse_failed")) return "parse_failed";
+  return rows.some((row) => row.status === "available") ? "available" : "not_provided";
+}
+export function checkFiringAngles(data, id) {
+  source(data, id);
+  assert.equal(data.parserVersion, "wiki-firing-angles-v1");
+  assert.equal(data.status, firingAnglesStatus(data.mounts));
+  for (const [index, mount] of data.mounts.entries()) {
+    assert.equal(mount.weaponIndex, index + 1);
+    if (mount.weaponName !== null) text(mount.weaponName);
+    assert.equal(mount.status, firingAnglesStatus(mount.ranges));
+    for (const range of mount.ranges) {
+      text(range.sourceLabel);
+      assert(range.rawText === null || typeof range.rawText === "string");
+      assert(["available", "not_provided", "parse_failed"].includes(range.status));
+      const { depressionDeg, elevationDeg } = range;
+      finiteOrNull(depressionDeg);
+      finiteOrNull(elevationDeg);
+      assert.equal(range.status === "available", depressionDeg !== null || elevationDeg !== null);
+      if (depressionDeg !== null && elevationDeg !== null) assert(depressionDeg <= elevationDeg);
+    }
+  }
+}
 function weapon(value) {
   text(value.name);
   nonnegativeOrNull(value.count);
@@ -54,6 +78,7 @@ export function checkVehicleReference(vehicles) {
     if (details.performance) {
       const data = details.performance;
       source(data, id);
+      if (data.firingAngles) checkFiringAngles(data.firingAngles, id);
       unique(data.metrics, "id");
       if (data.status === "available") assert(data.metrics.length > 0);
       for (const metric of data.metrics) {

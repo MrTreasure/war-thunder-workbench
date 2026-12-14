@@ -1,11 +1,13 @@
-import type { CSSProperties } from "react";
-import { useLocale } from "./i18n/react";
 import { t } from "./i18n/core";
+import { useLocale } from "./i18n/react";
+import type { CSSProperties } from "react";
 import type { Vehicle } from "./models";
 import { supportedLoadoutWeapons, supportedWeaponGroups } from "./supported-loadout-weapons";
-import { loadoutWeaponName } from "./intl-loadout-presentation";
+import { loadoutWeaponName } from "./loadout-presentation";
 import { GameTip } from "./components/GameTip";
 import { LoadoutWeaponDetails } from "./LoadoutWeaponDetails";
+import { loadoutRevision } from "./loadouts";
+
 export function SupportedLoadoutWeapons({
   unit,
   compact = false,
@@ -13,7 +15,7 @@ export function SupportedLoadoutWeapons({
   unit: Vehicle;
   compact?: boolean;
 }) {
-  useLocale();
+ useLocale();
   const data = unit.wikiDetails?.loadouts;
   const weapons = supportedLoadoutWeapons(data);
   const groups = supportedWeaponGroups(weapons);
@@ -27,13 +29,11 @@ export function SupportedLoadoutWeapons({
   return (
     <section
       className={`wt-supported-weapons ${compact ? "is-compact" : ""}`}
-      aria-label={t("{0} \u652F\u6301\u6302\u8F7D\u7684\u6B66\u5668", [unit.name])}
+      aria-label={`${unit.name} 支持挂载的武器`}
     >
       <div className="wt-ground-section-heading">
-        <h3>{t("\u652F\u6301\u6302\u8F7D\u7684\u6B66\u5668\u4E0E\u8BBE\u5907")}</h3>
-        <span>
-          {weapons.length ? t("{0} \u79CD", [weapons.length]) : t("\u8D44\u6599\u72B6\u6001")}
-        </span>
+        <h3>{t("支持挂载的武器与设备")}</h3>
+        <span>{weapons.length ? `${weapons.length} 种` : t("资料状态")}</span>
       </div>
       {weapons.length ? (
         <>
@@ -51,7 +51,7 @@ export function SupportedLoadoutWeapons({
                     }
                   >
                     <h4>
-                      {t(group.label)}
+                      {group.label}
                       <small>{group.items.length}</small>
                     </h4>
                     <ul>
@@ -59,9 +59,7 @@ export function SupportedLoadoutWeapons({
                         <li key={weapon.key}>
                           <GameTip
                             label={loadoutWeaponName(weapon.name)}
-                            triggerLabel={t("\u67E5\u770B {0} \u8BE6\u7EC6\u4FE1\u606F", [
-                              loadoutWeaponName(weapon.name),
-                            ])}
+                            triggerLabel={`查看 ${loadoutWeaponName(weapon.name)} 详细信息`}
                             className="wt-supported-weapon-trigger"
                             icon={
                               <>
@@ -78,7 +76,11 @@ export function SupportedLoadoutWeapons({
                               </>
                             }
                           >
-                            <LoadoutWeaponDetails option={weapon} />
+                            <LoadoutWeaponDetails
+                              option={weapon}
+                              vehicleId={unit.id}
+                              sourceHash={data ? loadoutRevision(data) : ""}
+                            />
                           </GameTip>
                         </li>
                       ))}
@@ -92,14 +94,10 @@ export function SupportedLoadoutWeapons({
       ) : (
         <p className="wt-dossier-empty">
           {data?.status === "none"
-            ? t("\u6765\u6E90\u660E\u786E\u5217\u51FA\u65E0\u5916\u6302\u9009\u9879\u3002")
+            ? t("来源明确列出无外挂选项。")
             : data?.status === "parse_failed"
-              ? t(
-                  "\u6302\u8F7D\u8D44\u6599\u9700\u8981\u6838\u5BF9\uFF0C\u6682\u4E0D\u5C55\u793A\u672A\u9A8C\u8BC1\u9009\u9879\u3002",
-                )
-              : t(
-                  "\u6765\u6E90\u672A\u63D0\u4F9B\u53EF\u6838\u9A8C\u7684\u6302\u8F7D\u6B66\u5668\u6E05\u5355\u3002",
-                )}
+              ? t("挂载资料需要核对，暂不展示未验证选项。")
+              : t("来源未提供可核验的挂载武器清单。")}
         </p>
       )}
     </section>

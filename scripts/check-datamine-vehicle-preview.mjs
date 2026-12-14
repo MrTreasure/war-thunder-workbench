@@ -1,0 +1,141 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { withDatamineVehicles } from "../src/datamine-vehicle-preview.ts";
+import { vehicleRelease } from "../src/vehicle-release.ts";
+const read = async (name) =>
+  JSON.parse(await readFile(new URL(`../data/${name}`, import.meta.url), "utf8"));
+const preview = await read("datamine-vehicle-preview.json");
+const releases = await read("vehicle-releases.json");
+const catalog = await read("generated/catalog.json");
+const storeOffers = await read("store-vehicle-offers.json");
+const storePrices = await read("store-prices.json");
+const vehicleDetails = await read("vehicle-details.json");
+const rewards = await read("datamine-rewards.json");
+for (const country of Object.keys(catalog.countries)) {
+  const payload = await read(`generated/countries/country-${country}.json`);
+  const expected = preview.vehicles.filter((entry) => entry.country === country && !entry.removedFromGame);
+  assert.deepEqual(
+    payload.previewVehicles.map((row) => row.unit.id),
+    expected.map((row) => row.unit.id),
+  );
+  for (const entry of expected) {
+    const actual = payload.previewVehicles.find((row) => row.unit.id === entry.unit.id);
+    const offer = storeOffers.vehicles[entry.unit.id];
+    const enriched = structuredClone(entry);
+    const arcs = vehicleDetails.vehicles[entry.unit.id]?.groundFireArcs;
+    if (arcs) enriched.unit.groundFireArcs = arcs;
+    assert.deepEqual(actual.unit.groundFireArcs, enriched.unit.groundFireArcs);
+    const { datamineRewards, ...baseUnit } = actual.unit;
+    const reward = rewards.vehicles[entry.unit.id];
+    assert.equal(datamineRewards.commit, rewards.commit);
+    assert.equal(datamineRewards.sourceId, reward.sourceId);
+    assert.deepEqual(datamineRewards.rp, reward.rp);
+    assert.deepEqual(datamineRewards.sl, reward.sl);
+    assert.deepEqual(datamineRewards.sources, rewards.sources);
+    if (!offer) {
+      assert.deepEqual({ ...actual, unit: baseUnit }, enriched);
+      continue;
+    }
+    assert.deepEqual(
+      { ...actual, unit: entry.unit },
+      entry,
+      "Store facts cannot move a preview vehicle",
+    );
+    assert.equal(actual.unit.kind, "pack");
+    assert.equal(actual.unit.premium, offer.premium);
+    assert.equal(actual.unit.store, offer.store);
+    assert.equal(new URL(offer.store).searchParams.get("id"), offer.productId);
+    assert.deepEqual(actual.unit.packPrice, storePrices.products[offer.productId]);
+    assert.equal(actual.unit.acquisition.source, offer.store);
+    assert.equal(actual.unit.imageUrl, entry.unit.imageUrl);
+    assert.equal(actual.unit.thumbnailUrl, entry.unit.thumbnailUrl);
+    assert.deepEqual(actual.unit.provenance, entry.unit.provenance);
+  }
+  assert.deepEqual(payload.datamine, { version: preview.version, commit: preview.commit });
+}
+assert.match(preview.commit, /^[a-f0-9]{40}$/);
+assert.equal(preview.vehicles.length, new Set(preview.vehicles.map(({ unit }) => unit.id)).size);
+assert(preview.vehicles.length > 0, "verified preview registry must not be empty");
+for (const { country, category, unit } of preview.vehicles) {
+  assert(Object.hasOwn(catalog.countries, country));
+  assert(Object.hasOwn(catalog.categories, category));
+  let proof = unit.provenance;
+  if (!proof) {
+    const normalization = preview.datamineNormalization.latest;
+    assert.equal(unit.datamineConfig.commit, normalization.commit);
+    assert.equal(unit.datamineConfig.version, normalization.version);
+    const source = normalization.sourceEvidence["char.vromfs.bin_u/config/wpcost.blkx"];
+    assert.match(source.sha256, /^[a-f0-9]{64}$/);
+    assert(source.bytes > 0);
+    proof = { source: source.source, version: unit.datamineConfig.version };
+  }
+  assert.match(
+    proof.source,
+    /^https:\/\/(?:github\.com\/gszabi99\/War-Thunder-Datamine\/blob|raw\.githubusercontent\.com\/gszabi99\/War-Thunder-Datamine)\/[a-f0-9]{40}\//,
+  );
+  assert.match(proof.version, /^\d+\.\d+\.\d+\.\d+$/);
+}
+for (const source of Object.values(preview.sources)) {
+  assert.match(
+    source.source,
+    /^https:\/\/(?:github\.com\/gszabi99\/War-Thunder-Datamine\/blob|raw\.githubusercontent\.com\/gszabi99\/War-Thunder-Datamine)\/[a-f0-9]{40}\//,
+  );
+  assert.match(source.sha256, /^[a-f0-9]{64}$/);
+  assert(source.bytes > 0);
+}
+const latest = preview.datamineNormalization?.latest;
+if (latest) {
+  assert.equal(latest.commit, preview.commit);
+  assert.equal(latest.version, preview.version);
+  assert(latest.sourceEvidence?.version, "normalized catalogs retain the exact version proof");
+  for (const source of Object.values(latest.sourceEvidence)) {
+    assert(source.source.includes(preview.commit));
+    assert.match(source.sha256, /^[a-f0-9]{64}$/);
+    assert(source.bytes > 0);
+  }
+}
+for (const [category, countries] of Object.entries(catalog.trees)) {
+  for (const [country, original] of Object.entries(countries)) {
+    const additions = preview.vehicles.filter((row) => row.country === country);
+    const before = JSON.stringify(original);
+    const tree = withDatamineVehicles(original, additions, category);
+    assert.equal(JSON.stringify(original), before, "must preserve verified snapshot");
+    if (!tree) continue;
+    const units = tree.ranks
+      .flatMap((r) => [...r.research, ...r.special])
+      .flatMap((n) => n.members);
+    const ids = new Set(units.map((u) => u.id));
+    assert.equal(ids.size, units.length);
+    for (const row of additions.filter((r) => r.category === category))
+      assert(ids.has(row.unit.id), row.unit.id);
+    for (const rank of tree.ranks)
+      for (const side of ["research", "special"]) {
+        const cells = rank[side].map((n) => `${n.column}/${n.row}`);
+        assert.equal(
+          cells.length,
+          new Set(cells).size,
+          `${country}/${category}/${rank.rank} collisions`,
+        );
+        for (const node of rank[side]) assert(node.row < rank.rows);
+      }
+    assert.equal(tree.counts.total, ids.size);
+    assert.deepEqual(
+      withDatamineVehicles(tree, additions, category),
+      tree,
+      "repeated merging must be idempotent",
+    );
+  }
+}
+const j35 = preview.vehicles.find((r) => r.unit.id === "j_35");
+assert.equal(j35.country, "china");
+assert.equal(j35.unit.rank, "IX");
+assert.equal(j35.unit.rp, 410000);
+assert.equal(preview.vehicles.filter((r) => r.unit.id.startsWith("f_35")).length, 8);
+assert.equal(vehicleRelease("j_35", Date.parse("2026-12-05T00:00:00Z")).isNew, true);
+const expires = Date.parse(releases.vehicles.j_35.replace(" ", "T") + "Z") + 28 * 86400000;
+assert.equal(vehicleRelease("j_35", expires - 1).isNew, true);
+assert.equal(vehicleRelease("j_35", expires).isNew, false);
+assert.equal(vehicleRelease("unknown", Date.now()).isNew, false);
+console.log(
+  `Datamine preview: ${preview.vehicles.length} sourced vehicles, global version metadata, collision-free country trees, immutable snapshots and marker expiry verified.`,
+);

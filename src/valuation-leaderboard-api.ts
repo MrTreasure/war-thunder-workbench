@@ -1,5 +1,4 @@
 import { statsRequest } from "./player-stats-api";
-import { getLocale } from "./i18n/core";
 import type { VehicleTileUnit } from "./VehicleTile";
 import { parseValuationPreviewTotal, valuationPageSize } from "./valuation-leaderboard-navigation";
 
@@ -70,7 +69,7 @@ export function isValuationPublication(value: unknown): value is ValuationPublic
 }
 export function valuationBoardAmount(cents: number) {
   if (!Number.isSafeInteger(cents) || cents < 0) return "—";
-  return (BigInt(cents) / 100n).toLocaleString(getLocale());
+  return (BigInt(cents) / 100n).toLocaleString("zh-CN");
 }
 export function valuationBoardAvatar(publication: ValuationPublication) {
   const { avatarKey } = publication;
@@ -100,7 +99,7 @@ export async function readValuationBoard(offset: number, signal: AbortSignal) {
       (!Number.isSafeInteger(data.total) ||
         data.total < 0 ||
         data.items.length !== Math.min(valuationPageSize, Math.max(data.total - offset, 0)) ||
-        data.hasMore !== data.nextOffset < data.total)) ||
+        data.hasMore !== (data.nextOffset < data.total))) ||
     data.items.some((r, i) => r.rank !== offset + i + 1 || !isValuationPublication(r.publication))
   )
     throw Error("排行榜资料不完整，请重试。");
@@ -154,9 +153,7 @@ export async function observeValuationRank(entry: RankedValuation, signal: Abort
     {},
     signal,
   );
-  return typeof observation.rank === "number" &&
-    Number.isSafeInteger(observation.rank) &&
-    observation.rank > 0
+  return typeof observation.rank === "number" && Number.isSafeInteger(observation.rank) && observation.rank > 0
     ? { rank: observation.rank, previousRank: observation.previousRank }
     : null;
 }

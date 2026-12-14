@@ -243,35 +243,35 @@
       "boats": 24
     },
     "germany": {
-      "ground": 115,
-      "aviation": 120,
+      "ground": 112,
+      "aviation": 119,
       "helicopters": 9,
       "ships": 32,
       "boats": 28
     },
     "ussr": {
-      "ground": 117,
-      "aviation": 130,
+      "ground": 115,
+      "aviation": 125,
       "helicopters": 12,
       "ships": 29,
       "boats": 32
     },
     "britain": {
-      "ground": 101,
-      "aviation": 116,
+      "ground": 100,
+      "aviation": 113,
       "helicopters": 7,
       "ships": 42,
       "boats": 28
     },
     "japan": {
       "ground": 68,
-      "aviation": 104,
+      "aviation": 103,
       "helicopters": 6,
       "ships": 35,
       "boats": 25
     },
     "china": {
-      "ground": 76,
+      "ground": 75,
       "aviation": 70,
       "helicopters": 10,
       "ships": null,
@@ -285,7 +285,7 @@
       "boats": 20
     },
     "france": {
-      "ground": 83,
+      "ground": 82,
       "aviation": 84,
       "helicopters": 9,
       "ships": 28,
@@ -620,9 +620,6 @@
     },
     "germany": {
       "ground": [
-        "germ_garford_putilov",
-        "germ_beutepanzer_mk_iv",
-        "germ_a7v",
         "germ_flakpanzer_i_ausf_a",
         "germ_flakpanzer_38t_gepard",
         "germ_sturmpanzer_ii",
@@ -741,7 +738,6 @@
         "he51a1",
         "he51b1",
         "he51c1",
-        "he51c1_late",
         "do_17z_7",
         "hs-123a-1",
         "do_17e_1",
@@ -939,7 +935,6 @@
         "ussr_bt_5",
         "ussr_t_26_1940",
         "ussr_t_26_4",
-        "ussr_garford_putilov",
         "ussr_gaz_4m",
         "ussr_bt_7_1937",
         "ussr_t_28_1938",
@@ -991,7 +986,6 @@
         "ussr_btr_zd",
         "ussr_t_44",
         "ussr_is_2_1944",
-        "ussr_is_2_1944_321",
         "ussr_su_100p",
         "ussr_2s1",
         "ussr_2s3m",
@@ -1059,7 +1053,6 @@
         "i-15_1934",
         "i-15_1935",
         "i-15_1935_moscow",
-        "po-2",
         "sb_2m_100",
         "sb_2m_103c",
         "mig_3_series_1_15",
@@ -1078,8 +1071,6 @@
         "ar_2",
         "sb_2m_103u_mv3",
         "sb_2m_105",
-        "sb_2m_103u",
-        "sb_2m_103_mv3",
         "yak_2_kabb",
         "yak-1_early",
         "yak-1b",
@@ -1112,8 +1103,6 @@
         "il-2m",
         "er-2_m105_mv3",
         "er-2_m105r_lu2b",
-        "er-2_m105_tat",
-        "er-2_m105r_tat",
         "yak-3",
         "yak-9u",
         "i_185_m71_standard",
@@ -1272,7 +1261,6 @@
         "uk_m3_stuart",
         "uk_a17_mk_1_tetrarch",
         "uk_vickers_mk_6_aa_mk_1",
-        "uk_mark_v",
         "uk_a_13_mk2",
         "uk_m3a1_stuart",
         "uk_daimler_mk_2",
@@ -1373,11 +1361,8 @@
       "aviation": [
         "fury_mk1",
         "fury_mk2",
-        "gladiator_mk2_france",
         "nimrod_mk1",
         "v_156_b1",
-        "hp_12",
-        "gladiator_mk2_silver",
         "nimrod_mk2",
         "blenheim_mkiv",
         "beaufort_mkviii",
@@ -1648,7 +1633,6 @@
         "ki_10_1",
         "ki_10_2",
         "ki_10_1_commander",
-        "ki_10_2_commander",
         "ki-45_tei",
         "ki-45_otsu",
         "b5n2",
@@ -1843,7 +1827,6 @@
         "cn_m42_duster",
         "cn_m55",
         "cn_object_211",
-        "cn_pt_76",
         "cn_t_34_85_d_5t",
         "cn_type_58",
         "cn_type_65_aa",
@@ -2232,7 +2215,6 @@
         "fr_amc_34",
         "fr_hotchkiss_h35",
         "fr_fcm_36",
-        "fr_saint_chamond",
         "fr_renault_r39",
         "fr_citroen_kegresse_p4t",
         "fr_amr_35_zt3",
@@ -2714,5 +2696,5 @@
       "boats": null
     }
   },
-  "basis": "当前常规科技树可研发项目，包含初始载具和文件夹成员；组合载具按一个研发项目计数，不含金鹰、礼包、联队及活动等特种载具。无科技树的国家军种为 null。"
+  "basis": "当前常规科技树可研发项目，包含初始载具和仍可研发的文件夹成员；组合载具按一个研发项目计数，不含金鹰、礼包、联队、限时活动奖励及已停止常规研发的载具。无科技树的国家军种为 null。"
 }
