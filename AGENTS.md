@@ -488,10 +488,10 @@
 - Full garages live under 出击队列 → 我的车库 at `#/lineups/garage`, require login on both frontend and backend, and use the shared VehicleTile from the research tree with filters, modes, sorting and pagination. Statistical vehicle cards are reserved for explicit battle-performance views. Default to the linked game account; unlinked users get a stats/binding entry. Old stats garage links redirect. Garage and its details use page content, not dialogs; anonymous local lineups remain available. Load only requested countries through the shared complete-country store; do not restore separate vehicle-facts payloads or load all ten countries.
 - Owned spades use the original `item_icon_elite_slot.png` card-body watermark and game colors recorded in `data/account-workspace.json`, behind vehicle art/text. Do not restore a boxed corner badge. Keep original HTTPS asset URLs and provenance.
 
-## 贴花查询暂缓（2026-10-24）
+## 收藏百科（2026-12-14）
 
-- 当前无官方可用 CDN 资源，贴花查询计划暂时搁置。隐藏桌面及移动入口，直接访问旧路由返回科技树，不加载贴花目录或发起查询。
-- 保留现有实现和本地数据；未确认可用的官方资源前，不重新开放入口，不猜测或拼接图片地址。
+- 用户允许使用第三方图片来源。收藏百科统一展示头像、头像框、称号、个人背景、贴花和 3D 装饰物。旧贴花入口转至收藏百科。
+- 按物品标识核对图片及来源版本，缺失保留未知；配置价格、解锁条件和历史活动不等于当前仍可获取。保留原有贴花服务的登录保护和私有资料边界。
 
 ## QMuse 效率组件发布（2026-10-24 更新）
 

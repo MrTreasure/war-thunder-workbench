@@ -44,7 +44,7 @@ export function PageNavigation({
     | "training"
     | "stats"
     | "sales"
-    | "decals"
+    | "collection"
     | "disclaimer"
     | "loadouts"
     | "weakpoints"
@@ -138,6 +138,13 @@ export function PageNavigation({
         <Link to="/sales" preload={false} aria-current={page === "sales" ? "page" : undefined}>
           活动日历
         </Link>
+        <Link
+          to="/collection"
+          preload={false}
+          aria-current={page === "collection" ? "page" : undefined}
+        >
+          收藏百科
+        </Link>
         <button type="button" onClick={() => setSupport(true)}>
           打赏本站
         </button>
@@ -166,7 +173,8 @@ export function PageNavigation({
               value === "home" ||
               value === "tree" ||
               value === "stats" ||
-              value === "sales"
+              value === "sales" ||
+              value === "collection"
             )
               void navigate({ to: `/${value}` });
           }}
@@ -175,6 +183,7 @@ export function PageNavigation({
           <option value="tree">科技树</option>
           <option value="stats">战绩查询</option>
           <option value="sales">活动日历</option>
+          <option value="collection">收藏百科</option>
           <option value="support">打赏本站</option>
           <option value="more">＋ 更多功能</option>
         </GameSelect>

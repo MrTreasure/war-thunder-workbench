@@ -15,8 +15,8 @@ export const workbenchPage = (pathname: string) =>
                 ? "loadouts"
                 : pathname === "/disclaimer"
                   ? "disclaimer"
-                  : pathname === "/decals"
-                    ? "decals"
+                  : pathname === "/decals" || pathname === "/collection"
+                    ? "collection"
                     : pathname === "/maps" || pathname.startsWith("/maps/")
                       ? "maps"
                       : pathname === "/sales"

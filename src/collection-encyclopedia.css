@@ -1,0 +1,388 @@
+.wt-collection,
+.calculator.wt-collection-dialog {
+  color: var(--wt-body);
+  font:
+    14px/1.55 WTSymbols,
+    var(--wt-sans);
+  font-variant-numeric: tabular-nums;
+}
+.wt-collection {
+  width: min(1560px, 100%);
+  padding: 24px 28px 36px;
+  margin: auto;
+  min-width: 0;
+}
+.wt-collection > header,
+.wt-collection-summary,
+.wt-collection > section > nav,
+.wt-collection-filters,
+.wt-collection-filters label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wt-collection > header {
+  margin-bottom: 18px;
+}
+.wt-collection h1 {
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0;
+  padding-left: 12px;
+  border-left: 4px solid var(--wt-service-red);
+  color: var(--wt-ink);
+}
+.wt-collection > header span,
+.wt-collection-summary,
+.wt-collection-copy small {
+  color: var(--wt-muted);
+  font-size: 13px;
+}
+.wt-collection > header b {
+  color: var(--wt-gold);
+  font:
+    700 18px WTCondensed,
+    sans-serif;
+}
+.wt-collection .wt-game-tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.wt-collection .wt-game-tabs small {
+  margin-left: 6px;
+  color: var(--wt-muted);
+  font:
+    700 14px WTCondensed,
+    sans-serif;
+}
+.wt-collection .wt-game-tabs [aria-selected="true"] small {
+  color: inherit;
+}
+.wt-collection-filters {
+  padding-block: 16px;
+  flex-wrap: wrap;
+}
+.wt-collection input[type="search"],
+.wt-collection-preview input {
+  border: 1px solid var(--wt-strong-line);
+  background: var(--wt-page);
+  color: var(--wt-ink);
+  padding: 8px 12px;
+  min-width: 0;
+  min-height: 40px;
+  font: inherit;
+}
+.wt-collection input[type="search"] {
+  flex: 1 1 260px;
+}
+.wt-collection-filters .wt-select {
+  min-width: 160px;
+  max-width: 270px;
+}
+.wt-collection-filters label {
+  cursor: pointer;
+  gap: 7px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.wt-collection-filters input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--wt-gold);
+}
+.wt-collection :focus-visible,
+.wt-collection-dialog :focus-visible {
+  outline: 2px solid var(--wt-gold);
+  outline-offset: 2px;
+}
+.wt-collection-summary {
+  justify-content: space-between;
+  border-top: 1px solid var(--wt-line);
+  padding: 10px 0;
+}
+.wt-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+  gap: 12px;
+}
+.wt-collection-grid[data-kind="background"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(390px, 100%), 1fr));
+}
+.wt-collection-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 1px solid var(--wt-line);
+  background: var(--wt-surface);
+  color: var(--wt-body);
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+.wt-collection-card:hover {
+  border-color: var(--wt-gold-line);
+  background: var(--wt-panel);
+}
+.wt-collection-card:active {
+  background: var(--wt-raised);
+}
+.wt-collection-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 166px;
+  background: radial-gradient(ellipse at 50% 45%, #3a4854, #19212a 86%);
+  overflow: hidden;
+  isolation: isolate;
+}
+.wt-collection-art[data-light="true"] {
+  background: #c7c6bd;
+}
+.wt-collection-layer {
+  position: relative;
+  display: block;
+  height: 89%;
+  aspect-ratio: 1;
+  max-width: 100%;
+}
+.wt-collection-layer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 6px #0005);
+}
+.wt-collection-layer .wt-collection-portrait {
+  inset: 8.5%;
+  width: 83%;
+  height: 83%;
+  object-fit: cover;
+}
+.wt-collection-art:is([data-kind="decoration"], [data-kind="decal"], [data-kind="background"])
+  .wt-collection-layer {
+  width: 95%;
+  aspect-ratio: auto;
+}
+.wt-collection-grid[data-kind="background"] .wt-collection-art,
+.wt-collection-detail[data-kind="background"] .wt-collection-art {
+  height: auto;
+  aspect-ratio: 3.5;
+}
+.wt-collection-art[data-kind="background"] .wt-collection-layer {
+  width: 100%;
+  height: 100%;
+}
+.wt-collection-art[data-kind="background"] img {
+  object-fit: cover;
+}
+.wt-collection-detail[data-kind="background"] img {
+  object-fit: contain;
+}
+.wt-collection-placeholder {
+  padding: 6px 12px;
+  color: var(--wt-muted);
+  font-size: 12px;
+  border: 1px dashed var(--wt-strong-line);
+}
+.wt-collection-art[data-light="true"] .wt-collection-placeholder {
+  color: var(--wt-page);
+}
+.wt-collection-nameplate {
+  display: grid;
+  text-align: center;
+  gap: 5px;
+  width: 94%;
+  padding: 12px 4px;
+  border-block: 1px solid var(--wt-gold-line);
+  background: linear-gradient(90deg, transparent, #171c22b0, transparent);
+  overflow-wrap: anywhere;
+  color: var(--wt-ink);
+  font-size: 17px;
+}
+.wt-collection-nameplate strong {
+  font-size: 15px;
+  color: var(--wt-gold);
+  font-weight: 400;
+}
+.wt-collection-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  padding: 11px 12px;
+  border-top: 1px solid var(--wt-line);
+}
+.wt-collection-caption strong,
+.wt-collection-caption small {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.wt-collection-caption strong {
+  grid-column: 1/-1;
+  color: var(--wt-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.wt-collection-caption small {
+  font-size: 12px;
+  color: var(--wt-muted);
+}
+.wt-collection-caption b,
+.wt-collection-gold {
+  color: var(--wt-gold);
+}
+.wt-collection > section > nav {
+  justify-content: center;
+  padding: 24px 0;
+  gap: 8px;
+}
+.wt-collection-empty {
+  text-align: center;
+  padding: 60px 12px;
+}
+.wt-collection-empty p {
+  margin-bottom: 14px;
+}
+.calculator.wt-collection-dialog {
+  width: min(870px, 95vw);
+  height: fit-content;
+  max-height: 92dvh;
+  background: var(--wt-surface);
+  overflow: auto;
+}
+.wt-collection-dialog .calc-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--wt-surface);
+}
+.wt-collection-dialog .calc-header h2 {
+  overflow-wrap: anywhere;
+}
+.wt-collection-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 22px;
+  padding: 22px;
+}
+.wt-collection-detail[data-kind="background"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.wt-collection-preview {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+.wt-collection-preview .wt-collection-art {
+  height: auto;
+  aspect-ratio: 1;
+}
+.wt-collection-preview .wt-select {
+  width: 100%;
+  min-width: 0;
+}
+.wt-collection-detail a {
+  color: var(--wt-gold);
+  text-decoration: none;
+  justify-self: start;
+}
+.wt-collection-detail a:hover {
+  text-decoration: underline;
+}
+.wt-collection-copy {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.wt-collection-copy dl {
+  margin: 0;
+}
+.wt-collection-copy dl div {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--wt-line);
+}
+.wt-collection-copy dt {
+  color: var(--wt-muted);
+}
+.wt-collection-copy dd {
+  margin: 0;
+  user-select: text;
+}
+.wt-collection-copy h3 {
+  font-size: 16px;
+  color: var(--wt-ink);
+  margin: 18px 0 6px;
+}
+.wt-collection-copy p {
+  margin: 4px 0;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+.wt-collection-copy :is(small, a) {
+  display: block;
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .wt-collection {
+    padding: 16px 12px;
+  }
+  .wt-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .wt-collection-art {
+    height: 138px;
+  }
+  .wt-collection-caption {
+    padding: 8px;
+  }
+  .wt-collection-caption strong {
+    font-size: 14px;
+  }
+  .wt-collection-filters {
+    gap: 8px;
+    padding: 10px 0;
+  }
+  .wt-collection-filters .wt-select {
+    min-width: 0;
+    flex: 1 1 40%;
+    max-width: none;
+  }
+  .wt-collection input[type="search"] {
+    flex-basis: 100%;
+  }
+  .wt-collection-filters label {
+    flex: 1;
+    min-height: 44px;
+  }
+  .wt-collection input[type="search"],
+  .wt-collection-preview input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .wt-collection-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+  .wt-collection-preview .wt-collection-art {
+    max-height: 240px;
+  }
+  .wt-collection-preview .wt-collection-layer {
+    max-height: 220px;
+  }
+  .wt-collection .wt-game-tabs small {
+    display: none;
+  }
+  .wt-collection > section > nav {
+    flex-wrap: wrap;
+  }
+}

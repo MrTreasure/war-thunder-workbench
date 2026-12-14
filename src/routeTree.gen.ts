@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkbenchRouteImport } from './routes/_workbench'
 import { Route as WorkbenchBuyingRouteImport } from './routes/_workbench.buying'
+import { Route as WorkbenchCollectionRouteImport } from './routes/_workbench.collection'
 import { Route as WorkbenchDecalsRouteImport } from './routes/_workbench.decals'
 import { Route as WorkbenchDisclaimerRouteImport } from './routes/_workbench.disclaimer'
 import { Route as WorkbenchHomeRouteImport } from './routes/_workbench.home'
@@ -49,6 +50,11 @@ const WorkbenchRoute = WorkbenchRouteImport.update({
 const WorkbenchBuyingRoute = WorkbenchBuyingRouteImport.update({
   id: '/buying',
   path: '/buying',
+  getParentRoute: () => WorkbenchRoute,
+} as any)
+const WorkbenchCollectionRoute = WorkbenchCollectionRouteImport.update({
+  id: '/collection',
+  path: '/collection',
   getParentRoute: () => WorkbenchRoute,
 } as any)
 const WorkbenchDecalsRoute = WorkbenchDecalsRouteImport.update({
@@ -178,6 +184,7 @@ const WorkbenchTrainingModeMapIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/buying': typeof WorkbenchBuyingRoute
+  '/collection': typeof WorkbenchCollectionRoute
   '/decals': typeof WorkbenchDecalsRoute
   '/disclaimer': typeof WorkbenchDisclaimerRoute
   '/home': typeof WorkbenchHomeRoute
@@ -206,6 +213,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/buying': typeof WorkbenchBuyingRoute
+  '/collection': typeof WorkbenchCollectionRoute
   '/decals': typeof WorkbenchDecalsRoute
   '/disclaimer': typeof WorkbenchDisclaimerRoute
   '/home': typeof WorkbenchHomeRoute
@@ -236,6 +244,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_workbench': typeof WorkbenchRouteWithChildren
   '/_workbench/buying': typeof WorkbenchBuyingRoute
+  '/_workbench/collection': typeof WorkbenchCollectionRoute
   '/_workbench/decals': typeof WorkbenchDecalsRoute
   '/_workbench/disclaimer': typeof WorkbenchDisclaimerRoute
   '/_workbench/home': typeof WorkbenchHomeRoute
@@ -266,6 +275,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/buying'
+    | '/collection'
     | '/decals'
     | '/disclaimer'
     | '/home'
@@ -294,6 +304,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/buying'
+    | '/collection'
     | '/decals'
     | '/disclaimer'
     | '/home'
@@ -323,6 +334,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_workbench'
     | '/_workbench/buying'
+    | '/_workbench/collection'
     | '/_workbench/decals'
     | '/_workbench/disclaimer'
     | '/_workbench/home'
@@ -375,6 +387,13 @@ declare module '@tanstack/react-router' {
       path: '/buying'
       fullPath: '/buying'
       preLoaderRoute: typeof WorkbenchBuyingRouteImport
+      parentRoute: typeof WorkbenchRoute
+    }
+    '/_workbench/collection': {
+      id: '/_workbench/collection'
+      path: '/collection'
+      fullPath: '/collection'
+      preLoaderRoute: typeof WorkbenchCollectionRouteImport
       parentRoute: typeof WorkbenchRoute
     }
     '/_workbench/decals': {
@@ -550,6 +569,7 @@ declare module '@tanstack/react-router' {
 
 interface WorkbenchRouteChildren {
   WorkbenchBuyingRoute: typeof WorkbenchBuyingRoute
+  WorkbenchCollectionRoute: typeof WorkbenchCollectionRoute
   WorkbenchDecalsRoute: typeof WorkbenchDecalsRoute
   WorkbenchDisclaimerRoute: typeof WorkbenchDisclaimerRoute
   WorkbenchHomeRoute: typeof WorkbenchHomeRoute
@@ -578,6 +598,7 @@ interface WorkbenchRouteChildren {
 
 const WorkbenchRouteChildren: WorkbenchRouteChildren = {
   WorkbenchBuyingRoute: WorkbenchBuyingRoute,
+  WorkbenchCollectionRoute: WorkbenchCollectionRoute,
   WorkbenchDecalsRoute: WorkbenchDecalsRoute,
   WorkbenchDisclaimerRoute: WorkbenchDisclaimerRoute,
   WorkbenchHomeRoute: WorkbenchHomeRoute,

@@ -12,7 +12,7 @@ export function updateSearchMetadata(page: string) {
     lineups: "战雷出击队列",
     loadouts: "战雷模拟挂载与导弹对比",
     sales: "战雷活动日历",
-    decals: "战雷贴花查询与解锁条件",
+    collection: "战雷收藏百科与获取方式",
   };
   document.title = `${titles[page] || "战争雷霆玩家工具"} · 战雷工作台 | War Thunder Workbench`;
   const qmuse =

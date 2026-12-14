@@ -446,3 +446,13 @@
 
 .wt-account-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .wt-account-role { color: var(--wt-gold); font-size: 12px; }
+@media (min-width: 801px) and (max-width: 1120px) {
+  .app-header .wt-primary-navigation {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .app-header .wt-primary-navigation > :is(a, button) {
+    flex-shrink: 0;
+    padding-inline: 5px;
+  }
+}
