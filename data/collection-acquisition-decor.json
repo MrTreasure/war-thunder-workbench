@@ -1,0 +1,1057 @@
+{
+  "items": [
+    {
+      "kind": "decoration",
+      "id": "type_88",
+      "acquisition": "可核对 Gaijin 市场物品编号 310048 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "rpk",
+      "acquisition": "可核对 Gaijin 市场物品编号 310046 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg3_kws",
+      "acquisition": "可核对 Gaijin 市场物品编号 310047 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "m249",
+      "acquisition": "可核对 Gaijin 市场物品编号 310045 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "colt_browning_m1895",
+      "acquisition": "可核对 Gaijin 市场物品编号 310154 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "us_browning_m1919a6",
+      "acquisition": "可核对 Gaijin 市场物品编号 310128 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "us_browning_m1918",
+      "acquisition": "可核对 Gaijin 市场物品编号 310152 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "svt_40",
+      "acquisition": "可核对 Gaijin 市场物品编号 310011 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "m1_carabine",
+      "acquisition": "可核对 Gaijin 市场物品编号 310018 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "lee_enfield",
+      "acquisition": "可核对 Gaijin 市场物品编号 310019 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "g41",
+      "acquisition": "可核对 Gaijin 市场物品编号 310020 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "arisaka_44",
+      "acquisition": "可核对 Gaijin 市场物品编号 310021 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mauser_98k",
+      "acquisition": "可核对 Gaijin 市场物品编号 310031 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "type_99_sniper",
+      "acquisition": "可核对 Gaijin 市场物品编号 310029 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "hk_psg1",
+      "acquisition": "可核对 Gaijin 市场物品编号 310129 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "cn_type_63_ar",
+      "acquisition": "可核对 Gaijin 市场物品编号 310110 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "m1a1_carbine",
+      "acquisition": "可核对 Gaijin 市场物品编号 310091 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg_ppsh",
+      "acquisition": "可核对 Gaijin 市场物品编号 310015 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg_m3",
+      "acquisition": "可核对 Gaijin 市场物品编号 310016 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg_ppsh_42",
+      "acquisition": "可核对 Gaijin 市场物品编号 310014 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg_stg_44",
+      "acquisition": "可核对 Gaijin 市场物品编号 310013 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg_tp_100",
+      "acquisition": "可核对 Gaijin 市场物品编号 310012 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "ppd_3438",
+      "acquisition": "可核对 Gaijin 市场物品编号 310026 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "beretta_38",
+      "acquisition": "可核对 Gaijin 市场物品编号 310027 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "m50_Reising",
+      "acquisition": "可核对 Gaijin 市场物品编号 310028 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg_lanchester_mk1",
+      "acquisition": "可核对 Gaijin 市场物品编号 310017 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "owen_machine_carbine",
+      "acquisition": "可核对 Gaijin 市场物品编号 310030 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg_pps",
+      "acquisition": "可核对 Gaijin 市场物品编号 310082 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg_mp40",
+      "acquisition": "可核对 Gaijin 市场物品编号 310083 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg_sten",
+      "acquisition": "可核对 Gaijin 市场物品编号 310084 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg_thompson",
+      "acquisition": "可核对 Gaijin 市场物品编号 310085 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "sweden_carl_gustaf_m45",
+      "acquisition": "可核对 Gaijin 市场物品编号 310108 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "sterling",
+      "acquisition": "可核对 Gaijin 市场物品编号 310153 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "type_89f",
+      "acquisition": "可核对 Gaijin 市场物品编号 310032 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "m4_carbine",
+      "acquisition": "可核对 Gaijin 市场物品编号 310033 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "l85a1",
+      "acquisition": "可核对 Gaijin 市场物品编号 310034 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "g36k",
+      "acquisition": "可核对 Gaijin 市场物品编号 310035 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "famas_f1",
+      "acquisition": "可核对 Gaijin 市场物品编号 310036 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "akms",
+      "acquisition": "可核对 Gaijin 市场物品编号 310037 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "sweden_ak5d",
+      "acquisition": "可核对 Gaijin 市场物品编号 310107 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "cn_qbz_95",
+      "acquisition": "可核对 Gaijin 市场物品编号 310109 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "galil_arm",
+      "acquisition": "可核对 Gaijin 市场物品编号 310130 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "akms_ag",
+      "acquisition": "可核对 Gaijin 市场物品编号 310053 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "cn_qbz_95_ag",
+      "acquisition": "可核对 Gaijin 市场物品编号 310054 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "g36k_ag",
+      "acquisition": "可核对 Gaijin 市场物品编号 310052 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "l85a1_ag",
+      "acquisition": "可核对 Gaijin 市场物品编号 310051 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "aks_74u",
+      "acquisition": "可核对 Gaijin 市场物品编号 310090 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "tkb_059",
+      "acquisition": "可核对 Gaijin 市场物品编号 310177 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "piat",
+      "acquisition": "可核对 Gaijin 市场物品编号 310127 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "atrl_light_west_launcher",
+      "acquisition": "可核对 Gaijin 市场物品编号 310159 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mg_8mm",
+      "acquisition": "可核对 Gaijin 市场物品编号 310158 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "ak_bi_7_5",
+      "acquisition": "可核对 Gaijin 市场物品编号 310103 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "helm_rome_gold",
+      "acquisition": "可核对 Gaijin 市场物品编号 310038 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "ussr_body_armor_6b43",
+      "acquisition": "可核对 Gaijin 市场物品编号 310039 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "ussr_ammunition_wwii",
+      "acquisition": "可核对 Gaijin 市场物品编号 310041 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "ger_ammunition_wwii",
+      "acquisition": "可核对 Gaijin 市场物品编号 310042 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "usa_ciras_land",
+      "acquisition": "可核对 Gaijin 市场物品编号 310040 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "jerrycan",
+      "acquisition": "客户端配置有 500 金鹰购买项；实际是否开放及现价请在游戏内核实。解锁条件：在线对战使用 II 级及以上坦克，对玩家目标累计造成 20 点起火积分（burnedUnitsScore），不将该计数解释为 20 次击毁。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "skates",
+      "acquisition": "可核对 Gaijin 市场物品编号 310114 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "sleigh",
+      "acquisition": "可核对 Gaijin 市场物品编号 310112 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "ski",
+      "acquisition": "可核对 Gaijin 市场物品编号 310113 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_snowboard",
+      "acquisition": "可核对 Gaijin 市场物品编号 310101 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_snowshoes",
+      "acquisition": "可核对 Gaijin 市场物品编号 310102 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "christmas_wreath",
+      "acquisition": "可核对 Gaijin 市场物品编号 310111 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "slasher_mask",
+      "acquisition": "可核对 Gaijin 市场物品编号 310119 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "slasher_hatchet",
+      "acquisition": "可核对 Gaijin 市场物品编号 310120 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "mcculloch_47",
+      "acquisition": "可核对 Gaijin 市场物品编号 310121 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "cannibal_axe",
+      "acquisition": "可核对 Gaijin 市场物品编号 310122 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "fifa_cup",
+      "acquisition": "可核对 Gaijin 市场物品编号 310022 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "golden_ball",
+      "acquisition": "可核对 Gaijin 市场物品编号 310023 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "golden_boot",
+      "acquisition": "可核对 Gaijin 市场物品编号 310024 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "golden_glove",
+      "acquisition": "可核对 Gaijin 市场物品编号 310025 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "death_valley_sign",
+      "acquisition": "可核对 Gaijin 市场物品编号 310155 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "bengal_light_decor",
+      "acquisition": "可核对 Gaijin 市场物品编号 310148 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "christmas_sock_decor",
+      "acquisition": "可核对 Gaijin 市场物品编号 310144 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "bsa_bicycle_fold",
+      "acquisition": "可核对 Gaijin 市场物品编号 310086 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "waffenhalter",
+      "acquisition": "可核对 Gaijin 市场物品编号 310087 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "vespiary",
+      "acquisition": "可核对 Gaijin 市场物品编号 310135 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_bmx",
+      "acquisition": "可核对 Gaijin 市场物品编号 310167 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_kris",
+      "acquisition": "可核对 Gaijin 市场物品编号 310118 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_black_quadrocopter",
+      "acquisition": "可核对 Gaijin 市场物品编号 310160 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "ice_climber_backpack",
+      "acquisition": "可核对 Gaijin 市场物品编号 310104 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "cuckoo_watch",
+      "acquisition": "可核对 Gaijin 市场物品编号 310143 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "christmas_gnome",
+      "acquisition": "可核对 Gaijin 市场物品编号 310140 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_christmas_board",
+      "acquisition": "可核对 Gaijin 市场物品编号 310175 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_snowbike",
+      "acquisition": "可核对 Gaijin 市场物品编号 310173 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_nutcraker",
+      "acquisition": "可核对 Gaijin 市场物品编号 310195 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "christmas_gnome_girl",
+      "acquisition": "可核对 Gaijin 市场物品编号 310197 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_metal_flame_md",
+      "acquisition": "可核对 Gaijin 市场物品编号 310182 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_wheel_spike_md",
+      "acquisition": "可核对 Gaijin 市场物品编号 310183 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "travel_gramophone",
+      "acquisition": "可核对 Gaijin 市场物品编号 310176 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_demolition_bomb",
+      "acquisition": "可核对 Gaijin 市场物品编号 310190 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "feather_hat",
+      "acquisition": "可核对 Gaijin 市场物品编号 310002 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "foil_hat",
+      "acquisition": "可核对 Gaijin 市场物品编号 310003 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "helmet_hat",
+      "acquisition": "可核对 Gaijin 市场物品编号 310004 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "jester_hat",
+      "acquisition": "可核对 Gaijin 市场物品编号 310010 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "leprechaun_hat",
+      "acquisition": "可核对 Gaijin 市场物品编号 310005 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "pirate_hat",
+      "acquisition": "可核对 Gaijin 市场物品编号 310006 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "rabbit_hat",
+      "acquisition": "可核对 Gaijin 市场物品编号 310007 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "sombrero_hat",
+      "acquisition": "可核对 Gaijin 市场物品编号 310008 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "uncle_sams_hat",
+      "acquisition": "可核对 Gaijin 市场物品编号 310009 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "magic_hat",
+      "acquisition": "可核对 Gaijin 市场物品编号 310001 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "christmas_tree_decor",
+      "acquisition": "可核对 Gaijin 市场物品编号 310146 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "snowman_decor",
+      "acquisition": "可核对 Gaijin 市场物品编号 310147 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "m4_late",
+      "acquisition": "可核对 Gaijin 市场物品编号 310088 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "willys_mb_dec",
+      "acquisition": "可核对 Gaijin 市场物品编号 310089 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "sailing_catamaran",
+      "acquisition": "可核对 Gaijin 市场物品编号 310134 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "snowmobile_nkl16",
+      "acquisition": "可核对 Gaijin 市场物品编号 310105 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_dukw",
+      "acquisition": "可核对 Gaijin 市场物品编号 310106 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_christmas_deer",
+      "acquisition": "可核对 Gaijin 市场物品编号 310145 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_christmas_sleigh",
+      "acquisition": "可核对 Gaijin 市场物品编号 310141 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_christmas_mill",
+      "acquisition": "可核对 Gaijin 市场物品编号 310142 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "jet_ski",
+      "acquisition": "可核对 Gaijin 市场物品编号 310168 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_ratrack",
+      "acquisition": "可核对 Gaijin 市场物品编号 310174 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decoration",
+      "id": "decor_hut_on_chicken_legs",
+      "acquisition": "可核对 Gaijin 市场物品编号 310196 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "counters_38",
+      "acquisition": "配置解锁条件为完成任务 japan_guadalcanal/jpn_guadalcanal_m4；配置还要求对应战役权益 jpn_pacific_41_43，任务当前是否可用待核实。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "counters_39",
+      "acquisition": "配置解锁条件为完成任务 japan_guadalcanal/jpn_guadalcanal_m4；配置还要求对应战役权益 jpn_pacific_41_43，任务当前是否可用待核实。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "counters_40",
+      "acquisition": "配置解锁条件为完成任务 japan_guadalcanal/jpn_guadalcanal_m4；配置还要求对应战役权益 jpn_pacific_41_43，任务当前是否可用待核实。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "counters_41",
+      "acquisition": "配置解锁条件为完成任务 japan_guadalcanal/jpn_guadalcanal_m4；配置还要求对应战役权益 jpn_pacific_41_43，任务当前是否可用待核实。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "color_50",
+      "acquisition": "配置解锁条件为完成任务 guadalcanal/us_guadalcanal_m4；配置还要求对应战役权益 usa_pacific_41_43，任务当前是否可用待核实。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "thunder_tales_decal",
+      "acquisition": "可核对 Gaijin 市场物品编号 20317 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "harpy_badge",
+      "acquisition": "可核对 Gaijin 市场物品编号 20319 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "hydra_badge",
+      "acquisition": "可核对 Gaijin 市场物品编号 20320 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "minotaur_badge",
+      "acquisition": "可核对 Gaijin 市场物品编号 20321 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "summer_ops_girl_jp",
+      "acquisition": "可核对 Gaijin 市场物品编号 20109 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "summer_ops_girl_raf",
+      "acquisition": "可核对 Gaijin 市场物品编号 20110 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "summer_ops_girl_usa",
+      "acquisition": "可核对 Gaijin 市场物品编号 20111 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "summer_ops_girl_ussr",
+      "acquisition": "可核对 Gaijin 市场物品编号 20112 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "summer_ops_girl_ger",
+      "acquisition": "可核对 Gaijin 市场物品编号 20108 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "xmas_tree",
+      "acquisition": "可核对 Gaijin 市场物品编号 20305 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "xmas_sock",
+      "acquisition": "可核对 Gaijin 市场物品编号 20304 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "xmas_rocket",
+      "acquisition": "可核对 Gaijin 市场物品编号 20303 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "advancing_storm_decal",
+      "acquisition": "可核对 Gaijin 市场物品编号 300001 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "project_x_decal",
+      "acquisition": "可核对 Gaijin 市场物品编号 300002 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "jaws1_decal",
+      "acquisition": "可核对 Gaijin 市场物品编号 20343 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "jaws2_decal",
+      "acquisition": "可核对 Gaijin 市场物品编号 20344 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "jaws3_decal",
+      "acquisition": "可核对 Gaijin 市场物品编号 20345 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "jaws4_decal",
+      "acquisition": "可核对 Gaijin 市场物品编号 20346 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "jaws5_decal",
+      "acquisition": "可核对 Gaijin 市场物品编号 20347 对应兑换券；是否有在售订单、能否交易和兑换限制以市场及游戏显示为准。",
+      "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "us_332_fg_spitfire",
+      "acquisition": "历史活动「2026 年 11 月每月贴花」：2026-11-12 11:00 至 2026-12-11 09:00 UTC，使用美国飞机累计 3 次在本方队伍排名第 1—3 名；要求 III 级及以上载具。活动已结束，不代表目前仍可解锁。",
+      "source": "https://warthunder.com/en/news/10330-decals-monthly-decals-for-november-en",
+      "checkedAt": "2026-12-14T06:33:31.688504+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "ussr_133rd_tank_bat",
+      "acquisition": "历史活动「2026 年 11 月每月贴花」：2026-11-12 11:00 至 2026-12-11 09:00 UTC，使用苏联地面载具累计 5 次在本方队伍排名第 1—5 名；要求 III 级及以上载具。活动已结束，不代表目前仍可解锁。",
+      "source": "https://warthunder.com/en/news/10330-decals-monthly-decals-for-november-en",
+      "checkedAt": "2026-12-14T06:33:31.688504+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "cn_penghu_defense_command",
+      "acquisition": "历史活动「2026 年 11 月每月贴花」：2026-11-12 11:00 至 2026-12-11 09:00 UTC，使用中国地面载具累计获得 15,000 任务分；要求 III 级及以上载具。活动已结束，不代表目前仍可解锁。",
+      "source": "https://warthunder.com/en/news/10330-decals-monthly-decals-for-november-en",
+      "checkedAt": "2026-12-14T06:33:31.688504+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "iaf_119_sqn_bat",
+      "acquisition": "历史活动「2026 年 11 月每月贴花」：2026-11-12 11:00 至 2026-12-11 09:00 UTC，使用以色列飞机完成 20 场对战且活跃度至少 60%；要求 III 级及以上载具。活动已结束，不代表目前仍可解锁。",
+      "source": "https://warthunder.com/en/news/10330-decals-monthly-decals-for-november-en",
+      "checkedAt": "2026-12-14T06:33:31.688504+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "se_f10_sqn_swordfish",
+      "acquisition": "历史活动「2026 年 11 月每月贴花」：2026-11-12 11:00 至 2026-12-11 09:00 UTC，使用瑞典飞机摧毁 30 个地面或水面目标；要求 III 级及以上载具。活动已结束，不代表目前仍可解锁。",
+      "source": "https://warthunder.com/en/news/10330-decals-monthly-decals-for-november-en",
+      "checkedAt": "2026-12-14T06:33:31.688504+00:00"
+    },
+    {
+      "kind": "decal",
+      "id": "flag_scotland",
+      "acquisition": "历史活动「圣安德鲁日」：2026-11-30 11:00 至 2026-12-03 11:00 UTC，可在个人资料 → 贴花 → 通用 → 世界旗帜中使用金鹰购买苏格兰旗。公告未注明金额；活动已结束。",
+      "source": "https://warthunder.com/en/news/10350-event-three-decals-for-st-andrews-day-en",
+      "checkedAt": "2026-12-14T06:33:30.281841+00:00"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/decals.blkx",
+      "checkedAt": "2026-12-14T04:03:44.605879+00:00",
+      "bytes": 244814,
+      "sha256": "6bd92df9267db9d75518a28a34912bd13f5d5adf00a06c23577ab893fa474097",
+      "commit": "d1bd9152c86a232aad6b5ed360757cccff8f5e63",
+      "version": "2.62.0.35"
+    },
+    {
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/attachable.blkx",
+      "checkedAt": "2026-12-14T04:03:43.639006+00:00",
+      "bytes": 74685,
+      "sha256": "811aac0512124ee2e586f6fd8e4b5bba97ab4604652494bdd2d598477f061874",
+      "commit": "d1bd9152c86a232aad6b5ed360757cccff8f5e63",
+      "version": "2.62.0.35"
+    },
+    {
+      "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/d1bd9152c86a232aad6b5ed360757cccff8f5e63/char.vromfs.bin_u/config/unlocks.blkx",
+      "checkedAt": "2026-12-14T04:03:47.154674+00:00",
+      "bytes": 5092962,
+      "sha256": "ed4ee97e9c7c6bac8ff4d9748402f9548439e6eef20ca91df8c4c96532b7a3cb",
+      "commit": "d1bd9152c86a232aad6b5ed360757cccff8f5e63",
+      "version": "2.62.0.35"
+    },
+    {
+      "url": "https://warthunder.com/en/news/10330-decals-monthly-decals-for-november-en",
+      "checkedAt": "2026-12-14T06:33:31.688504+00:00",
+      "bytes": 127546,
+      "sha256": "d762abcb85d83db5e7f64f01eb6d088f1f7a2a13a0ec4066be78565bbd29b4a7"
+    },
+    {
+      "url": "https://warthunder.com/en/news/10350-event-three-decals-for-st-andrews-day-en",
+      "checkedAt": "2026-12-14T06:33:30.281841+00:00",
+      "bytes": 113631,
+      "sha256": "726e3a82240cd25467dd5907c89cf437961eb6cf15c04a09fa0141355895ff1d"
+    }
+  ]
+}

@@ -386,3 +386,6 @@
     flex-wrap: wrap;
   }
 }
+.wt-collection-copy p {
+  white-space: pre-line;
+}

@@ -328,7 +328,9 @@ sources["displayOrder"] = ordering["sources"]
 assert len(items) == len({(r["kind"], r["id"]) for r in items})
 for kind, n in Counter(r["kind"] for r in items).items():
     print(kind, n, sum("image" in r for r in items if r["kind"] == kind))
+import runpy
+catalog = {"items": items, "sources": sources}
+runpy.run_path(str(root / "scripts/merge-collection-acquisitions.py"))["merge"](catalog)
 (root / "data/collection-encyclopedia.json").write_text(
-    json.dumps({"items": items, "sources": sources}, ensure_ascii=False, indent=2)
-    + "\n"
+    json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
 )

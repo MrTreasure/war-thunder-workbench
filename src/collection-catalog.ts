@@ -10,6 +10,8 @@ export type CollectionItem = {
   category?: string | null;
   image?: string | null;
   acquisition?: string | null;
+  acquisitionSource?: string | null;
+  acquisitionCheckedAt?: string | null;
   source?: string | null;
   gold?: number | null;
   market?: number | null;

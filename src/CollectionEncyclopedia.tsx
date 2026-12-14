@@ -148,6 +148,12 @@ function Entry({ item, close }: { item: CollectionItem; close: () => void }) {
           ) : (
             item.market == null && item.gold == null && <p>暂无获取记录</p>
           )}
+          {item.acquisitionSource?.startsWith("https://") && (
+            <a href={item.acquisitionSource} target="_blank" rel="noopener noreferrer">
+              获取依据 ↗
+              {item.acquisitionCheckedAt ? " · 核对 " + item.acquisitionCheckedAt.slice(0, 10) : ""}
+            </a>
+          )}
           {(item.acquisition || item.market != null || item.gold != null) && (
             <small>历史活动和标价仅供参考，当前可用性以游戏内为准。</small>
           )}
