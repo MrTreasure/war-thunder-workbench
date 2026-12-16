@@ -4,11 +4,11 @@
     "usa": {
       "key": "country-usa",
       "format": "csv-js-v1",
-      "file": "country-usa.82ff5a45e1480c23.js",
-      "sha256": "5439333a6bf003a271c4e151e1b3b1a8bc1a9eec6a85e1204118e4f729b4bf2b",
-      "bytes": 3886437,
-      "transportSha256": "82ff5a45e1480c239da1e724be496063eeb84db9372ffd7c5b2a06772254b535",
-      "transportBytes": 3958258,
+      "file": "country-usa.e173cb5be05a4316.js",
+      "sha256": "4ad19c0f0b100744c3a3f55228d993453b03f9a1dda883f7f296d25e065155fb",
+      "bytes": 3974038,
+      "transportSha256": "e173cb5be05a43166b360f1d5bcc69b5c6bde9c603ecb43a834b7fae3946b65d",
+      "transportBytes": 4047771,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -36,11 +36,11 @@
     "germany": {
       "key": "country-germany",
       "format": "csv-js-v1",
-      "file": "country-germany.9a68c0a14e568e0a.js",
-      "sha256": "2c846c96ca342fd6ae364fc14ecd77202b8f7d868094ad6d8939674f7c215c9a",
-      "bytes": 3662230,
-      "transportSha256": "9a68c0a14e568e0ad0940e3bfaa7329f1b8f2110f07dc58ffb921491a8fd0cf4",
-      "transportBytes": 3730462,
+      "file": "country-germany.1d11c5b91a9a0677.js",
+      "sha256": "9ce8b1e513e561e36feb5ff6ac63d60099ad64a9709eaa80d742456695b746fb",
+      "bytes": 3668156,
+      "transportSha256": "1d11c5b91a9a06773cfb36dc8928f9e88b301961ec39f5ed28fc21fd0ecdb52e",
+      "transportBytes": 3736564,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -68,11 +68,11 @@
     "ussr": {
       "key": "country-ussr",
       "format": "csv-js-v1",
-      "file": "country-ussr.1263848809480d41.js",
-      "sha256": "291c7da021a29c3c74fc65c1c17cf6b38a84e155c438fc67b006ac32be5a78fb",
-      "bytes": 3946844,
-      "transportSha256": "1263848809480d4132be4ae51aa4edc11999b16560ea3632cac6e3dfe031ac04",
-      "transportBytes": 4020040,
+      "file": "country-ussr.5197be18776a5fd5.js",
+      "sha256": "8fe23224d27269bcfb07506af17f2d09a1db0563951a85fedd46e6087ee01692",
+      "bytes": 3973809,
+      "transportSha256": "5197be18776a5fd5deb4b2d9abb864325e3e15545491e41c5fac2860ed579823",
+      "transportBytes": 4047649,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -100,11 +100,11 @@
     "britain": {
       "key": "country-britain",
       "format": "csv-js-v1",
-      "file": "country-britain.1afbfaee319a59b4.js",
-      "sha256": "1923459c93cda98cc51b0df00a05f74b0ef36f84d6e346653f7201e4f375bcd6",
-      "bytes": 3433853,
-      "transportSha256": "1afbfaee319a59b438c1b0ebd9b2a2cb0b3a0f2eae40a5c12d1139a76a71c7a8",
-      "transportBytes": 3497551,
+      "file": "country-britain.b63b6170407283f1.js",
+      "sha256": "a5f9a0eca2d8b330457a55ebdbef52aa2455657348e04bbdfc29d9b5f8307e70",
+      "bytes": 3444531,
+      "transportSha256": "b63b6170407283f1c3feaaadbb2a6298f91b1081694b47760fd5f52c215c77b8",
+      "transportBytes": 3508550,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -132,11 +132,11 @@
     "japan": {
       "key": "country-japan",
       "format": "csv-js-v1",
-      "file": "country-japan.749e6b6e2b49b553.js",
-      "sha256": "7ce5716b3488439c8d2b5db14d84200192d548ab91c8fe7b76e35ae0365d1e26",
-      "bytes": 2629408,
-      "transportSha256": "749e6b6e2b49b5532ea682dfa27ccc15fd3bcf78212a00c3bcf627611270ae13",
-      "transportBytes": 2679875,
+      "file": "country-japan.43b8fe0701783eb9.js",
+      "sha256": "2022338377acff5bb7ac96301b90fa06b2fce8403d824f403098ed87a6bd1877",
+      "bytes": 2642177,
+      "transportSha256": "43b8fe0701783eb94752f7c8e7313b736f0cb6aa85313ed697465b7cbae09dac",
+      "transportBytes": 2693016,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -164,11 +164,11 @@
     "china": {
       "key": "country-china",
       "format": "csv-js-v1",
-      "file": "country-china.989cbebb92c44342.js",
-      "sha256": "9fc44ac0bf2f01088d6e75e1b7894966458f1d1baf0d482d263a7d5a81dbcd4a",
-      "bytes": 2009027,
-      "transportSha256": "989cbebb92c44342c8e6c0746613652fd6a33180146d518c17c032f7fea78efb",
-      "transportBytes": 2051631,
+      "file": "country-china.7f379098a93cec64.js",
+      "sha256": "c16a57985379f3e7aa7a99000098b1de927c99775da8bd7aa7552abfaa74da3c",
+      "bytes": 2044345,
+      "transportSha256": "7f379098a93cec648ed27ab4c2691a5faeea23de55c647bcb5ab202b7cfffdcd",
+      "transportBytes": 2087801,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -196,11 +196,11 @@
     "italy": {
       "key": "country-italy",
       "format": "csv-js-v1",
-      "file": "country-italy.02217dbe9e8ccf43.js",
-      "sha256": "582b17ae969580d1c299132b66d7813c3f47bdd302be04cdb4e0509689f0068a",
-      "bytes": 2561330,
-      "transportSha256": "02217dbe9e8ccf430aac08e0906efa423a76ff8b8ddec19b6a3fefabab0b649e",
-      "transportBytes": 2609769,
+      "file": "country-italy.7fa8b8c76e52422c.js",
+      "sha256": "56b77b94df4cfe2291850dc7f30e0b727dad7a260c3790aaf9d083a866e5e10a",
+      "bytes": 2595431,
+      "transportSha256": "7fa8b8c76e52422c25e7c680f8e2c5217ecda4c086c204ee3f7d9e42cb63eb49",
+      "transportBytes": 2644850,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -228,11 +228,11 @@
     "france": {
       "key": "country-france",
       "format": "csv-js-v1",
-      "file": "country-france.82a005ba5ee99d2c.js",
-      "sha256": "f997b08ac5ddacf371f00abe7215a32c74dc9cdfa81e30532c8049dce7013b37",
-      "bytes": 2536454,
-      "transportSha256": "82a005ba5ee99d2c70ceb8d7e0c3cc2a878fc80b94d59c97e001c65328498b45",
-      "transportBytes": 2585004,
+      "file": "country-france.636e22fdfd7dd0a5.js",
+      "sha256": "3ebad66e50f9bd0f599c9cf5a4536659e63a14f4f5ff55f514bcad7aee6c8daf",
+      "bytes": 2538152,
+      "transportSha256": "636e22fdfd7dd0a5b06ea00d49bbf3e83dc1b4cb7cf8eaee11bd79901e28e0f9",
+      "transportBytes": 2586758,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -260,11 +260,11 @@
     "sweden": {
       "key": "country-sweden",
       "format": "csv-js-v1",
-      "file": "country-sweden.cbc588a141ed1eeb.js",
-      "sha256": "7de1cd159bec0db9be96a06079fb383f986e0664a9dc3729a60d38744e3f03c4",
-      "bytes": 1678272,
-      "transportSha256": "cbc588a141ed1eeb8e83bb5a2f3927f29f34e51e1f1d45f8140c21cd7bcaf65c",
-      "transportBytes": 1714374,
+      "file": "country-sweden.cbf7467a0fcff3b4.js",
+      "sha256": "80bf7fceffebf8e5641fe0a4c10a0750e2bbfe36a61f4d725d8af233d3c4d057",
+      "bytes": 1689549,
+      "transportSha256": "cbf7467a0fcff3b40c628ccb6b2496fb5fa4fe6adee6d0df113917b5e052807f",
+      "transportBytes": 1725985,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
@@ -292,11 +292,11 @@
     "israel": {
       "key": "country-israel",
       "format": "csv-js-v1",
-      "file": "country-israel.cb7287685a0c5355.js",
-      "sha256": "1d42a371749f64b11df398b275c1f95286265c3251d218b5863839d2785071c9",
-      "bytes": 1431844,
-      "transportSha256": "cb7287685a0c535579d07fe50b128a11d9a4785537a9cec53d0db4b8b643f142",
-      "transportBytes": 1461385,
+      "file": "country-israel.13c12343819e1e9f.js",
+      "sha256": "8d27d7035eecb1cf0a4b8e050e74b30bfa340ac0d33cac4d9ee1357988b87b19",
+      "bytes": 1434530,
+      "transportSha256": "13c12343819e1e9f258f1a610d2335c8d28b3742ee1766a70215af549e424351",
+      "transportBytes": 1464133,
       "checkedAt": "2026-10-20T09:15:28.530Z",
       "sources": {
         "ground": {
