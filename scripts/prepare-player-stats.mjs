@@ -25,7 +25,11 @@ for (const [category, countries] of Object.entries(tree.trees))
 const output = new URL("../../war-thunder-stats-service/data/", import.meta.url);
 for (const [name, value] of Object.entries({
   "vehicle-labels.json": labels,
-  "report-assets.json": await read("data/player-report-assets.json"),
+  "report-assets.json": {
+    ...JSON.parse(await readFile(new URL("report-assets.json", output), "utf8")),
+    ...(await read("data/player-report-assets.json")),
+    wallpapers: (await read("data/wallpaper-catalog.json")).backgrounds,
+  },
   "stats-rules.json": await read("data/player-stats-rules.json"),
   "report-styles.json": await read("data/player-report-styles.json"),
 }))

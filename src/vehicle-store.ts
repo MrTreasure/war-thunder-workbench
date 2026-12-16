@@ -78,9 +78,9 @@ export class VehicleStore {
   };
   getFacts = () => this.facts;
   getCountry = (country: string) => this.states.get(country) || null;
-  private index() {
+  private index(force = false) {
     if (!this.indexFlight)
-      this.indexFlight = this.remote().finally(() => {
+      this.indexFlight = this.remote(undefined, force).finally(() => {
         this.indexFlight = null;
       });
     return this.indexFlight;
@@ -202,6 +202,7 @@ export class VehicleStore {
             const baseline = bundledManifest.countries[
               country as keyof typeof bundledManifest.countries
             ] as DataFile;
+            this.checked.delete(country);
             if (entry.sha256 === baseline.sha256) throw error;
             return this.update(country, baseline);
           }
@@ -221,7 +222,7 @@ export class VehicleStore {
     this.states.set(country, { ...current, updating: true, error: "" });
     this.emit();
     try {
-      const manifest = await this.index(),
+      const manifest = await this.index(force),
         entry = manifest?.countries[country];
       if (entry && entry.sha256 !== this.states.get(country)!.entry.sha256)
         await this.update(country, entry);

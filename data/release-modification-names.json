@@ -1,0 +1,597 @@
+{
+  "source": {
+    "path": "lang.vromfs.bin_u/lang/units_modifications.csv",
+    "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+    "version": "2.63.0.9",
+    "checkedAt": "2026-12-16T10:26:15.782544+00:00",
+    "bytes": 3120847,
+    "sha256": "12c7f0e438f08037a091cb49826e275622787691d4bc6106c8ba22ed2829b336"
+  },
+  "names": {
+    "127mm_usa_mk41_mod0_he_vt_ammo_pack": {
+      "name": "Mk 41 近​炸​引​信​高​爆​弹",
+      "nameEn": "5-inch HC-VT Mk.41",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/he_frag_proxi_fuze_ship.png"
+    },
+    "127mm_usa_mk42_mod0_common_sap_ammo_pack": {
+      "name": "Mk 42 特​种​常​规​弹",
+      "nameEn": "5-inch Common SP Mk.42",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png"
+    },
+    "CdMin_Fuse": {
+      "name": "维​修​机​身",
+      "nameEn": "Fuselage repair",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_fuse.png"
+    },
+    "MAW_system_heli_false_thermal_targets_large": {
+      "name": "导​弹​逼​近​告​警​系​统",
+      "nameEn": "MAW",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/heli_false_thermal_targets.png"
+    },
+    "air_extinguisher": {
+      "name": "引​擎​灭​火​系​统",
+      "nameEn": "EFS",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/engine_extinguisher.png"
+    },
+    "airstrike": {
+      "name": "空​中​支​援",
+      "nameEn": "Airstrike",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/airstrike.png"
+    },
+    "art_support": {
+      "name": "火​炮​支​援",
+      "nameEn": "Artillery Support",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/art_support.png"
+    },
+    "asm": {
+      "name": "反​舰​导​弹",
+      "nameEn": "ASM",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/anti_radiation_type_a_missile.png"
+    },
+    "cd_98": {
+      "name": "维​修​机​翼",
+      "nameEn": "Wings repair",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_wing.png"
+    },
+    "ch_kd_88a": {
+      "name": "KD-88A",
+      "nameEn": "KD-88 IR",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/agm_lr_missile.png"
+    },
+    "cn_gb_laser_bomb": {
+      "name": "LGB",
+      "nameEn": "LGB",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/laser_guided_bomb.png"
+    },
+    "cn_glide_bomb": {
+      "name": "雷​石​-6",
+      "nameEn": "LS-6",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/laser_guided_bomb.png"
+    },
+    "cn_glide_bomb_ir": {
+      "name": "雷​石​-6 IR",
+      "nameEn": "LS-6 IR",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/optical_guided_bomb.png"
+    },
+    "cn_pl10": {
+      "name": "霹​雳​-10",
+      "nameEn": "PL-10"
+    },
+    "cn_pl12a": {
+      "name": "霹​雳​-12A",
+      "nameEn": "PL-12A",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png"
+    },
+    "cn_sns_bomb": {
+      "name": "卫​星​制​导​弹​药",
+      "nameEn": "GNSS",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bomb_jdam_01.png"
+    },
+    "f_4c_CdMin_Fuse": {
+      "name": "维​修​机​身",
+      "nameEn": "Fuselage repair",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/aerodinamic_fuse.png"
+    },
+    "f_4c_g_suit": {
+      "name": "抗​荷​服",
+      "nameEn": "G-suit",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/g_suit.png"
+    },
+    "gps_atgm": {
+      "name": "GPS AGM",
+      "nameEn": "GPS AGM"
+    },
+    "hp_105": {
+      "name": "发​动​机",
+      "nameEn": "Engine",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_engine.png"
+    },
+    "hp_105_jet": {
+      "name": "发​动​机",
+      "nameEn": "Engine",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/jet_engine.png"
+    },
+    "hydravlic_power": {
+      "name": "液​压​助​力",
+      "nameEn": "New boosters",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/booster.png"
+    },
+    "il_spice_1000_2000": {
+      "name": "SPICE 1000/2000",
+      "nameEn": "SPICE 1000/2000",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/optical_guided_bomb.png"
+    },
+    "improved_optics": {
+      "name": "改​进​观​瞄​设​备",
+      "nameEn": "Improved optics",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/scouting.png"
+    },
+    "ir_atgm": {
+      "name": "IR AGM",
+      "nameEn": "IR AGM"
+    },
+    "laser_rangefinder_lws": {
+      "name": "激​光​测​距​仪​/​告​警​系​统",
+      "nameEn": "LWS/LR",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/countermeasures.png"
+    },
+    "manual_extinguisher": {
+      "name": "进​阶​灭​火​套​件",
+      "nameEn": "Improved FPE",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/extinguisher.png"
+    },
+    "manual_ship_extinguisher": {
+      "name": "消​防​部​门",
+      "nameEn": "Fire Division",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/ship_fire_control_crew.png"
+    },
+    "mig_29_r_27er": {
+      "name": "R-27ER",
+      "nameEn": "R-27ER",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_c_midrange_missile.png"
+    },
+    "mig_29_r_27et": {
+      "name": "R-27ET",
+      "nameEn": "R-27ET",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_c_midrange_missile.png"
+    },
+    "modern_tank_laser_rangefinder": {
+      "name": "激​光​测​距​仪",
+      "nameEn": "Laser rangefinder",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_laser_rangefinder.png"
+    },
+    "new_aux_caliber_turrets": {
+      "name": "副​炮​火​控​系​统",
+      "nameEn": "Auxiliary Armament Targeting",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_aux_caliber_turrets.png"
+    },
+    "new_car_suspension": {
+      "name": "悬​挂​系​统",
+      "nameEn": "Suspension",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_car_suspension.png"
+    },
+    "new_compressor": {
+      "name": "增​压​器",
+      "nameEn": "Compressor",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/compressor.png"
+    },
+    "new_compressor_jet": {
+      "name": "压​缩​机",
+      "nameEn": "Compressor",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/jet_compressor.png"
+    },
+    "new_cover": {
+      "name": "蒙​皮",
+      "nameEn": "Cover",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/armor_cover.png"
+    },
+    "new_engine_injection": {
+      "name": "喷​油​系​统",
+      "nameEn": "Engine injection",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/metanol.png"
+    },
+    "new_main_caliber_turrets": {
+      "name": "主​炮​火​控​系​统",
+      "nameEn": "Primary Armament Targeting",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_main_caliber_turrets.png"
+    },
+    "new_radiator": {
+      "name": "散​热​器",
+      "nameEn": "Radiator",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/radiator.png"
+    },
+    "new_ship_engine": {
+      "name": "轮​机​维​护",
+      "nameEn": "Engine Maintenance",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_engine.png"
+    },
+    "new_ship_hull": {
+      "name": "干​船​坞​维​护",
+      "nameEn": "Dry-Docking",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_hull.png"
+    },
+    "new_ship_pumps": {
+      "name": "水​泵",
+      "nameEn": "New Pumps",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_pumps.png"
+    },
+    "new_ship_rudder": {
+      "name": "更​换​船​舵",
+      "nameEn": "Rudder Replacement",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_rudder.png"
+    },
+    "new_ship_screw": {
+      "name": "更​换​桨​叶",
+      "nameEn": "Propeller Replacement",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_ship_screw.png"
+    },
+    "new_tank_brakes": {
+      "name": "刹​车​装​置",
+      "nameEn": "Brake System",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_break.png"
+    },
+    "new_tank_engine": {
+      "name": "发​动​机",
+      "nameEn": "Engine",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_engine.png"
+    },
+    "new_tank_filter": {
+      "name": "滤​清​器",
+      "nameEn": "Filters",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_filter.png"
+    },
+    "new_tank_horizontal_aiming": {
+      "name": "方​向​机",
+      "nameEn": "Horizontal Drive",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_horizontal_aiming.png"
+    },
+    "new_tank_suspension": {
+      "name": "悬​挂​系​统",
+      "nameEn": "Suspension",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_suspension.png"
+    },
+    "new_tank_tracks": {
+      "name": "履​带",
+      "nameEn": "Tracks",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_traks.png"
+    },
+    "new_tank_transmission": {
+      "name": "传​动​装​置",
+      "nameEn": "Transmission",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_transmission.png"
+    },
+    "new_tank_vertical_aiming": {
+      "name": "高​低​机",
+      "nameEn": "Elevation Mechanism",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_tank_vertical_aiming.png"
+    },
+    "new_wheels": {
+      "name": "轮​胎",
+      "nameEn": "Tires",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/new_wheels.png"
+    },
+    "night_vision_system": {
+      "name": "夜​视​仪",
+      "nameEn": "NVD",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png"
+    },
+    "ship_ammo_wetting": {
+      "name": "湿​式​弹​药​储​备",
+      "nameEn": "Ammo Wetting",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/ship_ammo_wetting.png"
+    },
+    "ship_anti_fragmentation_protection": {
+      "name": "弹​片​防​护",
+      "nameEn": "Shrapnel Protection",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/ship_anti_fragmentation_protection.png"
+    },
+    "ship_bomb_mortar": {
+      "name": "深​水​炸​弹​投​射​装​置",
+      "nameEn": "Bomb mortar",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/ship_mortar.png"
+    },
+    "ship_main_degaussing": {
+      "name": "舰​艇​消​磁",
+      "nameEn": "Degaussing Coils"
+    },
+    "ship_mines": {
+      "name": "水​雷",
+      "nameEn": "Mines",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/naval_mine.png"
+    },
+    "ship_rangefinder": {
+      "name": "改​进​测​距​仪",
+      "nameEn": "Improved Rangefinder",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/ship_rangefinder.png"
+    },
+    "ship_smoke_screen_system_mod": {
+      "name": "烟​雾​系​统",
+      "nameEn": "Smokescreen",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/engine_smoke_screen_system.png"
+    },
+    "ship_tool_kit": {
+      "name": "损​管​部​门",
+      "nameEn": "Damage Control Division",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/ship_damage_control_crew.png"
+    },
+    "ship_venting": {
+      "name": "通​风​系​统",
+      "nameEn": "Ventilation",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/ship_venting.png"
+    },
+    "structure_str": {
+      "name": "机​体​翻​新",
+      "nameEn": "Airframe",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/armor_frame.png"
+    },
+    "su_17_x29l": {
+      "name": "Kh-29L",
+      "nameEn": "Kh-29L",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/agm_heavy_missile.png"
+    },
+    "su_25_x38ml": {
+      "name": "Kh-38ML",
+      "nameEn": "Kh-38ML",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/agm_lr_missile.png"
+    },
+    "su_arm": {
+      "name": "反​辐​射​导​弹",
+      "nameEn": "ARM",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/anti_radiation_type_a_missile.png"
+    },
+    "su_kab_gps": {
+      "name": "KAB-S",
+      "nameEn": "KAB-S",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/optical_guided_bomb.png"
+    },
+    "su_kab_laser": {
+      "name": "KAB-L",
+      "nameEn": "KAB-L",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/laser_guided_bomb.png"
+    },
+    "su_kab_tv": {
+      "name": "KAB-Kr",
+      "nameEn": "KAB-Kr",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/optical_guided_bomb.png"
+    },
+    "su_r_74m": {
+      "name": "R-74M",
+      "nameEn": "R-74M"
+    },
+    "su_r_74m2": {
+      "name": "R-74M2",
+      "nameEn": "R-74M2"
+    },
+    "su_r_77_1": {
+      "name": "R-77-1",
+      "nameEn": "R-77-1",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_f_midrange_missile.png"
+    },
+    "t_220": {
+      "name": "T220",
+      "nameEn": "T220",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/thermal_sight.png"
+    },
+    "tank_bulldozer_blade": {
+      "name": "推​土​铲",
+      "nameEn": "Dozer Blade",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/dozer_blade.png"
+    },
+    "tank_engine_smoke_screen_system": {
+      "name": "引​擎​烟​雾​系​统",
+      "nameEn": "ESS",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/engine_smoke_screen_system.png"
+    },
+    "tank_medical_kit": {
+      "name": "补​充​乘​员",
+      "nameEn": "Crew Replenishment",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_reinforcement_us.png"
+    },
+    "tank_new_gun": {
+      "name": "校​准​主​炮",
+      "nameEn": "Adjustment of Fire",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_cannon.png"
+    },
+    "tank_rangefinder": {
+      "name": "测​距​仪",
+      "nameEn": "Rangefinder",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_rangefinder.png"
+    },
+    "tank_smoke_screen_system_mod": {
+      "name": "烟​雾​弹",
+      "nameEn": "Smoke grenade",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/smoke_screen.png"
+    },
+    "tank_support_ucav": {
+      "name": "侦​察​无​人​机",
+      "nameEn": "Scout UAV",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/scout_streak.png"
+    },
+    "tank_tool_kit": {
+      "name": "进​阶​维​修​套​件",
+      "nameEn": "Improved Parts",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_tool_kit.png"
+    },
+    "torpedoes_movement_mode": {
+      "name": "鱼​雷​模​式​调​节",
+      "nameEn": "Torpedo Mode",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/torpedo.png"
+    },
+    "tv_atgm": {
+      "name": "电​视​制​导​武​器",
+      "nameEn": "TV AGM",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/agm_heavy_missile.png"
+    },
+    "us_agm154c1_jsow": {
+      "name": "AGM-154C1",
+      "nameEn": "AGM-154C1"
+    },
+    "us_aim_120c": {
+      "name": "AIM-120C",
+      "nameEn": "AIM-120C",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png"
+    },
+    "us_aim_120d": {
+      "name": "AIM-120D",
+      "nameEn": "AIM-120D",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/air_to_air_type_b_midrange_missile.png"
+    },
+    "us_arm": {
+      "name": "反​辐​射​导​弹",
+      "nameEn": "ARM",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/anti_radiation_type_b_missile.png"
+    },
+    "us_gbu_53": {
+      "name": "GBU-53",
+      "nameEn": "GBU-53",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bomb_glide_little.png"
+    },
+    "us_gbu_laser": {
+      "name": "LGBU",
+      "nameEn": "LGBU",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/laser_guided_bomb.png"
+    },
+    "us_jdam": {
+      "name": "JDAM",
+      "nameEn": "JDAM",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bomb_jdam_01.png"
+    },
+    "us_ljdam": {
+      "name": "LJDAM",
+      "nameEn": "LJDAM",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bomb_jdam_01.png"
+    },
+    "102mm_usa_navy_mk16_special_common_ammo_pack": {
+      "name": "Mk 16 特种常规弹",
+      "nameEn": "4 inch SP common",
+      "localizationKey": "units_weaponry:102mm_sp_common_mk16",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/aphebc_tank.png"
+    },
+    "105mm_germany_skc32_navy_base_fuse_he_ammo_pack": {
+      "name": "SprGr. L/4.4 Bd.Z",
+      "nameEn": "10.5 cm Sprgr. L/4.4 Bd.Z",
+      "localizationKey": "units_weaponry:105mm_sprgr_l_44_bdz",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/he_frag_base_fuse_tank.png"
+    },
+    "120mm_DM53_APDS_FS_ammo_pack": {
+      "name": "DM53",
+      "nameEn": "DM53",
+      "localizationKey": "units_weaponry:120mm_dm53",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png"
+    },
+    "120mm_it_50cal_ansaldo_ap_ammo_pack": {
+      "name": "穿甲榴弹",
+      "nameEn": "120 mm APCBC Perforante",
+      "localizationKey": "units_weaponry:120mm_50_granata_perforante_ap",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png"
+    },
+    "120mm_it_50cal_ansaldo_he_df_ammo_pack": {
+      "name": "防空爆破榴弹",
+      "nameEn": "120 mm HE-TF Contro-aerea",
+      "localizationKey": "units_weaponry:120mm_45_granata_dirompente_contro_aerea_he",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/he_frag_dist_fuse_ship.png"
+    },
+    "127mm_usa_mk31_aavt_radio_fuse_ammo_pack": {
+      "name": "Mk 31 近炸防空弹",
+      "nameEn": "5 inch AAVT Mk.31",
+      "localizationKey": "units_weaponry:127mm_aa_mk31_mod1",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/he_frag_proxi_fuze_ship.png"
+    },
+    "127mm_usa_mk32_common_sap_ammo_pack": {
+      "name": "Mk 32 常规弹",
+      "nameEn": "5 inch Common Mk.32",
+      "localizationKey": "units_weaponry:127mm_mk32_common",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png"
+    },
+    "127mm_usa_mk46_special_common_sap_ammo_pack": {
+      "name": "Mk 46 特种常规弹",
+      "nameEn": "5 inch SP Common Mk.46",
+      "localizationKey": "units_weaponry:127mm_mk46_special_common",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png"
+    },
+    "152mm_us_tow_2a_ammo_pack": {
+      "name": "TOW-2A",
+      "nameEn": "TOW-2A",
+      "localizationKey": "units_weaponry:152mm_tow_2a",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png"
+    },
+    "20mm_it_breda_ap_ammo_pack": {
+      "name": "AP",
+      "nameEn": "20 mm AP",
+      "localizationKey": "units_weaponry:20mm_B",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png"
+    },
+    "20mm_it_breda_he_ammo_pack": {
+      "name": "HE",
+      "nameEn": "20 mm HE",
+      "localizationKey": "units_weaponry:20mm_Oerlikon_HE/name",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png"
+    },
+    "40mm_bofors_breda_l70_he_radio_fuse_ammo_pack": {
+      "name": "HE-VT",
+      "nameEn": "40 mm HE-VT",
+      "localizationKey": "units_weaponry:40mm_bofors_breda_l70_he_radio_fuse/name",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/ammo.png"
+    },
+    "76mm_ger_dm261_HE_radio_fuse_ammo_pack": {
+      "name": "DM261",
+      "nameEn": "76 mm DM-261",
+      "localizationKey": "units_weaponry:76mm_dm261",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/he_frag_proxi_fuze_ship.png"
+    },
+    "76mm_usa_AA_radio_fuze_ammo_pack": {
+      "name": "Mk 31 防空弹",
+      "nameEn": "76 mm AA Mk.31",
+      "localizationKey": "units_weaponry:76mm_mk31",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/he_frag_proxi_fuze_ship.png"
+    },
+    "76mm_usa_navy_AP_ammo_pack": {
+      "name": "Mk 29 穿甲弹",
+      "nameEn": "76 mm AP Mk.29",
+      "localizationKey": "units_weaponry:76mm_mk29",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/apcbc_tank.png"
+    },
+    "88mm_spgr_br_lh31_navy_hei_ammo_pack": {
+      "name": "SprGr. L/4.5 Br. Lh 31",
+      "nameEn": "8.8 cm Spgr. L/4.5 Br. Lh 31",
+      "localizationKey": "units_weaponry:88mm_spgr_br_lh31",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/tank_ammo.png"
+    },
+    "GSh_301_belt_pack": {
+      "name": "30 毫米前射武器弹链",
+      "nameEn": "Offensive 30 mm belts",
+      "localizationKey": "units_modifications:modification/_belt_pack",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/ammo.png"
+    },
+    "GSh_301_new_gun": {
+      "name": "30 毫米前射机炮翻新",
+      "nameEn": "New 30 mm cannons",
+      "localizationKey": "units_modifications:modification/_new_gun/cannon",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png"
+    },
+    "bmg30_belt_pack": {
+      "name": "7.62 毫米前射武器弹链",
+      "nameEn": "Offensive 7.62 mm belts",
+      "localizationKey": "units_modifications:modification/_belt_pack",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/ammo.png"
+    },
+    "bmg30_new_gun": {
+      "name": "7.62 毫米前射机枪翻新",
+      "nameEn": "New 7.62 mm MGs",
+      "localizationKey": "units_modifications:modification/_new_gun",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png"
+    },
+    "bmg50_belt_pack": {
+      "name": "12.7 毫米前射武器弹链",
+      "nameEn": "Offensive 12.7 mm belts",
+      "localizationKey": "units_modifications:modification/_belt_pack",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/ammo.png"
+    },
+    "bmg50_new_gun": {
+      "name": "12.7 毫米前射机枪翻新",
+      "nameEn": "New 12.7 mm MGs",
+      "localizationKey": "units_modifications:modification/_new_gun",
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/weapon.png"
+    }
+  }
+}

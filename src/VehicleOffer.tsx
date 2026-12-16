@@ -7,6 +7,7 @@ import { useStoreCatalog, type GalleryImage } from "./store-catalog";
 import { STATIC_ASSET_BASE } from "./static-asset-url";
 import { PackPriceDetails } from "./PackPrice";
 import { MarketPriceDetails } from "./MarketPrice";
+import { goldenEagleQuote } from "./vehicle-golden-eagles";
 import "./vehicle-store-images.css";
 
 function Gallery({ images, label }: { images: GalleryImage[]; label: string }) {
@@ -115,6 +116,7 @@ function Gallery({ images, label }: { images: GalleryImage[]; label: string }) {
 }
 export function VehicleOffer({ unit }: { unit: Vehicle }) {
  useLocale();
+  const geQuote = goldenEagleQuote(unit);
   const catalog = useStoreCatalog(true);
   const entry = catalog?.vehicles[unit.id];
   const pack = unit.kind === "pack";
@@ -139,21 +141,36 @@ export function VehicleOffer({ unit }: { unit: Vehicle }) {
             <span>
               {unit.gePrice?.priceBasis === "derived_from_explicit_discount"
                 ? t("金鹰常规参考价")
-                : t("金鹰原价")}
+                : geQuote.sale
+                  ? t("当前金鹰活动价")
+                  : t("金鹰原价")}
             </span>
             <strong>
-              {unit.price === null ? t("暂无报价") : `${unit.price.toLocaleString("zh-CN")} GE`}
+              {geQuote.amount === null
+                ? t("暂无报价")
+                : `${geQuote.amount.toLocaleString("zh-CN")} GE`}
             </strong>
           </div>
         )}
         {unit.acquisition?.reason && <p>{unit.acquisition.reason}</p>}
         {unit.gePrice && (
           <p className="wt-vehicle-facts-source">
-            <a href={unit.gePrice.source} target="_blank" rel="noreferrer">{t("历史活动价")}{unit.gePrice.historicalSaleGe.toLocaleString("zh-CN")}{t("GE · 优惠")}{" "}
+            <a href={unit.gePrice.source} target="_blank" rel="noreferrer">
+              {geQuote.sale ? t("当前活动价") : t("历史活动价")}{" "}
+              {unit.gePrice.historicalSaleGe.toLocaleString("zh-CN")} {t("GE · 优惠")}{" "}
               {unit.gePrice.promotionPercent}%
             </a>
             {unit.gePrice.priceBasis === "derived_from_explicit_discount" &&
               t("；常规参考价依据同一官方公告的活动价与明确折扣推算，不是官方直接标价。")}
+          </p>
+        )}
+        {unit.gePrice?.saleEndsAt && (
+          <p className="wt-vehicle-facts-source">
+            常规价 {unit.gePrice.regularGe.toLocaleString("zh-CN")} GE · 活动截止{" "}
+            {new Date(unit.gePrice.saleEndsAt).toLocaleString("zh-CN", {
+              timeZone: "Asia/Shanghai",
+            })}
+            （北京时间）· 核对 {unit.gePrice.checkedAt.slice(0, 10)}
           </p>
         )}
         {unit.acquisition?.availabilityLabel && (

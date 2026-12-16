@@ -199,6 +199,34 @@ export interface GroundFireArcs {
   variants: { modificationId: string; sourcePointer: string; weapons: GroundFireArcWeapon[] }[];
 }
 export interface Vehicle {
+  release?: {
+    status: "released" | "preview";
+    date: string | null;
+    recentDays: number;
+    announcement?: string;
+    silverCost?: number | null;
+  };
+  datamineParameters?: {
+    commit: string;
+    version: string;
+    checkedAt: string;
+    sources: { path: string; url: string; bytes: number; sha256: string; checkedAt: string }[];
+    values: {
+      label: string;
+      value: number | boolean;
+      unit: string;
+      pointer: string;
+      sourceIndex: number;
+    }[];
+  };
+  datamineAircraft?: {
+    commit: string;
+    version: string;
+    checkedAt: string;
+    source: { url: string; sha256: string; bytes: number };
+    parameters: { key: string; label: string; value: number; unit: string; pointer: string }[];
+    hardpoints: { index: number; label: string | number | null; options: string[] }[];
+  };
   datamineRewards?: import("./datamine-reward-values.mjs").DatamineRewards;
   groundFireArcs?: GroundFireArcs;
   datamineConfig?: {
@@ -249,6 +277,8 @@ export interface Vehicle {
     availabilityReason?: string;
   };
   gePrice?: {
+    saleStartsAt?: string;
+    saleEndsAt?: string;
     regularGe: number;
     historicalSaleGe: number;
     promotionPercent: number;

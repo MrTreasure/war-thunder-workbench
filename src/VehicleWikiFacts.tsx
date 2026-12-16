@@ -6,6 +6,7 @@ import { rpText } from "./TreeCanvas";
 import { ResearchPoints } from "./ResearchPoints";
 import { compactResearchPoints } from "./research-number-format";
 import "./vehicle-wiki-facts.css";
+import { goldenEagleQuote } from "./vehicle-golden-eagles";
 
 const modeLabels = { ab: t("街机 AB"), rb: t("历史 RB"), sb: t("全真 SB") };
 const percent = (value: number | undefined) =>
@@ -27,12 +28,33 @@ function Reward({ value, mode }: { value: RewardPercent | undefined; mode: "ab" 
 }
 export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
  useLocale();
+  const geQuote = goldenEagleQuote(unit);
   const details = unit.wikiDetails,
     rewards = details?.rewards;
   const datamine = unit.datamineRewards;
   const purchase = details?.purchase;
   return (
     <div className="wt-vehicle-wiki">
+      {unit.datamineAircraft && unit.datamineAircraft.parameters.length > 0 && (
+        <section aria-labelledby="wt-datamine-aircraft-title">
+          <h3 id="wt-datamine-aircraft-title">挂载配置参数</h3>
+          {unit.datamineAircraft.parameters.map((parameter) => (
+            <div className="wt-vehicle-price-line" key={parameter.key}>
+              <span>{parameter.label}</span>
+              <strong>
+                {parameter.value.toLocaleString("zh-CN")} {parameter.unit}
+              </strong>
+            </div>
+          ))}
+          <small className="wt-vehicle-facts-source">
+            <a href={unit.datamineAircraft.source.url} target="_blank" rel="noreferrer">
+              客户端配置 · {unit.datamineAircraft.version}
+            </a>
+            {" · "}
+            {unit.datamineAircraft.checkedAt.slice(0, 10)}
+          </small>
+        </section>
+      )}
       {unit.kind !== "gold" && unit.kind !== "pack" && (
         <section aria-labelledby="wt-vehicle-purchase-title">
           <h3 id="wt-vehicle-purchase-title">{t("获取与价格")}</h3>
@@ -50,7 +72,9 @@ export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
           )}
           {unit.gePrice && (
             <p className="wt-vehicle-facts-source">
-              <a href={unit.gePrice.source} target="_blank" rel="noreferrer">{t("历史活动价")}{unit.gePrice.historicalSaleGe.toLocaleString("zh-CN")}{t("GE · 优惠")}{" "}
+              <a href={unit.gePrice.source} target="_blank" rel="noreferrer">
+                {geQuote.sale ? t("当前活动价") : t("历史活动价")}{" "}
+                {unit.gePrice.historicalSaleGe.toLocaleString("zh-CN")} {t("GE · 优惠")}{" "}
                 {unit.gePrice.promotionPercent}%
               </a>
               {unit.gePrice.priceBasis === "derived_from_explicit_discount" &&

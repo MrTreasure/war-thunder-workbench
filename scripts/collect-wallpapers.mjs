@@ -338,7 +338,6 @@ if (apply) {
         backgrounds: previous.backgrounds.map(
           (old) => result.backgrounds.find((item) => item.source === old.source) || old,
         ),
-        wallpapers: result.backgrounds,
       },
       null,
       2,

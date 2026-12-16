@@ -4827,5 +4827,18 @@
   "，新载具": ", new",
   "，解包预览": ", datamine preview",
   " · 新载具": " · new",
-  " · 解包预览，参数可能调整": " · datamine preview; stats may change"
+  " · 解包预览，参数可能调整": " · datamine preview; stats may change",
+  "候选购车费": "Estimated cost",
+  "银狮购车费": "Purchase cost",
+  "活动价": "Sale",
+  "当前金鹰活动价": "Sale price (GE)",
+  "客户端配置参数": "Client data",
+  "客户端配置": "Client data",
+  "解包目录状态": "Release status",
+  "已实装 · 客户端配置资料": "Released · Client data",
+  "有": "Yes",
+  "无": "No",
+  "解包版本": "Client version",
+  "核对": "Checked",
+  "配置原值，不代表街机／历史模式的初始、完全体或成员组加成后性能。未验证的极速、爬升与盘旋数据保持未知。": "Client values only. Mode, upgrades and crew bonuses may change actual performance."
 }

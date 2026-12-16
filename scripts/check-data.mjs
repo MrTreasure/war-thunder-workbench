@@ -1,4 +1,7 @@
 import { normalizeDisplayNames } from "./localization-display-names.mjs";
+import { projectUnit } from "./catalog-optimization.mjs";
+import { inspectDossiers } from "./dossier-coverage.mjs";
+import { writeFile as writeCoverage } from "node:fs/promises";
 import { encodeCsv, countryBody } from "../src/country-csv.mjs";
 import "./check-tree-row-layout.mjs";
 import { validateTreeRows } from "./tree-row-layout.mjs";
@@ -20,6 +23,8 @@ const gameUpdate = await read("data/game-update-eagles-shadow.json");
 const manifest = await read("src/generated/manifest.json");
 const catalog = await read("data/generated/catalog.json"),
   mods = await read("data/modifications.json");
+const dossiers = {};
+const releaseRegistry = await read("data/datamine-vehicle-preview.json");
 const sourceTrees = await read("data/trees.json");
 for (const { category, country, rank, folder, vehicles } of (
   await read("data/tree-placement-overrides.json")
@@ -669,6 +674,12 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
   assert.equal(createHash("sha256").update(module).digest("hex"), entry.transportSha256);
   assert.equal(payload.schemaVersion, 2);
   assert.equal(payload.country, country);
+  assert.deepEqual(payload.datamine, entry.datamine);
+  assert.deepEqual(payload.rewardSources, (await read("data/datamine-rewards.json")).sources);
+  assert.deepEqual(
+    await readFile(resolve(root, "data/generated/countries", entry.key + ".js"), "utf8"),
+    module,
+  );
   assert.equal(payload.checkedAt, catalog.checkedAt);
   assert.deepEqual(payload.lineupCodes, codebook.countries[country]);
   assert.equal(
@@ -682,15 +693,96 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
   }
   assert.deepEqual(Object.keys(payload.trees).sort(), Object.keys(catalog.categories).sort());
   const unitIds = new Set();
+  const releasedParts = new Set();
+  if (releaseRegistry.dossierSchema === 1) {
+    Object.assign(dossiers, inspectDossiers(payload, releaseRegistry));
+    for (const { unit } of payload.previewVehicles)
+      if (payload.modifications[unit.id]) releasedParts.add(unit.id);
+  }
   for (const category of Object.keys(catalog.categories)) {
-    const expected = catalog.trees[category][country];
-    assert.deepEqual(payload.trees[category], expected);
+    const expected = structuredClone(catalog.trees[category][country]);
+    for (const rank of expected?.ranks ?? [])
+      for (const node of [...rank.research, ...rank.special])
+        for (const unit of node.members)
+          projectUnit(unit, !!payload.modifications[unit.id]?.items.length);
+    const promoted =
+      payload.trees[category]?.ranks
+        .flatMap((rank) => [...rank.research, ...rank.special].flatMap((node) => node.members))
+        .filter((unit) => unit.release?.status === "released") ?? [];
+    if (!promoted.length) assert.deepEqual(payload.trees[category], expected);
+    else {
+      const { withDatamineVehicles } = await import("../src/datamine-vehicle-preview.ts");
+      const entries = promoted.map((unit) => {
+        const entry = releaseRegistry.vehicles.find(
+          (row) =>
+            row.unit.id === unit.id &&
+            row.country === country &&
+            row.category === category &&
+            !row.removedFromGame,
+        );
+        assert(
+          entry &&
+            releaseRegistry.confirmations.vehicles.some(
+              (row) => row.id === unit.id && row.country === country && row.category === category,
+            ),
+        );
+        assert(!payload.previewVehicles.some((row) => row.unit.id === unit.id));
+        assert.equal(
+          unit.release.announcement,
+          releaseRegistry.confirmations.vehicles.find((v) => v.id === unit.id).announcement ??
+            releaseRegistry.confirmations.source.url,
+        );
+        assert.deepEqual(unit.br, entry.unit.br);
+        assert.equal(unit.rp, entry.unit.rp);
+        assert.deepEqual(unit.datamineParameters, entry.unit.datamineParameters);
+        if (releaseRegistry.dossierSchema === 1) {
+          const parts = payload.modifications[unit.id];
+          if (parts) {
+            releasedParts.add(unit.id);
+            assert.equal(parts.unitId, unit.id);
+            assert.equal(parts.totalRp, null);
+            assert.equal(new Set(parts.items.map((i) => i.id)).size, parts.items.length);
+            for (const item of parts.items) {
+              const original = entry.unit.datamineConfig.fields.modifications.value[item.id];
+              assert.equal(item.tier, original.tier);
+              assert.equal(item.rp, original.reqExp);
+            }
+          }
+          const d = unit.wikiDetails?.loadouts;
+          if (d) {
+            assert.equal(d.htmlSha256, unit.datamineAircraft.source.sha256);
+            const ids = new Set(d.hardpoints.map((h) => h.id));
+            assert.equal(ids.size, d.hardpoints.length);
+            for (const row of d.compatibility) {
+              assert(row.name && row.imageUrl?.startsWith("https://"));
+              assert(row.stations.length && row.stations.every((st) => ids.has(st.hardpointId)));
+            }
+          }
+        }
+        return { ...entry, unit };
+      });
+      const rebuilt = withDatamineVehicles(
+        expected,
+        releaseRegistry.vehicles
+          .filter((row) => entries.some((e) => e.unit.id === row.unit.id))
+          .map((row) => entries.find((e) => e.unit.id === row.unit.id)),
+        category,
+      );
+      for (const rank of rebuilt.ranks)
+        for (const node of [...rank.research, ...rank.special])
+          for (const unit of node.members)
+            if (unit.release?.status === "released") delete unit.dataminePreview;
+      assert.deepEqual(payload.trees[category], rebuilt);
+    }
     if (!expected) continue;
     for (const rank of expected.ranks)
       for (const node of [...rank.research, ...rank.special])
         for (const unit of node.members) unitIds.add(unit.id);
   }
-  assert.deepEqual(Object.keys(payload.modifications).sort(), [...unitIds].sort());
+  assert.deepEqual(
+    Object.keys(payload.modifications).sort(),
+    [...unitIds, ...releasedParts].sort(),
+  );
   const registered = new Set(Object.values(payload.lineupCodes));
   for (const id of unitIds)
     assert(
@@ -700,6 +792,7 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
   for (const id of registered)
     if (ids.has(id)) assert(unitIds.has(id), `Wrong country in lineup registry: ${country}/${id}`);
   for (const [id, row] of Object.entries(payload.modifications)) {
+    if (releasedParts.has(id)) continue;
     const original = mods[id];
     const { items, presentation, ...metadata } = row;
     const layout = modificationPresentation.layouts[id];
@@ -767,4 +860,9 @@ console.log(
     completeItemCosts: completeItems,
     unavailableTotals: ids.size - withTotal,
   }),
+);
+
+await writeCoverage(
+  resolve(root, "data/generated/dossier-coverage.json"),
+  JSON.stringify(dossiers) + "\n",
 );
