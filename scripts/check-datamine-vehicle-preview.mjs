@@ -13,10 +13,18 @@ const storeOffers = await read("store-vehicle-offers.json");
 const storePrices = await read("store-prices.json");
 const vehicleDetails = await read("vehicle-details.json");
 const rewards = await read("datamine-rewards.json");
+const shipped = new Map();
 for (const country of Object.keys(catalog.countries)) {
   const payload = await read(`generated/countries/country-${country}.json`);
+  for (const tree of Object.values(payload.trees))
+    for (const rank of tree?.ranks ?? [])
+      for (const node of [...rank.research, ...rank.special])
+        for (const unit of node.members) shipped.set(unit.id, unit);
   const expected = preview.vehicles.filter(
-    (entry) => entry.country === country && !entry.removedFromGame,
+    (entry) =>
+      entry.country === country &&
+      !entry.removedFromGame &&
+      !confirmations.vehicles.some((v) => v.id === entry.unit.id),
   );
   assert.deepEqual(
     payload.previewVehicles.map((row) => row.unit.id),
@@ -29,8 +37,17 @@ for (const country of Object.keys(catalog.countries)) {
     const arcs = vehicleDetails.vehicles[entry.unit.id]?.groundFireArcs;
     if (arcs) enriched.unit.groundFireArcs = arcs;
     assert.deepEqual(actual.unit.groundFireArcs, enriched.unit.groundFireArcs);
-    const { datamineRewards, ...baseUnit } = actual.unit;
-    const reward = rewards.vehicles[entry.unit.id];
+    const { datamineRewards, release, ...baseUnit } = actual.unit;
+    assert.equal(release.status, "preview");
+    assert.equal(vehicleRelease(actual.unit).preview, true);
+    shipped.set(actual.unit.id, actual.unit);
+    const reward = rewards.vehicles[entry.unit.id] ?? {
+      sourceId: null,
+      rp: null,
+      sl: null,
+      status: "not_collected",
+    };
+    assert.equal(datamineRewards.status, reward.status);
     assert.equal(datamineRewards.commit, rewards.commit);
     assert.equal(datamineRewards.sourceId, reward.sourceId);
     assert.deepEqual(datamineRewards.rp, reward.rp);
@@ -65,7 +82,13 @@ for (const { country, category, unit } of preview.vehicles) {
   assert(Object.hasOwn(catalog.categories, category));
   let proof = unit.provenance;
   if (!proof) {
-    const normalization = preview.datamineNormalization.latest;
+    const normalization = [
+      preview.datamineNormalization.latest,
+      ...Object.entries(preview.datamineNormalization.fields)
+        .filter(([key]) => key.startsWith(unit.id + "/"))
+        .map(([, value]) => value),
+    ].find((row) => row.commit === unit.datamineConfig.commit);
+    assert(normalization, unit.id);
     assert.equal(unit.datamineConfig.commit, normalization.commit);
     assert.equal(unit.datamineConfig.version, normalization.version);
     const source = normalization.sourceEvidence["char.vromfs.bin_u/config/wpcost.blkx"];
@@ -130,14 +153,26 @@ for (const [category, countries] of Object.entries(catalog.trees)) {
     );
   }
 }
+// The same ID can graduate without a new application build.
+const candidate = {
+  id: "future-release",
+  release: { status: "preview", date: "2026-12-16 00:00:00", recentDays: 7 },
+};
+const day = Date.parse("2026-12-16T00:00:00Z");
+assert.equal(vehicleRelease(candidate, day).preview, true);
+candidate.release.status = "released";
+assert.equal(vehicleRelease(candidate, day).preview, false);
+assert.equal(vehicleRelease(candidate, day).isNew, true);
+assert.equal(vehicleRelease(candidate, day + 7 * 86400000).isNew, false);
 const j35 = preview.vehicles.find((r) => r.unit.id === "j_35");
 assert.equal(j35.country, "china");
 assert.equal(j35.unit.rank, "IX");
 assert.equal(j35.unit.rp, 410000);
 assert.equal(preview.vehicles.filter((r) => r.unit.id.startsWith("f_35")).length, 8);
-assert.equal(vehicleRelease("j_35", Date.parse("2026-12-05T00:00:00Z")).isNew, false);
+assert.equal(vehicleRelease(shipped.get("j_35"), Date.parse("2026-12-05T00:00:00Z")).isNew, false);
 for (const confirmed of confirmations.vehicles) {
-  const status = vehicleRelease(confirmed.id, Date.parse("2026-12-16T12:00:00Z"));
+  const status = vehicleRelease(shipped.get(confirmed.id), Date.parse("2026-12-16T12:00:00Z"));
+  assert.equal(shipped.get(confirmed.id).release.status, "released");
   assert.equal(status.preview, false, confirmed.id);
   assert.equal(status.isNew, true, confirmed.id);
   const entry = preview.vehicles.find((row) => row.unit.id === confirmed.id);
@@ -152,11 +187,15 @@ for (const confirmed of confirmations.vehicles) {
     assert(!parameter.pointer.includes("Passport"));
   }
 }
-assert.equal(vehicleRelease("us_himag").preview, true, "Unannounced prototypes stay previews");
+assert.equal(
+  vehicleRelease(shipped.get("us_himag")).preview,
+  true,
+  "Unannounced prototypes stay previews",
+);
 const expires = Date.parse(releases.vehicles.j_35.replace(" ", "T") + "Z") + 28 * 86400000;
-assert.equal(vehicleRelease("j_35", expires - 1).isNew, true);
-assert.equal(vehicleRelease("j_35", expires).isNew, false);
-assert.equal(vehicleRelease("unknown", Date.now()).isNew, false);
+assert.equal(vehicleRelease(shipped.get("j_35"), expires - 1).isNew, true);
+assert.equal(vehicleRelease(shipped.get("j_35"), expires).isNew, false);
+assert.equal(vehicleRelease({ id: "unknown" }, Date.now()).isNew, false);
 const china = await read("generated/countries/country-china.json");
 const prototype = china.trees.aviation.ranks
   .flatMap((rank) => [...rank.research, ...rank.special])

@@ -1,6 +1,6 @@
 # 新版本实装状态与参数
 
-实装确认独立保存于 `data/vehicle-release-confirmations.json`：每条关联游戏 ID、国家、军种及官方公告中的名称，公告记录真实读取时间、字节数和 SHA-256。配置候选日期、科技树可见性和版本号不能单独证明已经实装。`vehicleRelease` 优先使用官方实装确认，已确认载具使用原版金色新品条纹；未确认条目继续使用预览标识。新品有效期仍读取同版 `unittags.releaseDate` 和 `recentDays`。
+实装确认独立保存于 `data/vehicle-release-confirmations.json`：每条关联游戏 ID、国家、军种及官方公告中的名称，公告记录真实读取时间、字节数和 SHA-256。发布时，审核通过的条目随国家资料包进入正式科技树，未确认条目留在 previewVehicles。卡片、分组和详情使用资料包的 release.status、date、recentDays，旧包依据是否来自预览目录判断。配置候选日期、科技树可见性和版本号不能单独证明已经实装。`vehicleRelease` 优先使用官方实装确认，已确认载具使用原版金色新品条纹；未确认条目继续使用预览标识。新品有效期仍读取同版 `unittags.releaseDate` 和 `recentDays`。
 
 2026-12-16 的“幽灵35”官方公告确认38款新增载具：7款地面载具、17款飞机及14款舰艇／潜艇。载具参数固定解包提交 `e8095d192105e324aa3a89bfed62359e76f01316`（2.63.0.9），原始出处为社区保存的客户端配置，不是官方API。
 

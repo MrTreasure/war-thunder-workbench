@@ -134,6 +134,7 @@ async function load(resource: string) {
   try {
     // No account/device headers: these read models are identical for every visitor.
     const response = await fetch(`${base}/public-data/manifest/${resource}`, {
+      cache: "no-cache",
       credentials: "omit",
       signal,
     });

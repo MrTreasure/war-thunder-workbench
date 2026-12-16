@@ -21,6 +21,8 @@ import { goldenEagleQuote } from "./vehicle-golden-eagles";
 
 /** A display adapter accepts only known facts; no country data is fetched by a tile. */
 export type VehicleTileUnit = Pick<Vehicle, "id" | "name"> & {
+  release?: Vehicle["release"];
+  dataminePreview?: Vehicle["dataminePreview"];
   nameEn?: string;
   nameRu?: string | null;
   nameJa?: string | null;
@@ -116,7 +118,7 @@ export function VehicleTile({
     showResearchProgress && gaijinProfile
       ? gaijinProfile.current.some((row) => row.id === unit.id)
       : undefined;
-  const release = vehicleRelease(unit.id);
+  const release = vehicleRelease(facts.get(unit.id) ?? unit);
   const showNew = !release.preview && (newVehicle ?? release.isNew);
   const premium =
     unit.premium || unit.kind === "gold" || unit.kind === "pack" || unit.kind === "premium";
@@ -316,7 +318,7 @@ export function VehicleTile({
               </>
             ) : unit.kind === "gold" ? (
               <>
-                {unit.price == null && unit.ge == null ? "—" : format((unit.price ?? unit.ge)!)}
+                {geQuote.amount == null ? "—" : format(geQuote.amount)}
                 <img
                   className="wt-game-currency is-ge"
                   src={cardTheme.icons.ge}

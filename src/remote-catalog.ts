@@ -65,7 +65,10 @@ export async function readCatalogAsset(
   }
   throw new Error("资料资源暂时无法读取，已保留上次数据。");
 }
-export async function readRemoteCatalog(signal?: AbortSignal): Promise<DataManifest | null> {
+export async function readRemoteCatalog(
+  signal?: AbortSignal,
+  refresh = false,
+): Promise<DataManifest | null> {
   let pointer: Pointer | null;
   if (previewCatalog) {
     const response = await fetch(new URL("preview-catalog/pointer.js", document.baseURI), {
@@ -78,7 +81,7 @@ export async function readRemoteCatalog(signal?: AbortSignal): Promise<DataManif
     if (encoder.encode(text).byteLength > 65536) throw new Error("预览资料索引过大。");
     pointer = parseDataTransport(text) as Pointer;
   } else {
-    pointer = await readPublicResource<Pointer>(hosting.resource, signal);
+    pointer = await readPublicResource<Pointer>(hosting.resource, signal, refresh);
   }
   if (!pointer?.available) return null;
   if (

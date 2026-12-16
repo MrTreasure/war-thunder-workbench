@@ -199,6 +199,13 @@ export interface GroundFireArcs {
   variants: { modificationId: string; sourcePointer: string; weapons: GroundFireArcWeapon[] }[];
 }
 export interface Vehicle {
+  release?: {
+    status: "released" | "preview";
+    date: string | null;
+    recentDays: number;
+    announcement?: string;
+    silverCost?: number | null;
+  };
   datamineParameters?: {
     commit: string;
     version: string;

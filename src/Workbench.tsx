@@ -188,11 +188,15 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
     const refresh = () => {
       if (!document.hidden) void vehicleStore.revalidate(country);
     };
+    const timer = window.setInterval(refresh, 60_000);
+    window.addEventListener("online", refresh);
     window.addEventListener("focus", refresh);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       active = false;
       unsubscribe();
+      window.clearInterval(timer);
+      window.removeEventListener("online", refresh);
       window.removeEventListener("focus", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };

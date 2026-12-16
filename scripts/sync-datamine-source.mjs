@@ -171,7 +171,7 @@ async function inspectRepository(repositoryPath, commandOptions) {
 export async function probeMirror(mirror) {
   const remoteUrl = mirrorRepositoryUrl(mirror);
   const output = await gitText(["ls-remote", "--exit-code", remoteUrl, "refs/heads/master"], {
-    timeout: 30000,
+    timeout: 90000,
   });
   assert(
     /^[a-f0-9]{40}\s+refs\/heads\/master$/.test(output),
@@ -223,7 +223,7 @@ export async function sync(options, dependencies = {}) {
     const remoteMaster = async () => {
       const result = await gitText(["ls-remote", "--exit-code", remoteUrl, "refs/heads/master"], {
         ...commandOptions,
-        timeout: 30000,
+        timeout: 90000,
       });
       assert(
         /^[a-f0-9]{40}\s+refs\/heads\/master$/.test(result),

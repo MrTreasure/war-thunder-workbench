@@ -62,6 +62,8 @@ export function VehicleDetails({
 }) {
   const workspace = useAccountWorkspace();
   const owned = workspace?.ownedVehicleIds.has(unit.id) || false;
+  const release = vehicleRelease(unit);
+  const silverCost = unit.release?.silverCost ?? unit.dataminePreview?.silverCost;
   const performance = unit.wikiDetails?.performance;
   const checkedDate = (value: string | undefined) =>
     value && Number.isFinite(Date.parse(value)) ? value.slice(0, 10) : "时间未知";
@@ -128,21 +130,21 @@ export function VehicleDetails({
         </button>
         <div className="wt-detail-overview">
           <dl className="wt-detail-meta">
-            {unit.dataminePreview && (
+            {(unit.dataminePreview || unit.release?.status === "released") && (
               <div>
                 <dt>解包目录状态</dt>
                 <dd>
-                  {!vehicleRelease(unit.id).preview
+                  {!release.preview
                     ? "已实装 · 客户端配置资料"
                     : unit.packPrice?.availability === "preorder"
                       ? "商城已开放预购，载具待后续更新"
-                      : unit.dataminePreview.hiddenInGame
+                      : unit.dataminePreview?.hiddenInGame
                         ? "游戏内隐藏条目"
                         : "候选条目，未确认实装"}
-                  {unit.kind !== "pack" && unit.dataminePreview.silverCost != null && (
+                  {unit.kind !== "pack" && silverCost != null && (
                     <small>
-                      {vehicleRelease(unit.id).preview ? "候选购车费" : "银狮购车费"}：
-                      {unit.dataminePreview.silverCost.toLocaleString("zh-CN")} 银狮
+                      {release.preview ? "候选购车费" : "银狮购车费"}：
+                      {silverCost.toLocaleString("zh-CN")} 银狮
                     </small>
                   )}
                 </dd>
@@ -164,8 +166,8 @@ export function VehicleDetails({
                     {unit.provenance.version} 游戏配置
                   </a>
                   <small>
-                    {vehicleRelease(unit.id).preview
-                      ? `解包预览 · 未确认实装；候选日期 ${vehicleRelease(unit.id).date?.slice(0, 10) || "未知"}，参数与日期可能调整。`
+                    {release.preview
+                      ? `解包预览 · 未确认实装；候选日期 ${release.date?.slice(0, 10) || "未知"}，参数与日期可能调整。`
                       : "完整性能与挂点资料仍待核对"}
                   </small>
                 </dd>

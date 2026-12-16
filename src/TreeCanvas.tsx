@@ -262,7 +262,7 @@ export function TreeCanvas({
               <VehicleTile
                 showResearchProgress
                 unit={node.members[0]}
-                newVehicle={node.members.some((unit) => vehicleRelease(unit.id).isNew)}
+                newVehicle={node.members.some((unit) => vehicleRelease(unit).isNew)}
                 owned={ownedVehicleIds?.has(node.members[0].id)}
                 {...{ catalog, mode }}
                 selected={node.members[0].id === selected}
