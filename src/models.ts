@@ -199,6 +199,14 @@ export interface GroundFireArcs {
   variants: { modificationId: string; sourcePointer: string; weapons: GroundFireArcWeapon[] }[];
 }
 export interface Vehicle {
+  datamineAircraft?: {
+    commit: string;
+    version: string;
+    checkedAt: string;
+    source: { url: string; sha256: string; bytes: number };
+    parameters: { key: string; label: string; value: number; unit: string; pointer: string }[];
+    hardpoints: { index: number; label: string | number | null; options: string[] }[];
+  };
   datamineRewards?: import("./datamine-reward-values.mjs").DatamineRewards;
   groundFireArcs?: GroundFireArcs;
   datamineConfig?: {

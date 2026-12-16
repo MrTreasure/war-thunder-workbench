@@ -13,6 +13,7 @@ export function VehicleLoadouts({ unit }: { unit: Vehicle }) {
   const facts = useVehicleFacts();
   const country = facts.get(unit.id)?.country || "";
   const data = unit.wikiDetails?.loadouts;
+  const native = unit.datamineAircraft;
   return (
     <section className="wt-loadouts" aria-label="飞机挂载资料">
       <div className="wt-dossier-section-heading">
@@ -28,7 +29,43 @@ export function VehicleLoadouts({ unit }: { unit: Vehicle }) {
           </span>
         )}
       </div>
-      {data?.status !== "available" ? (
+      {data?.status !== "available" && native ? (
+        <>
+          <p className="wt-dossier-empty">
+            客户端列出的可用武器配置。槽位 ID
+            沿用来源标识；组合限制及解锁条件尚未核对，不用于模拟挂载。
+          </p>
+          <dl className="wt-loadout-limits">
+            {native.parameters.map((parameter) => (
+              <div key={parameter.key}>
+                <dt>{parameter.label}</dt>
+                <dd>
+                  {amount(parameter.value)} {parameter.unit}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {native.hardpoints.map((point) => (
+            <details key={point.index}>
+              <summary>
+                {point.label == null ? `槽位 ID ${point.index}` : point.label} ·{" "}
+                {point.options.length} 项配置
+              </summary>
+              <ul>
+                {point.options.map((name, index) => (
+                  <li key={`${index}:${name}`}>{name}</li>
+                ))}
+              </ul>
+            </details>
+          ))}
+          <p className="wt-dossier-source">
+            <a href={native.source.url} target="_blank" rel="noreferrer">
+              客户端解包 {native.version}
+            </a>{" "}
+            · {native.checkedAt.slice(0, 10)}
+          </p>
+        </>
+      ) : data?.status !== "available" ? (
         <p className="wt-dossier-empty">
           {data?.status === "none"
             ? "Wiki 明确列出该机没有外挂选项。"

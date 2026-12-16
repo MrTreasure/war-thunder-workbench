@@ -29,6 +29,26 @@ export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
   const purchase = details?.purchase;
   return (
     <div className="wt-vehicle-wiki">
+      {unit.datamineAircraft && unit.datamineAircraft.parameters.length > 0 && (
+        <section aria-labelledby="wt-datamine-aircraft-title">
+          <h3 id="wt-datamine-aircraft-title">挂载配置参数</h3>
+          {unit.datamineAircraft.parameters.map((parameter) => (
+            <div className="wt-vehicle-price-line" key={parameter.key}>
+              <span>{parameter.label}</span>
+              <strong>
+                {parameter.value.toLocaleString("zh-CN")} {parameter.unit}
+              </strong>
+            </div>
+          ))}
+          <small className="wt-vehicle-facts-source">
+            <a href={unit.datamineAircraft.source.url} target="_blank" rel="noreferrer">
+              客户端配置 · {unit.datamineAircraft.version}
+            </a>
+            {" · "}
+            {unit.datamineAircraft.checkedAt.slice(0, 10)}
+          </small>
+        </section>
+      )}
       {unit.kind !== "gold" && unit.kind !== "pack" && (
         <section aria-labelledby="wt-vehicle-purchase-title">
           <h3 id="wt-vehicle-purchase-title">获取与价格</h3>
