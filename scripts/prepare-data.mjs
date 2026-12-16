@@ -1,3 +1,4 @@
+import { withDatamineVehicles } from "../src/datamine-vehicle-preview.ts";
 import { indexTree } from "../src/planner.ts";
 import { prepareAppearance } from "./prepare-appearance.mjs";
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
@@ -44,11 +45,22 @@ const vehicleDetails = await json("vehicle-details.json");
 const datamineRewards = await json("datamine-rewards.json");
 validateDatamineRewards(datamineRewards);
 const dataminePreview = await json("datamine-vehicle-preview.json");
+const confirmedRelease = dataminePreview.confirmations;
+const confirmedIds = new Set(confirmedRelease?.vehicles.map((v) => v.id));
+const releaseDates = await json("vehicle-releases.json");
+const parameterFacts = new Map(
+  dataminePreview.vehicles
+    .filter((entry) => !entry.removedFromGame && entry.unit.datamineParameters)
+    .map((entry) => [entry.unit.id, entry.unit.datamineParameters]),
+);
 function applyGroundFireArcs(unit) {
   const row = vehicleDetails.vehicles[unit.id]?.groundFireArcs;
   if (row) unit.groundFireArcs = row;
 }
 const storeOffers = await json("store-vehicle-offers.json");
+const goldenEagleOffers = confirmedRelease
+  ? await json("vehicle-golden-eagle-offers.json")
+  : { vehicles: {} };
 const localized = (value, proof) => {
   value.nameEn = value.name;
   value.nameZhCN = proof?.nameZhCN || null;
@@ -89,7 +101,7 @@ for (const [unitId, row] of Object.entries(modifications)) {
 }
 function applyPurchaseFacts(unit) {
   const offer = storeOffers.vehicles[unit.id];
-  const proof = offer || purchases[unit.id];
+  const proof = goldenEagleOffers.vehicles[unit.id] || offer || purchases[unit.id];
   if (offer) {
     unit.premium = offer.premium;
     unit.acquisition = {
@@ -107,6 +119,7 @@ function applyPurchaseFacts(unit) {
       unit.kind = "gold";
       unit.price = proof.gePrice.regularGe;
       unit.gePrice = proof.gePrice;
+      delete unit.packPrice;
     }
     unit.store = proof.store || null;
     unit.market = proof.market || null;
@@ -149,6 +162,7 @@ for (const [category, values] of Object.entries(catalog.trees))
     for (const rank of tree.ranks)
       for (const node of [...rank.research, ...rank.special])
         for (const unit of node.members) {
+          if (parameterFacts.has(unit.id)) unit.datamineParameters = parameterFacts.get(unit.id);
           attachDatamineRewards(unit, datamineRewards);
           if (category === "ground") applyGroundFireArcs(unit);
           localized(unit, localization.vehicles[unit.id]);
@@ -343,6 +357,50 @@ for (const country of Object.keys(catalog.countries)) {
                 : row;
           }
   }
+  const additions = dataminePreview.vehicles.filter(
+    (entry) => entry.country === country && !entry.removedFromGame,
+  );
+  if (confirmedRelease) {
+    for (const [category, tree] of Object.entries(nationTrees)) {
+      const released = additions.filter(
+        (entry) => entry.category === category && confirmedIds.has(entry.unit.id),
+      );
+      const merged = withDatamineVehicles(tree, released, category);
+      nationTrees[category] = merged;
+      const seen = new Set();
+      for (const rank of merged?.ranks ?? []) {
+        for (const node of [...rank.research, ...rank.special])
+          for (const unit of node.members) {
+            if (seen.has(unit.id)) throw Error("Duplicate vehicle: " + unit.id);
+            seen.add(unit.id);
+            if (confirmedIds.has(unit.id)) {
+              unit.release = {
+                status: "released",
+                date: releaseDates.vehicles[unit.id] ?? confirmedRelease.announcedAt + " 00:00:00",
+                recentDays: releaseDates.recentDays,
+                announcement: confirmedRelease.source.url,
+                silverCost: unit.dataminePreview?.silverCost ?? null,
+              };
+              delete unit.dataminePreview;
+              unit.provenance = {
+                ...unit.provenance,
+                announcement: confirmedRelease.source.url,
+                sourceLabel: "客户端配置",
+              };
+            }
+          }
+      }
+      for (const entry of released)
+        if (!seen.has(entry.unit.id)) throw Error("Missing announced vehicle: " + entry.unit.id);
+    }
+    for (const entry of additions)
+      if (!confirmedIds.has(entry.unit.id))
+        entry.unit.release = {
+          status: "preview",
+          date: entry.releaseDate ?? null,
+          recentDays: releaseDates.recentDays,
+        };
+  }
   const payload = {
     schemaVersion: 2,
     country,
@@ -355,9 +413,7 @@ for (const country of Object.keys(catalog.countries)) {
     trees: nationTrees,
     modifications: units,
     lineupCodes: lineupCodebook.countries[country],
-    previewVehicles: dataminePreview.vehicles.filter(
-      (entry) => entry.country === country && !entry.removedFromGame,
-    ),
+    previewVehicles: additions.filter((entry) => !confirmedIds.has(entry.unit.id)),
   };
   manifest.countries[country] = await emit(country, payload);
 }

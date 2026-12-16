@@ -19,6 +19,7 @@ const gameUpdate = await read("data/game-update-eagles-shadow.json");
 const manifest = await read("src/generated/manifest.json");
 const catalog = await read("data/generated/catalog.json"),
   mods = await read("data/modifications.json");
+const releaseRegistry = await read("data/datamine-vehicle-preview.json");
 const sourceTrees = await read("data/trees.json");
 for (const { category, country, rank, folder, vehicles } of (
   await read("data/tree-placement-overrides.json")
@@ -670,7 +671,47 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
   const unitIds = new Set();
   for (const category of Object.keys(catalog.categories)) {
     const expected = catalog.trees[category][country];
-    assert.deepEqual(payload.trees[category], expected);
+    const promoted =
+      payload.trees[category]?.ranks
+        .flatMap((rank) => [...rank.research, ...rank.special].flatMap((node) => node.members))
+        .filter((unit) => unit.release?.status === "released") ?? [];
+    if (!promoted.length) assert.deepEqual(payload.trees[category], expected);
+    else {
+      const { withDatamineVehicles } = await import("../src/datamine-vehicle-preview.ts");
+      const entries = promoted.map((unit) => {
+        const entry = releaseRegistry.vehicles.find(
+          (row) =>
+            row.unit.id === unit.id &&
+            row.country === country &&
+            row.category === category &&
+            !row.removedFromGame,
+        );
+        assert(
+          entry &&
+            releaseRegistry.confirmations.vehicles.some(
+              (row) => row.id === unit.id && row.country === country && row.category === category,
+            ),
+        );
+        assert(!payload.previewVehicles.some((row) => row.unit.id === unit.id));
+        assert.equal(unit.release.announcement, releaseRegistry.confirmations.source.url);
+        assert.deepEqual(unit.br, entry.unit.br);
+        assert.equal(unit.rp, entry.unit.rp);
+        assert.deepEqual(unit.datamineParameters, entry.unit.datamineParameters);
+        return { ...entry, unit };
+      });
+      const rebuilt = withDatamineVehicles(
+        expected,
+        releaseRegistry.vehicles
+          .filter((row) => entries.some((e) => e.unit.id === row.unit.id))
+          .map((row) => entries.find((e) => e.unit.id === row.unit.id)),
+        category,
+      );
+      for (const rank of rebuilt.ranks)
+        for (const node of [...rank.research, ...rank.special])
+          for (const unit of node.members)
+            if (unit.release?.status === "released") delete unit.dataminePreview;
+      assert.deepEqual(payload.trees[category], rebuilt);
+    }
     if (!expected) continue;
     for (const rank of expected.ranks)
       for (const node of [...rank.research, ...rank.special])
