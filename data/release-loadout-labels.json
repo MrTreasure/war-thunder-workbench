@@ -1,0 +1,1081 @@
+{
+  "source": {
+    "path": "lang.vromfs.bin_u/lang/units_weaponry.csv",
+    "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+    "version": "2.63.0.9",
+    "checkedAt": "2026-12-16T10:33:12.067494+00:00",
+    "bytes": 4023016,
+    "sha256": "327f2b840bd13e16347b83ece73b3521bb5f3e1b0ce1dc355a606e4e8ba80cb8"
+  },
+  "names": {
+    "agm-88g": {
+      "label": "AGM-88G AARGM-ER 反​辐​射​导​弹",
+      "english": "AGM-88G AARGM-ER anti-radiation missile",
+      "keys": [
+        "weapons/us_agm_88g"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/arm_type_c.png",
+      "catalogKey": "agm_88:agm-88g aargm-er anti-radiation missile"
+    },
+    "kh-35u": {
+      "label": "Kh-35U 反​舰​导​弹",
+      "english": "Kh-35U anti-ship missile",
+      "keys": [
+        "weapons/su_kh_35u"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_earth_special.png",
+      "catalogKey": ":kh-35u anti-ship missile"
+    },
+    "kh-35ue": {
+      "label": "Kh-35UE 反​舰​导​弹",
+      "english": "Kh-35UE anti-ship missile",
+      "keys": [
+        "weapons/su_kh_35ue"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_earth_special.png",
+      "catalogKey": ":kh-35ue anti-ship missile"
+    },
+    "kh-31a": {
+      "label": "Kh-31A 反​舰​导​弹",
+      "english": "Kh-31A anti-ship missile",
+      "keys": [
+        "weapons/su_kh_31a"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_earth_kh31.png",
+      "catalogKey": "kh_31a:kh-31a anti-ship missile"
+    },
+    "kh-31ad": {
+      "label": "Kh-31AD 反​舰​导​弹",
+      "english": "Kh-31AD anti-ship missile",
+      "keys": [
+        "weapons/su_kh_31ad"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_earth_kh31.png",
+      "catalogKey": "kh_31a:kh-31ad anti-ship missile"
+    },
+    "kh-31p l-111": {
+      "label": "Kh-31P L-111 反​辐​射​导​弹",
+      "english": "Kh-31P L-111 anti-radiation missile",
+      "keys": [
+        "weapons/su_kh_31p_l_111"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/arm_kh31_type_s.png",
+      "catalogKey": "kh_31p:kh-31p l-111 anti-radiation missile"
+    },
+    "kh-31p l-112": {
+      "label": "Kh-31P L-112 反​辐​射​导​弹",
+      "english": "Kh-31P L-112 anti-radiation missile",
+      "keys": [
+        "weapons/su_kh_31p_l_112"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/arm_kh31_type_b.png",
+      "catalogKey": "kh_31p:kh-31p l-112 anti-radiation missile"
+    },
+    "kh-31p l-113": {
+      "label": "Kh-31P L-113 反​辐​射​导​弹",
+      "english": "Kh-31P L-113 anti-radiation missile",
+      "keys": [
+        "weapons/su_kh_31p_l_113"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/arm_kh31_type_f.png",
+      "catalogKey": "kh_31p:kh-31p l-113 anti-radiation missile"
+    },
+    "kh-31pd": {
+      "label": "Kh-31PD 反​辐​射​导​弹",
+      "english": "Kh-31PD anti-radiation missile",
+      "keys": [
+        "weapons/su_kh_31pd"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/arm_kh31_type_c.png",
+      "catalogKey": "kh_31p:kh-31pd anti-radiation missile"
+    },
+    "kh-58ushk": {
+      "label": "Kh-58UShK 反​辐​射​导​弹",
+      "english": "Kh-58UShK anti-radiation missile",
+      "keys": [
+        "weapons/su_kh_58ushk"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/arm_type_c.png",
+      "catalogKey": "kh_58:kh-58ushk anti-radiation missile"
+    },
+    "雷电-10": {
+      "label": "雷​电​-10 反​辐​射​导​弹",
+      "english": "LD-10 anti-radiation missiles",
+      "keys": [
+        "weapons/cn_ld10"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/arm_r27_type_s.png",
+      "catalogKey": "ld_10:ld-10 anti-radiation missiles"
+    },
+    "ld-10": {
+      "label": "LD-10 anti-radiation missiles",
+      "english": "LD-10 anti-radiation missiles",
+      "keys": [
+        "weapons/cn_ld10_ejection"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/arm_r27_type_s.png",
+      "catalogKey": "ld_10:ld-10 anti-radiation missiles"
+    },
+    "cm-102": {
+      "label": "CM-102 反​辐​射​导​弹",
+      "english": "CM-102 anti-radiation missiles",
+      "keys": [
+        "weapons/cn_cm_102"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/arm_r27_type_b.png",
+      "catalogKey": "cm_102:cm-102 anti-radiation missiles"
+    },
+    "鹰击-91a": {
+      "label": "鹰​击​-91A 反​辐​射​导​弹",
+      "english": "YJ-91A anti-radiation missiles",
+      "keys": [
+        "weapons/cn_yj91a"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/arm_kh31_type_c.png",
+      "catalogKey": "kh_31p:yj-91a anti-radiation missiles"
+    },
+    "鹰击-91": {
+      "label": "鹰​击​-91 反​舰​导​弹",
+      "english": "YJ-91 anti-ship missile",
+      "keys": [
+        "weapons/cn_yj91as"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_earth_kh31.png",
+      "catalogKey": "kh_31a:yj-91 anti-ship missile"
+    },
+    "fab-1500 m-54": {
+      "label": "1,500 千​克 FAB-1500 M-54 炸​弹",
+      "english": "1500 kg FAB-1500M-54 bomb",
+      "keys": [
+        "weapons/su_fab_1500m_54"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_heavy_middle.png",
+      "catalogKey": "1500kg_fab1500:1500 kg fab-1500m-54 bomb"
+    },
+    "zb-500": {
+      "label": "ZB-500 燃​烧​弹",
+      "english": "ZB-500 incendiary bomb",
+      "keys": [
+        "weapons/su_zb_500"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/napalm_large.png",
+      "catalogKey": "zb500:zb-500 incendiary bomb"
+    },
+    "bl755": {
+      "label": "BL755 综​合​效​应​弹​药",
+      "english": "BL755 Combined Effects Munition",
+      "keys": [
+        "weapons/uk_600lb_bl755"
+      ]
+    },
+    "fab-500 m-54": {
+      "label": "500 千​克 FAB-500 M-54 炸​弹",
+      "english": "500 kg FAB-500M-54 bomb",
+      "keys": [
+        "weapons/su_fab500_m54",
+        "weapons/su_fab500_m54_china"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_large_m54.png",
+      "catalogKey": "500kg_fab500:500 kg fab-500m-54 bomb"
+    },
+    "fab-250 m-54": {
+      "label": "250 千​克 FAB-250 M-54 炸​弹",
+      "english": "250 kg FAB-250M-54 bomb",
+      "keys": [
+        "weapons/su_fab250_m54"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_middle_m54.png",
+      "catalogKey": "250kg_fab250:250 kg fab-250m-54 bomb"
+    },
+    "ofab-250-270": {
+      "label": "250 千​克 OFAB-250-270 炸​弹",
+      "english": "250 kg OFAB-250-270 bomb",
+      "keys": [
+        "weapons/su_fab250_270",
+        "weapons/su_ofab_250_270"
+      ]
+    },
+    "fab-250 m-62": {
+      "label": "250 千​克 FAB-250 M-62 炸​弹",
+      "english": "250 kg FAB-250M-62 bomb",
+      "keys": [
+        "weapons/su_fab_250m_62"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_middle.png",
+      "catalogKey": "250kg_fab250:250 kg fab-250m-62 bomb"
+    },
+    "fab-500 m-62": {
+      "label": "500 千​克 FAB-500 M-62 炸​弹",
+      "english": "500 kg FAB-500M-62 bomb",
+      "keys": [
+        "weapons/su_fab_500m_62t"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_large.png",
+      "catalogKey": "500kg_fab500:500 kg fab-500m-62 bomb"
+    },
+    "ofab-100": {
+      "label": "100 千​克 OFAB-100 炸​弹",
+      "english": "100 kg OFAB-100 bomb",
+      "keys": [
+        "weapons/su_ofab100_120",
+        "weapons/su_ofab_100_120"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_small_group_x6.png",
+      "catalogKey": "100kg_ofab100:100 kg ofab-100 bomb"
+    },
+    "ofab-250sh": {
+      "label": "250 千​克 OFAB-250Sh 伞​式​减​速​高​阻​炸​弹",
+      "english": "250 kg OFAB-250Sh parachute retarded bomb",
+      "keys": [
+        "weapons/su_ofab250sh"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_middle_high_drag.png",
+      "catalogKey": "250kg_ofab250:250 kg ofab-250sh parachute retarded bomb"
+    },
+    "fab-500sh": {
+      "label": "500 千​克 FAB-500Sh 伞​式​减​速​高​阻​炸​弹",
+      "english": "500 kg FAB-500Sh parachute retarded bomb",
+      "keys": [
+        "weapons/su_fab500sh"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_large_high_drag.png",
+      "catalogKey": "500kg_fab500:500 kg fab-500sh parachute retarded bomb"
+    },
+    "rbk-500": {
+      "label": "500 千​克 RBK-500 集​束​炸​弹",
+      "english": "500 kg RBK-500 Combined Effects Munition",
+      "keys": [
+        "weapons/su_rbk_500_ao_2_5rtm"
+      ]
+    },
+    "rbk-500-ptab": {
+      "label": "500 千​克 RBK-500-PTAB 集​束​炸​弹",
+      "english": "500 kg RBK-500-PTAB Combined Effects Munition",
+      "keys": [
+        "weapons/su_rbk_500_ptab"
+      ]
+    },
+    "kab-500kr-m": {
+      "label": "500 千​克 KAB-500Kr-M 制​导​炸​弹",
+      "english": "500 kg KAB-500Kr-M guided bomb",
+      "keys": [
+        "weapons/su_kab_500kr_m"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_yellow.png",
+      "catalogKey": "500kg_kab500:500 kg kab-500kr-m guided bomb"
+    },
+    "kab-500kr-e": {
+      "label": "500 千​克 KAB-500Kr-E 制​导​炸​弹",
+      "english": "500 kg KAB-500Kr-E guided bomb",
+      "keys": [
+        "weapons/su_kab_500kr_e"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_yellow.png",
+      "catalogKey": "500kg_kab500:500 kg kab-500kr-e guided bomb"
+    },
+    "kab-500s": {
+      "label": "500 千​克 KAB-500S 制​导​炸​弹",
+      "english": "500 kg KAB-500S guided bomb",
+      "keys": [
+        "weapons/su_kab_500s"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_large_jdam.png",
+      "catalogKey": "500kg_kab500:500 kg kab-500s guided bomb"
+    },
+    "kab-500lg": {
+      "label": "500 千​克 KAB-500LG 制​导​炸​弹",
+      "english": "500 kg KAB-500LG guided bomb",
+      "keys": [
+        "weapons/su_kab_500lg"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_middle_laser.png",
+      "catalogKey": "500kg_kab500:500 kg kab-500lg guided bomb"
+    },
+    "kab-500lg-e": {
+      "label": "500 千​克 KAB-500LG-E 制​导​炸​弹",
+      "english": "500 kg KAB-500LG-E guided bomb",
+      "keys": [
+        "weapons/su_kab_500lg_e"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_middle_laser.png",
+      "catalogKey": "500kg_kab500:500 kg kab-500lg-e guided bomb"
+    },
+    "kab-500l-k": {
+      "label": "500 千​克 KAB-500L-K 制​导​集​束​炸​弹",
+      "english": "500 kg KAB-500L-K guided cluster bomb",
+      "keys": [
+        "weapons/su_kab_500l_k"
+      ]
+    },
+    "kab-250lg": {
+      "label": "250 千​克 KAB-250LG 制​导​炸​弹",
+      "english": "250 kg KAB-250LG guided bomb",
+      "keys": [
+        "weapons/su_kab_250lg"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_small_laser_x2.png",
+      "catalogKey": ":250 kg kab-250lg guided bomb"
+    },
+    "kab-1500kr": {
+      "label": "1,500 千​克 KAB-1500Kr 制​导​炸​弹",
+      "english": "1500 kg KAB-1500Kr guided bomb",
+      "keys": [
+        "weapons/su_kab_1500kr"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_black.png",
+      "catalogKey": "1500kg_kab1500:1500 kg kab-1500kr guided bomb"
+    },
+    "upab-500b": {
+      "label": "500 千​克 UPAB-500B 制​导​炸​弹",
+      "english": "500 kg UPAB-500B guided bomb",
+      "keys": [
+        "weapons/su_upab_500b"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_large_jdam.png",
+      "catalogKey": ":500 kg upab-500b guided bomb"
+    },
+    "upab-1500b": {
+      "label": "1,500 千​克 UPAB-1500B 制​导​炸​弹",
+      "english": "1500 kg UPAB-1500B guided bomb",
+      "keys": [
+        "weapons/su_upab_1500b"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_heavy_middle_jdam.png",
+      "catalogKey": ":1500 kg upab-1500b guided bomb"
+    },
+    "kab-1500lg": {
+      "label": "1,500 千​克 KAB-1500LG 制​导​炸​弹",
+      "english": "1500 kg KAB-1500LG guided bomb",
+      "keys": [
+        "weapons/su_kab_1500lg"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_heavy_laser.png",
+      "catalogKey": "1500kg_kab1500:1500 kg kab-1500lg guided bomb"
+    },
+    "pgm 500/3": {
+      "label": "PGM 500/3 制​导​炸​弹",
+      "english": "PGM 500/3 guided bomb",
+      "keys": [
+        "weapons/uk_pgm_500_iir",
+        "weapons/uk_pgm_500_iir_wo_mitl"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_yellow.png",
+      "catalogKey": ":pgm 500/3 guided bomb"
+    },
+    "pgm 2000/3": {
+      "label": "PGM 2000/3 制​导​炸​弹",
+      "english": "PGM 2000/3 guided bomb",
+      "keys": [
+        "weapons/uk_pgm_2000_iir",
+        "weapons/uk_pgm_2000_iir_wo_mitl"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_grey.png",
+      "catalogKey": ":pgm 2000/3 guided bomb"
+    },
+    "pgm 500/1": {
+      "label": "PGM 500/1 制​导​炸​弹",
+      "english": "PGM 500/1 guided bomb",
+      "keys": [
+        "weapons/uk_pgm_500_laser"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_large_jdam.png",
+      "catalogKey": ":pgm 500/1 guided bomb"
+    },
+    "pgm 2000/1": {
+      "label": "PGM 2000/1 制​导​炸​弹",
+      "english": "PGM 2000/1 guided bomb",
+      "keys": [
+        "weapons/uk_pgm_2000_laser"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_heavy_jdam.png",
+      "catalogKey": ":pgm 2000/1 guided bomb"
+    },
+    "spice 1000": {
+      "label": "SPICE 1000 制​导​炸​弹",
+      "english": "SPICE 1000 guided bomb",
+      "keys": [
+        "weapons/il_spice_1000"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_red.png",
+      "catalogKey": "spice:spice 1000 guided bomb"
+    },
+    "gb 1000": {
+      "label": "GB 1000 制​导​炸​弹",
+      "english": "GB1000 guided bomb",
+      "keys": [
+        "weapons/cn_ls_1000j"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_heavy_laser.png",
+      "catalogKey": ":gb1000 guided bomb"
+    },
+    "gb-3": {
+      "label": "GB-3 制​导​炸​弹",
+      "english": "GB3 guided bomb",
+      "keys": [
+        "weapons/cn_lgb_gb250_mod_laser"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_middle_jdam.png",
+      "catalogKey": ":gb3 guided bomb"
+    },
+    "雷石-6 250": {
+      "label": "雷​石​-6 250 滑​翔​炸​弹",
+      "english": "LS-6 250 guided bomb",
+      "keys": [
+        "weapons/cn_ls_6_250"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/glide_bombs_middle.png",
+      "catalogKey": ":ls-6 250 guided bomb"
+    },
+    "雷石-6(ir) 250": {
+      "label": "雷​石​-6(IR) 250 制​导​炸​弹",
+      "english": "LS-6(IR) 250 guided bomb",
+      "keys": [
+        "weapons/cn_ls_6_250_ir"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/glide_guided_bomb_middle_ljdam.png",
+      "catalogKey": ":ls-6(ir) 250 guided bomb"
+    },
+    "雷石-6(ir) 500": {
+      "label": "雷​石​-6(IR) 500 制​导​炸​弹",
+      "english": "LS-6(IR) 500 guided bomb",
+      "keys": [
+        "weapons/cn_ls_6_500_ir"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/glide_guided_bomb_heavy_middle_jdam.png",
+      "catalogKey": ":ls-6(ir) 500 guided bomb"
+    },
+    "雷石-6 500": {
+      "label": "雷​石​-6 500 滑​翔​炸​弹",
+      "english": "LS-6 500 guided bomb",
+      "keys": [
+        "weapons/cn_ls_6_500"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/glide_bombs_large.png",
+      "catalogKey": ":ls-6 500 guided bomb"
+    },
+    "gbu-12 宝石路 ii": {
+      "label": "GBU-12 宝​石​路 II 制​导​炸​弹",
+      "english": "GBU-12 Paveway II guided bomb",
+      "keys": [
+        "weapons/us_gbu_12_paveway_2"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_middle_laser.png",
+      "catalogKey": "paveway_ii:gbu-12 paveway ii guided bomb"
+    },
+    "gbu-49 宝石路 ii": {
+      "label": "GBU-49 宝​石​路 II 制​导​炸​弹",
+      "english": "GBU-49 Paveway II guided bomb",
+      "keys": [
+        "weapons/us_gbu_49_paveway_2"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_middle_laser.png",
+      "catalogKey": "paveway_ii:gbu-49 paveway ii guided bomb"
+    },
+    "gbu-48 宝石路 ii": {
+      "label": "GBU-48 宝​石​路 II 制​导​炸​弹",
+      "english": "GBU-48 Paveway II guided bomb",
+      "keys": [
+        "weapons/us_gbu_48_paveway_2"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_large_laser.png",
+      "catalogKey": "paveway_ii:gbu-48 paveway ii guided bomb"
+    },
+    "gbu-16 宝石路 ii": {
+      "label": "GBU-16 宝​石​路 II 制​导​炸​弹",
+      "english": "GBU-16 Paveway II guided bomb",
+      "keys": [
+        "weapons/us_gbu_16_paveway_2"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_heavy_middle_laser.png",
+      "catalogKey": "paveway_ii:gbu-16 paveway ii guided bomb"
+    },
+    "gbu-24 宝石路 iii": {
+      "label": "GBU-24 宝​石​路 III 制​导​炸​弹",
+      "english": "GBU-24 Paveway III guided bomb",
+      "keys": [
+        "weapons/us_2000lb_gbu_24"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_heavy_middle_laser.png",
+      "catalogKey": "paveway_iii:gbu-24 paveway iii guided bomb"
+    },
+    "gbu-38 jdam": {
+      "label": "GBU-38 联​合​直​接​攻​击​弹​药",
+      "english": "GBU-38 JDAM guided bomb",
+      "keys": [
+        "weapons/us_500lb_gbu38_usaf"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_middle_jdam.png",
+      "catalogKey": "jdam:gbu-38 jdam guided bomb"
+    },
+    "gbu-54b ljdam": {
+      "label": "GBU-54B LJDAM 制​导​炸​弹",
+      "english": "GBU-54B LJDAM guided bomb",
+      "keys": [
+        "weapons/us_500lb_gbu_54b",
+        "weapons/us_500lb_gbu_54b_navy"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_middle_ljdam.png",
+      "catalogKey": "jdam:gbu-54b ljdam guided bomb"
+    },
+    "agm-154a": {
+      "label": "AGM-154A 联​合​防​区​外​武​器 制​导​集​束​炸​弹",
+      "english": "AGM-154A JSOW guided cluster bomb",
+      "keys": [
+        "weapons/us_agm_154a_jsow"
+      ]
+    },
+    "agm-154a1": {
+      "label": "AGM-154A1 联​合​防​区​外​武​器",
+      "english": "AGM-154A1 JSOW guided bomb",
+      "keys": [
+        "weapons/us_agm_154a1_jsow"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/glide_bomb_default.png",
+      "catalogKey": "agm_154:agm-154a1 jsow guided bomb"
+    },
+    "agm-154c1": {
+      "label": "AGM-154C1 JSOW guided bomb",
+      "english": "AGM-154C1 JSOW guided bomb",
+      "keys": [
+        "weapons/us_agm_154c1_jsow"
+      ]
+    },
+    "gbu-64 jdam-er": {
+      "label": "GBU-64 JDAM-ER 制​导​炸​弹",
+      "english": "GBU-64 JDAM-ER guided bomb",
+      "keys": [
+        "weapons/us_2000lb_gbu_64_jdam_er"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/glide_guided_bomb_heavy_middle_jdam.png",
+      "catalogKey": "jdam:gbu-64 jdam-er guided bomb"
+    },
+    "gbu-31 jdam": {
+      "label": "GBU-31 联​合​直​接​攻​击​弹​药",
+      "english": "GBU-31 JDAM guided bomb",
+      "keys": [
+        "weapons/us_2000lb_gbu31_usaf",
+        "weapons/us_2000lb_gbu31_usnavy"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_heavy_middle_jdam.png",
+      "catalogKey": "jdam:gbu-31 jdam guided bomb"
+    },
+    "gbu-32 jdam": {
+      "label": "GBU-32 联​合​直​接​攻​击​弹​药",
+      "english": "GBU-32 JDAM guided bomb",
+      "keys": [
+        "weapons/us_1000lb_gbu32_navy",
+        "weapons/us_1000lb_gbu32_usaf"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_large_jdam.png",
+      "catalogKey": "jdam:gbu-32 jdam guided bomb"
+    },
+    "samp mk 82 250 蛇眼": {
+      "label": "500 磅 SAMP Mk 82 250 蛇​眼 尾​翼​减​速​高​阻​炸​弹",
+      "english": "500 lb SAMP Mk 82 250 Snakeye high-drag tail fin retarded bomb",
+      "keys": [
+        "weapons/fr_samp_mk_82_250_ldgp_snakeye"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_small_high_drag_group.png",
+      "catalogKey": "500lb_mk_82:500 lb samp mk 82 250 snakeye high-drag tail fin retarded bomb"
+    },
+    "apk-9": {
+      "label": "APK-9 瞄​准​吊​舱",
+      "english": "APK-9 targeting pod",
+      "keys": [
+        "weapons/su_apk_9"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/rls.png",
+      "catalogKey": ":apk-9 targeting pod"
+    },
+    "litening ii": {
+      "label": "LITENING II 瞄​准​吊​舱",
+      "english": "LITENING II targeting pod",
+      "keys": [
+        "weapons/gr_litening_pod_targeting_pod"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/flir_container.png",
+      "catalogKey": ":litening ii targeting pod"
+    },
+    "an/aaq-33": {
+      "label": "狙​击​手 瞄​准​吊​舱",
+      "english": "Sniper targeting pod",
+      "keys": [
+        "weapons/us_sniper_atp_targeting_pod"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/flir_container.png",
+      "catalogKey": ":sniper targeting pod"
+    },
+    "t220": {
+      "label": "T220 瞄​准​吊​舱",
+      "english": "T220 targeting pod",
+      "keys": [
+        "weapons/su_t_220_targeting_pod"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/flir_container.png",
+      "catalogKey": ":t220 targeting pod"
+    },
+    "kh-29l": {
+      "label": "Kh-29L 导​弹",
+      "english": "Kh-29L missiles",
+      "keys": [
+        "weapons/su_kh_29l",
+        "weapons/su_kh_29l_notlaserchannel"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_uni_large.png",
+      "catalogKey": "kh29:kh-29l missiles"
+    },
+    "雷霆-2": {
+      "label": "雷​霆​-2 制​导​炸​弹",
+      "english": "Grom-2 guided bomb",
+      "keys": [
+        "weapons/su_grom_2"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/glide_bombs_middle.png",
+      "catalogKey": ":grom-2 guided bomb"
+    },
+    "鹰击-83k": {
+      "label": "鹰​击​-83K 反​舰​导​弹",
+      "english": "YJ-83K anti-ship missile",
+      "keys": [
+        "weapons/ch_yj_83k_missile"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_uni_large_x59.png",
+      "catalogKey": ":yj-83k anti-ship missile"
+    },
+    "s-24b": {
+      "label": "S-24B 火​箭​弹",
+      "english": "S-24B rockets",
+      "keys": [
+        "weapons/su_s_24b_rocket"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/rockets_he_middle.png",
+      "catalogKey": "s_24:s-24b rockets"
+    },
+    "s-25ld": {
+      "label": "S-25LD 火​箭​弹",
+      "english": "S-25LD missiles",
+      "keys": [
+        "weapons/su_s_25ld"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/rockets_he_large_special_laser.png",
+      "catalogKey": "s_25:s-25ld missiles"
+    },
+    "s-25ofm": {
+      "label": "S-25OFM 火​箭​弹",
+      "english": "S-25OFM rockets",
+      "keys": [
+        "weapons/su_s_25ofm_rocket"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/rockets_he_large_special.png",
+      "catalogKey": "s_25:s-25ofm rockets"
+    },
+    "s-25of": {
+      "label": "S-25OF 火​箭​弹",
+      "english": "S-25OF rockets",
+      "keys": [
+        "weapons/su_s_25of_rocket"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/rockets_he_large_special.png",
+      "catalogKey": "s_25:s-25of rockets"
+    },
+    "s-25o": {
+      "label": "S-25O 火​箭​弹",
+      "english": "S-25O rockets",
+      "keys": [
+        "weapons/su_s_25o_rocket"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/rockets_he_large_special.png",
+      "catalogKey": "s_25:s-25o rockets"
+    },
+    "m118 3,000 磅": {
+      "label": "3,000 磅 M118 爆​破​炸​弹",
+      "english": "3000 lb M118 Demolition bomb",
+      "keys": [
+        "weapons/us_3000lb_m118",
+        "weapons/us_3000lb_m118_90"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_heavy.png",
+      "catalogKey": "3000lb_m118:3000 lb m118 demolition bomb"
+    },
+    "mk 84 air": {
+      "label": "2,000 磅 LDGP Mk 84 炸​弹",
+      "english": "2000 lb LDGP Mk 84 Air bomb",
+      "keys": [
+        "weapons/us_2000lb_mk_84_ldgp_air"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_heavy_high_drag.png",
+      "catalogKey": "2000lb_mk_84:2000 lb ldgp mk 84 air bomb"
+    },
+    "500-3": {
+      "label": "500 千​克 500-3 型​炸​弹",
+      "english": "500 kg 500-3 bomb",
+      "keys": [
+        "weapons/cn_gp_500_3"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_large.png",
+      "catalogKey": ":500 kg 500-3 bomb"
+    },
+    "250-4": {
+      "label": "250 千​克 250-4 型​伞​式​减​速​高​阻​炸​弹",
+      "english": "250 kg 250-4 parachute retarded bomb",
+      "keys": [
+        "weapons/cn_gp_250_4"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_middle_high_drag.png",
+      "catalogKey": "250kg_250_3:250 kg 250-4 parachute retarded bomb"
+    },
+    "500-4": {
+      "label": "500 千​克 500-4 型​伞​式​减​速​高​阻​炸​弹",
+      "english": "500 kg 500-4 parachute retarded bomb",
+      "keys": [
+        "weapons/cn_gp_500_4"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/bombs_large_high_drag.png",
+      "catalogKey": ":500 kg 500-4 parachute retarded bomb"
+    },
+    "defa 554": {
+      "label": "30 毫​米 DEFA 554 机​炮",
+      "english": "30 mm DEFA 554 cannon",
+      "keys": [
+        "weapons/cannonDEFA554",
+        "weapons/cannonDEFA554_gunpod"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/doublebarreled_box.png",
+      "catalogKey": "30mm_defa:30 mm defa 554 cannon"
+    },
+    "gsh-30-1": {
+      "label": "30 毫​米 GSh-30-1 机​炮",
+      "english": "30 mm GSh-30-1 cannon",
+      "keys": [
+        "weapons/cannonGSh_301"
+      ]
+    },
+    "30-4 型": {
+      "label": "30 毫​米 30-4 型​机​炮",
+      "english": "30 mm Type 30-4 cannon",
+      "keys": [
+        "weapons/cannonType_30_4"
+      ]
+    },
+    "m61a1": {
+      "label": "20 毫​米 M61A1 机​炮",
+      "english": "20 mm M61A1 cannon",
+      "keys": [
+        "weapons/cannonM61A1",
+        "weapons/cannonM61A1_default",
+        "weapons/cannonM61A1_low_rpm",
+        "weapons/cannonM61A1_pgu_28",
+        "weapons/cannonM61A1_pgu_28_f15"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/multibarrel_box_cannon.png",
+      "catalogKey": "20mm_m61:20 mm m61a1 cannon"
+    },
+    "gau-4": {
+      "label": "20 毫​米 GAU-4 机​炮",
+      "english": "20 mm GAU-4 cannon",
+      "keys": [
+        "weapons/cannonGAU4",
+        "weapons/cannonGAU4_default",
+        "weapons/cannonJGAU4"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/multibarrel_box.png",
+      "catalogKey": "20mm_m61:20 mm gau-4 cannon"
+    },
+    "gau-22/a": {
+      "label": "25 毫​米 GAU-22/A 机​炮",
+      "english": "25 mm GAU-22/A cannon",
+      "keys": [
+        "weapons/cannonGAU_22A"
+      ]
+    },
+    "aim-9p-5": {
+      "label": "AIM-9P-5 响​尾​蛇 空​对​空​导​弹",
+      "english": "AIM-9P-5 Sidewinder air-to-air missiles",
+      "keys": [
+        "weapons/us_aim9p5_sidewinder",
+        "weapons/us_aim9p5_sidewinder_default"
+      ]
+    },
+    "r-73e": {
+      "label": "R-73E 空​对​空​导​弹",
+      "english": "R-73E air-to-air missiles",
+      "keys": [
+        "weapons/su_r_73e",
+        "weapons/su_r_73e_default"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_b_air_to_air.png",
+      "catalogKey": "r73:r-73e air-to-air missiles"
+    },
+    "r-74m2": {
+      "label": "R-74M2 空​对​空​导​弹",
+      "english": "R-74M2 air-to-air missiles",
+      "keys": [
+        "weapons/su_r_74m2",
+        "weapons/su_r_74m2_default"
+      ]
+    },
+    "rvv-ae": {
+      "label": "RVV-AE 空​对​空​导​弹",
+      "english": "RVV-AE air-to-air missiles",
+      "keys": [
+        "weapons/su_rvv_ae",
+        "weapons/su_rvv_ae_default"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_f_air_to_air_midrange.png",
+      "catalogKey": "r_77:rvv-ae air-to-air missiles"
+    },
+    "r-77-1": {
+      "label": "R-77-1 空​对​空​导​弹",
+      "english": "R-77-1 air-to-air missiles",
+      "keys": [
+        "weapons/su_r_77_1",
+        "weapons/su_r_77_1_default"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_f_air_to_air_midrange.png",
+      "catalogKey": "r_77:r-77-1 air-to-air missiles"
+    },
+    "r-27er": {
+      "label": "R-27ER 空​对​空​导​弹",
+      "english": "R-27ER air-to-air missiles",
+      "keys": [
+        "weapons/su_r_27er",
+        "weapons/su_r_27er_default"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_air_midrange_special.png",
+      "catalogKey": "r27:r-27er air-to-air missiles"
+    },
+    "r-27et": {
+      "label": "R-27ET 空​对​空​导​弹",
+      "english": "R-27ET air-to-air missiles",
+      "keys": [
+        "weapons/su_r_27et"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_air_ir_large_special.png",
+      "catalogKey": "r27:r-27et air-to-air missiles"
+    },
+    "r-27et1": {
+      "label": "R-27ET1 空​对​空​导​弹",
+      "english": "R-27ET1 air-to-air missiles",
+      "keys": [
+        "weapons/su_r_27et1"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_air_ir_large_special.png",
+      "catalogKey": "r27:r-27et1 air-to-air missiles"
+    },
+    "r-27r1": {
+      "label": "R-27R1 空​对​空​导​弹",
+      "english": "R-27R1 air-to-air missiles",
+      "keys": [
+        "weapons/su_r_27r1",
+        "weapons/su_r_27r1_default"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_s_air_to_air_midrange.png",
+      "catalogKey": "r27:r-27r1 air-to-air missiles"
+    },
+    "r-27t1": {
+      "label": "R-27T1 空​对​空​导​弹",
+      "english": "R-27T1 air-to-air missiles",
+      "keys": [
+        "weapons/su_r_27t1"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_air_ir_large_special.png",
+      "catalogKey": "r27:r-27t1 air-to-air missiles"
+    },
+    "r-27er1": {
+      "label": "R-27ER1 空​对​空​导​弹",
+      "english": "R-27ER1 air-to-air missiles",
+      "keys": [
+        "weapons/su_r_27er1"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_air_midrange_special.png",
+      "catalogKey": "r27:r-27er1 air-to-air missiles"
+    },
+    "r.550 魔术 2": {
+      "label": "R.550 魔​术 2 空​对​空​导​弹",
+      "english": "Matra R550 Magic 2 air-to-air missiles",
+      "keys": [
+        "weapons/fr_r_550_magic_2",
+        "weapons/fr_r_550_magic_2_default"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_c_air_to_air.png",
+      "catalogKey": "r550_magic_2:matra r550 magic 2 air-to-air missiles"
+    },
+    "超级 530d": {
+      "label": "超​级 530D 空​对​空​导​弹",
+      "english": "Matra Super 530D air-to-air missiles",
+      "keys": [
+        "weapons/fr_matra_super_530d",
+        "weapons/fr_matra_super_530d_default"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_air_midrange_special.png",
+      "catalogKey": "r530:matra super 530d air-to-air missiles"
+    },
+    "霹雳-8b": {
+      "label": "霹​雳​-8B 空​对​空​导​弹",
+      "english": "PL-8B air-to-air missiles",
+      "keys": [
+        "weapons/cn_pl8b",
+        "weapons/cn_pl8b_default"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_b_air_to_air.png",
+      "catalogKey": "python_3:pl-8b air-to-air missiles"
+    },
+    "霹雳-10": {
+      "label": "霹​雳​-10 空​对​空​导​弹",
+      "english": "PL-10 air-to-air missiles",
+      "keys": [
+        "weapons/cn_pl10",
+        "weapons/cn_pl10_default"
+      ]
+    },
+    "霹雳-12": {
+      "label": "霹​雳​-12 空​对​空​导​弹",
+      "english": "PL-12 air-to-air missiles",
+      "keys": [
+        "weapons/cn_pl12",
+        "weapons/cn_pl12_default",
+        "weapons/cn_pl12_ejection"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_b_air_to_air_midrange.png",
+      "catalogKey": "pl_12:pl-12 air-to-air missiles"
+    },
+    "霹雳-12a": {
+      "label": "霹​雳​-12A 空​对​空​导​弹",
+      "english": "PL-12A air-to-air missiles",
+      "keys": [
+        "weapons/cn_pl12a",
+        "weapons/cn_pl12a_default",
+        "weapons/cn_pl12a_ejection"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_type_f_air_to_air_midrange.png",
+      "catalogKey": "pl_12:pl-12a air-to-air missiles"
+    },
+    "agm-65d 小牛": {
+      "label": "AGM-65D 小​牛 空​对​地​导​弹",
+      "english": "AGM-65D air-to-ground missile",
+      "keys": [
+        "weapons/us_agm_65d"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_uni.png",
+      "catalogKey": "agm65_maverick:agm-65d air-to-ground missile"
+    },
+    "agm-65g": {
+      "label": "AGM-65G 小​牛 空​对​地​导​弹",
+      "english": "AGM-65G air-to-ground missile",
+      "keys": [
+        "weapons/us_agm_65g"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_uni_smal.png",
+      "catalogKey": "agm65_maverick:agm-65g air-to-ground missile"
+    },
+    "kd-88a": {
+      "label": "KD-88A 空​对​地​导​弹",
+      "english": "KD-88A air-to-ground missiles",
+      "keys": [
+        "weapons/ch_kd_88_missile_ir"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_uni_smal_x59.png",
+      "catalogKey": "kd_88:kd-88a air-to-ground missiles"
+    },
+    "kd-88": {
+      "label": "KD-88 空​对​地​导​弹",
+      "english": "KD-88 air-to-ground missiles",
+      "keys": [
+        "weapons/ch_kd_88_missile_tv"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_green_x59.png",
+      "catalogKey": "kd_88:kd-88 air-to-ground missiles"
+    },
+    "kh-25ml": {
+      "label": "Kh-25ML 导​弹",
+      "english": "Kh-25ML missiles",
+      "keys": [
+        "weapons/su_kh_25ml"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_uni_middle.png",
+      "catalogKey": "kh25:kh-25ml missiles"
+    },
+    "kh-29td": {
+      "label": "Kh-29TD 导​弹",
+      "english": "Kh-29TD missiles",
+      "keys": [
+        "weapons/su_kh_29td"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_red.png",
+      "catalogKey": "kh29:kh-29td missiles"
+    },
+    "kh-29te": {
+      "label": "Kh-29TE 导​弹",
+      "english": "Kh-29TE missiles",
+      "keys": [
+        "weapons/su_kh_29te"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_red.png",
+      "catalogKey": "kh29:kh-29te missiles"
+    },
+    "kh-59m": {
+      "label": "Kh-59M 空​对​地​导​弹",
+      "english": "Kh-59M missiles",
+      "keys": [
+        "weapons/su_kh_59m"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_green_x59.png",
+      "catalogKey": "kh_59:kh-59m missiles"
+    },
+    "kh-59mk": {
+      "label": "Kh-59MK 空​对​地​导​弹",
+      "english": "Kh-59MK missiles",
+      "keys": [
+        "weapons/su_kh_59mk"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/missile_air_to_uni_large_x59.png",
+      "catalogKey": "kh_59:kh-59mk missiles"
+    },
+    "kh-69": {
+      "label": "Kh-69 penetrating warhead missile",
+      "english": "Kh-69 penetrating warhead missile",
+      "keys": [
+        "weapons/su_kh_69"
+      ]
+    },
+    "kh-69 cluster": {
+      "label": "Kh-69 cluster missile",
+      "english": "Kh-69 cluster missile",
+      "keys": [
+        "weapons/su_kh_69_cluster"
+      ]
+    },
+    "kh-59mk2": {
+      "label": "Kh-59MK2 penetrating warhead missile",
+      "english": "Kh-59MK2 penetrating warhead missile",
+      "keys": [
+        "weapons/su_kh_59mk2"
+      ]
+    },
+    "kh-59mk2 cluster": {
+      "label": "Kh-59MK2 cluster missile",
+      "english": "Kh-59MK2 cluster missile",
+      "keys": [
+        "weapons/su_kh_59mk2_cluster"
+      ]
+    },
+    "kh-38ml": {
+      "label": "Kh-38ML 空​对​地​导​弹",
+      "english": "Kh-38ML missiles",
+      "keys": [
+        "weapons/su_kh_38ml"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_green.png",
+      "catalogKey": "kh_38:kh-38ml missiles"
+    },
+    "kh-38mt": {
+      "label": "Kh-38MT 空​对​地​导​弹",
+      "english": "Kh-38MT missiles",
+      "keys": [
+        "weapons/su_kh_38mt"
+      ],
+      "imageUrl": "https://static.encyclopedia.warthunder.com/gui_skin/guided_bomb_grey.png",
+      "catalogKey": "kh_38:kh-38mt missiles"
+    }
+  }
+}

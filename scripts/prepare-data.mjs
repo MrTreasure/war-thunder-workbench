@@ -1,3 +1,4 @@
+import { releaseDossiers } from "./release-dossiers.mjs";
 import { withDatamineVehicles } from "../src/datamine-vehicle-preview.ts";
 import { indexTree } from "../src/planner.ts";
 import { prepareAppearance } from "./prepare-appearance.mjs";
@@ -45,6 +46,7 @@ const vehicleDetails = await json("vehicle-details.json");
 const datamineRewards = await json("datamine-rewards.json");
 validateDatamineRewards(datamineRewards);
 const dataminePreview = await json("datamine-vehicle-preview.json");
+const enrich = dataminePreview.dossierSchema === 1 ? releaseDossiers(vehicleDetails) : null;
 const confirmedRelease = dataminePreview.confirmations;
 const confirmedIds = new Set(confirmedRelease?.vehicles.map((v) => v.id));
 const releaseDates = await json("vehicle-releases.json");
@@ -382,6 +384,7 @@ for (const country of Object.keys(catalog.countries)) {
                 silverCost: unit.dataminePreview?.silverCost ?? null,
               };
               delete unit.dataminePreview;
+              enrich?.(unit, units);
               unit.provenance = {
                 ...unit.provenance,
                 announcement: confirmedRelease.source.url,
