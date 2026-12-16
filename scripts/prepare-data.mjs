@@ -1,3 +1,4 @@
+import { normalizeDisplayNames } from "./localization-display-names.mjs";
 import { indexTree } from "../src/planner.ts";
 import { prepareAppearance } from "./prepare-appearance.mjs";
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
@@ -34,6 +35,7 @@ try {
   if (e.code !== "ENOENT") throw e;
 }
 const localization = await json("localization.json");
+normalizeDisplayNames(localization);
 const marketPrices = await json("market-prices.json");
 const acquisition = await json("vehicle-acquisition.json");
 const settings = await json("catalog-settings.json");

@@ -29,6 +29,7 @@
 @import "./game-select.css";
 @import "./workbench-background.css";
 @import "./glass-surfaces.css";
+@import "./i18n.css";
 @source "../src";
 
 @custom-variant dark (&:is(.dark *));

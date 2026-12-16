@@ -1,3 +1,4 @@
+import { normalizeDisplayNames } from "./localization-display-names.mjs";
 import { encodeCsv, countryBody } from "../src/country-csv.mjs";
 import "./check-tree-row-layout.mjs";
 import { validateTreeRows } from "./tree-row-layout.mjs";
@@ -221,6 +222,7 @@ const settings = await read("data/catalog-settings.json");
 const modificationPresentation = await read("data/modification-presentation.json");
 const modificationTiers = await read("data/modification-tiers.json");
 const localization = await read("data/localization.json");
+normalizeDisplayNames(localization);
 const lineupRules = await read("data/lineup-rules.json");
 const codebook = await read("data/lineup-codebook.json");
 const storePrices = await read("data/store-prices.json");

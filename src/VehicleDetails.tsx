@@ -1,4 +1,4 @@
-import { t } from "./i18n/core";
+import { t, vehicleName } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 import { useCallback, useState } from "react";
 import { useAccountWorkspace } from "./workspace-context";
@@ -9,7 +9,6 @@ import { VehicleTile } from "./VehicleTile";
 import type { Catalog, Mode, Vehicle, ModificationData } from "./models";
 import { VehicleImage } from "./VehicleImage";
 import { VehicleWikiFacts } from "./VehicleWikiFacts";
-import { vehicleDisplayName } from "./vehicle-display-name";
 import { VehicleBattleRatings } from "./VehicleBattleRatings";
 import { VehiclePerformance } from "./VehiclePerformance";
 import { VehicleLoadouts } from "./VehicleLoadouts";
@@ -62,7 +61,7 @@ export function VehicleDetails({
   comparisonFull?: boolean;
   modifications?: ModificationData;
 }) {
- useLocale();
+  useLocale();
   const workspace = useAccountWorkspace();
   const owned = workspace?.ownedVehicleIds.has(unit.id) || false;
   const performance = unit.wikiDetails?.performance;
@@ -122,7 +121,7 @@ export function VehicleDetails({
         <button
           className="wt-detail-image"
           onClick={onImage}
-          aria-label={`放大查看 ${vehicleDisplayName(unit.name)} 官方图片`}
+          aria-label={`放大查看 ${vehicleName(unit)} 官方图片`}
         >
           <VehicleImage key={unit.id} unit={unit} />
           <span className="wt-detail-zoom" aria-hidden="true">
@@ -142,7 +141,9 @@ export function VehicleDetails({
                       : "候选条目，未确认实装"}
                   {unit.kind !== "pack" && unit.dataminePreview.silverCost != null && (
                     <small>
-                      候选购车费：{unit.dataminePreview.silverCost.toLocaleString("zh-CN")}{t("银狮")}</small>
+                      候选购车费：{unit.dataminePreview.silverCost.toLocaleString("zh-CN")}
+                      {t("银狮")}
+                    </small>
                   )}
                 </dd>
               </div>
@@ -153,7 +154,9 @@ export function VehicleDetails({
                 <dd>
                   {unit.provenance.announcement && (
                     <>
-                      <a href={unit.provenance.announcement} target="_blank" rel="noreferrer">{t("官方更新公告")}</a>{" "}
+                      <a href={unit.provenance.announcement} target="_blank" rel="noreferrer">
+                        {t("官方更新公告")}
+                      </a>{" "}
                       ·{" "}
                     </>
                   )}
@@ -177,13 +180,16 @@ export function VehicleDetails({
             <div>
               <dt>{t("阶级 / 类型")}</dt>
               <dd>
-                Rank {unit.rank} · {unit.role ? catalog.roles[unit.role] || unit.role : t("暂无资料")}
+                Rank {unit.rank} ·{" "}
+                {unit.role ? catalog.roles[unit.role] || unit.role : t("暂无资料")}
               </dd>
             </div>
             <div>
               <dt>{t("获取类别")}</dt>
               <dd>
-                {unit.side === "research" ? t("常规研发") : catalog.kinds[unit.kind] || t("特殊载具")}
+                {unit.side === "research"
+                  ? t("常规研发")
+                  : catalog.kinds[unit.kind] || t("特殊载具")}
               </dd>
             </div>
             <div>
@@ -215,7 +221,9 @@ export function VehicleDetails({
                     <>
                       {" "}
                       ·{" "}
-                      <a href={modifications.source} target="_blank" rel="noopener noreferrer">{t("来源 ↗")}</a>
+                      <a href={modifications.source} target="_blank" rel="noopener noreferrer">
+                        {t("来源 ↗")}
+                      </a>
                     </>
                   )}
               </dd>
@@ -229,7 +237,9 @@ export function VehicleDetails({
                   <>
                     {" "}
                     ·{" "}
-                    <a href={performance.source} target="_blank" rel="noopener noreferrer">{t("来源 ↗")}</a>
+                    <a href={performance.source} target="_blank" rel="noopener noreferrer">
+                      {t("来源 ↗")}
+                    </a>
                   </>
                 )}
               </dd>
@@ -266,7 +276,9 @@ export function VehicleDetails({
                 href={unit.store}
                 target="_blank"
                 rel="noreferrer"
-              >{t("官方礼包 ↗")}</GameLinkButton>
+              >
+                {t("官方礼包 ↗")}
+              </GameLinkButton>
             )}
             {unit.market && (
               <GameLinkButton
@@ -275,7 +287,9 @@ export function VehicleDetails({
                 href={unit.market}
                 target="_blank"
                 rel="noreferrer"
-              >{t("市场 ↗")}</GameLinkButton>
+              >
+                {t("市场 ↗")}
+              </GameLinkButton>
             )}
           </div>
         </div>
@@ -337,7 +351,10 @@ export function VehicleDetails({
               <section className="wt-detail-route" aria-labelledby="wt-detail-route-title">
                 <div className="wt-detail-section-heading">
                   <h3 id="wt-detail-route-title">{t("必要前置路线")}</h3>
-                  <span>{Math.max(0, path.length - 1)}{t("辆前置")}</span>
+                  <span>
+                    {Math.max(0, path.length - 1)}
+                    {t("辆前置")}
+                  </span>
                 </div>
                 <ol className="wt-detail-route-list">
                   {path.map((previous) => (

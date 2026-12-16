@@ -18,8 +18,13 @@ export function UserFeedback({
   const path = useRouterState({ select: (state) => state.location.pathname });
   return (
     <>
-      <button type="button" className="wt-feedback-trigger" onClick={() => setOpen(true)}>
-        {t("我要反馈")}
+      <button
+        type="button"
+        className="wt-feedback-trigger"
+        title={t("我要反馈")}
+        onClick={() => setOpen(true)}
+      >
+        {t("反馈建议")}
       </button>
       {open && (
         <Modal title={t("我要反馈")} close={() => setOpen(false)} className="wt-feedback-dialog">

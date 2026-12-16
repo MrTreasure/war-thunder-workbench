@@ -72,7 +72,7 @@ export function useWorkbenchPage(page: "tree" | "lineups") {
   return pages[page];
 }
 export function WorkbenchProvider({ children }: { children: ReactNode }) {
- useLocale();
+  useLocale();
   const workspace = useAccountWorkspace();
   const { user } = useWorkbenchAccount();
   const accountId = user?.id || "";
@@ -481,7 +481,8 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       return next;
     });
   function add(item: CartItem) {
-    if (cart.some((old) => old.fingerprint === item.fingerprint)) return t("这份报价已经在购物车中。");
+    if (cart.some((old) => old.fingerprint === item.fingerprint))
+      return t("这份报价已经在购物车中。");
     if (cart.length >= 500) return t("购物车已满，请导出备份并移除部分报价。");
     const replacing =
       item.kind === "modifications" &&
@@ -593,7 +594,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
             <span>
               <strong>{t("筛选与操作")}</strong>
               <small>
-                {P.countries[country] || t("选择国家")} · {P.categories[category]} ·{" "}
+                {t(P.countries[country] || "选择国家")} · {t(P.categories[category])} ·{" "}
                 {mode.toUpperCase()}
                 {query ? ` · 搜索：${query}` : filter !== "all" ? t(" · 已筛选") : ""}
               </small>
@@ -609,10 +610,10 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                 <summary
                   onKeyDown={countryKeys}
                   className="country-trigger"
-                  aria-label={`选择国家：${P.countries[country] || t("未选择")}`}
+                  aria-label={t("选择国家：{0}", [t(P.countries[country] || "未选择")])}
                 >
                   {country && <img className="country-flag" alt="" src={P.flags[country]} />}
-                  <span>{P.countries[country] || t("选择国家")}</span>
+                  <span>{t(P.countries[country] || "选择国家")}</span>
                   <Chevron className="country-chevron" />
                 </summary>
                 <div className="country-options">
@@ -632,7 +633,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                       }}
                     >
                       <img className="country-flag" alt="" src={P.flags[id]} />
-                      <span>{name}</span>
+                      <span>{t(name)}</span>
                       <span className="country-selected">{country === id ? "✓" : ""}</span>
                     </button>
                   ))}
@@ -650,18 +651,21 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                     chooseCategory(id);
                   }}
                 >
-                  {name}
+                  {t(name)}
                 </button>
               ))}
             </div>
             <div className="tree-status">
               <div>
                 <strong>
-                  {P.countries[country] || t("选择国家")} / {P.categories[category]}
+                  {t(P.countries[country] || "选择国家")} / {t(P.categories[category])}
                 </strong>
                 <span>
                   {tree
-                    ? `${tree.counts.research} 辆常规研发 · ${tree.counts.special} 辆独立获取`
+                    ? t("{0} 辆常规研发 · {1} 辆独立获取", [
+                        tree.counts.research,
+                        tree.counts.special,
+                      ])
                     : !country
                       ? t("选定国家后读取资料")
                       : countryEntry && loadedCountry?.key !== currentKey
@@ -671,12 +675,18 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
               </div>
               <div className="legend">
                 <span>
-                  <i className="legend-line" />{t("前置研发")}</span>
+                  <i className="legend-line" />
+                  {t("前置研发")}
+                </span>
                 <span>
-                  <i className="legend-folder" />{t("折叠组")}</span>
+                  <i className="legend-folder" />
+                  {t("折叠组")}
+                </span>
                 <span>
-                  <i className="legend-gold" />{t("独立获取")}</span>
-                <span>左上金色条纹：新载具</span>
+                  <i className="legend-gold" />
+                  {t("独立获取")}
+                </span>
+                <span>{t("左上金色条纹：新载具")}</span>
               </div>
             </div>
           </nav>
@@ -706,19 +716,26 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                         <small>Rank {unit.rank}</small>
                       </button>
                     ))}
-                    <p>{matches.length}{t("个匹配；点击定位并高亮路线。")}</p>
+                    <p>
+                      {matches.length}
+                      {t("个匹配；点击定位并高亮路线。")}
+                    </p>
                   </div>
                 )}
               </div>
-              <label className="compact-field">{t("高亮权重")}<GameSelect value={mode} onValueChange={(value) => setMode(value as Mode)}>
+              <label className="compact-field">
+                {t("高亮权重")}
+                <GameSelect value={mode} onValueChange={(value) => setMode(value as Mode)}>
                   {(Object.entries(modes) as [Mode, string][]).map(([id, name]) => (
                     <option value={id} key={id}>
-                      {name} {id.toUpperCase()}
+                      {t(name)} {id.toUpperCase()}
                     </option>
                   ))}
                 </GameSelect>
               </label>
-              <label className="compact-field">{t("右侧载具")}<GameSelect value={filter} onValueChange={(value) => setFilter(value)}>
+              <label className="compact-field">
+                {t("右侧载具")}
+                <GameSelect value={filter} onValueChange={(value) => setFilter(value)}>
                   <option value="all">{t("全部特殊载具")}</option>
                   <option value="premium">{t("高级载具")}</option>
                   <option value="gold">{t("金币车")}</option>
@@ -727,13 +744,18 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                   <option value="other">{t("活动 / 其他")}</option>
                 </GameSelect>
               </label>
-              <button className="quiet-button calc-open" disabled={!tree} onClick={openParts}>{t("研发配件")}</button>
+              <button className="quiet-button calc-open" disabled={!tree} onClick={openParts}>
+                {t("研发配件")}
+              </button>
               <button
                 className="quiet-button calc-open"
                 disabled={!tree}
                 onClick={() => setModal("vehicle")}
-              >{t("研发载具")}</button>
-              <button className="quiet-button cart-button" onClick={() => setModal("cart")}>{t("购物车")}{" "}
+              >
+                {t("研发载具")}
+              </button>
+              <button className="quiet-button cart-button" onClick={() => setModal("cart")}>
+                {t("购物车")}{" "}
                 <span className="cart-badge" key={pulse}>
                   {cart.length}
                 </span>
@@ -752,7 +774,8 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                 className="quiet-button wt-vehicle-compare-trigger"
                 onClick={() => setComparisonOpen(true)}
                 aria-haspopup="dialog"
-              >{t("载具对比")}{" "}
+              >
+                {t("载具对比")}{" "}
                 <span className="cart-badge">
                   {comparedVehicles.length} / {VEHICLE_COMPARE_LIMIT}
                 </span>
@@ -814,7 +837,9 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
               if (countryPicker.current) countryPicker.current.open = false;
               mobileToolsToggle.current?.focus();
             }}
-          >{t("收起并查看科技树")}</button>
+          >
+            {t("收起并查看科技树")}
+          </button>
         </div>
       </section>
       <main
@@ -846,7 +871,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                   }}
                 >
                   <img src={P.flags[id]} alt="" />
-                  <span>{name}</span>
+                  <span>{t(name)}</span>
                   <small>{t("查看研发树 →")}</small>
                 </button>
               ))}
@@ -899,7 +924,9 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
               {loadedCountry?.key === currentKey
                 ? cacheLabel(loadedCountry.cache)
                 : t("选定国家后读取资料")}
-              {!remembered ? t(" · 无法记住选择") : ""}{t("· 数据以游戏内为准")}</span>
+              {!remembered ? t(" · 无法记住选择") : ""}
+              {t("· 数据以游戏内为准")}
+            </span>
           </div>
         </footer>
         {unit && (
@@ -973,7 +1000,9 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
         researchTree &&
         (accountId && (workspace?.userId !== accountId || !workspace.ready) ? (
           <Modal title={t("正在读取云端研发计划")} close={() => setModal(null)}>
-            <p className="calc-note">{t("请等待账号数据读取完成。如读取失败，可从用户名菜单打开云端数据重试。")}</p>
+            <p className="calc-note">
+              {t("请等待账号数据读取完成。如读取失败，可从用户名菜单打开云端数据重试。")}
+            </p>
           </Modal>
         ) : (
           <VehicleCalculator

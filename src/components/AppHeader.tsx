@@ -12,7 +12,6 @@ import { UserFeedback } from "../UserFeedback";
 import { workbenchPage } from "../features";
 
 export function AppHeader() {
-  useLocale();
   const locale = useLocale();
 
   const [feedbackOpen, setFeedbackOpen] = useState(false);

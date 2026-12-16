@@ -1,4 +1,4 @@
-import { t } from "./i18n/core";
+import { t, vehicleName } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 import { useGaijin } from "./GaijinContext";
 import { personalVehicleResearchDisplay } from "./vehicle-research-display";
@@ -11,7 +11,6 @@ import roleIcons from "../data/vehicle-role-icons.json";
 import type { CSSProperties } from "react";
 import type { Catalog, Mode, PackPrice, MarketPrice, Vehicle } from "./models";
 import { useAccountWorkspace } from "./workspace-context";
-import { vehicleDisplayName } from "./vehicle-display-name";
 import { VehicleThumbnail } from "./VehicleThumbnail";
 import { compactResearchPoints } from "./research-number-format";
 import { format } from "./quotes";
@@ -102,7 +101,7 @@ export function VehicleTile({
   /** Battle history uses the earned RP snapshot, never current research progress. */
   showResearchProgress?: boolean;
 }) {
- useLocale();
+  useLocale();
   const facts = useVehicleFacts();
   const unit =
     suppliedUnit.br && suppliedUnit.role ? suppliedUnit : withVehicleFacts(suppliedUnit, facts);
@@ -148,9 +147,14 @@ export function VehicleTile({
   )[unit.id];
   const acquisition = registeredAcquisition ?? unit.acquisition;
   const tournament = !market && acquisition?.kind === "tournament";
-  const acquisitionLabel = tournament ? t("赛事") : acquisition?.label || (premium ? t("高级") : t("特殊"));
-  const availability = !market && unit.kind !== "pack" ? acquisition?.availabilityLabel : undefined;
-  const name = vehicleDisplayName(unit.name);
+  const acquisitionLabel = tournament
+    ? t("赛事")
+    : (acquisition?.label ? t(acquisition.label) : "") || (premium ? t("高级") : t("特殊"));
+  const availability =
+    !market && unit.kind !== "pack" && acquisition?.availabilityLabel
+      ? t(acquisition.availabilityLabel)
+      : undefined;
+  const name = vehicleName(unit);
   const price = unit.packPrice;
   const quotedCents =
     packQuote && Number.isSafeInteger(packQuote.amountCents) && (packQuote.amountCents ?? 0) > 0
@@ -176,14 +180,16 @@ export function VehicleTile({
     : null;
   const exact = research
     ? pendingPurchaseSl != null
-      ? `待购买 ${format(pendingPurchaseSl)} 银狮`
+      ? t("待购买 {0} 银狮", [format(pendingPurchaseSl)])
       : unit.rp === 0
-        ? "无需研发"
+        ? t("无需研发")
         : displayedRp === 0
-          ? "已研发"
+          ? t("已研发")
           : displayedRp == null
             ? t("研发点 —")
-            : `${remainingRp != null ? "剩余 " : ""}${format(displayedRp)} RP`
+            : remainingRp != null
+              ? t("剩余 {0} RP", [format(displayedRp)])
+              : `${format(displayedRp)} RP`
     : unit.kind === "gold"
       ? unit.price == null && unit.ge == null
         ? t("暂无报价")
@@ -194,7 +200,7 @@ export function VehicleTile({
           ? `${acquisition.label} · ${acquisition.reason}`
           : premium
             ? t("高级载具")
-            : catalog.kinds[unit.kind || ""] || t("特殊载具");
+            : t(catalog.kinds[unit.kind || ""] || t("特殊载具"));
   const displayCountry =
     countryFlag?.name ||
     countryLabel ||
@@ -252,10 +258,10 @@ export function VehicleTile({
         (showAcquisition
           ? `${name}，${country ? (countryFlag?.name || countryLabel || bootstrap.countries[country as keyof typeof bootstrap.countries] || country) + "，" : ""}Rank ${unit.rank || "—"}${owned ? t("，已拥有") : ""}，${exact}${onSelect ? t("，查看载具详情") : ""}`
           : `${name}${owned ? t("，已拥有") : ""}${onSelect ? t("，查看载具详情") : ""}`) +
-        (showNew ? "，新载具" : "") +
-        (release.preview ? "，解包预览" : "")
+        (showNew ? t("，新载具") : "") +
+        (release.preview ? t("，解包预览") : "")
       }
-      title={`${showAcquisition ? `${name} · ${exact}` : name}${showNew ? " · 新载具" : ""}${release.preview ? " · 解包预览，参数可能调整" : ""}`}
+      title={`${showAcquisition ? `${name} · ${exact}` : name}${showNew ? t(" · 新载具") : ""}${release.preview ? t(" · 解包预览，参数可能调整") : ""}`}
     >
       {(showNew || release.preview) && (
         <img
@@ -263,14 +269,14 @@ export function VehicleTile({
           src={newVehicleIcon}
           width={50}
           height={50}
-          alt={release.preview ? "解包预览" : "新载具"}
+          alt={release.preview ? t("解包预览") : t("新载具")}
           draggable={false}
         />
       )}
       {owned && (
         <span
           className="wt-game-owned"
-          title="已拥有 · 来自关联游戏账号的车库"
+          title={t("已拥有 · 来自关联游戏账号的车库")}
           aria-label={t("已拥有")}
         />
       )}
@@ -286,7 +292,7 @@ export function VehicleTile({
                 className="wt-game-research-progress"
                 value={researchProgress.value}
                 max={researchProgress.max}
-                aria-label="载具研发进度"
+                aria-label={t("载具研发进度")}
                 data-research-active={researchActive}
               />
             )}
@@ -295,12 +301,12 @@ export function VehicleTile({
                 {pendingPurchaseSl != null
                   ? compactResearchPoints(pendingPurchaseSl)
                   : unit.rp === 0
-                    ? "无需研发"
+                    ? t("无需研发")
                     : displayedRp == null
                       ? "—"
                       : displayedRp === 0
                         ? remainingRp === 0
-                          ? "已研发"
+                          ? t("已研发")
                           : t("初始")
                         : compactResearchPoints(displayedRp)}
                 {(pendingPurchaseSl != null || displayedRp !== 0) && (
@@ -328,7 +334,7 @@ export function VehicleTile({
               </>
             ) : unit.kind === "pack" ? (
               unit.packPrice?.availability === "preorder" ? (
-                "预购礼包"
+                t("预购礼包")
               ) : (
                 t("礼包")
               )
@@ -356,8 +362,8 @@ export function VehicleTile({
                 ? { maskImage: `url("${roleIcon}")`, WebkitMaskImage: `url("${roleIcon}")` }
                 : undefined
             }
-            title={catalog.roles[unit.role || ""] || t("常规载具")}
-            aria-label={catalog.roles[unit.role || ""] || t("常规载具")}
+            title={t(catalog.roles[unit.role || ""] || t("常规载具"))}
+            aria-label={t(catalog.roles[unit.role || ""] || t("常规载具"))}
           />
         )}
       </span>
