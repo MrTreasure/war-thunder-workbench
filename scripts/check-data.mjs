@@ -1,3 +1,4 @@
+import { projectUnit } from "./catalog-optimization.mjs";
 import { inspectDossiers } from "./dossier-coverage.mjs";
 import { writeFile as writeCoverage } from "node:fs/promises";
 import { encodeCsv, countryBody } from "../src/country-csv.mjs";
@@ -659,6 +660,12 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
   assert.equal(createHash("sha256").update(module).digest("hex"), entry.transportSha256);
   assert.equal(payload.schemaVersion, 2);
   assert.equal(payload.country, country);
+  assert.deepEqual(payload.datamine, entry.datamine);
+  assert.deepEqual(payload.rewardSources, (await read("data/datamine-rewards.json")).sources);
+  assert.deepEqual(
+    await readFile(resolve(root, "data/generated/countries", entry.key + ".js"), "utf8"),
+    module,
+  );
   assert.equal(payload.checkedAt, catalog.checkedAt);
   assert.deepEqual(payload.lineupCodes, codebook.countries[country]);
   assert.equal(
@@ -679,7 +686,11 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
       if (payload.modifications[unit.id]) releasedParts.add(unit.id);
   }
   for (const category of Object.keys(catalog.categories)) {
-    const expected = catalog.trees[category][country];
+    const expected = structuredClone(catalog.trees[category][country]);
+    for (const rank of expected?.ranks ?? [])
+      for (const node of [...rank.research, ...rank.special])
+        for (const unit of node.members)
+          projectUnit(unit, !!payload.modifications[unit.id]?.items.length);
     const promoted =
       payload.trees[category]?.ranks
         .flatMap((rank) => [...rank.research, ...rank.special].flatMap((node) => node.members))
@@ -702,7 +713,11 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
             ),
         );
         assert(!payload.previewVehicles.some((row) => row.unit.id === unit.id));
-        assert.equal(unit.release.announcement, releaseRegistry.confirmations.source.url);
+        assert.equal(
+          unit.release.announcement,
+          releaseRegistry.confirmations.vehicles.find((v) => v.id === unit.id).announcement ??
+            releaseRegistry.confirmations.source.url,
+        );
         assert.deepEqual(unit.br, entry.unit.br);
         assert.equal(unit.rp, entry.unit.rp);
         assert.deepEqual(unit.datamineParameters, entry.unit.datamineParameters);

@@ -1,8 +1,10 @@
+import { countrySnapshot, projectCountry } from "./catalog-optimization.mjs";
+import { validateBaseline } from "./catalog-baseline.mjs";
 import { releaseDossiers } from "./release-dossiers.mjs";
 import { withDatamineVehicles } from "../src/datamine-vehicle-preview.ts";
 import { indexTree } from "../src/planner.ts";
 import { prepareAppearance } from "./prepare-appearance.mjs";
-import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, link, copyFile, rename } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
@@ -48,7 +50,7 @@ validateDatamineRewards(datamineRewards);
 const dataminePreview = await json("datamine-vehicle-preview.json");
 const enrich = dataminePreview.dossierSchema === 1 ? releaseDossiers(vehicleDetails) : null;
 const confirmedRelease = dataminePreview.confirmations;
-const confirmedIds = new Set(confirmedRelease?.vehicles.map((v) => v.id));
+const confirmedIds = new Map(confirmedRelease?.vehicles.map((v) => [v.id, v]));
 const releaseDates = await json("vehicle-releases.json");
 const parameterFacts = new Map(
   dataminePreview.vehicles
@@ -286,7 +288,7 @@ await writeFile(
 );
 // The complete snapshot is for build-time checks only; it is never published.
 await writeFile(resolve(root, "data/generated/catalog.json"), JSON.stringify(catalog) + "\n");
-const { trees: allTrees, audit, ...metadata } = catalog;
+const { trees: allTrees, audit, datamineNormalization: _privateHistory, ...metadata } = catalog;
 const bootstrap = {
   ...metadata,
   availability: Object.fromEntries(
@@ -298,10 +300,20 @@ const bootstrap = {
     ]),
   ),
 };
-const manifest = { schemaVersion: 4, countries: {} };
+const previous = validateBaseline(await json("catalog-baseline.json")).manifest;
+const sourceVersion = { version: dataminePreview.version, commit: dataminePreview.commit };
+const manifest = { schemaVersion: 4, layout: 2, datamine: sourceVersion, countries: {} };
+const legacyHashes = {};
 const countryModules = [];
-async function emit(country, body) {
-  const csv = encodeCsv(countryBody(body));
+async function emit(country, original) {
+  if (!previous.layout)
+    legacyHashes[country] = createHash("sha256")
+      .update(encodeCsv(countryBody(original)))
+      .digest("hex");
+  const { body, csv } = countrySnapshot(
+    projectCountry(original, datamineRewards.sources),
+    previous.countries[country],
+  );
   const transport = `export default ${JSON.stringify(csv)};\n`;
   const sha256 = createHash("sha256").update(csv).digest("hex");
   const transportSha256 = createHash("sha256").update(transport).digest("hex");
@@ -312,8 +324,16 @@ async function emit(country, body) {
     resolve(root, "data/generated/countries", key + ".json"),
     JSON.stringify(body) + "\n",
   );
-  await writeFile(resolve(root, "data/generated/countries", key + ".js"), transport);
-  await writeFile(resolve(root, "src/generated/countries", stem + ".ts"), transport);
+  const js = resolve(root, "data/generated/countries", key + ".js"),
+    ts = resolve(root, "src/generated/countries", stem + ".ts");
+  await writeFile(js + ".next", transport);
+  await rename(js + ".next", js);
+  try {
+    await link(js, ts);
+  } catch (error) {
+    if (!["EXDEV", "ENOTSUP", "EPERM", "EOPNOTSUPP"].includes(error.code)) throw error;
+    await copyFile(js, ts);
+  }
   countryModules.push(`${JSON.stringify(key)}: () => import("./countries/${stem}.ts")`);
   return {
     key,
@@ -324,6 +344,7 @@ async function emit(country, body) {
     transportSha256,
     transportBytes: Buffer.byteLength(transport),
     checkedAt: body.checkedAt,
+    datamine: body.datamine,
     // Keep the index compatible with already shipped 64 KiB readers. Full
     // field-level provenance remains in the hash-verified country payload.
     sources: Object.fromEntries(
@@ -376,18 +397,21 @@ for (const country of Object.keys(catalog.countries)) {
             if (seen.has(unit.id)) throw Error("Duplicate vehicle: " + unit.id);
             seen.add(unit.id);
             if (confirmedIds.has(unit.id)) {
+              const confirmation = confirmedIds.get(unit.id);
               unit.release = {
                 status: "released",
-                date: releaseDates.vehicles[unit.id] ?? confirmedRelease.announcedAt + " 00:00:00",
+                date:
+                  releaseDates.vehicles[unit.id] ??
+                  (confirmation.announcedAt ?? confirmedRelease.announcedAt) + " 00:00:00",
                 recentDays: releaseDates.recentDays,
-                announcement: confirmedRelease.source.url,
+                announcement: confirmation.announcement ?? confirmedRelease.source.url,
                 silverCost: unit.dataminePreview?.silverCost ?? null,
               };
               delete unit.dataminePreview;
               enrich?.(unit, units);
               unit.provenance = {
                 ...unit.provenance,
-                announcement: confirmedRelease.source.url,
+                announcement: confirmation.announcement ?? confirmedRelease.source.url,
                 sourceLabel: "客户端配置",
               };
             }
@@ -433,4 +457,9 @@ await writeFile(
 );
 console.log(
   `Prepared ${catalog.audit.length} national trees in one file per country (all categories and modifications); no full catalog is published.`,
+);
+
+await writeFile(
+  resolve(root, "data/generated/legacy-country-hashes.json"),
+  JSON.stringify(legacyHashes) + "\n",
 );

@@ -1,3 +1,4 @@
+import { compactEvidence } from "./catalog-optimization.mjs";
 /** Optional data-maintenance inputs. Frontend builds never hydrate these files. */
 import { readFile, writeFile, mkdir, rename, rm } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
@@ -17,6 +18,12 @@ export const sourceNames = [
   "modification-tiers.json",
   "vehicle-details.json",
 ];
+function compactSource(name, body) {
+  if (!["trees.json", "localization.json"].includes(name)) return body;
+  const doc = JSON.parse(body);
+  if (!doc.datamineNormalization) return body;
+  return JSON.stringify(compactEvidence(doc), null, 2) + "\n";
+}
 const sha = (body) => createHash("sha256").update(body).digest("hex");
 const lockPath = resolve(root, "data/catalog-build-source.json");
 async function atomic(path, body) {
@@ -118,7 +125,8 @@ export async function hydrateCatalogSource({ directory = root, fetchSource = fet
   }
   const files = decodeSource(body, lock);
   // Preserve locally edited candidate inputs. Hydration only restores missing files.
-  for (const name of missing) await atomic(resolve(directory, "data", name), files[name]);
+  for (const name of missing)
+    await atomic(resolve(directory, "data", name), compactSource(name, files[name]));
   console.log(
     `Restored ${missing.length} verified data-maintenance inputs (excluded from frontend source).`,
   );
@@ -132,7 +140,7 @@ export async function exportCatalogSource({ sourceCommit } = {}) {
   const files = {},
     proofs = {};
   for (const name of sourceNames) {
-    const body = await readFile(resolve(root, "data", name), "utf8");
+    const body = compactSource(name, await readFile(resolve(root, "data", name), "utf8"));
     JSON.parse(body);
     files[name] = body;
     proofs[name] = { bytes: Buffer.byteLength(body), sha256: sha(body) };
@@ -163,8 +171,13 @@ export async function cleanCatalogSource({ directory = root } = {}) {
   for (const name of sourceNames) {
     try {
       const body = await readFile(resolve(directory, "data", name));
-      if (sha(body) !== lock.files[name].sha256)
-        throw Error("Refusing to remove edited catalog input: " + name);
+      if (sha(body) !== lock.files[name].sha256) {
+        const archived = await readFile(
+          resolve(directory, "artifacts/catalog-source", lock.sha256 + ".js"),
+        ).catch(() => null);
+        if (!archived || sha(compactSource(name, decodeSource(archived, lock)[name])) !== sha(body))
+          throw Error("Refusing to remove edited catalog input: " + name);
+      }
       existing.push(name);
     } catch (error) {
       if (error.code !== "ENOENT") throw error;

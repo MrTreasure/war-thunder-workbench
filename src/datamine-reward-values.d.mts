@@ -20,7 +20,7 @@ export interface DatamineRewards extends DatamineRewardValues {
   commit: string;
   checkedAt: string;
   source: string;
-  sources: { path: string; commit: string; bytes: number; sha256: string; checkedAt: string }[];
+  sources?: { path: string; commit: string; bytes: number; sha256: string; checkedAt: string }[];
 }
 export function rewardValues(
   cost: unknown,

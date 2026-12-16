@@ -93,11 +93,59 @@ test("cleanup refuses edited inputs before deleting any canonical file", async (
     assert.equal(await readFile(join(directory, "data/trees.json"), "utf8"), files["trees.json"]);
     await writeFile(join(directory, "data/research.json"), files["research.json"]);
     await mkdir(join(directory, "data/generated/protection-targets"), { recursive: true });
-    await writeFile(join(directory, "data/generated/protection-targets/retain.json"), "unrelated feature output");
+    await writeFile(
+      join(directory, "data/generated/protection-targets/retain.json"),
+      "unrelated feature output",
+    );
     await cleanCatalogSource({ directory });
-    assert.equal(await readFile(join(directory, "data/generated/protection-targets/retain.json"), "utf8"), "unrelated feature output");
+    assert.equal(
+      await readFile(join(directory, "data/generated/protection-targets/retain.json"), "utf8"),
+      "unrelated feature output",
+    );
     await assert.rejects(readFile(join(directory, "data/trees.json")), { code: "ENOENT" });
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+import { compactEvidence, fieldEvidence, countrySnapshot } from "./catalog-optimization.mjs";
+test("shared evidence retains distinct reads, detects corruption and prunes orphan references", () => {
+  const proof = { version: { checkedAt: "A", sha256: "abc" } };
+  const doc = {
+    datamineNormalization: {
+      fields: {
+        a: { sourceEvidence: proof },
+        b: { sourceEvidence: structuredClone(proof) },
+        c: { sourceEvidence: { version: { ...proof.version, checkedAt: "B" } } },
+      },
+    },
+  };
+  compactEvidence(doc);
+  const n = doc.datamineNormalization;
+  assert.equal(Object.keys(n.evidenceByHash).length, 2);
+  assert.deepEqual(fieldEvidence(n, n.fields.a), proof);
+  assert.notEqual(n.fields.a.sourceEvidenceRef, n.fields.c.sourceEvidenceRef);
+  delete n.fields.c;
+  compactEvidence(doc);
+  assert.equal(Object.keys(n.evidenceByHash).length, 1);
+  n.evidenceByHash[n.fields.a.sourceEvidenceRef].version.sha256 = "bad";
+  assert.throws(() => compactEvidence(doc), /mismatch/);
+});
+test("global-only changes reuse verified snapshots; new and promoted entries invalidate their own country", () => {
+  const prior = { commit: "a".repeat(40), version: "1.0.0.0" },
+    next = { commit: "b".repeat(40), version: "1.0.0.1" };
+  const base = { datamine: prior, country: "example", trees: {}, previewVehicles: [] };
+  const first = countrySnapshot(base);
+  const index = { datamine: prior, sha256: sha(first.csv) };
+  const check = countrySnapshot({ ...base, datamine: next }, index);
+  assert.equal(check.csv, first.csv);
+  const preview = { ...base, datamine: next, previewVehicles: [{ unit: { id: "new" } }] };
+  const added = countrySnapshot(preview, index);
+  assert.notEqual(added.csv, first.csv);
+  assert.deepEqual(added.body.datamine, next);
+  const shipped = countrySnapshot(
+    { ...base, datamine: next, trees: { ground: [{ id: "new" }] } },
+    { datamine: next, sha256: sha(added.csv) },
+  );
+  assert.notEqual(shipped.csv, added.csv);
 });

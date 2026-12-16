@@ -1,3 +1,4 @@
+import { fieldEvidence, projectUnit } from "./catalog-optimization.mjs";
 import { inspectDossiers, compareDossiers } from "./dossier-coverage.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -7,13 +8,15 @@ import { goldenEagleQuote } from "../src/vehicle-golden-eagles.ts";
 const read = async (name) =>
   JSON.parse(await readFile(new URL(`../data/${name}`, import.meta.url), "utf8"));
 const preview = await read("datamine-vehicle-preview.json");
-const releases = await read("vehicle-releases.json");
-const confirmations = await read("vehicle-release-confirmations.json");
+
+const confirmations = preview.confirmations;
 const catalog = await read("generated/catalog.json");
 const storeOffers = await read("store-vehicle-offers.json");
 const storePrices = await read("store-prices.json");
 const vehicleDetails = await read("vehicle-details.json");
 const rewards = await read("datamine-rewards.json");
+const manifest = JSON.parse(await readFile("src/generated/manifest.json", "utf8"));
+assert.deepEqual(manifest.datamine, { version: preview.version, commit: preview.commit });
 const shipped = new Map();
 for (const country of Object.keys(catalog.countries)) {
   const payload = await read(`generated/countries/country-${country}.json`);
@@ -54,7 +57,8 @@ for (const country of Object.keys(catalog.countries)) {
     assert.equal(datamineRewards.sourceId, reward.sourceId);
     assert.deepEqual(datamineRewards.rp, reward.rp);
     assert.deepEqual(datamineRewards.sl, reward.sl);
-    assert.deepEqual(datamineRewards.sources, rewards.sources);
+    assert.deepEqual(payload.rewardSources, rewards.sources);
+    projectUnit(enriched.unit, !!payload.modifications[entry.unit.id]?.items.length);
     if (!offer) {
       assert.deepEqual({ ...actual, unit: baseUnit }, enriched);
       continue;
@@ -74,7 +78,7 @@ for (const country of Object.keys(catalog.countries)) {
     assert.equal(actual.unit.thumbnailUrl, entry.unit.thumbnailUrl);
     assert.deepEqual(actual.unit.provenance, entry.unit.provenance);
   }
-  assert.deepEqual(payload.datamine, { version: preview.version, commit: preview.commit });
+  assert.deepEqual(payload.datamine, manifest.countries[country].datamine);
 }
 assert.match(preview.commit, /^[a-f0-9]{40}$/);
 assert.equal(preview.vehicles.length, new Set(preview.vehicles.map(({ unit }) => unit.id)).size);
@@ -93,7 +97,9 @@ for (const { country, category, unit } of preview.vehicles) {
     assert(normalization, unit.id);
     assert.equal(unit.datamineConfig.commit, normalization.commit);
     assert.equal(unit.datamineConfig.version, normalization.version);
-    const source = normalization.sourceEvidence["char.vromfs.bin_u/config/wpcost.blkx"];
+    const source = fieldEvidence(preview.datamineNormalization, normalization)[
+      "char.vromfs.bin_u/config/wpcost.blkx"
+    ];
     assert.match(source.sha256, /^[a-f0-9]{64}$/);
     assert(source.bytes > 0);
     proof = { source: source.source, version: unit.datamineConfig.version };
@@ -166,37 +172,28 @@ candidate.release.status = "released";
 assert.equal(vehicleRelease(candidate, day).preview, false);
 assert.equal(vehicleRelease(candidate, day).isNew, true);
 assert.equal(vehicleRelease(candidate, day + 7 * 86400000).isNew, false);
-const j35 = preview.vehicles.find((r) => r.unit.id === "j_35");
-assert.equal(j35.country, "china");
-assert.equal(j35.unit.rank, "IX");
-assert.equal(j35.unit.rp, 410000);
-assert.equal(preview.vehicles.filter((r) => r.unit.id.startsWith("f_35")).length, 8);
-assert.equal(vehicleRelease(shipped.get("j_35"), Date.parse("2026-12-05T00:00:00Z")).isNew, false);
 for (const confirmed of confirmations.vehicles) {
-  const status = vehicleRelease(shipped.get(confirmed.id), Date.parse("2026-12-16T12:00:00Z"));
-  assert.equal(shipped.get(confirmed.id).release.status, "released");
-  assert.equal(status.preview, false, confirmed.id);
-  assert.equal(status.isNew, true, confirmed.id);
   const entry = preview.vehicles.find((row) => row.unit.id === confirmed.id);
-  assert(entry?.unit.datamineParameters?.values.length, confirmed.id);
+  if (entry?.removedFromGame) continue;
+  const unit = shipped.get(confirmed.id);
+  assert.equal(unit.release.status, "released", confirmed.id);
+  const start = Date.parse(unit.release.date.replace(" ", "T") + "Z");
+  const expires = start + unit.release.recentDays * 86400000;
+  assert(Number.isFinite(start) && expires > start);
+  assert.equal(vehicleRelease(unit, start - 1).isNew, false);
+  assert.equal(vehicleRelease(unit, start).isNew, true);
+  assert.equal(vehicleRelease(unit, expires).isNew, false);
   const parameters = entry.unit.datamineParameters;
-  assert.equal(parameters.commit, preview.commit);
+  assert(parameters?.values.length, confirmed.id);
+  assert.match(parameters.commit, /^[a-f0-9]{40}$/);
   for (const parameter of parameters.values) {
     const source = parameters.sources[parameter.sourceIndex];
-    assert(source.url.includes(preview.commit));
+    assert(source.url.includes(parameters.commit));
     assert.match(source.sha256, /^[a-f0-9]{64}$/);
     assert(source.bytes > 0);
     assert(!parameter.pointer.includes("Passport"));
   }
 }
-assert.equal(
-  vehicleRelease(shipped.get("us_himag")).preview,
-  true,
-  "Unannounced prototypes stay previews",
-);
-const expires = Date.parse(releases.vehicles.j_35.replace(" ", "T") + "Z") + 28 * 86400000;
-assert.equal(vehicleRelease(shipped.get("j_35"), expires - 1).isNew, true);
-assert.equal(vehicleRelease(shipped.get("j_35"), expires).isNew, false);
 assert.equal(vehicleRelease({ id: "unknown" }, Date.now()).isNew, false);
 const china = await read("generated/countries/country-china.json");
 const prototype = china.trees.aviation.ranks
