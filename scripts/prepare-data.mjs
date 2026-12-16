@@ -362,7 +362,7 @@ for (const country of Object.keys(catalog.countries)) {
   const additions = dataminePreview.vehicles.filter(
     (entry) => entry.country === country && !entry.removedFromGame,
   );
-  if (confirmedRelease) {
+  if (confirmedRelease || enrich) {
     for (const [category, tree] of Object.entries(nationTrees)) {
       const released = additions.filter(
         (entry) => entry.category === category && confirmedIds.has(entry.unit.id),
@@ -397,12 +397,14 @@ for (const country of Object.keys(catalog.countries)) {
         if (!seen.has(entry.unit.id)) throw Error("Missing announced vehicle: " + entry.unit.id);
     }
     for (const entry of additions)
-      if (!confirmedIds.has(entry.unit.id))
+      if (!confirmedIds.has(entry.unit.id)) {
         entry.unit.release = {
           status: "preview",
           date: entry.releaseDate ?? null,
           recentDays: releaseDates.recentDays,
         };
+        enrich?.(entry.unit, units);
+      }
   }
   const payload = {
     schemaVersion: 2,

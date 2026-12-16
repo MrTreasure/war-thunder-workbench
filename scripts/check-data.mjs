@@ -1,3 +1,5 @@
+import { inspectDossiers } from "./dossier-coverage.mjs";
+import { writeFile as writeCoverage } from "node:fs/promises";
 import { encodeCsv, countryBody } from "../src/country-csv.mjs";
 import "./check-tree-row-layout.mjs";
 import { validateTreeRows } from "./tree-row-layout.mjs";
@@ -19,6 +21,7 @@ const gameUpdate = await read("data/game-update-eagles-shadow.json");
 const manifest = await read("src/generated/manifest.json");
 const catalog = await read("data/generated/catalog.json"),
   mods = await read("data/modifications.json");
+const dossiers = {};
 const releaseRegistry = await read("data/datamine-vehicle-preview.json");
 const sourceTrees = await read("data/trees.json");
 for (const { category, country, rank, folder, vehicles } of (
@@ -670,6 +673,11 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
   assert.deepEqual(Object.keys(payload.trees).sort(), Object.keys(catalog.categories).sort());
   const unitIds = new Set();
   const releasedParts = new Set();
+  if (releaseRegistry.dossierSchema === 1) {
+    Object.assign(dossiers, inspectDossiers(payload, releaseRegistry));
+    for (const { unit } of payload.previewVehicles)
+      if (payload.modifications[unit.id]) releasedParts.add(unit.id);
+  }
   for (const category of Object.keys(catalog.categories)) {
     const expected = catalog.trees[category][country];
     const promoted =
@@ -823,4 +831,9 @@ console.log(
     completeItemCosts: completeItems,
     unavailableTotals: ids.size - withTotal,
   }),
+);
+
+await writeCoverage(
+  resolve(root, "data/generated/dossier-coverage.json"),
+  JSON.stringify(dossiers) + "\n",
 );

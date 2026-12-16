@@ -5,6 +5,7 @@ import { readGitSource, fullSha } from "./datamine-git-source.mjs";
 const { values } = parseArgs({
   options: {
     commit: { type: "string" },
+    candidates: { type: "boolean" },
     repository: { type: "string", default: "/vol1/1000/appdata/war-thunder-datamine/repository" },
   },
 });
@@ -12,7 +13,15 @@ const commit = fullSha(values.commit);
 const read = (path) => readGitSource({ repositoryPath: values.repository, commit, path });
 const version = (await read("version")).body.toString().trim();
 const registry = JSON.parse(await readFile("data/datamine-vehicle-preview.json", "utf8"));
-const release = JSON.parse(await readFile("data/vehicle-release-confirmations.json", "utf8"));
+const release = values.candidates
+  ? {
+      vehicles: registry.vehicles
+        .filter((row) => !row.removedFromGame)
+        .map((row) => ({ id: row.unit.id })),
+    }
+  : JSON.parse(await readFile("data/vehicle-release-confirmations.json", "utf8"));
+const costFile = await read("char.vromfs.bin_u/config/wpcost.blkx");
+const costs = JSON.parse(costFile.body);
 if (registry.commit !== commit) throw Error("Refresh registry to the same source commit first");
 let fields = 0;
 for (const confirmed of release.vehicles) {
@@ -44,7 +53,13 @@ for (const confirmed of release.vehicles) {
         : "units/ships/") +
     entry.unit.id +
     ".blkx";
-  const model = await source(path);
+  let model;
+  try {
+    model = await source(path);
+  } catch (error) {
+    if (values.candidates && error.code === "SOURCE_ABSENT") continue;
+    throw error;
+  }
   if (aircraft) {
     for (const [key, label] of [
       ["haveCCIPForRocket", "火箭弹连续计算命中点"],
@@ -90,8 +105,8 @@ for (const confirmed of release.vehicles) {
     ])
       add(model, key, label, unit);
   }
-  const cost = await source("char.vromfs.bin_u/config/wpcost.blkx");
-  cost.data = cost.data[entry.unit.id];
+  const cost = { data: costs[entry.unit.id], index: sources.push(costFile.provenance) - 1 };
+  if (!parameters.length && values.candidates && !cost.data) continue;
   for (const [key, label, unit] of [
     ["crewTotalCount", "成员数量", "人"],
     ["minCrewMemberAliveCount", "最低存活成员配置", "人"],
@@ -104,6 +119,7 @@ for (const confirmed of release.vehicles) {
     if (parameters.length > before)
       parameters.at(-1).pointer = "/" + entry.unit.id + parameters.at(-1).pointer;
   }
+  if (!parameters.length && values.candidates) continue;
   if (!parameters.length) throw Error(`No verified parameters for ${confirmed.id}`);
   entry.unit.datamineParameters = {
     commit,
