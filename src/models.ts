@@ -199,6 +199,19 @@ export interface GroundFireArcs {
   variants: { modificationId: string; sourcePointer: string; weapons: GroundFireArcWeapon[] }[];
 }
 export interface Vehicle {
+  datamineParameters?: {
+    commit: string;
+    version: string;
+    checkedAt: string;
+    sources: { path: string; url: string; bytes: number; sha256: string; checkedAt: string }[];
+    values: {
+      label: string;
+      value: number | boolean;
+      unit: string;
+      pointer: string;
+      sourceIndex: number;
+    }[];
+  };
   datamineAircraft?: {
     commit: string;
     version: string;
@@ -257,6 +270,8 @@ export interface Vehicle {
     availabilityReason?: string;
   };
   gePrice?: {
+    saleStartsAt?: string;
+    saleEndsAt?: string;
     regularGe: number;
     historicalSaleGe: number;
     promotionPercent: number;

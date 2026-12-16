@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "release": "spectre-35",
+  "title": "幽灵35",
+  "announcedAt": "2026-12-16",
+  "source": {
+    "url": "https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en",
+    "checkedAt": "2026-12-16T09:46:37.612Z",
+    "bytes": 123958,
+    "sha256": "88808141ffc27d9324235d350c0d7d567ed4b48f3ccdc30a74274e3fd927388f"
+  },
+  "vehicles": [
+    {
+      "id": "us_m1134",
+      "name": "M1134",
+      "country": "usa",
+      "category": "ground",
+      "announcementName": "M1134"
+    },
+    {
+      "id": "germ_leopard_1a3",
+      "name": "Leopard A3A1",
+      "country": "germany",
+      "category": "ground",
+      "announcementName": "Leopard A3A1"
+    },
+    {
+      "id": "ussr_t_80bv_rm",
+      "name": "T-80BV-RM",
+      "country": "ussr",
+      "category": "ground",
+      "announcementName": "T-80BV-RM"
+    },
+    {
+      "id": "jp_mmpm",
+      "name": "MMPM",
+      "country": "japan",
+      "category": "ground",
+      "announcementName": "MMPM"
+    },
+    {
+      "id": "cn_vn_20",
+      "name": "VN20",
+      "country": "china",
+      "category": "ground",
+      "announcementName": "VN20"
+    },
+    {
+      "id": "it_c1_ariete_hitfact_mk2",
+      "name": "C1 Hitfact Mk.2",
+      "country": "italy",
+      "category": "ground",
+      "announcementName": "C1 Hitfact Mk.2"
+    },
+    {
+      "id": "fr_vbci_philoctetes",
+      "name": "VBCI/T40",
+      "country": "france",
+      "category": "ground",
+      "announcementName": "VBCI/T40"
+    },
+    {
+      "id": "f_35a",
+      "name": "F-35A",
+      "country": "usa",
+      "category": "aviation",
+      "announcementName": "F-35A"
+    },
+    {
+      "id": "p_35a",
+      "name": "P-35A",
+      "country": "usa",
+      "category": "aviation",
+      "announcementName": "P-35A"
+    },
+    {
+      "id": "f_35a_germany",
+      "name": "◄F-35A",
+      "country": "germany",
+      "category": "aviation",
+      "announcementName": "F-35A"
+    },
+    {
+      "id": "f_4f_kws_lv_wtd61",
+      "name": "◄F-4F KWS LV WTD61",
+      "country": "germany",
+      "category": "aviation",
+      "announcementName": "F-4F KWS LV WTD61"
+    },
+    {
+      "id": "su_35s",
+      "name": "Su-35S",
+      "country": "ussr",
+      "category": "aviation",
+      "announcementName": "Su-35S"
+    },
+    {
+      "id": "mig_29m2_egypt",
+      "name": "▄MiG-29M2",
+      "country": "ussr",
+      "category": "aviation",
+      "announcementName": "MiG-29M2"
+    },
+    {
+      "id": "f_35a_raaf",
+      "name": "▄F-35A",
+      "country": "britain",
+      "category": "aviation",
+      "announcementName": "F-35A"
+    },
+    {
+      "id": "mig_29k_india",
+      "name": "▄MiG-29K",
+      "country": "britain",
+      "category": "aviation",
+      "announcementName": "MiG-29K"
+    },
+    {
+      "id": "f_35a_japan",
+      "name": "▅F-35A",
+      "country": "japan",
+      "category": "aviation",
+      "announcementName": "F-35A"
+    },
+    {
+      "id": "f_16bm_indonesia",
+      "name": "◥F-16BM",
+      "country": "japan",
+      "category": "aviation",
+      "announcementName": "F-16BM"
+    },
+    {
+      "id": "j_35",
+      "name": "J-35",
+      "country": "china",
+      "category": "aviation",
+      "announcementName": "J-35"
+    },
+    {
+      "id": "j_15",
+      "name": "J-15",
+      "country": "china",
+      "category": "aviation",
+      "announcementName": "J-15"
+    },
+    {
+      "id": "f_35a_italy",
+      "name": "▄F-35A",
+      "country": "italy",
+      "category": "aviation",
+      "announcementName": "F-35A"
+    },
+    {
+      "id": "f_35a_netherlands",
+      "name": "◘F-35A",
+      "country": "france",
+      "category": "aviation",
+      "announcementName": "F-35A"
+    },
+    {
+      "id": "mirage_2000_9ead_uae",
+      "name": "▄Mirage 2000-9EAD",
+      "country": "france",
+      "category": "aviation",
+      "announcementName": "Mirage 2000-9EAD"
+    },
+    {
+      "id": "f_35a_finland",
+      "name": "▄F-35A",
+      "country": "sweden",
+      "category": "aviation",
+      "announcementName": "F-35A"
+    },
+    {
+      "id": "f_35i_adir",
+      "name": "F-35I",
+      "country": "israel",
+      "category": "aviation",
+      "announcementName": "F-35I"
+    },
+    {
+      "id": "us_cruiser_juneau_class",
+      "name": "USS Juneau",
+      "country": "usa",
+      "category": "ships",
+      "announcementName": "USS Juneau"
+    },
+    {
+      "id": "us_mark6",
+      "name": "Mark VI",
+      "country": "usa",
+      "category": "boats",
+      "announcementName": "Mark VI"
+    },
+    {
+      "id": "germ_type148_marder",
+      "name": "Marder",
+      "country": "germany",
+      "category": "boats",
+      "announcementName": "Marder"
+    },
+    {
+      "id": "ussr_tk_1003",
+      "name": "TK-1003",
+      "country": "ussr",
+      "category": "boats",
+      "announcementName": "TK-1003"
+    },
+    {
+      "id": "jp_destroyer_akizuki1959",
+      "name": "JDS Akizuki",
+      "country": "japan",
+      "category": "ships",
+      "announcementName": "JDS Akizuki"
+    },
+    {
+      "id": "fr_destroyer_jurien_de_la_graviere_class_duchaffault",
+      "name": "Jurien de la Gravière",
+      "country": "france",
+      "category": "ships",
+      "announcementName": "Jurien de la Gravière"
+    },
+    {
+      "id": "us_sub_cachalot",
+      "name": "USS Cachalot",
+      "country": "usa",
+      "category": "ships",
+      "announcementName": "USS Cachalot"
+    },
+    {
+      "id": "us_sub_porpoise",
+      "name": "USS Porpoise",
+      "country": "usa",
+      "category": "ships",
+      "announcementName": "USS Porpoise"
+    },
+    {
+      "id": "us_sub_plunger",
+      "name": "USS Plunger",
+      "country": "usa",
+      "category": "ships",
+      "announcementName": "USS Plunger"
+    },
+    {
+      "id": "us_sub_dolphin",
+      "name": "USS Dolphin",
+      "country": "usa",
+      "category": "ships",
+      "announcementName": "USS Dolphin"
+    },
+    {
+      "id": "germ_sub_type_7",
+      "name": "U-27",
+      "country": "germany",
+      "category": "ships",
+      "announcementName": "U-27"
+    },
+    {
+      "id": "germ_sub_type_7c_41",
+      "name": "U-292",
+      "country": "germany",
+      "category": "ships",
+      "announcementName": "U-292"
+    },
+    {
+      "id": "germ_sub_type_7b",
+      "name": "U-45",
+      "country": "germany",
+      "category": "ships",
+      "announcementName": "U-45"
+    },
+    {
+      "id": "germ_sub_type_9c_40",
+      "name": "U-167",
+      "country": "germany",
+      "category": "ships",
+      "announcementName": "U-167"
+    }
+  ]
+}

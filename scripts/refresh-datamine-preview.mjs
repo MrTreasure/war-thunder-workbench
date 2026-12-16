@@ -77,9 +77,21 @@ for (const entry of preview.vehicles) {
     cost = costs[unit.id],
     position = positions.get(unit.id);
   if (!cost) {
+    if (!position) {
+      // Both identity sources must agree before hiding an obsolete preview.
+      entry.removedFromGame = true;
+      entry.sourceAbsence = {
+        commit,
+        version,
+        checkedAt,
+        sources: [sources[costPath], sources["char.vromfs.bin_u/config/shop.blkx"]],
+      };
+      continue;
+    }
     missing.push(unit.id);
     continue;
   }
+  entry.removedFromGame = false;
   const before = JSON.stringify(unit.datamineConfig?.fields);
   const previousModel = unit.datamineConfig?.fields?.gameModel;
   const fields = Object.fromEntries(

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "vehicles": {
+    "jh_7a_prototype": {
+      "store": null,
+      "market": null,
+      "source": "https://warthunder.com/en/news/10386-shop-the-jh-7a-prototype-is-available-at-a-discount-to-mark-the-anniversary-of-the-jh-7s-first-flight-en",
+      "checkedAt": "2026-12-16T09:50:06.682Z",
+      "gePrice": {
+        "regularGe": 9800,
+        "historicalSaleGe": 6860,
+        "promotionPercent": 30,
+        "saleStartsAt": "2026-12-14T11:00:00Z",
+        "saleEndsAt": "2026-12-17T11:00:00Z",
+        "source": "https://warthunder.com/en/news/10386-shop-the-jh-7a-prototype-is-available-at-a-discount-to-mark-the-anniversary-of-the-jh-7s-first-flight-en",
+        "checkedAt": "2026-12-16T09:50:06.682Z",
+        "sha256": "f956b3596feb9809865a1fc83b5bc30c7a30097fd54dd924e9b39eede2a9cfed",
+        "bytes": 106019,
+        "priceBasis": "explicit_official_price"
+      }
+    }
+  }
+}

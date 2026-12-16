@@ -99,6 +99,58 @@ export function VehiclePerformance({
     })
     .slice(0, display.summaryLimit);
   const id = `performance-${unit.id}-${view}`;
+  if (!metrics.length && unit.datamineParameters?.values.length) {
+    const parameters = unit.datamineParameters;
+    return (
+      <section className="wt-performance" aria-label="客户端配置参数">
+        <div className="wt-performance-header">
+          <h3>客户端配置参数</h3>
+        </div>
+        <p className="calc-note">
+          配置原值，不代表街机／历史模式的初始、完全体或成员组加成后性能。未验证的极速、爬升与盘旋数据保持未知。
+        </p>
+        <div className="wt-performance-scroll" tabIndex={0}>
+          <table className="wt-performance-table">
+            <thead>
+              <tr>
+                <th scope="col">参数</th>
+                <th scope="col">数值</th>
+                <th scope="col">来源</th>
+              </tr>
+            </thead>
+            <tbody>
+              {parameters.values.map((parameter) => (
+                <tr key={`${parameter.sourceIndex}:${parameter.pointer}`}>
+                  <th scope="row">{parameter.label}</th>
+                  <td>
+                    {typeof parameter.value === "boolean"
+                      ? parameter.value
+                        ? "有"
+                        : "无"
+                      : number(parameter.value)}{" "}
+                    {parameter.unit}
+                  </td>
+                  <td>
+                    <a
+                      href={parameters.sources[parameter.sourceIndex].url}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={parameter.pointer}
+                    >
+                      客户端配置
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="calc-note">
+          解包版本 {parameters.version} · 核对 {parameters.checkedAt.slice(0, 10)}
+        </p>
+      </section>
+    );
+  }
   return (
     <section
       className="wt-performance"

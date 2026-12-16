@@ -44,11 +44,17 @@ const vehicleDetails = await json("vehicle-details.json");
 const datamineRewards = await json("datamine-rewards.json");
 validateDatamineRewards(datamineRewards);
 const dataminePreview = await json("datamine-vehicle-preview.json");
+const parameterFacts = new Map(
+  dataminePreview.vehicles
+    .filter((entry) => !entry.removedFromGame && entry.unit.datamineParameters)
+    .map((entry) => [entry.unit.id, entry.unit.datamineParameters]),
+);
 function applyGroundFireArcs(unit) {
   const row = vehicleDetails.vehicles[unit.id]?.groundFireArcs;
   if (row) unit.groundFireArcs = row;
 }
 const storeOffers = await json("store-vehicle-offers.json");
+const goldenEagleOffers = await json("vehicle-golden-eagle-offers.json");
 const localized = (value, proof) => {
   value.nameEn = value.name;
   value.nameZhCN = proof?.nameZhCN || null;
@@ -89,7 +95,7 @@ for (const [unitId, row] of Object.entries(modifications)) {
 }
 function applyPurchaseFacts(unit) {
   const offer = storeOffers.vehicles[unit.id];
-  const proof = offer || purchases[unit.id];
+  const proof = goldenEagleOffers.vehicles[unit.id] || offer || purchases[unit.id];
   if (offer) {
     unit.premium = offer.premium;
     unit.acquisition = {
@@ -107,6 +113,7 @@ function applyPurchaseFacts(unit) {
       unit.kind = "gold";
       unit.price = proof.gePrice.regularGe;
       unit.gePrice = proof.gePrice;
+      delete unit.packPrice;
     }
     unit.store = proof.store || null;
     unit.market = proof.market || null;
@@ -149,6 +156,7 @@ for (const [category, values] of Object.entries(catalog.trees))
     for (const rank of tree.ranks)
       for (const node of [...rank.research, ...rank.special])
         for (const unit of node.members) {
+          if (parameterFacts.has(unit.id)) unit.datamineParameters = parameterFacts.get(unit.id);
           attachDatamineRewards(unit, datamineRewards);
           if (category === "ground") applyGroundFireArcs(unit);
           localized(unit, localization.vehicles[unit.id]);

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "commit": "c76218e0b8c5a85406335b08169104ed9d92e886",
-  "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c76218e0b8c5a85406335b08169104ed9d92e886/char.vromfs.bin_u/config/unittags.blkx",
-  "checkedAt": "2026-12-16T01:52:15.984Z",
+  "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+  "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/unittags.blkx",
+  "checkedAt": "2026-12-16T09:49:29.704Z",
   "recentDays": 28,
   "iconUrl": "https://static.encyclopedia.warthunder.com/gui_skin/item_new.svg",
   "vehicles": {

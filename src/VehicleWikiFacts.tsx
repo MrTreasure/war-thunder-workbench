@@ -4,6 +4,7 @@ import { rpText } from "./TreeCanvas";
 import { ResearchPoints } from "./ResearchPoints";
 import { compactResearchPoints } from "./research-number-format";
 import "./vehicle-wiki-facts.css";
+import { goldenEagleQuote } from "./vehicle-golden-eagles";
 
 const modeLabels = { ab: "街机 AB", rb: "历史 RB", sb: "全真 SB" };
 const percent = (value: number | undefined) =>
@@ -23,6 +24,7 @@ function Reward({ value, mode }: { value: RewardPercent | undefined; mode: "ab" 
   );
 }
 export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
+  const geQuote = goldenEagleQuote(unit);
   const details = unit.wikiDetails,
     rewards = details?.rewards;
   const datamine = unit.datamineRewards;
@@ -67,7 +69,8 @@ export function VehicleWikiFacts({ unit }: { unit: Vehicle }) {
           {unit.gePrice && (
             <p className="wt-vehicle-facts-source">
               <a href={unit.gePrice.source} target="_blank" rel="noreferrer">
-                历史活动价 {unit.gePrice.historicalSaleGe.toLocaleString("zh-CN")} GE · 优惠{" "}
+                {geQuote.sale ? "当前活动价" : "历史活动价"}{" "}
+                {unit.gePrice.historicalSaleGe.toLocaleString("zh-CN")} GE · 优惠{" "}
                 {unit.gePrice.promotionPercent}%
               </a>
               {unit.gePrice.priceBasis === "derived_from_explicit_discount" &&

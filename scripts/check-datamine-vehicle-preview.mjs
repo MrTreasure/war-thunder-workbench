@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { withDatamineVehicles } from "../src/datamine-vehicle-preview.ts";
 import { vehicleRelease } from "../src/vehicle-release.ts";
+import { goldenEagleQuote } from "../src/vehicle-golden-eagles.ts";
 const read = async (name) =>
   JSON.parse(await readFile(new URL(`../data/${name}`, import.meta.url), "utf8"));
 const preview = await read("datamine-vehicle-preview.json");
 const releases = await read("vehicle-releases.json");
+const confirmations = await read("vehicle-release-confirmations.json");
 const catalog = await read("generated/catalog.json");
 const storeOffers = await read("store-vehicle-offers.json");
 const storePrices = await read("store-prices.json");
@@ -13,7 +15,9 @@ const vehicleDetails = await read("vehicle-details.json");
 const rewards = await read("datamine-rewards.json");
 for (const country of Object.keys(catalog.countries)) {
   const payload = await read(`generated/countries/country-${country}.json`);
-  const expected = preview.vehicles.filter((entry) => entry.country === country && !entry.removedFromGame);
+  const expected = preview.vehicles.filter(
+    (entry) => entry.country === country && !entry.removedFromGame,
+  );
   assert.deepEqual(
     payload.previewVehicles.map((row) => row.unit.id),
     expected.map((row) => row.unit.id),
@@ -106,7 +110,7 @@ for (const [category, countries] of Object.entries(catalog.trees)) {
       .flatMap((n) => n.members);
     const ids = new Set(units.map((u) => u.id));
     assert.equal(ids.size, units.length);
-    for (const row of additions.filter((r) => r.category === category))
+    for (const row of additions.filter((r) => r.category === category && !r.removedFromGame))
       assert(ids.has(row.unit.id), row.unit.id);
     for (const rank of tree.ranks)
       for (const side of ["research", "special"]) {
@@ -131,11 +135,40 @@ assert.equal(j35.country, "china");
 assert.equal(j35.unit.rank, "IX");
 assert.equal(j35.unit.rp, 410000);
 assert.equal(preview.vehicles.filter((r) => r.unit.id.startsWith("f_35")).length, 8);
-assert.equal(vehicleRelease("j_35", Date.parse("2026-12-05T00:00:00Z")).isNew, true);
+assert.equal(vehicleRelease("j_35", Date.parse("2026-12-05T00:00:00Z")).isNew, false);
+for (const confirmed of confirmations.vehicles) {
+  const status = vehicleRelease(confirmed.id, Date.parse("2026-12-16T12:00:00Z"));
+  assert.equal(status.preview, false, confirmed.id);
+  assert.equal(status.isNew, true, confirmed.id);
+  const entry = preview.vehicles.find((row) => row.unit.id === confirmed.id);
+  assert(entry?.unit.datamineParameters?.values.length, confirmed.id);
+  const parameters = entry.unit.datamineParameters;
+  assert.equal(parameters.commit, preview.commit);
+  for (const parameter of parameters.values) {
+    const source = parameters.sources[parameter.sourceIndex];
+    assert(source.url.includes(preview.commit));
+    assert.match(source.sha256, /^[a-f0-9]{64}$/);
+    assert(source.bytes > 0);
+    assert(!parameter.pointer.includes("Passport"));
+  }
+}
+assert.equal(vehicleRelease("us_himag").preview, true, "Unannounced prototypes stay previews");
 const expires = Date.parse(releases.vehicles.j_35.replace(" ", "T") + "Z") + 28 * 86400000;
 assert.equal(vehicleRelease("j_35", expires - 1).isNew, true);
 assert.equal(vehicleRelease("j_35", expires).isNew, false);
 assert.equal(vehicleRelease("unknown", Date.now()).isNew, false);
+const china = await read("generated/countries/country-china.json");
+const prototype = china.trees.aviation.ranks
+  .flatMap((rank) => [...rank.research, ...rank.special])
+  .flatMap((node) => node.members)
+  .find((unit) => unit.id === "jh_7a_prototype");
+assert.equal(prototype.kind, "gold");
+assert.equal(prototype.store, null);
+assert.equal(prototype.packPrice, undefined);
+assert.equal(goldenEagleQuote(prototype, Date.parse("2026-12-16T12:00:00Z")).amount, 6860);
+assert.equal(goldenEagleQuote(prototype, Date.parse("2026-12-17T11:00:00Z") - 1).amount, 6860);
+assert.equal(goldenEagleQuote(prototype, Date.parse("2026-12-17T11:00:00Z")).amount, 9800);
+assert.equal(goldenEagleQuote(prototype, Date.parse("2026-12-14T11:00:00Z") - 1).amount, 9800);
 console.log(
   `Datamine preview: ${preview.vehicles.length} sourced vehicles, global version metadata, collision-free country trees, immutable snapshots and marker expiry verified.`,
 );

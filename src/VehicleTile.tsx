@@ -17,6 +17,7 @@ import { cnyPrice } from "./PackPrice";
 import { rating } from "./vehicle-labels";
 import { marketPriceLabel } from "./MarketPrice";
 import { vehicleRelease, newVehicleIcon } from "./vehicle-release";
+import { goldenEagleQuote } from "./vehicle-golden-eagles";
 
 /** A display adapter accepts only known facts; no country data is fetched by a tile. */
 export type VehicleTileUnit = Pick<Vehicle, "id" | "name"> & {
@@ -110,6 +111,7 @@ export function VehicleTile({
     ? personalVehicleResearchDisplay(unit, progressById.get(unit.id), owned)
     : {};
   const displayedRp = remainingRp ?? unit.rp;
+  const geQuote = goldenEagleQuote(unit);
   const researchActive =
     showResearchProgress && gaijinProfile
       ? gaijinProfile.current.some((row) => row.id === unit.id)
@@ -182,9 +184,9 @@ export function VehicleTile({
             ? "研发点 —"
             : `${remainingRp != null ? "剩余 " : ""}${format(displayedRp)} RP`
     : unit.kind === "gold"
-      ? unit.price == null && unit.ge == null
+      ? geQuote.amount == null
         ? "暂无报价"
-        : `${format(unit.price ?? unit.ge!)} GE`
+        : `${format(geQuote.amount)} GE${geQuote.sale ? " · 活动价" : ""}`
       : tournament
         ? `${acquisition!.label} · ${acquisition!.reason}`
         : acquisition?.label
