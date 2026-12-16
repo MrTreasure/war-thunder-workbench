@@ -588,6 +588,120 @@
   ],
   "backgrounds": [
     {
+      "id": "bg-8b00e86496",
+      "title": "幽灵35 · 版本主视觉",
+      "category": "aviation",
+      "era": "modern",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_spectre_35_logo_eng_11453d422ff88c64db0d3e53daa9d691.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_spectre_35_logo_eng_11453d422ff88c64db0d3e53daa9d691.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en",
+      "sourcePageSha256": "85b2bd707df1fa9fc84dacabe30a5f15d6c3233ec0233c6b9022ac9ac81ffe92",
+      "checkedAt": "2026-12-16T09:27:22.940Z",
+      "update": {
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
+        "announcedAt": null,
+        "sourcePage": "https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_spectre_35_logo_eng_11453d422ff88c64db0d3e53daa9d691.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/2560x1440_spectre_35_logo_eng_9b23b19a47a358b0402de7b85eb3877f.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/3840x2160_spectre_35_logo_eng_ba7b7302021945a58ad315bdd47c880a.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "sourceBasis": "Explicit wallpaper download links on the official Spectre 35 major update announcement"
+    },
+    {
+      "id": "bg-be82813eac",
+      "title": "幽灵35 · Su-35S",
+      "category": "aviation",
+      "era": "modern",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_spectre_35_su_35s_logo_eng_99ace59edd8a861aa8e4382cbb5b1e2a.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_spectre_35_su_35s_logo_eng_99ace59edd8a861aa8e4382cbb5b1e2a.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en",
+      "sourcePageSha256": "85b2bd707df1fa9fc84dacabe30a5f15d6c3233ec0233c6b9022ac9ac81ffe92",
+      "checkedAt": "2026-12-16T09:27:22.941Z",
+      "update": {
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
+        "announcedAt": null,
+        "sourcePage": "https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_spectre_35_su_35s_logo_eng_99ace59edd8a861aa8e4382cbb5b1e2a.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/2560x1440_spectre_35_su_35s_logo_eng_ce104ef16158457faa548bd63143e59e.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/3840x2160_spectre_35_su_35s_logo_eng_7088b71768b74e60f6437f21b7bf790e.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "sourceBasis": "Explicit wallpaper download links on the official Spectre 35 major update announcement"
+    },
+    {
+      "id": "bg-289b749a2f",
+      "title": "幽灵35 · J-35",
+      "category": "aviation",
+      "era": "modern",
+      "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_spectre_35_j_35_logo_eng_4076d4f675c46fa24732fd3c2455e01f.jpg",
+      "thumbnail": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_spectre_35_j_35_logo_eng_4076d4f675c46fa24732fd3c2455e01f.jpg",
+      "sourcePage": "https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en",
+      "sourcePageSha256": "85b2bd707df1fa9fc84dacabe30a5f15d6c3233ec0233c6b9022ac9ac81ffe92",
+      "checkedAt": "2026-12-16T09:27:22.941Z",
+      "update": {
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
+        "announcedAt": null,
+        "sourcePage": "https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en"
+      },
+      "variants": [
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/1920x1080_spectre_35_j_35_logo_eng_4076d4f675c46fa24732fd3c2455e01f.jpg",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/2560x1440_spectre_35_j_35_logo_eng_01b53d09ab16cf79e2ba179dadf280a7.jpg",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/3840x2160_spectre_35_j_35_logo_eng_e0f27c0dc7519f3cc4e3d094527d21e9.jpg",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "width": 1920,
+      "height": 1080,
+      "sourceBasis": "Explicit wallpaper download links on the official Spectre 35 major update announcement"
+    },
+    {
       "id": "bg-e46c30df06",
       "title": "J-35",
       "category": "mixed",
@@ -4748,6 +4862,23 @@
         "bg-6dc57fc49e",
         "bg-945570e16b",
         "bg-730a37aa83"
+      ]
+    },
+    {
+      "checkedAt": "2026-12-16T09:29:10.843Z",
+      "pages": [
+        {
+          "url": "https://warthunder.com/en/news/10389-meet-the-spectre-35-major-update-en",
+          "bytes": 123139,
+          "sha256": "85b2bd707df1fa9fc84dacabe30a5f15d6c3233ec0233c6b9022ac9ac81ffe92",
+          "checkedAt": "2026-12-16T09:28:47.382Z",
+          "wallpapers": 3
+        }
+      ],
+      "added": [
+        "bg-8b00e86496",
+        "bg-be82813eac",
+        "bg-289b749a2f"
       ]
     }
   ]
