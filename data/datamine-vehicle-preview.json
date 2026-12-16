@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
   "version": "2.63.0.9",
-  "checkedAt": "2026-12-16T10:12:28.863Z",
+  "checkedAt": "2026-12-16T11:15:54.376Z",
   "sources": {
     "char.vromfs.bin_u/config/wpcost.blkx": {
       "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/12e6e3d4acbb5c4218aeb4c37e52a177e99b123f/char.vromfs.bin_u/config/wpcost.blkx",
@@ -25516,6 +25516,69 @@
           "commit": "d1bd9152c86a232aad6b5ed360757cccff8f5e63",
           "version": "2.62.0.35",
           "checkedAt": "2026-12-13T00:15:52.338Z"
+        },
+        "datamineParameters": {
+          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "version": "2.63.0.9",
+          "checkedAt": "2026-12-16T11:15:53.624Z",
+          "sources": [
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "aces.vromfs.bin_u/gamedata/units/ships/us_pce_842_class.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/units/ships/us_pce_842_class.blkx",
+              "checkedAt": "2026-12-16T11:15:53.621Z",
+              "bytes": 201569,
+              "sha256": "ada23fd64e7297f4423361af78df5d4d290e5b7ee459eb0ce313a024eca23794",
+              "gitBlobSha1": "b7b01883b544183815461c7c22ea6325c75c8f2e",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            },
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "char.vromfs.bin_u/config/wpcost.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/wpcost.blkx",
+              "checkedAt": "2026-12-16T11:15:52.403Z",
+              "bytes": 34687836,
+              "sha256": "8b5acecd9819b346941928505794ace830197edf5f7248e659b4892441a21a71",
+              "gitBlobSha1": "6830313ae9fd6be753868d6b4d283791a40f9a3f",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            }
+          ],
+          "values": [
+            {
+              "label": "空载质量配置",
+              "value": 902000,
+              "unit": "kg",
+              "pointer": "/ShipPhys/mass/Empty",
+              "sourceIndex": 0
+            },
+            {
+              "label": "动力功率配置",
+              "value": 1800,
+              "unit": "hp",
+              "pointer": "/ShipPhys/engines/horsePowers",
+              "sourceIndex": 0
+            },
+            {
+              "label": "成员数量",
+              "value": 99,
+              "unit": "人",
+              "pointer": "/us_pce_842_class/crewTotalCount",
+              "sourceIndex": 1
+            },
+            {
+              "label": "最低存活成员配置",
+              "value": 29,
+              "unit": "人",
+              "pointer": "/us_pce_842_class/minCrewMemberAliveCount",
+              "sourceIndex": 1
+            }
+          ]
         }
       }
     },
@@ -50120,6 +50183,97 @@
               }
             }
           }
+        },
+        "datamineParameters": {
+          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "version": "2.63.0.9",
+          "checkedAt": "2026-12-16T11:15:54.243Z",
+          "sources": [
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "aces.vromfs.bin_u/gamedata/units/tankmodels/cn_t_34_85_tpo_50.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/units/tankmodels/cn_t_34_85_tpo_50.blkx",
+              "checkedAt": "2026-12-16T11:15:54.241Z",
+              "bytes": 86096,
+              "sha256": "bfd1f3d41cb529b85b3c6cb64cb4d3d4b7cdfce59ee3ddd0737908d4f97120d9",
+              "gitBlobSha1": "b40b8ee90109de578f7a58f041ed74321ee519fd",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            },
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "char.vromfs.bin_u/config/wpcost.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/wpcost.blkx",
+              "checkedAt": "2026-12-16T11:15:52.403Z",
+              "bytes": 34687836,
+              "sha256": "8b5acecd9819b346941928505794ace830197edf5f7248e659b4892441a21a71",
+              "gitBlobSha1": "6830313ae9fd6be753868d6b4d283791a40f9a3f",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            }
+          ],
+          "values": [
+            {
+              "label": "空车质量配置",
+              "value": 32400,
+              "unit": "kg",
+              "pointer": "/VehiclePhys/Mass/Empty",
+              "sourceIndex": 0
+            },
+            {
+              "label": "总质量配置",
+              "value": 32800,
+              "unit": "kg",
+              "pointer": "/VehiclePhys/Mass/TakeOff",
+              "sourceIndex": 0
+            },
+            {
+              "label": "燃油质量配置",
+              "value": 400,
+              "unit": "kg",
+              "pointer": "/VehiclePhys/Mass/Fuel",
+              "sourceIndex": 0
+            },
+            {
+              "label": "发动机功率配置",
+              "value": 520,
+              "unit": "hp",
+              "pointer": "/VehiclePhys/engine/horsePowers",
+              "sourceIndex": 0
+            },
+            {
+              "label": "发动机最高转速",
+              "value": 1800,
+              "unit": "rpm",
+              "pointer": "/VehiclePhys/engine/maxRPM",
+              "sourceIndex": 0
+            },
+            {
+              "label": "发动机最低转速",
+              "value": 600,
+              "unit": "rpm",
+              "pointer": "/VehiclePhys/engine/minRPM",
+              "sourceIndex": 0
+            },
+            {
+              "label": "成员数量",
+              "value": 5,
+              "unit": "人",
+              "pointer": "/cn_t_34_85_tpo_50/crewTotalCount",
+              "sourceIndex": 1
+            },
+            {
+              "label": "主炮装填时间配置",
+              "value": 7.4,
+              "unit": "s",
+              "pointer": "/cn_t_34_85_tpo_50/reloadTime_cannon",
+              "sourceIndex": 1
+            }
+          ]
         }
       },
       "silverCost": null
@@ -50833,6 +50987,200 @@
               }
             }
           }
+        },
+        "datamineParameters": {
+          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "version": "2.63.0.9",
+          "checkedAt": "2026-12-16T11:15:54.295Z",
+          "sources": [
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/mi_35m_killstreak.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/flightmodels/mi_35m_killstreak.blkx",
+              "checkedAt": "2026-12-16T11:15:54.271Z",
+              "bytes": 98386,
+              "sha256": "7a3ea14468cec894455bca45620c13576d33522bcf24ab1921e7ebdf7b05f635",
+              "gitBlobSha1": "040f86b438809754287a8eb3f839d7e6cd30d4ec",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            },
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/fm/mi_35m.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/flightmodels/fm/mi_35m.blkx",
+              "checkedAt": "2026-12-16T11:15:54.294Z",
+              "bytes": 56834,
+              "sha256": "efd45d8d9a0ba72737d8b62a849d367eb4a54fc419194649b616f5388f337f5c",
+              "gitBlobSha1": "5fdff472326f346818a2916b9591fee84f2c92ae",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            },
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "char.vromfs.bin_u/config/wpcost.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/wpcost.blkx",
+              "checkedAt": "2026-12-16T11:15:52.403Z",
+              "bytes": 34687836,
+              "sha256": "8b5acecd9819b346941928505794ace830197edf5f7248e659b4892441a21a71",
+              "gitBlobSha1": "6830313ae9fd6be753868d6b4d283791a40f9a3f",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            }
+          ],
+          "values": [
+            {
+              "label": "火箭弹连续计算命中点",
+              "value": true,
+              "unit": "",
+              "pointer": "/haveCCIPForRocket",
+              "sourceIndex": 0
+            },
+            {
+              "label": "空机质量配置",
+              "value": 8550,
+              "unit": "kg",
+              "pointer": "/Mass/EmptyMass",
+              "sourceIndex": 1
+            },
+            {
+              "label": "起飞质量配置",
+              "value": 11500,
+              "unit": "kg",
+              "pointer": "/Mass/Takeoff",
+              "sourceIndex": 1
+            },
+            {
+              "label": "内部燃油质量配置",
+              "value": 1790,
+              "unit": "kg",
+              "pointer": "/Mass/MaxFuelMass0",
+              "sourceIndex": 1
+            },
+            {
+              "label": "起落架破坏指示空速配置",
+              "value": 420,
+              "unit": "km/h",
+              "pointer": "/Mass/GearDestructionIndSpeed",
+              "sourceIndex": 1
+            },
+            {
+              "label": "成员数量",
+              "value": 2,
+              "unit": "人",
+              "pointer": "/mi_35m_killstreak/crewTotalCount",
+              "sourceIndex": 2
+            },
+            {
+              "label": "最长飞行时间配置",
+              "value": 40,
+              "unit": "min",
+              "pointer": "/mi_35m_killstreak/maxFlightTimeMinutes",
+              "sourceIndex": 2
+            }
+          ]
+        },
+        "datamineAircraft": {
+          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "version": "2.63.0.9",
+          "checkedAt": "2026-12-16T11:15:51.463Z",
+          "source": {
+            "repository": "gszabi99/War-Thunder-Datamine",
+            "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/mi_35m_killstreak.blkx",
+            "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/flightmodels/mi_35m_killstreak.blkx",
+            "checkedAt": "2026-12-16T11:15:51.940Z",
+            "bytes": 98386,
+            "sha256": "7a3ea14468cec894455bca45620c13576d33522bcf24ab1921e7ebdf7b05f635",
+            "gitBlobSha1": "040f86b438809754287a8eb3f839d7e6cd30d4ec",
+            "sourceKind": "datamine-git",
+            "parserVersion": "datamine-git-v2",
+            "verification": "git-object-blob",
+            "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/flightmodels/mi_35m_killstreak.blkx"
+          },
+          "parameters": [
+            {
+              "key": "maxloadMass",
+              "label": "最大总挂载",
+              "value": 2400,
+              "unit": "kg",
+              "pointer": "/WeaponSlots/maxloadMass"
+            },
+            {
+              "key": "maxloadMassLeftConsoles",
+              "label": "左侧挂载上限",
+              "value": 1200,
+              "unit": "kg",
+              "pointer": "/WeaponSlots/maxloadMassLeftConsoles"
+            },
+            {
+              "key": "maxloadMassRightConsoles",
+              "label": "右侧挂载上限",
+              "value": 1200,
+              "unit": "kg",
+              "pointer": "/WeaponSlots/maxloadMassRightConsoles"
+            },
+            {
+              "key": "maxDisbalance",
+              "label": "最大载荷不平衡",
+              "value": 500,
+              "unit": "kg",
+              "pointer": "/WeaponSlots/maxDisbalance"
+            }
+          ],
+          "hardpoints": [
+            {
+              "index": 0,
+              "label": null,
+              "options": [
+                "dummy_weapon + GSh-23L + 热​焰​弹​/​干​扰​箔",
+                "dummy_weapon + GSh-23L + 热​焰​弹​/​干​扰​箔",
+                "dummy_weapon + GSh-23L + 热​焰​弹​/​干​扰​箔"
+              ]
+            },
+            {
+              "index": 1,
+              "label": null,
+              "options": [
+                "9m39_4x_igla",
+                "b8m_20"
+              ]
+            },
+            {
+              "index": 2,
+              "label": null,
+              "options": [
+                "b8m_20",
+                "GSh-23L"
+              ]
+            },
+            {
+              "index": 3,
+              "label": null,
+              "options": [
+                "b8m_20",
+                "GSh-23L"
+              ]
+            },
+            {
+              "index": 4,
+              "label": null,
+              "options": [
+                "9m39_4x_igla",
+                "b8m_20",
+                "9m114_x2_default_helicopter",
+                "9m114_x4",
+                "9m114_x8",
+                "9m120m_x4_right_ataka",
+                "9m120m_x8_ataka"
+              ]
+            }
+          ]
         }
       },
       "silverCost": null
