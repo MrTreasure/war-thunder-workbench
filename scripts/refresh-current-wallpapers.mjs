@@ -3,6 +3,18 @@ import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { parseHTML } from "linkedom";
+import { parseArgs } from "node:util";
+const { values } = parseArgs({
+  options: {
+    "update-id": { type: "string" },
+    "update-title": { type: "string" },
+    version: { type: "string" },
+  },
+});
+if (!values["update-id"] || !values["update-title"])
+  throw Error(
+    "Usage: node scripts/refresh-current-wallpapers.mjs --update-id <id> --update-title <版本中文名> [--version <version>]",
+  );
 const directory = `artifacts/wallpaper-refresh-${new Date().toISOString().slice(0, 10).replaceAll("-", "")}`;
 await mkdir(directory, { recursive: true });
 const sha = (body) => createHash("sha256").update(body).digest("hex");
@@ -109,9 +121,9 @@ for (const url of candidates) {
       sourcePageSha256: sha(body),
       checkedAt,
       update: {
-        id: "spectre-35-devblogs",
-        title: "Spectre 35",
-        version: null,
+        id: values["update-id"],
+        title: values["update-title"],
+        version: values.version || null,
         announcedAt: null,
         sourcePage: url,
       },
@@ -119,9 +131,8 @@ for (const url of candidates) {
       width: preferred.width,
       height: preferred.height,
       sourceBasis:
-        "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text",
+        "Explicit official devblog wallpaper download links; release assigned explicitly by the maintainer",
     };
-    if (!/Spectre\s+35/i.test(article.textContent)) row.update = null;
     added.push(row);
   }
   console.log(JSON.stringify({ title, wallpapers: groups.size }));

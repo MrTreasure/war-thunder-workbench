@@ -589,7 +589,7 @@
   "backgrounds": [
     {
       "id": "bg-e46c30df06",
-      "title": "J-35: Blue Shark",
+      "title": "J-35",
       "category": "mixed",
       "era": "unknown",
       "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_j_35a_logo_3e046d6d0d72e69f557f1861729cc220.jpg",
@@ -598,10 +598,9 @@
       "sourcePageSha256": "0ac4b21d0679e76e48084c06d0f28d3e2487a5a55646c47b1fc8d0e4d3213e41",
       "checkedAt": "2026-12-16T01:50:55.918Z",
       "update": {
-        "id": "spectre-35-devblogs",
-        "title": "Spectre 35",
-        "version": null,
-        "announcedAt": null,
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
         "sourcePage": "https://warthunder.com/en/news/10383-development-j-35-blue-shark-en"
       },
       "variants": [
@@ -623,11 +622,15 @@
       ],
       "width": 1920,
       "height": 1080,
-      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text"
+      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text",
+      "versionAssociation": {
+        "basis": "用户于2026-12-16确认归入幽灵35",
+        "checkedAt": "2026-12-16"
+      }
     },
     {
       "id": "bg-f57e0d167f",
-      "title": "Pre-order: VBCI/T40",
+      "title": "VBCI/T40",
       "category": "mixed",
       "era": "unknown",
       "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/1920x1080_fr_vbci_philoctetes_logo_63fc0fbebd93d37c34cc2418caccb022.jpg",
@@ -635,7 +638,12 @@
       "sourcePage": "https://warthunder.com/en/news/10377-development-pre-order-vbcit40-en",
       "sourcePageSha256": "a52732826a7f5cee0fe64a58a9bd8eac7dfa9a2a9ec6e39cfbec997d8736a03c",
       "checkedAt": "2026-12-16T01:51:34.125Z",
-      "update": null,
+      "update": {
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
+        "sourcePage": "https://warthunder.com/en/news/10377-development-pre-order-vbcit40-en"
+      },
       "variants": [
         {
           "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/1920x1080_fr_vbci_philoctetes_logo_63fc0fbebd93d37c34cc2418caccb022.jpg",
@@ -655,11 +663,15 @@
       ],
       "width": 1920,
       "height": 1080,
-      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text"
+      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text",
+      "versionAssociation": {
+        "basis": "用户于2026-12-16确认归入幽灵35",
+        "checkedAt": "2026-12-16"
+      }
     },
     {
       "id": "bg-1a5a47919e",
-      "title": "Pre-orders: MiG-29M2 and F-4F Phantom II KWS LV WTD61",
+      "title": "MiG-29M2",
       "category": "mixed",
       "era": "unknown",
       "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_mig_29m2_egypt_logo_8d4c5745fc534e5f114a6d8dde26316a.jpg",
@@ -667,7 +679,12 @@
       "sourcePage": "https://warthunder.com/en/news/10371-development-pre-orders-mig-29m2-and-f-4f-phantom-ii-kws-lv-wtd61-en",
       "sourcePageSha256": "cab63c4a54fa498a735a6deb38f0b93d92886e4ce2afc30e9144dbc194ff63b2",
       "checkedAt": "2026-12-16T01:52:04.356Z",
-      "update": null,
+      "update": {
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
+        "sourcePage": "https://warthunder.com/en/news/10371-development-pre-orders-mig-29m2-and-f-4f-phantom-ii-kws-lv-wtd61-en"
+      },
       "variants": [
         {
           "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_mig_29m2_egypt_logo_8d4c5745fc534e5f114a6d8dde26316a.jpg",
@@ -687,11 +704,15 @@
       ],
       "width": 1920,
       "height": 1080,
-      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text"
+      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text",
+      "versionAssociation": {
+        "basis": "用户于2026-12-16确认归入幽灵35",
+        "checkedAt": "2026-12-16"
+      }
     },
     {
       "id": "bg-bf90d5d79d",
-      "title": "Pre-orders: MiG-29M2 and F-4F Phantom II KWS LV WTD61",
+      "title": "F-4F KWS LV WTD61",
       "category": "mixed",
       "era": "unknown",
       "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_f_4f_kws_lv_wtd61_logo_cd1d9afdb6d339ccd4e79b157dc5892e.jpg",
@@ -699,7 +720,12 @@
       "sourcePage": "https://warthunder.com/en/news/10371-development-pre-orders-mig-29m2-and-f-4f-phantom-ii-kws-lv-wtd61-en",
       "sourcePageSha256": "cab63c4a54fa498a735a6deb38f0b93d92886e4ce2afc30e9144dbc194ff63b2",
       "checkedAt": "2026-12-16T01:52:04.356Z",
-      "update": null,
+      "update": {
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
+        "sourcePage": "https://warthunder.com/en/news/10371-development-pre-orders-mig-29m2-and-f-4f-phantom-ii-kws-lv-wtd61-en"
+      },
       "variants": [
         {
           "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_f_4f_kws_lv_wtd61_logo_cd1d9afdb6d339ccd4e79b157dc5892e.jpg",
@@ -719,11 +745,15 @@
       ],
       "width": 1920,
       "height": 1080,
-      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text"
+      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text",
+      "versionAssociation": {
+        "basis": "用户于2026-12-16确认归入幽灵35",
+        "checkedAt": "2026-12-16"
+      }
     },
     {
       "id": "bg-39031a7e36",
-      "title": "Su-35S: The Threshold of Generations",
+      "title": "Su-35S",
       "category": "mixed",
       "era": "unknown",
       "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_su_35s_logo_995003f5c7fdb81ef76c94cc7910eca2.jpg",
@@ -731,7 +761,12 @@
       "sourcePage": "https://warthunder.com/en/news/10367-development-su-35s-the-threshold-of-generations-en",
       "sourcePageSha256": "dbd2699b92225f12ac23ef3cee0c63267fe468bbe9f9525c56c6b8d3b287e2b6",
       "checkedAt": "2026-12-16T01:52:26.201Z",
-      "update": null,
+      "update": {
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
+        "sourcePage": "https://warthunder.com/en/news/10367-development-su-35s-the-threshold-of-generations-en"
+      },
       "variants": [
         {
           "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_su_35s_logo_995003f5c7fdb81ef76c94cc7910eca2.jpg",
@@ -751,11 +786,15 @@
       ],
       "width": 1920,
       "height": 1080,
-      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text"
+      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text",
+      "versionAssociation": {
+        "basis": "用户于2026-12-16确认归入幽灵35",
+        "checkedAt": "2026-12-16"
+      }
     },
     {
       "id": "bg-4ea2a32844",
-      "title": "Pre-Order: Mirage 2000-9EAD",
+      "title": "Mirage 2000-9EAD",
       "category": "mixed",
       "era": "unknown",
       "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_mirage_2000_9ead_uae_logo_862720e7f72cc4bd81ca5123b9ca3471.jpg",
@@ -763,7 +802,12 @@
       "sourcePage": "https://warthunder.com/en/news/10355-development-pre-order-mirage-2000-9ead-en",
       "sourcePageSha256": "a9082bf93493927099e602e48c9c4b194ec3ab3e78ff8b7d360f3f995077107a",
       "checkedAt": "2026-12-16T01:52:56.261Z",
-      "update": null,
+      "update": {
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
+        "sourcePage": "https://warthunder.com/en/news/10355-development-pre-order-mirage-2000-9ead-en"
+      },
       "variants": [
         {
           "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Aircraft/1920x1080_mirage_2000_9ead_uae_logo_862720e7f72cc4bd81ca5123b9ca3471.jpg",
@@ -783,11 +827,15 @@
       ],
       "width": 1920,
       "height": 1080,
-      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text"
+      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text",
+      "versionAssociation": {
+        "basis": "用户于2026-12-16确认归入幽灵35",
+        "checkedAt": "2026-12-16"
+      }
     },
     {
       "id": "bg-6dc57fc49e",
-      "title": "Dragon Tank: T-34-85 (TPO-50) — Flames!",
+      "title": "T-34-85（TPO-50）",
       "category": "mixed",
       "era": "unknown",
       "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/1920x1080_t_34_85_tpo_50_logo_0e79b4eab7c3688800ce631230781843.jpg",
@@ -795,7 +843,12 @@
       "sourcePage": "https://warthunder.com/en/news/10354-development-dragon-tank-t-34-85-tpo-50-flames-en",
       "sourcePageSha256": "5e6688d3343a67301b442442dea277d09a82e97f0e26474fc46c0e2169d44656",
       "checkedAt": "2026-12-16T01:53:06.239Z",
-      "update": null,
+      "update": {
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
+        "sourcePage": "https://warthunder.com/en/news/10354-development-dragon-tank-t-34-85-tpo-50-flames-en"
+      },
       "variants": [
         {
           "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/1920x1080_t_34_85_tpo_50_logo_0e79b4eab7c3688800ce631230781843.jpg",
@@ -815,11 +868,15 @@
       ],
       "width": 1920,
       "height": 1080,
-      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text"
+      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text",
+      "versionAssociation": {
+        "basis": "用户于2026-12-16确认归入幽灵35",
+        "checkedAt": "2026-12-16"
+      }
     },
     {
       "id": "bg-945570e16b",
-      "title": "USS Juneau (CLAA-119): Anti-Air Avenger",
+      "title": "USS Juneau（CLAA-119）",
       "category": "mixed",
       "era": "unknown",
       "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/1920x1080_cruiser_juneau_class_logo_12552839eebd3907343fcd5e58ec0400.jpg",
@@ -827,7 +884,12 @@
       "sourcePage": "https://warthunder.com/en/news/10349-development-uss-juneau-claa-119-anti-air-avenger-en",
       "sourcePageSha256": "14fa37bf63a244577085be99b0e24ceb356d336a2fe73da3318f53fcd9d7250d",
       "checkedAt": "2026-12-16T01:53:24.754Z",
-      "update": null,
+      "update": {
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
+        "sourcePage": "https://warthunder.com/en/news/10349-development-uss-juneau-claa-119-anti-air-avenger-en"
+      },
       "variants": [
         {
           "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Navy/1920x1080_cruiser_juneau_class_logo_12552839eebd3907343fcd5e58ec0400.jpg",
@@ -847,11 +909,15 @@
       ],
       "width": 1920,
       "height": 1080,
-      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text"
+      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text",
+      "versionAssociation": {
+        "basis": "用户于2026-12-16确认归入幽灵35",
+        "checkedAt": "2026-12-16"
+      }
     },
     {
       "id": "bg-730a37aa83",
-      "title": "VN20: A Big Plus!",
+      "title": "VN20",
       "category": "mixed",
       "era": "unknown",
       "source": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/1920x1080_vn_20_logo_28460149b17a3c84c738eb5dab27a857.jpg",
@@ -859,7 +925,12 @@
       "sourcePage": "https://warthunder.com/en/news/10346-development-vn20-a-big-plus-en",
       "sourcePageSha256": "449045e3c24a9821edd35924be3319d7f811869e41ba5d44f57904bea32abc50",
       "checkedAt": "2026-12-16T01:53:33.743Z",
-      "update": null,
+      "update": {
+        "id": "spectre-35",
+        "title": "幽灵35",
+        "version": "2.63",
+        "sourcePage": "https://warthunder.com/en/news/10346-development-vn20-a-big-plus-en"
+      },
       "variants": [
         {
           "url": "https://staticfiles.warthunder.com/upload/image/0_Wallpaper_Renders/Ground_Forces/1920x1080_vn_20_logo_28460149b17a3c84c738eb5dab27a857.jpg",
@@ -879,7 +950,11 @@
       ],
       "width": 1920,
       "height": 1080,
-      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text"
+      "sourceBasis": "Explicit official devblog wallpaper download links; version association requires the Spectre 35 article text",
+      "versionAssociation": {
+        "basis": "用户于2026-12-16确认归入幽灵35",
+        "checkedAt": "2026-12-16"
+      }
     },
     {
       "id": "bg-6033dca7e7",
