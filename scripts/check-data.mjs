@@ -669,6 +669,7 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
   }
   assert.deepEqual(Object.keys(payload.trees).sort(), Object.keys(catalog.categories).sort());
   const unitIds = new Set();
+  const releasedParts = new Set();
   for (const category of Object.keys(catalog.categories)) {
     const expected = catalog.trees[category][country];
     const promoted =
@@ -697,6 +698,30 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
         assert.deepEqual(unit.br, entry.unit.br);
         assert.equal(unit.rp, entry.unit.rp);
         assert.deepEqual(unit.datamineParameters, entry.unit.datamineParameters);
+        if (releaseRegistry.dossierSchema === 1) {
+          const parts = payload.modifications[unit.id];
+          if (parts) {
+            releasedParts.add(unit.id);
+            assert.equal(parts.unitId, unit.id);
+            assert.equal(parts.totalRp, null);
+            assert.equal(new Set(parts.items.map((i) => i.id)).size, parts.items.length);
+            for (const item of parts.items) {
+              const original = entry.unit.datamineConfig.fields.modifications.value[item.id];
+              assert.equal(item.tier, original.tier);
+              assert.equal(item.rp, original.reqExp);
+            }
+          }
+          const d = unit.wikiDetails?.loadouts;
+          if (d) {
+            assert.equal(d.htmlSha256, unit.datamineAircraft.source.sha256);
+            const ids = new Set(d.hardpoints.map((h) => h.id));
+            assert.equal(ids.size, d.hardpoints.length);
+            for (const row of d.compatibility) {
+              assert(row.name && row.imageUrl?.startsWith("https://"));
+              assert(row.stations.length && row.stations.every((st) => ids.has(st.hardpointId)));
+            }
+          }
+        }
         return { ...entry, unit };
       });
       const rebuilt = withDatamineVehicles(
@@ -717,7 +742,10 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
       for (const node of [...rank.research, ...rank.special])
         for (const unit of node.members) unitIds.add(unit.id);
   }
-  assert.deepEqual(Object.keys(payload.modifications).sort(), [...unitIds].sort());
+  assert.deepEqual(
+    Object.keys(payload.modifications).sort(),
+    [...unitIds, ...releasedParts].sort(),
+  );
   const registered = new Set(Object.values(payload.lineupCodes));
   for (const id of unitIds)
     assert(
@@ -727,6 +755,7 @@ for (const [country, entry] of Object.entries(manifest.countries)) {
   for (const id of registered)
     if (ids.has(id)) assert(unitIds.has(id), `Wrong country in lineup registry: ${country}/${id}`);
   for (const [id, row] of Object.entries(payload.modifications)) {
+    if (releasedParts.has(id)) continue;
     const original = mods[id];
     const { items, presentation, ...metadata } = row;
     const layout = modificationPresentation.layouts[id];
