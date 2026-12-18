@@ -10,19 +10,30 @@ import { parseGroundFireArcs } from "./ground-fire-arcs.mjs";
 const root = resolve(import.meta.dirname, "..");
 const prefix = "aces.vromfs.bin_u/gamedata/units/tankmodels/";
 const sha = (body) => createHash("sha256").update(body).digest("hex");
-export async function collectGroundFireArcs({ repositoryPath, commit, vehicleIds }) {
+export async function collectGroundFireArcs({
+  repositoryPath,
+  commit,
+  vehicleIds,
+  verifiedCommit,
+}) {
   fullSha(commit);
   const version = await readFactSource({ repositoryPath, commit, path: "version" });
   const gameVersion = version.body.toString("utf8").trim();
   assert(/^\d+\.\d+\.\d+\.\d+$/u.test(gameVersion), "Invalid source version");
   const checkedAt = new Date().toISOString();
-  const inventory = await git(["ls-tree", "-rlz", commit, "--", prefix], { cwd: repositoryPath });
-  const entries = new Map();
-  for (const line of inventory.toString("utf8").split("\0").filter(Boolean)) {
-    const m = /^(100644|100755) blob ([a-f0-9]{40})\s+(\d+)\t(.+)$/u.exec(line);
-    if (!m || !m[4].startsWith(prefix) || m[4].slice(prefix.length).includes("/")) continue;
-    entries.set(m[4], { path: m[4], oid: m[2], bytes: Number(m[3]) });
+  // Asking ls-tree for sizes (-l) opens packed blobs even for unchanged models.
+  async function inventory(pin) {
+    const body = await git(["ls-tree", "-rz", fullSha(pin), "--", prefix], { cwd: repositoryPath });
+    const entries = new Map();
+    for (const line of body.toString("utf8").split("\0").filter(Boolean)) {
+      const m = /^(100644|100755) blob ([a-f0-9]{40})\t(.+)$/u.exec(line);
+      if (!m || !m[3].startsWith(prefix) || m[3].slice(prefix.length).includes("/")) continue;
+      entries.set(m[3], { path: m[3], oid: m[2] });
+    }
+    return entries;
   }
+  const entries = await inventory(commit);
+  const prior = verifiedCommit ? await inventory(verifiedCommit) : null;
   const ids = [...new Set(vehicleIds)].sort();
   assert(
     ids.every((id) => /^[a-zA-Z0-9_-]+$/u.test(id)),
@@ -30,9 +41,16 @@ export async function collectGroundFireArcs({ repositoryPath, commit, vehicleIds
   );
   const vehicles = {},
     selected = [];
+  let reused = 0;
   for (const id of ids) {
     const sourcePath = `${prefix}${id}.blkx`,
       entry = entries.get(sourcePath);
+    // Only the model itself is parsed. Keep its original evidence in the
+    // canonical file, never attribute an earlier read to the current commit.
+    if (entry && prior?.get(sourcePath)?.oid === entry.oid) {
+      reused++;
+      continue;
+    }
     if (entry) selected.push({ ...entry, id });
     else
       vehicles[id] = {
@@ -50,16 +68,19 @@ export async function collectGroundFireArcs({ repositoryPath, commit, vehicleIds
     const buffer = await git(["cat-file", "--batch"], {
       cwd: repositoryPath,
       input: batch.map((e) => e.oid).join("\n") + "\n",
-      limit: batch.reduce((sum, e) => sum + e.bytes + 128, 1024),
+      limit: 128 * 1024 * 1024,
     });
     let cursor = 0;
     for (const entry of batch) {
       const end = buffer.indexOf(10, cursor);
       assert(end >= 0, "Missing batch header");
-      assert.equal(buffer.subarray(cursor, end).toString(), `${entry.oid} blob ${entry.bytes}`);
+      const header = buffer.subarray(cursor, end).toString().split(" ");
+      const bytes = Number(header[2]);
+      assert(header.length === 3 && header[0] === entry.oid && header[1] === "blob");
+      assert(Number.isSafeInteger(bytes) && bytes > 0 && bytes < buffer.length - end);
       cursor = end + 1;
-      const body = buffer.subarray(cursor, cursor + entry.bytes);
-      cursor += entry.bytes;
+      const body = buffer.subarray(cursor, cursor + bytes);
+      cursor += bytes;
       assert.equal(buffer[cursor++], 10, "Missing batch terminator");
       const blob = createHash("sha1")
         .update(`blob ${body.length}`)
@@ -94,7 +115,8 @@ export async function collectGroundFireArcs({ repositoryPath, commit, vehicleIds
     runtimeComposition: "not-resolved",
     vehicles,
     coverage: {
-      vehicles: ids.length,
+      vehicles: records.length,
+      reused,
       available: records.filter((r) => r.status === "available").length,
       sourceAbsent: records.filter((r) => r.status === "source_absent").length,
       notProvided: records.filter((r) => r.status === "not_provided").length,
@@ -133,6 +155,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     repositoryPath,
     commit: options.commit,
     vehicleIds: groundVehicleIds(trees, preview),
+    verifiedCommit: process.env.WT_FIRE_ARCS_VERIFIED_COMMIT,
   });
   const target = resolve(
     options.output || resolve(root, "data/generated/ground-fire-arcs.candidate.json"),

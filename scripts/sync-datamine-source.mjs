@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { randomUUID, createHash } from "node:crypto";
-import { mkdir, rename, rm, lstat, realpath, writeFile } from "node:fs/promises";
+import { mkdir, rename, rm, lstat, realpath, readFile, writeFile } from "node:fs/promises";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -295,8 +295,48 @@ export async function sync(options, dependencies = {}) {
       "Official commit tree mismatch",
     );
     await git(["merge-base", "--is-ancestor", "HEAD", commit], opts); // Reject non-FF before checkout mutation.
-    if (transferred)
+    // Only extend a verified fast-forward chain. A missing/stale receipt, or a
+    // checkout advanced by an interrupted sync, requires full connectivity.
+    const receipt = resolve(root, "current.json");
+    const prior =
+      existing && (await exists(receipt)) ? JSON.parse(await readFile(receipt, "utf8")) : null;
+    const continuous =
+      prior?.schemaVersion === 2 &&
+      prior.mode === "git" &&
+      prior?.repository === repository &&
+      prior.commit === previousHead &&
+      prior.git?.head === previousHead &&
+      prior.git.fullHistory === true &&
+      prior.repositoryPath === relative(root, repositoryPath);
+    // Pre-upgrade sync ran fsck on every transfer, not on unchanged HEAD.
+    let fullCheckAt =
+      continuous &&
+      (prior.git.fullCheckAt ??
+        (prior.comparison?.commit === previousHead && prior.comparison.baseCommit !== previousHead
+          ? prior.checkedAt
+          : null));
+    const day = 86400000;
+    const age = Date.now() - Date.parse(fullCheckAt);
+    // Prefer the existing 04:00 Shanghai check; never defer past seven days.
+    const quietWindow = (new Date().getUTCHours() + 8) % 24 === 4;
+    let verification = "unchanged";
+    if (!(age >= 0 && age < 7 * day) || (age >= 6 * day && quietWindow)) {
       await git(["fsck", "--connectivity-only", "--no-dangling"], { ...opts, timeout: 7200000 });
+      fullCheckAt = new Date().toISOString();
+      verification = "full";
+    } else if (transferred) {
+      await git(
+        [
+          "rev-list",
+          "--objects",
+          "--verify-objects",
+          "--no-object-names",
+          previousHead + ".." + commit,
+        ],
+        { ...opts, timeout: 7200000 },
+      );
+      verification = "incremental";
+    }
     await remoteMaster(); // Reject mirror movement during clone/fetch, without retry.
     await git(["merge", "--ff-only", "--no-edit", "refs/remotes/origin/master"], opts);
     const comparison = previousHead
@@ -318,7 +358,14 @@ export async function sync(options, dependencies = {}) {
       gameVersion,
       checkedAt: new Date().toISOString(),
       repositoryPath: relative(root, repositoryPath),
-      git: { branch: "master", remoteUrl, head: commit, fullHistory: true },
+      git: {
+        branch: "master",
+        remoteUrl,
+        head: commit,
+        fullHistory: true,
+        fullCheckAt,
+        verification,
+      },
       comparison: comparison
         ? { baseCommit: previousHead, commit, changedFiles: comparison.length }
         : null,

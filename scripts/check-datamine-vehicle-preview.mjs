@@ -13,6 +13,7 @@ const confirmations = preview.confirmations;
 const catalog = await read("generated/catalog.json");
 const storeOffers = await read("store-vehicle-offers.json");
 const storePrices = await read("store-prices.json");
+const marketPrices = await read("market-prices.json");
 const vehicleDetails = await read("vehicle-details.json");
 const rewards = await read("datamine-rewards.json");
 const manifest = JSON.parse(await readFile("src/generated/manifest.json", "utf8"));
@@ -38,6 +39,11 @@ for (const country of Object.keys(catalog.countries)) {
     const actual = payload.previewVehicles.find((row) => row.unit.id === entry.unit.id);
     const offer = storeOffers.vehicles[entry.unit.id];
     const enriched = structuredClone(entry);
+    const quote = marketPrices.quotes[entry.unit.id];
+    if (quote) {
+      assert(!offer, "A preview coupon cannot replace an active store offer");
+      Object.assign(enriched.unit, { kind: "market", market: quote.source, marketPrice: quote });
+    }
     const arcs = vehicleDetails.vehicles[entry.unit.id]?.groundFireArcs;
     if (arcs) enriched.unit.groundFireArcs = arcs;
     assert.deepEqual(actual.unit.groundFireArcs, enriched.unit.groundFireArcs);
