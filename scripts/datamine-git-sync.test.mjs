@@ -80,7 +80,8 @@ test("full history clone, FF update, pinned read and diff, no duplicate transfer
   assert.equal(current.repositoryPath, "repository");
   assert.equal(current.version, current.gameVersion);
   assert.equal(current.git.fullHistory, true);
-  assert.equal(current.git.verification, "full");
+  assert.equal(current.git.verification, "clone");
+  assert(!f.commands.some((args) => args.includes("fsck")));
   const local = (args) => gitText(args, { cwd: f.repo });
   assert.equal(await local(["rev-list", "--count", "master"]), "2");
   assert.equal(await local(["rev-parse", "--is-shallow-repository"]), "false");
@@ -92,7 +93,7 @@ test("full history clone, FF update, pinned read and diff, no duplicate transfer
   await f.official(third);
   const next = await f.run();
   assert.equal(next.git.verification, "incremental");
-  assert.equal(next.git.fullCheckAt, current.git.fullCheckAt);
+  assert(!Object.hasOwn(next.git, "fullCheckAt"));
   assert(!f.commands.some((args) => args.includes("fsck")));
   assert(
     f.commands.some(
@@ -113,14 +114,17 @@ test("full history clone, FF update, pinned read and diff, no duplicate transfer
   assert.equal(old.provenance.sha256.length, 64);
 });
 
-test("expired connectivity receipt forces a full check even without a transfer", async (t) => {
+test("old receipts never trigger history scans; inconsistent baselines stop locally", async (t) => {
   const f = await fixture(t);
   const pin = await f.run();
   pin.git.fullCheckAt = new Date(0).toISOString();
   await writeFile(resolve(f.root, "current.json"), JSON.stringify(pin));
   f.commands.length = 0;
-  assert.equal((await f.run()).git.verification, "full");
-  assert(f.commands.some((args) => args.includes("fsck")));
+  assert.equal((await f.run()).git.verification, "unchanged");
+  pin.commit = f.first;
+  await writeFile(resolve(f.root, "current.json"), JSON.stringify(pin));
+  await assert.rejects(f.run(), /baseline mismatch/);
+  assert(!f.commands.some((args) => args.includes("fsck") || args.includes("rev-list")));
 });
 
 test("dirty, local commits and divergence refused; pointer preserved", async (t) => {

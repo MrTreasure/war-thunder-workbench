@@ -242,6 +242,8 @@ export async function sync(options, dependencies = {}) {
       created = true;
       await git(
         [
+          "-c",
+          "fetch.fsckObjects=true",
           "clone",
           "--progress",
           "--template=",
@@ -295,36 +297,23 @@ export async function sync(options, dependencies = {}) {
       "Official commit tree mismatch",
     );
     await git(["merge-base", "--is-ancestor", "HEAD", commit], opts); // Reject non-FF before checkout mutation.
-    // Only extend a verified fast-forward chain. A missing/stale receipt, or a
-    // checkout advanced by an interrupted sync, requires full connectivity.
-    const receipt = resolve(root, "current.json");
-    const prior =
-      existing && (await exists(receipt)) ? JSON.parse(await readFile(receipt, "utf8")) : null;
-    const continuous =
-      prior?.schemaVersion === 2 &&
-      prior.mode === "git" &&
-      prior?.repository === repository &&
-      prior.commit === previousHead &&
-      prior.git?.head === previousHead &&
-      prior.git.fullHistory === true &&
-      prior.repositoryPath === relative(root, repositoryPath);
-    // Pre-upgrade sync ran fsck on every transfer, not on unchanged HEAD.
-    let fullCheckAt =
-      continuous &&
-      (prior.git.fullCheckAt ??
-        (prior.comparison?.commit === previousHead && prior.comparison.baseCommit !== previousHead
-          ? prior.checkedAt
-          : null));
-    const day = 86400000;
-    const age = Date.now() - Date.parse(fullCheckAt);
-    // Prefer the existing 04:00 Shanghai check; never defer past seven days.
-    const quietWindow = (new Date().getUTCHours() + 8) % 24 === 4;
-    let verification = "unchanged";
-    if (!(age >= 0 && age < 7 * day) || (age >= 6 * day && quietWindow)) {
-      await git(["fsck", "--connectivity-only", "--no-dangling"], { ...opts, timeout: 7200000 });
-      fullCheckAt = new Date().toISOString();
-      verification = "full";
-    } else if (transferred) {
+    // Bound verification to the newly received range. Never walk the
+    // complete Git history on a timer, including after a long outage.
+    const verification = !existing ? "clone" : transferred ? "incremental" : "unchanged";
+    if (existing) {
+      const prior = JSON.parse(await readFile(resolve(root, "current.json"), "utf8"));
+      assert(
+        prior.schemaVersion === 2 &&
+          prior.mode === "git" &&
+          prior.repository === repository &&
+          prior.commit === previousHead &&
+          prior.git?.head === previousHead &&
+          prior.git.fullHistory === true &&
+          prior.repositoryPath === relative(root, repositoryPath),
+        "Datamine incremental baseline mismatch; check local checkout",
+      );
+    }
+    if (existing && transferred) {
       await git(
         [
           "rev-list",
@@ -335,7 +324,6 @@ export async function sync(options, dependencies = {}) {
         ],
         { ...opts, timeout: 7200000 },
       );
-      verification = "incremental";
     }
     await remoteMaster(); // Reject mirror movement during clone/fetch, without retry.
     await git(["merge", "--ff-only", "--no-edit", "refs/remotes/origin/master"], opts);
@@ -363,7 +351,6 @@ export async function sync(options, dependencies = {}) {
         remoteUrl,
         head: commit,
         fullHistory: true,
-        fullCheckAt,
         verification,
       },
       comparison: comparison
