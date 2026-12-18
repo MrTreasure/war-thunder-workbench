@@ -97,7 +97,7 @@ export function LineupShareImage({
       <footer className="wt-share-footer">
         <div className="wt-share-attribution">
           <span className="wt-share-owner">
-            分享者 <strong>{post.author}</strong>
+            {t("分享者")}<strong>{post.author}</strong>
           </span>
         </div>
       </footer>
@@ -351,15 +351,13 @@ export function LineupShareTools({
   return (
     <section className="wt-share-settings">
       <div className="wt-community-section-title">
-        <h3>发布队列</h3>
-        <Link to="/lineups/lobby">浏览队列大厅 ↗</Link>
+        <h3>{t("发布队列")}</h3>
+        <Link to="/lineups/lobby">{t("浏览队列大厅 ↗")}</Link>
       </div>
       <p className="calc-note">
-        大厅自动展示国家、模式和权重，不公开你的私人队列名称。重新发布会同步更新他人的收藏。
-      </p>
+        {t("大厅自动展示国家、模式和权重，不公开你的私人队列名称。重新发布会同步更新他人的收藏。")}</p>
       <label className="calc-field">
-        发布模式
-        <GameSelect
+        {t("发布模式")}<GameSelect
           value={mode}
           onValueChange={(value) => {
             setMode(value as Mode);
@@ -427,8 +425,7 @@ export function LineupShareTools({
       )}
       {count > 8 && (
         <p role="alert" className="lineup-feedback is-error">
-          分享最多 8 辆，请另存一个精简方案。个人队列保持完整。
-        </p>
+          {t("分享最多 8 辆，请另存一个精简方案。个人队列保持完整。")}</p>
       )}
       <div className="wt-community-actions">
         <button

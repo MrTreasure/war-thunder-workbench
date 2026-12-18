@@ -31,7 +31,7 @@ export function LoadoutPlanCard({
       <header className="wt-mount-card-heading">
         <div className="wt-mount-card-identity">
           <h4>{loadoutName(title)}</h4>
-          {recommended && <span className="wt-mount-recommended-state">已发布</span>}
+          {recommended && <span className="wt-mount-recommended-state">{t("已发布")}</span>}
         </div>
         {localize(!!tags?.length && <LoadoutTags tags={tags} />)}
       </header>

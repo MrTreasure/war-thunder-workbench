@@ -80,7 +80,7 @@ export function Lineups({
       <span className="lineup-country-option">
         <img src={catalog.flags[id]} alt="" width={24} height={18} />
         <span>{catalog.countries[id]}</span>
-        <small title="已保存队列数">
+        <small title={t("已保存队列数")}>
           {counts[id] == null
             ? "—"
             : counts[id] + favorites.items.filter((item) => item.country === id).length}
@@ -136,8 +136,7 @@ export function Lineups({
                     ? "—"
                     : counts[id] +
                       favorites.items.filter((item) => item.country === id).length}{" "}
-                  个队列
-                </option>
+                  {t("个队列")}</option>
               ))}
             </GameSelect>
           </label>
@@ -155,8 +154,8 @@ export function Lineups({
         </section>
         {!country ? (
           <div className="lineup-empty">
-            <h3>先选择一个国家</h3>
-            <p>选择国家后查看自己创建和收藏的队列。</p>
+            <h3>{t("先选择一个国家")}</h3>
+            <p>{t("选择国家后查看自己创建和收藏的队列。")}</p>
           </div>
         ) : !payload || payload.country !== country ? (
           <WarThunderLoading
@@ -415,8 +414,8 @@ function CountryLineups({
       {shareOpen && selected && (
         <Modal
           className="lineup-import-dialog wt-community-dialog"
-          title={`发布队列 · ${selected.name}`}
-          subtitle="发布后，收藏此队列的玩家可看到后续发布的更新。"
+          title={t("发布队列 · {0}", [selected.name])}
+          subtitle={t("发布后，收藏此队列的玩家可看到后续发布的更新。")}
           close={() => setShareOpen(false)}
         >
           <div className="lineup-share">
@@ -460,7 +459,7 @@ function CountryLineups({
               <h3 ref={heading} tabIndex={-1}>{t("我的队列")}{" "}
                 <small>
                   {listFiltered ? `${visibleLineups.length} / ${allRows.length}` : allRows.length}{" "}
-                  个 · 收藏 {collected.length}
+                  {t("个 · 收藏")}{collected.length}
                 </small>
               </h3>
               {allRows.length > 0 && (
@@ -476,18 +475,16 @@ function CountryLineups({
             {filterHost &&
               allRows.length > 0 &&
               createPortal(
-                <div className="lineup-saved-filters" aria-label="筛选我的队列">
+                <div className="lineup-saved-filters" aria-label={t("筛选我的队列")}>
                   <label className="calc-field">
-                    来源
-                    <GameSelect value={origin} onValueChange={setOrigin}>
-                      <option value="all">全部</option>
-                      <option value="own">自建</option>
-                      <option value="favorites">收藏</option>
+                    {t("来源")}<GameSelect value={origin} onValueChange={setOrigin}>
+                      <option value="all">{t("全部")}</option>
+                      <option value="own">{t("自建")}</option>
+                      <option value="favorites">{t("收藏")}</option>
                     </GameSelect>
                   </label>
                   <label className="calc-field lineup-saved-search">
-                    搜索
-                    <input
+                    {t("搜索")}<input
                       type="search"
                       value={listSearch}
                       onChange={(event) => setListSearch(event.target.value)}
@@ -526,8 +523,7 @@ function CountryLineups({
               <p role="alert">
                 {favorites.error}{" "}
                 <button className="quiet-button" onClick={favorites.refresh}>
-                  重试
-                </button>
+                  {t("重试")}</button>
               </p>
             )}
             {allRows.length > 0 && visibleLineups.length === 0 && (
@@ -545,13 +541,12 @@ function CountryLineups({
                     <div className="lineup-card-heading">
                       <div className="lineup-card-info">
                         <h3 title={row.name}>
-                          {favorite ? "★ 收藏 · " : "自建 · "}
-                          {row.name || "未命名队列"}
+                          {favorite ? t("★ 收藏 · ") : t("自建 · ")}
+                          {row.name || t("未命名队列")}
                         </h3>
                         <p className="calc-note">
                           {battleNames[row.battleType]} · {row.slots.filter(Boolean).length} /{" "}
-                          {rules.maxSlots} 辆
-                        </p>
+                          {rules.maxSlots} {t("辆")}</p>
                         <LineupSummaryRatings lineup={row} units={units} rules={rules} />
                       </div>
 
@@ -568,21 +563,19 @@ function CountryLineups({
                               )
                             }
                           >
-                            另存为我的
-                          </button>
+                            {t("另存为我的")}</button>
                           <button
                             className="quiet-button"
                             disabled={!!favorites.working}
                             onClick={() => void favorites.unstar(row.id)}
                           >
-                            取消收藏
-                          </button>
+                            {t("取消收藏")}</button>
                         </div>
                       ) : (
                         <div className="lineup-card-actions">
                           <GameSelect
                             className="lineup-card-mobile-actions"
-                            aria-label="队列操作"
+                            aria-label={t("队列操作")}
                             value=""
                             onValueChange={(action) => {
                               if (action === "share") void shareLineup(row);
@@ -590,32 +583,29 @@ function CountryLineups({
                               else if (action === "delete") setDeleting(row.id);
                             }}
                           >
-                            <option value="">操作</option>
-                            <option value="share">发布</option>
-                            <option value="edit">编辑队列</option>
-                            <option value="delete">删除</option>
+                            <option value="">{t("操作")}</option>
+                            <option value="share">{t("发布")}</option>
+                            <option value="edit">{t("编辑队列")}</option>
+                            <option value="delete">{t("删除")}</option>
                           </GameSelect>
                           <button
                             className="quiet-button lineup-card-share"
-                            aria-label={`发布 ${row.name}`}
+                            aria-label={t("发布 {0}", [row.name])}
                             onClick={() => shareLineup(row)}
                           >
-                            发布
-                          </button>
+                            {t("发布")}</button>
                           <button
                             className="quiet-button"
-                            aria-label={`编辑 ${row.name}`}
+                            aria-label={t("编辑 {0}", [row.name])}
                             onClick={() => edit(row)}
                           >
-                            编辑队列
-                          </button>
+                            {t("编辑队列")}</button>
                           <button
                             className="quiet-button"
-                            aria-label={`删除 ${row.name}`}
+                            aria-label={t("删除 {0}", [row.name])}
                             onClick={() => setDeleting(row.id)}
                           >
-                            删除
-                          </button>
+                            {t("删除")}</button>
                         </div>
                       )}
                     </div>
@@ -626,11 +616,10 @@ function CountryLineups({
             </div>
             {!allRows.length && (
               <div className="lineup-empty lineup-saved-empty">
-                <h3>还没有队列</h3>
+                <h3>{t("还没有队列")}</h3>
                 <p>
-                  在大厅收藏队列或创建自己的方案，你的{catalog.countries[country]}
-                  常用阵容会显示在这里。
-                </p>
+                  {t("在大厅收藏队列或创建自己的方案，你的")}{catalog.countries[country]}
+                  {t("常用阵容会显示在这里。")}</p>
                 <button
                   className="quiet-button calc-open"
                   onClick={() => {
@@ -712,9 +701,7 @@ function CountryLineups({
                   </h3>
                 </div>
                 <p className="calc-note">
-                  点击槽位后在下方选车；拖动柄按住即可排序，卡片长按后拖动、短划横向浏览；Alt + ← /
-                  → 也可排序。
-                  {selected.battleType === "air"
+                  {t("点击槽位后在下方选车；拖动柄按住即可排序，卡片长按后拖动、短划横向浏览；Alt + ← / → 也可排序。")}{selected.battleType === "air"
                     ? t("RB 只计算标为出击的飞机。")
                     : t("权重按所选战斗类型计算。")}
                 </p>

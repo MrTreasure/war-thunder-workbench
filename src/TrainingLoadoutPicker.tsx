@@ -1,3 +1,5 @@
+import {useLocale} from "./i18n/react";
+import {t} from "./i18n/core";
 import { loadoutName } from "./plan-favorites";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
@@ -35,19 +37,19 @@ export type TrainingLoadoutPickerProps = {
 };
 
 export function TrainingLoadoutPicker(props: TrainingLoadoutPickerProps) {
+ useLocale();
   const account = useWorkbenchAccount();
   const owner = account.session?.user?.id;
   if (!owner)
     return (
       <section className="wt-training-loadout-picker">
-        <p>登录后选择自己的云端方案、玩家分享或模拟配置挂载。</p>
+        <p>{t("登录后选择自己的云端方案、玩家分享或模拟配置挂载。")}</p>
         <button
           className="quiet-button"
           disabled={account.busy || account.initializing}
           onClick={() => void account.login()}
         >
-          登录并选择挂载
-        </button>
+          {t("登录并选择挂载")}</button>
       </section>
     );
   return (
@@ -156,14 +158,13 @@ function PickerContent({
   return (
     <section className="wt-training-loadout-picker" aria-label="训练挂载方案">
       <div className="wt-mount-section-heading">
-        <h3>训练挂载</h3>
+        <h3>{t("训练挂载")}</h3>
         <button
           className="quiet-button"
           disabled={disabled || data?.status !== "available"}
           onClick={() => setEditor({ plan: selected?.plan ?? null })}
         >
-          模拟配置挂载
-        </button>
+          {t("模拟配置挂载")}</button>
       </div>
       {catalogError && (
         <p role="alert">
@@ -174,12 +175,11 @@ function PickerContent({
               setReload((n) => n + 1);
             }}
           >
-            重试
-          </button>
+            {t("重试")}</button>
         </p>
       )}
-      {!data && !catalogError && <p aria-live="polite">正在读取机型挂载资料…</p>}
-      {data && data.status !== "available" && <p>该机型暂无完整挂载资料。</p>}
+      {!data && !catalogError && <p aria-live="polite">{t("正在读取机型挂载资料…")}</p>}
+      {data && data.status !== "available" && <p>{t("该机型暂无完整挂载资料。")}</p>}
       {selected && (
         <section className="wt-training-loadout-selected" aria-label="已选训练挂载">
           <strong>{loadoutName(selected.plan.name)}</strong>
@@ -198,8 +198,7 @@ function PickerContent({
             setChooser(true);
           }}
         >
-          我的方案
-        </button>
+          {t("我的方案")}</button>
         <button
           disabled={disabled}
           onClick={() => {
@@ -208,8 +207,7 @@ function PickerContent({
             setChooser(true);
           }}
         >
-          玩家分享
-        </button>
+          {t("玩家分享")}</button>
       </div>
       {chooser && (
         <Modal
@@ -223,8 +221,7 @@ function PickerContent({
               aria-pressed={tab === "saved"}
               onClick={() => setTab("saved")}
             >
-              我的方案
-            </button>
+              {t("我的方案")}</button>
             <button
               className="wt-lineup-section-link"
               aria-pressed={tab === "share"}
@@ -236,20 +233,19 @@ function PickerContent({
                 }
               }}
             >
-              玩家分享
-            </button>
+              {t("玩家分享")}</button>
           </nav>
           {tab === "saved" && (
             <>
-              {savedState.loading && <p aria-live="polite">正在读取云端方案…</p>}
+              {savedState.loading && <p aria-live="polite">{t("正在读取云端方案…")}</p>}
               {savedError && (
                 <p role="alert">
                   {savedError}
-                  <button onClick={() => void savedState.reload()}>重新读取</button>
+                  <button onClick={() => void savedState.reload()}>{t("重新读取")}</button>
                 </p>
               )}
               {!savedState.loading && !savedError && !personal.length && (
-                <p>还没有该机型的云端方案，可用模拟挂载创建。</p>
+                <p>{t("还没有该机型的云端方案，可用模拟挂载创建。")}</p>
               )}
               {personal.map((plan) => (
                 <LoadoutPlanCard
@@ -263,8 +259,7 @@ function PickerContent({
                     disabled={disabled || !!problem(plan)}
                     onClick={() => choose(plan, "saved")}
                   >
-                    用于训练
-                  </button>
+                    {t("用于训练")}</button>
                   <button
                     disabled={disabled || data?.status !== "available"}
                     onClick={() => {
@@ -272,8 +267,7 @@ function PickerContent({
                       setEditor({ plan });
                     }}
                   >
-                    打开并核对
-                  </button>
+                    {t("打开并核对")}</button>
                 </LoadoutPlanCard>
               ))}
               <button
@@ -281,13 +275,12 @@ function PickerContent({
                 disabled={savedState.loading}
                 onClick={() => void savedState.reload()}
               >
-                刷新我的方案
-              </button>
+                {t("刷新我的方案")}</button>
             </>
           )}
           {tab === "share" && (
             <>
-              {shareLoading && <p aria-live="polite">正在读取玩家分享…</p>}
+              {shareLoading && <p aria-live="polite">{t("正在读取玩家分享…")}</p>}
               {shareError && (
                 <p role="alert">
                   {shareError}
@@ -298,11 +291,10 @@ function PickerContent({
                       setReload((n) => n + 1);
                     }}
                   >
-                    重试
-                  </button>
+                    {t("重试")}</button>
                 </p>
               )}
-              {!shareLoading && !shareError && !shares.length && <p>暂无该机型的玩家分享。</p>}
+              {!shareLoading && !shareError && !shares.length && <p>{t("暂无该机型的玩家分享。")}</p>}
               {!shareLoading &&
                 !shareError &&
                 shares.map((item) => (
@@ -318,8 +310,7 @@ function PickerContent({
                       disabled={disabled || !!problem(item.plan)}
                       onClick={() => choose(item.plan, "share", item.id)}
                     >
-                      用于训练
-                    </button>
+                      {t("用于训练")}</button>
                     <button
                       disabled={disabled || data?.status !== "available"}
                       onClick={() => {
@@ -327,8 +318,7 @@ function PickerContent({
                         setEditor({ plan: { ...item.plan, id: crypto.randomUUID() } });
                       }}
                     >
-                      模拟编辑此方案
-                    </button>
+                      {t("模拟编辑此方案")}</button>
                   </LoadoutPlanCard>
                 ))}
               <div className="wt-mount-pagination">
@@ -339,8 +329,7 @@ function PickerContent({
                     setOffset((n) => Math.max(0, n - 24));
                   }}
                 >
-                  上一页
-                </button>
+                  {t("上一页")}</button>
                 <button
                   disabled={!more || shareLoading}
                   onClick={() => {
@@ -348,8 +337,7 @@ function PickerContent({
                     setOffset((n) => n + 24);
                   }}
                 >
-                  下一页
-                </button>
+                  {t("下一页")}</button>
               </div>
             </>
           )}
@@ -364,7 +352,7 @@ function PickerContent({
           }}
           className="wt-training-loadout-editor"
         >
-          <Suspense fallback={<p aria-live="polite">正在打开模拟挂载…</p>}>
+          <Suspense fallback={<p aria-live="polite">{t("正在打开模拟挂载…")}</p>}>
             <Editor
               embedded={{
                 country,

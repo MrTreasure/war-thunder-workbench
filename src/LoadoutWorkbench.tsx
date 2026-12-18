@@ -555,7 +555,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
     try {
       if (!importText.trim()) throw Error(t("请先选择挂载备份文件。"));
       const value: unknown = JSON.parse(importText);
-      if (!validLoadoutPlan(value)) throw Error("挂载备份文件格式不正确。");
+      if (!validLoadoutPlan(value)) throw Error(t("挂载备份文件格式不正确。"));
       setPending({ ...value, name: loadoutName(value.name) });
     } catch (e) {
       setError(e instanceof Error ? e.message : t("分享内容读取失败。"));
@@ -664,9 +664,9 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
             <nav className="wt-lineup-sections wt-mount-tabs" aria-label={t("挂载工具")}>
               {(
                 [
-                  ["saved", `我的挂载`],
-                  ["hall", "挂载大厅"],
-                  ["search", "按挂载找机型"],
+                  ["saved", t("我的挂载")],
+                  ["hall", t("挂载大厅")],
+                  ["search", t("按挂载找机型")],
                 ] as const
               ).map(([key, label]) => (
                 <button
@@ -729,7 +729,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
           </div>
           {!plan && draft && (
             <button className="quiet-button" onClick={() => openPlan(draft)}>
-              继续本地草稿 · {loadoutName(draft.name)}
+              {t("继续本地草稿 ·")}{loadoutName(draft.name)}
             </button>
           )}
           {loadState.loading && <p aria-live="polite">{t("正在加载该国完整资料…")}</p>}
@@ -977,8 +977,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
                     }
                     onClick={() => embedded.onUse(structuredClone(plan), structuredClone(data))}
                   >
-                    用于训练
-                  </button>
+                    {t("用于训练")}</button>
                 )}
               </div>
             </>
@@ -1191,14 +1190,13 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
         <section>
           <div className="wt-mount-heading">
             <h3>
-              我的挂载 · 自建 {library.length} · 收藏 {favorites.items.length}
+              {t("我的挂载 · 自建")}{library.length} {t("· 收藏")}{favorites.items.length}
             </h3>
             <button
               disabled={library.length + favorites.items.length < 2}
               onClick={() => setPlanComparisonOpen(true)}
             >
-              按用途比较方案
-            </button>
+              {t("按用途比较方案")}</button>
             <button
               disabled={sharesLoading || busy}
               onClick={() => {
@@ -1206,12 +1204,12 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
                 void refreshShares();
               }}
             >
-              {sharesLoading ? "刷新中…" : "刷新方案"}
+              {sharesLoading ? t("刷新中…") : t("刷新方案")}
             </button>
           </div>
           {favorites.error && (
             <p className="wt-mount-error" role="alert">
-              {favorites.error} <button onClick={favorites.refresh}>重试</button>
+              {favorites.error} <button onClick={favorites.refresh}>{t("重试")}</button>
             </p>
           )}
           {!library.length &&
@@ -1219,8 +1217,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
             !storageStatus.loading &&
             !sharesLoading && (
               <div className="wt-mount-empty">
-                还没有保存的挂载。点击“添加挂载”，选好机型后开始配置。
-              </div>
+                {t("还没有保存的挂载。点击“添加挂载”，选好机型后开始配置。")}</div>
             )}
           {storageStatus.previewError && (
             <p role="alert" className="wt-mount-error">
@@ -1238,7 +1235,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
                 tags={item.tags}
                 meta={
                   <>
-                    ★ 收藏 · {item.author || "其他玩家"} · {countries[item.plan.country]}
+                    {t("★ 收藏 ·")}{item.author || t("其他玩家")} · {countries[item.plan.country]}
                   </>
                 }
               >
@@ -1252,19 +1249,17 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
                         id: crypto.randomUUID(),
                       });
                     } catch (e) {
-                      setError(e instanceof Error ? e.message : "读取失败");
+                      setError(e instanceof Error ? e.message : t("读取失败"));
                       favorites.refresh();
                     }
                   }}
                 >
-                  查看并使用
-                </button>
+                  {t("查看并使用")}</button>
                 <button
                   disabled={!!favorites.working}
                   onClick={() => void favorites.unstar(item.id)}
                 >
-                  取消收藏
-                </button>
+                  {t("取消收藏")}</button>
               </LoadoutPlanCard>
             ))}
             {library.map(({ plan: p, saved: isSaved, recommendations }) => {
@@ -1285,8 +1280,8 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
                   tags={recommendation?.tags}
                   meta={
                     <>
-                      自建 · {countries[p.country]} ·{" "}
-                      {p.preset ? "预设组合" : `${p.mounts.length} 个挂点`} · 来源{" "}
+                      {t("自建 ·")}{countries[p.country]} ·{" "}
+                      {p.preset ? t("预设组合") : t("{0} 个挂点", [p.mounts.length])} {t("· 来源")}{" "}
                       {p.sourceDate.slice(0, 10)}
                     </>
                   }
@@ -1316,8 +1311,8 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
                         (x) =>
                           x.listed && x.sourcePlanId === p.id && x.plan.vehicleId === p.vehicleId,
                       )
-                        ? "更新发布"
-                        : "发布到大厅"}
+                        ? t("更新发布")
+                        : t("发布到大厅")}
                     </button>
                   )}
                   {isSaved && (

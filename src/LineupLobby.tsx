@@ -169,10 +169,10 @@ function LineupLobbyView() {
       });
       if (alive.current) {
         update(updated);
-        setMessage(updated.favorite ? "已收藏，可在我的队列中查看。" : "已取消收藏。");
+        setMessage(updated.favorite ? t("已收藏，可在我的队列中查看。") : t("已取消收藏。"));
       }
     } catch (e) {
-      if (alive.current) setMessage(e instanceof Error ? e.message : "收藏失败，请重试。");
+      if (alive.current) setMessage(e instanceof Error ? e.message : t("收藏失败，请重试。"));
     } finally {
       if (alive.current) setWorking("");
     }
@@ -182,11 +182,10 @@ function LineupLobbyView() {
       <div className="lineup-content">
         <header className="wt-lineup-pagebar">
           <LineupNavigation lobby />
-          <Link className="quiet-button calc-open" to="/lineups" aria-label="我的队列 ↗">
-            <span className="wt-community-share-long">我的队列 ↗</span>
+          <Link className="quiet-button calc-open" to="/lineups" aria-label={t("我的队列 ↗")}>
+            <span className="wt-community-share-long">{t("我的队列 ↗")}</span>
             <span className="wt-community-share-short" aria-hidden="true">
-              我的队列
-            </span>
+              {t("我的队列")}</span>
           </Link>
         </header>
         <h2 className="sr-only">{t("队列大厅")}</h2>
@@ -334,8 +333,8 @@ function LineupLobbyView() {
             </h3>
             <p>
               {query
-                ? "调整国家、模式或权重，看看其他方案。"
-                : "在我的队列中选择一个方案，贴上标签后发布。"}
+                ? t("调整国家、模式或权重，看看其他方案。")
+                : t("在我的队列中选择一个方案，贴上标签后发布。")}
             </p>
             <Link className="quiet-button" to="/lineups">{t("前往我的队列")}</Link>
           </div>
@@ -343,9 +342,7 @@ function LineupLobbyView() {
         <details className="wt-community-rules">
           <summary>{t("权重规则与来源")}</summary>
           <p className="wt-community-notice">
-            队列标签来自分享者的使用体验。权重按所选模式计算，可能分房范围为队列 BR
-            ±1.0；单场房间跨度不超过 1.0。
-          </p>
+            {t("队列标签来自分享者的使用体验。权重按所选模式计算，可能分房范围为队列 BR ±1.0；单场房间跨度不超过 1.0。")}</p>
         </details>
         {!search.post && !busy && !error && (result.hasMore || (search.page || 1) > 1) && (
           <nav className="wt-community-pagination" aria-label={t("队列分页")}>
@@ -540,7 +537,7 @@ function CommunityCard({
               aria-pressed={!!post.favorite}
               onClick={onSave}
             >
-              {post.favorite ? "★ 已收藏" : "☆ 收藏"}
+              {post.favorite ? t("★ 已收藏") : t("☆ 收藏")}
             </button>
           )}
           <button

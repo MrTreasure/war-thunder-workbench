@@ -1,5 +1,7 @@
 import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { useGaijin } from "./GaijinContext";
+import { lockedResearchIds } from "./vehicle-state";
 import { AppUpdateNotice } from "./components/AppUpdateNotice";
 import { TreeDataVersion } from "./TreeDataVersion";
 import { vehicleStore } from "./vehicle-store";
@@ -109,12 +111,17 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   const [countryRetry, setCountryRetry] = useState(0);
   const ownedIds =
     accountId && workspace?.userId === accountId ? workspace.ownedVehicleIds : undefined;
+  const [showHidden, setShowHidden] = useStored<boolean>(
+    "wt-tree-all-hidden-v1",
+    false,
+    (v): v is boolean => typeof v === "boolean",
+  );
   const visibleTrees = useMemo(() => {
     if (loadedCountry?.key !== currentKey) return null;
-    return ownedIds?.size
-      ? visibleCountryTrees(loadedCountry.complete, ownedIds)
+    return ownedIds?.size || showHidden
+      ? visibleCountryTrees(loadedCountry.complete, ownedIds, showHidden)
       : loadedCountry.value.trees;
-  }, [currentKey, loadedCountry, ownedIds]);
+  }, [currentKey, loadedCountry, ownedIds, showHidden]);
   const P = useMemo<Catalog>(
     () => ({
       ...bootstrap,
@@ -134,7 +141,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
                 ? withDatamineVehicles(
                     visibleTrees?.[kind] ?? null,
                     loadedCountry?.value.previewVehicles?.filter(
-                      (entry) => !entry.hiddenInGame || ownedIds?.has(entry.unit.id),
+                      (entry) => showHidden || !entry.hiddenInGame || ownedIds?.has(entry.unit.id),
                     ),
                     kind,
                   )
@@ -144,7 +151,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
         ]),
       ),
     }),
-    [bootstrap, loadedCountry, currentKey, country, visibleTrees, ownedIds],
+    [bootstrap, loadedCountry, currentKey, country, visibleTrees, ownedIds, showHidden],
   );
   useEffect(() => {
     if (
@@ -269,7 +276,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (
       page !== "tree" ||
-      !treeSearch.plan ||
+      (!treeSearch.plan && !treeSearch.target) ||
       !treeSearch.country ||
       !treeSearch.category ||
       !Object.hasOwn(bootstrap.countries, treeSearch.country) ||
@@ -283,7 +290,7 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
       setCountry(requestedCountry);
       setCategory(requestedCategory);
       setSelected(treeSearch.target || null);
-      setModal("vehicle");
+      setModal(treeSearch.plan ? "vehicle" : null);
     });
     return () => cancelAnimationFrame(frame);
   }, [
@@ -347,6 +354,36 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
     countryPicker = useRef<HTMLDetailsElement>(null),
     searchWrap = useRef<HTMLDivElement>(null);
   const tree = P.trees[category][country];
+  const { profile: researchProfile } = useGaijin();
+  const [showUnlocked, setShowUnlocked] = useStored<boolean>(
+    "wt-tree-show-unlocked-v1",
+    false,
+    (v): v is boolean => typeof v === "boolean",
+  );
+  const activeResearch = researchProfile?.current;
+  const lockedIds = useMemo(() => {
+    if (!researchProfile || !activeResearch || showUnlocked || !tree || !ownedIds) return;
+    const progress = new Map<string, number>();
+    for (const row of researchProfile.units)
+      if (row.progress != null && row.progress > 0) progress.set(row.id, row.progress);
+    return lockedResearchIds(
+      tree,
+      P.planning.gates[category]?.[country],
+      ownedIds,
+      progress,
+      new Set(activeResearch.map((r) => r.id)),
+      new Set(researchProfile.units.filter((r) => r.status === 2).map((r) => r.id)),
+    );
+  }, [
+    tree,
+    ownedIds,
+    showUnlocked,
+    activeResearch,
+    researchProfile,
+    P.planning.gates,
+    category,
+    country,
+  ]);
   useTreePinch(
     viewport,
     zoom,
@@ -767,6 +804,22 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
               <TreeGarageSync />
               <button
                 className="quiet-button"
+                aria-pressed={showHidden}
+                onClick={() => setShowHidden(!showHidden)}
+              >
+                {showHidden ? t("仅显示已拥有的隐藏载具") : t("展示全部隐藏载具")}
+              </button>
+              {researchProfile && (
+                <button
+                  className="quiet-button"
+                  aria-pressed={showUnlocked}
+                  onClick={() => setShowUnlocked(!showUnlocked)}
+                >
+                  {showUnlocked ? t("显示研发锁定") : t("全部显示为可研发")}
+                </button>
+              )}
+              <button
+                className="quiet-button"
                 disabled={!tree}
                 onClick={() =>
                   setExpanded(allOpen ? new Set() : new Set(groups.map((node) => node.id)))
@@ -901,6 +954,8 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
           />
         ) : tree ? (
           <TreeCanvas
+            ownedVehicleIds={ownedIds}
+            lockedIds={lockedIds}
             {...{ tree, catalog: P, mode, selected, query, expanded, toggle, zoom, filter, locate }}
             onSelect={select}
           />
@@ -914,15 +969,13 @@ export function WorkbenchProvider({ children }: { children: ReactNode }) {
         <footer className="footnote">
           <div className="footnote-intro">
             <p>
-              从上往下沿箭头研发；折叠组可以展开。AB / RB / SB
-              切换后显示当前模式权重。配件与载具分别计价，出击队列和购物车本地保存。
-            </p>
+              {t("从上往下沿箭头研发；折叠组可以展开。AB / RB / SB 切换后显示当前模式权重。配件与载具分别计价，出击队列和购物车本地保存。")}</p>
             <TreeDataVersion
               payload={loadedCountry?.key === currentKey ? loadedCountry.value : null}
             />
           </div>
           <div>
-            <span>{tree?.edges.length || 0} 条分支连线</span>
+            <span>{tree?.edges.length || 0} {t("条分支连线")}</span>
             {selected && <button onClick={() => setSelected(null)}>{t("清除路线高亮")}</button>}
             <span>
               {loadedCountry?.key === currentKey

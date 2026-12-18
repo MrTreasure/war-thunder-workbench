@@ -176,6 +176,7 @@ export function VehicleEquipment({
             )}
           >
             <ModificationGrid
+              unitId={unit.id}
               data={modifications}
               included={false}
               allUnlockedByDefault={modifications.allUnlockedByDefault}

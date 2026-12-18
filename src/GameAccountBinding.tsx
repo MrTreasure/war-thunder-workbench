@@ -146,10 +146,8 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
             </p>
             <p>{t("请勿绑定他人游戏账号。绑定后将使用该账号的车库数据标记已拥有载具，并影响你的研发路线及研发点计算。此操作用于防止误绑，不代表官方身份认证。")}</p>
             <p>
-              本次导入按估值规则消耗红票；同一请求重试不重复扣减。可用红票：
-              <RedTicketAmount value={remaining} />
-              。读取保存的关联车库不重复扣红票。
-            </p>
+              {t("本次导入按估值规则消耗红票；同一请求重试不重复扣减。可用红票：")}<RedTicketAmount value={remaining} />
+              {t("。读取保存的关联车库不重复扣红票。")}</p>
             <label>{t("请重新输入当前玩家 UID 以确认")}<input
                 value={uid}
                 onChange={(e) => setUid(e.target.value)}
@@ -161,7 +159,7 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
                 disabled={busy}
               />
             </label>
-            <small>{t("黑桃在本站表示已拥有。公开车库以最近成功采集的时间为准，刷新失败会保留原数据。")}</small>
+            <small>{t("已拥有载具的黑桃表示精英状态。未购买高级载具的黑桃仅作预览。")}</small>
             {error && <p role="alert">{error}</p>}
             <div className="wt-account-actions">
               <button disabled={busy || uid !== profile.uid} type="submit">

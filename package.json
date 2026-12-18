@@ -68,7 +68,7 @@
     "check:catalog-source": "node --test scripts/catalog-source.test.mjs",
     "catalog:clean": "node scripts/catalog-source.mjs clean",
     "check:qmuse-runtime": "node scripts/check-qmuse-runtime.mjs current --build --assert",
-    "check:gaijin": "node --test scripts/check-gaijin.mjs scripts/check-gaijin-context.mjs",
+    "check:gaijin": "node --test scripts/vehicle-state.test.mts scripts/silver-crate-demo.test.mts scripts/check-gaijin.mjs scripts/check-gaijin-context.mjs",
     "check:tree-layout": "node scripts/check-tree-layout.mjs",
     "check:datamine-source": "node --test scripts/datamine-git-sync.test.mjs",
     "check:ground-fire-arcs": "node --test scripts/ground-fire-arcs.test.mjs"

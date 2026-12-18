@@ -30,11 +30,12 @@ const ranks = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 export function visibleCountryTrees(
   payload: CountryPayload,
   ownedIds: ReadonlySet<string> = none,
+  showHidden = false,
 ): CountryPayload["trees"] {
   const entries = payload.ownedOnlyVehicles ?? [];
   if (!entries.length) return payload.trees;
   const hidden = new Set(entries.map(({ unit }) => unit.id.toLowerCase()));
-  const owned = new Set([...ownedIds].map((id) => id.toLowerCase()));
+  const owned = showHidden ? hidden : new Set([...ownedIds].map((id) => id.toLowerCase()));
   return Object.fromEntries(
     Object.entries(payload.trees).map(([category, tree]) => {
       const unlocked = entries.filter(

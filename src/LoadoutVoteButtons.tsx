@@ -73,10 +73,10 @@ export function LoadoutVoteButtons({
             disabled={busy}
             onClick={() => void vote("favorite")}
           >
-            {item.favorite ? "★ 已收藏" : "☆ 收藏"}
+            {item.favorite ? t("★ 已收藏") : t("☆ 收藏")}
           </button>
         )}
-        {busy && <output>正在保存…</output>}
+        {busy && <output>{t("正在保存…")}</output>}
       </fieldset>
       {localize(error && <small role="alert">{localize(error)}</small>)}
     </div>

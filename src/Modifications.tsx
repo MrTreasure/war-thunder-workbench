@@ -1,5 +1,8 @@
 import { t, getLocale, localize, vehicleName } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { useGaijin } from "./GaijinContext";
+import { useAccountWorkspace } from "./workspace-context";
+import { modificationState } from "./vehicle-state";
 import { VehicleTile } from "./VehicleTile";
 import { ModificationGrid } from "./ModificationGrid";
 import { GameSelect } from "./components/GameSelect";
@@ -128,7 +131,46 @@ function PartsForm({
     valid,
   );
   const [priceDraft, setPriceDraft] = useState<string | null>(null);
-  const state = { ...stored, price: priceDraft ?? researchPrice(category, stored.price) };
+  const workspace = useAccountWorkspace();
+  const { profile } = useGaijin();
+  const elite = workspace?.ownedVehicleIds.has(unit.id) && workspace.eliteIds.has(unit.id);
+  const personal = !!(
+    elite ||
+    profile?.hangar?.parts[unit.id] ||
+    data?.items.some(
+      (item) => profile?.modificationProgress?.[(unit.id + "_" + item.id).toLowerCase()] != null,
+    )
+  );
+  const [manual, setManual] = useState(false);
+  const usePersonal = personal && !manual;
+  const actual = () => {
+    const unlocked = new Set(profile?.hangar?.parts[unit.id]);
+    const completed: string[] = [];
+    let spentTotal = 0;
+    for (const item of data?.items ?? []) {
+      const spent = profile?.modificationProgress?.[(unit.id + "_" + item.id).toLowerCase()];
+      const status = modificationState(
+        false,
+        true,
+        item.rp,
+        spent,
+        unlocked.has(item.id.toLowerCase()),
+      );
+      if (status === "complete" && data?.itemCostsComplete) completed.push(item.id);
+      else if (status === "researching") spentTotal += spent ?? 0;
+    }
+    return {
+      included: !!(elite || data?.allUnlockedByDefault || unit.premium),
+      progress: String(spentTotal),
+      completed,
+      total: "",
+    };
+  };
+  const state = {
+    ...stored,
+    ...(usePersonal ? actual() : {}),
+    price: priceDraft ?? researchPrice(category, stored.price),
+  };
   const [message, setMessage] = useState("");
   const base = state.included
     ? 0
@@ -147,7 +189,12 @@ function PartsForm({
           .filter((item) => state.completed.includes(item.id))
           .reduce((sum, item) => sum + (item.rp || 0), 0)
       : 0;
-  const rp = base !== null && progress !== null ? Math.max(0, base - completed - progress) : null;
+  const rp =
+    usePersonal && !state.included && !data?.itemCostsComplete
+      ? null
+      : base !== null && progress !== null
+        ? Math.max(0, base - completed - progress)
+        : null;
   const rate = parseRate(state.price);
   const lines =
     rp !== null && rate !== null
@@ -169,7 +216,8 @@ function PartsForm({
   const cents = lines.length ? quoteCents(lines) : null;
   const update = (patch: Partial<PartState>) => {
     setMessage("");
-    save({ ...state, ...patch });
+
+    save({ ...stored, ...patch });
   };
   const report = [
     t("{0} / {1} · {2} 配件研发", [
@@ -200,12 +248,18 @@ function PartsForm({
   return (
     <div className="calc-main">
       <section className="calc-inputs">
-        {localize(selector)}
+        {selector}
+        {personal && (
+          <button className="quiet-button" onClick={() => setManual(!manual)}>
+            {usePersonal ? t("切换为手动估算") : t("使用本人配件进度")}
+          </button>
+        )}
         {localize(
           (data?.allUnlockedByDefault || unit.premium) && (
             <label className="calc-owned-row" aria-label={t("高级载具已解锁全部配件")}>
               <input
                 type="checkbox"
+              disabled={usePersonal}
                 checked={state.included}
                 onChange={(e) => update({ included: e.target.checked })}
               />
@@ -237,6 +291,7 @@ function PartsForm({
             type="number"
             min="0"
             step="1"
+            disabled={usePersonal}
             value={state.progress}
             onChange={(e) => update({ progress: e.target.value })}
           />
@@ -258,6 +313,7 @@ function PartsForm({
                   ? t("官方未提供")
                   : String(data.totalRp)
               }
+              disabled={usePersonal}
               value={state.total}
               onChange={(e) => update({ total: e.target.value })}
             />
@@ -339,6 +395,8 @@ function PartsForm({
         {localize(
           data?.items.length ? (
             <ModificationGrid
+            readOnly={usePersonal}
+            unitId={unit.id}
               data={data}
               included={state.included}
               allUnlockedByDefault={data.allUnlockedByDefault || unit.premium}

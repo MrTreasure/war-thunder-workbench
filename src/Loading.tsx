@@ -4,7 +4,7 @@ import { downloadLabel } from "./data-loader";
 import type { DownloadProgress } from "./data-loader";
 const loadingFeatures = [
   ["01", "科技树与研发", "十国载具 · 配件报价 · 研发清单", "#/tree"],
-  ["02", "出击队列", "阵容配置 · BR 核对 · 收藏", "#/lineups"],
+  ["02", t("出击队列"), t("阵容配置 · BR 核对 · 收藏"), "#/lineups"],
   ["03", "陆战地图", "地图详情 · 战术标注 · 攻略", "#/maps"],
   ["04", "战绩查询", "官方排行榜 · 玩家数据 · AI 战报", "#/stats"],
   ["05", "账号估值", "公开车库 · 未出战载具 · 价值明细", "#/stats"],

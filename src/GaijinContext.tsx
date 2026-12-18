@@ -148,16 +148,28 @@ export function GaijinProvider({ children }: { children: ReactNode }) {
       const recoveredLocal = local && local.uid === status.uid ? local : null;
       if (recoveredLocal) setSaved({ scope, status, profile: recoveredLocal });
       if (status.status !== "connected") saveGaijinProfile(ownerId, null);
+      const since = recoveredLocal?.hangar
+        ? "&since=" + encodeURIComponent(recoveredLocal.fetchedAt)
+        : "";
       const cached =
         status.status === "connected" && status.uid
-          ? await gaijinRequest<{ uid: string; profile: GaijinProfile | null }>(
-              "account/gaijin/profile?cached=1",
-              undefined,
-              active.controller.signal,
-            ).catch((error: unknown) => {
-              if (recoveredLocal) return { uid: status.uid!, profile: recoveredLocal };
-              throw error;
-            })
+          ? await gaijinRequest<{
+              uid: string;
+              profile?: GaijinProfile | null;
+              unchanged?: boolean;
+              cacheExpiresAt?: string;
+            }>("account/gaijin/profile?cached=1" + since, undefined, active.controller.signal)
+              .then((result) => ({
+                uid: result.uid,
+                profile:
+                  result.unchanged && recoveredLocal
+                    ? { ...recoveredLocal, cacheExpiresAt: result.cacheExpiresAt }
+                    : result.profile,
+              }))
+              .catch((error: unknown) => {
+                if (recoveredLocal) return { uid: status.uid!, profile: recoveredLocal };
+                throw error;
+              })
           : null;
       if (!isActive() || revision.current !== version) return;
       if (

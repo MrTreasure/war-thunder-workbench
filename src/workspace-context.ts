@@ -8,13 +8,15 @@ export type GameBinding = {
   fetchedAt: string;
   linkedAt: string;
   unmatchedCount: number;
-  vehicles: { id: string; country: string; category: string }[];
+  vehicles: { id: string; elite?: boolean; country: string; category: string }[];
 };
 export const workspaceKey = (key: string) =>
   /^(wt-loadouts-v1|wt-sale-watch-v1|wt-workbench-cart-v1|wt-planner-v1:(ground|aviation|helicopters|ships|boats):(usa|germany|ussr|britain|japan|italy|france|china|sweden|israel)|wt-lineups-v1:(usa|germany|ussr|britain|japan|italy|france|china|sweden|israel))$/.test(
     key,
   );
 export type Workspace = {
+  eliteIds: ReadonlySet<string>;
+  talismans: ReadonlySet<string>;
   userId: string;
   ready: boolean;
   consented: boolean;

@@ -433,6 +433,24 @@ const AccountWorkspace = memo(function AccountWorkspace({
   }
   const { status: gaijinStatus, profile: gaijinProfile } = useGaijin();
   const binding = snapshot?.binding;
+  const talismans = useMemo(
+    () =>
+      new Set(
+        gaijinStatus?.status === "connected" && gaijinStatus.uid === gaijinProfile?.uid
+          ? gaijinProfile?.hangar?.talismans
+          : [],
+      ),
+    [gaijinStatus, gaijinProfile],
+  );
+  const eliteIds = useMemo(
+    () =>
+      new Set(
+        binding && (gaijinStatus?.status !== "connected" || gaijinStatus.uid === binding.uid)
+          ? binding.vehicles.filter((v) => v.elite === true).map((v) => v.id)
+          : [],
+      ),
+    [binding, gaijinStatus],
+  );
   const ownedVehicleIds = useMemo(
     () => ownedVehicleSource(!!userId, binding, gaijinStatus, gaijinProfile),
     [userId, binding, gaijinStatus, gaijinProfile],
@@ -497,19 +515,26 @@ const AccountWorkspace = memo(function AccountWorkspace({
       documents,
       binding: snapshot?.binding || null,
       ownedVehicleIds,
+      eliteIds,
+      talismans,
       status,
       error,
       save,
       reload: load,
       refreshOwnedGarage,
       syncOwnedGarage,
-      open: () => { setDataTab("cloud"); setOpen(true); },
+      open: () => {
+        setDataTab("cloud");
+        setOpen(true);
+      },
     });
   }, [
     userId,
     snapshot,
     documents,
     ownedVehicleIds,
+    eliteIds,
+    talismans,
     status,
     error,
     save,
@@ -531,7 +556,7 @@ const AccountWorkspace = memo(function AccountWorkspace({
             items={[{ value: "cloud", label: t("云端数据") }, { value: "local", label: "本机数据" }]}
             onValueChange={setDataTab} />
           <div id="account-data-panel" role="tabpanel" aria-labelledby={`account-data-${dataTab}-tab`}>
-          {dataTab === "local" ? <ReplayLocalStorage accountId={userId} /> : <div className="wt-account-form">
+          {dataTab === "local" ? <ReplayLocalStorage accountId={userId} /> : (<div className="wt-account-form">
             {!snapshot ? (
               <button onClick={() => void run(load)}>{t("重新读取云端")}</button>
             ) : !snapshot.consented ? (
@@ -655,7 +680,8 @@ const AccountWorkspace = memo(function AccountWorkspace({
             )}
             {cacheWarning && Object.keys(pending).length > 0 && <output>{cacheWarning}</output>}
             {error && <p role="alert">{error}</p>}
-          </div>}
+              </div>
+            )}
           </div>
         </Modal>
       )}

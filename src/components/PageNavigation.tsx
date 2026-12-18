@@ -79,6 +79,7 @@ export function PageNavigation({
     "valuation-leaderboard",
   ].includes(activePage);
   const tools = [
+    { to: "/silver-crate", label: t("模拟开箱"), id: "silver-crate" },
     { to: "/valuation-leaderboard", label: t("估值排行榜"), id: "valuation-leaderboard" },
     { to: "/lineups/lobby", label: t("出击队列"), id: "lineups" },
     { to: "/maps", label: t("陆战地图"), id: "maps" },

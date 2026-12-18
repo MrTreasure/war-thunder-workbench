@@ -29,7 +29,7 @@ export default function HomeLoadoutDetails({
       <div className="wt-home-prerequisites-content">
         {localize(error && <p role="alert">{localize(error)}</p>)}
         <LoadoutPlanCard
-          title={loadoutName(plan.name) || "未命名挂载"}
+          title={loadoutName(plan.name) || t("未命名挂载")}
           vehicle={vehicle}
           preview={summary?.preview}
           meta={localize(

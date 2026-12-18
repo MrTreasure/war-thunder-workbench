@@ -1,3 +1,4 @@
+import {t} from "./i18n/core";
 import { useEffect, useState } from "react";
 import type { CommunityPage, CommunityPost } from "./lineup-community-api";
 import type { Lineup } from "./lineups";
@@ -22,13 +23,13 @@ export async function lineupFavorites(
   for (let page = 1; page <= 1000; page++) {
     const result = await read("posts?favorites=1&page=" + page, undefined, signal);
     if (!Array.isArray(result.items) || result.items.some((x) => x.mine || x.favorite !== true))
-      throw Error("收藏列表暂不可用。");
+      throw Error(t("收藏列表暂不可用。"));
     const previous = records.size;
     for (const item of result.items) records.set(item.id, item);
     if (!result.hasMore) return [...records.values()];
     if (records.size === previous || signal.aborted) break;
   }
-  throw Error("收藏列表未完整加载，请刷新。");
+  throw Error(t("收藏列表未完整加载，请刷新。"));
 }
 
 export function useReferences<T extends Reference>(
@@ -62,7 +63,7 @@ export function useReferences<T extends Reference>(
       })
       .catch((e: unknown) => {
         if (!controller.signal.aborted)
-          setState({ scope, items: [], error: e instanceof Error ? e.message : "收藏读取失败" });
+          setState({ scope, items: [], error: e instanceof Error ? e.message : t("收藏读取失败") });
       });
     return () => {
       controller.abort();
@@ -83,7 +84,7 @@ export function useReferences<T extends Reference>(
     } catch (e) {
       setState((prev) =>
         prev.scope === scope
-          ? { ...prev, error: e instanceof Error ? e.message : "取消收藏失败" }
+          ? { ...prev, error: e instanceof Error ? e.message : t("取消收藏失败") }
           : prev,
       );
     } finally {

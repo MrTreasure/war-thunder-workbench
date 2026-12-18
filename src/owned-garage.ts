@@ -4,7 +4,7 @@ import type { GameBinding } from "./workspace-context";
 export type OwnedGarageSnapshot = {
   uid: string;
   fetchedAt: string;
-  vehicles: { id: string; country: string; category: string | null }[];
+  vehicles: { id: string; elite?: boolean; country: string; category: string | null }[];
   unmatchedCount: number;
 };
 
@@ -13,7 +13,12 @@ export function preferOwnedBinding(remote: GameBinding | null, local: GameBindin
   if (!remote || !local || remote.uid !== local.uid) return remote;
   const incoming = Date.parse(remote.fetchedAt),
     current = Date.parse(local.fetchedAt);
-  return Number.isFinite(current) && (!Number.isFinite(incoming) || current > incoming)
+  return Number.isFinite(current) &&
+    (!Number.isFinite(incoming) ||
+      current > incoming ||
+      (current === incoming &&
+        local.vehicles.some((v) => v.elite) &&
+        !remote.vehicles.some((v) => v.elite !== undefined)))
     ? local
     : remote;
 }
@@ -30,6 +35,7 @@ export function mergeOwnedGarage(binding: GameBinding | null, garage: OwnedGarag
         v.id,
         {
           id: v.id,
+          ...(v.elite === true ? { elite: true } : {}),
           country: v.country,
           category: v.category || "",
         },
