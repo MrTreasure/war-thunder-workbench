@@ -11,19 +11,12 @@ import { Modal } from "./Modal";
 import { VehicleTile } from "./VehicleTile";
 import { LineupTag } from "./LineupTag";
 import { LineupImageDialog } from "./LineupShareTools";
-import {
-  communityRequest,
-  communityTags,
-  communityMode,
-  communityLink,
-} from "./lineup-community-api";
+import { communityRequest, communityTags, communityMode } from "./lineup-community-api";
 import type { CommunityPost, CommunityPage } from "./lineup-community-api";
 import bootstrap from "./generated/bootstrap.json";
 import { useVehicleCatalog } from "./vehicle-catalog";
-import { lineupCardRating, validLineups } from "./lineups";
-import { compactLineupCode } from "./lineup-share-code";
-import type { Lineup, LineupVehicle } from "./lineups";
-import { useStored } from "./storage";
+import { lineupCardRating } from "./lineups";
+import type { LineupVehicle } from "./lineups";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { useAccountWorkspace } from "./workspace-context";
 
@@ -54,7 +47,6 @@ function LineupLobbyView() {
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
-  const [save, setSave] = useState<CommunityPost | null>(null);
   const [image, setImage] = useState<CommunityPost | null>(null);
   const [withdraw, setWithdraw] = useState<CommunityPost | null>(null);
   const [report, setReport] = useState<CommunityPost | null>(null);
@@ -164,12 +156,25 @@ function LineupLobbyView() {
       if (alive.current) setWorking("");
     }
   }
-  async function copy(value: string) {
+  async function favorite(post: CommunityPost) {
+    if (!userId) {
+      await account.login();
+      return;
+    }
+    setWorking(post.id);
+    setMessage("");
     try {
-      await navigator.clipboard.writeText(value);
-      setMessage(t("已复制。"));
-    } catch {
-      setMessage(`浏览器未允许复制，请手动选中：${value}`);
+      const updated = await communityRequest<CommunityPost>(`posts/${post.id}/favorite`, {
+        favorite: !post.favorite,
+      });
+      if (alive.current) {
+        update(updated);
+        setMessage(updated.favorite ? "已收藏，可在我的队列中查看。" : "已取消收藏。");
+      }
+    } catch (e) {
+      if (alive.current) setMessage(e instanceof Error ? e.message : "收藏失败，请重试。");
+    } finally {
+      if (alive.current) setWorking("");
     }
   }
   return (
@@ -177,9 +182,11 @@ function LineupLobbyView() {
       <div className="lineup-content">
         <header className="wt-lineup-pagebar">
           <LineupNavigation lobby />
-          <Link className="quiet-button calc-open" to="/lineups" aria-label={t("分享我的队列 ↗")}>
-            <span className="wt-community-share-long">{t("分享我的队列 ↗")}</span>
-            <span className="wt-community-share-short" aria-hidden="true">{t("分享")}</span>
+          <Link className="quiet-button calc-open" to="/lineups" aria-label="我的队列 ↗">
+            <span className="wt-community-share-long">我的队列 ↗</span>
+            <span className="wt-community-share-short" aria-hidden="true">
+              我的队列
+            </span>
           </Link>
         </header>
         <h2 className="sr-only">{t("队列大厅")}</h2>
@@ -306,14 +313,13 @@ function LineupLobbyView() {
                 units={units}
                 working={working === post.id}
                 onVote={(value) => void vote(post, value)}
-                onSave={() => setSave(post)}
+                onSave={() => void favorite(post)}
                 onImage={() => setImage(post)}
                 onWithdraw={() => setWithdraw(post)}
                 onReport={() => {
                   if (!account.session?.user) void account.login();
                   else setReport(post);
                 }}
-                onCopy={(value) => void copy(value)}
               />
             ))}
           </div>
@@ -328,8 +334,8 @@ function LineupLobbyView() {
             </h3>
             <p>
               {query
-                ? t("调整国家、模式或权重，看看其他方案。")
-                : t("在我的队列中选择一个方案，贴上标签后分享。")}
+                ? "调整国家、模式或权重，看看其他方案。"
+                : "在我的队列中选择一个方案，贴上标签后发布。"}
             </p>
             <Link className="quiet-button" to="/lineups">{t("前往我的队列")}</Link>
           </div>
@@ -370,7 +376,6 @@ function LineupLobbyView() {
             >{t("下一页")}</button>
           </nav>
         )}
-        {save && <SaveCommunityLineup key={save.id} post={save} close={() => setSave(null)} />}
         {image && <LineupImageDialog post={image} units={units} close={() => setImage(null)} />}
         {withdraw && (
           <Modal
@@ -445,7 +450,6 @@ function CommunityCard({
   onImage,
   onWithdraw,
   onReport,
-  onCopy,
 }: {
   post: CommunityPost;
   units: Map<string, LineupVehicle>;
@@ -455,12 +459,10 @@ function CommunityCard({
   onImage: () => void;
   onWithdraw: () => void;
   onReport: () => void;
-  onCopy: (value: string) => void;
 }) {
  useLocale();
   const workspace = useAccountWorkspace();
   const currentSearch = Route.useSearch();
-  const code = compactLineupCode(post.code, bootstrap.lineup);
   const ids = post.slots.filter((id): id is string => !!id);
   const owned = ids.filter((id) => workspace?.ownedVehicleIds.has(id)).length;
   const ready = ids.every((id) => units.has(id));
@@ -531,9 +533,15 @@ function CommunityCard({
           </small>
         )}
         <div className="wt-community-actions">
-          <button className="quiet-button" onClick={onSave}>{t("保存到我的队列")}</button>
-          {code && (
-            <button className="quiet-button" onClick={() => onCopy(code)}>{t("复制分享码")}</button>
+          {!post.mine && (
+            <button
+              className="quiet-button"
+              disabled={working}
+              aria-pressed={!!post.favorite}
+              onClick={onSave}
+            >
+              {post.favorite ? "★ 已收藏" : "☆ 收藏"}
+            </button>
           )}
           <button
             className="quiet-button"
@@ -543,91 +551,15 @@ function CommunityCard({
           <details className="wt-community-more">
             <summary>{t("更多")}</summary>
             <div>
-              <button onClick={() => onCopy(communityLink(post.id))}>{t("复制队列链接")}</button>
               {post.mine ? (
                 <button onClick={onWithdraw}>{t("下架队列")}</button>
               ) : (
                 <button onClick={onReport}>{t("举报队列")}</button>
               )}
-              <div className="wt-community-code">
-                <span>{post.id}</span>
-                {code && <code>{code}</code>}
-              </div>
             </div>
           </details>
         </div>
       </footer>
     </article>
-  );
-}
-function SaveCommunityLineup({ post, close }: { post: CommunityPost; close: () => void }) {
- useLocale();
-  const account = useWorkbenchAccount();
-  const workspace = useAccountWorkspace();
-  const [saved, save, error] = useStored<Lineup[]>(
-    `wt-lineups-v1:${post.country}`,
-    [],
-    (v): v is Lineup[] => validLineups(v, bootstrap.lineup.maxSlots),
-    undefined,
-    true,
-  );
-  const [done, setDone] = useState(false);
-  const [name, setName] = useState(
-    `${bootstrap.countries[post.country as keyof typeof bootstrap.countries]} ${post.rating} ${communityMode(post.battle, post.mode)}`,
-  );
-  const blocked = !!account.session?.user && (!workspace?.ready || !workspace?.consented);
-  return (
-    <Modal
-      title={done ? t("已保存到我的队列") : t("保存队列方案")}
-      subtitle={
-        account.session?.user
-          ? t("保存为你账号中的新队列，不会覆盖已有方案。")
-          : t("将保存到当前浏览器；登录后可使用账号云端队列。")
-      }
-      close={close}
-      className="wt-community-dialog"
-    >
-      {done ? (
-        <Link className="quiet-button calc-open" to="/lineups" search={{ country: post.country }}>{t("打开我的队列 ↗")}</Link>
-      ) : (
-        <>
-          <label className="calc-field">{t("私人队列名称")}<input maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
-          </label>
-          <p className="calc-note">
-            {post.slots.filter(Boolean).length}{t("辆 ·")}{communityMode(post.battle, post.mode)} ·
-            原始槽位和出击选择会保留。
-          </p>
-          {blocked && <p className="calc-note">{t("请先在账号菜单中启用云端数据，再保存到账号。")}</p>}
-          <button
-            className="quiet-button calc-open"
-            disabled={blocked || !name.trim()}
-            onClick={() => {
-              if (
-                save([
-                  ...saved,
-                  {
-                    id: crypto.randomUUID(),
-                    name: name.trim(),
-                    slots: [...post.slots],
-                    battleType: post.battle,
-                    activeAircraft: post.activeAircraft || null,
-                    shareTags: post.tags.map((id) => ({
-                      id,
-                      tone: post.tagTones?.[id] || "original",
-                    })),
-                  },
-                ])
-              )
-                setDone(true);
-            }}
-          >{t("确认保存")}</button>
-          {error && (
-            <p role="alert" className="lineup-feedback is-error">
-              {error}
-            </p>
-          )}
-        </>
-      )}
-    </Modal>
   );
 }

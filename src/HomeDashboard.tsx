@@ -1,6 +1,7 @@
 import { getLocale } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 import { t, localize } from "./i18n/core";
+import { loadoutName } from "./plan-favorites";
 import { createPortal } from "react-dom";
 import { HomeResearchPlans } from "./HomeResearchPlans";
 import { HomeActivity } from "./HomeActivity";
@@ -115,7 +116,7 @@ function HomeLoadoutSection({ owner }: { owner: string }) {
                 recent.slice(0, HOME_SUMMARY_LIMIT).map((plan) => (
                   <li key={plan.id}>
                     <div>
-                      <strong>{localize(plan.name || "未命名挂载")}</strong>
+                      <strong>{localize(loadoutName(plan.name) || "未命名挂载")}</strong>
                       <span>
                         {localize(countryName(plan.country))}
                         {t("· 更新于")}

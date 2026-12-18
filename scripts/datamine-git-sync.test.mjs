@@ -80,6 +80,8 @@ test("full history clone, FF update, pinned read and diff, no duplicate transfer
   assert.equal(current.repositoryPath, "repository");
   assert.equal(current.version, current.gameVersion);
   assert.equal(current.git.fullHistory, true);
+  assert.equal(current.git.verification, "clone");
+  assert(!f.commands.some((args) => args.includes("fsck")));
   const local = (args) => gitText(args, { cwd: f.repo });
   assert.equal(await local(["rev-list", "--count", "master"]), "2");
   assert.equal(await local(["rev-parse", "--is-shallow-repository"]), "false");
@@ -90,6 +92,14 @@ test("full history clone, FF update, pinned read and diff, no duplicate transfer
   const third = await f.commit("1.0.0.2");
   await f.official(third);
   const next = await f.run();
+  assert.equal(next.git.verification, "incremental");
+  assert(!Object.hasOwn(next.git, "fullCheckAt"));
+  assert(!f.commands.some((args) => args.includes("fsck")));
+  assert(
+    f.commands.some(
+      (args) => args.includes("--verify-objects") && args.includes(f.second + ".." + third),
+    ),
+  );
   assert.equal(await local(["rev-parse", "HEAD"]), third);
   assert.equal(await local(["rev-list", "--count", "master"]), "3");
   assert.equal(next.comparison.baseCommit, f.second);
@@ -102,6 +112,19 @@ test("full history clone, FF update, pinned read and diff, no duplicate transfer
   assert.equal(old.provenance.bytes, 8);
   assert.equal(old.provenance.gitBlobSha1, await f.g(["rev-parse", `${f.first}:version`]));
   assert.equal(old.provenance.sha256.length, 64);
+});
+
+test("old receipts never trigger history scans; inconsistent baselines stop locally", async (t) => {
+  const f = await fixture(t);
+  const pin = await f.run();
+  pin.git.fullCheckAt = new Date(0).toISOString();
+  await writeFile(resolve(f.root, "current.json"), JSON.stringify(pin));
+  f.commands.length = 0;
+  assert.equal((await f.run()).git.verification, "unchanged");
+  pin.commit = f.first;
+  await writeFile(resolve(f.root, "current.json"), JSON.stringify(pin));
+  await assert.rejects(f.run(), /baseline mismatch/);
+  assert(!f.commands.some((args) => args.includes("fsck") || args.includes("rev-list")));
 });
 
 test("dirty, local commits and divergence refused; pointer preserved", async (t) => {

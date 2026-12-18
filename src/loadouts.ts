@@ -366,37 +366,3 @@ export function solveLoadout(
     ? { state: "found", mounts: result, preset: null }
     : { state: visits > budget ? "budget" : unresolved ? "incomplete" : "unmatched" };
 }
-
-const SHARE_MAX = 80000;
-export async function encodeLoadout(plan: LoadoutPlan) {
-  if (!validLoadoutPlan(plan)) throw Error("挂载方案格式不正确。");
-  const bytes = new TextEncoder().encode(JSON.stringify(plan));
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
-  const hash = [...digest]
-    .map((n) => n.toString(16).padStart(2, "0"))
-    .join("")
-    .slice(0, 24);
-  const encoded = btoa(Array.from(bytes, (b) => String.fromCharCode(b)).join(""))
-    .replaceAll("+", "-")
-    .replaceAll("/", "_")
-    .replace(/=+$/, "");
-  const code = `WTL1.${hash}.${encoded}`;
-  if (code.length > SHARE_MAX) throw Error("方案过长，请使用文件导出。");
-  return code;
-}
-export async function decodeLoadout(code: string): Promise<LoadoutPlan> {
-  if (code.length > SHARE_MAX) throw Error("分享内容超过上限。");
-  const match = /^WTL1\.([a-f0-9]{24})\.([A-Za-z0-9_-]+)$/.exec(code.trim());
-  if (!match) throw Error("不是有效的挂载分享码。");
-  const bytes = Uint8Array.from(atob(match[2].replaceAll("-", "+").replaceAll("_", "/")), (c) =>
-    c.charCodeAt(0),
-  );
-  const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))]
-    .map((n) => n.toString(16).padStart(2, "0"))
-    .join("")
-    .slice(0, 24);
-  if (hash !== match[1]) throw Error("分享内容校验失败，请重新复制。");
-  const plan: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
-  if (!validLoadoutPlan(plan)) throw Error("挂载方案字段不完整或超过限制。");
-  return plan;
-}

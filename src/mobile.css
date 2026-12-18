@@ -3954,7 +3954,7 @@
 }
 
 @media (max-width: 800px) {
-  .wt-personal-lineups .lineup-card-actions > button {
+  .wt-personal-lineups .lineup-card-actions:not(.is-favorite) > button {
     display: none;
   }
   .wt-personal-lineups .lineup-card-mobile-actions.wt-select {

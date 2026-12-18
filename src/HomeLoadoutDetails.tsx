@@ -1,6 +1,7 @@
 import { getLocale } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 import { t, localize } from "./i18n/core";
+import { loadoutName } from "./plan-favorites";
 import { Modal } from "./Modal";
 import { LoadoutPlanCard } from "./LoadoutPlanCard";
 import type { LoadoutPlan } from "./loadouts";
@@ -28,7 +29,7 @@ export default function HomeLoadoutDetails({
       <div className="wt-home-prerequisites-content">
         {localize(error && <p role="alert">{localize(error)}</p>)}
         <LoadoutPlanCard
-          title={localize(plan.name || "未命名挂载")}
+          title={loadoutName(plan.name) || "未命名挂载"}
           vehicle={vehicle}
           preview={summary?.preview}
           meta={localize(

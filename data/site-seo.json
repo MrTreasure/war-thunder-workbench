@@ -46,9 +46,9 @@
         {
           "route": "lineups",
           "title": "出击队列与分享",
-          "text": "按国家保存出击队列，查看不同模式的 BR，按名称或载具搜索、按战斗类型筛选并按 BR 排序。国家选项显示国旗和队列数量；可通过分享码导入或发布到队列大厅。游客队列保存在本机，登录后使用账号云端工作区保存和同步；公开发布与私人保存分别管理。",
+          "text": "按国家保存出击队列，查看不同模式的 BR，按名称或载具搜索、按战斗类型筛选并按 BR 排序。国家选项显示国旗和队列数量；可收藏大厅队列或发布自己的方案。游客队列保存在本机，登录后使用账号云端工作区保存和同步；公开发布与私人保存分别管理。",
           "slug": "lineups",
-          "description": "为不同国家保存出击队列，按游戏模式查看队列评级并分享队列码。",
+          "description": "为不同国家保存出击队列，按游戏模式查看队列评级并收藏其他玩家的队列。",
           "seoTitle": "出击队列与分享 | 战雷工作台"
         },
         {
@@ -65,7 +65,7 @@
           "title": "战雷模拟挂载与导弹对比",
           "seoTitle": "战雷模拟挂载、导弹对比与炸区估算 | 战雷工作台",
           "description": "选择有挂载资料的飞机或直升机，配置挂点、筛选武器、对比最多六种弹药，并保存或发布挂载方案。",
-          "text": "登录后选择有可用挂载资料的机型，查看默认方案或逐挂点配置武器、吊舱与副油箱；按武器类型、型号系列及名称筛选，也可按挂载反查适用机型。最多对比六种弹药参数，按来源资料核对挂点与载重限制；炸弹挂载提供空历常见四战区地图的分房差异和炸区估算。方案可保存到账号并在应用内发布、关联机型的挂载推荐；当前不提供挂载分享码。Wiki 未提供的组合限制不冒充完整游戏规则，估算适用范围与缺失参数以页面说明为准。"
+          "text": "登录后选择有可用挂载资料的机型，查看默认方案或逐挂点配置武器、吊舱与副油箱；按武器类型、型号系列及名称筛选，也可按挂载反查适用机型。最多对比六种弹药参数，按来源资料核对挂点与载重限制；炸弹挂载提供空历常见四战区地图的分房差异和炸区估算。方案可保存到账号并在应用内发布、关联机型的挂载推荐，或收藏其他玩家发布的挂载。Wiki 未提供的组合限制不冒充完整游戏规则，估算适用范围与缺失参数以页面说明为准。"
         }
       ],
       "notes": "可不登录使用公开功能。需要登录或额度的操作会在使用时提示。无需提供战争雷霆游戏账号密码。本站为玩家制作的独立工具，与 Gaijin Entertainment 无隶属关系，游戏名称与图片归各自权利人所有。",
@@ -118,7 +118,7 @@
           "steps": [
             "打开出击队列，按国家选择已有阵容，或新建队列并选择载具。",
             "选择权重模式，按名称或载具搜索、战斗类型筛选及 BR 排序；编辑完成后显式保存。",
-            "游客方案保存在当前浏览器；登录后使用账号云端工作区。分享码用于导入，发布到大厅需确认分享标签。"
+            "游客方案保存在当前浏览器；登录后使用账号云端工作区。收藏随原作者的发布更新，发布到大厅需确认分享标签。"
           ]
         },
         {
@@ -216,9 +216,9 @@
         {
           "route": "lineups",
           "title": "Vehicle lineups and sharing",
-          "text": "Save nation-specific lineups and check mode-specific BR. Search lineup or vehicle names, filter by battle type and sort by BR. Nation options show flags and lineup counts. Import lineup codes or publish tagged snapshots to the community lobby. Guest lineups stay in the current browser; signed-in users save and sync through their account workspace. Private saves and public posts are managed separately.",
+          "text": "Save nation-specific lineups and check mode-specific BR. Search lineup or vehicle names, filter by battle type and sort by BR. Nation options show flags and lineup counts. Save favorites from the lobby or publish tagged lineups to the community lobby. Guest lineups stay in the current browser; signed-in users save and sync through their account workspace. Private saves and public posts are managed separately.",
           "slug": "lineups",
-          "description": "Save nation-specific lineups, check lineup ratings for the selected mode and share lineup codes.",
+          "description": "Save nation-specific lineups, check lineup ratings for the selected mode and favorite other players’ lineups.",
           "seoTitle": "Vehicle lineups and sharing | War Thunder"
         },
         {
@@ -235,7 +235,7 @@
           "title": "War Thunder loadout simulator and missile comparison",
           "seoTitle": "War Thunder Aircraft Loadouts & Missile Comparison | Workbench",
           "description": "Configure aircraft and helicopter hardpoints, filter weapons, compare up to six munitions and save or publish loadout plans.",
-          "text": "Sign in and choose an aircraft with available loadout data. View default presets or configure weapons, pods and drop tanks by hardpoint. Filter by weapon type, model family or name, or find aircraft compatible with a selected weapon. Compare up to six munitions using sourced parameters and check published hardpoint and weight limits. Bomb loadouts include matchmaking and base-destruction estimates for common Air RB maps with four respawning bases. Save plans to your account or publish them inside the app, including vehicle loadout recommendations; external loadout codes are not available. Missing Wiki restrictions are not presented as complete game compatibility rules. Check each estimate’s supported rules and missing parameters."
+          "text": "Sign in and choose an aircraft with available loadout data. View default presets or configure weapons, pods and drop tanks by hardpoint. Filter by weapon type, model family or name, or find aircraft compatible with a selected weapon. Compare up to six munitions using sourced parameters and check published hardpoint and weight limits. Bomb loadouts include matchmaking and base-destruction estimates for common Air RB maps with four respawning bases. Save plans to your account or publish them inside the app, including vehicle loadout recommendations; favorites follow the latest published configuration. Missing Wiki restrictions are not presented as complete game compatibility rules. Check each estimate’s supported rules and missing parameters."
         }
       ],
       "notes": "Public features can be used without signing in. Operations that need an account or quota explain this when used. You do not need to provide your War Thunder game password. This fan-made toolkit is not affiliated with Gaijin Entertainment. Game names and artwork belong to their respective owners.",
@@ -288,7 +288,7 @@
           "steps": [
             "Open Lineups, choose a nation and select a saved lineup or create one.",
             "Choose the BR mode; search names or vehicles, filter by battle type and sort by BR. Explicitly save completed edits.",
-            "Guest saves stay in the browser; sign in to use your account workspace. Import lineup codes or confirm tags before publishing to the lobby."
+            "Guest saves stay in the browser; sign in to use your account workspace. Save favorites from the lobby or confirm tags before publishing to the lobby."
           ]
         },
         {
@@ -386,9 +386,9 @@
         {
           "route": "lineups",
           "title": "Составы техники и обмен",
-          "text": "Сохраняйте наборы по странам и проверяйте БР выбранного режима. Ищите по названию набора или машины, фильтруйте по типу боя и сортируйте по БР. В выборе страны показаны флаг и число наборов. Импортируйте коды или публикуйте наборы с метками в общем зале. Гостевые наборы хранятся в браузере; после входа сохранение и синхронизация выполняются через облачное рабочее пространство аккаунта. Личные сохранения и общие публикации управляются отдельно.",
+          "text": "Сохраняйте наборы по странам и проверяйте БР выбранного режима. Ищите по названию набора или машины, фильтруйте по типу боя и сортируйте по БР. В выборе страны показаны флаг и число наборов. Добавляйте наборы в избранное или публикуйте наборы с метками в общем зале. Гостевые наборы хранятся в браузере; после входа сохранение и синхронизация выполняются через облачное рабочее пространство аккаунта. Личные сохранения и общие публикации управляются отдельно.",
           "slug": "lineups",
-          "description": "Сохраняйте наборы для каждой страны, проверяйте рейтинг по выбранному режиму и делитесь кодами наборов.",
+          "description": "Сохраняйте наборы для каждой страны, проверяйте рейтинг по выбранному режиму и добавляйте наборы в избранное.",
           "seoTitle": "Составы техники и обмен | War Thunder"
         },
         {
@@ -405,7 +405,7 @@
           "title": "Симулятор подвесов и сравнение ракет War Thunder",
           "seoTitle": "Подвесы самолётов и сравнение ракет War Thunder | Workbench",
           "description": "Настройка узлов подвески самолётов и вертолётов, фильтры оружия, сравнение до шести боеприпасов, сохранение и публикация конфигураций.",
-          "text": "Войдите и выберите машину с доступными данными подвесов. Просматривайте готовые варианты или выбирайте оружие, контейнеры и подвесные баки по узлам. Фильтруйте по типу, серии и названию оружия либо находите совместимые машины по подвесу. Сравнивайте до шести боеприпасов по параметрам источника и проверяйте опубликованные ограничения узлов и массы. Для бомб показаны варианты подбора боя и оценка уничтожения баз на распространённых картах воздушных РБ с четырьмя возобновляемыми базами. Сохраняйте планы в аккаунте и публикуйте внутри приложения, в том числе в рекомендациях для машины; внешних кодов подвесов пока нет. Неизвестные ограничения Wiki не выдаются за полные правила игры. Учитывайте область применимости расчёта и недостающие параметры."
+          "text": "Войдите и выберите машину с доступными данными подвесов. Просматривайте готовые варианты или выбирайте оружие, контейнеры и подвесные баки по узлам. Фильтруйте по типу, серии и названию оружия либо находите совместимые машины по подвесу. Сравнивайте до шести боеприпасов по параметрам источника и проверяйте опубликованные ограничения узлов и массы. Для бомб показаны варианты подбора боя и оценка уничтожения баз на распространённых картах воздушных РБ с четырьмя возобновляемыми базами. Сохраняйте планы в аккаунте и публикуйте внутри приложения, в том числе в рекомендациях для машины; доступно добавление в избранное. Неизвестные ограничения Wiki не выдаются за полные правила игры. Учитывайте область применимости расчёта и недостающие параметры."
         }
       ],
       "notes": "Открытыми функциями можно пользоваться без входа. Если операция требует аккаунта или лимита, об этом сообщается при использовании. Пароль игрового аккаунта War Thunder не нужен. Это фанатский проект, не связанный с Gaijin Entertainment. Названия игры и изображения принадлежат соответствующим правообладателям.",
@@ -458,7 +458,7 @@
           "steps": [
             "Откройте наборы техники, выберите страну и сохранённый набор или создайте новый.",
             "Выберите режим БР, используйте поиск по набору или машине, фильтр типа боя и сортировку по БР. Сохраните изменения явно.",
-            "Гостевые данные остаются в браузере; войдите для доступа к облачному пространству аккаунта. Импортируйте коды или подтвердите метки перед публикацией в общем зале."
+            "Гостевые данные остаются в браузере; войдите для доступа к облачному пространству аккаунта. Добавляйте наборы в избранное или подтвердите метки перед публикацией в общем зале."
           ]
         },
         {

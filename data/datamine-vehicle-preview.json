@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
-  "version": "2.63.0.9",
-  "checkedAt": "2026-12-16T10:12:28.863Z",
+  "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+  "version": "2.63.0.15",
+  "checkedAt": "2026-12-17T10:01:27.437Z",
   "sources": {
     "char.vromfs.bin_u/config/wpcost.blkx": {
       "source": "https://github.com/gszabi99/War-Thunder-Datamine/blob/12e6e3d4acbb5c4218aeb4c37e52a177e99b123f/char.vromfs.bin_u/config/wpcost.blkx",
@@ -12188,9 +12188,9 @@
         },
         "datamineConfig": {
           "schemaVersion": 1,
-          "commit": "c76218e0b8c5a85406335b08169104ed9d92e886",
-          "version": "2.63.0.5",
-          "checkedAt": "2026-12-16T02:24:37.389Z",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+          "version": "2.63.0.15",
+          "checkedAt": "2026-12-17T10:01:27.437Z",
           "fields": {
             "maxFlightTimeMinutes": {
               "present": true,
@@ -12296,7 +12296,6 @@
                 "j_35_ch_gb6a_cluster": {
                   "image": "!#ui/gameuiskin#atgm_heli_preset.avif",
                   "atgmVisibilityType": "default",
-                  "hasRocketDistanceFuse": true,
                   "hasCountermeasures": true,
                   "weaponmask": 64,
                   "GameModeRestrictions": {
@@ -12487,7 +12486,6 @@
                 "rocketguns_ch_gb6a_cluster": {
                   "isWeaponForCustomSlot": true,
                   "atgmVisibilityType": "default",
-                  "hasRocketDistanceFuse": true,
                   "weaponmask": 64,
                   "reqModification": "cn_sns_bomb",
                   "GameModeRestrictions": {
@@ -25516,6 +25514,69 @@
           "commit": "d1bd9152c86a232aad6b5ed360757cccff8f5e63",
           "version": "2.62.0.35",
           "checkedAt": "2026-12-13T00:15:52.338Z"
+        },
+        "datamineParameters": {
+          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "version": "2.63.0.9",
+          "checkedAt": "2026-12-16T11:15:53.624Z",
+          "sources": [
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "aces.vromfs.bin_u/gamedata/units/ships/us_pce_842_class.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/units/ships/us_pce_842_class.blkx",
+              "checkedAt": "2026-12-16T11:15:53.621Z",
+              "bytes": 201569,
+              "sha256": "ada23fd64e7297f4423361af78df5d4d290e5b7ee459eb0ce313a024eca23794",
+              "gitBlobSha1": "b7b01883b544183815461c7c22ea6325c75c8f2e",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            },
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "char.vromfs.bin_u/config/wpcost.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/wpcost.blkx",
+              "checkedAt": "2026-12-16T11:15:52.403Z",
+              "bytes": 34687836,
+              "sha256": "8b5acecd9819b346941928505794ace830197edf5f7248e659b4892441a21a71",
+              "gitBlobSha1": "6830313ae9fd6be753868d6b4d283791a40f9a3f",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            }
+          ],
+          "values": [
+            {
+              "label": "空载质量配置",
+              "value": 902000,
+              "unit": "kg",
+              "pointer": "/ShipPhys/mass/Empty",
+              "sourceIndex": 0
+            },
+            {
+              "label": "动力功率配置",
+              "value": 1800,
+              "unit": "hp",
+              "pointer": "/ShipPhys/engines/horsePowers",
+              "sourceIndex": 0
+            },
+            {
+              "label": "成员数量",
+              "value": 99,
+              "unit": "人",
+              "pointer": "/us_pce_842_class/crewTotalCount",
+              "sourceIndex": 1
+            },
+            {
+              "label": "最低存活成员配置",
+              "value": 29,
+              "unit": "人",
+              "pointer": "/us_pce_842_class/minCrewMemberAliveCount",
+              "sourceIndex": 1
+            }
+          ]
         }
       }
     },
@@ -33610,7 +33671,7 @@
     },
     {
       "category": "aviation",
-      "column": 6,
+      "column": 0,
       "country": "germany",
       "hiddenInGame": true,
       "releaseDate": "2026-11-12",
@@ -39624,9 +39685,9 @@
         },
         "datamineConfig": {
           "schemaVersion": 1,
-          "commit": "c76218e0b8c5a85406335b08169104ed9d92e886",
-          "version": "2.63.0.5",
-          "checkedAt": "2026-12-16T02:24:37.389Z",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+          "version": "2.63.0.15",
+          "checkedAt": "2026-12-17T10:01:27.437Z",
           "fields": {
             "weapons": {
               "present": true,
@@ -39809,7 +39870,6 @@
                 "su_35s_kh_69_cluster": {
                   "image": "!#ui/gameuiskin#atgm_heli_preset.avif",
                   "atgmVisibilityType": "default",
-                  "hasRocketDistanceFuse": true,
                   "hasCountermeasures": true,
                   "mass_per_sec": 11.85,
                   "weaponmask": 66,
@@ -39844,7 +39904,6 @@
                 "su_35s_kh_59mk2_cluster": {
                   "image": "!#ui/gameuiskin#atgm_heli_preset.avif",
                   "atgmVisibilityType": "infraRedWithMITL",
-                  "hasRocketDistanceFuse": true,
                   "hasCountermeasures": true,
                   "mass_per_sec": 11.85,
                   "weaponmask": 66,
@@ -40358,7 +40417,6 @@
                 "rocketguns_su_kh_69_cluster": {
                   "isWeaponForCustomSlot": true,
                   "atgmVisibilityType": "default",
-                  "hasRocketDistanceFuse": true,
                   "weaponmask": 64,
                   "reqModification": "gps_atgm",
                   "GameModeRestrictions": {
@@ -40553,7 +40611,6 @@
                 "rocketguns_su_kh_59mk2_cluster": {
                   "isWeaponForCustomSlot": true,
                   "atgmVisibilityType": "infraRedWithMITL",
-                  "hasRocketDistanceFuse": true,
                   "weaponmask": 64,
                   "reqModification": "ir_atgm",
                   "GameModeRestrictions": {
@@ -50120,6 +50177,97 @@
               }
             }
           }
+        },
+        "datamineParameters": {
+          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "version": "2.63.0.9",
+          "checkedAt": "2026-12-16T11:15:54.243Z",
+          "sources": [
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "aces.vromfs.bin_u/gamedata/units/tankmodels/cn_t_34_85_tpo_50.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/units/tankmodels/cn_t_34_85_tpo_50.blkx",
+              "checkedAt": "2026-12-16T11:15:54.241Z",
+              "bytes": 86096,
+              "sha256": "bfd1f3d41cb529b85b3c6cb64cb4d3d4b7cdfce59ee3ddd0737908d4f97120d9",
+              "gitBlobSha1": "b40b8ee90109de578f7a58f041ed74321ee519fd",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            },
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "char.vromfs.bin_u/config/wpcost.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/wpcost.blkx",
+              "checkedAt": "2026-12-16T11:15:52.403Z",
+              "bytes": 34687836,
+              "sha256": "8b5acecd9819b346941928505794ace830197edf5f7248e659b4892441a21a71",
+              "gitBlobSha1": "6830313ae9fd6be753868d6b4d283791a40f9a3f",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            }
+          ],
+          "values": [
+            {
+              "label": "空车质量配置",
+              "value": 32400,
+              "unit": "kg",
+              "pointer": "/VehiclePhys/Mass/Empty",
+              "sourceIndex": 0
+            },
+            {
+              "label": "总质量配置",
+              "value": 32800,
+              "unit": "kg",
+              "pointer": "/VehiclePhys/Mass/TakeOff",
+              "sourceIndex": 0
+            },
+            {
+              "label": "燃油质量配置",
+              "value": 400,
+              "unit": "kg",
+              "pointer": "/VehiclePhys/Mass/Fuel",
+              "sourceIndex": 0
+            },
+            {
+              "label": "发动机功率配置",
+              "value": 520,
+              "unit": "hp",
+              "pointer": "/VehiclePhys/engine/horsePowers",
+              "sourceIndex": 0
+            },
+            {
+              "label": "发动机最高转速",
+              "value": 1800,
+              "unit": "rpm",
+              "pointer": "/VehiclePhys/engine/maxRPM",
+              "sourceIndex": 0
+            },
+            {
+              "label": "发动机最低转速",
+              "value": 600,
+              "unit": "rpm",
+              "pointer": "/VehiclePhys/engine/minRPM",
+              "sourceIndex": 0
+            },
+            {
+              "label": "成员数量",
+              "value": 5,
+              "unit": "人",
+              "pointer": "/cn_t_34_85_tpo_50/crewTotalCount",
+              "sourceIndex": 1
+            },
+            {
+              "label": "主炮装填时间配置",
+              "value": 7.4,
+              "unit": "s",
+              "pointer": "/cn_t_34_85_tpo_50/reloadTime_cannon",
+              "sourceIndex": 1
+            }
+          ]
         }
       },
       "silverCost": null
@@ -50833,6 +50981,200 @@
               }
             }
           }
+        },
+        "datamineParameters": {
+          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "version": "2.63.0.9",
+          "checkedAt": "2026-12-16T11:15:54.295Z",
+          "sources": [
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/mi_35m_killstreak.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/flightmodels/mi_35m_killstreak.blkx",
+              "checkedAt": "2026-12-16T11:15:54.271Z",
+              "bytes": 98386,
+              "sha256": "7a3ea14468cec894455bca45620c13576d33522bcf24ab1921e7ebdf7b05f635",
+              "gitBlobSha1": "040f86b438809754287a8eb3f839d7e6cd30d4ec",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            },
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "aces.vromfs.bin_u/gamedata/flightmodels/fm/mi_35m.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/flightmodels/fm/mi_35m.blkx",
+              "checkedAt": "2026-12-16T11:15:54.294Z",
+              "bytes": 56834,
+              "sha256": "efd45d8d9a0ba72737d8b62a849d367eb4a54fc419194649b616f5388f337f5c",
+              "gitBlobSha1": "5fdff472326f346818a2916b9591fee84f2c92ae",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            },
+            {
+              "repository": "gszabi99/War-Thunder-Datamine",
+              "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+              "path": "char.vromfs.bin_u/config/wpcost.blkx",
+              "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/wpcost.blkx",
+              "checkedAt": "2026-12-16T11:15:52.403Z",
+              "bytes": 34687836,
+              "sha256": "8b5acecd9819b346941928505794ace830197edf5f7248e659b4892441a21a71",
+              "gitBlobSha1": "6830313ae9fd6be753868d6b4d283791a40f9a3f",
+              "sourceKind": "datamine-git",
+              "parserVersion": "datamine-git-v2",
+              "verification": "git-object-blob"
+            }
+          ],
+          "values": [
+            {
+              "label": "火箭弹连续计算命中点",
+              "value": true,
+              "unit": "",
+              "pointer": "/haveCCIPForRocket",
+              "sourceIndex": 0
+            },
+            {
+              "label": "空机质量配置",
+              "value": 8550,
+              "unit": "kg",
+              "pointer": "/Mass/EmptyMass",
+              "sourceIndex": 1
+            },
+            {
+              "label": "起飞质量配置",
+              "value": 11500,
+              "unit": "kg",
+              "pointer": "/Mass/Takeoff",
+              "sourceIndex": 1
+            },
+            {
+              "label": "内部燃油质量配置",
+              "value": 1790,
+              "unit": "kg",
+              "pointer": "/Mass/MaxFuelMass0",
+              "sourceIndex": 1
+            },
+            {
+              "label": "起落架破坏指示空速配置",
+              "value": 420,
+              "unit": "km/h",
+              "pointer": "/Mass/GearDestructionIndSpeed",
+              "sourceIndex": 1
+            },
+            {
+              "label": "成员数量",
+              "value": 2,
+              "unit": "人",
+              "pointer": "/mi_35m_killstreak/crewTotalCount",
+              "sourceIndex": 2
+            },
+            {
+              "label": "最长飞行时间配置",
+              "value": 40,
+              "unit": "min",
+              "pointer": "/mi_35m_killstreak/maxFlightTimeMinutes",
+              "sourceIndex": 2
+            }
+          ]
+        },
+        "datamineAircraft": {
+          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "version": "2.63.0.9",
+          "checkedAt": "2026-12-16T11:15:51.463Z",
+          "source": {
+            "repository": "gszabi99/War-Thunder-Datamine",
+            "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+            "path": "aces.vromfs.bin_u/gamedata/flightmodels/mi_35m_killstreak.blkx",
+            "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/flightmodels/mi_35m_killstreak.blkx",
+            "checkedAt": "2026-12-16T11:15:51.940Z",
+            "bytes": 98386,
+            "sha256": "7a3ea14468cec894455bca45620c13576d33522bcf24ab1921e7ebdf7b05f635",
+            "gitBlobSha1": "040f86b438809754287a8eb3f839d7e6cd30d4ec",
+            "sourceKind": "datamine-git",
+            "parserVersion": "datamine-git-v2",
+            "verification": "git-object-blob",
+            "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/aces.vromfs.bin_u/gamedata/flightmodels/mi_35m_killstreak.blkx"
+          },
+          "parameters": [
+            {
+              "key": "maxloadMass",
+              "label": "最大总挂载",
+              "value": 2400,
+              "unit": "kg",
+              "pointer": "/WeaponSlots/maxloadMass"
+            },
+            {
+              "key": "maxloadMassLeftConsoles",
+              "label": "左侧挂载上限",
+              "value": 1200,
+              "unit": "kg",
+              "pointer": "/WeaponSlots/maxloadMassLeftConsoles"
+            },
+            {
+              "key": "maxloadMassRightConsoles",
+              "label": "右侧挂载上限",
+              "value": 1200,
+              "unit": "kg",
+              "pointer": "/WeaponSlots/maxloadMassRightConsoles"
+            },
+            {
+              "key": "maxDisbalance",
+              "label": "最大载荷不平衡",
+              "value": 500,
+              "unit": "kg",
+              "pointer": "/WeaponSlots/maxDisbalance"
+            }
+          ],
+          "hardpoints": [
+            {
+              "index": 0,
+              "label": null,
+              "options": [
+                "dummy_weapon + GSh-23L + 热​焰​弹​/​干​扰​箔",
+                "dummy_weapon + GSh-23L + 热​焰​弹​/​干​扰​箔",
+                "dummy_weapon + GSh-23L + 热​焰​弹​/​干​扰​箔"
+              ]
+            },
+            {
+              "index": 1,
+              "label": null,
+              "options": [
+                "9m39_4x_igla",
+                "b8m_20"
+              ]
+            },
+            {
+              "index": 2,
+              "label": null,
+              "options": [
+                "b8m_20",
+                "GSh-23L"
+              ]
+            },
+            {
+              "index": 3,
+              "label": null,
+              "options": [
+                "b8m_20",
+                "GSh-23L"
+              ]
+            },
+            {
+              "index": 4,
+              "label": null,
+              "options": [
+                "9m39_4x_igla",
+                "b8m_20",
+                "9m114_x2_default_helicopter",
+                "9m114_x4",
+                "9m114_x8",
+                "9m120m_x4_right_ataka",
+                "9m120m_x8_ataka"
+              ]
+            }
+          ]
         }
       },
       "silverCost": null
@@ -51569,12 +51911,12 @@
         "sourceEvidenceRef": "eb519836c5083583e75c4556cadb31f6e30cf0ca74319bf0370a6dc6d57a5120"
       },
       "su_35s/su_35s/weapons": {
-        "commit": "c76218e0b8c5a85406335b08169104ed9d92e886",
-        "version": "2.63.0.5",
-        "baselineVersion": "2.62.0.35",
-        "checkedAt": "2026-12-16T02:24:37.389Z",
+        "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+        "version": "2.63.0.15",
+        "baselineVersion": "2.63.0.13",
+        "checkedAt": "2026-12-17T10:01:27.437Z",
         "sourcePath": "char.vromfs.bin_u/config/wpcost.blkx",
-        "sourceEvidenceRef": "a176fd0faaeab372a0a782430466c3238a6f6ef726f9a1ac8b962cd18aff014d"
+        "sourceEvidenceRef": "ea1c290e9a011faf440f7c9bd120a96d68020554a409daa1c2b1b09e24db8624"
       },
       "sw_aero_mr_vp/sw_aero_mr_vp/customClassIco": {
         "commit": "5359b9a676cdc6ac6b055a26423a4291d198210b",
@@ -52441,12 +52783,12 @@
         "sourceEvidenceRef": "770fd770272f7a7df8b3569c74b50cb16d125cfbe7f1bfc70b02ddb972176610"
       },
       "j_35/j_35/weapons": {
-        "commit": "c76218e0b8c5a85406335b08169104ed9d92e886",
-        "version": "2.63.0.5",
-        "baselineVersion": "2.62.0.35",
-        "checkedAt": "2026-12-16T02:24:37.389Z",
+        "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+        "version": "2.63.0.15",
+        "baselineVersion": "2.63.0.13",
+        "checkedAt": "2026-12-17T10:01:27.437Z",
         "sourcePath": "char.vromfs.bin_u/config/wpcost.blkx",
-        "sourceEvidenceRef": "a176fd0faaeab372a0a782430466c3238a6f6ef726f9a1ac8b962cd18aff014d"
+        "sourceEvidenceRef": "ea1c290e9a011faf440f7c9bd120a96d68020554a409daa1c2b1b09e24db8624"
       },
       "j_35/j_35/modifications": {
         "commit": "d1bd9152c86a232aad6b5ed360757cccff8f5e63",
@@ -70951,115 +71293,140 @@
         "checkedAt": "2026-12-16T02:24:37.389Z",
         "sourcePath": "lang.vromfs.bin_u/lang/units.csv",
         "sourceEvidenceRef": "a176fd0faaeab372a0a782430466c3238a6f6ef726f9a1ac8b962cd18aff014d"
+      },
+      "fokker_d7/country_germany/aviation/range/0": {
+        "commit": "9c22889555881fc55987a54d597b5f6f84410208",
+        "version": "2.63.0.12",
+        "baselineVersion": "2.63.0.9",
+        "checkedAt": "2026-12-16T16:02:00.276Z",
+        "sourcePath": "char.vromfs.bin_u/config/shop.blkx",
+        "sourceEvidenceRef": "a832e65c5a73bcc88f239d8eadcea0cd8e2eaf8f390f8131567aa79bfac63e81"
       }
     },
     "latest": {
-      "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
-      "version": "2.63.0.9",
-      "baselineVersion": "2.63.0.5",
-      "checkedAt": "2026-12-16T10:12:28.863Z",
+      "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+      "version": "2.63.0.15",
+      "baselineVersion": "2.63.0.13",
+      "checkedAt": "2026-12-17T10:01:27.437Z",
       "sourceEvidence": {
         "version": {
           "repository": "gszabi99/War-Thunder-Datamine",
-          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
           "path": "version",
-          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/version",
-          "checkedAt": "2026-12-16T10:11:51.938Z",
-          "bytes": 9,
-          "sha256": "1c8d16272896f45936f0312fe2f8da989a08d65cf05b6f3cab530907a1aeb181",
-          "gitBlobSha1": "a1188c80379c0d266779a5e6c35ea2c298cd4f44",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/version",
+          "checkedAt": "2026-12-17T10:00:50.262Z",
+          "bytes": 10,
+          "sha256": "a4a9d1c5a8c399b96ddccaad6f91d1ab0bcee4cb6989b7955b0e29f86ce45d6b",
+          "gitBlobSha1": "2093b9bb20a8979fea90d04ee3855a0f0e0bf928",
           "sourceKind": "datamine",
           "parserVersion": "datamine-git-v2",
           "verification": "git-object-blob",
-          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/version",
-          "sourceSha256": "1c8d16272896f45936f0312fe2f8da989a08d65cf05b6f3cab530907a1aeb181",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/version",
+          "sourceSha256": "a4a9d1c5a8c399b96ddccaad6f91d1ab0bcee4cb6989b7955b0e29f86ce45d6b",
           "transport": "git",
-          "readAt": "2026-12-16T10:11:51.939Z"
+          "readAt": "2026-12-17T10:00:50.262Z"
         },
         "char.vromfs.bin_u/config/wpcost.blkx": {
           "repository": "gszabi99/War-Thunder-Datamine",
-          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
           "path": "char.vromfs.bin_u/config/wpcost.blkx",
-          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/wpcost.blkx",
-          "checkedAt": "2026-12-16T10:11:52.241Z",
-          "bytes": 34687836,
-          "sha256": "8b5acecd9819b346941928505794ace830197edf5f7248e659b4892441a21a71",
-          "gitBlobSha1": "6830313ae9fd6be753868d6b4d283791a40f9a3f",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/wpcost.blkx",
+          "checkedAt": "2026-12-17T10:00:50.501Z",
+          "bytes": 34686613,
+          "sha256": "14aeb5e57d500ba2fabb5d47688a17564a2037ab0058d7e49878c46b773149ca",
+          "gitBlobSha1": "611832482a8597af48e768263554161e80d68fe6",
           "sourceKind": "datamine",
           "parserVersion": "datamine-git-v2",
           "verification": "git-object-blob",
-          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/wpcost.blkx",
-          "sourceSha256": "8b5acecd9819b346941928505794ace830197edf5f7248e659b4892441a21a71",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/wpcost.blkx",
+          "sourceSha256": "14aeb5e57d500ba2fabb5d47688a17564a2037ab0058d7e49878c46b773149ca",
           "transport": "git",
-          "readAt": "2026-12-16T10:11:52.640Z"
+          "readAt": "2026-12-17T10:00:50.896Z"
         },
         "char.vromfs.bin_u/config/shop.blkx": {
           "repository": "gszabi99/War-Thunder-Datamine",
-          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
           "path": "char.vromfs.bin_u/config/shop.blkx",
-          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/shop.blkx",
-          "checkedAt": "2026-12-16T10:11:52.667Z",
-          "bytes": 387808,
-          "sha256": "105a026879b03e2bfafc94641098ed071f62e122c36fe57ba22eb65f3f58eb8d",
-          "gitBlobSha1": "e1743717b62038c3df2db7e33c4bb9fac9a88e82",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/shop.blkx",
+          "checkedAt": "2026-12-17T10:00:50.936Z",
+          "bytes": 387860,
+          "sha256": "b0e7bcdc3b7879218a6819145afd43aff30859e51764de150bdba5ad0356bd29",
+          "gitBlobSha1": "27150bc4f3360fb0a738404837f648b370122e9f",
           "sourceKind": "datamine",
           "parserVersion": "datamine-git-v2",
           "verification": "git-object-blob",
-          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/shop.blkx",
-          "sourceSha256": "105a026879b03e2bfafc94641098ed071f62e122c36fe57ba22eb65f3f58eb8d",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/shop.blkx",
+          "sourceSha256": "b0e7bcdc3b7879218a6819145afd43aff30859e51764de150bdba5ad0356bd29",
           "transport": "git",
-          "readAt": "2026-12-16T10:11:52.673Z"
+          "readAt": "2026-12-17T10:00:50.945Z"
         },
         "char.vromfs.bin_u/config/unittags.blkx": {
           "repository": "gszabi99/War-Thunder-Datamine",
-          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
           "path": "char.vromfs.bin_u/config/unittags.blkx",
-          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/unittags.blkx",
-          "checkedAt": "2026-12-16T10:11:52.722Z",
-          "bytes": 2990914,
-          "sha256": "5eaa0ea449f167c15c5c62de9da9839461193aa2efaa0c9c9720010f43a5e528",
-          "gitBlobSha1": "298b1c4136ac4c254334477fb69c379336ff18de",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/unittags.blkx",
+          "checkedAt": "2026-12-17T10:00:50.997Z",
+          "bytes": 2990818,
+          "sha256": "cb845461dff33be3328c5c995ff154739641d7d1bec5b1ebf3d88dc7752c4322",
+          "gitBlobSha1": "c6b15df5ade737a8ae523ee5fd6bcd4a26076e5e",
           "sourceKind": "datamine",
           "parserVersion": "datamine-git-v2",
           "verification": "git-object-blob",
-          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/unittags.blkx",
-          "sourceSha256": "5eaa0ea449f167c15c5c62de9da9839461193aa2efaa0c9c9720010f43a5e528",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/unittags.blkx",
+          "sourceSha256": "cb845461dff33be3328c5c995ff154739641d7d1bec5b1ebf3d88dc7752c4322",
           "transport": "git",
-          "readAt": "2026-12-16T10:11:52.755Z"
+          "readAt": "2026-12-17T10:00:51.023Z"
         },
         "char.vromfs.bin_u/config/rank.blkx": {
           "repository": "gszabi99/War-Thunder-Datamine",
-          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
           "path": "char.vromfs.bin_u/config/rank.blkx",
-          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/rank.blkx",
-          "checkedAt": "2026-12-16T10:11:52.777Z",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/rank.blkx",
+          "checkedAt": "2026-12-17T10:00:51.059Z",
           "bytes": 71494,
           "sha256": "92755a34bc15db4025fb5f0a8c75bf97ba03cc9baeafe8e4ea5dcb25e2e0bb22",
           "gitBlobSha1": "9e14cf8fba25257b1f8989edcbe66254970ea548",
           "sourceKind": "datamine",
           "parserVersion": "datamine-git-v2",
           "verification": "git-object-blob",
-          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/char.vromfs.bin_u/config/rank.blkx",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/rank.blkx",
           "sourceSha256": "92755a34bc15db4025fb5f0a8c75bf97ba03cc9baeafe8e4ea5dcb25e2e0bb22",
           "transport": "git",
-          "readAt": "2026-12-16T10:11:52.778Z"
+          "readAt": "2026-12-17T10:00:51.061Z"
         },
         "lang.vromfs.bin_u/lang/units.csv": {
           "repository": "gszabi99/War-Thunder-Datamine",
-          "commit": "e8095d192105e324aa3a89bfed62359e76f01316",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
           "path": "lang.vromfs.bin_u/lang/units.csv",
-          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/lang.vromfs.bin_u/lang/units.csv",
-          "checkedAt": "2026-12-16T10:11:52.844Z",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/lang.vromfs.bin_u/lang/units.csv",
+          "checkedAt": "2026-12-17T10:00:51.146Z",
           "bytes": 6116535,
           "sha256": "669062a040e31302c1983b22672039b6f8e96b934f4534cd94e79f511aa5567c",
           "gitBlobSha1": "e4e83ef0e1e0d7c435de20217191b43b0807995b",
           "sourceKind": "datamine",
           "parserVersion": "datamine-git-v2",
           "verification": "git-object-blob",
-          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/e8095d192105e324aa3a89bfed62359e76f01316/lang.vromfs.bin_u/lang/units.csv",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/lang.vromfs.bin_u/lang/units.csv",
           "sourceSha256": "669062a040e31302c1983b22672039b6f8e96b934f4534cd94e79f511aa5567c",
           "transport": "git",
-          "readAt": "2026-12-16T10:11:52.866Z"
+          "readAt": "2026-12-17T10:00:51.172Z"
+        },
+        "lang.vromfs.bin_u/lang/units_weaponry.csv": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+          "path": "lang.vromfs.bin_u/lang/units_weaponry.csv",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/lang.vromfs.bin_u/lang/units_weaponry.csv",
+          "checkedAt": "2026-12-17T10:00:51.238Z",
+          "bytes": 4023016,
+          "sha256": "327f2b840bd13e16347b83ece73b3521bb5f3e1b0ce1dc355a606e4e8ba80cb8",
+          "gitBlobSha1": "0fd197e074f4c3bcc0de0a6e57f2afcb1b78b08e",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/lang.vromfs.bin_u/lang/units_weaponry.csv",
+          "sourceSha256": "327f2b840bd13e16347b83ece73b3521bb5f3e1b0ce1dc355a606e4e8ba80cb8",
+          "transport": "git",
+          "readAt": "2026-12-17T10:00:51.251Z"
         }
       }
     },
@@ -71544,6 +71911,127 @@
           "readAt": "2026-12-13T00:15:08.841Z"
         }
       },
+      "ea1c290e9a011faf440f7c9bd120a96d68020554a409daa1c2b1b09e24db8624": {
+        "version": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+          "path": "version",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/version",
+          "checkedAt": "2026-12-17T10:00:50.262Z",
+          "bytes": 10,
+          "sha256": "a4a9d1c5a8c399b96ddccaad6f91d1ab0bcee4cb6989b7955b0e29f86ce45d6b",
+          "gitBlobSha1": "2093b9bb20a8979fea90d04ee3855a0f0e0bf928",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/version",
+          "sourceSha256": "a4a9d1c5a8c399b96ddccaad6f91d1ab0bcee4cb6989b7955b0e29f86ce45d6b",
+          "transport": "git",
+          "readAt": "2026-12-17T10:00:50.262Z"
+        },
+        "char.vromfs.bin_u/config/wpcost.blkx": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+          "path": "char.vromfs.bin_u/config/wpcost.blkx",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/wpcost.blkx",
+          "checkedAt": "2026-12-17T10:00:50.501Z",
+          "bytes": 34686613,
+          "sha256": "14aeb5e57d500ba2fabb5d47688a17564a2037ab0058d7e49878c46b773149ca",
+          "gitBlobSha1": "611832482a8597af48e768263554161e80d68fe6",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/wpcost.blkx",
+          "sourceSha256": "14aeb5e57d500ba2fabb5d47688a17564a2037ab0058d7e49878c46b773149ca",
+          "transport": "git",
+          "readAt": "2026-12-17T10:00:50.896Z"
+        },
+        "char.vromfs.bin_u/config/shop.blkx": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+          "path": "char.vromfs.bin_u/config/shop.blkx",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/shop.blkx",
+          "checkedAt": "2026-12-17T10:00:50.936Z",
+          "bytes": 387860,
+          "sha256": "b0e7bcdc3b7879218a6819145afd43aff30859e51764de150bdba5ad0356bd29",
+          "gitBlobSha1": "27150bc4f3360fb0a738404837f648b370122e9f",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/shop.blkx",
+          "sourceSha256": "b0e7bcdc3b7879218a6819145afd43aff30859e51764de150bdba5ad0356bd29",
+          "transport": "git",
+          "readAt": "2026-12-17T10:00:50.945Z"
+        },
+        "char.vromfs.bin_u/config/unittags.blkx": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+          "path": "char.vromfs.bin_u/config/unittags.blkx",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/unittags.blkx",
+          "checkedAt": "2026-12-17T10:00:50.997Z",
+          "bytes": 2990818,
+          "sha256": "cb845461dff33be3328c5c995ff154739641d7d1bec5b1ebf3d88dc7752c4322",
+          "gitBlobSha1": "c6b15df5ade737a8ae523ee5fd6bcd4a26076e5e",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/unittags.blkx",
+          "sourceSha256": "cb845461dff33be3328c5c995ff154739641d7d1bec5b1ebf3d88dc7752c4322",
+          "transport": "git",
+          "readAt": "2026-12-17T10:00:51.023Z"
+        },
+        "char.vromfs.bin_u/config/rank.blkx": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+          "path": "char.vromfs.bin_u/config/rank.blkx",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/rank.blkx",
+          "checkedAt": "2026-12-17T10:00:51.059Z",
+          "bytes": 71494,
+          "sha256": "92755a34bc15db4025fb5f0a8c75bf97ba03cc9baeafe8e4ea5dcb25e2e0bb22",
+          "gitBlobSha1": "9e14cf8fba25257b1f8989edcbe66254970ea548",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/char.vromfs.bin_u/config/rank.blkx",
+          "sourceSha256": "92755a34bc15db4025fb5f0a8c75bf97ba03cc9baeafe8e4ea5dcb25e2e0bb22",
+          "transport": "git",
+          "readAt": "2026-12-17T10:00:51.061Z"
+        },
+        "lang.vromfs.bin_u/lang/units.csv": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+          "path": "lang.vromfs.bin_u/lang/units.csv",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/lang.vromfs.bin_u/lang/units.csv",
+          "checkedAt": "2026-12-17T10:00:51.146Z",
+          "bytes": 6116535,
+          "sha256": "669062a040e31302c1983b22672039b6f8e96b934f4534cd94e79f511aa5567c",
+          "gitBlobSha1": "e4e83ef0e1e0d7c435de20217191b43b0807995b",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/lang.vromfs.bin_u/lang/units.csv",
+          "sourceSha256": "669062a040e31302c1983b22672039b6f8e96b934f4534cd94e79f511aa5567c",
+          "transport": "git",
+          "readAt": "2026-12-17T10:00:51.172Z"
+        },
+        "lang.vromfs.bin_u/lang/units_weaponry.csv": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
+          "path": "lang.vromfs.bin_u/lang/units_weaponry.csv",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/lang.vromfs.bin_u/lang/units_weaponry.csv",
+          "checkedAt": "2026-12-17T10:00:51.238Z",
+          "bytes": 4023016,
+          "sha256": "327f2b840bd13e16347b83ece73b3521bb5f3e1b0ce1dc355a606e4e8ba80cb8",
+          "gitBlobSha1": "0fd197e074f4c3bcc0de0a6e57f2afcb1b78b08e",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/c49933cfba27eccb129eb33be55543c4c1936a39/lang.vromfs.bin_u/lang/units_weaponry.csv",
+          "sourceSha256": "327f2b840bd13e16347b83ece73b3521bb5f3e1b0ce1dc355a606e4e8ba80cb8",
+          "transport": "git",
+          "readAt": "2026-12-17T10:00:51.251Z"
+        }
+      },
       "9059db417716b16530bc156ebd2bb99d248e34d5f0a98ad02bea87e607c97099": {
         "version": {
           "repository": "gszabi99/War-Thunder-Datamine",
@@ -71646,6 +72134,110 @@
           "sourceSha256": "669062a040e31302c1983b22672039b6f8e96b934f4534cd94e79f511aa5567c",
           "transport": "git",
           "readAt": "2026-12-16T10:11:52.866Z"
+        }
+      },
+      "a832e65c5a73bcc88f239d8eadcea0cd8e2eaf8f390f8131567aa79bfac63e81": {
+        "version": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "9c22889555881fc55987a54d597b5f6f84410208",
+          "path": "version",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/version",
+          "checkedAt": "2026-12-16T16:01:06.525Z",
+          "bytes": 10,
+          "sha256": "8013bcbdddd890c7d80d4d5935866027c5696b24ca1ffde6b583ee04ee692b32",
+          "gitBlobSha1": "aeea64892079abfe7798fcf909bebf667b80d85e",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/version",
+          "sourceSha256": "8013bcbdddd890c7d80d4d5935866027c5696b24ca1ffde6b583ee04ee692b32",
+          "transport": "git",
+          "readAt": "2026-12-16T16:01:06.525Z"
+        },
+        "char.vromfs.bin_u/config/wpcost.blkx": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "9c22889555881fc55987a54d597b5f6f84410208",
+          "path": "char.vromfs.bin_u/config/wpcost.blkx",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/char.vromfs.bin_u/config/wpcost.blkx",
+          "checkedAt": "2026-12-16T16:01:06.780Z",
+          "bytes": 34687939,
+          "sha256": "ff9f95374a6e284e554296a8835a3f26cce7c8f69ebca368130087f02d84acc7",
+          "gitBlobSha1": "e329db4c17894e05c8efbda207085bb67952ff75",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/char.vromfs.bin_u/config/wpcost.blkx",
+          "sourceSha256": "ff9f95374a6e284e554296a8835a3f26cce7c8f69ebca368130087f02d84acc7",
+          "transport": "git",
+          "readAt": "2026-12-16T16:01:07.238Z"
+        },
+        "char.vromfs.bin_u/config/shop.blkx": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "9c22889555881fc55987a54d597b5f6f84410208",
+          "path": "char.vromfs.bin_u/config/shop.blkx",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/char.vromfs.bin_u/config/shop.blkx",
+          "checkedAt": "2026-12-16T16:01:07.279Z",
+          "bytes": 387860,
+          "sha256": "b0e7bcdc3b7879218a6819145afd43aff30859e51764de150bdba5ad0356bd29",
+          "gitBlobSha1": "27150bc4f3360fb0a738404837f648b370122e9f",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/char.vromfs.bin_u/config/shop.blkx",
+          "sourceSha256": "b0e7bcdc3b7879218a6819145afd43aff30859e51764de150bdba5ad0356bd29",
+          "transport": "git",
+          "readAt": "2026-12-16T16:01:07.285Z"
+        },
+        "char.vromfs.bin_u/config/unittags.blkx": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "9c22889555881fc55987a54d597b5f6f84410208",
+          "path": "char.vromfs.bin_u/config/unittags.blkx",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/char.vromfs.bin_u/config/unittags.blkx",
+          "checkedAt": "2026-12-16T16:01:07.348Z",
+          "bytes": 2990818,
+          "sha256": "cb845461dff33be3328c5c995ff154739641d7d1bec5b1ebf3d88dc7752c4322",
+          "gitBlobSha1": "c6b15df5ade737a8ae523ee5fd6bcd4a26076e5e",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/char.vromfs.bin_u/config/unittags.blkx",
+          "sourceSha256": "cb845461dff33be3328c5c995ff154739641d7d1bec5b1ebf3d88dc7752c4322",
+          "transport": "git",
+          "readAt": "2026-12-16T16:01:07.384Z"
+        },
+        "char.vromfs.bin_u/config/rank.blkx": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "9c22889555881fc55987a54d597b5f6f84410208",
+          "path": "char.vromfs.bin_u/config/rank.blkx",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/char.vromfs.bin_u/config/rank.blkx",
+          "checkedAt": "2026-12-16T16:01:07.420Z",
+          "bytes": 71494,
+          "sha256": "92755a34bc15db4025fb5f0a8c75bf97ba03cc9baeafe8e4ea5dcb25e2e0bb22",
+          "gitBlobSha1": "9e14cf8fba25257b1f8989edcbe66254970ea548",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/char.vromfs.bin_u/config/rank.blkx",
+          "sourceSha256": "92755a34bc15db4025fb5f0a8c75bf97ba03cc9baeafe8e4ea5dcb25e2e0bb22",
+          "transport": "git",
+          "readAt": "2026-12-16T16:01:07.421Z"
+        },
+        "lang.vromfs.bin_u/lang/units.csv": {
+          "repository": "gszabi99/War-Thunder-Datamine",
+          "commit": "9c22889555881fc55987a54d597b5f6f84410208",
+          "path": "lang.vromfs.bin_u/lang/units.csv",
+          "url": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/lang.vromfs.bin_u/lang/units.csv",
+          "checkedAt": "2026-12-16T16:01:07.507Z",
+          "bytes": 6116535,
+          "sha256": "669062a040e31302c1983b22672039b6f8e96b934f4534cd94e79f511aa5567c",
+          "gitBlobSha1": "e4e83ef0e1e0d7c435de20217191b43b0807995b",
+          "sourceKind": "datamine",
+          "parserVersion": "datamine-git-v2",
+          "verification": "git-object-blob",
+          "source": "https://raw.githubusercontent.com/gszabi99/War-Thunder-Datamine/9c22889555881fc55987a54d597b5f6f84410208/lang.vromfs.bin_u/lang/units.csv",
+          "sourceSha256": "669062a040e31302c1983b22672039b6f8e96b934f4534cd94e79f511aa5567c",
+          "transport": "git",
+          "readAt": "2026-12-16T16:01:07.527Z"
         }
       }
     }

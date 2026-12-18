@@ -1,5 +1,6 @@
 import { t, localize } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { loadoutName } from "./plan-favorites";
 import type { ReactNode } from "react";
 import type { LoadoutPreview, LoadoutVehicle } from "./loadout-shares";
 import type { TagChoice } from "./components/TagSelector";
@@ -29,10 +30,8 @@ export function LoadoutPlanCard({
     <article className="wt-mount-plan-card">
       <header className="wt-mount-card-heading">
         <div className="wt-mount-card-identity">
-          <h4>{localize(title)}</h4>
-          {localize(
-            recommended && <span className="wt-mount-recommended-state">{t("已发布")}</span>,
-          )}
+          <h4>{loadoutName(title)}</h4>
+          {recommended && <span className="wt-mount-recommended-state">已发布</span>}
         </div>
         {localize(!!tags?.length && <LoadoutTags tags={tags} />)}
       </header>

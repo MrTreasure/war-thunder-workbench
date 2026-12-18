@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { randomUUID, createHash } from "node:crypto";
-import { mkdir, rename, rm, lstat, realpath, writeFile } from "node:fs/promises";
+import { mkdir, rename, rm, lstat, realpath, readFile, writeFile } from "node:fs/promises";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -242,6 +242,8 @@ export async function sync(options, dependencies = {}) {
       created = true;
       await git(
         [
+          "-c",
+          "fetch.fsckObjects=true",
           "clone",
           "--progress",
           "--template=",
@@ -295,8 +297,34 @@ export async function sync(options, dependencies = {}) {
       "Official commit tree mismatch",
     );
     await git(["merge-base", "--is-ancestor", "HEAD", commit], opts); // Reject non-FF before checkout mutation.
-    if (transferred)
-      await git(["fsck", "--connectivity-only", "--no-dangling"], { ...opts, timeout: 7200000 });
+    // Bound verification to the newly received range. Never walk the
+    // complete Git history on a timer, including after a long outage.
+    const verification = !existing ? "clone" : transferred ? "incremental" : "unchanged";
+    if (existing) {
+      const prior = JSON.parse(await readFile(resolve(root, "current.json"), "utf8"));
+      assert(
+        prior.schemaVersion === 2 &&
+          prior.mode === "git" &&
+          prior.repository === repository &&
+          prior.commit === previousHead &&
+          prior.git?.head === previousHead &&
+          prior.git.fullHistory === true &&
+          prior.repositoryPath === relative(root, repositoryPath),
+        "Datamine incremental baseline mismatch; check local checkout",
+      );
+    }
+    if (existing && transferred) {
+      await git(
+        [
+          "rev-list",
+          "--objects",
+          "--verify-objects",
+          "--no-object-names",
+          previousHead + ".." + commit,
+        ],
+        { ...opts, timeout: 7200000 },
+      );
+    }
     await remoteMaster(); // Reject mirror movement during clone/fetch, without retry.
     await git(["merge", "--ff-only", "--no-edit", "refs/remotes/origin/master"], opts);
     const comparison = previousHead
@@ -318,7 +346,13 @@ export async function sync(options, dependencies = {}) {
       gameVersion,
       checkedAt: new Date().toISOString(),
       repositoryPath: relative(root, repositoryPath),
-      git: { branch: "master", remoteUrl, head: commit, fullHistory: true },
+      git: {
+        branch: "master",
+        remoteUrl,
+        head: commit,
+        fullHistory: true,
+        verification,
+      },
       comparison: comparison
         ? { baseCommit: previousHead, commit, changedFiles: comparison.length }
         : null,

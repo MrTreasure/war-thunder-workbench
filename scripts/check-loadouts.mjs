@@ -7,8 +7,6 @@ import {
   optionKey,
   presetKey,
   weaponKey,
-  encodeLoadout,
-  decodeLoadout,
   validLoadoutPlan,
   hasConfigurableLoadout,
   stationLoadoutOptions,
@@ -458,10 +456,6 @@ const plan = {
 assert(validLoadoutPlan(plan));
 assert(!validLoadoutPlan({ ...plan, mounts: [...plan.mounts, ...plan.mounts] }));
 assert(!validLoadoutPlan({ ...plan, preset: "anything" }));
-const encoded = await encodeLoadout(plan);
-assert.deepEqual(await decodeLoadout(encoded), plan);
-await assert.rejects(() => decodeLoadout(encoded.slice(0, -4) + "AAAA"));
-await assert.rejects(() => decodeLoadout("WTL1." + "x".repeat(90000)));
 // Check all matrix choices, so source duplicates or naming variants cannot
 // silently turn individual valid options into unusable configurations.
 let inspected = 0;
@@ -479,7 +473,7 @@ for (const details of Object.values(catalog.vehicles)) {
     }
 }
 console.log(
-  `Loadout checks passed: shared-station conflicts, imbalance recovery, rack counts/mass, source exclusions, whole presets, stable identities, bounded share imports; ${inspected} source station-options resolved.`,
+  `Loadout checks passed: shared-station conflicts, imbalance recovery, rack counts/mass, source exclusions, whole presets, stable identities, saved plan validation; ${inspected} source station-options resolved.`,
 );
 
 // Official 2.61 selectable-BR examples: one required tier, never summed per weapon.

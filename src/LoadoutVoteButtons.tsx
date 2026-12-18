@@ -2,7 +2,7 @@ import { t, localize } from "./i18n/core";
 import { useLocale } from "./i18n/react";
 import { useRef, useState } from "react";
 import { loadoutRequest } from "./loadout-api";
-import type { LoadoutShare } from "./loadout-shares";
+import { setLoadoutFavorite, type LoadoutShare } from "./loadout-shares";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 
 export function LoadoutVoteButtons({
@@ -17,7 +17,7 @@ export function LoadoutVoteButtons({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const working = useRef(false);
-  async function vote(value: number) {
+  async function vote(value: number | "favorite") {
     if (working.current || item.mine) return;
     if (!account.session?.user) {
       await account.login();
@@ -27,6 +27,11 @@ export function LoadoutVoteButtons({
     setBusy(true);
     setError("");
     try {
+      if (value === "favorite") {
+        const response = await setLoadoutFavorite(item.id, !item.favorite);
+        onChange({ favorite: response.favorite });
+        return;
+      }
       const result = await loadoutRequest<
         Pick<LoadoutShare, "id" | "up" | "down" | "vote" | "mine">
       >(`shares/${item.id}/vote`, { value: item.vote === value ? 0 : value });
@@ -61,7 +66,17 @@ export function LoadoutVoteButtons({
           {t("↓ 不推荐")}
           {localize(item.down ?? 0)}
         </button>
-        {localize(busy && <output>{t("正在保存评价…")}</output>)}
+        {!item.mine && (
+          <button
+            className="quiet-button"
+            aria-pressed={!!item.favorite}
+            disabled={busy}
+            onClick={() => void vote("favorite")}
+          >
+            {item.favorite ? "★ 已收藏" : "☆ 收藏"}
+          </button>
+        )}
+        {busy && <output>正在保存…</output>}
       </fieldset>
       {localize(error && <small role="alert">{localize(error)}</small>)}
     </div>

@@ -27,6 +27,9 @@ export type LoadoutShare = {
   down?: number;
   vote?: number;
   mine?: boolean;
+  author?: string;
+  favorite?: boolean;
+  sourcePlanId?: string;
 };
 export type LoadoutVehicle = VehicleTileUnit & { country: string };
 export async function readRemoteLoadout(id: string, signal?: AbortSignal) {
@@ -34,4 +37,21 @@ export async function readRemoteLoadout(id: string, signal?: AbortSignal) {
   const value = await loadoutRequest<LoadoutShare>(`shares/${id}`, undefined, signal);
   if (!validLoadoutPlan(value.plan)) throw Error("远程挂载方案格式不正确。");
   return value.plan;
+}
+
+export async function favoriteLoadouts(signal: AbortSignal) {
+  const result = await loadoutRequest<{ items: LoadoutShare[] }>(
+    "shares/favorites",
+    undefined,
+    signal,
+  );
+  if (
+    !Array.isArray(result.items) ||
+    result.items.some((x) => x.favorite !== true || !validLoadoutPlan(x.plan))
+  )
+    throw Error("收藏的挂载暂时不可用。");
+  return result.items;
+}
+export function setLoadoutFavorite(id: string, favorite: boolean) {
+  return loadoutRequest<{ favorite: boolean }>(`shares/${id}/favorite`, { favorite });
 }

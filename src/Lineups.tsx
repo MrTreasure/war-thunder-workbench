@@ -5,6 +5,9 @@ import { createPortal } from "react-dom";
 import { useLineupCounts } from "./use-lineup-counts";
 import { filterSavedLineups, savedLineupEntries } from "./lineup-list";
 import type { LineupSort } from "./lineup-list";
+import { lineupReference, lineupFavorites, useReferences } from "./plan-favorites";
+import { communityRequest } from "./lineup-community-api";
+import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { LineupShareTools } from "./LineupShareTools";
 import { useRouterState } from "@tanstack/react-router";
 import { VehicleTile } from "./VehicleTile";
@@ -30,16 +33,16 @@ import { useStored } from "./storage";
 import { modes } from "./TreeCanvas";
 import {
   lineupCardRating,
-  decodeLineup,
-  encodeLineup,
   inferBattle,
   lineupIndex,
   lineupVehicleKind,
   lineupRatings,
-  shareCountry,
   validLineups,
 } from "./lineups";
 import type { BattleType, Lineup } from "./lineups";
+const readFavorites = (signal: AbortSignal) => lineupFavorites(communityRequest, signal);
+const removeFavorite = (id: string) =>
+  communityRequest("posts/" + id + "/favorite", { favorite: false });
 const battleNames: Record<BattleType, string> = { air: t("空战"), ground: t("陆战"), naval: t("海战") };
 export function Lineups({
   catalog,
@@ -64,14 +67,24 @@ export function Lineups({
   error?: string;
   retry: () => void;
 }) {
- useLocale();
+  useLocale();
+  const account = useWorkbenchAccount();
+  const favorites = useReferences(
+    account.session?.user?.id ? `${account.session.user.id}:${account.identityVersion}` : "",
+    readFavorites,
+    removeFavorite,
+  );
   const { counts, reportCount } = useLineupCounts(catalog.countries, catalog.lineup.maxSlots);
   const countryLabel = (id: string) =>
     catalog.countries[id] ? (
       <span className="lineup-country-option">
         <img src={catalog.flags[id]} alt="" width={24} height={18} />
         <span>{catalog.countries[id]}</span>
-        <small title={t("已保存队列数")}>{counts[id] ?? "—"}</small>
+        <small title="已保存队列数">
+          {counts[id] == null
+            ? "—"
+            : counts[id] + favorites.items.filter((item) => item.country === id).length}
+        </small>
       </span>
     ) : (
       t("选择国家")
@@ -92,14 +105,6 @@ export function Lineups({
     }
   }, [routeCountry, catalog.countries, country, chooseCountry]);
   const [filterHost, setFilterHost] = useState<HTMLDivElement | null>(null);
-  const [importText, setImportText] = useState("");
-  const [importOpen, setImportOpen] = useState(false);
-  const importInput = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (importOpen) importInput.current?.focus();
-  }, [importOpen]);
-  const [pending, setPending] = useState<{ country: string; code: string } | null>(null);
-  const [importError, setImportError] = useState("");
   return (
     <main
       className="lineup-page wt-personal-lineups"
@@ -126,7 +131,12 @@ export function Lineups({
               <option value="" disabled>{t("选择国家")}</option>
               {Object.entries(catalog.countries).map(([id, name]) => (
                 <option key={id} value={id}>
-                  {name} · {counts[id] ?? "—"} 个队列
+                  {name} ·{" "}
+                  {counts[id] == null
+                    ? "—"
+                    : counts[id] +
+                      favorites.items.filter((item) => item.country === id).length}{" "}
+                  个队列
                 </option>
               ))}
             </GameSelect>
@@ -142,83 +152,11 @@ export function Lineups({
             </GameSelect>
           </label>
           <div className="lineup-toolbar-filters" ref={setFilterHost} />
-          <button
-            className="quiet-button lineup-import-action"
-            onClick={() => {
-              setImportError("");
-              setPending(null);
-              setImportOpen(true);
-            }}
-          >{t("导入队列")}</button>
         </section>
-        {importOpen && (
-          <Modal
-            className="lineup-import-dialog"
-            title={t("导入出击队列")}
-            subtitle="支持紧凑分享码和 24 位旧码，区分大小写。预览后可保存为新队列。"
-            close={() => setImportOpen(false)}
-          >
-            <form
-              className="lineup-import"
-              onSubmit={(event) => {
-                event.preventDefault();
-                try {
-                  const target = shareCountry(importText, catalog.lineup);
-                  setPending({ country: target, code: importText.trim() });
-                  setImportError("");
-                  setImportOpen(false);
-                  if (target !== country) chooseCountry(target);
-                } catch (cause) {
-                  setImportError(cause instanceof Error ? cause.message : t("分享码读取失败。"));
-                  setPending(null);
-                }
-              }}
-            >
-              <label className="calc-field">{t("导入分享码（区分大小写）")}<input
-                  ref={importInput}
-                  autoComplete="off"
-                  value={importText}
-                  onChange={(e) => {
-                    setImportText(e.target.value);
-                    setImportError("");
-                  }}
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  placeholder="粘贴完整分享码"
-                  aria-invalid={Boolean(importError)}
-                  aria-describedby={importError ? "lineup-import-error" : undefined}
-                />
-              </label>
-              <button type="submit" className="quiet-button" disabled={!importText.trim()}>{t("预览导入")}</button>
-            </form>
-            {importError && (
-              <p className="lineup-feedback is-error" role="alert" id="lineup-import-error">
-                {importError}
-              </p>
-            )}
-          </Modal>
-        )}
-        {pending && (!payload || payload.country !== pending.country) && (
-          <Modal
-            className="lineup-import-dialog"
-            title={t("导入出击队列")}
-            subtitle={`读取${catalog.countries[pending.country]}资料后预览`}
-            close={() => setPending(null)}
-          >
-            <WarThunderLoading
-              compact
-              title={t("载入队列资料")}
-              progress={progress}
-              error={error}
-              retry={error ? retry : undefined}
-            />
-          </Modal>
-        )}
         {!country ? (
           <div className="lineup-empty">
-            <h3>{t("先选择一个国家")}</h3>
-            <p>{t("也可以点击“导入队列”，使用分享码自动选择国家。")}</p>
+            <h3>先选择一个国家</h3>
+            <p>选择国家后查看自己创建和收藏的队列。</p>
           </div>
         ) : !payload || payload.country !== country ? (
           <WarThunderLoading
@@ -232,15 +170,9 @@ export function Lineups({
           <CountryLineups
             key={country}
             {...{ catalog, country, payload, mode, defaultBattle }}
-            imported={pending?.country === country ? pending.code : null}
-            dismissImport={() => setPending(null)}
+            favorites={favorites}
             filterHost={filterHost}
             onSavedCountChange={reportCount}
-            editImport={() => {
-              setPending(null);
-              setImportError("");
-              setImportOpen(true);
-            }}
           />
         )}
       </div>
@@ -252,11 +184,9 @@ function CountryLineups({
   country,
   payload,
   mode,
-  imported,
-  dismissImport,
-  editImport,
   defaultBattle,
   onSavedCountChange,
+  favorites,
   filterHost,
 }: {
   catalog: CatalogIndex;
@@ -264,11 +194,9 @@ function CountryLineups({
   payload: CountryPayload;
   mode: Mode;
   defaultBattle: BattleType;
-  imported: string | null;
+  favorites: ReturnType<typeof useReferences<import("./lineup-community-api").CommunityPost>>;
   filterHost: HTMLDivElement | null;
   onSavedCountChange: (country: string, count: number) => void;
-  dismissImport: () => void;
-  editImport: () => void;
 }) {
  useLocale();
   const rules = catalog.lineup;
@@ -281,6 +209,7 @@ function CountryLineups({
     () => onSavedCountChange(country, saved.length),
     [country, saved.length, onSavedCountChange],
   );
+  const [origin, setOrigin] = useState("all");
   const [listSearch, setListSearch] = useState("");
   const [listBattle, setListBattle] = useState<BattleType | "">("");
   const [listSort, setListSort] = useState<LineupSort>("saved");
@@ -324,12 +253,21 @@ function CountryLineups({
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [deleting, setDeleting] = useState("");
   const [message, setMessage] = useState("");
-  const [copying, setCopying] = useState(false);
-  const shareCode = useRef<HTMLElement>(null);
   const units = useMemo(() => lineupIndex(payload), [payload]);
+  const collected = useMemo(
+    () => favorites.items.filter((post) => post.country === country),
+    [favorites.items, country],
+  );
+  const allRows = useMemo(() => [...saved, ...collected.map(lineupReference)], [saved, collected]);
   const entries = useMemo(
-    () => savedLineupEntries(saved, units, rules, mode),
-    [saved, units, rules, mode],
+    () =>
+      savedLineupEntries(
+        origin === "all" ? allRows : origin === "own" ? saved : collected.map(lineupReference),
+        units,
+        rules,
+        mode,
+      ),
+    [allRows, units, rules, mode, origin, saved, collected],
   );
   const visibleLineups = useMemo(
     () =>
@@ -340,8 +278,9 @@ function CountryLineups({
       }),
     [entries, listSearch, listBattle, listSort],
   );
-  const listFiltered = Boolean(listSearch || listBattle);
+  const listFiltered = Boolean(listSearch || listBattle || origin !== "all");
   function resetListFilters() {
+    setOrigin("all");
     setListSearch("");
     setListBattle("");
   }
@@ -353,32 +292,6 @@ function CountryLineups({
       ),
     [units],
   );
-  const preview = useMemo(() => {
-    if (!imported) return null;
-    try {
-      const slots = decodeLineup(imported, country, payload.lineupCodes, rules);
-      const unavailable = slots.filter((id) => id && !units.has(id));
-      if (unavailable.length)
-        return {
-          error: `当前资料没有 ${unavailable.join("、")}，请更新资料后再导入。`,
-          slots: null,
-        };
-      return { slots, error: "" };
-    } catch (cause) {
-      return {
-        slots: null,
-        error: cause instanceof Error ? cause.message : t("导入失败，请检查分享码。"),
-      };
-    }
-  }, [imported, country, payload.lineupCodes, rules, units]);
-  const share = useMemo(() => {
-    if (!selected) return { code: "", error: "" };
-    try {
-      return { code: encodeLineup(country, selected.slots, payload.lineupCodes, rules), error: "" };
-    } catch (cause) {
-      return { code: "", error: cause instanceof Error ? cause.message : t("无法导出分享码。") };
-    }
-  }, [selected, country, payload.lineupCodes, rules]);
   const ratings = selected ? lineupRatings(selected, units, rules) : [];
   function update(patch: Partial<Lineup>) {
     if (!draft) return;
@@ -459,34 +372,10 @@ function CountryLineups({
     setSelectedId(next.id);
     returnToList();
   }
-  async function copyCode(code: string) {
-    if (!code) return;
-    setCopying(true);
-    try {
-      await navigator.clipboard.writeText(code);
-      setMessage(t("分享码已复制。"));
-    } catch {
-      if (shareCode.current) {
-        const range = document.createRange();
-        range.selectNodeContents(shareCode.current);
-        const selection = window.getSelection();
-        selection?.removeAllRanges();
-        selection?.addRange(range);
-      }
-      setMessage(t("浏览器未允许复制，请选中分享码手动复制。"));
-    } finally {
-      setCopying(false);
-    }
-  }
   function shareLineup(row: Lineup) {
     setSelectedId(row.id);
     setShareOpen(true);
     setMessage("");
-    try {
-      void copyCode(encodeLineup(country, row.slots, payload.lineupCodes, rules));
-    } catch (cause) {
-      setMessage(cause instanceof Error ? cause.message : t("无法导出分享码。"));
-    }
   }
   function place(id: string | null) {
     if (!selected) return;
@@ -523,81 +412,20 @@ function CountryLineups({
           {storageError}
         </p>
       )}
-      {preview && (
-        <Modal
-          className="lineup-import-dialog"
-          title={`导入预览 · ${catalog.countries[country]}`}
-          subtitle={t("核对载具与空位，保存后会新增一个队列。")}
-          close={dismissImport}
-        >
-          <div className="lineup-import-preview">
-            {preview.error ? (
-              <div>
-                <p role="alert" className="lineup-feedback is-error">
-                  {preview.error}
-                </p>
-                <button className="quiet-button" onClick={editImport}>{t("修改分享码")}</button>
-              </div>
-            ) : (
-              <>
-                <ol className="lineup-import-slots">
-                  {preview.slots!.map((id, i) => (
-                    <li key={i}>
-                      <span>{i + 1}</span>
-                      {id ? units.get(id)?.name || id : t("空位")}
-                    </li>
-                  ))}
-                </ol>
-                <p className="calc-note">{t("分享码只包含国家和槽位顺序。导入后可修改名称、战斗类型及空战 RB 出击飞机。")}</p>
-                <button
-                  className="quiet-button calc-open"
-                  onClick={() => {
-                    const created = create(
-                      preview.slots!,
-                      `导入队列 ${saved.length + 1}`,
-                      undefined,
-                      undefined,
-                      false,
-                    );
-                    if (created !== false) dismissImport();
-                  }}
-                >{t("保存为新队列")}</button>
-              </>
-            )}
-          </div>
-        </Modal>
-      )}
       {shareOpen && selected && (
         <Modal
           className="lineup-import-dialog wt-community-dialog"
-          title={`分享队列 · ${selected.name}`}
-          subtitle="紧凑分享码区分大小写；导入时还原原有槽位与顺序。"
+          title={`发布队列 · ${selected.name}`}
+          subtitle="发布后，收藏此队列的玩家可看到后续发布的更新。"
           close={() => setShareOpen(false)}
         >
           <div className="lineup-share">
-            <div className="lineup-share-row">
-              <code ref={shareCode} aria-label={t("当前队列分享码")}>
-                {share.code}
-              </code>
-              <button
-                className="quiet-button calc-open"
-                disabled={!share.code || copying}
-                onClick={() => void copyCode(share.code)}
-              >
-                {copying ? t("正在复制…") : t("复制分享码")}
-              </button>
-            </div>
-            <p className="lineup-feedback" role={share.error ? "alert" : "status"}>
-              {share.error || message}
-            </p>
-            <p className="calc-note">{t("分享码只包含国家和载具槽位，不包含队列名称、战斗类型和空战 RB 出击选择。")}</p>
             <LineupShareTools
               key={selected.id}
               onTagsChange={(shareTags) =>
                 save(saved.map((row) => (row.id === selected.id ? { ...row, shareTags } : row)))
               }
               lineup={selected}
-              code={share.code}
               country={country}
               units={units}
               defaultMode={mode}
@@ -631,9 +459,11 @@ function CountryLineups({
             <div className="lineup-section-heading lineup-list-heading">
               <h3 ref={heading} tabIndex={-1}>{t("我的队列")}{" "}
                 <small>
-                  {listFiltered ? `${visibleLineups.length} / ${saved.length}` : saved.length}{t("个")}</small>
+                  {listFiltered ? `${visibleLineups.length} / ${allRows.length}` : allRows.length}{" "}
+                  个 · 收藏 {collected.length}
+                </small>
               </h3>
-              {saved.length > 0 && (
+              {allRows.length > 0 && (
                 <button
                   className="quiet-button calc-open"
                   onClick={() => {
@@ -644,10 +474,20 @@ function CountryLineups({
               )}
             </div>
             {filterHost &&
-              saved.length > 0 &&
+              allRows.length > 0 &&
               createPortal(
-                <div className="lineup-saved-filters" aria-label={t("筛选我的队列")}>
-                  <label className="calc-field lineup-saved-search">{t("搜索")}<input
+                <div className="lineup-saved-filters" aria-label="筛选我的队列">
+                  <label className="calc-field">
+                    来源
+                    <GameSelect value={origin} onValueChange={setOrigin}>
+                      <option value="all">全部</option>
+                      <option value="own">自建</option>
+                      <option value="favorites">收藏</option>
+                    </GameSelect>
+                  </label>
+                  <label className="calc-field lineup-saved-search">
+                    搜索
+                    <input
                       type="search"
                       value={listSearch}
                       onChange={(event) => setListSearch(event.target.value)}
@@ -682,7 +522,15 @@ function CountryLineups({
                 </div>,
                 filterHost,
               )}
-            {saved.length > 0 && visibleLineups.length === 0 && (
+            {favorites.error && (
+              <p role="alert">
+                {favorites.error}{" "}
+                <button className="quiet-button" onClick={favorites.refresh}>
+                  重试
+                </button>
+              </p>
+            )}
+            {allRows.length > 0 && visibleLineups.length === 0 && (
               <div className="lineup-saved-empty">
                 <h3>{t("没有符合条件的队列")}</h3>
                 <p>{t("试试其他名称或战斗类型。")}</p>
@@ -690,59 +538,99 @@ function CountryLineups({
               </div>
             )}
             <div className="lineup-saved-list">
-              {visibleLineups.map(({ lineup: row }) => (
-                <article className="lineup-saved-row" key={row.id}>
-                  <div className="lineup-card-heading">
-                    <div className="lineup-card-info">
-                      <h3 title={row.name}>{row.name || t("未命名队列")}</h3>
-                      <p className="calc-note">
-                        {battleNames[row.battleType]} · {row.slots.filter(Boolean).length} /{" "}
-                        {rules.maxSlots}{t("辆")}</p>
-                      <LineupSummaryRatings lineup={row} units={units} rules={rules} />
-                    </div>
+              {visibleLineups.map(({ lineup: row }) => {
+                const favorite = collected.find((item) => item.id === row.id);
+                return (
+                  <article className="lineup-saved-row" key={row.id}>
+                    <div className="lineup-card-heading">
+                      <div className="lineup-card-info">
+                        <h3 title={row.name}>
+                          {favorite ? "★ 收藏 · " : "自建 · "}
+                          {row.name || "未命名队列"}
+                        </h3>
+                        <p className="calc-note">
+                          {battleNames[row.battleType]} · {row.slots.filter(Boolean).length} /{" "}
+                          {rules.maxSlots} 辆
+                        </p>
+                        <LineupSummaryRatings lineup={row} units={units} rules={rules} />
+                      </div>
 
-                    <div className="lineup-card-actions">
-                      <GameSelect
-                        className="lineup-card-mobile-actions"
-                        aria-label={t("队列操作")}
-                        value=""
-                        onValueChange={(action) => {
-                          if (action === "share") void shareLineup(row);
-                          else if (action === "edit") edit(row);
-                          else if (action === "delete") setDeleting(row.id);
-                        }}
-                      >
-                        <option value="">{t("操作")}</option>
-                        <option value="share" disabled={copying}>{t("分享")}</option>
-                        <option value="edit">{t("编辑队列")}</option>
-                        <option value="delete">{t("删除")}</option>
-                      </GameSelect>
-                      <button
-                        className="quiet-button lineup-card-share"
-                        aria-label={`分享 ${row.name}`}
-                        disabled={copying}
-                        onClick={() => shareLineup(row)}
-                      >{t("分享")}</button>
-                      <button
-                        className="quiet-button"
-                        aria-label={`编辑 ${row.name}`}
-                        onClick={() => edit(row)}
-                      >{t("编辑队列")}</button>
-                      <button
-                        className="quiet-button"
-                        aria-label={`删除 ${row.name}`}
-                        onClick={() => setDeleting(row.id)}
-                      >{t("删除")}</button>
+                      {favorite ? (
+                        <div className="lineup-card-actions is-favorite">
+                          <button
+                            className="quiet-button"
+                            onClick={() =>
+                              create(
+                                [...row.slots],
+                                row.name.slice(0, 80),
+                                row.battleType,
+                                row.activeAircraft,
+                              )
+                            }
+                          >
+                            另存为我的
+                          </button>
+                          <button
+                            className="quiet-button"
+                            disabled={!!favorites.working}
+                            onClick={() => void favorites.unstar(row.id)}
+                          >
+                            取消收藏
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="lineup-card-actions">
+                          <GameSelect
+                            className="lineup-card-mobile-actions"
+                            aria-label="队列操作"
+                            value=""
+                            onValueChange={(action) => {
+                              if (action === "share") void shareLineup(row);
+                              else if (action === "edit") edit(row);
+                              else if (action === "delete") setDeleting(row.id);
+                            }}
+                          >
+                            <option value="">操作</option>
+                            <option value="share">发布</option>
+                            <option value="edit">编辑队列</option>
+                            <option value="delete">删除</option>
+                          </GameSelect>
+                          <button
+                            className="quiet-button lineup-card-share"
+                            aria-label={`发布 ${row.name}`}
+                            onClick={() => shareLineup(row)}
+                          >
+                            发布
+                          </button>
+                          <button
+                            className="quiet-button"
+                            aria-label={`编辑 ${row.name}`}
+                            onClick={() => edit(row)}
+                          >
+                            编辑队列
+                          </button>
+                          <button
+                            className="quiet-button"
+                            aria-label={`删除 ${row.name}`}
+                            onClick={() => setDeleting(row.id)}
+                          >
+                            删除
+                          </button>
+                        </div>
+                      )}
                     </div>
-                  </div>
-                  <LineupSummary lineup={row} units={units} mode={mode} catalog={catalog} />
-                </article>
-              ))}
+                    <LineupSummary lineup={row} units={units} mode={mode} catalog={catalog} />
+                  </article>
+                );
+              })}
             </div>
-            {!saved.length && (
+            {!allRows.length && (
               <div className="lineup-empty lineup-saved-empty">
-                <h3>{t("还没有保存的队列")}</h3>
-                <p>{t("选择载具并保存，你的")}{catalog.countries[country]}{t("常用阵容会显示在这里。")}</p>
+                <h3>还没有队列</h3>
+                <p>
+                  在大厅收藏队列或创建自己的方案，你的{catalog.countries[country]}
+                  常用阵容会显示在这里。
+                </p>
                 <button
                   className="quiet-button calc-open"
                   onClick={() => {
@@ -976,33 +864,11 @@ function CountryLineups({
                 </div>
               </section>
             </div>
-            <section className="lineup-share" aria-label={t("分享码导出")}>
-              <div className="lineup-section-heading">
-                <h3>{t("分享码")}<small>区分大小写</small>
-                </h3>
-              </div>
-              <div className="lineup-share-row">
-                <code ref={shareCode} aria-label={t("当前队列分享码")}>
-                  {share.code}
-                </code>
-                <button
-                  className="quiet-button calc-open"
-                  disabled={!share.code || copying}
-                  onClick={() => void copyCode(share.code)}
-                >
-                  {copying ? t("正在复制…") : t("复制分享码")}
-                </button>
-              </div>
-              <p className="calc-note">
-                尾部空槽不写入分享码，导入时会还原所有槽位。分享码不包含队列名称、战斗类型和 RB 出击选择。
+            {message && (
+              <p className="lineup-feedback" role="alert">
+                {message}
               </p>
-              <p
-                className={`lineup-feedback ${share.error ? "is-error" : ""}`}
-                role={share.error ? "alert" : "status"}
-              >
-                {share.error || message}
-              </p>
-            </section>
+            )}
             <LineupRulesNotes rules={rules} />
           </section>
         )}

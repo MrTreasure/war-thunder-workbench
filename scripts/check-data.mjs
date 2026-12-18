@@ -199,7 +199,11 @@ for (const [id, productId, amountCents] of [
 }
 const marketFxDenominator = 100n * BigInt(marketPrices.fx.rateDenominator);
 for (const [id, quote] of Object.entries(marketPrices.quotes)) {
-  assert(valuationUnits[id], `Unknown market vehicle ${id}`);
+  assert(
+    valuationUnits[id] ||
+      releaseRegistry.vehicles.some((entry) => !entry.removedFromGame && entry.unit.id === id),
+    `Unknown market vehicle ${id}`,
+  );
   assert.equal(quote.currency, "GJN");
   assert.match(quote.source, /^https:\/\/trade\.gaijin\.net\/market\/1067\//);
   assert(Number.isFinite(Date.parse(quote.checkedAt)));

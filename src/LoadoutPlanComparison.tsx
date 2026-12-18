@@ -1,5 +1,6 @@
 import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { loadoutName } from "./plan-favorites";
 /* oxlint-disable jsx-a11y/no-noninteractive-tabindex -- Named table viewport allows keyboard scrolling. */
 import { useEffect, useMemo, useState } from "react";
 import { Modal } from "./Modal";
@@ -111,7 +112,7 @@ export function LoadoutPlanComparison({
               }
             />
             <span>
-              {plan.name} · {plan.sourceDate.slice(0, 10)}
+              {loadoutName(plan.name)} · {plan.sourceDate.slice(0, 10)}
             </span>
           </label>
         ))}
@@ -140,7 +141,7 @@ export function LoadoutPlanComparison({
             <div className="wt-purpose-summaries">
               {entries.map((entry, index) => (
                 <article key={selectionKey(entry.plan)}>
-                  <strong>{entry.plan.name}</strong>
+                  <strong>{loadoutName(entry.plan.name)}</strong>
                   <p>
                     {entry.check.issues.length
                       ? t("存在 {0} 项已知规则问题，暂不用于炸区估算。", [
@@ -178,7 +179,7 @@ export function LoadoutPlanComparison({
                   <th scope="col">{t("指标")}</th>
                   {entries.map((entry) => (
                     <th scope="col" key={selectionKey(entry.plan)}>
-                      {entry.plan.name}
+                      {loadoutName(entry.plan.name)}
                     </th>
                   ))}
                 </tr>

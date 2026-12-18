@@ -141,6 +141,15 @@ function applyPurchaseFacts(unit) {
           : "special";
     }
   }
+  const quote = marketPrices.quotes[unit.id];
+  if (quote) {
+    if (!unit.market && !unit.store && ["premium", "special"].includes(unit.kind)) {
+      unit.market = quote.source;
+      unit.kind = "market";
+    }
+    if (unit.market !== quote.source) throw Error("Market source mismatch: " + unit.id);
+    unit.marketPrice = quote;
+  }
   if (unit.kind === "pack" && unit.store) {
     const productId = new URL(unit.store).searchParams.get("id");
     const price = storePrices.products[productId];
@@ -190,8 +199,6 @@ for (const [category, values] of Object.entries(catalog.trees))
             unit.rpCheckedAt = rp.checkedAt;
           }
           applyPurchaseFacts(unit);
-          if (unit.market && marketPrices.quotes[unit.id])
-            unit.marketPrice = marketPrices.quotes[unit.id];
         }
   }
 for (const countries of Object.values(catalog.trees))

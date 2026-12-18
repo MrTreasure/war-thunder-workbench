@@ -101,4 +101,36 @@ test("collector uses fixed Git blobs, has real provenance, and reports missing m
   assert.equal(output.vehicles.missing.source, null);
   assert.match(output.vehicles.tank.source.sha256, /^[a-f0-9]{64}$/u);
   assert.equal(output.coverage.available, 1);
+  const options = {
+    repositoryPath: repo,
+    commit,
+    vehicleIds: ["tank", "missing"],
+    verifiedCommit: commit,
+  };
+  const unchanged = await collectGroundFireArcs(options);
+  assert.equal(unchanged.coverage.reused, 1);
+  assert.deepEqual(Object.keys(unchanged.vehicles), ["missing"]);
+  const updated = JSON.stringify({
+    commonWeapons: { Weapon: { ...primary, limits: { pitch: [-8, 30] } } },
+  });
+  await writeFile(resolve(directory, "tank.blkx"), updated);
+  await writeFile(resolve(directory, "new_tank.blkx"), updated);
+  await g(["add", "."]);
+  await g([
+    "-c",
+    "user.name=Fixture",
+    "-c",
+    "user.email=fixture@example.invalid",
+    "commit",
+    "-m",
+    "update",
+  ]);
+  const changed = await collectGroundFireArcs({
+    ...options,
+    commit: await g(["rev-parse", "HEAD"]),
+    vehicleIds: ["tank", "new_tank"],
+  });
+  assert.equal(changed.coverage.reused, 0);
+  for (const id of ["tank", "new_tank"])
+    assert.deepEqual(changed.vehicles[id].weapons[0].limits.pitch, [-8, 30]);
 });
