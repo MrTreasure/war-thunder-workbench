@@ -157,6 +157,7 @@ export function VehicleEquipment({
           </div>
           <div className="wt-equipment-parts" tabIndex={0} aria-label="可用配件模块，可横向滚动">
             <ModificationGrid
+              unitId={unit.id}
               data={modifications}
               included={false}
               allUnlockedByDefault={modifications.allUnlockedByDefault}

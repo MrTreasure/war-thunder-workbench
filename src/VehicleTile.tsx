@@ -56,6 +56,9 @@ export function VehicleTile({
   onSelect,
   href,
   owned: ownedOverride,
+  shopCard,
+  folder,
+  researchLocked,
   disabled = false,
   className = "",
   modeRating,
@@ -79,6 +82,9 @@ export function VehicleTile({
   /** Optional trusted destination for read-only vehicle listings. */
   href?: string;
   owned?: boolean;
+  shopCard?: boolean;
+  folder?: readonly VehicleTileUnit[];
+  researchLocked?: "rank" | "prerequisite";
   disabled?: boolean;
   className?: string;
   modeRating?: string;
@@ -122,10 +128,40 @@ export function VehicleTile({
   const showNew = !release.preview && (newVehicle ?? release.isNew);
   const premium =
     unit.premium || unit.kind === "gold" || unit.kind === "pack" || unit.kind === "premium";
+  const elite = folder
+    ? folder.every(
+        (member) => workspace?.ownedVehicleIds.has(member.id) && workspace.eliteIds.has(member.id),
+      )
+    : owned && workspace?.eliteIds.has(unit.id);
+  const previewSpade = shopCard && !folder && !owned && premium;
+  const hasTalisman = (member: VehicleTileUnit) =>
+    member.premium ||
+    member.kind === "gold" ||
+    member.kind === "pack" ||
+    member.kind === "premium" ||
+    workspace?.talismans.has(member.id);
+  const talisman = folder
+    ? folder.some(hasTalisman)
+    : premium || (owned && workspace?.talismans.has(unit.id));
+  const partialTalisman = folder && talisman && !folder.every(hasTalisman);
   const research =
     unit.side === "research" ||
     ["normal", "research", "squadron"].includes(unit.kind || "") ||
     (unit.kind == null && unit.rp != null);
+  const researched = research && (owned || remainingRp === 0);
+  const shopState = owned
+    ? "owned"
+    : !research
+      ? undefined
+      : researched
+        ? "canBuy"
+        : researchActive
+          ? "researching"
+          : researchLocked
+            ? "locked"
+            : remainingRp != null && unit.rp != null && remainingRp < unit.rp
+              ? "paused"
+              : "canResearch";
   const researchProgress =
     research &&
     !owned &&
@@ -181,7 +217,7 @@ export function VehicleTile({
       : unit.rp === 0
         ? "无需研发"
         : displayedRp === 0
-          ? "已研发"
+          ? "待购买"
           : displayedRp == null
             ? "研发点 —"
             : `${remainingRp != null ? "剩余 " : ""}${format(displayedRp)} RP`
@@ -220,6 +256,9 @@ export function VehicleTile({
       data-country={country || undefined}
       data-flag={countryFlag?.id}
       data-owned={owned || undefined}
+      data-elite={elite || undefined}
+      data-shop-state={shopState}
+      data-lock={shopState === "locked" ? researchLocked : undefined}
       disabled={onSelect ? disabled : undefined}
       type={onSelect ? "button" : undefined}
       style={
@@ -268,19 +307,14 @@ export function VehicleTile({
           draggable={false}
         />
       )}
-      {owned && (
-        <span
-          className="wt-game-owned"
-          title="已拥有 · 来自关联游戏账号的车库"
-          aria-label="已拥有"
-        />
-      )}
+      {elite && <span className="wt-game-owned" title="精英" aria-label="精英" />}
+      {previewSpade && <span className="wt-game-owned" aria-hidden="true" />}
       <VehicleThumbnail unit={mediaUnit} />
       <span className={`unit-name ${name.length > 17 ? "is-long" : ""}`} title={name}>
         {name}
       </span>
       <span className={`wt-game-card-bottom${researchProgress ? " has-research-progress" : ""}`}>
-        {showAcquisition && (
+        {showAcquisition && shopState !== "locked" && !(shopCard && owned && research) && (
           <span className="wt-game-card-cost" title={exact} data-research-active={researchActive}>
             {researchProgress && (
               <progress
@@ -301,7 +335,7 @@ export function VehicleTile({
                       ? "—"
                       : displayedRp === 0
                         ? remainingRp === 0
-                          ? "已研发"
+                          ? "待购买"
                           : "初始"
                         : compactResearchPoints(displayedRp)}
                 {(pendingPurchaseSl != null || displayedRp !== 0) && (
@@ -362,9 +396,10 @@ export function VehicleTile({
           />
         )}
       </span>
-      {premium && (
+      {talisman && (
         <img
           className="wt-game-talisman"
+          data-incomplete={partialTalisman || undefined}
           src={cardTheme.icons.talisman}
           width={26}
           height={26}

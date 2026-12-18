@@ -22,6 +22,7 @@ import { Route as WorkbenchMapsRouteImport } from './routes/_workbench.maps'
 import { Route as WorkbenchMoreRouteImport } from './routes/_workbench.more'
 import { Route as WorkbenchRedTicketsRouteImport } from './routes/_workbench.red-tickets'
 import { Route as WorkbenchSalesRouteImport } from './routes/_workbench.sales'
+import { Route as WorkbenchSilverCrateRouteImport } from './routes/_workbench.silver-crate'
 import { Route as WorkbenchStatsRouteImport } from './routes/_workbench.stats'
 import { Route as WorkbenchTagPreviewRouteImport } from './routes/_workbench.tag-preview'
 import { Route as WorkbenchTreeRouteImport } from './routes/_workbench.tree'
@@ -100,6 +101,11 @@ const WorkbenchRedTicketsRoute = WorkbenchRedTicketsRouteImport.update({
 const WorkbenchSalesRoute = WorkbenchSalesRouteImport.update({
   id: '/sales',
   path: '/sales',
+  getParentRoute: () => WorkbenchRoute,
+} as any)
+const WorkbenchSilverCrateRoute = WorkbenchSilverCrateRouteImport.update({
+  id: '/silver-crate',
+  path: '/silver-crate',
   getParentRoute: () => WorkbenchRoute,
 } as any)
 const WorkbenchStatsRoute = WorkbenchStatsRouteImport.update({
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/more': typeof WorkbenchMoreRoute
   '/red-tickets': typeof WorkbenchRedTicketsRoute
   '/sales': typeof WorkbenchSalesRoute
+  '/silver-crate': typeof WorkbenchSilverCrateRoute
   '/stats': typeof WorkbenchStatsRoute
   '/tag-preview': typeof WorkbenchTagPreviewRoute
   '/tree': typeof WorkbenchTreeRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/more': typeof WorkbenchMoreRoute
   '/red-tickets': typeof WorkbenchRedTicketsRoute
   '/sales': typeof WorkbenchSalesRoute
+  '/silver-crate': typeof WorkbenchSilverCrateRoute
   '/stats': typeof WorkbenchStatsRoute
   '/tag-preview': typeof WorkbenchTagPreviewRoute
   '/tree': typeof WorkbenchTreeRoute
@@ -254,6 +262,7 @@ export interface FileRoutesById {
   '/_workbench/more': typeof WorkbenchMoreRoute
   '/_workbench/red-tickets': typeof WorkbenchRedTicketsRoute
   '/_workbench/sales': typeof WorkbenchSalesRoute
+  '/_workbench/silver-crate': typeof WorkbenchSilverCrateRoute
   '/_workbench/stats': typeof WorkbenchStatsRoute
   '/_workbench/tag-preview': typeof WorkbenchTagPreviewRoute
   '/_workbench/tree': typeof WorkbenchTreeRoute
@@ -285,6 +294,7 @@ export interface FileRouteTypes {
     | '/more'
     | '/red-tickets'
     | '/sales'
+    | '/silver-crate'
     | '/stats'
     | '/tag-preview'
     | '/tree'
@@ -314,6 +324,7 @@ export interface FileRouteTypes {
     | '/more'
     | '/red-tickets'
     | '/sales'
+    | '/silver-crate'
     | '/stats'
     | '/tag-preview'
     | '/tree'
@@ -344,6 +355,7 @@ export interface FileRouteTypes {
     | '/_workbench/more'
     | '/_workbench/red-tickets'
     | '/_workbench/sales'
+    | '/_workbench/silver-crate'
     | '/_workbench/stats'
     | '/_workbench/tag-preview'
     | '/_workbench/tree'
@@ -457,6 +469,13 @@ declare module '@tanstack/react-router' {
       path: '/sales'
       fullPath: '/sales'
       preLoaderRoute: typeof WorkbenchSalesRouteImport
+      parentRoute: typeof WorkbenchRoute
+    }
+    '/_workbench/silver-crate': {
+      id: '/_workbench/silver-crate'
+      path: '/silver-crate'
+      fullPath: '/silver-crate'
+      preLoaderRoute: typeof WorkbenchSilverCrateRouteImport
       parentRoute: typeof WorkbenchRoute
     }
     '/_workbench/stats': {
@@ -579,6 +598,7 @@ interface WorkbenchRouteChildren {
   WorkbenchMoreRoute: typeof WorkbenchMoreRoute
   WorkbenchRedTicketsRoute: typeof WorkbenchRedTicketsRoute
   WorkbenchSalesRoute: typeof WorkbenchSalesRoute
+  WorkbenchSilverCrateRoute: typeof WorkbenchSilverCrateRoute
   WorkbenchStatsRoute: typeof WorkbenchStatsRoute
   WorkbenchTagPreviewRoute: typeof WorkbenchTagPreviewRoute
   WorkbenchTreeRoute: typeof WorkbenchTreeRoute
@@ -608,6 +628,7 @@ const WorkbenchRouteChildren: WorkbenchRouteChildren = {
   WorkbenchMoreRoute: WorkbenchMoreRoute,
   WorkbenchRedTicketsRoute: WorkbenchRedTicketsRoute,
   WorkbenchSalesRoute: WorkbenchSalesRoute,
+  WorkbenchSilverCrateRoute: WorkbenchSilverCrateRoute,
   WorkbenchStatsRoute: WorkbenchStatsRoute,
   WorkbenchTagPreviewRoute: WorkbenchTagPreviewRoute,
   WorkbenchTreeRoute: WorkbenchTreeRoute,

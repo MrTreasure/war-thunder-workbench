@@ -48,7 +48,7 @@
   font-synthesis: none;
   font-weight: 400;
 }
-/* Researched cards share owned surfaces; the spade remains purchased-only. */
+/* Researched cards share owned surfaces; the spade represents elite status. */
 .vehicle-card.wt-game-card:is(.is-owned, .is-researched) {
   background: #25333bb2;
   border-color: #3e5159;
@@ -567,4 +567,46 @@
   .vehicle-card.wt-game-card.is-tournament:not(.is-market):hover {
     border-color: #bda060;
   }
+}
+
+.vehicle-card.wt-game-card .wt-game-talisman[data-incomplete] {
+  opacity: 0.45;
+}
+/* Game shopStat: waiting plate for canBuy/canResearch, red for locked. */
+.vehicle-card.wt-game-card[data-shop-state="locked"]:not(
+    .is-premium,
+    .is-squadron,
+    .is-market,
+    .is-tournament,
+    .is-special
+  ) {
+  background-color: #1c0000b2;
+  border-color: #31090bb2;
+  border-top-color: #781511;
+}
+.vehicle-card.wt-game-card[data-shop-state="locked"] > .unit-art {
+  filter: sepia(1) saturate(3) hue-rotate(305deg) brightness(0.65);
+}
+.vehicle-card.wt-game-card[data-lock="rank"] .wt-game-card-br {
+  color: #f02020;
+}
+.canvas .node.is-group > .wt-game-card[data-shop-state="locked"] + .folder-toggle {
+  background: #1c0000b2;
+  border-color: #31090bb2;
+  color: #bc8989;
+}
+.canvas .edge.is-locked {
+  stroke: #610003;
+}
+.canvas #arrow-locked path {
+  fill: #610003;
+}
+.canvas .node.is-group > .wt-game-card[data-shop-state="locked"]::before {
+  border-top-color: #781511;
+}
+.vehicle-card.wt-game-card[data-shop-state="canBuy"] .wt-game-card-cost {
+  color: #e3ebef;
+}
+.vehicle-card.wt-game-card[data-shop-state="researching"] .wt-game-card-cost {
+  color: #e4b456;
 }

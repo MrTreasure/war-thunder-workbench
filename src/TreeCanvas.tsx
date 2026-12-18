@@ -89,6 +89,7 @@ export function TreeCanvas({
   onSelect,
   locate,
   ownedVehicleIds,
+  lockedIds,
 }: {
   tree: Tree;
   catalog: Catalog;
@@ -101,6 +102,7 @@ export function TreeCanvas({
   filter: string;
   onSelect: (id: string) => void;
   locate: number;
+  lockedIds?: ReadonlyMap<string, "rank" | "prerequisite">;
   ownedVehicleIds?: ReadonlySet<string>;
 }) {
   const layout = useMemo(() => treeLayout(tree, expanded), [tree, expanded]);
@@ -186,30 +188,21 @@ export function TreeCanvas({
         ))}
         <svg className="edges" width={layout.width} height={layout.height} aria-hidden="true">
           <defs>
-            <marker
-              id="arrow"
-              viewBox={cardTheme.researchArrows.viewBox}
-              refX="9.5"
-              refY="9.5"
-              markerWidth="19"
-              markerHeight="19"
-              markerUnits="userSpaceOnUse"
-              orient="0"
-            >
-              <path d={cardTheme.researchArrows.path} />
-            </marker>
-            <marker
-              id="arrow-active"
-              viewBox={cardTheme.researchArrows.viewBox}
-              refX="9.5"
-              refY="9.5"
-              markerWidth="19"
-              markerHeight="19"
-              markerUnits="userSpaceOnUse"
-              orient="0"
-            >
-              <path d={cardTheme.researchArrows.path} />
-            </marker>
+            {["arrow", "arrow-active", "arrow-locked"].map((id) => (
+              <marker
+                key={id}
+                id={id}
+                viewBox={cardTheme.researchArrows.viewBox}
+                refX="9.5"
+                refY="9.5"
+                markerWidth="19"
+                markerHeight="19"
+                markerUnits="userSpaceOnUse"
+                orient="0"
+              >
+                <path d={cardTheme.researchArrows.path} />
+              </marker>
+            ))}
           </defs>
           {tree.edges.map((edge) => {
             const from = layout.positions.get(edge.from),
@@ -225,14 +218,17 @@ export function TreeCanvas({
               cardTheme.geometry.cardWidth,
               folder,
             );
+            const locked = nodeMap.get(edge.to)?.members.every((unit) => lockedIds?.has(unit.id));
             const active = route.has(edge.from) && route.has(edge.to);
             return (
               <path
                 key={`${edge.from}:${edge.to}`}
                 d={d}
                 style={{ d: `path("${d}")` } as CSSProperties}
-                className={`edge ${active ? "is-route" : ""}`}
-                markerEnd={active ? "url(#arrow-active)" : "url(#arrow)"}
+                className={`edge ${locked ? "is-locked" : active ? "is-route" : ""}`}
+                markerEnd={
+                  locked ? "url(#arrow-locked)" : active ? "url(#arrow-active)" : "url(#arrow)"
+                }
               />
             );
           })}
@@ -263,6 +259,9 @@ export function TreeCanvas({
                 showResearchProgress
                 unit={node.members[0]}
                 newVehicle={node.members.some((unit) => vehicleRelease(unit).isNew)}
+                shopCard
+                folder={node.group && !expanded.has(node.id) ? node.members : undefined}
+                researchLocked={lockedIds?.get(node.members[0].id)}
                 owned={ownedVehicleIds?.has(node.members[0].id)}
                 {...{ catalog, mode }}
                 selected={node.members[0].id === selected}
@@ -291,6 +290,8 @@ export function TreeCanvas({
                           <VehicleTile
                             showResearchProgress
                             {...{ unit, catalog, mode }}
+                            shopCard
+                            researchLocked={lockedIds?.get(unit.id)}
                             owned={ownedVehicleIds?.has(unit.id)}
                             selected={unit.id === selected}
                             onSelect={() => onSelect(unit.id)}

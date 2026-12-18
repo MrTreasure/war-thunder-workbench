@@ -5,7 +5,7 @@ export const workbenchPage = (pathname: string) =>
       ? "home"
       : pathname === "/buying"
         ? "buying"
-        : pathname === "/more"
+        : pathname === "/more" || pathname === "/silver-crate"
           ? "more"
           : pathname === "/home" || pathname === "/"
             ? "home"

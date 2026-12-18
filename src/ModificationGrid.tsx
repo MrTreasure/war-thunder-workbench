@@ -1,3 +1,6 @@
+import { useGaijin } from "./GaijinContext";
+import { useAccountWorkspace } from "./workspace-context";
+import { modificationState } from "./vehicle-state";
 import type { CSSProperties } from "react";
 import type { Modification, ModificationData } from "./models";
 import { compactResearchPoints } from "./research-number-format";
@@ -13,6 +16,7 @@ const groupNames: Record<string, string> = {
 };
 export function ModificationGrid({
   data,
+  unitId,
   included,
   allUnlockedByDefault,
   completed,
@@ -21,6 +25,7 @@ export function ModificationGrid({
   imageForItem,
 }: {
   data: ModificationData;
+  unitId: string;
   included: boolean;
   allUnlockedByDefault: boolean;
   completed: string[];
@@ -28,13 +33,26 @@ export function ModificationGrid({
   readOnly?: boolean;
   imageForItem?: (item: Modification) => string | undefined;
 }) {
+  const { profile } = useGaijin();
+  const workspace = useAccountWorkspace();
+  const owned = workspace?.ownedVehicleIds.has(unitId);
+  const unlocked = new Set(profile?.hangar?.parts[unitId]);
   function card(item: Modification, positioned = false) {
+    const spent = profile?.modificationProgress?.[(unitId + "_" + item.id).toLowerCase()];
+    const status = modificationState(
+      allUnlockedByDefault || !!(owned && workspace?.eliteIds.has(unitId)),
+      profile || workspace?.binding ? owned : undefined,
+      item.rp,
+      spent,
+      profile?.hangar ? unlocked.has(item.id.toLowerCase()) : undefined,
+    );
     const Element = readOnly ? "div" : "label";
     const imageUrl = imageForItem?.(item) || item.imageUrl;
     return (
       <Element
         key={item.id}
-        className={`wt-part-card ${included || completed.includes(item.id) ? "is-complete" : ""}`}
+        data-status={status}
+        className={`wt-part-card ${(readOnly ? status === "complete" : included || completed.includes(item.id)) ? "is-complete" : ""}`}
         style={
           positioned && item.position
             ? ({
@@ -77,6 +95,19 @@ export function ModificationGrid({
         <span className="wt-part-name" title={item.name}>
           {item.name}
         </span>
+        {status === "complete" && (
+          <span className="wt-part-done" title="已研发" aria-label="已研发">
+            ✓
+          </span>
+        )}
+        {status === "researching" && spent != null && (
+          <span className="wt-part-spent">
+            {format(spent)} / {item.rp == null ? "—" : format(item.rp)} RP
+            {item.rp != null && item.rp > 0 && (
+              <progress aria-label={item.name + "研发进度"} value={spent} max={item.rp} />
+            )}
+          </span>
+        )}
         {!readOnly && !allUnlockedByDefault && (
           <strong title={item.rp === null ? undefined : `${format(item.rp)} 研发点`}>
             {item.rp === null ? (

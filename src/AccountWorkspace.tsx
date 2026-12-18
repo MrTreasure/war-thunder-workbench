@@ -430,6 +430,24 @@ const AccountWorkspace = memo(function AccountWorkspace({
   }
   const { status: gaijinStatus, profile: gaijinProfile } = useGaijin();
   const binding = snapshot?.binding;
+  const talismans = useMemo(
+    () =>
+      new Set(
+        gaijinStatus?.status === "connected" && gaijinStatus.uid === gaijinProfile?.uid
+          ? gaijinProfile?.hangar?.talismans
+          : [],
+      ),
+    [gaijinStatus, gaijinProfile],
+  );
+  const eliteIds = useMemo(
+    () =>
+      new Set(
+        binding && (gaijinStatus?.status !== "connected" || gaijinStatus.uid === binding.uid)
+          ? binding.vehicles.filter((v) => v.elite === true).map((v) => v.id)
+          : [],
+      ),
+    [binding, gaijinStatus],
+  );
   const ownedVehicleIds = useMemo(
     () => ownedVehicleSource(!!userId, binding, gaijinStatus, gaijinProfile),
     [userId, binding, gaijinStatus, gaijinProfile],
@@ -494,19 +512,26 @@ const AccountWorkspace = memo(function AccountWorkspace({
       documents,
       binding: snapshot?.binding || null,
       ownedVehicleIds,
+      eliteIds,
+      talismans,
       status,
       error,
       save,
       reload: load,
       refreshOwnedGarage,
       syncOwnedGarage,
-      open: () => { setDataTab("cloud"); setOpen(true); },
+      open: () => {
+        setDataTab("cloud");
+        setOpen(true);
+      },
     });
   }, [
     userId,
     snapshot,
     documents,
     ownedVehicleIds,
+    eliteIds,
+    talismans,
     status,
     error,
     save,
@@ -524,158 +549,174 @@ const AccountWorkspace = memo(function AccountWorkspace({
           close={() => setOpen(false)}
           className="wt-account-dialog"
         >
-          <GameTabs id="account-data" label="数据位置" value={dataTab} panelId="account-data-panel"
-            items={[{ value: "cloud", label: "云端数据" }, { value: "local", label: "本机数据" }]}
-            onValueChange={setDataTab} />
-          <div id="account-data-panel" role="tabpanel" aria-labelledby={`account-data-${dataTab}-tab`}>
-          {dataTab === "local" ? <ReplayLocalStorage accountId={userId} /> : <div className="wt-account-form">
-            {!snapshot ? (
-              <button onClick={() => void run(load)}>重新读取云端</button>
-            ) : !snapshot.consented ? (
-              <>
-                <h3>用户协议与数据说明</h3>
-                <p>{snapshot.notice}</p>
-                <a
-                  href="https://api.mrtreasure.cc/wt-stats/v1/auth/terms"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  阅读用户协议与数据说明 · {snapshot.version}
-                </a>
-                <label className="wt-agreement-check">
-                  <input
-                    type="checkbox"
-                    checked={agreed}
-                    onChange={(e) => setAgreed(e.target.checked)}
-                  />
-                  我已阅读并同意，启用账号云端功能
-                </label>
-                <button
-                  disabled={!agreed || busy}
-                  onClick={() =>
-                    void run(async () => {
-                      await statsRequest("account/consent", {
-                        version: snapshot.version,
-                        accepted: true,
-                        ownerKey: "user:" + userId,
-                      });
-                      await load();
-                    })
-                  }
-                >
-                  确认并启用
-                </button>
-              </>
+          <GameTabs
+            id="account-data"
+            label="数据位置"
+            value={dataTab}
+            panelId="account-data-panel"
+            items={[
+              { value: "cloud", label: "云端数据" },
+              { value: "local", label: "本机数据" },
+            ]}
+            onValueChange={setDataTab}
+          />
+          <div
+            id="account-data-panel"
+            role="tabpanel"
+            aria-labelledby={`account-data-${dataTab}-tab`}
+          >
+            {dataTab === "local" ? (
+              <ReplayLocalStorage accountId={userId} />
             ) : (
-              <>
-                <p>
-                  研发计划、购物车与出击队列随账号同步。本机游客数据保持独立。待同步内容在当前设备按账号暂存，恢复网络后继续。
-                </p>
-                {snapshot.binding && (
-                  <p>
-                    关联账号：{snapshot.binding.nickname} · UID {snapshot.binding.uid}
-                    <br />
-                    车库采集于 {new Date(snapshot.binding.fetchedAt).toLocaleString()}
-                    。车库刷新请到该玩家战绩页操作。
-                  </p>
-                )}
-                <div className="wt-account-actions">
-                  <button
-                    disabled={busy || sending}
-                    onClick={() =>
-                      void run(async () => {
-                        await load();
-                        setError("");
-                      })
-                    }
-                  >
-                    重试同步
-                  </button>
-                  <button disabled={busy} onClick={inspectLocal}>
-                    导入本机游客数据
-                  </button>
-                  <button disabled={busy} onClick={() => void run(exportData)}>
-                    导出云端数据
-                  </button>
-                </div>
-                {importKeys.length > 0 && (
-                  <section>
-                    <h3>选择要导入的本机数据</h3>
-                    <p>同名内容会替换当前账号云端版本，原游客数据不会删除。</p>
-                    {importKeys.map((k) => (
-                      <label className="wt-agreement-check" key={k}>
-                        <input
-                          type="checkbox"
-                          checked={selectedImports.includes(k)}
-                          onChange={(e) =>
-                            setSelectedImports((old) =>
-                              e.target.checked ? [...old, k] : old.filter((v) => v !== k),
-                            )
-                          }
-                        />
-                        {documentLabel(k)}
-                        {documents[k]?.value ? "（已有云端内容）" : ""}
-                      </label>
-                    ))}
+              <div className="wt-account-form">
+                {!snapshot ? (
+                  <button onClick={() => void run(load)}>重新读取云端</button>
+                ) : !snapshot.consented ? (
+                  <>
+                    <h3>用户协议与数据说明</h3>
+                    <p>{snapshot.notice}</p>
+                    <a
+                      href="https://api.mrtreasure.cc/wt-stats/v1/auth/terms"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      阅读用户协议与数据说明 · {snapshot.version}
+                    </a>
+                    <label className="wt-agreement-check">
+                      <input
+                        type="checkbox"
+                        checked={agreed}
+                        onChange={(e) => setAgreed(e.target.checked)}
+                      />
+                      我已阅读并同意，启用账号云端功能
+                    </label>
                     <button
-                      disabled={busy || !selectedImports.length}
+                      disabled={!agreed || busy}
                       onClick={() =>
                         void run(async () => {
-                          for (const key of selectedImports) {
-                            const raw = localStorage.getItem(key);
-                            if (raw) save(key, JSON.parse(raw));
-                          }
-                          setImportKeys([]);
+                          await statsRequest("account/consent", {
+                            version: snapshot.version,
+                            accepted: true,
+                            ownerKey: "user:" + userId,
+                          });
+                          await load();
                         })
                       }
                     >
-                      确认导入所选内容
+                      确认并启用
                     </button>
-                  </section>
-                )}
-                {conflict && (
-                  <section>
-                    <h3>另一设备更新了此内容</h3>
-                    <p>{documentLabel(conflict.key)}。本机待保存内容仍保留，请选择。</p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      研发计划、购物车与出击队列随账号同步。本机游客数据保持独立。待同步内容在当前设备按账号暂存，恢复网络后继续。
+                    </p>
+                    {snapshot.binding && (
+                      <p>
+                        关联账号：{snapshot.binding.nickname} · UID {snapshot.binding.uid}
+                        <br />
+                        车库采集于 {new Date(snapshot.binding.fetchedAt).toLocaleString()}
+                        。车库刷新请到该玩家战绩页操作。
+                      </p>
+                    )}
                     <div className="wt-account-actions">
                       <button
                         disabled={busy || sending}
                         onClick={() =>
                           void run(async () => {
-                            const next = { ...current.current.pending };
-                            delete next[conflict.key];
-                            storePending(next);
-                            setConflict(null);
                             await load();
+                            setError("");
                           })
                         }
                       >
-                        使用云端版本
+                        重试同步
                       </button>
-                      <button
-                        disabled={busy || sending}
-                        onClick={() =>
-                          void run(async () => {
-                            const old = current.current.pending[conflict.key];
-                            if (old)
-                              storePending({
-                                ...current.current.pending,
-                                [conflict.key]: { ...old, revision: conflict.remote.revision },
-                              });
-                            setConflict(null);
-                          })
-                        }
-                      >
-                        用本机版本覆盖
+                      <button disabled={busy} onClick={inspectLocal}>
+                        导入本机游客数据
+                      </button>
+                      <button disabled={busy} onClick={() => void run(exportData)}>
+                        导出云端数据
                       </button>
                     </div>
-                  </section>
+                    {importKeys.length > 0 && (
+                      <section>
+                        <h3>选择要导入的本机数据</h3>
+                        <p>同名内容会替换当前账号云端版本，原游客数据不会删除。</p>
+                        {importKeys.map((k) => (
+                          <label className="wt-agreement-check" key={k}>
+                            <input
+                              type="checkbox"
+                              checked={selectedImports.includes(k)}
+                              onChange={(e) =>
+                                setSelectedImports((old) =>
+                                  e.target.checked ? [...old, k] : old.filter((v) => v !== k),
+                                )
+                              }
+                            />
+                            {documentLabel(k)}
+                            {documents[k]?.value ? "（已有云端内容）" : ""}
+                          </label>
+                        ))}
+                        <button
+                          disabled={busy || !selectedImports.length}
+                          onClick={() =>
+                            void run(async () => {
+                              for (const key of selectedImports) {
+                                const raw = localStorage.getItem(key);
+                                if (raw) save(key, JSON.parse(raw));
+                              }
+                              setImportKeys([]);
+                            })
+                          }
+                        >
+                          确认导入所选内容
+                        </button>
+                      </section>
+                    )}
+                    {conflict && (
+                      <section>
+                        <h3>另一设备更新了此内容</h3>
+                        <p>{documentLabel(conflict.key)}。本机待保存内容仍保留，请选择。</p>
+                        <div className="wt-account-actions">
+                          <button
+                            disabled={busy || sending}
+                            onClick={() =>
+                              void run(async () => {
+                                const next = { ...current.current.pending };
+                                delete next[conflict.key];
+                                storePending(next);
+                                setConflict(null);
+                                await load();
+                              })
+                            }
+                          >
+                            使用云端版本
+                          </button>
+                          <button
+                            disabled={busy || sending}
+                            onClick={() =>
+                              void run(async () => {
+                                const old = current.current.pending[conflict.key];
+                                if (old)
+                                  storePending({
+                                    ...current.current.pending,
+                                    [conflict.key]: { ...old, revision: conflict.remote.revision },
+                                  });
+                                setConflict(null);
+                              })
+                            }
+                          >
+                            用本机版本覆盖
+                          </button>
+                        </div>
+                      </section>
+                    )}
+                  </>
                 )}
-              </>
+                {cacheWarning && Object.keys(pending).length > 0 && <output>{cacheWarning}</output>}
+                {error && <p role="alert">{error}</p>}
+              </div>
             )}
-            {cacheWarning && Object.keys(pending).length > 0 && <output>{cacheWarning}</output>}
-            {error && <p role="alert">{error}</p>}
-          </div>}
           </div>
         </Modal>
       )}

@@ -4,6 +4,9 @@ export function MoreFunctions() {
     <section className="wt-more-page">
       <h2>更多功能</h2>
       <div>
+        <Link to="/silver-crate">
+          模拟开箱<span>查看奖池、概率与中奖记录 →</span>
+        </Link>
         <Link to="/valuation-leaderboard">
           估值排行榜<span>查看玩家排名与公开载具收藏 →</span>
         </Link>

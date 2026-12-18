@@ -167,9 +167,7 @@ export function GameAccountBinding({ profile }: { profile: PlayerProfile }) {
                 disabled={busy}
               />
             </label>
-            <small>
-              黑桃在本站表示已拥有。公开车库以最近成功采集的时间为准，刷新失败会保留原数据。
-            </small>
+            <small>已拥有载具的黑桃表示精英状态。未购买高级载具的黑桃仅作预览。</small>
             {error && <p role="alert">{error}</p>}
             <div className="wt-account-actions">
               <button disabled={busy || uid !== profile.uid} type="submit">
@@ -198,55 +196,55 @@ export function UnlinkGameAccountForm({ close }: { close: () => void }) {
   if (!workspace?.binding) return null;
   const binding = workspace.binding;
   return (
-      <form
-        className="wt-account-form"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          if (text !== unlinkPhrase || busy) return;
-          setBusy(true);
-          setError("");
-          try {
-            await statsRequest("account/game-binding/unlink", {
-              uid: binding.uid,
-              ownerKey: "user:" + workspace.userId,
-              confirmation: text,
-            });
-            await workspace.reload();
-            close();
-          } catch (e) {
-            setError(e instanceof Error ? e.message : "解除失败，请重试。");
-          } finally {
-            setBusy(false);
-          }
-        }}
-      >
-        <p>
-          {binding.nickname} · UID {binding.uid}
-        </p>
-        <p>解除后，不再自动应用该账号的拥有载具。研发计划、购物车和出击队列会保留。</p>
-        <label>
-          请完整输入下方语句以确认：<strong>{unlinkPhrase}</strong>
-          <input
-            ref={input}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            autoComplete="off"
-            placeholder={unlinkPhrase}
-            required
-            maxLength={40}
-            disabled={busy}
-          />
-        </label>
-        <small>必须逐字一致，不能省略或添加空格。提交后由服务端再次校验。</small>
-        {error && <p role="alert">{error}</p>}
-        <div className="wt-account-actions">
-          <button type="submit" disabled={busy || text !== unlinkPhrase}>
-            {busy ? "正在解除…" : "确认解除关联"}
-          </button>
-          <button type="button" disabled={busy} onClick={close}>
-            取消
-          </button>
-        </div>
-      </form>
+    <form
+      className="wt-account-form"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (text !== unlinkPhrase || busy) return;
+        setBusy(true);
+        setError("");
+        try {
+          await statsRequest("account/game-binding/unlink", {
+            uid: binding.uid,
+            ownerKey: "user:" + workspace.userId,
+            confirmation: text,
+          });
+          await workspace.reload();
+          close();
+        } catch (e) {
+          setError(e instanceof Error ? e.message : "解除失败，请重试。");
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      <p>
+        {binding.nickname} · UID {binding.uid}
+      </p>
+      <p>解除后，不再自动应用该账号的拥有载具。研发计划、购物车和出击队列会保留。</p>
+      <label>
+        请完整输入下方语句以确认：<strong>{unlinkPhrase}</strong>
+        <input
+          ref={input}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          autoComplete="off"
+          placeholder={unlinkPhrase}
+          required
+          maxLength={40}
+          disabled={busy}
+        />
+      </label>
+      <small>必须逐字一致，不能省略或添加空格。提交后由服务端再次校验。</small>
+      {error && <p role="alert">{error}</p>}
+      <div className="wt-account-actions">
+        <button type="submit" disabled={busy || text !== unlinkPhrase}>
+          {busy ? "正在解除…" : "确认解除关联"}
+        </button>
+        <button type="button" disabled={busy} onClick={close}>
+          取消
+        </button>
+      </div>
+    </form>
   );
 }

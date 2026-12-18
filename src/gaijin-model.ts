@@ -11,6 +11,8 @@ export type GaijinProfile = {
   fetchedAt: string;
   cacheExpiresAt?: string;
   owned: string[];
+  hangar?: { parts: Record<string, string[]>; talismans: string[] };
+  modificationProgress?: Record<string, number>;
   units: { id: string; progress: number | null; status: number | null }[];
   current: { country: string; category: string; id: string }[];
 };
