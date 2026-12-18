@@ -1,6 +1,6 @@
 /** CLI import builds a version; the separate platform deploy makes it public. */
 import { spawnSync } from "node:child_process";
-import { readFile, mkdir, writeFile, rm } from "node:fs/promises";
+import { readFile, mkdir, writeFile, rm, rename } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const args = process.argv.slice(2);
@@ -65,12 +65,13 @@ try {
     ],
     stage,
   );
-  const imported = JSON.parse(
-    await readFile(new URL("../.qmuse/project.json", import.meta.url), "utf8"),
-  );
+  const cliBinding = stage + "/.qmuse/project.json";
+  const imported = JSON.parse(await readFile(cliBinding, "utf8"));
   const versionId = imported.targets?.prod?.lastVersionId;
   if (!versionId || imported.targets.prod.appId !== appId)
     throw Error("Import did not produce a version for the bound app");
+  // Adopt the CLI-generated binding verbatim only for the original app.
+  await rename(cliBinding, new URL("../.qmuse/project.json", import.meta.url));
   let previousContent = previous?.content;
   if (typeof previousContent === "string") previousContent = JSON.parse(previousContent);
   if (previous && typeof previousContent?.agentContest !== "boolean")

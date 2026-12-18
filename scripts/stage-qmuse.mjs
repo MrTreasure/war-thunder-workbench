@@ -46,8 +46,9 @@ export async function stageQMuse(root) {
     }
     // CLI manages the existing binding and credentials outside the upload inventory.
     await writeFile(resolve(stage, ".gitignore"), "/.qmuse\n/node_modules\n/artifacts/\n/dist/\n");
-    for (const name of [".qmuse", "node_modules"])
-      await symlink(resolve(root, name), resolve(stage, name), "dir");
+    await mkdir(resolve(stage, ".qmuse"), { mode: 0o700 });
+    await copyFile(resolve(root, ".qmuse/project.json"), resolve(stage, ".qmuse/project.json"));
+    await symlink(resolve(root, "node_modules"), resolve(stage, "node_modules"), "dir");
     const checked = await preflightImport(stage);
     if (
       checked.files.some(({ relativePath: p }) =>
