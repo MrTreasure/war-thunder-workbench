@@ -25,7 +25,13 @@ import { LoadoutPresets } from "./LoadoutPresets";
 import { loadoutLibrary } from "./loadout-library";
 import { LoadoutBombing } from "./LoadoutBombing";
 import { LoadoutPlanCard } from "./LoadoutPlanCard";
-import { readRemoteLoadout, type LoadoutShare } from "./loadout-shares";
+import { useReferences, loadoutName } from "./plan-favorites";
+import {
+  favoriteLoadouts,
+  setLoadoutFavorite,
+  readRemoteLoadout,
+  type LoadoutShare,
+} from "./loadout-shares";
 import { TagSelector, type TagChoice } from "./components/TagSelector";
 import { useGameTagAccess } from "./game-tag-access";
 import { GameIcon } from "./components/GameIcon";
@@ -107,7 +113,7 @@ function makePlan(unit: VehicleFacts, country: string, data: WikiLoadouts): Load
   return {
     schemaVersion: 1,
     id: crypto.randomUUID(),
-    name: `${unit.name} · 自定义挂载`,
+    name: unit.name,
     country,
     vehicleId: unit.id,
     sourceHash: loadoutRevision(data),
@@ -191,6 +197,11 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
     planOrNull,
     undefined,
     true,
+  );
+  const favorites = useReferences(
+    tab === "saved" && owner !== "guest" ? owner : "",
+    favoriteLoadouts,
+    (id) => setLoadoutFavorite(id, false),
   );
   const [saved, savePlans, storageError, storageStatus] = useLoadoutPlans(owner);
   useAppUpdateGuard(
@@ -342,7 +353,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
       );
       setCountry(next.country);
       setVehicle(next.vehicleId);
-      setWorkingPlan(structuredClone(next));
+      setWorkingPlan({ ...structuredClone(next), name: loadoutName(next.name) });
       setHistory([]);
       setFuture([]);
       setTab("editor");
@@ -360,7 +371,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
     void readRemoteLoadout(search.recommendation).then(
       (p) => {
         if (active) {
-          setPending({ ...p, name: "导入挂载方案" });
+          setPending({ ...p, name: loadoutName(p.name) });
           setImporting(true);
           setImportText(search.recommendation!);
         }
@@ -454,7 +465,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
   const exportPlan = (source: LoadoutPlan) => {
     setSharePlan(source);
     setShare("");
-    setShareTags([]);
+    setShareTags(myShares.find((x) => x.listed && x.sourcePlanId === source.id)?.tags || []);
     setError("");
   };
   const publishShare = async () => {
@@ -464,6 +475,10 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
     try {
       const remote = await loadoutRequest<LoadoutShare>("shares", {
         plan: sharePlan,
+        shareId: myShares.find(
+          (x) =>
+            x.listed && x.sourcePlanId === sharePlan.id && x.plan.vehicleId === sharePlan.vehicleId,
+        )?.id,
         listed: true,
         tags: shareTags,
       });
@@ -537,7 +552,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
       if (!importText.trim()) throw Error("请先选择挂载备份文件。");
       const value: unknown = JSON.parse(importText);
       if (!validLoadoutPlan(value)) throw Error("挂载备份文件格式不正确。");
-      setPending({ ...value, name: "导入挂载方案" });
+      setPending({ ...value, name: loadoutName(value.name) });
     } catch (e) {
       setError(e instanceof Error ? e.message : "分享内容读取失败。");
     } finally {
@@ -645,7 +660,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
             <nav className="wt-lineup-sections wt-mount-tabs" aria-label="挂载工具">
               {(
                 [
-                  ["saved", `我的挂载（${saved.length}）`],
+                  ["saved", `我的挂载`],
                   ["hall", "挂载大厅"],
                   ["search", "按挂载找机型"],
                 ] as const
@@ -714,7 +729,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
           </div>
           {!plan && draft && (
             <button className="quiet-button" onClick={() => openPlan(draft)}>
-              继续本地草稿 · {draft.name}
+              继续本地草稿 · {loadoutName(draft.name)}
             </button>
           )}
           {loadState.loading && <p aria-live="polite">正在加载该国完整资料…</p>}
@@ -1221,24 +1236,47 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
         </section>
       )}
       {tab === "hall" && (
-        <LoadoutHall onUse={(value) => openPlan({ ...value, id: crypto.randomUUID() })} />
+        <LoadoutHall
+          onUse={(value) =>
+            openPlan({ ...value, name: loadoutName(value.name), id: crypto.randomUUID() })
+          }
+        />
       )}
       {tab === "saved" && (
         <section>
           <div className="wt-mount-heading">
-            <h3>我的挂载方案</h3>
-            <button disabled={library.length < 2} onClick={() => setPlanComparisonOpen(true)}>
+            <h3>
+              我的挂载 · 自建 {library.length} · 收藏 {favorites.items.length}
+            </h3>
+            <button
+              disabled={library.length + favorites.items.length < 2}
+              onClick={() => setPlanComparisonOpen(true)}
+            >
               按用途比较方案
             </button>
-            <button disabled={sharesLoading || busy} onClick={() => void refreshShares()}>
-              {sharesLoading ? "刷新中…" : "刷新推荐状态"}
+            <button
+              disabled={sharesLoading || busy}
+              onClick={() => {
+                favorites.refresh();
+                void refreshShares();
+              }}
+            >
+              {sharesLoading ? "刷新中…" : "刷新方案"}
             </button>
           </div>
-          {!library.length && !storageStatus.loading && !sharesLoading && (
-            <div className="wt-mount-empty">
-              还没有保存的挂载。点击“添加挂载”，选好机型后开始配置。
-            </div>
+          {favorites.error && (
+            <p className="wt-mount-error" role="alert">
+              {favorites.error} <button onClick={favorites.refresh}>重试</button>
+            </p>
           )}
+          {!library.length &&
+            !favorites.items.length &&
+            !storageStatus.loading &&
+            !sharesLoading && (
+              <div className="wt-mount-empty">
+                还没有保存的挂载。点击“添加挂载”，选好机型后开始配置。
+              </div>
+            )}
           {storageStatus.previewError && (
             <p role="alert" className="wt-mount-error">
               {storageStatus.previewError}
@@ -1246,6 +1284,44 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
             </p>
           )}
           <div className="wt-mount-saved">
+            {favorites.items.map((item) => (
+              <LoadoutPlanCard
+                key={"favorite:" + item.id}
+                title={item.plan.name}
+                vehicle={item.vehicle}
+                preview={item.preview}
+                tags={item.tags}
+                meta={
+                  <>
+                    ★ 收藏 · {item.author || "其他玩家"} · {countries[item.plan.country]}
+                  </>
+                }
+              >
+                <button
+                  onClick={async () => {
+                    try {
+                      const latest = await readRemoteLoadout(item.id);
+                      openPlan({
+                        ...latest,
+                        name: loadoutName(latest.name),
+                        id: crypto.randomUUID(),
+                      });
+                    } catch (e) {
+                      setError(e instanceof Error ? e.message : "读取失败");
+                      favorites.refresh();
+                    }
+                  }}
+                >
+                  查看并使用
+                </button>
+                <button
+                  disabled={!!favorites.working}
+                  onClick={() => void favorites.unstar(item.id)}
+                >
+                  取消收藏
+                </button>
+              </LoadoutPlanCard>
+            ))}
             {library.map(({ plan: p, saved: isSaved, recommendations }) => {
               const recommendation = recommendations[0];
               return (
@@ -1264,8 +1340,9 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
                   tags={recommendation?.tags}
                   meta={
                     <>
-                      {countries[p.country]} · {p.preset ? "预设组合" : `${p.mounts.length} 个挂点`}{" "}
-                      · 来源 {p.sourceDate.slice(0, 10)}
+                      自建 · {countries[p.country]} ·{" "}
+                      {p.preset ? "预设组合" : `${p.mounts.length} 个挂点`} · 来源{" "}
+                      {p.sourceDate.slice(0, 10)}
                     </>
                   }
                 >
@@ -1294,7 +1371,12 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
                     </button>
                   ) : (
                     <button disabled={busy || sharesLoading} onClick={() => void exportPlan(p)}>
-                      发布到大厅
+                      {myShares.some(
+                        (x) =>
+                          x.listed && x.sourcePlanId === p.id && x.plan.vehicleId === p.vehicleId,
+                      )
+                        ? "更新发布"
+                        : "发布到大厅"}
                     </button>
                   )}
                   {isSaved && (
@@ -1327,7 +1409,14 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
       )}
       {planComparisonOpen && (
         <LoadoutPlanComparison
-          plans={library.map((item) => item.plan)}
+          plans={[
+            ...library.map((item) => item.plan),
+            ...favorites.items.map((item) => ({
+              ...item.plan,
+              id: "fav:" + item.id,
+              name: loadoutName(item.plan.name),
+            })),
+          ]}
           close={() => setPlanComparisonOpen(false)}
         />
       )}

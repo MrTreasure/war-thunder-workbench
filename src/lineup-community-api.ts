@@ -9,7 +9,6 @@ export type CommunityPost = {
   quality?: import("./hall-quality").HallQuality;
   id: string;
   country: string;
-  code: string;
   battle: BattleType;
   mode: Mode;
   activeAircraft: string;
@@ -25,6 +24,7 @@ export type CommunityPost = {
   down: number;
   vote: number;
   mine: boolean;
+  favorite?: boolean;
 };
 export type CommunityPage = {
   sort?: string;
@@ -36,7 +36,9 @@ export type CommunityPage = {
 };
 export type CommunityDraft = {
   includeComposition?: boolean;
-  code: string;
+  country: string;
+  slots: (string | null)[];
+  lineupId: string;
   battle: BattleType;
   mode: Mode;
   activeAircraft: string;
@@ -74,12 +76,6 @@ export async function communityRequest<T>(
 export const communityMode = (battle: BattleType, mode: Mode) =>
   ({ ground: "陆战", air: "空战", naval: "海战" })[battle] +
   { ab: "街机", rb: "历史", sb: "全真" }[mode];
-export function communityLink(id: string) {
-  const url = new URL(location.href);
-  url.hash = `/lineups/lobby?post=${encodeURIComponent(id)}`;
-  return url.href;
-}
-
 /** Caption text and identity are recorded for private administrator review. */
 export async function approveLineupCaption(
   text: string,

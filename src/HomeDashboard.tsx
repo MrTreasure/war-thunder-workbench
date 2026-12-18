@@ -1,3 +1,4 @@
+import { loadoutName } from "./plan-favorites";
 import { createPortal } from "react-dom";
 import { HomeResearchPlans } from "./HomeResearchPlans";
 import { HomeActivity } from "./HomeActivity";
@@ -101,7 +102,7 @@ function HomeLoadoutSection({ owner }: { owner: string }) {
             {recent.slice(0, HOME_SUMMARY_LIMIT).map((plan) => (
               <li key={plan.id}>
                 <div>
-                  <strong>{plan.name || "未命名挂载"}</strong>
+                  <strong>{loadoutName(plan.name) || "未命名挂载"}</strong>
                   <span>
                     {countryName(plan.country)} · 更新于{" "}
                     {new Date(plan.updatedAt).toLocaleDateString("zh-CN")}

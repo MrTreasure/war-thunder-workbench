@@ -3,7 +3,6 @@ import tagTheme from "../data/game-tag-theme.json";
 import type { CountryPayload, LineupRules, Mode, Vehicle } from "./models";
 import { indexTree } from "./planner";
 import { object } from "./validation";
-export { decodeLineup, encodeLineup, shareCountry } from "./lineup-share-code";
 export type BattleType = "air" | "ground" | "naval";
 export interface Lineup {
   id: string;

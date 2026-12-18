@@ -1,3 +1,4 @@
+import { loadoutName } from "./plan-favorites";
 import { Modal } from "./Modal";
 import { LoadoutPlanCard } from "./LoadoutPlanCard";
 import type { LoadoutPlan } from "./loadouts";
@@ -24,7 +25,7 @@ export default function HomeLoadoutDetails({
       <div className="wt-home-prerequisites-content">
         {error && <p role="alert">{error}</p>}
         <LoadoutPlanCard
-          title={plan.name || "未命名挂载"}
+          title={loadoutName(plan.name) || "未命名挂载"}
           vehicle={vehicle}
           preview={summary?.preview}
           meta={

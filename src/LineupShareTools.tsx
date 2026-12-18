@@ -11,15 +11,9 @@ import { GameSelect } from "./components/GameSelect";
 import { VehicleTile } from "./VehicleTile";
 import { LineupTag } from "./LineupTag";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
-import {
-  communityRequest,
-  communityMode,
-  communityLink,
-  approveLineupCaption,
-} from "./lineup-community-api";
+import { communityRequest, communityMode, approveLineupCaption } from "./lineup-community-api";
 import type { CommunityPost } from "./lineup-community-api";
 import { lineupCardRating, lineupRatings, lineupMatchmakingWindow } from "./lineups";
-import { compactLineupCode, legacyLineupCode } from "./lineup-share-code";
 import type { Lineup, LineupVehicle } from "./lineups";
 import type { Mode } from "./models";
 
@@ -32,7 +26,6 @@ export function LineupShareImage({
   units: Map<string, LineupVehicle>;
   text?: string;
 }) {
-  const code = compactLineupCode(post.code, bootstrap.lineup);
   const lineup: Lineup = {
     id: post.id,
     name: "",
@@ -101,11 +94,6 @@ export function LineupShareImage({
       )}
       <footer className="wt-share-footer">
         <div className="wt-share-attribution">
-          {code && (
-            <span className="wt-share-code">
-              分享码 <code>{code}</code>
-            </span>
-          )}
           <span className="wt-share-owner">
             分享者 <strong>{post.author}</strong>
           </span>
@@ -254,14 +242,12 @@ export function LineupImageDialog({
 }
 export function LineupShareTools({
   lineup,
-  code,
   country,
   units,
   defaultMode,
   onTagsChange,
 }: {
   lineup: Lineup;
-  code: string;
   country: string;
   units: Map<string, LineupVehicle>;
   defaultMode: Mode;
@@ -314,7 +300,6 @@ export function LineupShareTools({
       post || {
         id: `本地-${lineup.id.slice(0, 8)}`,
         country,
-        code,
         battle: lineup.battleType,
         mode,
         activeAircraft: lineup.activeAircraft || "",
@@ -330,13 +315,12 @@ export function LineupShareTools({
         vote: 0,
         mine: true,
       },
-    [post, lineup, country, code, mode, tags, tagTones, rating.step, rating.label, identity],
+    [post, lineup, country, mode, tags, tagTones, rating.step, rating.label, identity],
   );
   const count = lineup.slots.filter(Boolean).length;
   const invalid =
     count < 1 ||
     count > 8 ||
-    !code ||
     (mode !== "sb" && rating.step === null) ||
     (mode === "sb" && lineup.battleType === "naval");
   async function publish() {
@@ -349,7 +333,9 @@ export function LineupShareTools({
     setError("");
     try {
       const value = await communityRequest<CommunityPost>("posts", {
-        code: legacyLineupCode(code, bootstrap.lineup),
+        country,
+        slots: lineup.slots,
+        lineupId: lineup.id,
         battle: lineup.battleType,
         mode,
         activeAircraft: lineup.activeAircraft || "",
@@ -367,14 +353,14 @@ export function LineupShareTools({
   return (
     <section className="wt-share-settings">
       <div className="wt-community-section-title">
-        <h3>分享你的队列方案</h3>
+        <h3>发布队列</h3>
         <Link to="/lineups/lobby">浏览队列大厅 ↗</Link>
       </div>
       <p className="calc-note">
-        大厅自动展示国家、模式和权重，不公开你的私人队列名称。每次发布保留当时的配置。
+        大厅自动展示国家、模式和权重，不公开你的私人队列名称。重新发布会同步更新他人的收藏。
       </p>
       <label className="calc-field">
-        分享模式
+        发布模式
         <GameSelect
           value={mode}
           onValueChange={(value) => {
@@ -445,7 +431,7 @@ export function LineupShareTools({
       )}
       {count > 8 && (
         <p role="alert" className="lineup-feedback is-error">
-          分享最多 8 辆，请另存一个精简方案。个人队列与原分享码保持完整。
+          分享最多 8 辆，请另存一个精简方案。个人队列保持完整。
         </p>
       )}
       <div className="wt-community-actions">
@@ -471,22 +457,6 @@ export function LineupShareTools({
           </Link>
         )}
       </div>
-      {post && (
-        <output className="lineup-feedback">
-          已发布 {post.id} ·{" "}
-          <button
-            className="wt-vehicle-text-action"
-            onClick={() =>
-              void navigator.clipboard
-                .writeText(communityLink(post.id))
-                .then(() => setError("队列链接已复制。"))
-                .catch(() => setError(communityLink(post.id)))
-            }
-          >
-            复制队列链接
-          </button>
-        </output>
-      )}
       {error && <output className="lineup-feedback">{error}</output>}
       {image && <LineupImageDialog post={preview} units={units} close={() => setImage(false)} />}
     </section>

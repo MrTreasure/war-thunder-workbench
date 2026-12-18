@@ -1,3 +1,4 @@
+import { loadoutName } from "./plan-favorites";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
 import { useLoadoutPlans } from "./loadout-storage";
@@ -181,7 +182,7 @@ function PickerContent({
       {data && data.status !== "available" && <p>该机型暂无完整挂载资料。</p>}
       {selected && (
         <section className="wt-training-loadout-selected" aria-label="已选训练挂载">
-          <strong>{selected.plan.name}</strong>
+          <strong>{loadoutName(selected.plan.name)}</strong>
           <p>
             {checkLoadout(selected.snapshot, selected.plan.mounts, selected.plan.preset)
               .weapons.map((weapon) => `${loadoutWeaponName(weapon.name)} × ${weapon.count}`)
@@ -253,7 +254,7 @@ function PickerContent({
               {personal.map((plan) => (
                 <LoadoutPlanCard
                   key={plan.id}
-                  title={plan.name}
+                  title={loadoutName(plan.name)}
                   preview={savedState.summaries[plan.id]?.preview}
                   meta={`资料 ${plan.sourceDate.slice(0, 10)}`}
                 >
