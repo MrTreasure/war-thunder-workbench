@@ -9,7 +9,7 @@ import type { Catalog, Mode, Tree, TreeNode, Vehicle } from "./models";
 
 import { VehicleTile } from "./VehicleTile";
 import { vehicleRelease } from "./vehicle-release";
-import { matchesVehicleFilter } from "./vehicle-labels";
+import { matchesVehicleFilter, rating } from "./vehicle-labels";
 export { modes, rating, rpText } from "./vehicle-labels";
 const at = (left: number, top: number, width?: number, height?: number): CSSProperties => ({
   left,
@@ -22,6 +22,7 @@ const at = (left: number, top: number, width?: number, height?: number): CSSProp
 // Keep the animated folder's CSS footprint and the row/edge layout in agreement.
 export const treeFolderGeometry = {
   toggleHeight: 25,
+  researchTabExtent: 14,
   priceSpace: 26,
   topPadding: 18,
   bottomPadding: 12,
@@ -32,11 +33,17 @@ function nodeHeight(node: TreeNode, expanded: Set<string>) {
   if (!node.group) return 102;
   const { toggleHeight, priceSpace, topPadding, bottomPadding, memberGap } = treeFolderGeometry;
   const cardHeight = cardTheme.geometry.cardHeight;
-  const header = cardHeight + priceSpace + toggleHeight;
+  const regular = node.members[0].side === "research";
+  const header =
+    cardHeight + (regular ? treeFolderGeometry.researchTabExtent : priceSpace + toggleHeight);
   return (
     header +
     (expanded.has(node.id) && count
-      ? topPadding + count * cardHeight + (count - 1) * memberGap + priceSpace + bottomPadding
+      ? topPadding +
+        count * cardHeight +
+        (count - 1) * memberGap +
+        (regular ? 0 : priceSpace) +
+        bottomPadding
       : 0)
   );
 }
@@ -59,7 +66,7 @@ export function treeLayout(tree: Tree, expanded: Set<string>) {
     let y = cursor + 32;
     for (const height of heights) {
       starts.push(y);
-      y += height + 30;
+      y += height + 38;
     }
     for (const side of ["research", "special"] as const)
       for (const node of rank[side]) {
@@ -76,6 +83,14 @@ export function treeLayout(tree: Tree, expanded: Set<string>) {
   });
   return { positions, ranks, width, height: cursor + 10, mainX, mainWidth, specialX, specialWidth };
 }
+function folderRating(node: TreeNode, mode: Mode) {
+  const values = node.members.map((unit) => Number(rating(unit, mode)));
+  if (!values.every(Number.isFinite)) return "—";
+  const min = Math.min(...values),
+    max = Math.max(...values);
+  return min === max ? min.toFixed(1) : min.toFixed(1) + "-" + max.toFixed(1);
+}
+const arrowScale = 1.5;
 export function TreeCanvas({
   tree,
   catalog,
@@ -145,6 +160,8 @@ export function TreeCanvas({
             width: layout.width,
             height: layout.height,
             transform: `scale(${zoom})`,
+            "--wt-wire-width": cardTheme.researchArrows.bodyWidth * arrowScale,
+            "--wt-folder-tab-extent": treeFolderGeometry.researchTabExtent + "px",
             "--wt-folder-toggle-height": `${treeFolderGeometry.toggleHeight}px`,
             "--wt-folder-price-space": `${treeFolderGeometry.priceSpace}px`,
             "--wt-folder-top-padding": `${treeFolderGeometry.topPadding}px`,
@@ -188,6 +205,12 @@ export function TreeCanvas({
         ))}
         <svg className="edges" width={layout.width} height={layout.height} aria-hidden="true">
           <defs>
+            <filter id="wt-tree-locked-tint" colorInterpolationFilters="sRGB">
+              <feColorMatrix
+                type="matrix"
+                values="1 0 0 0 0  0 0.243137 0 0 0  0 0 0.247059 0 0  0 0 0 0.466667 0"
+              />
+            </filter>
             {["arrow", "arrow-active", "arrow-locked"].map((id) => (
               <marker
                 key={id}
@@ -195,8 +218,8 @@ export function TreeCanvas({
                 viewBox={cardTheme.researchArrows.viewBox}
                 refX="9.5"
                 refY="9.5"
-                markerWidth="19"
-                markerHeight="19"
+                markerWidth={19 * arrowScale}
+                markerHeight={19 * arrowScale}
                 markerUnits="userSpaceOnUse"
                 orient="0"
               >
@@ -212,7 +235,7 @@ export function TreeCanvas({
             const d = treeEdgePath(
               {
                 ...from,
-                height: nodeMap.get(edge.from)?.group ? from.height : cardTheme.geometry.cardHeight,
+                height: folder ? from.height : cardTheme.geometry.cardHeight,
               },
               to,
               cardTheme.geometry.cardWidth,
@@ -236,6 +259,8 @@ export function TreeCanvas({
         {nodes.map((node) => {
           const p = layout.positions.get(node.id)!;
           const side = node.members[0].side;
+          const regularFolder = node.group && side === "research";
+          const collapsed = regularFolder && !expanded.has(node.id);
           const muted = Boolean(
             (query &&
               !node.members.some((unit) =>
@@ -252,12 +277,15 @@ export function TreeCanvas({
               }}
               className={`node ${side === "special" ? "is-special" : ""} ${node.members.some((unit) => unit.premium) ? "is-premium" : ""} ${node.group ? "is-group" : ""} ${expanded.has(node.id) ? "is-open" : ""} ${muted ? "is-muted" : ""} ${route.has(node.id) ? "is-route" : ""} ${node.members.some((unit) => unit.id === selected) ? "is-selected" : ""}`}
               key={node.id}
+              data-research-folder={regularFolder || undefined}
               style={at(p.x, p.y)}
               hidden={side === "special" && !node.members.some(visible)}
             >
               <VehicleTile
                 showResearchProgress
                 unit={node.members[0]}
+                folderName={collapsed ? node.name : undefined}
+                modeRating={collapsed ? folderRating(node, mode) : undefined}
                 newVehicle={node.members.some((unit) => vehicleRelease(unit).isNew)}
                 shopCard
                 folder={node.group && !expanded.has(node.id) ? node.members : undefined}
@@ -271,13 +299,20 @@ export function TreeCanvas({
                 <>
                   <button
                     className="folder-toggle"
+                    aria-label={`${expanded.has(node.id) ? "收起" : "展开"}${node.name} · ${node.members.length} 辆`}
                     aria-expanded={expanded.has(node.id)}
                     onClick={() => toggle(node.id)}
                   >
-                    <span>
-                      {node.variant ? "联动系统" : "折叠组"} · {node.members.length} 辆
-                    </span>
-                    <Chevron />
+                    {regularFolder ? (
+                      <span className="wt-folder-grip" aria-hidden="true" />
+                    ) : (
+                      <>
+                        <span>
+                          {node.variant ? "联动系统" : "折叠组"} · {node.members.length} 辆
+                        </span>
+                        <Chevron />
+                      </>
+                    )}
                   </button>
                   <TreeFolder open={expanded.has(node.id)}>
                     <div className="folder-members">

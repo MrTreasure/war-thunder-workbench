@@ -58,6 +58,7 @@ export function VehicleTile({
   owned: ownedOverride,
   shopCard,
   folder,
+  folderName,
   researchLocked,
   disabled = false,
   className = "",
@@ -83,6 +84,7 @@ export function VehicleTile({
   href?: string;
   owned?: boolean;
   shopCard?: boolean;
+  folderName?: string;
   folder?: readonly VehicleTileUnit[];
   researchLocked?: "rank" | "prerequisite";
   disabled?: boolean;
@@ -187,7 +189,7 @@ export function VehicleTile({
   const tournament = !market && acquisition?.kind === "tournament";
   const acquisitionLabel = tournament ? "赛事" : acquisition?.label || (premium ? "高级" : "特殊");
   const availability = !market && unit.kind !== "pack" ? acquisition?.availabilityLabel : undefined;
-  const name = vehicleDisplayName(unit.name);
+  const name = vehicleDisplayName(folderName || unit.name);
   const price = unit.packPrice;
   const quotedCents =
     packQuote && Number.isSafeInteger(packQuote.amountCents) && (packQuote.amountCents ?? 0) > 0
@@ -252,6 +254,7 @@ export function VehicleTile({
       href={onSelect ? undefined : href}
       target={!onSelect && href ? "_blank" : undefined}
       rel={!onSelect && href ? "noreferrer" : undefined}
+      data-tree-card={shopCard || undefined}
       data-kind={unit.kind || "unknown"}
       data-country={country || undefined}
       data-flag={countryFlag?.id}
@@ -309,7 +312,14 @@ export function VehicleTile({
       )}
       {elite && <span className="wt-game-owned" title="精英" aria-label="精英" />}
       {previewSpade && <span className="wt-game-owned" aria-hidden="true" />}
-      <VehicleThumbnail unit={mediaUnit} />
+      {folderName && folder?.[1] ? (
+        <span className="wt-folder-pair" aria-hidden="true">
+          <VehicleThumbnail unit={mediaUnit} />
+          <VehicleThumbnail unit={folder[1]} />
+        </span>
+      ) : (
+        <VehicleThumbnail unit={mediaUnit} />
+      )}
       <span className={`unit-name ${name.length > 17 ? "is-long" : ""}`} title={name}>
         {name}
       </span>
@@ -386,6 +396,7 @@ export function VehicleTile({
         {(roleIcon || role !== "other") && (
           <span
             className={`wt-game-role ${roleIcon ? "is-symbol" : role}`}
+            data-role={role}
             style={
               roleIcon
                 ? { maskImage: `url("${roleIcon}")`, WebkitMaskImage: `url("${roleIcon}")` }

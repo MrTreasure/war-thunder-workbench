@@ -6,9 +6,9 @@ export function treeEdgePath(
   folderOpen: boolean,
 ): string {
   const x1 = from.x + cardWidth / 2,
-    y1 = from.y + from.height + 2,
+    y1 = from.y + from.height + 8,
     x2 = to.x + cardWidth / 2,
-    y2 = to.y - 14;
+    y2 = to.y - 19;
   // A cross-column branch has one horizontal bar, not two offset bars joined
   // by a short vertical step. Keep six vertices for folder interpolation.
   const branchY = Math.min(from.rowBottom + 12, y2 - 9);
