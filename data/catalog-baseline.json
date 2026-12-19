@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "commit": "1f47a2d70a4ec46a6a3d4fd6d6828e426df9a1a7",
+  "commit": "73f3fb080b927c5b6bc7cf32cda9a055144a21db",
   "manifestBytes": 11120,
-  "manifestSha256": "0b9e2959f7ec9873a64f9329dd4ccf659794ec2ef10c02386481ce87c235d5e4",
+  "manifestSha256": "fb42d4e27c6312c5c0462df24e0d9958b53911d6c2d5c966fa6659a336ac5057",
   "manifest": {
     "schemaVersion": 4,
     "layout": 2,
@@ -86,11 +86,11 @@
       "ussr": {
         "key": "country-ussr",
         "format": "csv-js-v1",
-        "file": "country-ussr.c8a760993837abf8.js",
-        "sha256": "f21c9d279c8b298188cce763df0542f28042ddc5ecce9e6e8593812e1be3bc3f",
-        "bytes": 3737774,
-        "transportSha256": "c8a760993837abf891074ad690becb088a73d01a80431aab3b3e1e51873a299b",
-        "transportBytes": 3805584,
+        "file": "country-ussr.1e60b2bed040f057.js",
+        "sha256": "1bcf7f317e90d37a52bc1b2bfeecfe868501c0a16cf7ef6fef5058726eabcec9",
+        "bytes": 3737793,
+        "transportSha256": "1e60b2bed040f05758db76051a68418d367fe5019d73146c70257ba62e549325",
+        "transportBytes": 3805603,
         "checkedAt": "2026-10-20T09:15:28.530Z",
         "datamine": {
           "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
