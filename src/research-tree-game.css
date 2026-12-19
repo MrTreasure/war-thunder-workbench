@@ -398,6 +398,13 @@
   border-radius: 0;
   background: #101b23ad;
 }
+.canvas .node[data-research-folder] .folder-members {
+  background: transparent;
+}
+.canvas .node[data-research-folder] .folder-member:first-child > .folder-link {
+  top: calc(2px - var(--wt-folder-top-padding));
+  height: calc(var(--wt-folder-top-padding) - 7px);
+}
 .canvas .folder-members:has(> .folder-member:last-child > .wt-game-card > .wt-game-pack-price) {
   padding-bottom: calc(var(--wt-folder-price-space) + var(--wt-folder-bottom-padding));
 }
