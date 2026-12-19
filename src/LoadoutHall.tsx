@@ -10,16 +10,18 @@ import { LoadoutPlanCard } from "./LoadoutPlanCard";
 import { GameSelect } from "./components/GameSelect";
 import { LoadoutVoteButtons } from "./LoadoutVoteButtons";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
-export function LoadoutHall({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
+type HallProps = { onUse: (plan: LoadoutPlan) => void; myShares: LoadoutShare[] };
+export function LoadoutHall({ onUse, myShares }: HallProps) {
   const account = useWorkbenchAccount();
   return (
     <LoadoutHallView
       key={`${account.session?.user?.id || "guest"}:${account.identityVersion}`}
+      myShares={myShares}
       onUse={onUse}
     />
   );
 }
-function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
+function LoadoutHallView({ onUse, myShares }: HallProps) {
   const [items, setItems] = useState<LoadoutShare[]>([]),
     [country, setCountry] = useState(""),
     [sort, setSort] = useState(""),
@@ -69,7 +71,8 @@ function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
     <section className="wt-mount-hall">
       <div className="wt-mount-section-heading">
         <h3>挂载大厅</h3>
-        <GameSelect countryFlags
+        <GameSelect
+          countryFlags
           aria-label="国家筛选"
           value={country}
           renderOption={nation}
@@ -125,6 +128,11 @@ function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
           <LoadoutPlanCard
             key={item.id}
             title={item.plan.name}
+            favoriteCount={
+              item.mine
+                ? myShares.find((s) => s.listed && s.id === item.id)?.favoriteCount
+                : undefined
+            }
             vehicle={item.vehicle}
             preview={item.preview}
             tags={item.tags}

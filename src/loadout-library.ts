@@ -14,25 +14,22 @@ export const loadoutConfigurationKey = (plan: LoadoutPlan) =>
   ]);
 
 export function loadoutLibrary(saved: LoadoutPlan[], shares: LoadoutShare[]) {
-  const published = new Map<string, LoadoutShare[]>();
+  // Keep private copies distinct even if their equipment is identical. Old posts
+  // without a source ID can only be linked to a unique matching configuration.
+  const rows = saved.map((plan) => ({ plan, saved: true, recommendations: [] as LoadoutShare[] }));
+  const bySource = new Map(rows.map((row) => [row.plan.id, row]));
+  const byConfig = new Map<string, (typeof rows)[number] | null>();
+  for (const row of rows) {
+    const key = loadoutConfigurationKey(row.plan);
+    byConfig.set(key, byConfig.has(key) ? null : row);
+  }
   for (const share of shares) {
     if (!share.listed) continue;
     const key = loadoutConfigurationKey(share.plan);
-    published.set(key, [...(published.get(key) || []), share]);
+    const row = share.sourcePlanId ? bySource.get(share.sourcePlanId) : byConfig.get(key);
+    if (row && !row.recommendations.length && loadoutConfigurationKey(row.plan) === key)
+      row.recommendations.push(share);
+    else rows.push({ plan: share.plan, saved: false, recommendations: [share] });
   }
-  const represented = new Set(saved.map(loadoutConfigurationKey));
-  return [
-    ...saved.map((plan) => ({
-      plan,
-      saved: true,
-      recommendations: published.get(loadoutConfigurationKey(plan)) || [],
-    })),
-    ...[...published]
-      .filter(([key]) => !represented.has(key))
-      .map(([, recommendations]) => ({
-        plan: recommendations[0].plan,
-        saved: false,
-        recommendations,
-      })),
-  ];
+  return rows;
 }

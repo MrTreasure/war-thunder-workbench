@@ -1,3 +1,4 @@
+import { FavoriteCount } from "./components/FavoriteCount";
 import { useAppUpdateGuard } from "./app-update-react";
 import { createPortal } from "react-dom";
 import { useLineupCounts } from "./use-lineup-counts";
@@ -38,7 +39,7 @@ import {
   validLineups,
 } from "./lineups";
 import type { BattleType, Lineup } from "./lineups";
-const readFavorites = (signal: AbortSignal) => lineupFavorites(communityRequest, signal);
+
 const removeFavorite = (id: string) =>
   communityRequest("posts/" + id + "/favorite", { favorite: false });
 const battleNames: Record<BattleType, string> = { air: "空战", ground: "陆战", naval: "海战" };
@@ -66,8 +67,14 @@ export function Lineups({
   retry: () => void;
 }) {
   const account = useWorkbenchAccount();
+  const readFavorites = useMemo(
+    () => (signal: AbortSignal) => lineupFavorites(communityRequest, signal, country),
+    [country],
+  );
   const favorites = useReferences(
-    account.session?.user?.id ? `${account.session.user.id}:${account.identityVersion}` : "",
+    account.session?.user?.id
+      ? `${account.session.user.id}:${account.identityVersion}:${country}`
+      : "",
     readFavorites,
     removeFavorite,
   );
@@ -78,9 +85,7 @@ export function Lineups({
         <img src={catalog.flags[id]} alt="" width={24} height={18} />
         <span>{catalog.countries[id]}</span>
         <small title="已保存队列数">
-          {counts[id] == null
-            ? "—"
-            : counts[id] + favorites.items.filter((item) => item.country === id).length}
+          {counts[id] == null ? "—" : counts[id] + (favorites.countryCounts?.[id] ?? 0)}
         </small>
       </span>
     ) : (
@@ -133,10 +138,7 @@ export function Lineups({
               {Object.entries(catalog.countries).map(([id, name]) => (
                 <option key={id} value={id}>
                   {name} ·{" "}
-                  {counts[id] == null
-                    ? "—"
-                    : counts[id] +
-                      favorites.items.filter((item) => item.country === id).length}{" "}
+                  {counts[id] == null ? "—" : counts[id] + (favorites.countryCounts?.[id] ?? 0)}{" "}
                   个队列
                 </option>
               ))}
@@ -424,6 +426,7 @@ function CountryLineups({
           <div className="lineup-share">
             <LineupShareTools
               key={selected.id}
+              onPublished={favorites.refresh}
               onTagsChange={(shareTags) =>
                 save(saved.map((row) => (row.id === selected.id ? { ...row, shareTags } : row)))
               }
@@ -568,6 +571,9 @@ function CountryLineups({
                         <p className="calc-note">
                           {battleNames[row.battleType]} · {row.slots.filter(Boolean).length} /{" "}
                           {rules.maxSlots} 辆
+                          {!favorite && (
+                            <FavoriteCount count={favorites.publishedFavorites?.[row.id]} />
+                          )}
                         </p>
                         <LineupSummaryRatings lineup={row} units={units} rules={rules} />
                       </div>

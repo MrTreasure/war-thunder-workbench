@@ -1,0 +1,16 @@
+.wt-favorite-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  white-space: nowrap;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--wt-body);
+}
+.wt-favorite-count > span {
+  color: var(--wt-gold);
+}
+.lineup-card-info .wt-favorite-count {
+  margin-inline-start: 10px;
+}

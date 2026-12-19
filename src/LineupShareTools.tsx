@@ -246,11 +246,13 @@ export function LineupShareTools({
   units,
   defaultMode,
   onTagsChange,
+  onPublished,
 }: {
   lineup: Lineup;
   country: string;
   units: Map<string, LineupVehicle>;
   defaultMode: Mode;
+  onPublished: () => void;
   onTagsChange: (tags: TagChoice[]) => boolean;
 }) {
   const account = useWorkbenchAccount();
@@ -344,6 +346,7 @@ export function LineupShareTools({
         tagTones,
       });
       setPost(value);
+      onPublished();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "发布失败，请重试。");
     } finally {

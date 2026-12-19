@@ -29,6 +29,7 @@ export type LoadoutShare = {
   mine?: boolean;
   author?: string;
   favorite?: boolean;
+  favoriteCount?: number;
   sourcePlanId?: string;
 };
 export type LoadoutVehicle = VehicleTileUnit & { country: string };
@@ -50,7 +51,7 @@ export async function favoriteLoadouts(signal: AbortSignal) {
     result.items.some((x) => x.favorite !== true || !validLoadoutPlan(x.plan))
   )
     throw Error("收藏的挂载暂时不可用。");
-  return result.items;
+  return result;
 }
 export function setLoadoutFavorite(id: string, favorite: boolean) {
   return loadoutRequest<{ favorite: boolean }>(`shares/${id}/favorite`, { favorite });
