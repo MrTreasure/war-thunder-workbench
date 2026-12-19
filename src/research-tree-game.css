@@ -424,15 +424,17 @@
   outline-offset: 3px;
 }
 @media (hover: hover) {
-  .vehicle-card.wt-game-card:hover {
+  .vehicle-card.wt-game-card:where(:not([data-tree-card])):hover {
     border-color: #99b9be;
     box-shadow: 0 0 0 1px #91b2b72b;
     filter: brightness(1.12);
   }
-  .vehicle-card.wt-game-card.is-special:not(.is-owned):not(.is-researched):hover {
+  .vehicle-card.wt-game-card:where(:not([data-tree-card])).is-special:not(.is-owned):not(
+      .is-researched
+    ):hover {
     border-color: var(--wt-game-special-top);
   }
-  .vehicle-card.wt-game-card.is-premium:hover {
+  .vehicle-card.wt-game-card:where(:not([data-tree-card])).is-premium:hover {
     border-color: #c1994c;
   }
 }
@@ -489,7 +491,7 @@
 .canvas .folder-toggle[aria-expanded="true"] .wt-chevron {
   transform: rotate(180deg);
 }
-.vehicle-card.wt-game-card.is-squadron:hover {
+.vehicle-card.wt-game-card:where(:not([data-tree-card])).is-squadron:hover {
   border-color: #68825c;
 }
 .vehicle-card.wt-game-card.is-squadron:focus-visible {
@@ -549,7 +551,7 @@
   outline-color: var(--wt-market-highlight, #d1c2db);
 }
 @media (hover: hover) {
-  .vehicle-card.wt-game-card.is-market:hover {
+  .vehicle-card.wt-game-card:where(:not([data-tree-card])).is-market:hover {
     border-color: #9c7bad;
   }
 }
@@ -565,7 +567,7 @@
   box-shadow: 0 1px 1px #050b103d;
 }
 @media (hover: hover) {
-  .vehicle-card.wt-game-card.is-tournament:not(.is-market):hover {
+  .vehicle-card.wt-game-card:where(:not([data-tree-card])).is-tournament:not(.is-market):hover {
     border-color: #bda060;
   }
 }
@@ -626,9 +628,9 @@
     .is-market,
     .is-squadron
   ) {
-  background-color: #34434dde;
-  border-color: #415660;
-  border-top-color: #5b7c84;
+  background-color: #2e3e49ee;
+  border-color: #3b505a;
+  border-top-color: #546f79;
 }
 .canvas .wt-game-card[data-tree-card] > .unit-name {
   font-size: 19px;
@@ -663,7 +665,9 @@
 .canvas .wt-game-role[data-role="aa"] {
   color: #efc4ff;
 }
-.canvas .wt-folder-pair {
+.canvas .wt-game-card > .wt-folder-pair {
+  display: block;
+  z-index: 1;
   position: absolute;
   inset: 0 auto 0 0;
   width: 96px;
@@ -706,6 +710,7 @@
   border-color: currentColor;
 }
 .canvas .folder-toggle .wt-folder-grip {
+  color: inherit;
   width: 19px;
   height: 2px;
   background: currentColor;
@@ -731,4 +736,54 @@
   border-top-style: solid;
   border-top-width: 9px;
   clip-path: polygon(0 0, 84% 0, 100% 100%, 87% 100%, 74% 34%, 0 34%);
+}
+
+/* Keep the plate and thumbnail unchanged on hover. The highlight sits behind the folder grip. */
+.canvas .wt-game-card > .wt-tree-highlight {
+  position: absolute;
+  inset: auto -1px -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #fff 26% 74%, transparent);
+  opacity: 0;
+  z-index: 4;
+}
+.canvas .wt-game-card > .wt-tree-owned-tab {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 8px;
+  width: 34px;
+  height: 15px;
+  pointer-events: none;
+  border: 1px solid #435861;
+  border-top: 0;
+  background: #202e37bf;
+}
+.canvas .wt-tree-owned-tab::before {
+  content: "";
+  position: absolute;
+  inset: 1px 6px;
+  mask: var(--wt-tree-owned-tab-icon) center/contain no-repeat;
+  background: #587078;
+}
+@media (hover: hover) {
+  .canvas .wt-game-card[data-tree-card]:hover > .wt-tree-highlight {
+    opacity: 1;
+  }
+}
+.canvas .wt-game-card[data-tree-card] > .wt-game-card-bottom.has-research-progress {
+  left: 10px;
+  bottom: 10px;
+}
+.canvas .wt-game-card[data-tree-card] .wt-game-card-cost:has(progress) {
+  padding: 0;
+  z-index: 1;
+}
+.canvas .wt-game-card[data-tree-card] .wt-game-research-progress {
+  height: 6px;
+  bottom: -6px;
+  background: var(--wt-research-track);
+}
+.canvas .wt-game-card[data-tree-card] .wt-game-card-cost[data-research-active="true"] {
+  color: #ffaf36;
 }

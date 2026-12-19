@@ -479,7 +479,7 @@ kbd {
     background 0.12s;
   color: var(--wt-ink);
 }
-.vehicle-card:hover {
+.vehicle-card:where(:not([data-tree-card])):hover {
   border-color: var(--wt-accent);
   background: var(--wt-raised);
 }
@@ -532,7 +532,7 @@ kbd {
 .node.is-premium .unit-badge {
   color: var(--wt-gold);
 }
-.node.is-special .vehicle-card:hover {
+.node.is-special .vehicle-card:where(:not([data-tree-card])):hover {
   border-color: var(--wt-gold);
   background: var(--wt-panel);
 }
