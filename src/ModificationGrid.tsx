@@ -101,14 +101,14 @@ export function ModificationGrid({
           </span>
         )}
         {status === "researching" && spent != null && (
-          <span className="wt-part-spent">
-            {format(spent)} / {item.rp == null ? "—" : format(item.rp)} RP
+          <span className="wt-part-remaining">
+            {item.rp == null ? "待核对" : `${format(item.rp - spent)} RP`}
             {item.rp != null && item.rp > 0 && (
               <progress aria-label={item.name + "研发进度"} value={spent} max={item.rp} />
             )}
           </span>
         )}
-        {!readOnly && !allUnlockedByDefault && (
+        {!readOnly && !allUnlockedByDefault && status !== "researching" && (
           <strong title={item.rp === null ? undefined : `${format(item.rp)} 研发点`}>
             {item.rp === null ? (
               "官方未提供"
