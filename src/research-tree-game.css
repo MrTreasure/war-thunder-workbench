@@ -635,12 +635,30 @@
     .is-market,
     .is-squadron
   ) {
-  background-color: #2d3c46f2;
+  background-color: var(--wt-tree-plate, #2d3c46f2);
   background-image: radial-gradient(#ffffff05 0.5px, transparent 1px);
   background-size: 3px 3px;
   border-color: #394b52;
   border-top-color: #516d75;
   box-shadow: 0 3px 0 #0a111750;
+}
+.canvas .wt-game-card[data-tree-card].is-owned {
+  --wt-tree-plate: #2d3c46d1;
+}
+.canvas .wt-game-card[data-tree-card].is-owned.is-premium:not(.is-market, .is-tournament) {
+  background-color: #2d250f9e;
+}
+.canvas .wt-game-card[data-tree-card].is-owned.is-squadron {
+  background-color: #263a1c9e;
+}
+.canvas .wt-game-card[data-tree-card].is-owned > .wt-game-owned {
+  background: #496578;
+}
+.canvas .wt-game-card[data-tree-card].is-owned.is-premium > .wt-game-owned {
+  background: #76512c;
+}
+.canvas .wt-game-card[data-tree-card].is-owned.is-squadron > .wt-game-owned {
+  background: #657d4d;
 }
 .canvas .wt-game-card[data-tree-card] > .unit-name {
   font-size: 19px;
