@@ -326,7 +326,6 @@ export function VehicleTile({
         />
       )}
       {shopCard && <span className="wt-tree-highlight" aria-hidden="true" />}
-      {shopCard && owned && research && <span className="wt-tree-owned-tab" aria-hidden="true" />}
       {elite && (
         <span className="wt-game-owned" title={shopCard ? undefined : "精英"} aria-label="精英" />
       )}

@@ -1,4 +1,3 @@
-import uiAssets from "../data/workbench-ui-assets.json";
 import { TreeFolder } from "./TreeFolder";
 import { Chevron } from "./components/Chevron";
 import { treeEdgePath } from "./tree-edge-path";
@@ -172,7 +171,6 @@ export function TreeCanvas({
             "--wt-folder-pack-border": cardTheme.premium.border,
             "--wt-folder-pack-owned-background": cardTheme.premium.ownedBackground,
             "--wt-folder-pack-owned-border": cardTheme.premium.ownedBorder,
-            "--wt-tree-owned-tab-icon": `url("${uiAssets.icons.slotCrew.url}")`,
             "--wt-game-owned-icon": `url("${cardTheme.icons.owned}")`,
           } as CSSProperties
         }

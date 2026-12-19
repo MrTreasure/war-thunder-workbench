@@ -73,22 +73,6 @@
       "checkedAt": "2026-10-26T16:08:00.296584+00:00",
       "source": "Original War Thunder GUI asset, verified from public Wiki vehicle HTML",
       "sourcePage": "https://wiki.warthunder.com/unit/mig-21_bis"
-    },
-    "slotCrew": {
-      "url": "https://static.encyclopedia.warthunder.com/gui_skin/slot_crew.svg",
-      "bytes": 1159,
-      "sha256": "5e640cbe4b02352d151943a0c30a778936733cbbc4661f48bd820640e8a7f420",
-      "checkedAt": "2026-12-19T03:19:47.025721+00:00",
-      "source": "War Thunder official encyclopedia CDN",
-      "styleSource": {
-        "url": "https://github.com/gszabi99/War-Thunder-Datamine/blob/ab74f21f7bf35430ec72f567fabc83c4575e9471/gui.vromfs.bin_u/gui/csselems/unitcard.css",
-        "version": "2.63.0.24",
-        "path": "gui.vromfs.bin_u/gui/csselems/unitcard.css",
-        "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
-        "bytes": 53097,
-        "sha256": "8b71884b283d7d59e7513f7f940325d9cde1496581cd31c8784c1fad3c7fbc1e",
-        "readAt": "2026-12-19T03:19:47.025721+00:00"
-      }
     }
   }
 }

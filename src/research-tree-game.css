@@ -741,39 +741,24 @@
   clip-path: polygon(0 0, 84% 0, 100% 100%, 87% 100%, 74% 34%, 0 34%);
 }
 
-/* Keep the plate and thumbnail unchanged on hover. The highlight sits behind the folder grip. */
+/* Bright centre fades along the lower edge, leaving the plate and artwork unchanged. */
 .canvas .wt-game-card > .wt-tree-highlight {
   position: absolute;
   inset: auto -1px -1px;
-  height: 2px;
+  height: 27px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, #fff 26% 74%, transparent);
+  background:
+    linear-gradient(90deg, transparent, #fff 28% 72%, transparent) bottom / 100% 1.5px no-repeat,
+    radial-gradient(ellipse 50% 100% at 50% 100%, #fff3 0%, #ffffff1a 50%, transparent 100%);
   opacity: 0;
   z-index: 4;
 }
-.canvas .wt-game-card > .wt-tree-owned-tab {
-  position: absolute;
-  top: calc(100% + 1px);
-  left: 8px;
-  width: 35px;
-  height: 15px;
-  overflow: hidden;
-  pointer-events: none;
-  border: 1.5px solid #35454c;
-  border-top: 0;
-  background: #202931ed;
-}
-.canvas .wt-tree-owned-tab::before {
+.canvas .wt-game-card > .wt-tree-highlight::after {
   content: "";
   position: absolute;
-  /* In the compact shop tab only the base of the slot icon is visible. */
-  left: 50%;
-  bottom: 6px;
-  width: 17px;
-  height: 17px;
-  transform: translateX(-50%);
-  mask: var(--wt-tree-owned-tab-icon) center/contain no-repeat;
-  background: #48565c;
+  inset: 100% 0 auto;
+  height: 2px;
+  background: radial-gradient(ellipse 50% 100% at 50% 0%, #ffffff40, transparent);
 }
 @media (hover: hover) {
   .canvas .wt-game-card[data-tree-card]:hover > .wt-tree-highlight {
