@@ -628,9 +628,12 @@
     .is-market,
     .is-squadron
   ) {
-  background-color: #2e3e49ee;
-  border-color: #3b505a;
-  border-top-color: #546f79;
+  background-color: #2d3c46f2;
+  background-image: radial-gradient(#ffffff05 0.5px, transparent 1px);
+  background-size: 3px 3px;
+  border-color: #394b52;
+  border-top-color: #516d75;
+  box-shadow: 0 3px 0 #0a111750;
 }
 .canvas .wt-game-card[data-tree-card] > .unit-name {
   font-size: 19px;
@@ -752,19 +755,25 @@
   position: absolute;
   top: calc(100% + 1px);
   left: 8px;
-  width: 34px;
+  width: 35px;
   height: 15px;
+  overflow: hidden;
   pointer-events: none;
-  border: 1px solid #435861;
+  border: 1.5px solid #35454c;
   border-top: 0;
-  background: #202e37bf;
+  background: #202931ed;
 }
 .canvas .wt-tree-owned-tab::before {
   content: "";
   position: absolute;
-  inset: 1px 6px;
+  /* In the compact shop tab only the base of the slot icon is visible. */
+  left: 50%;
+  bottom: 6px;
+  width: 17px;
+  height: 17px;
+  transform: translateX(-50%);
   mask: var(--wt-tree-owned-tab-icon) center/contain no-repeat;
-  background: #587078;
+  background: #48565c;
 }
 @media (hover: hover) {
   .canvas .wt-game-card[data-tree-card]:hover > .wt-tree-highlight {
@@ -786,4 +795,65 @@
 }
 .canvas .wt-game-card[data-tree-card] .wt-game-card-cost[data-research-active="true"] {
   color: #ffaf36;
+}
+
+/* Shop typography uses the same condensed face but a wider name and BR than compact lists. */
+.canvas .wt-game-card[data-tree-card].is-owned > .unit-name {
+  max-width: 172px;
+  top: 10px;
+  right: 8px;
+  letter-spacing: 0.15px;
+  transform: scaleX(1.15);
+  transform-origin: right center;
+  text-shadow: 0 1px 1px #090d104d;
+}
+.canvas .wt-game-card[data-tree-card].is-owned > .unit-name.is-long {
+  max-width: 194px;
+  transform: none;
+}
+.canvas .wt-game-card[data-tree-card].is-owned > .wt-game-card-bottom:not(.has-research-progress) {
+  bottom: 9px;
+  right: 8px;
+  gap: 5px;
+  text-shadow: 0 1px 1px #090d104d;
+}
+.canvas .wt-game-card[data-tree-card].is-owned .wt-game-card-br {
+  transform: scaleX(1.14);
+  transform-origin: right center;
+  margin-left: 4px;
+}
+.canvas .wt-game-card[data-tree-card].is-owned .unit-art {
+  filter: brightness(1.18) contrast(1.06) drop-shadow(1px 2px 1px #080c1099);
+}
+.canvas .wt-game-card[data-tree-card].is-owned > .unit-art {
+  bottom: 2px;
+  left: 1px;
+  height: 70px;
+}
+.canvas .wt-game-role:is(.medium, .heavy) {
+  width: 15px;
+  height: 11px;
+}
+.canvas .wt-game-role.medium::before {
+  inset: 3px 0 2px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 75% 100%, 75% 62%, 25% 62%, 25% 100%, 0 100%);
+}
+.canvas .wt-game-role.heavy::before {
+  inset: 0;
+  clip-path: polygon(
+    0 38%,
+    26% 38%,
+    26% 10%,
+    36% 0,
+    64% 0,
+    74% 10%,
+    74% 38%,
+    100% 38%,
+    100% 100%,
+    75% 100%,
+    75% 76%,
+    25% 76%,
+    25% 100%,
+    0 100%
+  );
 }
