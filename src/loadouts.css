@@ -1,6 +1,9 @@
 /* finesse · product · existing War Thunder shell · dense game loadout workspace */
 .wt-mount-page {
-  max-width: 1560px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 3840px;
   margin-inline: auto;
   padding: 0 24px 32px;
   color: var(--wt-ink);
@@ -666,3 +669,23 @@ nav.wt-mount-tabs { overflow-x: auto; }
 .wt-loadout-br dd { font-variant-numeric: tabular-nums; }
 .wt-loadout-br dd small { display: inline-block; margin-left: 10px; color: var(--wt-muted); font-size: 11px; font-weight: 400; }
 .wt-loadout-br p { color: var(--wt-muted); font-size: 12px; line-height: 1.7; margin: 10px 0 0; }
+
+/* Match the lineup library and keep the editor within reach on ultra-wide screens. */
+.wt-mount-page:has(.wt-mount-editor-toolbar) { max-width: 1920px; }
+@media (min-width: 801px) {
+  .wt-mount-page .wt-mount-summary-strip { flex-wrap: wrap; overflow: visible; }
+  .wt-mount-page .wt-mount-preview-slots {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 94px), 1fr));
+  }
+  .wt-mount-page .wt-mount-preview-slots > li { width: auto; min-width: 0; max-width: none; }
+  .wt-mount-page .wt-mount-preview-slots .wt-mount-preview-weapon {
+    height: 100%;
+    grid-template-rows: auto 28px 1fr;
+    align-items: start;
+    padding-inline: 5px;
+  }
+  .wt-mount-page .wt-mount-preview-top { gap: 3px; flex-wrap: wrap; }
+}

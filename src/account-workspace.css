@@ -93,8 +93,6 @@
 .wt-owned-fallback { display: none; }
 .wt-owned-marker[data-unavailable] .wt-owned-slot { display: none; }
 .wt-owned-marker[data-unavailable] .wt-owned-fallback { display: block; font: 70px/1 serif; text-align: center; }
-.vehicle-card > img, .vehicle-card > span:not(.wt-owned-marker) { position: relative; z-index: 1; }
-.vehicle-card > img { position: absolute; }
 .wt-owned-caption { color: #d9bd7a; font-size: 13px; }
 
 .calculator.wt-account-dialog {

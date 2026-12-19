@@ -41,7 +41,7 @@ export function TrainingAircraft({ mode }: { mode: "cas" | "air" }) {
           <GameSelect
             value={country}
             onValueChange={setCountry}
-            renderOption={(option) => countryOption(option.value)}
+            renderOption={countryOption}
             renderValue={countryOption}
           >
             <option value="">{t("全部国家")}</option>

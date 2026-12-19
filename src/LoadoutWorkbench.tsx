@@ -1181,6 +1181,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
       )}
       {tab === "hall" && (
         <LoadoutHall
+          myShares={myShares}
           onUse={(value) =>
             openPlan({ ...value, name: loadoutName(value.name), id: crypto.randomUUID() })
           }
@@ -1266,7 +1267,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
               const recommendation = recommendations[0];
               return (
                 <LoadoutPlanCard
-                  key={isSaved ? p.id : `recommended:${p.id}`}
+                  key={isSaved ? p.id : `recommended:${recommendation.id}`}
                   title={p.name}
                   vehicle={
                     storageStatus.summaries[p.id]?.vehicle ||
@@ -1277,6 +1278,7 @@ function LoadoutPage({ owner, embedded }: { owner: string; embedded?: EmbeddedLo
                   }
                   preview={storageStatus.summaries[p.id]?.preview || recommendation?.preview}
                   recommended={!!recommendation}
+                  favoriteCount={recommendation?.favoriteCount}
                   tags={recommendation?.tags}
                   meta={
                     <>

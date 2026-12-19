@@ -291,14 +291,21 @@ function SilverCrateDemo({ owner, login }: { owner: string | null; login: () => 
   const [amount, setAmount] = useState(10);
   const navigate = useNavigate();
   const [enlarged, setEnlarged] = useState<SilverCratePrize>();
+  const selection = useRef(0);
+  useEffect(
+    () => () => {
+      selection.current++;
+    },
+    [],
+  );
   function inspectPrize(prize: SilverCratePrize) {
     const vehicle = silverCrateVehicle(prize);
+    const request = ++selection.current;
     if (vehicle) {
-      const origin = location.href;
       void vehicleStore
         .ensure(vehicle.country)
         .then(() => {
-          if (location.href !== origin) return;
+          if (request !== selection.current) return;
           const category = vehicleStore.getFacts().get(vehicle.id)?.category;
           if (category) {
             void navigate({
@@ -309,7 +316,9 @@ function SilverCrateDemo({ owner, login }: { owner: string | null; login: () => 
           }
           setEnlarged(prize);
         })
-        .catch(() => setEnlarged(prize));
+        .catch(() => {
+          if (request === selection.current) setEnlarged(prize);
+        });
     } else if (prize.imageKind === "prize") {
       setEnlarged(prize);
     }

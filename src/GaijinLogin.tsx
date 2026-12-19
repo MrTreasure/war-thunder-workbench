@@ -1,3 +1,4 @@
+import {t} from "./i18n/core";
 import { useEffect, useRef, useState } from "react";
 import { gaijinRequest } from "./gaijin-request";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
@@ -96,8 +97,7 @@ export function GaijinAccountPanel({ close }: { close: () => void }) {
                 <code>jzx_getPrivate</code>
               </dt>
               <dd>
-                读取游戏
-                UID、已拥有载具、载具研发进度及当前研发目标，用于科技树和研发计划的拥有标记、待购买状态与剩余研发点展示。
+                {t("读取游戏 UID、已拥有载具、护身符、载具及配件研发进度、当前研发目标，用于科技树和研发计划的拥有标记、待购买状态与剩余研发点展示。")}
               </dd>
             </div>
             <div>

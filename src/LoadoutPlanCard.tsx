@@ -1,5 +1,6 @@
 import { t, localize } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { FavoriteCount } from "./components/FavoriteCount";
 import { loadoutName } from "./plan-favorites";
 import type { ReactNode } from "react";
 import type { LoadoutPreview, LoadoutVehicle } from "./loadout-shares";
@@ -15,6 +16,7 @@ export function LoadoutPlanCard({
   tags,
   meta,
   recommended = false,
+  favoriteCount,
   children,
 }: {
   title: string;
@@ -23,6 +25,7 @@ export function LoadoutPlanCard({
   tags?: TagChoice[];
   meta: ReactNode;
   recommended?: boolean;
+  favoriteCount?: number;
   children: ReactNode;
 }) {
   useLocale();
@@ -32,6 +35,7 @@ export function LoadoutPlanCard({
         <div className="wt-mount-card-identity">
           <h4>{loadoutName(title)}</h4>
           {recommended && <span className="wt-mount-recommended-state">{t("已发布")}</span>}
+          <FavoriteCount count={favoriteCount} />
         </div>
         {localize(!!tags?.length && <LoadoutTags tags={tags} />)}
       </header>

@@ -12,18 +12,20 @@ import { LoadoutPlanCard } from "./LoadoutPlanCard";
 import { GameSelect } from "./components/GameSelect";
 import { LoadoutVoteButtons } from "./LoadoutVoteButtons";
 import { useWorkbenchAccount } from "./WorkbenchAccount";
-export function LoadoutHall({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
- useLocale();
+type HallProps = { onUse: (plan: LoadoutPlan) => void; myShares: LoadoutShare[] };
+export function LoadoutHall({ onUse, myShares }: HallProps) {
+  useLocale();
   const account = useWorkbenchAccount();
   return (
     <LoadoutHallView
       key={`${account.session?.user?.id || "guest"}:${account.identityVersion}`}
+      myShares={myShares}
       onUse={onUse}
     />
   );
 }
-function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
- useLocale();
+function LoadoutHallView({ onUse, myShares }: HallProps) {
+  useLocale();
   const [items, setItems] = useState<LoadoutShare[]>([]),
     [country, setCountry] = useState(""),
     [sort, setSort] = useState(""),
@@ -127,6 +129,11 @@ function LoadoutHallView({ onUse }: { onUse: (plan: LoadoutPlan) => void }) {
           <LoadoutPlanCard
             key={item.id}
             title={item.plan.name}
+            favoriteCount={
+              item.mine
+                ? myShares.find((s) => s.listed && s.id === item.id)?.favoriteCount
+                : undefined
+            }
             vehicle={item.vehicle}
             preview={item.preview}
             tags={item.tags}

@@ -1,5 +1,6 @@
 import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { FavoriteCount } from "./components/FavoriteCount";
 // Fetch status and identity reset synchronize the current request/account with the UI.
 /* oxlint-disable react/set-state-in-effect */
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -530,6 +531,7 @@ function CommunityCard({
           </small>
         )}
         <div className="wt-community-actions">
+          {post.mine && <FavoriteCount count={post.favoriteCount} />}
           {!post.mine && (
             <button
               className="quiet-button"

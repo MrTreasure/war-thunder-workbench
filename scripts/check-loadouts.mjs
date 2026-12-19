@@ -96,6 +96,12 @@ let libraryRows = loadoutLibrary([libraryPlan], [libraryShare]);
 assert.equal(libraryRows.length, 1, "saved plan and its recommendation render once");
 assert.equal(libraryRows[0].plan.name, "私人标题");
 assert.equal(libraryRows[0].recommendations.length, 1);
+const counted = { ...libraryShare, sourcePlanId: libraryPlan.id, favoriteCount: 4 };
+const copy = { ...libraryPlan, id: "copy" };
+const linkedRows = loadoutLibrary([copy, libraryPlan], [counted]);
+assert.equal(linkedRows[0].recommendations.length, 0, "a copy must not inherit publication stats");
+assert.equal(linkedRows[1].recommendations[0].favoriteCount, 4);
+assert.equal(loadoutLibrary([copy], [counted]).length, 2, "deleting a source must not transfer its publication");
 assert.equal(
   loadoutLibrary([libraryPlan], [{ ...libraryShare, listed: false }])[0].recommendations.length,
   0,

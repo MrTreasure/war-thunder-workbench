@@ -59,6 +59,7 @@ export function VehicleTile({
   owned: ownedOverride,
   shopCard,
   folder,
+  folderName,
   researchLocked,
   disabled = false,
   className = "",
@@ -84,6 +85,7 @@ export function VehicleTile({
   href?: string;
   owned?: boolean;
   shopCard?: boolean;
+  folderName?: string;
   folder?: readonly VehicleTileUnit[];
   researchLocked?: "rank" | "prerequisite";
   disabled?: boolean;
@@ -117,14 +119,24 @@ export function VehicleTile({
   const workspace = useAccountWorkspace();
   const owned = ownedOverride ?? !!workspace?.ownedVehicleIds.has(unit.id);
   const { profile: gaijinProfile, progressById } = useGaijin();
+  // A purchased folder leader keeps its plate; the next member supplies the research cost.
+  const pendingMembers =
+    folderName && owned && workspace
+      ? folder?.filter((v) => !workspace.ownedVehicleIds.has(v.id))
+      : undefined;
+  const target =
+    pendingMembers?.find((v) => gaijinProfile?.current.some((row) => row.id === v.id)) ??
+    pendingMembers?.[0] ??
+    unit;
+  const targetOwned = owned && target.id === unit.id;
   const { remainingRp, pendingPurchaseSl } = showResearchProgress
-    ? personalVehicleResearchDisplay(unit, progressById.get(unit.id), owned)
+    ? personalVehicleResearchDisplay(target, progressById.get(target.id), targetOwned)
     : {};
-  const displayedRp = remainingRp ?? unit.rp;
+  const displayedRp = remainingRp ?? target.rp;
   const geQuote = goldenEagleQuote(unit);
   const researchActive =
     showResearchProgress && gaijinProfile
-      ? gaijinProfile.current.some((row) => row.id === unit.id)
+      ? gaijinProfile.current.some((row) => row.id === target.id)
       : undefined;
   const release = vehicleRelease(facts.get(unit.id) ?? unit);
   const showNew = !release.preview && (newVehicle ?? release.isNew);
@@ -166,12 +178,13 @@ export function VehicleTile({
               : "canResearch";
   const researchProgress =
     research &&
-    !owned &&
-    remainingRp !== undefined &&
-    remainingRp > 0 &&
-    unit.rp != null &&
-    unit.rp > 0
-      ? { value: unit.rp - remainingRp, max: unit.rp }
+    !targetOwned &&
+    (remainingRp !== undefined || (shopCard && !!gaijinProfile && pendingPurchaseSl == null)) &&
+    displayedRp != null &&
+    displayedRp > 0 &&
+    target.rp != null &&
+    target.rp > 0
+      ? { value: target.rp - displayedRp, max: target.rp }
       : undefined;
   const special =
     !research &&
@@ -194,7 +207,7 @@ export function VehicleTile({
     !market && unit.kind !== "pack" && acquisition?.availabilityLabel
       ? t(acquisition.availabilityLabel)
       : undefined;
-  const name = vehicleName(unit);
+  const name = folderName || vehicleName(unit);
   const price = unit.packPrice;
   const quotedCents =
     packQuote && Number.isSafeInteger(packQuote.amountCents) && (packQuote.amountCents ?? 0) > 0
@@ -221,7 +234,7 @@ export function VehicleTile({
   const exact = research
     ? pendingPurchaseSl != null
       ? t("待购买 {0} 银狮", [format(pendingPurchaseSl)])
-      : unit.rp === 0
+      : target.rp === 0
         ? t("无需研发")
         : displayedRp === 0
           ? t("待购买")
@@ -261,6 +274,7 @@ export function VehicleTile({
       href={onSelect ? undefined : href}
       target={!onSelect && href ? "_blank" : undefined}
       rel={!onSelect && href ? "noreferrer" : undefined}
+      data-tree-card={shopCard || undefined}
       data-kind={unit.kind || "unknown"}
       data-country={country || undefined}
       data-flag={countryFlag?.id}
@@ -304,7 +318,7 @@ export function VehicleTile({
         (showNew ? t("，新载具") : "") +
         (release.preview ? t("，解包预览") : "")
       }
-      title={`${showAcquisition ? `${name} · ${exact}` : name}${showNew ? t(" · 新载具") : ""}${release.preview ? t(" · 解包预览，参数可能调整") : ""}`}
+      title={shopCard ? undefined : `${showAcquisition ? `${name} · ${exact}` : name}${showNew ? t(" · 新载具") : ""}${release.preview ? t(" · 解包预览，参数可能调整") : ""}`}
     >
       {(showNew || release.preview) && (
         <img
@@ -316,15 +330,32 @@ export function VehicleTile({
           draggable={false}
         />
       )}
-      {elite && <span className="wt-game-owned" title={t("精英")} aria-label={t("精英")} />}
+      {shopCard && <span className="wt-tree-highlight" aria-hidden="true" />}
+      {elite && (
+        <span className="wt-game-owned" title={shopCard ? undefined : t("精英")} aria-label={t("精英")} />
+      )}
       {previewSpade && <span className="wt-game-owned" aria-hidden="true" />}
-      <VehicleThumbnail unit={mediaUnit} />
-      <span className={`unit-name ${name.length > 17 ? "is-long" : ""}`} title={name}>
+      {folderName && folder?.[1] ? (
+        <span className="wt-folder-pair" aria-hidden="true">
+          <VehicleThumbnail unit={mediaUnit} />
+          <VehicleThumbnail unit={folder[1]} />
+        </span>
+      ) : (
+        <VehicleThumbnail unit={mediaUnit} />
+      )}
+      <span
+        className={`unit-name ${name.length > 17 ? "is-long" : ""}`}
+        title={shopCard ? undefined : name}
+      >
         {name}
       </span>
       <span className={`wt-game-card-bottom${researchProgress ? " has-research-progress" : ""}`}>
-        {showAcquisition && shopState !== "locked" && !(shopCard && owned && research) && (
-          <span className="wt-game-card-cost" title={exact} data-research-active={researchActive}>
+        {showAcquisition && shopState !== "locked" && !(shopCard && targetOwned && research) && (
+          <span
+            className="wt-game-card-cost"
+            title={shopCard ? undefined : exact}
+            data-research-active={researchActive}
+          >
             {researchProgress && (
               <progress
                 className="wt-game-research-progress"
@@ -338,7 +369,7 @@ export function VehicleTile({
               <>
                 {pendingPurchaseSl != null
                   ? compactResearchPoints(pendingPurchaseSl)
-                  : unit.rp === 0
+                  : target.rp === 0
                     ? t("无需研发")
                     : displayedRp == null
                       ? "—"
@@ -346,7 +377,9 @@ export function VehicleTile({
                         ? remainingRp === 0
                           ? t("待购买")
                           : t("初始")
-                        : compactResearchPoints(displayedRp)}
+                        : shopCard
+                          ? String(displayedRp).replace(/(\d)(\d{4})$/, "$1,$2")
+                          : compactResearchPoints(displayedRp)}
                 {(pendingPurchaseSl != null || displayedRp !== 0) && (
                   <img
                     className="wt-game-currency"
@@ -395,12 +428,13 @@ export function VehicleTile({
         {(roleIcon || role !== "other") && (
           <span
             className={`wt-game-role ${roleIcon ? "is-symbol" : role}`}
+            data-role={role}
             style={
               roleIcon
                 ? { maskImage: `url("${roleIcon}")`, WebkitMaskImage: `url("${roleIcon}")` }
                 : undefined
             }
-            title={t(catalog.roles[unit.role || ""] || t("常规载具"))}
+            title={shopCard ? undefined : t(catalog.roles[unit.role || ""] || t("常规载具"))}
             aria-label={t(catalog.roles[unit.role || ""] || t("常规载具"))}
           />
         )}
@@ -416,7 +450,7 @@ export function VehicleTile({
         />
       )}
       {showCaption && caption && (
-        <span className="wt-game-card-caption" title={caption}>
+        <span className="wt-game-card-caption" title={shopCard ? undefined : caption}>
           {(displayCountry || footerLabel) && (
             <span className="wt-game-card-caption-context">
               {[displayCountry, footerLabel].filter(Boolean).join(" · ")}
@@ -430,7 +464,11 @@ export function VehicleTile({
       {showAcquisition && showPackPrice && unit.kind === "pack" && (
         <span
           className="wt-game-pack-price"
-          title={`${price?.title || name} · 价格核对于 ${packDate?.slice(0, 10) || "—"}`}
+          title={
+            shopCard
+              ? undefined
+              : t("{0} · 价格核对于 {1}", [price?.title || name,packDate?.slice(0, 10) || "—"])
+          }
         >
           <small>{t("整包")}</small>
           {packCents != null ? cnyPrice(packCents) : t("暂无报价")}
@@ -439,7 +477,7 @@ export function VehicleTile({
       {showAcquisition && showPackPrice && market && unit.kind !== "pack" && (
         <span
           className="wt-game-pack-price"
-          title={`${unit.marketPrice?.quoteKind === "user-reference-limit" ? t("估值参考上限") : "最低挂售价"} · 核对于 ${unit.marketPrice?.checkedAt.slice(0, 10) || "—"}`}
+          title={shopCard ? undefined : t("{0} · 核对于 {1}", [unit.marketPrice?.quoteKind === "user-reference-limit" ? t("估值参考上限") : "最低挂售价",unit.marketPrice?.checkedAt.slice(0, 10) || "—"])}
         >
           <small>
             {unit.marketPrice?.quoteKind === "user-reference-limit" ? t("参考上限") : t("交易所")}
@@ -450,7 +488,7 @@ export function VehicleTile({
       {showAcquisition && showPackPrice && availability && (
         <span
           className="wt-game-pack-price is-availability"
-          title={acquisition?.availabilityReason || acquisition?.reason}
+          title={shopCard ? undefined : acquisition?.availabilityReason || acquisition?.reason}
         >
           <small>{availability}</small>
         </span>

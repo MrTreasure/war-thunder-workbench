@@ -25,12 +25,14 @@ export type CommunityPost = {
   vote: number;
   mine: boolean;
   favorite?: boolean;
+  favoriteCount?: number;
 };
 export type CommunityPage = {
   sort?: string;
   items: CommunityPost[];
   page: number;
   hasMore: boolean;
+  publishedFavorites?: Record<string, number>;
   countryCounts?: Record<string, number>;
   total?: number;
 };

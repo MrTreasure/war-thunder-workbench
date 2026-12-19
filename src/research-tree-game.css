@@ -398,6 +398,13 @@
   border-radius: 0;
   background: #101b23ad;
 }
+.canvas .node[data-research-folder] .folder-members {
+  background: transparent;
+}
+.canvas .node[data-research-folder] .folder-member:first-child > .folder-link {
+  top: calc(2px - var(--wt-folder-top-padding));
+  height: calc(var(--wt-folder-top-padding) - 7px);
+}
 .canvas .folder-members:has(> .folder-member:last-child > .wt-game-card > .wt-game-pack-price) {
   padding-bottom: calc(var(--wt-folder-price-space) + var(--wt-folder-bottom-padding));
 }
@@ -424,15 +431,17 @@
   outline-offset: 3px;
 }
 @media (hover: hover) {
-  .vehicle-card.wt-game-card:hover {
+  .vehicle-card.wt-game-card:where(:not([data-tree-card])):hover {
     border-color: #99b9be;
     box-shadow: 0 0 0 1px #91b2b72b;
     filter: brightness(1.12);
   }
-  .vehicle-card.wt-game-card.is-special:not(.is-owned):not(.is-researched):hover {
+  .vehicle-card.wt-game-card:where(:not([data-tree-card])).is-special:not(.is-owned):not(
+      .is-researched
+    ):hover {
     border-color: var(--wt-game-special-top);
   }
-  .vehicle-card.wt-game-card.is-premium:hover {
+  .vehicle-card.wt-game-card:where(:not([data-tree-card])).is-premium:hover {
     border-color: #c1994c;
   }
 }
@@ -489,7 +498,7 @@
 .canvas .folder-toggle[aria-expanded="true"] .wt-chevron {
   transform: rotate(180deg);
 }
-.vehicle-card.wt-game-card.is-squadron:hover {
+.vehicle-card.wt-game-card:where(:not([data-tree-card])).is-squadron:hover {
   border-color: #68825c;
 }
 .vehicle-card.wt-game-card.is-squadron:focus-visible {
@@ -506,18 +515,19 @@
 }
 
 .canvas {
-  --wt-game-wire: #4c686d;
+  --wt-game-wire: #719b9d;
   --wt-game-wire-active: #8eb0ae;
 }
 .canvas .edge {
   stroke: var(--wt-game-wire);
-  stroke-width: 9;
+  opacity: 1;
+  stroke-width: var(--wt-wire-width, 9);
   stroke-linecap: butt;
   stroke-linejoin: miter;
 }
 .canvas .edge.is-route {
   stroke: var(--wt-game-wire-active);
-  stroke-width: 9;
+  stroke-width: var(--wt-wire-width, 9);
 }
 .canvas #arrow path {
   fill: var(--wt-game-wire);
@@ -548,7 +558,7 @@
   outline-color: var(--wt-market-highlight, #d1c2db);
 }
 @media (hover: hover) {
-  .vehicle-card.wt-game-card.is-market:hover {
+  .vehicle-card.wt-game-card:where(:not([data-tree-card])).is-market:hover {
     border-color: #9c7bad;
   }
 }
@@ -564,7 +574,7 @@
   box-shadow: 0 1px 1px #050b103d;
 }
 @media (hover: hover) {
-  .vehicle-card.wt-game-card.is-tournament:not(.is-market):hover {
+  .vehicle-card.wt-game-card:where(:not([data-tree-card])).is-tournament:not(.is-market):hover {
     border-color: #bda060;
   }
 }
@@ -580,12 +590,12 @@
     .is-tournament,
     .is-special
   ) {
-  background-color: #1c0000b2;
+  background-color: #200304d6;
   border-color: #31090bb2;
-  border-top-color: #781511;
+  border-top-color: #640b08;
 }
-.vehicle-card.wt-game-card[data-shop-state="locked"] > .unit-art {
-  filter: sepia(1) saturate(3) hue-rotate(305deg) brightness(0.65);
+.vehicle-card.wt-game-card[data-shop-state="locked"] > :is(.unit-art, .wt-folder-pair) {
+  filter: url("#wt-tree-locked-tint");
 }
 .vehicle-card.wt-game-card[data-lock="rank"] .wt-game-card-br {
   color: #f02020;
@@ -596,17 +606,264 @@
   color: #bc8989;
 }
 .canvas .edge.is-locked {
-  stroke: #610003;
+  stroke: #690003;
 }
 .canvas #arrow-locked path {
-  fill: #610003;
+  fill: #690003;
 }
 .canvas .node.is-group > .wt-game-card[data-shop-state="locked"]::before {
-  border-top-color: #781511;
+  border-top-color: #640b08;
 }
 .vehicle-card.wt-game-card[data-shop-state="canBuy"] .wt-game-card-cost {
   color: #e3ebef;
 }
 .vehicle-card.wt-game-card[data-shop-state="researching"] .wt-game-card-cost {
   color: #e4b456;
+}
+
+/* The shop paints a subtle texture behind the artwork and text. */
+.canvas .wt-game-card[data-tree-card] {
+  color: #fff;
+  background-image: radial-gradient(#fff1 0.45px, transparent 0.75px);
+  background-size: 4px 4px;
+  box-shadow: 0 2px 0 #0004;
+}
+.canvas
+  .wt-game-card[data-tree-card]:is(.is-owned, .is-researched):not(
+    .is-premium,
+    .is-special,
+    .is-market,
+    .is-squadron
+  ) {
+  background-color: var(--wt-tree-plate, #2d3c46f2);
+  background-image: radial-gradient(#ffffff05 0.5px, transparent 1px);
+  background-size: 3px 3px;
+  border-color: #394b52;
+  border-top-color: #516d75;
+  box-shadow: 0 3px 0 #0a111750;
+}
+.canvas .wt-game-card[data-tree-card].is-owned {
+  --wt-tree-plate: #2d3c46d1;
+}
+.canvas .wt-game-card[data-tree-card].is-owned.is-premium:not(.is-market, .is-tournament) {
+  background-color: #2d250f9e;
+}
+.canvas .wt-game-card[data-tree-card].is-owned.is-squadron {
+  background-color: #263a1c9e;
+}
+.canvas .wt-game-card[data-tree-card].is-owned > .wt-game-owned {
+  background: #496578;
+}
+.canvas .wt-game-card[data-tree-card].is-owned.is-premium > .wt-game-owned {
+  background: #76512c;
+}
+.canvas .wt-game-card[data-tree-card].is-owned.is-squadron > .wt-game-owned {
+  background: #657d4d;
+}
+.canvas .wt-game-card[data-tree-card] > .unit-name {
+  font-size: 19px;
+  top: 9px;
+}
+.canvas .wt-game-card[data-tree-card] > .unit-name.is-long {
+  font-size: 16px;
+}
+.canvas .wt-game-card[data-tree-card] > .wt-game-card-bottom {
+  bottom: 11px;
+  gap: 4px;
+}
+.canvas .wt-game-card[data-tree-card] .wt-game-card-br,
+.canvas .wt-game-card[data-tree-card] .wt-game-card-cost {
+  font-size: 19px;
+}
+.canvas .wt-game-card[data-tree-card] .wt-game-role {
+  filter: drop-shadow(0 1px 1px #000b);
+}
+.canvas .wt-game-role[data-role="light"] {
+  color: #fff;
+}
+.canvas .wt-game-role[data-role="td"] {
+  color: #ebffdb;
+}
+.canvas .wt-game-role[data-role="medium"] {
+  color: #ffdcde;
+}
+.canvas .wt-game-role[data-role="heavy"] {
+  color: #ff777b;
+}
+.canvas .wt-game-role[data-role="aa"] {
+  color: #efc4ff;
+}
+.canvas .wt-game-card > .wt-folder-pair {
+  display: block;
+  z-index: 1;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 96px;
+  pointer-events: none;
+}
+.canvas .wt-folder-pair .unit-art:first-child {
+  width: 86px;
+  height: 54px;
+  top: 2px;
+  bottom: auto;
+}
+.canvas .wt-folder-pair .unit-art:nth-child(2) {
+  width: 64px;
+  height: 40px;
+  left: 43px;
+  bottom: 1px;
+}
+.canvas .node[data-research-folder] > .folder-toggle {
+  position: relative;
+  z-index: 4;
+  justify-content: center;
+  width: 34px;
+  height: 21px;
+  margin: calc(var(--wt-folder-tab-extent) - 21px) auto 0;
+  padding: 0;
+  border: 1px solid #44616c;
+  background: #202f37;
+  color: #537b87;
+  box-shadow: 0 3px 0 #0c151b99;
+}
+.canvas .node[data-research-folder] > .folder-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -5px -9px;
+}
+.canvas
+  .node[data-research-folder]
+  > .folder-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: #a3c8ce;
+  border-color: currentColor;
+}
+.canvas .folder-toggle .wt-folder-grip {
+  color: inherit;
+  width: 19px;
+  height: 2px;
+  background: currentColor;
+  box-shadow:
+    0 -4px currentColor,
+    0 4px currentColor;
+}
+.canvas .node[data-research-folder] > .wt-game-card::before {
+  width: 65px;
+  height: 10px;
+  background-image: none;
+  background-color: inherit;
+  border: 0;
+  clip-path: polygon(0 0, 83% 0, 100% 100%, 0 100%);
+}
+.canvas .node[data-research-folder] > .wt-game-card::after {
+  content: "";
+  position: absolute;
+  inset: -9px auto auto -1px;
+  width: 66px;
+  height: 9px;
+  border-top-color: inherit;
+  border-top-style: solid;
+  border-top-width: 9px;
+  clip-path: polygon(0 0, 84% 0, 100% 100%, 87% 100%, 74% 34%, 0 34%);
+}
+
+/* Bright centre fades along the lower edge, leaving the plate and artwork unchanged. */
+.canvas .wt-game-card > .wt-tree-highlight {
+  position: absolute;
+  inset: auto -1px -1px;
+  height: 27px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, #fff 28% 72%, transparent) bottom / 100% 1.5px no-repeat,
+    radial-gradient(ellipse 50% 100% at 50% 100%, #fff3 0%, #ffffff1a 50%, transparent 100%);
+  opacity: 0;
+  z-index: 4;
+}
+.canvas .wt-game-card > .wt-tree-highlight::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 2px;
+  background: radial-gradient(ellipse 50% 100% at 50% 0%, #ffffff40, transparent);
+}
+@media (hover: hover) {
+  .canvas .wt-game-card[data-tree-card]:hover > .wt-tree-highlight {
+    opacity: 1;
+  }
+}
+.canvas .wt-game-card[data-tree-card] > .wt-game-card-bottom.has-research-progress {
+  left: 10px;
+  bottom: 10px;
+}
+.canvas .wt-game-card[data-tree-card] .wt-game-card-cost:has(progress) {
+  padding: 0;
+  z-index: 1;
+}
+.canvas .wt-game-card[data-tree-card] .wt-game-research-progress {
+  height: 6px;
+  bottom: -6px;
+  background: var(--wt-research-track);
+}
+.canvas .wt-game-card[data-tree-card] .wt-game-card-cost[data-research-active="true"] {
+  color: #ffaf36;
+}
+
+/* Shop typography uses the same condensed face but a wider name and BR than compact lists. */
+.canvas .wt-game-card[data-tree-card].is-owned > .unit-name {
+  max-width: 172px;
+  top: 10px;
+  right: 8px;
+  letter-spacing: 0.15px;
+  transform: scaleX(1.15);
+  transform-origin: right center;
+  text-shadow: 0 1px 1px #090d104d;
+}
+.canvas .wt-game-card[data-tree-card].is-owned > .unit-name.is-long {
+  max-width: 194px;
+  transform: none;
+}
+.canvas .wt-game-card[data-tree-card].is-owned > .wt-game-card-bottom:not(.has-research-progress) {
+  bottom: 9px;
+  right: 8px;
+  gap: 5px;
+  text-shadow: 0 1px 1px #090d104d;
+}
+.canvas .wt-game-card[data-tree-card].is-owned .wt-game-card-br {
+  transform: scaleX(1.14);
+  transform-origin: right center;
+  margin-left: 4px;
+}
+.canvas .wt-game-card[data-tree-card].is-owned .unit-art {
+  filter: brightness(1.18) contrast(1.06) drop-shadow(1px 2px 1px #080c1099);
+}
+.canvas .wt-game-card[data-tree-card].is-owned > .unit-art {
+  bottom: 2px;
+  left: 1px;
+  height: 70px;
+}
+.canvas .wt-game-role:is(.medium, .heavy) {
+  width: 15px;
+  height: 11px;
+}
+.canvas .wt-game-role.medium::before {
+  inset: 3px 0 2px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 75% 100%, 75% 62%, 25% 62%, 25% 100%, 0 100%);
+}
+.canvas .wt-game-role.heavy::before {
+  inset: 0;
+  clip-path: polygon(
+    0 38%,
+    26% 38%,
+    26% 10%,
+    36% 0,
+    64% 0,
+    74% 10%,
+    74% 38%,
+    100% 38%,
+    100% 100%,
+    75% 100%,
+    75% 76%,
+    25% 76%,
+    25% 100%,
+    0 100%
+  );
 }

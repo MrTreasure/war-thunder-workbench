@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "commit": "aab882f673a5ae80233241e627a0a298ea16ce41",
+  "commit": "73f3fb080b927c5b6bc7cf32cda9a055144a21db",
   "manifestBytes": 11120,
-  "manifestSha256": "3f1fe6a8584c0f4ff43840a94fdeea3662e8e4d6965d39458731fc74d957b45f",
+  "manifestSha256": "fb42d4e27c6312c5c0462df24e0d9958b53911d6c2d5c966fa6659a336ac5057",
   "manifest": {
     "schemaVersion": 4,
     "layout": 2,
     "datamine": {
-      "version": "2.63.0.15",
-      "commit": "c49933cfba27eccb129eb33be55543c4c1936a39"
+      "version": "2.63.0.24",
+      "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471"
     },
     "countries": {
       "usa": {
         "key": "country-usa",
         "format": "csv-js-v1",
-        "file": "country-usa.d58d1fbb59488c52.js",
-        "sha256": "9d61ba751e842c83cd68cc3f9f3089816e423303d9a0c917baa0b43027237195",
-        "bytes": 3645699,
-        "transportSha256": "d58d1fbb59488c52fb2ca1d3a00b16d761c17ba0037115a24870c82817678630",
-        "transportBytes": 3711549,
+        "file": "country-usa.eb707009ad61f1e1.js",
+        "sha256": "47a90021b5529acbc76ff99a7abc01f25396d3b92c52a4265cb4ae3f188f050e",
+        "bytes": 3645700,
+        "transportSha256": "eb707009ad61f1e1d80974c56372f67898d529c5910febf3cdbe32e7cfc709a9",
+        "transportBytes": 3711550,
         "checkedAt": "2026-10-20T09:15:28.530Z",
         "datamine": {
-          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
-          "version": "2.63.0.15"
+          "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
+          "version": "2.63.0.24"
         },
         "sources": {
           "aviation": {
@@ -50,15 +50,15 @@
       "germany": {
         "key": "country-germany",
         "format": "csv-js-v1",
-        "file": "country-germany.7bf71f4663176fe1.js",
-        "sha256": "b63c0177241dd5473e1c8774643796e32e2f8829a94aacd4e8574a872c35ba41",
-        "bytes": 3480806,
-        "transportSha256": "7bf71f4663176fe162a21f20bb725901cea63b6f42cd2b9ecd6183236cf1befa",
-        "transportBytes": 3544425,
+        "file": "country-germany.01fea2af440e6ed6.js",
+        "sha256": "fc7bce1e9b68822c57c382e7caf41705c21f9a7abd8cf5371e7bb96ab73ce8f0",
+        "bytes": 3480807,
+        "transportSha256": "01fea2af440e6ed632399f714d48c0ba6870a5402dbeaca51e69f5e6a254fadf",
+        "transportBytes": 3544426,
         "checkedAt": "2026-10-20T09:15:28.530Z",
         "datamine": {
-          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
-          "version": "2.63.0.15"
+          "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
+          "version": "2.63.0.24"
         },
         "sources": {
           "aviation": {
@@ -86,15 +86,15 @@
       "ussr": {
         "key": "country-ussr",
         "format": "csv-js-v1",
-        "file": "country-ussr.7f5b88899f8d5c23.js",
-        "sha256": "447d2d9f9367d21356a1128201a59a76437a5083b8b896e2c28053d4dce99d84",
-        "bytes": 3737746,
-        "transportSha256": "7f5b88899f8d5c23286fa9dea718cdfba070b0b502a334a5c48b74fe3cf972c3",
-        "transportBytes": 3805556,
+        "file": "country-ussr.1e60b2bed040f057.js",
+        "sha256": "1bcf7f317e90d37a52bc1b2bfeecfe868501c0a16cf7ef6fef5058726eabcec9",
+        "bytes": 3737793,
+        "transportSha256": "1e60b2bed040f05758db76051a68418d367fe5019d73146c70257ba62e549325",
+        "transportBytes": 3805603,
         "checkedAt": "2026-10-20T09:15:28.530Z",
         "datamine": {
-          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
-          "version": "2.63.0.15"
+          "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
+          "version": "2.63.0.24"
         },
         "sources": {
           "aviation": {
@@ -122,15 +122,15 @@
       "britain": {
         "key": "country-britain",
         "format": "csv-js-v1",
-        "file": "country-britain.fd2ee70057264947.js",
-        "sha256": "b3d2d60e8e42ea4ddda28a30c16b15808e6dc960e32ba11781fd5726e4c2a87a",
-        "bytes": 3242632,
-        "transportSha256": "fd2ee70057264947474abd6db09a81cd80d8b42a5ab9e284347028d536eb7e1c",
-        "transportBytes": 3301495,
+        "file": "country-britain.34bd239450ebef9e.js",
+        "sha256": "476e201705919f6b188f6b1f6d7e1af4daa7a61f94d366b9d88b0cba6d3ab90f",
+        "bytes": 3242633,
+        "transportSha256": "34bd239450ebef9eb306fd470edf9faaa0dceebe4ed8337095ad8fe15abd68f0",
+        "transportBytes": 3301496,
         "checkedAt": "2026-10-20T09:15:28.530Z",
         "datamine": {
-          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
-          "version": "2.63.0.15"
+          "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
+          "version": "2.63.0.24"
         },
         "sources": {
           "aviation": {
@@ -158,15 +158,15 @@
       "japan": {
         "key": "country-japan",
         "format": "csv-js-v1",
-        "file": "country-japan.a9c44bee0ffd328f.js",
-        "sha256": "75f3d1e37b0eb7ccb972c60c90cb28098f3eee547be62c0b719bec05b845cd2b",
-        "bytes": 2475040,
-        "transportSha256": "a9c44bee0ffd328f922e3c37253e1ee8ad1bf0a22a35c823947906e2a15e44bd",
-        "transportBytes": 2521075,
+        "file": "country-japan.97eae5ffc482475e.js",
+        "sha256": "404bafaae93f59e523f0cb6dbf39602072e75cc48b6455996eb2d496336083d0",
+        "bytes": 2475041,
+        "transportSha256": "97eae5ffc482475e2003e35f6b3f7e666c499b6496fe9da762765c258a8ad775",
+        "transportBytes": 2521076,
         "checkedAt": "2026-10-20T09:15:28.530Z",
         "datamine": {
-          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
-          "version": "2.63.0.15"
+          "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
+          "version": "2.63.0.24"
         },
         "sources": {
           "aviation": {
@@ -194,15 +194,15 @@
       "china": {
         "key": "country-china",
         "format": "csv-js-v1",
-        "file": "country-china.3cf8ce280241b8b1.js",
-        "sha256": "4bf327e912dad4c3583663055924a0c5ac6555f8218c77fb56535cb0e5ce9d7f",
-        "bytes": 1909913,
-        "transportSha256": "3cf8ce280241b8b16453db6f561ecbce275df6fbfd8e8ea15f4970400ba16f95",
-        "transportBytes": 1949679,
+        "file": "country-china.85699066c1235a8f.js",
+        "sha256": "a055241d566c69d353927de0ea63d1c21df1978003e3f9e76409bda79de066f7",
+        "bytes": 1909964,
+        "transportSha256": "85699066c1235a8f6867ca04ef0f822483ff8d5d3d70c3742b6d27fefab118bb",
+        "transportBytes": 1949734,
         "checkedAt": "2026-10-20T09:15:28.530Z",
         "datamine": {
-          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
-          "version": "2.63.0.15"
+          "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
+          "version": "2.63.0.24"
         },
         "sources": {
           "aviation": {
@@ -230,15 +230,15 @@
       "italy": {
         "key": "country-italy",
         "format": "csv-js-v1",
-        "file": "country-italy.a3625a7745e8e206.js",
-        "sha256": "f1d0a0a138a7179f42f650a0795ac373f4b1e55900accb034b14adb142bba31e",
-        "bytes": 2456871,
-        "transportSha256": "a3625a7745e8e206e25d6262fdf11c4475ddfe2142b5b7d6a41a9032c3de8f19",
-        "transportBytes": 2502576,
+        "file": "country-italy.2195b09e145b6648.js",
+        "sha256": "83dd70e64717d1d04cffba27c71b8ba1c6067717bb1a0e57316b3e0d1afae0a4",
+        "bytes": 2456872,
+        "transportSha256": "2195b09e145b66481ba38d341f4a341b86cfc749559459215f46216ceceb3de6",
+        "transportBytes": 2502577,
         "checkedAt": "2026-10-20T09:15:28.530Z",
         "datamine": {
-          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
-          "version": "2.63.0.15"
+          "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
+          "version": "2.63.0.24"
         },
         "sources": {
           "aviation": {
@@ -266,15 +266,15 @@
       "france": {
         "key": "country-france",
         "format": "csv-js-v1",
-        "file": "country-france.9405f62dd851c0a8.js",
-        "sha256": "677800fa4ff99a70b730a841fd4ef814897adfaf134b397754031e654b3e5f75",
-        "bytes": 2444563,
-        "transportSha256": "9405f62dd851c0a81ee68a5d7fc0292e04e7e3bf2f2329ee396a367e0f9226e2",
-        "transportBytes": 2490511,
+        "file": "country-france.803c509273028dc9.js",
+        "sha256": "2e81fe9ccae068387c8e2dcdc1fa985f462d49991d82aab2d47d0cd5f720b034",
+        "bytes": 2444564,
+        "transportSha256": "803c509273028dc99dabd63e2fd8b6ee0070d7fe31d5d3346db87d24ef4dad1a",
+        "transportBytes": 2490512,
         "checkedAt": "2026-10-20T09:15:28.530Z",
         "datamine": {
-          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
-          "version": "2.63.0.15"
+          "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
+          "version": "2.63.0.24"
         },
         "sources": {
           "aviation": {
@@ -302,15 +302,15 @@
       "sweden": {
         "key": "country-sweden",
         "format": "csv-js-v1",
-        "file": "country-sweden.0dd660c3af304660.js",
-        "sha256": "d23dd14443b3932116adaccb51ba022386caf5caed112ff0ad1b2f7eb014dd5c",
-        "bytes": 1592045,
-        "transportSha256": "0dd660c3af304660dce0cb87fe2987a557bf4a89245f040e4ca7c87dfb59a542",
-        "transportBytes": 1625859,
+        "file": "country-sweden.069e2eda5dd7e2a9.js",
+        "sha256": "bbf22e60045c9ee3dab92ca982303c42533b773df1ea13c3cbd8b765f866699e",
+        "bytes": 1592013,
+        "transportSha256": "069e2eda5dd7e2a919f3fbb530c1c96954cdb7dcedfedff211bd0113564662b2",
+        "transportBytes": 1625825,
         "checkedAt": "2026-10-20T09:15:28.530Z",
         "datamine": {
-          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
-          "version": "2.63.0.15"
+          "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
+          "version": "2.63.0.24"
         },
         "sources": {
           "aviation": {
@@ -338,15 +338,15 @@
       "israel": {
         "key": "country-israel",
         "format": "csv-js-v1",
-        "file": "country-israel.bb26d3250f2407a5.js",
-        "sha256": "1a67f660f5c19c192cb8a75c67b6854f71a76ce739c85c74071bc91fe4acdb9e",
-        "bytes": 1239597,
-        "transportSha256": "bb26d3250f2407a5782e974e6ff91ca551eedf0ca5b7bb6751b3defaebf6e05f",
-        "transportBytes": 1263778,
+        "file": "country-israel.3bec19fd83ae1669.js",
+        "sha256": "e8b1e01574e0665dacc9fdaa1cb81435b752309a0b00b51b9f41e260632d3c44",
+        "bytes": 1239471,
+        "transportSha256": "3bec19fd83ae1669aab4a0b14015b5478fa5df8d01b4733fcdfe596968587a83",
+        "transportBytes": 1263652,
         "checkedAt": "2026-10-20T09:15:28.530Z",
         "datamine": {
-          "commit": "c49933cfba27eccb129eb33be55543c4c1936a39",
-          "version": "2.63.0.15"
+          "commit": "ab74f21f7bf35430ec72f567fabc83c4575e9471",
+          "version": "2.63.0.24"
         },
         "sources": {
           "aviation": {

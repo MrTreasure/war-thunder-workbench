@@ -3,6 +3,11 @@ import { useEffect, useState } from "react";
 import type { CommunityPage, CommunityPost } from "./lineup-community-api";
 import type { Lineup } from "./lineups";
 
+type Library<T> = {
+  items: T[];
+  publishedFavorites?: Record<string, number>;
+  countryCounts?: Record<string, number>;
+};
 type Reference = { id: string; favorite?: boolean; mine?: boolean };
 export const loadoutName = (name: string) =>
   name.replace(/\s*[·•]\s*(?:自定义挂载|挂载方案)$/u, "").trim() || name;
@@ -18,15 +23,22 @@ export const lineupReference = (post: CommunityPost): Lineup => ({
 export async function lineupFavorites(
   read: (path: string, body?: unknown, signal?: AbortSignal) => Promise<CommunityPage>,
   signal: AbortSignal,
+  country: string,
 ) {
+  const filter = country ? "&country=" + encodeURIComponent(country) : "";
   const records = new Map<string, CommunityPost>();
   for (let page = 1; page <= 1000; page++) {
-    const result = await read("posts?favorites=1&page=" + page, undefined, signal);
+    const result = await read("posts?favorites=1&page=" + page + filter, undefined, signal);
     if (!Array.isArray(result.items) || result.items.some((x) => x.mine || x.favorite !== true))
       throw Error(t("收藏列表暂不可用。"));
     const previous = records.size;
     for (const item of result.items) records.set(item.id, item);
-    if (!result.hasMore) return [...records.values()];
+    if (!result.hasMore)
+      return {
+        items: [...records.values()],
+        countryCounts: result.countryCounts,
+        publishedFavorites: result.publishedFavorites,
+      };
     if (records.size === previous || signal.aborted) break;
   }
   throw Error(t("收藏列表未完整加载，请刷新。"));
@@ -34,10 +46,10 @@ export async function lineupFavorites(
 
 export function useReferences<T extends Reference>(
   scope: string,
-  fetchList: (signal: AbortSignal) => Promise<T[]>,
+  fetchList: (signal: AbortSignal) => Promise<Library<T>>,
   remove: (id: string) => Promise<unknown>,
 ) {
-  const [state, setState] = useState<{ scope: string; items: T[]; error: string }>({
+  const [state, setState] = useState<Library<T> & { scope: string; error: string }>({
     scope: "",
     items: [],
     error: "",
@@ -53,10 +65,12 @@ export function useReferences<T extends Reference>(
     };
     document.addEventListener("visibilitychange", reload);
     void fetchList(controller.signal)
-      .then((items) => {
+      .then(({ items, publishedFavorites, countryCounts }) => {
         if (!controller.signal.aborted)
           setState({
             scope,
+            publishedFavorites,
+            countryCounts,
             items: items.filter((x) => x.favorite === true && !x.mine),
             error: "",
           });
@@ -77,7 +91,7 @@ export function useReferences<T extends Reference>(
       await remove(id);
       setState((prev) =>
         prev.scope === scope
-          ? { scope, items: prev.items.filter((x) => x.id !== id), error: "" }
+          ? { ...prev, items: prev.items.filter((x) => x.id !== id), error: "" }
           : prev,
       );
       refresh();
@@ -92,6 +106,8 @@ export function useReferences<T extends Reference>(
     }
   }
   return {
+    publishedFavorites: scope && scope === state.scope ? state.publishedFavorites : undefined,
+    countryCounts: scope && scope === state.scope ? state.countryCounts : undefined,
     items: scope && scope === state.scope ? state.items : [],
     error: scope && scope === state.scope ? state.error : "",
     unstar,
