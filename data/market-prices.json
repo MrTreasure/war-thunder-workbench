@@ -2142,11 +2142,11 @@
     },
     "ussr_is_7": {
       "currency": "GJN",
-      "amountGjnCents": null,
+      "amountGjnCents": 200000,
       "lowestAskGjnCents": null,
-      "referenceCnyCents": null,
+      "referenceCnyCents": 1343400,
       "referenceLimitGjnCents": 200000,
-      "quoteKind": "no-sell-orders",
+      "quoteKind": "user-reference-limit",
       "source": "https://trade.gaijin.net/market/1067/IS-7?from=wiki",
       "checkedAt": "2026-12-18T03:16:18.806845+00:00",
       "fxDate": "2026-11-06"
