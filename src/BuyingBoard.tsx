@@ -1,3 +1,5 @@
+import { useLocale } from "./i18n/react";
+import { t } from "./i18n/core";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useAccountWorkspace } from "./workspace-context";
@@ -61,6 +63,7 @@ export function BuyingSelect({
   options: readonly (readonly [string, string] | string[])[];
   all?: string;
 }) {
+  useLocale();
   return (
     <label className="wt-buying-select">
       <span>{label}</span>
@@ -129,6 +132,7 @@ function useBuyingCart(): BuyingCartAction {
 }
 
 export function BuyingBoard() {
+  useLocale();
   const cart = useBuyingCart();
   const tabsId = useId();
   const snapshotTabsId = tabsId + "-snapshots";
@@ -242,14 +246,14 @@ export function BuyingBoard() {
               >
                 <strong>
                   {value}
-                  {!sample && " 人"}
+                  {!sample && t(" 人")}
                 </strong>
                 <small>
                   {sample
                     ? `${sample.players} 人 · ${sample.battles} 场`
                     : boardNumber(row.ownershipRate, "winRate")}
                 </small>
-                <small>查看趋势 ↗</small>
+                <small>{t("查看趋势 ↗")}</small>
               </button>
               {selectedSection && (
                 <dl className="wt-buying-compare">
@@ -266,25 +270,25 @@ export function BuyingBoard() {
         })}
       </ol>
     ) : (
-      <p className="wt-buying-note">该筛选下暂无达到统计门槛的载具。</p>
+      <p className="wt-buying-note">{t("该筛选下暂无达到统计门槛的载具。")}</p>
     );
   }
   return (
     <main className="wt-buying-page">
       <header className="wt-buying-page-heading">
         <Link to="/more" preload={false}>
-          ← 更多功能
+          {t("← 更多功能")}
         </Link>
-        <h2>什么值得买</h2>
+        <h2>{t("什么值得买")}</h2>
       </header>
       <div className="wt-buying-body">
         <GameTabs<"ranks" | "recommendations">
           id={tabsId}
-          label="什么值得买"
+          label={t("什么值得买")}
           value={pane}
           items={[
-            { value: "ranks", label: "载具榜单" },
-            { value: "recommendations", label: "智能推荐" },
+            { value: "ranks", label: t("载具榜单") },
+            { value: "recommendations", label: t("智能推荐") },
           ]}
           onValueChange={setPane}
           className="wt-buying-tabs"
@@ -310,7 +314,7 @@ export function BuyingBoard() {
             <GameTabs
               id={snapshotTabsId}
               panelId={snapshotTabsId + "-panel"}
-              label="榜单快照"
+              label={t("榜单快照")}
               value={activeSnapshot}
               items={snapshotDays.map(({ id, game_version, date }) => ({
                 value: id,
@@ -345,25 +349,28 @@ export function BuyingBoard() {
                       setReload((value) => value + 1);
                     }}
                   >
-                    重试
+                    {t("重试")}
                   </button>
                 </p>
               ) : (
-                loading && <output>正在读取榜单…</output>
+                loading && <output>{t("正在读取榜单…")}</output>
               )}
-              {board && !result && !loading && !error && <p>暂无已发布榜单。</p>}
+              {board && !result && !loading && !error && <p>{t("暂无已发布榜单。")}</p>}
               {result && !loading && !error && (
                 <>
                   <div className="wt-buying-summary">
-                    <strong>{result.sampleAccounts.toLocaleString("zh-CN")} 个样本账号</strong>
+                    <strong>
+                      {result.sampleAccounts.toLocaleString("zh-CN")} {t("个样本账号")}
+                    </strong>
                     {!selectedSection && (
                       <span className="wt-buying-scope-count">
-                        当前范围 {scoped.length.toLocaleString("zh-CN")} 辆候选载具
+                        {t("当前范围")}
+                        {scoped.length.toLocaleString("zh-CN")} {t("辆候选载具")}
                       </span>
                     )}
                     <span>
                       {hasSnapshotTabs
-                        ? "不代表全服数据"
+                        ? t("不代表全服数据")
                         : `统计截至 ${displayDate(result.asOf)} · 不代表全服数据`}
                     </span>
                   </div>
@@ -373,13 +380,13 @@ export function BuyingBoard() {
                         {selectedSection.title} · Top {buyingDetailLimit}
                       </h3>
                       <button type="button" onClick={() => switchSection()}>
-                        返回概览
+                        {t("返回概览")}
                       </button>
                     </div>
                   )}
                   <div className="wt-buying-filters">
                     <BuyingSelect
-                      label="国家"
+                      label={t("国家")}
                       value={country}
                       change={(value) => {
                         setCountry(value);
@@ -389,7 +396,7 @@ export function BuyingBoard() {
                       all="全部国家"
                     />
                     <BuyingSelect
-                      label="军种"
+                      label={t("军种")}
                       value={category}
                       change={(value) => {
                         setCategory(value);
@@ -401,29 +408,29 @@ export function BuyingBoard() {
                     {selectedSection && (
                       <>
                         <BuyingSelect
-                          label="排行指标"
+                          label={t("排行指标")}
                           value={metric}
                           change={(value) => setMetric(value as MetricName)}
                           options={Object.entries(metrics)}
                         />
                         <BuyingSelect
-                          label="战斗模式"
+                          label={t("战斗模式")}
                           value={mode}
                           change={(value) => setMode(value as Mode)}
                           options={Object.entries(modes)}
                         />
                         <BuyingSelect
-                          label="等级"
+                          label={t("等级")}
                           value={rank}
                           change={(value) => {
                             setRank(value);
                             setRole("all");
                           }}
-                          options={[...ranks, ["unknown", "未知"]]}
+                          options={[...ranks, ["unknown", t("未知")]]}
                           all="全部等级"
                         />
                         <BuyingSelect
-                          label="载具种类"
+                          label={t("载具种类")}
                           value={effectiveRole}
                           change={setRole}
                           options={roles.map((key) => [
@@ -446,7 +453,7 @@ export function BuyingBoard() {
                               {section.title} <span className="wt-buying-top">TOP</span>
                             </h3>
                             <button type="button" onClick={() => switchSection(section)}>
-                              查看榜单
+                              {t("查看榜单")}
                             </button>
                           </div>
                           {renderRows(rows, section.metric, section.mode)}

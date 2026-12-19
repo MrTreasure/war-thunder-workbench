@@ -6,7 +6,10 @@ import { configureRecommendationPreview } from "./buying-recommendation-preview"
 import { getRouter } from "./router";
 import "./styles.css";
 
-if (import.meta.env.VITE_WT_GOLD_PREVIEW === "1" || import.meta.env.VITE_WT_RECOMMENDATION_PREVIEW === "1") {
+if (
+  import.meta.env.VITE_WT_GOLD_PREVIEW === "1" ||
+  import.meta.env.VITE_WT_RECOMMENDATION_PREVIEW === "1"
+) {
   configureRecommendationPreview();
 }
 const router = getRouter();

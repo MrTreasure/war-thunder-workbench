@@ -1,5 +1,5 @@
-import { t } from "./i18n/core";
 import { useLocale } from "./i18n/react";
+import { t } from "./i18n/core";
 import { Link } from "@tanstack/react-router";
 export function MoreFunctions() {
   useLocale();

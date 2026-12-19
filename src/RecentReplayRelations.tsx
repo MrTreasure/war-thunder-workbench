@@ -1,3 +1,5 @@
+import { useLocale } from "./i18n/react";
+import { t } from "./i18n/core";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { StatsError } from "./player-stats-api";
@@ -15,6 +17,7 @@ const elapsed = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
 export function ReplayRoster({ snapshot, room }: { snapshot: string; room: string }) {
+  useLocale();
   const [data, setData] = useState<RecentMatchRelations | null>(null);
   const [error, setError] = useState("");
   const [requested, setRequested] = useState(0);
@@ -33,11 +36,11 @@ export function ReplayRoster({ snapshot, room }: { snapshot: string; room: strin
   return (
     <section
       className="wt-replay-relations wt-replay-match-roster"
-      aria-label="队友和对手名单"
+      aria-label={t("队友和对手名单")}
       aria-busy={!data && !error}
     >
       <div className="wt-replay-relation-header">
-        <h3>队友与对手</h3>
+        <h3>{t("队友与对手")}</h3>
         {error && (
           <button
             type="button"
@@ -47,18 +50,20 @@ export function ReplayRoster({ snapshot, room }: { snapshot: string; room: strin
               setRequested((value) => value + 1);
             }}
           >
-            重试
+            {t("重试")}
           </button>
         )}
       </div>
-      {!data && <output className="wt-recent-note wt-replay-status">{error || "加载名单…"}</output>}
+      {!data && (
+        <output className="wt-recent-note wt-replay-status">{error || t("加载名单…")}</output>
+      )}
       {data && (
         <>
           <div className="wt-replay-roster-grid">
             {(
               [
-                ["teammate", "队友"],
-                ["opponent", "对手"],
+                ["teammate", t("队友")],
+                ["opponent", t("对手")],
               ] as const
             ).map(([relation, title]) => {
               const people = data.participants.filter((person) => person.relation === relation);
@@ -89,7 +94,7 @@ export function ReplayRoster({ snapshot, room }: { snapshot: string; room: strin
                       ))}
                     </ul>
                   ) : (
-                    <p className="wt-recent-note">无</p>
+                    <p className="wt-recent-note">{t("无")}</p>
                   )}
                 </section>
               );
@@ -97,7 +102,7 @@ export function ReplayRoster({ snapshot, room }: { snapshot: string; room: strin
           </div>
           {!!data.killEvents?.length && (
             <section>
-              <h4>个人击杀记录</h4>
+              <h4>{t("个人击杀记录")}</h4>
               <ol className="wt-replay-kills">
                 {[...data.killEvents]
                   .sort((left, right) => left.elapsedSeconds - right.elapsedSeconds)
@@ -109,7 +114,7 @@ export function ReplayRoster({ snapshot, room }: { snapshot: string; room: strin
                       person && (
                         <li key={`${event.participantKey}:${event.elapsedSeconds}:${index}`}>
                           <time>{elapsed(event.elapsedSeconds)}</time>{" "}
-                          {event.direction === "outgoing" ? "击杀：" : "被击杀，击杀者："}{" "}
+                          {event.direction === "outgoing" ? t("击杀：") : t("被击杀，击杀者：")}{" "}
                           {label(person)}
                         </li>
                       )

@@ -1,3 +1,5 @@
+import { useLocale } from "./i18n/react";
+import { t } from "./i18n/core";
 import { useState } from "react";
 import training from "../data/cas-training.json";
 import presentation from "../data/training-aircraft-presentation.json";
@@ -15,14 +17,15 @@ function countryOption(key: string) {
   return key ? (
     <span className="wt-training-country-option">
       <img src={flags[key]} alt="" width={24} height={18} />
-      <span>{countries[key]}</span>
+      <span>{t(countries[key])}</span>
     </span>
   ) : (
-    "全部国家"
+    t("全部国家")
   );
 }
 
 export function TrainingAircraft({ mode }: { mode: "cas" | "air" }) {
+  useLocale();
   const [country, setCountry] = useState("");
   const aircraft = presentation.aircraft.filter((item) => !country || item.countryKey === country);
 
@@ -30,21 +33,21 @@ export function TrainingAircraft({ mode }: { mode: "cas" | "air" }) {
     <section className="wt-cas-panel" aria-labelledby={`${mode}-aircraft-title`}>
       <div className="wt-cas-aircraft-heading">
         <div>
-          <h3 id={`${mode}-aircraft-title`}>机型参考</h3>
-          <p>{mode === "cas" ? "陆战历史" : "空战历史"}</p>
+          <h3 id={`${mode}-aircraft-title`}>{t("机型参考")}</h3>
+          <p>{mode === "cas" ? t("陆战历史") : t("空战历史")}</p>
         </div>
         <label className="wt-cas-country">
-          国家
+          {t("国家")}
           <GameSelect
             value={country}
             onValueChange={setCountry}
-            renderOption={countryOption}
+            renderOption={(option) => countryOption(option.value)}
             renderValue={countryOption}
           >
-            <option value="">全部国家</option>
+            <option value="">{t("全部国家")}</option>
             {countryKeys.map((key) => (
               <option key={key} value={key}>
-                {countries[key]}
+                {t(countries[key])}
               </option>
             ))}
           </GameSelect>
@@ -66,15 +69,15 @@ export function TrainingAircraft({ mode }: { mode: "cas" | "air" }) {
                 showAcquisition={false}
                 showPackPrice={false}
                 showRank
-                footerLabel={item.acquisitionLabel}
+                footerLabel={t(item.acquisitionLabel)}
               />
               {mode === "cas" && item.casLoadoutCondition && (
-                <p className="wt-training-loadout-condition">{item.casLoadoutCondition}</p>
+                <p className="wt-training-loadout-condition">{t(item.casLoadoutCondition)}</p>
               )}
               {mode === "cas" && recommendation?.weapons && (
                 <details className="wt-training-weapons">
-                  <summary>挂载参考</summary>
-                  <p>{recommendation.weapons}</p>
+                  <summary>{t("挂载参考")}</summary>
+                  <p>{t(recommendation.weapons)}</p>
                 </details>
               )}
             </li>

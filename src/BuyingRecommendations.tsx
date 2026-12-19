@@ -1,3 +1,5 @@
+import { useLocale } from "./i18n/react";
+import { t } from "./i18n/core";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Markdown from "react-markdown";
 import { buyingTreeLink, displayDate, type Row } from "./buying-board-model";
@@ -47,16 +49,17 @@ type PreviewProps = { rows?: readonly Row[]; countryNames: Record<string, string
 const introduction = "想练哪国、哪个军种？告诉我你的开线目标和预算，我可以帮你对比载具。";
 
 export function BuyingRecommendations(props: PreviewProps) {
+  useLocale();
   return hasRecommendationPreview() ? <PreviewConversation {...props} /> : <AccountConversation />;
 }
 
 function AccountConversation() {
   const { user, initializing, login, refreshSession, identityVersion } = useWorkbenchAccount();
   const workspace = useAccountWorkspace();
-  if (initializing) return <output>正在读取登录状态…</output>;
+  if (initializing) return <output>{t("正在读取登录状态…")}</output>;
   if (!user)
     return (
-      <section className="wt-buying-chat" aria-label="智能推荐">
+      <section className="wt-buying-chat" aria-label={t("智能推荐")}>
         <div className="wt-buying-chat-log">
           <ChatBubble>
             <p>{introduction}</p>
@@ -64,13 +67,13 @@ function AccountConversation() {
         </div>
         <div className="wt-buying-composer">
           <textarea
-            aria-label="登录后可输入购买问题"
+            aria-label={t("登录后可输入购买问题")}
             rows={2}
             disabled
-            placeholder="登录后可输入你的购买问题"
+            placeholder={t("登录后可输入你的购买问题")}
           />
           <button type="button" onClick={() => void login()}>
-            登录后提问
+            {t("登录后提问")}
           </button>
         </div>
       </section>
@@ -331,12 +334,12 @@ function RecommendationForm({
   }
 
   return (
-    <section className="wt-buying-chat-layout" aria-label="智能推荐">
+    <section className="wt-buying-chat-layout" aria-label={t("智能推荐")}>
       <div className="wt-buying-chat">
         <div
           className="wt-buying-chat-log"
           role="log"
-          aria-label="推荐对话"
+          aria-label={t("推荐对话")}
           aria-live="off"
           ref={log}
           onScroll={(event) => {
@@ -355,7 +358,7 @@ function RecommendationForm({
               disabled={busy}
               onClick={() => open(thread, before)}
             >
-              加载较早消息
+              {t("加载较早消息")}
             </button>
           )}
           {turns.map((item) => (
@@ -369,10 +372,11 @@ function RecommendationForm({
                   {item.charged > 0 ? (
                     <>
                       {" "}
-                      · 已扣 <RedTicketAmount value={item.charged} />
+                      {t("· 已扣")}
+                      <RedTicketAmount value={item.charged} />
                     </>
                   ) : !active(item.state) ? (
-                    " · 未扣红票"
+                    t(" · 未扣红票")
                   ) : (
                     ""
                   )}
@@ -396,29 +400,32 @@ function RecommendationForm({
             disabled={!history?.enabled || !bound || thread?.resumable === false}
           />
           <button type="submit" disabled={!canSubmit}>
-            {busy ? "处理中…" : "发送"}
+            {busy ? t("处理中…") : t("发送")}
           </button>
           <div className="wt-buying-composer-status">
             {history?.enabled && (
               <span>
-                正常回答或补充提问扣 <RedTicketAmount value={5} />
+                {t("正常回答或补充提问扣")}
+                <RedTicketAmount value={5} />
               </span>
             )}
-            {!history && !historyError && <output>正在读取服务状态…</output>}
-            {history?.enabled === false && <span>网页版暂未开放智能推荐。</span>}
+            {!history && !historyError && <output>{t("正在读取服务状态…")}</output>}
+            {history?.enabled === false && <span>{t("网页版暂未开放智能推荐。")}</span>}
             {history?.enabled &&
               !bound &&
               (openBinding ? (
                 <button type="button" onClick={openBinding}>
-                  关联游戏账号
+                  {t("关联游戏账号")}
                 </button>
               ) : (
-                <span>请先关联游戏账号</span>
+                <span>{t("请先关联游戏账号")}</span>
               ))}
-            {thread?.resumable === false && <span>游戏账号绑定已变更，此对话仅可查看。</span>}
-            {(waiting || trackedElsewhere) && <output>已有推荐正在处理</output>}
+            {thread?.resumable === false && (
+              <span>{t("游戏账号绑定已变更，此对话仅可查看。")}</span>
+            )}
+            {(waiting || trackedElsewhere) && <output>{t("已有推荐正在处理")}</output>}
             <button type="button" disabled={busy || (!thread && !question)} onClick={start}>
-              新对话
+              {t("新对话")}
             </button>
             {error && <p role="alert">{error}</p>}
             {pollError && (
@@ -431,7 +438,7 @@ function RecommendationForm({
                     restartPoll((value) => value + 1);
                   }}
                 >
-                  重新读取回答
+                  {t("重新读取回答")}
                 </button>
               </p>
             )}
@@ -450,7 +457,7 @@ function RecommendationForm({
               <p role="alert">
                 {historyError}{" "}
                 <button type="button" onClick={() => reload((value) => value + 1)}>
-                  刷新
+                  {t("刷新")}
                 </button>
               </p>
             ) : undefined
@@ -575,12 +582,12 @@ function PreviewConversation({ rows = [], countryNames }: PreviewProps) {
   }
 
   return (
-    <section className="wt-buying-chat-layout" aria-label="智能推荐预览">
+    <section className="wt-buying-chat-layout" aria-label={t("智能推荐预览")}>
       <div className="wt-buying-chat">
         <div
           className="wt-buying-chat-log"
           role="log"
-          aria-label="推荐对话"
+          aria-label={t("推荐对话")}
           aria-live="off"
           ref={log}
           onScroll={(event) => {
@@ -614,12 +621,12 @@ function PreviewConversation({ rows = [], countryNames }: PreviewProps) {
         >
           <QuestionInput value={question} onChange={setQuestion} />
           <button type="submit" disabled={!canSubmit}>
-            {busy ? "分析中…" : "发送"}
+            {busy ? t("分析中…") : t("发送")}
           </button>
           <div className="wt-buying-composer-status">
-            <span>独立预览 · 不扣红票，不读取账号资料</span>
+            <span>{t("独立预览 · 不扣红票，不读取账号资料")}</span>
             <button type="button" disabled={busy || (!thread && !question)} onClick={() => open()}>
-              新对话
+              {t("新对话")}
             </button>
             {error && <p role="alert">{error}</p>}
           </div>
@@ -648,13 +655,13 @@ function QuestionInput({
 }) {
   return (
     <textarea
-      aria-label="输入你的购买问题"
+      aria-label={t("输入你的购买问题")}
       rows={2}
       maxLength={240}
       enterKeyHint="send"
       value={value}
       disabled={disabled}
-      placeholder="输入国家、想练的科技线或正在考虑的载具"
+      placeholder={t("输入国家、想练的科技线或正在考虑的载具")}
       onChange={(event) => onChange(event.currentTarget.value)}
       onKeyDown={(event) => {
         if (
@@ -687,8 +694,8 @@ function HistoryPanel({
   feedback?: ReactNode;
 }) {
   return (
-    <aside className="wt-buying-records" aria-label="历史对话">
-      <h3>历史对话</h3>
+    <aside className="wt-buying-records" aria-label={t("历史对话")}>
+      <h3>{t("历史对话")}</h3>
       {feedback}
       <ol>
         {items.map((item) => (
@@ -706,7 +713,7 @@ function HistoryPanel({
             </button>
             {onRemove && !active(item.state) && (
               <button type="button" disabled={disabled} onClick={() => onRemove(item)}>
-                删除
+                {t("删除")}
               </button>
             )}
           </li>
@@ -761,7 +768,7 @@ function mergeTurn(turns: Result[], result: Result) {
 function ChatBubble({ user = false, children }: { user?: boolean; children: React.ReactNode }) {
   return (
     <article className={`wt-buying-chat-bubble${user ? " is-user" : ""}`}>
-      <strong>{user ? "你" : "智能推荐"}</strong>
+      <strong>{user ? t("你") : t("智能推荐")}</strong>
       {children}
     </article>
   );

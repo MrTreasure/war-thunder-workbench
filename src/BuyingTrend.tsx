@@ -1,3 +1,5 @@
+import { useLocale } from "./i18n/react";
+import { t } from "./i18n/core";
 import { useEffect, useState } from "react";
 import { Modal } from "./Modal";
 import { GameSelect } from "./components/GameSelect";
@@ -23,6 +25,7 @@ export function BuyingTrend({
   close: () => void;
   cart?: ReturnType<BuyingCartAction>;
 }) {
+  useLocale();
   const [metric, setMetric] = useState(initialMetric);
   const [mode, setMode] = useState(initialMode);
   const [history, setHistory] = useState<Snapshot[]>();
@@ -77,7 +80,7 @@ export function BuyingTrend({
       <div className="wt-buying-body">
         <div className="wt-buying-filters">
           <GameSelect
-            aria-label="趋势指标"
+            aria-label={t("趋势指标")}
             value={metric}
             onValueChange={(value) => setMetric(value as MetricName)}
           >
@@ -89,7 +92,7 @@ export function BuyingTrend({
           </GameSelect>
           {metric !== "owners" && (
             <GameSelect
-              aria-label="战斗模式"
+              aria-label={t("战斗模式")}
               value={mode}
               onValueChange={(value) => setMode(value as Mode)}
             >
@@ -101,7 +104,7 @@ export function BuyingTrend({
             </GameSelect>
           )}
         </div>
-        {!history && !error && <output>正在读取趋势…</output>}
+        {!history && !error && <output>{t("正在读取趋势…")}</output>}
         {error && (
           <p role="alert">
             {error}{" "}
@@ -112,7 +115,7 @@ export function BuyingTrend({
                 setReload((value) => value + 1);
               }}
             >
-              重试
+              {t("重试")}
             </button>
           </p>
         )}
@@ -132,7 +135,7 @@ export function BuyingTrend({
               </svg>
             </figure>
           ) : (
-            <p>暂无该指标的历史数据。</p>
+            <p>{t("暂无该指标的历史数据。")}</p>
           ))}
         {!!points.length && (
           <ol className="wt-buying-history">
@@ -172,7 +175,7 @@ export function BuyingTrend({
                 .finally(() => setAdding(false));
             }}
           >
-            {adding ? "正在添加…" : cart.label}
+            {adding ? t("正在添加…") : cart.label}
           </button>
         )}
         {cartError && <p role="alert">{cartError}</p>}

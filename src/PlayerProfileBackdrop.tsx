@@ -1,3 +1,4 @@
+import { useLocale } from "./i18n/react";
 import { useState } from "react";
 
 import { useStoreCatalog } from "./store-catalog";
@@ -5,6 +6,7 @@ import { STATIC_ASSET_BASE } from "./static-asset-url";
 const profileBackgroundPattern = /^profile_header_[a-z0-9_]{1,100}$/;
 
 export function PlayerProfileBackdrop({ backgroundKey }: { backgroundKey?: string | null }) {
+  useLocale();
   const [failedKey, setFailedKey] = useState<string | null>(null);
   const id = backgroundKey || "profile_header_default";
   const commit = useStoreCatalog(true)?.profileBackgrounds?.[id];
